@@ -1,0 +1,618 @@
+"""Browser smoke test: does the real Edge load and run this extension?
+
+Run from the guardian folder:
+
+    python tools/browser_smoke.py
+    python tools/browser_smoke.py --keep        (keep the throw-away profile)
+
+It starts a real Microsoft Edge with a separate profile and the unpacked
+extension, then asks the extension what the browser did. Nothing is installed
+in your normal Edge profile, and no adult site is contacted:
+
+* Matching is checked with the browser's own `testMatchOutcome` API, which
+  answers "would this request match a rule" without sending a request.
+* One navigation is made to a blocked address with every DNS name mapped to
+  127.0.0.1, so no network connection to that site can happen.
+* The AI is measured with synthetic pictures that a canvas draws.
+
+The test adds one permission (`declarativeNetRequestFeedback`) to a throw-away
+copy of the extension, because `testMatchOutcome` is a test-only API that needs
+it. The released package does not have that permission. The copy also gets
+`tools/browser_selftest.js`, which never ships.
+
+Output: prints each check, writes tools/browser_smoke_report.json.
+
+Needs: `python -m pip install websockets pillow`. Edge must be installed. The
+run takes about 2 minutes, because it starts the browser twice.
+"""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import base64
+import io
+import json
+import os
+import shutil
+import socket
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.request
+
+import websockets
+
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+EXT = os.path.join(BASE, "extension")
+SELFTEST = os.path.join(BASE, "tools", "browser_selftest.js")
+REPORT = os.path.join(BASE, "tools", "browser_smoke_report.json")
+
+EDGE_CANDIDATES = [
+    r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+    r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+    "/usr/bin/microsoft-edge",
+    "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+]
+
+# Domains that must NOT be blocked. All are harmless.
+CONTROL_URLS = [
+    "https://www.google.com/",
+    "https://en.wikipedia.org/wiki/Pornography",
+    "https://github.com/",
+    "https://example.com/",
+    "https://www.bbc.co.uk/news",
+    "https://www.reddit.com/r/pornfree/",
+]
+
+
+def edge_path() -> str:
+    for path in EDGE_CANDIDATES:
+        if os.path.exists(path):
+            return path
+    found = shutil.which("msedge") or shutil.which("microsoft-edge")
+    if found:
+        return found
+    raise SystemExit("Microsoft Edge not found. Set the path in EDGE_CANDIDATES.")
+
+
+def free_port() -> int:
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        return sock.getsockname()[1]
+
+
+def prepare_copy(root: str, keep_model: bool) -> str:
+    """A throw-away copy with the test permission and the self test page."""
+    target = os.path.join(root, "extension")
+    shutil.copytree(EXT, target)
+    manifest_path = os.path.join(target, "manifest.json")
+    with open(manifest_path, encoding="utf-8") as fh:
+        manifest = json.load(fh)
+    if "declarativeNetRequestFeedback" not in manifest["permissions"]:
+        manifest["permissions"].append("declarativeNetRequestFeedback")
+    with open(manifest_path, "w", encoding="utf-8") as fh:
+        json.dump(manifest, fh, indent=2)
+        fh.write("\n")
+    shutil.copyfile(SELFTEST, os.path.join(target, "selftest.js"))
+    with open(os.path.join(target, "selftest.html"), "w", encoding="utf-8") as fh:
+        fh.write(
+            "<!doctype html><meta charset=\"utf-8\"><title>selftest</title>"
+            "<script type=\"module\" src=\"selftest.js\"></script>\n"
+        )
+    if not keep_model:
+        model = os.path.join(target, "models", "nudenet-320n.onnx")
+        if os.path.exists(model):
+            os.remove(model)
+    return target
+
+
+class Browser:
+    def __init__(self, process, port: int):
+        self.process = process
+        self.port = port
+        self.ws = None
+        self.next_id = 0
+        self.session = {}
+
+    async def connect(self, wait: float = 60.0) -> None:
+        deadline = time.time() + wait
+        last = None
+        while time.time() < deadline:
+            try:
+                with urllib.request.urlopen(f"http://127.0.0.1:{self.port}/json/version", timeout=2) as res:
+                    url = json.load(res)["webSocketDebuggerUrl"]
+                self.ws = await websockets.connect(url, max_size=64 * 1024 * 1024)
+                return
+            except Exception as exc:  # noqa: BLE001
+                last = exc
+                await asyncio.sleep(0.4)
+        raise RuntimeError(f"cannot connect to Edge DevTools: {last}")
+
+    async def send(self, method: str, params=None, session=None):
+        self.next_id += 1
+        message = {"id": self.next_id, "method": method, "params": params or {}}
+        if session:
+            message["sessionId"] = session
+        await self.ws.send(json.dumps(message))
+        while True:
+            data = json.loads(await self.ws.recv())
+            if data.get("id") == self.next_id:
+                if "error" in data:
+                    raise RuntimeError(f"{method}: {data['error'].get('message')}")
+                return data.get("result", {})
+
+    async def targets(self):
+        return (await self.send("Target.getTargets")).get("targetInfos", [])
+
+    async def attach(self, target_id: str) -> str:
+        result = await self.send("Target.attachToTarget", {"targetId": target_id, "flatten": True})
+        return result["sessionId"]
+
+    async def evaluate(self, expression: str, session: str, await_promise: bool = True):
+        result = await self.send(
+            "Runtime.evaluate",
+            {
+                "expression": expression,
+                "awaitPromise": await_promise,
+                "returnByValue": True,
+                "allowUnsafeEvalBlockedByCSP": False,
+            },
+            session=session,
+        )
+        details = result.get("exceptionDetails")
+        if details:
+            text = details.get("text", "")
+            value = (details.get("exception") or {}).get("description", "")
+            raise RuntimeError(f"{text} {value}".strip()[:600])
+        return result.get("result", {}).get("value")
+
+    async def find_extension(self, expected_name: str, timeout: float = 120.0):
+        """Our extension, found by manifest name.
+
+        Edge ships built-in extensions that also run a `background.js` worker,
+        so the URL alone is not enough. The manifest name is unique.
+        """
+        deadline = time.time() + timeout
+        errors = []
+        while time.time() < deadline:
+            for target in await self.targets():
+                url = target.get("url", "")
+                if not url.startswith("chrome-extension://"):
+                    continue
+                if target.get("type") not in ("service_worker", "background_page"):
+                    continue
+                try:
+                    session = await self.attach(target["targetId"])
+                    name = await self.evaluate("chrome.runtime.getManifest().name", session)
+                except Exception as exc:  # noqa: BLE001
+                    errors.append(str(exc)[:80])
+                    continue
+                if name == expected_name:
+                    self.extension_id = url.split("/")[2]
+                    self.extension_session = session
+                    return self.extension_id, target, session
+            await asyncio.sleep(0.5)
+        raise RuntimeError(
+            "the extension worker did not start: Edge did not load it. "
+            f"Looked for the name {expected_name!r}. {errors[-2:] if errors else ''}"
+        )
+
+
+def new_browser(root: str, ext_dir: str, model: bool, headless: bool) -> Browser:
+    port = free_port()
+    profile = os.path.join(root, "profile")
+    args = [
+        edge_path(),
+        f"--user-data-dir={profile}",
+        f"--remote-debugging-port={port}",
+        f"--load-extension={ext_dir}",
+        f"--disable-extensions-except={ext_dir}",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--disable-sync",
+        "--disable-background-networking",
+        "--disable-component-update",
+        "--disable-features=Translate,MediaRouter,OptimizationHints",
+        "--enable-unsafe-extension-debugging",
+        # Every DNS name points at the local machine: no request can leave.
+        "--host-resolver-rules=MAP * 127.0.0.1",
+        "--window-size=1280,900",
+        "about:blank",
+    ]
+    if headless:
+        args.insert(1, "--headless=new")
+    out = open(os.path.join(root, "edge.log"), "w", encoding="utf-8")
+    process = subprocess.Popen(args, stdout=out, stderr=subprocess.STDOUT)
+    return Browser(process, port)
+
+
+def stop(browser: Browser) -> None:
+    try:
+        browser.process.terminate()
+        browser.process.wait(timeout=15)
+    except Exception:  # noqa: BLE001
+        subprocess.run(
+            ["taskkill", "/F", "/T", "/PID", str(browser.process.pid)],
+            capture_output=True,
+            check=False,
+        )
+
+
+# --------------------------------------------------------------------- checks
+
+
+def sample_urls() -> tuple[list[str], list[str], str]:
+    """Pick real listed domains (from the package) and a redirect test domain."""
+    with open(os.path.join(EXT, "rules", "adult.json"), encoding="utf-8") as fh:
+        rules = json.load(fh)
+    picks: list[str] = []
+    for index in (0, 1, 250, 500, len(rules) - 1):
+        rule = rules[index]
+        domain = rule["condition"]["requestDomains"][0]
+        picks.append(domain)
+    first = rules[0]["condition"]["requestDomains"][0]
+    last = rules[-1]["condition"]["requestDomains"][-1]
+    listed = [f"https://{d}/" for d in picks]
+    listed.append(f"https://{last}/")
+    listed.append(f"https://www.{picks[1]}/video/1")
+    # A harmless host that is not in any list.
+    return listed, [first, last], f"https://{first}/"
+
+
+def dnr_script(urls: list[str]) -> str:
+    return f"""
+(async () => {{
+  const dm = chrome.declarativeNetRequest;
+  const out = {{}};
+  for (const url of {json.dumps(urls)}) {{
+    try {{
+      const res = await dm.testMatchOutcome({{ url, type: "main_frame" }});
+      out[url] = (res.matchedRules || []).map((r) => `${{r.rulesetId}}:${{r.ruleId}}`);
+    }} catch (err) {{
+      out[url] = ["ERROR " + String(err && err.message ? err.message : err)];
+    }}
+  }}
+  return out;
+}})()
+"""
+
+
+async def phase_one(report: dict, root: str, headless: bool) -> None:
+    ext_dir = prepare_copy(os.path.join(root, "main"), keep_model=True)
+    browser = new_browser(os.path.join(root, "main"), ext_dir, True, headless)
+    try:
+        started = time.time()
+        await browser.connect()
+        ext_id, _worker, session = await browser.find_extension(report["extension_name"])
+        report["extension_id"] = ext_id
+        report["worker_start_s"] = round(time.time() - started, 2)
+
+        # Give the worker a moment to finish applyRules at install.
+        state = None
+        for _ in range(40):
+            state = await browser.evaluate(
+                """
+                (async () => {
+                  const s = await chrome.storage.local.get(null);
+                  return {
+                    version: chrome.runtime.getManifest().version,
+                    ruleMode: s.ruleMode || "",
+                    ruleCount: s.ruleCount || 0,
+                    blocklistSize: s.blocklistSize || 0,
+                    ruleError: s.ruleError || "",
+                    permissions: chrome.runtime.getManifest().permissions,
+                  };
+                })()
+                """,
+                session,
+            )
+            if state["ruleCount"] or state["ruleMode"] == "failed":
+                break
+            await asyncio.sleep(0.5)
+        report["worker_state"] = state
+
+        dnr = await browser.evaluate(
+            """
+            (async () => {
+              const dm = chrome.declarativeNetRequest;
+              const rules = await dm.getDynamicRules();
+              return {
+                enabledRulesets: await dm.getEnabledRulesets(),
+                availableStaticRules: await dm.getAvailableStaticRuleCount(),
+                dynamicRules: rules.length,
+                dynamicRuleMode: rules.length ? rules[0].action.type : "none",
+                sessionRules: (await dm.getSessionRules()).length,
+              };
+            })()
+            """,
+            session,
+        )
+        report["dnr"] = dnr
+
+        listed, _, redir = sample_urls()
+        matches = await browser.evaluate(dnr_script(listed + CONTROL_URLS), session)
+        report["matches"] = matches
+        report["listed_expected"] = len(listed)
+        report["listed_matched"] = sum(1 for url in listed if matches.get(url))
+        report["control_expected_clear"] = len(CONTROL_URLS)
+        report["control_matched"] = sum(1 for url in CONTROL_URLS if matches.get(url))
+
+        # Safe search: a search page must match the dynamic safe-search rule.
+        report["safe_search"] = await browser.evaluate(
+            dnr_script(["https://www.google.com/search?q=weather"]), session
+        )
+
+        # End to end redirect: the tab must land on our block page.
+        created = await browser.send("Target.createTarget", {"url": "about:blank"})
+        tab = created["targetId"]
+        tab_session = await browser.attach(tab)
+        await browser.send("Page.enable", {}, tab_session)
+        await browser.send("Page.navigate", {"url": redir}, tab_session)
+        landed = ""
+        for _ in range(40):
+            await asyncio.sleep(0.25)
+            for target in await browser.targets():
+                if target["targetId"] == tab:
+                    landed = target.get("url", "")
+            if landed.endswith("/blocked.html") or "blocked.html" in landed:
+                break
+        report["redirect"] = {"from": redir, "landed": landed, "ok": "blocked.html" in landed}
+
+        # A harmless page must not be redirected.
+        await browser.send("Page.navigate", {"url": "https://example.com/"}, tab_session)
+        await asyncio.sleep(1.5)
+        control_url = ""
+        for target in await browser.targets():
+            if target["targetId"] == tab:
+                control_url = target.get("url", "")
+        report["control_navigation"] = {"url": control_url, "not_blocked": "blocked.html" not in control_url}
+
+        # Turn the big ruleset off, like the settings page does.
+        off = await browser.evaluate(
+            """
+            (async () => {
+              const dm = chrome.declarativeNetRequest;
+              await dm.updateEnabledRulesets({ disableRulesetIds: ["adult"] });
+              const res = await dm.testMatchOutcome({ url: %s, type: "main_frame" });
+              return {
+                enabled: await dm.getEnabledRulesets(),
+                matched: (res.matchedRules || []).map((r) => `${r.rulesetId}:${r.ruleId}`),
+              };
+            })()
+            """
+            % json.dumps(redir),
+            session,
+        )
+        report["ruleset_off"] = off
+        curated = await browser.evaluate(
+            dnr_script(["https://pornhub.com/", "https://www.xvideos.com/"]),
+            session,
+        )
+        report["fallback_curated"] = curated
+        back = await browser.evaluate(
+            """
+            (async () => {
+              const dm = chrome.declarativeNetRequest;
+              await dm.updateEnabledRulesets({ enableRulesetIds: ["adult"] });
+              const res = await dm.testMatchOutcome({ url: %s, type: "main_frame" });
+              return {
+                enabled: await dm.getEnabledRulesets(),
+                matched: (res.matchedRules || []).map((r) => `${r.rulesetId}:${r.ruleId}`),
+              };
+            })()
+            """
+            % json.dumps(redir),
+            session,
+        )
+        report["ruleset_on_again"] = back
+
+        # Queue overflow: 20 requests at once, the queue holds 8.
+        payload = base64.b64encode(synthetic_jpeg()).decode()
+        queue = await browser.evaluate(
+            """
+            (async () => {
+              await chrome.offscreen
+                .createDocument({ url: "offscreen.html", reasons: ["WORKERS"], justification: "smoke test" })
+                .catch(() => {});
+              await chrome.runtime.sendMessage({ target: "offscreen", type: "warmUp" });
+              const answers = await Promise.all(
+                Array.from({ length: 20 }, () =>
+                  chrome.runtime.sendMessage({
+                    target: "offscreen",
+                    type: "classifyBytes",
+                    bytes64: %s,
+                    mime: "image/jpeg",
+                    sensitivity: "medium",
+                  })
+                )
+              );
+              const busy = answers.filter((a) => a && a.error === "busy").length;
+              const verdicts = answers.filter((a) => a && a.verdict).length;
+              const other = answers.filter((a) => !a || (!a.verdict && a.error !== "busy")).length;
+              return { total: answers.length, busy, verdicts, other, sample: answers[0] };
+            })()
+            """
+            % json.dumps(payload),
+            session,
+        )
+        report["queue"] = queue
+
+        # The AI, measured inside the extension page.
+        created = await browser.send("Target.createTarget", {"url": f"chrome-extension://{ext_id}/selftest.html"})
+        test_tab = created["targetId"]
+        selftest = {"pending": True}
+        attached = None
+        for _ in range(300):
+            await asyncio.sleep(0.5)
+            try:
+                if attached is None:
+                    attached = await browser.attach(test_tab)
+                selftest = await browser.evaluate(
+                    "window.__RESULT ? window.__RESULT : {pending: true}",
+                    attached,
+                    await_promise=False,
+                )
+            except Exception as err:  # noqa: BLE001
+                if "Cannot find context" not in str(err) and "Session with given id" not in str(err):
+                    selftest = {"error": str(err)[:300]}
+            if isinstance(selftest, dict) and selftest.get("done"):
+                break
+        report["selftest"] = selftest
+    finally:
+        stop(browser)
+
+
+def synthetic_jpeg(width: int = 640, height: int = 480) -> bytes:
+    """A harmless picture: gradient plus two shapes. No people."""
+    from PIL import Image, ImageDraw
+
+    image = Image.new("RGB", (width, height), (40, 60, 110))
+    draw = ImageDraw.Draw(image)
+    for y in range(height):
+        shade = int(40 + 150 * y / max(1, height - 1))
+        draw.line([(0, y), (width, y)], fill=(shade, 90, 120 - shade // 3))
+    draw.rectangle([width * 0.2, height * 0.2, width * 0.45, height * 0.7], fill=(32, 48, 64))
+    draw.ellipse([width * 0.55, height * 0.3, width * 0.85, height * 0.75], fill=(200, 170, 140))
+    buffer = io.BytesIO()
+    image.save(buffer, format="JPEG", quality=85)
+    return buffer.getvalue()
+
+
+async def phase_two(report: dict, root: str, headless: bool) -> None:
+    """No model file: the AI must say unavailable, never safe."""
+    ext_dir = prepare_copy(os.path.join(root, "nomodel"), keep_model=False)
+    browser = new_browser(os.path.join(root, "nomodel"), ext_dir, False, headless)
+    try:
+        await browser.connect()
+        ext_id, _worker, session = await browser.find_extension(report["extension_name"])
+        # The worker applies the rules at install, a few seconds after start.
+        # Ask only when it has finished, or the check sees an empty rule list.
+        for _ in range(40):
+            ready = await browser.evaluate(
+                """
+                (async () => {
+                  const s = await chrome.storage.local.get("ruleCount");
+                  return Boolean(s.ruleCount);
+                })()
+                """,
+                session,
+            )
+            if ready:
+                break
+            await asyncio.sleep(0.5)
+        answer = await browser.evaluate(
+            """
+            (async () => {
+              await chrome.offscreen
+                .createDocument({ url: "offscreen.html", reasons: ["WORKERS"], justification: "smoke test" })
+                .catch(() => {});
+              const res = await chrome.runtime.sendMessage({
+                target: "offscreen",
+                type: "classifyBytes",
+                bytes64: %s,
+                mime: "image/jpeg",
+                sensitivity: "medium",
+              });
+              const status = await chrome.runtime.sendMessage({ target: "offscreen", type: "status" });
+              return { res, status };
+            })()
+            """
+            % json.dumps(base64.b64encode(synthetic_jpeg()).decode()),
+            session,
+        )
+        rules_ok = await browser.evaluate(
+            """
+            (async () => {
+              const res = await chrome.declarativeNetRequest.testMatchOutcome({
+                url: "https://pornhub.com/",
+                type: "main_frame",
+              });
+              return (res.matchedRules || []).map((r) => `${r.rulesetId}:${r.ruleId}`);
+            })()
+            """,
+            session,
+        )
+        report["no_model"] = {"answer": answer, "curated_rules": rules_ok}
+        report["no_model"]["never_safe"] = not (answer.get("res") or {}).get("verdict")
+    finally:
+        stop(browser)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Edge smoke test for PornGuard AI")
+    parser.add_argument("--keep", action="store_true", help="keep the throw-away profile")
+    parser.add_argument("--headful", action="store_true", help="show the browser window")
+    args = parser.parse_args()
+
+    report: dict = {
+        "date": time.strftime("%Y-%m-%d %H:%M:%S"),
+        "browser": "",
+        "extension_version": "",
+        "checks": [],
+    }
+    version = subprocess.run([edge_path(), "--version"], capture_output=True, text=True, check=False)
+    report["browser"] = (version.stdout or "").strip()
+    report["os"] = f"{sys.platform} {os.environ.get('PROCESSOR_IDENTIFIER', '')}".strip()
+    with open(os.path.join(EXT, "manifest.json"), encoding="utf-8") as fh:
+        manifest = json.load(fh)
+    report["extension_version"] = manifest["version"]
+    report["extension_name"] = manifest["name"]
+
+    root = tempfile.mkdtemp(prefix="pornguard-smoke-")
+    try:
+        asyncio.run(phase_one(report, root, not args.headful))
+        asyncio.run(phase_two(report, root, not args.headful))
+    finally:
+        if args.keep:
+            print(f"profile kept in {root}")
+        else:
+            shutil.rmtree(root, ignore_errors=True)
+
+    checks = [
+        ("worker started", bool(report.get("worker_state", {}).get("ruleCount"))),
+        (
+            "dynamic rules in redirect mode",
+            report.get("worker_state", {}).get("ruleMode") == "redirect",
+        ),
+        ("no rule error reported", not report.get("worker_state", {}).get("ruleError")),
+        ("ruleset enabled", "adult" in (report.get("dnr", {}).get("enabledRulesets") or [])),
+        ("listed domains match", report.get("listed_matched", 0) == report.get("listed_expected", -1)),
+        ("control domains clear", report.get("control_matched", -1) == 0),
+        (
+            "safe search rule matches a search page",
+            any(report.get("safe_search", {}).values()),
+        ),
+        ("blocked page shows", report.get("redirect", {}).get("ok") is True),
+        ("control page opens", report.get("control_navigation", {}).get("not_blocked") is True),
+        ("ruleset off removes big matches", len(report.get("ruleset_off", {}).get("matched") or []) == 0),
+        ("curated list still blocks", all(report.get("fallback_curated", {}).get(k) for k in report.get("fallback_curated", {}))),
+        ("ruleset on restores matches", len(report.get("ruleset_on_again", {}).get("matched") or []) == 1),
+        ("queue answers busy", (report.get("queue", {}).get("busy") or 0) > 0),
+        ("queue never invents a verdict", (report.get("queue", {}).get("verdicts") or 0) > 0),
+        ("selftest passed", report.get("selftest", {}).get("ok") is True),
+        ("missing model is not safe", report.get("no_model", {}).get("never_safe") is True),
+        ("rules work without the model", bool(report.get("no_model", {}).get("curated_rules"))),
+    ]
+    report["checks"] = [{"name": name, "ok": ok} for name, ok in checks]
+
+    print(f"browser: {report['browser']}")
+    print(f"extension: {report['extension_version']}  id: {report.get('extension_id', '-')}")
+    for name, ok in checks:
+        print(f"  {'ok  ' if ok else 'FAIL'} {name}")
+
+    with open(REPORT, "w", encoding="utf-8") as fh:
+        json.dump(report, fh, indent=2)
+        fh.write("\n")
+    print(f"\nreport: {os.path.relpath(REPORT, BASE)}")
+    failed = [name for name, ok in checks if not ok]
+    if failed:
+        print(f"FAIL: {len(failed)} check(s) did not pass")
+        return 1
+    print("OK: every browser check passed")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

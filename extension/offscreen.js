@@ -76,9 +76,6 @@ function base64ToBytes(text) {
 function readBytes(message) {
   if (typeof message.bytes64 === "string") return base64ToBytes(message.bytes64);
   if (message.bytes instanceof Uint8Array) return message.bytes;
-  if (message.bytes && message.bytes.buffer instanceof ArrayBuffer) {
-    return new Uint8Array(message.bytes.buffer);
-  }
   throw new Error("no image bytes in the message");
 }
 

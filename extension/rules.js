@@ -57,11 +57,11 @@ const SUB_FRAME = [
 // Measured in Edge 159.0.4402.55 with our own 150 domain list
 // (tools/regex_probe.py): 6 domains per rule (a 133 character pattern) are
 // accepted, 8 domains (165 characters) are refused with
-// "memoryLimitExceeded". The budget below keeps a margin. Only lists that need
-// the site name on the block page use a regex; the bigger lists use
-// requestDomains, which has no such limit.
+// "memoryLimitExceeded". MAX_REGEX_CHARS caps the whole pattern and keeps a
+// margin below 133. Only lists that need the site name on the block page use
+// a regex; the bigger lists use requestDomains, which has no such limit.
 export const MAX_REGEX_DOMAINS = 5;
-export const MAX_REGEX_CHARS = 110;
+export const MAX_REGEX_CHARS = 120;
 export const MAX_REQUEST_DOMAINS = 1000;
 
 export const SAFE_SEARCH = [
@@ -140,19 +140,18 @@ function extensionPath(blockedPageUrl) {
   return cut.startsWith("/") ? cut : `/${cut}`;
 }
 
+// Groups by the length of the real pattern, so the cap and the test agree.
 function groupDomains(domains, maxChars = MAX_REGEX_CHARS, maxItems = MAX_REGEX_DOMAINS) {
   const groups = [];
   let current = [];
-  let length = 0;
   for (const domain of domains) {
-    const cost = domain.length + 4;
-    if (current.length && (current.length >= maxItems || length + cost > maxChars)) {
+    const trial = [...current, domain];
+    if (current.length && (trial.length > maxItems || regexFor(trial).length > maxChars)) {
       groups.push(current);
-      current = [];
-      length = 0;
+      current = [domain];
+    } else {
+      current = trial;
     }
-    current.push(domain);
-    length += cost;
   }
   if (current.length) groups.push(current);
   return groups;
