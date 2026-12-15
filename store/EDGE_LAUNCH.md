@@ -11,7 +11,7 @@ Tick a line only when you saw the result yourself.
 
 | Item | File | Size or limit |
 | --- | --- | --- |
-| Package to upload | `dist/pornguard-ai-0.14.0.zip` | 30 files, 16.2 MB. `manifest.json` is at the root. |
+| Package to upload | `dist/pornguard-ai-0.14.1.zip` | 30 files, 16.2 MB. `manifest.json` is at the root. |
 | Block lists | `extension/blocklist.txt` + `extension/rules/adult.json` | 150 curated sites, plus 501,245 more from two free lists. |
 | Store logo | `store/edge-logo-300.png` | 300 x 300, PNG. Edge asks for this size. |
 | Small promo tile | `store/promo-440x280.png` | 440 x 280, PNG. Optional, but listings with one rank better. |
@@ -37,10 +37,11 @@ Tick a line only when you saw the result yourself.
    - the settings page with the cards,
    - a blurred picture on a feed.
    You can send me the screenshots, or tell me and I will guide the capture.
-5. **The version number.** The package is `0.14.0`, and the automated browser
-   test passed in Edge 159 (see `ROADMAP_REVIEW.md` §10). Your four checks below
-   are the last gate. After they pass, the version becomes `1.0.0`, and
-   `python build.py zip` gives you the zip for the store.
+5. **The version number.** The package is `0.14.1`, and the automated browser
+   tests passed in Edge 159 (see `V0141_RELEASE_AUDIT.md`). Chrome, AI precision
+   and recall, real social-feed blur and real video playback are not verified.
+   Your four checks below are the last gate. After they pass, the version becomes
+   `1.0.0`, and `python build.py zip` gives you the zip for the store.
 
 ## 2b. No laptop of your own? Two ways to test
 
@@ -120,7 +121,7 @@ nothing to a server. Pictures are read on the device.
 2. Enroll in the Edge program. No fee.
 3. Account type: **Individual** or **Company**. You cannot change it later.
    Country: set it now, it is also permanent.
-4. Click **New extension**, upload `dist/pornguard-ai-0.14.0.zip`.
+4. Click **New extension**, upload `dist/pornguard-ai-0.14.1.zip`.
 5. Fill the listing with the values from section 3.
 6. Set **Visibility: Public** and the markets to all.
 7. Submit. Review takes up to 7 business days. You get an email at each step.

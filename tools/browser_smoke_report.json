@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-15 10:03:07",
+  "date": "2026-12-15 10:28:22",
   "browser": "Microsoft Edge 159.0.4402.55",
-  "extension_version": "0.14.0",
+  "extension_version": "0.14.1",
   "checks": [
     {
       "name": "worker started",
@@ -74,10 +74,10 @@
   ],
   "os": "win32 Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
   "extension_name": "PornGuard AI - Content Blocker",
-  "extension_id": "dljldkeggdhbamfelbinnjjghmgkbmll",
-  "worker_start_s": 1.87,
+  "extension_id": "jhcnhjgeoceeifdhjjjhfjcleegbofch",
+  "worker_start_s": 6.64,
   "worker_state": {
-    "version": "0.14.0",
+    "version": "0.14.1",
     "ruleMode": "redirect",
     "ruleCount": 66,
     "blocklistSize": 501395,
@@ -139,7 +139,7 @@
   },
   "redirect": {
     "from": "https://0-0.asia/",
-    "landed": "chrome-extension://dljldkeggdhbamfelbinnjjghmgkbmll/blocked.html",
+    "landed": "chrome-extension://jhcnhjgeoceeifdhjjjhfjcleegbofch/blocked.html",
     "ok": true
   },
   "control_navigation": {
@@ -168,8 +168,8 @@
   },
   "queue": {
     "total": 20,
-    "busy": 11,
-    "verdicts": 9,
+    "busy": 12,
+    "verdicts": 8,
     "other": 0,
     "sample": {
       "verdict": "safe",
@@ -179,7 +179,7 @@
       "sensitivity": "medium",
       "reasons": [],
       "labels": [],
-      "ms": 188.8
+      "ms": 475.2
     }
   },
   "selftest": {
@@ -188,28 +188,28 @@
         "name": "cold run returns a verdict",
         "ok": true,
         "verdict": "safe",
-        "ms": 354.4,
+        "ms": 751.9,
         "labels": 0
       },
       {
         "name": "ten warm runs",
         "ok": true,
-        "first": 157.7,
-        "median": 154.2,
-        "max": 183.2,
-        "min": 105.3
+        "first": 359.1,
+        "median": 98.30000000000001,
+        "max": 359.1,
+        "min": 91.5
       },
       {
         "name": "wide picture returns a verdict",
         "ok": true,
         "verdict": "safe",
-        "ms": 117.8
+        "ms": 97.3
       },
       {
         "name": "tall picture returns a verdict",
         "ok": true,
         "verdict": "safe",
-        "ms": 105.8
+        "ms": 248.3
       },
       {
         "name": "junk bytes do not give a safe answer",
@@ -227,7 +227,7 @@
           "suggestive_score": 0,
           "sensitivity": "medium",
           "reasons": [],
-          "ms": 120.9
+          "ms": 264.1
         }
       },
       {
@@ -241,10 +241,10 @@
     ],
     "ok": true,
     "timings": {
-      "cold_ms": 354.4,
-      "warm_median_ms": 154.2,
-      "warm_max_ms": 183.2,
-      "wide_ms": 117.8,
+      "cold_ms": 751.9,
+      "warm_median_ms": 98.30000000000001,
+      "warm_max_ms": 359.1,
+      "wide_ms": 97.3,
       "model_and_inference": "cold_ms is model load + decode + resize + inference"
     },
     "done": true

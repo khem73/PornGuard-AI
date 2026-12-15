@@ -30,6 +30,12 @@ detection model. It runs inside the extension with WebAssembly. Your pictures ne
 your computer. The browser sends a picture to the model, the model gives a score, and the
 extension blurs the picture. Three levels of strictness: low, medium and high.
 
+**What is verified and what is not:** PornGuard AI is verified in Microsoft Edge 159
+on Windows 11. Chrome is NOT TESTED. AI precision and recall are NOT MEASURED.
+Blur on real social feeds and real video playback are NOT TESTED. PornGuard AI does
+not block or blur every adult picture, video or site. It is not universal or complete
+content protection.
+
 Soft porn on feeds: Instagram, Reddit and X reuse one picture element for many pictures.
 PornGuard AI reads the new address each time, and it also reads video posters and background
 pictures, so a new picture is found after a scroll.

@@ -1,9 +1,19 @@
 # PornGuard AI
 
-An AI content blocker for a Windows computer. It blocks porn sites and blurs
-explicit or suggestive images and videos in the browser.
+An AI content blocker for a Windows computer. It blocks listed porn sites and
+blurs flagged explicit or suggestive images and video frames in supported
+browsers. It is not universal or complete content protection.
 
 All detection runs on your own computer. No image is sent to the internet.
+
+## Verification status
+
+- **Microsoft Edge 159.0.4402.55 on Windows 11 is the only browser verified.**
+- **Chrome is NOT TESTED.**
+- **AI precision and recall are NOT MEASURED.** No accuracy claim is made.
+- **Blur on real social feeds and real video playback are NOT TESTED.**
+- No content blocker finds all adult content. This is not universal or complete
+  protection.
 
 ## Cost and licence
 
@@ -233,7 +243,10 @@ Turn the proxy off in Windows Settings when you stop `proxy.bat`.
 
 ## Limits you must know
 
-- **Chrome and Edge only.** Firefox and Safari need a port of the extension.
+- **Only Microsoft Edge 159 on Windows 11 is verified.** Chrome is NOT TESTED.
+  Firefox and Safari need a port of the extension.
+- **AI precision and recall are NOT MEASURED.** Real social-feed blur and real
+  video playback are NOT TESTED. This is not universal or complete protection.
 - **The detector must run.** If the detector is stopped, images are not
   scanned. Site blocking still works from the last saved list. The watchdog
   from `install.bat` restarts a stopped detector within about one minute.

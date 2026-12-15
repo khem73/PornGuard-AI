@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-15 09:59:29",
+  "date": "2026-12-15 10:30:49",
   "browser": "Microsoft Edge 159.0.4402.55",
   "extension_name": "PornGuard AI - Content Blocker",
-  "extension_version": "0.14.0",
+  "extension_version": "0.14.1",
   "notes": {
     "partial": "Real rule-refusal fallback: custom redirect URL 'http://[bad' is refused by Edge.",
     "rules_unavailable": "Synthetic storage state (ruleMode 'failed', ruleError 'test rule failure') for the screenshot only.",
@@ -28,7 +28,7 @@
       },
       "image": {
         "path": "V014_UI_SCREENSHOTS/popup_operational.png",
-        "bytes": 11907
+        "bytes": 12001
       }
     },
     "options_operational": {
@@ -55,7 +55,7 @@
       },
       "image": {
         "path": "V014_UI_SCREENSHOTS/options_operational.png",
-        "bytes": 80639
+        "bytes": 80996
       }
     },
     "options_operational_full": {
@@ -82,7 +82,7 @@
       },
       "image": {
         "path": "V014_UI_SCREENSHOTS/options_operational_full.png",
-        "bytes": 242949
+        "bytes": 242885
       }
     },
     "popup_focus_switch": {
@@ -132,7 +132,7 @@
       },
       "image": {
         "path": "V014_UI_SCREENSHOTS/options_focus_switch.png",
-        "bytes": 81477
+        "bytes": 81433
       }
     },
     "popup_disabled": {
@@ -181,7 +181,7 @@
       },
       "image": {
         "path": "V014_UI_SCREENSHOTS/options_disabled.png",
-        "bytes": 81183
+        "bytes": 81144
       }
     },
     "popup_partial": {
@@ -233,7 +233,7 @@
       },
       "image": {
         "path": "V014_UI_SCREENSHOTS/options_partial.png",
-        "bytes": 83948
+        "bytes": 83900
       }
     },
     "popup_rules_unavailable": {
@@ -285,7 +285,7 @@
       },
       "image": {
         "path": "V014_UI_SCREENSHOTS/options_rules_unavailable.png",
-        "bytes": 83713
+        "bytes": 83665
       }
     },
     "options_rules_unavailable_narrow": {
@@ -315,7 +315,7 @@
       },
       "image": {
         "path": "V014_UI_SCREENSHOTS/options_rules_unavailable_narrow.png",
-        "bytes": 60798
+        "bytes": 60745
       }
     },
     "blocked_desktop": {
@@ -351,7 +351,7 @@
       },
       "image": {
         "path": "V014_UI_SCREENSHOTS/blocked_mobile.png",
-        "bytes": 175738
+        "bytes": 175740
       }
     },
     "popup_ai_unavailable": {
@@ -400,7 +400,7 @@
       },
       "image": {
         "path": "V014_UI_SCREENSHOTS/options_ai_unavailable.png",
-        "bytes": 80740
+        "bytes": 80700
       }
     }
   },
@@ -760,6 +760,6 @@
       "detail": "{\"operational_rule\": null, \"operational_lock\": null, \"disabled_rule\": null, \"disabled_lock\": null}"
     }
   ],
-  "extension_id": "lonhoijibhoopfnfolgbgjeiejhpjomk",
-  "no_model_extension_id": "kdicediofhhmljfohelaiepfkedcjmmj"
+  "extension_id": "mligmcdjkegklehmegckglkhpcpokdcm",
+  "no_model_extension_id": "bopagnkdbhccmhdpboepffdjkhnpiigj"
 }

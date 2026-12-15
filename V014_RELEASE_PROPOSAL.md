@@ -1,7 +1,10 @@
 # v0.14 Release Version Proposal
 
 Date: 15 December 2026
-State: proposal only. No new ZIP was built. Existing ZIPs are untouched.
+State: approved and implemented as release `0.14.1` on 15 December 2026.
+This file is kept as the proposal record. See `V0141_PARITY_INVESTIGATION.md`
+and `V0141_RELEASE_AUDIT.md` for the implemented result. Existing ZIPs are
+preserved.
 
 ---
 

@@ -5,11 +5,33 @@ Format: version, date, then one block per file.
 
 ---
 
-## 0.14.1 (proposed, not packaged) - 15 December 2026
+## 0.14.1 - 15 December 2026
 
-Changes after the preserved 0.14.0 ZIP. They are verified in Edge 159.0.4402.55,
-but no 0.14.1 ZIP exists yet. `extension/manifest.json` still says `0.14.0` until
-the release is approved. See `V014_RELEASE_PROPOSAL.md`.
+Release after the preserved 0.14.0 ZIP. Verified in Microsoft Edge
+159.0.4402.55 on Windows 11. The model, weights and sensitivity thresholds did
+not change.
+
+**Unverified:** Chrome is NOT TESTED. AI precision and recall are NOT MEASURED.
+Blur on real social feeds and real video playback are NOT TESTED. This is not
+universal or complete content protection. See `V0141_RELEASE_AUDIT.md` and
+`V0141_PARITY_INVESTIGATION.md`.
+
+### extension/manifest.json
+- **Change:** version `0.14.0` to `0.14.1`. Permissions unchanged.
+- **Tests:** `python build.py check` reports version 0.14.1; new ZIP file list
+  and model checksum are in `V0141_RELEASE_AUDIT.md`.
+
+### Parity investigation (`suggestive-tall.jpg`, low sensitivity)
+- **Finding:** the border case comes from image preprocessing. The OpenCV
+  desktop path pads the image before resize and gives 0.7526 suggestive. The
+  production Edge path resizes then pads and gives 0.7490 safe at low. Policy
+  logic and postprocess math match exactly; Python inference on the exact Edge
+  canvas tensor matches Edge labels.
+- **Scope:** 1 verdict flip in 30 fixture/sensitivity cases. Any input within
+  about 0.02 of a threshold can flip between the two preprocessing paths.
+- **No change** to model weights, preprocessing, or thresholds.
+- **Evidence:** `tools/parity_investigate_report.json`,
+  `V0141_PARITY_INVESTIGATION.md`.
 
 ### extension/policy.js
 - **Reason:** NaN, Infinity, missing, string and out-of-range scores could be
@@ -66,6 +88,9 @@ the release is approved. See `V014_RELEASE_PROPOSAL.md`.
   `V014_TEST_REPORT.md`, `V014_RELEASE_PROPOSAL.md`.
 - Updated: `V014_CHANGE_AUDIT.md`, `CHANGELOG.md`.
 - Screenshots: `V014_UI_SCREENSHOTS/`.
+- New for 0.14.1: `V0141_PARITY_INVESTIGATION.md`,
+  `V0141_RELEASE_AUDIT.md`, `tools/parity_investigate.py`,
+  `tools/parity_investigate_report.json`.
 
 ---
 

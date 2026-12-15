@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-15 10:04:05",
+  "date": "2026-12-15 10:30:23",
   "browser": "Microsoft Edge 159.0.4402.55",
   "extension_name": "PornGuard AI - Content Blocker",
-  "extension_version": "0.14.0",
+  "extension_version": "0.14.1",
   "checks": [
     {
       "name": "an invalid redirect URL makes Edge refuse the redirect rules",
@@ -27,7 +27,7 @@
     {
       "name": "the plain block rule blocks a real navigation without a block page",
       "ok": true,
-      "detail": "{\"landed\": \"https://pornhub.com/\", \"errorText\": \"net::ERR_BLOCKED_BY_CLIENT\", \"frameId\": \"E4D0EEC497C821B37E691E6C2DF113D9\"}"
+      "detail": "{\"landed\": \"https://pornhub.com/\", \"errorText\": \"net::ERR_BLOCKED_BY_CLIENT\", \"frameId\": \"C8463FB19D8A2058152E45603EC5870A\"}"
     },
     {
       "name": "popup shows partial protection in amber with the missing block page",
@@ -50,7 +50,7 @@
       "detail": "{\"text\": \"AI ready. 501395 sites on the list. 66 rules active. 0 flagged items remembered.\", \"dot\": \"dot ok\", \"enabled\": true}"
     }
   ],
-  "extension_id": "ajimlohdonaliipmbplnnndmdmfopahd",
+  "extension_id": "ebagjlgjohbdohddodfblcofcgkpbgjg",
   "fallback_state": {
     "ruleCount": 66,
     "ruleError": "Rule with id 4 does not provide a valid URL for action.redirect.url key.",
@@ -77,7 +77,7 @@
   "blocked_navigation": {
     "landed": "https://pornhub.com/",
     "errorText": "net::ERR_BLOCKED_BY_CLIENT",
-    "frameId": "E4D0EEC497C821B37E691E6C2DF113D9"
+    "frameId": "C8463FB19D8A2058152E45603EC5870A"
   },
   "ui": {
     "popup": {

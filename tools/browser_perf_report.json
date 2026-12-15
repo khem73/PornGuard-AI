@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-15 10:01:43",
+  "date": "2026-12-15 10:31:16",
   "browser": "Microsoft Edge 159.0.4402.55",
   "os": "win32 Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
   "runs_per_version": 3,
@@ -33,11 +33,11 @@
               "queue": 1
             }
           ],
-          "cold_ms": 619.8,
-          "warm_median_ms": 157.25,
-          "warm_max_ms": 185.2,
-          "wide_ms": 110.5,
-          "tall_ms": 109.9,
+          "cold_ms": 480,
+          "warm_median_ms": 89.4,
+          "warm_max_ms": 109.8,
+          "wide_ms": 83.1,
+          "tall_ms": 88.4,
           "error": null,
           "run": 1
         },
@@ -53,11 +53,11 @@
               "queue": 1
             }
           ],
-          "cold_ms": 592.4,
-          "warm_median_ms": 133.60000000000002,
-          "warm_max_ms": 157.5,
-          "wide_ms": 112.5,
-          "tall_ms": 119.9,
+          "cold_ms": 1958.2,
+          "warm_median_ms": 294.15,
+          "warm_max_ms": 363.1,
+          "wide_ms": 298.6,
+          "tall_ms": 278.2,
           "error": null,
           "run": 2
         },
@@ -73,45 +73,45 @@
               "queue": 1
             }
           ],
-          "cold_ms": 594.4,
-          "warm_median_ms": 146.55,
-          "warm_max_ms": 155.4,
-          "wide_ms": 148,
-          "tall_ms": 140.2,
+          "cold_ms": 2675.5,
+          "warm_median_ms": 315.55,
+          "warm_max_ms": 394.8,
+          "wide_ms": 357.7,
+          "tall_ms": 328.3,
           "error": null,
           "run": 3
         }
       ],
       "summary": {
         "cold_ms": {
-          "min": 592.4,
-          "median": 594.4,
-          "max": 619.8,
-          "mean": 602.2
+          "min": 480,
+          "median": 1958.2,
+          "max": 2675.5,
+          "mean": 1704.6
         },
         "warm_median_ms": {
-          "min": 133.6,
-          "median": 146.6,
-          "max": 157.2,
-          "mean": 145.8
+          "min": 89.4,
+          "median": 294.1,
+          "max": 315.6,
+          "mean": 233.0
         },
         "warm_max_ms": {
-          "min": 155.4,
-          "median": 157.5,
-          "max": 185.2,
-          "mean": 166.0
+          "min": 109.8,
+          "median": 363.1,
+          "max": 394.8,
+          "mean": 289.2
         },
         "wide_ms": {
-          "min": 110.5,
-          "median": 112.5,
-          "max": 148,
-          "mean": 123.7
+          "min": 83.1,
+          "median": 298.6,
+          "max": 357.7,
+          "mean": 246.5
         },
         "tall_ms": {
-          "min": 109.9,
-          "median": 119.9,
-          "max": 140.2,
-          "mean": 123.3
+          "min": 88.4,
+          "median": 278.2,
+          "max": 328.3,
+          "mean": 231.6
         }
       }
     },
@@ -129,11 +129,11 @@
               "queue": 1
             }
           ],
-          "cold_ms": 585.3,
-          "warm_median_ms": 140.89999999999998,
-          "warm_max_ms": 146.9,
-          "wide_ms": 127.4,
-          "tall_ms": 133.8,
+          "cold_ms": 2049.1,
+          "warm_median_ms": 267.1,
+          "warm_max_ms": 367.4,
+          "wide_ms": 336.6,
+          "tall_ms": 254.2,
           "error": null,
           "run": 1
         },
@@ -149,11 +149,11 @@
               "queue": 1
             }
           ],
-          "cold_ms": 589.5,
-          "warm_median_ms": 135.05,
-          "warm_max_ms": 174,
-          "wide_ms": 169,
-          "tall_ms": 144,
+          "cold_ms": 2470.6,
+          "warm_median_ms": 292.45,
+          "warm_max_ms": 321.3,
+          "wide_ms": 323,
+          "tall_ms": 290.7,
           "error": null,
           "run": 2
         },
@@ -169,52 +169,52 @@
               "queue": 1
             }
           ],
-          "cold_ms": 605.2,
-          "warm_median_ms": 161.35,
-          "warm_max_ms": 178.1,
-          "wide_ms": 146.7,
-          "tall_ms": 157.1,
+          "cold_ms": 2867.2,
+          "warm_median_ms": 279.4,
+          "warm_max_ms": 514.6,
+          "wide_ms": 258.1,
+          "tall_ms": 232.4,
           "error": null,
           "run": 3
         }
       ],
       "summary": {
         "cold_ms": {
-          "min": 585.3,
-          "median": 589.5,
-          "max": 605.2,
-          "mean": 593.3
+          "min": 2049.1,
+          "median": 2470.6,
+          "max": 2867.2,
+          "mean": 2462.3
         },
         "warm_median_ms": {
-          "min": 135.1,
-          "median": 140.9,
-          "max": 161.3,
-          "mean": 145.8
+          "min": 267.1,
+          "median": 279.4,
+          "max": 292.4,
+          "mean": 279.6
         },
         "warm_max_ms": {
-          "min": 146.9,
-          "median": 174,
-          "max": 178.1,
-          "mean": 166.3
+          "min": 321.3,
+          "median": 367.4,
+          "max": 514.6,
+          "mean": 401.1
         },
         "wide_ms": {
-          "min": 127.4,
-          "median": 146.7,
-          "max": 169,
-          "mean": 147.7
+          "min": 258.1,
+          "median": 323,
+          "max": 336.6,
+          "mean": 305.9
         },
         "tall_ms": {
-          "min": 133.8,
-          "median": 144,
-          "max": 157.1,
-          "mean": 145.0
+          "min": 232.4,
+          "median": 254.2,
+          "max": 290.7,
+          "mean": 259.1
         }
       }
     }
   },
   "extension_versions": {
     "v0.13.0": "0.13.0",
-    "current": "0.14.0"
+    "current": "0.14.1"
   },
   "all_runs_ok": true
 }

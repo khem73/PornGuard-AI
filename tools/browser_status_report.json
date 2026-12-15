@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-15 10:03:19",
+  "date": "2026-12-15 10:28:55",
   "browser": "Microsoft Edge 159.0.4402.55",
   "extension_name": "PornGuard AI - Content Blocker",
-  "extension_version": "0.14.0",
+  "extension_version": "0.14.1",
   "states": {
     "enabled_operational": {
       "popup": {
@@ -96,8 +96,8 @@
       }
     }
   },
-  "extension_id": "fijlmmjmdnaddbmcjcoobncipmhclocc",
-  "no_model_extension_id": "nebpfmfkephgipgaienlbplnldcjjmcf",
+  "extension_id": "cbgpefhdoccpokgpnidjfncoinpanplo",
+  "no_model_extension_id": "nfaolbidkejepneicomacpingbioheog",
   "checks": [
     {
       "name": "operational popup is green and says AI ready",
