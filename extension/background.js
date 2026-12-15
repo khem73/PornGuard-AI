@@ -10,7 +10,7 @@
 //   5. Read the remote block list every 12 hours, so a new adult site is
 //      blocked without a new release.
 
-import { SENSITIVITY } from "./engine.js";
+import { verdictFromScores } from "./policy.js";
 import { getSettings } from "./settings.js";
 import { buildRules, categoryList, cleanRemoteDomains, KEYWORDS } from "./rules.js";
 
@@ -236,16 +236,6 @@ function applyRulesSoon() {
 
 // ----------------------------------------------------------- media memory
 
-// The rules need only the scores. The verdict is worked out again, so a change
-// of sensitivity gives the right answer without a new scan.
-function verdictFromScores(entry, sensitivity) {
-  const [explicitThreshold, suggestiveThreshold] =
-    SENSITIVITY[sensitivity] || SENSITIVITY.medium;
-  if (entry.explicit_score >= explicitThreshold) return "explicit";
-  if (entry.suggestive_score >= suggestiveThreshold) return "suggestive";
-  return "safe";
-}
-
 async function loadMemory() {
   if (!memoryLoading) {
     memoryLoading = (async () => {
@@ -292,19 +282,18 @@ function remember(url, result) {
   scheduleSave();
 }
 
-function memoryVerdict(url, entry, sensitivity) {
-  const verdict = verdictFromScores(entry, sensitivity);
-  const score =
-    verdict === "explicit"
-      ? entry.explicit_score
-      : verdict === "suggestive"
-        ? entry.suggestive_score
-        : Math.max(entry.explicit_score, entry.suggestive_score);
+// The rules need only the scores. The verdict is worked out again, so a change
+// of sensitivity gives the right answer without a new scan. The decision is
+// the same code as a fresh scan (policy.js).
+function memoryVerdict(entry, sensitivity) {
+  const explicit = Number(entry.explicit_score) || 0;
+  const suggestive = Number(entry.suggestive_score) || 0;
+  const { verdict, score } = verdictFromScores(explicit, suggestive, sensitivity);
   return {
     verdict,
-    score: Math.round(score * 10000) / 10000,
-    explicit_score: entry.explicit_score,
-    suggestive_score: entry.suggestive_score,
+    score,
+    explicit_score: explicit,
+    suggestive_score: suggestive,
     sensitivity,
     reasons: [],
     memory: true,
@@ -380,7 +369,7 @@ async function classifyUrl(url) {
 
   await loadMemory();
   const known = memory.get(url);
-  if (known) return memoryVerdict(url, known, settings.sensitivity);
+  if (known) return memoryVerdict(known, settings.sensitivity);
 
   let blob;
   try {
@@ -436,7 +425,6 @@ async function classifyDataUrl(dataUrl) {
 async function rememberMedia(url, result) {
   await loadMemory();
   remember(url, result);
-  scheduleSave();
   return { ok: true, remembered: memory.size };
 }
 
@@ -465,7 +453,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         const out = {};
         for (const url of msg.urls || []) {
           const entry = memory.get(url);
-          if (entry) out[url] = memoryVerdict(url, entry, sensitivity);
+          if (entry) out[url] = memoryVerdict(entry, sensitivity);
         }
         sendResponse({ verdicts: out });
       })

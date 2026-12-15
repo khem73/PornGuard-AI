@@ -1,6 +1,9 @@
 // PornGuard AI engine: the image maths that must match detector.py.
 // No browser API in this file, so tools/parity_test.py can run it under Bun
 // and compare it with the Python detector on the same model output.
+// The thresholds and the verdict live in policy.js.
+
+import { scoreVerdict } from "./policy.js";
 
 export const INPUT = 320;
 
@@ -25,28 +28,6 @@ export const LABELS = [
   "FEMALE_BREAST_COVERED",
   "BUTTOCKS_COVERED",
 ];
-
-export const EXPLICIT_CLASSES = new Set([
-  "FEMALE_GENITALIA_EXPOSED",
-  "MALE_GENITALIA_EXPOSED",
-  "ANUS_EXPOSED",
-  "FEMALE_BREAST_EXPOSED",
-  "BUTTOCKS_EXPOSED",
-]);
-
-export const SUGGESTIVE_CLASSES = new Set([
-  "FEMALE_GENITALIA_COVERED",
-  "FEMALE_BREAST_COVERED",
-  "BUTTOCKS_COVERED",
-  "BELLY_EXPOSED",
-]);
-
-// Sensitivity -> [explicit threshold, suggestive threshold].
-export const SENSITIVITY = {
-  low: [0.45, 0.75],
-  medium: [0.3, 0.6],
-  high: [0.18, 0.45],
-};
 
 export const SCORE_THRESHOLD = 0.2; // keep a row above this
 export const NMS_SCORE = 0.25;
@@ -144,59 +125,6 @@ export function postprocess(data, dims, meta) {
     // Python uses int(), which cuts the fraction off. All values are >= 0.
     box: boxes[i].map((v) => Math.trunc(v)),
   }));
-}
-
-// Same rules as detector.Detector._score.
-export function scoreVerdict(labels, sensitivity = "medium") {
-  const [explicitThreshold, suggestiveThreshold] = SENSITIVITY[sensitivity] || SENSITIVITY.medium;
-
-  const best = new Map();
-  for (const item of labels) {
-    if (!EXPLICIT_CLASSES.has(item.class) && !SUGGESTIVE_CLASSES.has(item.class)) continue;
-    best.set(item.class, Math.max(best.get(item.class) || 0, item.score));
-  }
-
-  let explicitScore = 0;
-  for (const name of EXPLICIT_CLASSES) {
-    explicitScore = Math.max(explicitScore, best.get(name) || 0);
-  }
-
-  const coveredBreast = best.get("FEMALE_BREAST_COVERED") || 0;
-  const coveredGenitalia = best.get("FEMALE_GENITALIA_COVERED") || 0;
-  const belly = best.get("BELLY_EXPOSED") || 0;
-  let suggestiveScore = Math.max(
-    Math.min(coveredBreast, coveredGenitalia) * 1.2,
-    coveredBreast * 0.85,
-    belly * 0.9
-  );
-  suggestiveScore = round4(Math.min(suggestiveScore, 1));
-
-  let verdict;
-  let score;
-  if (explicitScore >= explicitThreshold) {
-    verdict = "explicit";
-    score = explicitScore;
-  } else if (suggestiveScore >= suggestiveThreshold) {
-    verdict = "suggestive";
-    score = suggestiveScore;
-  } else {
-    verdict = "safe";
-    score = Math.max(explicitScore, suggestiveScore);
-  }
-
-  const reasons = [...best.entries()]
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 4)
-    .map(([name, value]) => `${name}=${value.toFixed(2)}`);
-
-  return {
-    verdict,
-    score: round4(score),
-    explicit_score: round4(explicitScore),
-    suggestive_score: suggestiveScore,
-    sensitivity,
-    reasons,
-  };
 }
 
 // One entry point for a finished tensor. offscreen.js adds decode and timing.

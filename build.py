@@ -1,0 +1,306 @@
+"""Build the PornGuard AI extension.
+
+No Node.js is needed. Everything is downloaded or copied into extension/.
+
+Commands (run from the guardian folder):
+    python build.py deps    download ONNX Runtime Web and copy the model
+    python build.py check   verify the package before you upload it
+    python build.py zip     make dist/guardian-<version>.zip for the stores
+    python build.py all     deps, check and zip
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shutil
+import sys
+import urllib.request
+import zipfile
+
+BASE = os.path.dirname(os.path.abspath(__file__))
+EXT = os.path.join(BASE, "extension")
+VENDOR = os.path.join(EXT, "vendor", "ort")
+MODELS = os.path.join(EXT, "models")
+DIST = os.path.join(BASE, "dist")
+
+# Pinned on purpose: the store build must not change behind our back.
+ORT_VERSION = "1.31.1"
+ORT_BASE = f"https://cdn.jsdelivr.net/npm/onnxruntime-web@{ORT_VERSION}/dist/"
+# The wasm-only build has no WebGPU code and no `new Function`, so it passes
+# the Manifest V3 content security policy.
+ORT_FILES = [
+    "ort.wasm.min.mjs",           # library (about 54 KB)
+    "ort-wasm-simd-threaded.mjs",  # loader glue (about 25 KB)
+    "ort-wasm-simd-threaded.wasm",  # engine (about 15 MB)
+]
+
+BLOCKLIST_SRC = os.path.join(BASE, "blocklist.txt")  # packaged as blocklist.txt
+MODEL_NAME = "nudenet-320n.onnx"
+MODEL_URL = (
+    "https://github.com/notAI-tech/NudeNet/releases/download/v3.4-weights/320n.onnx"
+)
+
+REQUIRED_IN_PACKAGE = [
+    "manifest.json",
+    "background.js",
+    "content.js",
+    "content.css",
+    "popup.html",
+    "popup.js",
+    "options.html",
+    "options.js",
+    "blocked.html",
+    "blocked.js",
+    "onboarding.html",
+    "onboarding.js",
+    "settings.js",
+    "rules.js",
+    "categories.json",
+    "blocklist.txt",
+    "blocklist-meta.json",
+    "rules/adult.json",
+    # The AI engine. It is not optional: without it the extension cannot see
+    # a picture, so the zip step refuses to run.
+    "offscreen.html",
+    "offscreen.js",
+    "engine.js",
+    "policy.js",
+    "icons/icon16.png",
+    "icons/icon32.png",
+    "icons/icon48.png",
+    "icons/icon128.png",
+    f"models/{MODEL_NAME}",
+] + [f"vendor/ort/{name}" for name in ORT_FILES]
+
+
+def download(url: str, path: str) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    if os.path.exists(path) and os.path.getsize(path) > 1024:
+        print(f"  keep   {os.path.relpath(path, BASE)} ({human(os.path.getsize(path))})")
+        return
+    print(f"  fetch  {url}")
+    tmp = path + ".part"
+    with urllib.request.urlopen(url, timeout=120) as resp, open(tmp, "wb") as fh:
+        shutil.copyfileobj(resp, fh)
+    os.replace(tmp, path)
+    print(f"  wrote  {os.path.relpath(path, BASE)} ({human(os.path.getsize(path))})")
+
+
+def find_local_model() -> str | None:
+    """Look for the model that the Python package already downloaded."""
+    candidates = []
+    try:
+        import nudenet  # noqa: F401  (only to find the package folder)
+
+        candidates.append(os.path.join(os.path.dirname(nudenet.__file__), "320n.onnx"))
+    except Exception:
+        pass
+    candidates.append(os.path.join(os.path.expanduser("~"), ".nudenet", "320n.onnx"))
+    for path in candidates:
+        if os.path.exists(path) and os.path.getsize(path) > 1024:
+            return path
+    return None
+
+
+def cmd_deps(_: argparse.Namespace) -> int:
+    print(f"ONNX Runtime Web {ORT_VERSION}")
+    for name in ORT_FILES:
+        download(ORT_BASE + name, os.path.join(VENDOR, name))
+
+    target = os.path.join(MODELS, MODEL_NAME)
+    local = find_local_model()
+    if local and not os.path.exists(target):
+        os.makedirs(MODELS, exist_ok=True)
+        shutil.copyfile(local, target)
+        print(f"  copy   {local}")
+        print(f"  wrote  {os.path.relpath(target, BASE)} ({human(os.path.getsize(target))})")
+    else:
+        download(MODEL_URL, target)
+
+    target_list = os.path.join(EXT, "blocklist.txt")
+    shutil.copyfile(BLOCKLIST_SRC, target_list)
+    print(f"  copy   blocklist.txt ({count_domains(target_list)} domains)")
+
+    print(f"\ntotal extension size: {human(folder_size(EXT))}")
+    return 0
+
+
+def cmd_check(_: argparse.Namespace) -> int:
+    problems = []
+
+    manifest_path = os.path.join(EXT, "manifest.json")
+    try:
+        with open(manifest_path, encoding="utf-8") as fh:
+            manifest = json.load(fh)
+    except Exception as exc:  # noqa: BLE001
+        print(f"FAIL manifest.json is not valid JSON: {exc}")
+        return 1
+
+    for name in missing_required():
+        problems.append(f"missing file: {name}")
+
+    csp = manifest.get("content_security_policy", {}).get("extension_pages", "")
+    if "wasm-unsafe-eval" not in csp:
+        problems.append("manifest: content_security_policy has no 'wasm-unsafe-eval'")
+    if "unsafe-eval" in csp.replace("wasm-unsafe-eval", ""):
+        problems.append("manifest: content_security_policy uses 'unsafe-eval' (rejected by stores)")
+    if not manifest.get("icons"):
+        problems.append("manifest: no icons")
+    if not manifest.get("minimum_chrome_version"):
+        problems.append("manifest: no minimum_chrome_version")
+    if "offscreen" not in manifest.get("permissions", []):
+        problems.append("manifest: 'offscreen' permission is missing (needed for the AI)")
+
+    description = manifest.get("description", "")
+    if len(description) > 132:
+        problems.append(f"manifest: description is {len(description)} characters (max 132)")
+
+    # Store rule: all code ships inside the package. No eval, no remote script.
+    for name in (
+        "background.js", "content.js", "popup.js", "options.js", "blocked.js",
+        "offscreen.js", "engine.js", "policy.js", "settings.js", "rules.js", "onboarding.js",
+    ):
+        path = os.path.join(EXT, name)
+        if not os.path.exists(path):
+            continue
+        text = open(path, encoding="utf-8").read()
+        for bad in ("eval(", "new Function(", "document.write("):
+            if bad in text:
+                problems.append(f"{name}: contains {bad} (store policy risk)")
+        if "http://" in text or "https://" in text:
+            print(f"  note   {name} has a URL; check that it is data, not code")
+
+    options_page = manifest.get("options_ui", {}).get("page")
+    if options_page != "options.html":
+        problems.append("manifest: options_ui.page must be options.html")
+    try:
+        with open(os.path.join(EXT, "categories.json"), encoding="utf-8") as fh:
+            cats = json.load(fh)
+        if len(cats) < 4:
+            problems.append(f"categories.json has {len(cats)} groups (need 4)")
+    except Exception as exc:  # noqa: BLE001
+        problems.append(f"categories.json is not valid JSON: {exc}")
+
+    domains = count_domains(os.path.join(EXT, "blocklist.txt"))
+    if domains < 50:
+        problems.append(f"blocklist.txt has {domains} domains (run: python build.py deps)")
+    try:
+        with open(os.path.join(EXT, "blocklist-meta.json"), encoding="utf-8") as fh:
+            big = json.load(fh)
+        if big.get("count", 0) < 1000:
+            problems.append("blocklist-meta.json has too few domains (run: python tools/make_big_list.py)")
+        else:
+            print(f"blocked sites: {domains} curated + {big['count']} in the big ruleset ({big['rules']} rules)")
+    except Exception as exc:  # noqa: BLE001
+        problems.append(f"blocklist-meta.json is missing or not valid JSON: {exc}")
+
+    if not manifest.get("declarative_net_request", {}).get("rule_resources"):
+        problems.append("manifest.json has no declarative_net_request rule_resources")
+
+    size = folder_size(EXT)
+    print(f"package size: {human(size)}")
+    if size > 900 * 1024 * 1024:
+        problems.append("package is over 900 MB")
+    if os.path.exists(os.path.join(MODELS, MODEL_NAME)):
+        print(f"model size:   {human(os.path.getsize(os.path.join(MODELS, MODEL_NAME)))}")
+    print(f"version:      {manifest.get('version')}")
+
+    if problems:
+        print("\nFAIL")
+        for item in problems:
+            print(f"  - {item}")
+        return 1
+    print("\nOK: the package looks ready to zip")
+    return 0
+
+
+def missing_required() -> list[str]:
+    return [name for name in REQUIRED_IN_PACKAGE if not os.path.exists(os.path.join(EXT, name))]
+
+
+def cmd_zip(_: argparse.Namespace) -> int:
+    missing = missing_required()
+    if missing:
+        print("FAIL cannot zip: the package is not complete")
+        for name in missing:
+            print(f"  - missing {name}")
+        if any(n.startswith(("offscreen", "engine")) for n in missing):
+            print("  the AI engine is missing, so the zip would have no detector")
+        return 1
+
+    with open(os.path.join(EXT, "manifest.json"), encoding="utf-8") as fh:
+        version = json.load(fh)["version"]
+    os.makedirs(DIST, exist_ok=True)
+    out = os.path.join(DIST, f"pornguard-ai-{version}.zip")
+
+    count = 0
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+        for root, dirs, files in os.walk(EXT):
+            dirs[:] = sorted(d for d in dirs if d not in {"__pycache__", "node_modules"})
+            for name in sorted(files):
+                if name.endswith((".map", ".part")) or name.startswith("."):
+                    continue
+                full = os.path.join(root, name)
+                zf.write(full, os.path.relpath(full, EXT).replace(os.sep, "/"))
+                count += 1
+
+    print(f"wrote {os.path.relpath(out, BASE)}: {count} files, {human(os.path.getsize(out))}")
+    return 0
+
+
+def count_domains(path: str) -> int:
+    if not os.path.exists(path):
+        return 0
+    with open(path, encoding="utf-8") as fh:
+        return sum(
+            1
+            for line in fh
+            if line.strip() and not line.strip().startswith("#") and "." in line
+        )
+
+
+def human(size: int) -> str:
+    for unit in ("B", "KB", "MB", "GB"):
+        if size < 1024 or unit == "GB":
+            return f"{size:.1f} {unit}" if unit != "B" else f"{size} B"
+        size /= 1024
+    return f"{size:.1f} GB"
+
+
+def folder_size(path: str) -> int:
+    total = 0
+    for root, _, files in os.walk(path):
+        for name in files:
+            try:
+                total += os.path.getsize(os.path.join(root, name))
+            except OSError:
+                pass
+    return total
+
+
+def cmd_all(args: argparse.Namespace) -> int:
+    for step in (cmd_deps, cmd_check, cmd_zip):
+        code = step(args)
+        if code:
+            return code
+    return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="PornGuard AI extension build")
+    sub = parser.add_subparsers(dest="command", required=True)
+    for name, fn in (
+        ("deps", cmd_deps),
+        ("check", cmd_check),
+        ("zip", cmd_zip),
+        ("all", cmd_all),
+    ):
+        sub.add_parser(name).set_defaults(func=fn)
+    args = parser.parse_args()
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
