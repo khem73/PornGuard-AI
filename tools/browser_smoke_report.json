@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-15 08:35:21",
+  "date": "2026-12-15 09:41:05",
   "browser": "Microsoft Edge 159.0.4402.55",
   "extension_version": "0.14.0",
   "checks": [
@@ -74,8 +74,8 @@
   ],
   "os": "win32 Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
   "extension_name": "PornGuard AI - Content Blocker",
-  "extension_id": "fldcejgmdpagifhiemegledjapgccpnm",
-  "worker_start_s": 10.55,
+  "extension_id": "ikkcmhoaikklefhmchkdddiinacdijbo",
+  "worker_start_s": 1.71,
   "worker_state": {
     "version": "0.14.0",
     "ruleMode": "redirect",
@@ -139,7 +139,7 @@
   },
   "redirect": {
     "from": "https://0-0.asia/",
-    "landed": "chrome-extension://fldcejgmdpagifhiemegledjapgccpnm/blocked.html",
+    "landed": "chrome-extension://ikkcmhoaikklefhmchkdddiinacdijbo/blocked.html",
     "ok": true
   },
   "control_navigation": {
@@ -179,7 +179,7 @@
       "sensitivity": "medium",
       "reasons": [],
       "labels": [],
-      "ms": 899.3
+      "ms": 183.5
     }
   },
   "selftest": {
@@ -188,28 +188,28 @@
         "name": "cold run returns a verdict",
         "ok": true,
         "verdict": "safe",
-        "ms": 1030.2,
+        "ms": 334,
         "labels": 0
       },
       {
         "name": "ten warm runs",
         "ok": true,
-        "first": 318.2,
-        "median": 298,
-        "max": 335.5,
-        "min": 274.5
+        "first": 149.9,
+        "median": 153.6,
+        "max": 171.7,
+        "min": 122.9
       },
       {
         "name": "wide picture returns a verdict",
         "ok": true,
         "verdict": "safe",
-        "ms": 328
+        "ms": 83.1
       },
       {
         "name": "tall picture returns a verdict",
         "ok": true,
         "verdict": "safe",
-        "ms": 293.8
+        "ms": 113.7
       },
       {
         "name": "junk bytes do not give a safe answer",
@@ -227,7 +227,7 @@
           "suggestive_score": 0,
           "sensitivity": "medium",
           "reasons": [],
-          "ms": 290.6
+          "ms": 144.8
         }
       },
       {
@@ -241,10 +241,10 @@
     ],
     "ok": true,
     "timings": {
-      "cold_ms": 1030.2,
-      "warm_median_ms": 298,
-      "warm_max_ms": 335.5,
-      "wide_ms": 328,
+      "cold_ms": 334,
+      "warm_median_ms": 153.6,
+      "warm_max_ms": 171.7,
+      "wide_ms": 83.1,
       "model_and_inference": "cold_ms is model load + decode + resize + inference"
     },
     "done": true

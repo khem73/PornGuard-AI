@@ -1,0 +1,123 @@
+{
+  "date": "2026-12-15 09:40:30",
+  "browser": "Microsoft Edge 159.0.4402.55",
+  "extension_name": "PornGuard AI - Content Blocker",
+  "extension_version": "0.14.0",
+  "checks": [
+    {
+      "name": "fresh install loads redirect rules",
+      "ok": true,
+      "detail": "{\"ruleCount\": 66, \"ruleError\": \"\", \"ruleMode\": \"redirect\"}"
+    },
+    {
+      "name": "fresh install enables the adult ruleset and safe search rule",
+      "ok": true,
+      "detail": "{\"rulesets\": [\"adult\"], \"searchMatches\": 1, \"controlMatches\": 0}"
+    },
+    {
+      "name": "fresh install popup is operational",
+      "ok": true,
+      "detail": "{\"text\": \"AI ready. 501395 sites on the list. 66 rules active. 0 flagged items remembered.\", \"dot\": \"dot ok\", \"enabled\": true}"
+    },
+    {
+      "name": "closed offscreen page reports not ready and not unavailable",
+      "ok": true,
+      "detail": "{\"ready\": false, \"loading\": false, \"unavailable\": null, \"queue\": 0, \"remembered\": 0}"
+    },
+    {
+      "name": "popup reopens the AI after the offscreen page closes",
+      "ok": true,
+      "detail": "{\"text\": \"AI ready. 501395 sites on the list. 66 rules active. 0 flagged items remembered.\", \"dot\": \"dot ok\", \"enabled\": true}"
+    },
+    {
+      "name": "browser restart restores rules and ruleset",
+      "ok": true,
+      "detail": "{\"state\": {\"ruleCount\": 66, \"ruleError\": \"\", \"ruleMode\": \"redirect\"}, \"dnr\": {\"rulesets\": [\"adult\"], \"searchMatches\": 1, \"controlMatches\": 0}}"
+    },
+    {
+      "name": "browser restart keeps saved settings",
+      "ok": true,
+      "detail": "{\"customMessage\": \"restart check\", \"sensitivity\": \"high\"}"
+    },
+    {
+      "name": "browser restart keeps valid memory and drops corrupted memory",
+      "ok": true,
+      "detail": "{\"https://example.test/lifecycle-valid.jpg\": {\"verdict\": \"explicit\", \"score\": 0.91, \"explicit_score\": 0.91, \"suggestive_score\": 0.12, \"sensitivity\": \"medium\", \"reasons\": [], \"memory\": true}}"
+    },
+    {
+      "name": "browser restart counts only the valid remembered record",
+      "ok": true,
+      "detail": "{\"ready\": false, \"loading\": false, \"unavailable\": null, \"queue\": 0, \"remembered\": 1}"
+    },
+    {
+      "name": "browser restart removes the corrupted record from disk",
+      "ok": true,
+      "detail": "[\"https://example.test/lifecycle-valid.jpg\"]"
+    },
+    {
+      "name": "popup recovers the AI after a browser restart",
+      "ok": true,
+      "detail": "{\"text\": \"AI ready. 501395 sites on the list. 66 rules active. 1 flagged items remembered.\", \"dot\": \"dot ok\", \"enabled\": true}"
+    },
+    {
+      "name": "extension reload restores rules",
+      "ok": true,
+      "detail": "{\"state\": {\"ruleCount\": 66, \"ruleError\": \"\", \"ruleMode\": \"redirect\"}, \"dnr\": {\"rulesets\": [\"adult\"], \"searchMatches\": 1, \"controlMatches\": 0}}"
+    },
+    {
+      "name": "extension reload restores the AI",
+      "ok": true,
+      "detail": "{\"text\": \"AI ready. 501395 sites on the list. 66 rules active. 1 flagged items remembered.\", \"dot\": \"dot ok\", \"enabled\": true}"
+    },
+    {
+      "name": "extension reload keeps valid memory",
+      "ok": true,
+      "detail": "{\"ready\": true, \"loading\": false, \"unavailable\": null, \"queue\": 0, \"labels\": 18, \"threads\": 1, \"remembered\": 1}"
+    },
+    {
+      "name": "helper can disable the extension",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "disabled extension has no active targets",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "re-enabled extension restores rules",
+      "ok": true,
+      "detail": "{\"state\": {\"ruleCount\": 66, \"ruleError\": \"\", \"ruleMode\": \"redirect\"}, \"dnr\": {\"rulesets\": [\"adult\"], \"searchMatches\": 1, \"controlMatches\": 0}}"
+    },
+    {
+      "name": "re-enabled extension restores the AI",
+      "ok": true,
+      "detail": "{\"text\": \"AI ready. 501395 sites on the list. 66 rules active. 1 flagged items remembered.\", \"dot\": \"dot ok\", \"enabled\": true}"
+    },
+    {
+      "name": "missing model still blocks with site rules",
+      "ok": true,
+      "detail": "{\"rulesets\": [\"adult\"], \"searchMatches\": 1, \"controlMatches\": 0}"
+    },
+    {
+      "name": "missing model popup is red and says site blocking still works",
+      "ok": true,
+      "detail": "{\"text\": \"The AI cannot run here. Site blocking still works.\", \"dot\": \"dot bad\", \"enabled\": true}"
+    },
+    {
+      "name": "restored model and reload make the popup operational",
+      "ok": true,
+      "detail": "{\"text\": \"AI ready. 501395 sites on the list. 66 rules active. 0 flagged items remembered.\", \"dot\": \"dot ok\", \"enabled\": true}"
+    },
+    {
+      "name": "restored model classifies a synthetic picture",
+      "ok": true,
+      "detail": "{\"verdict\": \"safe\", \"score\": 0, \"explicit_score\": 0, \"suggestive_score\": 0, \"sensitivity\": \"medium\", \"reasons\": [], \"ms\": 188.8}"
+    }
+  ],
+  "helper_id": "kilhagjkllfljejkgcoonecodgmcfphp",
+  "summary": {
+    "passed": 22,
+    "failed": 0
+  }
+}

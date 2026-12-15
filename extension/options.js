@@ -10,6 +10,7 @@ import {
   lockMinutesLeft,
   cleanDomain,
   CONFIRM_SENTENCE,
+  protectionState,
 } from "./settings.js";
 
 const $ = (id) => document.getElementById(id);
@@ -94,6 +95,7 @@ function bindSwitch(id, key, isProtected = true) {
     }
     settings = await saveSettings({ [key]: wanted });
     render();
+    showEngine();
   });
 }
 
@@ -226,6 +228,7 @@ document.querySelectorAll("[data-category]").forEach((input) => {
     }
     settings = await saveSettings({ categories: { ...settings.categories, [name]: on } });
     render();
+    showEngine();
   });
 });
 
@@ -305,30 +308,32 @@ function applyNetworkSoon() {
 // ---------------------------------------------------------------- engine
 
 async function showEngine() {
-  let status = null;
+  const current = await getSettings();
+  let engine = null;
   try {
-    status = await chrome.runtime.sendMessage({ type: "engineStatus" });
+    engine = await chrome.runtime.sendMessage({ type: "engineStatus" });
   } catch (err) {
-    status = null;
+    engine = null;
   }
-  if (!status) {
-    $("dot").className = "dot bad";
-    $("stateText").textContent = "PornGuard AI is not running. Reload the extension.";
-    return true;
+  let rule = { ruleMode: "off", ruleError: "" };
+  try {
+    rule = await chrome.storage.local.get({ ruleMode: "off", ruleError: "" });
+  } catch (err) {
+    rule = { ruleMode: "off", ruleError: "" };
   }
-  if (status.unavailable) {
-    $("dot").className = "dot bad";
-    $("stateText").textContent = "The AI cannot start here. Site blocking still works.";
-    return true;
+  const status = protectionState({
+    enabled: current.enabled,
+    engine,
+    ruleMode: rule.ruleMode,
+    ruleError: rule.ruleError,
+  });
+  $("dot").className = `dot ${status.tone}`.trim();
+  if (status.state === "operational") {
+    $("stateText").textContent = `AI ready · ${engine.remembered || 0} flagged items remembered`;
+  } else {
+    $("stateText").textContent = status.text;
   }
-  if (status.ready) {
-    $("dot").className = "dot ok";
-    $("stateText").textContent = `AI ready · ${status.remembered || 0} flagged items remembered`;
-    return true;
-  }
-  $("dot").className = "dot";
-  $("stateText").textContent = "AI starting. The first check takes a few seconds.";
-  return false;
+  return status.done;
 }
 
 async function warmEngine() {
@@ -388,6 +393,7 @@ $("ruleRetry").addEventListener("click", async () => {
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== "local") return;
   if (changes.ruleMode || changes.ruleError) showRules();
+  if (changes.settings) showEngine();
 });
 
 // ------------------------------------------------------------- incognito

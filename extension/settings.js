@@ -78,3 +78,114 @@ export function hostAllowed(host, allowList) {
   const name = String(host || "").toLowerCase();
   return (allowList || []).some((d) => name === d || name.endsWith("." + d));
 }
+
+// One place that decides whether protection is fully on, off, or only partly
+// working. `engine` is the answer to engineStatus (or null), and `ruleMode` is
+// the value saved by the background worker: redirect, block, off or failed.
+export function protectionState({ enabled, engine, ruleMode = "off", ruleError = "" } = {}) {
+  if (!enabled) {
+    return {
+      state: "disabled",
+      tone: "",
+      done: true,
+      text: "Protection is off. No sites are blocked and pictures are not checked.",
+    };
+  }
+  if (!engine) {
+    return {
+      state: "error",
+      tone: "bad",
+      done: true,
+      text: "PornGuard AI is not running. Reload the extension.",
+    };
+  }
+
+  const ready = Boolean(engine.ready);
+  const unavailable = Boolean(engine.unavailable);
+  const rulesWorking = ruleMode === "redirect" || ruleMode === "block";
+  const rulesFull = ruleMode === "redirect" && !ruleError;
+
+  if (!rulesWorking) {
+    if (ready) {
+      return {
+        state: "rules_unavailable",
+        tone: "bad",
+        done: true,
+        text: "Site blocking is off. The AI still checks pictures.",
+      };
+    }
+    if (unavailable) {
+      return {
+        state: "rules_unavailable",
+        tone: "bad",
+        done: true,
+        text: "Protection is not working. Site blocking is off and the AI cannot run.",
+      };
+    }
+    return {
+      state: "rules_unavailable",
+      tone: "bad",
+      done: false,
+      text: "Site blocking is off. The AI is starting.",
+    };
+  }
+
+  if (unavailable) {
+    if (ruleMode === "redirect" && !ruleError) {
+      return {
+        state: "ai_unavailable",
+        tone: "bad",
+        done: true,
+        text: "The AI cannot run here. Site blocking still works.",
+      };
+    }
+    return {
+      state: "partial",
+      tone: "warn",
+      done: true,
+      text:
+        ruleMode === "block"
+          ? "Protection is partial. The AI cannot run and the block page is off."
+          : "Protection is partial. The AI cannot run and some site rules are limited.",
+    };
+  }
+
+  if (ready && rulesFull) {
+    return {
+      state: "operational",
+      tone: "ok",
+      done: true,
+      text: "Protection is active.",
+    };
+  }
+
+  if (!rulesFull) {
+    if (ready) {
+      return {
+        state: "partial",
+        tone: "warn",
+        done: true,
+        text:
+          ruleMode === "block"
+            ? "The AI is ready. Sites are blocked, but the block page cannot show."
+            : "The AI is ready. Some site rules did not load.",
+      };
+    }
+    return {
+      state: "partial",
+      tone: "warn",
+      done: false,
+      text:
+        ruleMode === "block"
+          ? "Sites are blocked without the block page. The AI is starting."
+          : "Some site rules did not load. The AI is starting.",
+    };
+  }
+
+  return {
+    state: "starting",
+    tone: "",
+    done: false,
+    text: "AI starting. The first check takes a few seconds.",
+  };
+}

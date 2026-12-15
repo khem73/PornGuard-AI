@@ -1,6 +1,6 @@
 // PornGuard AI popup: a small panel. All settings live in the options page.
 
-import { getSettings, saveSettings, isLocked, lockMinutesLeft } from "./settings.js";
+import { getSettings, saveSettings, isLocked, lockMinutesLeft, protectionState } from "./settings.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -18,28 +18,34 @@ function setStatus(kind, text) {
 }
 
 async function showEngine() {
-  const status = await ask({ type: "engineStatus" });
-  const { blocklistSize, ruleCount } = await chrome.storage.local.get([
+  const settings = await getSettings();
+  const engine = await ask({ type: "engineStatus" });
+  const {
+    blocklistSize,
+    ruleCount,
+    ruleMode = "off",
+    ruleError = "",
+  } = await chrome.storage.local.get([
     "blocklistSize",
     "ruleCount",
+    "ruleMode",
+    "ruleError",
   ]);
+  const status = protectionState({
+    enabled: settings.enabled,
+    engine,
+    ruleMode,
+    ruleError,
+  });
 
-  if (!status) {
-    setStatus("bad", "PornGuard AI is not running. Reload the extension.");
-    return true;
-  }
-  if (status.unavailable) {
-    setStatus("bad", "This browser cannot run the AI. Site blocking still works.");
-    return true;
-  }
-  if (status.ready) {
+  if (status.state === "operational") {
     const sites = blocklistSize ? `${blocklistSize} sites on the list. ` : "";
     const rules = ruleCount ? `${ruleCount} rules active. ` : "";
-    setStatus("ok", `AI ready. ${sites}${rules}${status.remembered || 0} flagged items remembered.`);
-    return true;
+    setStatus(status.tone, `AI ready. ${sites}${rules}${engine.remembered || 0} flagged items remembered.`);
+    return status.done;
   }
-  setStatus("", "AI starting. The first check takes a few seconds.");
-  return false;
+  setStatus(status.tone, status.text);
+  return status.done;
 }
 
 async function showStats() {
@@ -65,7 +71,7 @@ async function warmEngine() {
 }
 
 async function init() {
-  const settings = await getSettings();
+  let settings = await getSettings();
   $("enabled").checked = settings.enabled;
   if (isLocked(settings)) {
     $("enabled").disabled = true;
@@ -85,7 +91,9 @@ async function init() {
         return;
       }
     }
-    await saveSettings({ enabled: on });
+    settings = await saveSettings({ enabled: on });
+    if (on) await warmEngine();
+    else await showEngine();
   });
 
   $("settings").addEventListener("click", () => {

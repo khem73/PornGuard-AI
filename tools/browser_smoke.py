@@ -602,7 +602,7 @@ def main() -> int:
     for name, ok in checks:
         print(f"  {'ok  ' if ok else 'FAIL'} {name}")
 
-    with open(REPORT, "w", encoding="utf-8") as fh:
+    with open(REPORT, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(report, fh, indent=2)
         fh.write("\n")
     print(f"\nreport: {os.path.relpath(REPORT, BASE)}")
