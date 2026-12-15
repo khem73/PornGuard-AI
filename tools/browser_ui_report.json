@@ -1,0 +1,765 @@
+{
+  "date": "2026-12-15 09:59:29",
+  "browser": "Microsoft Edge 159.0.4402.55",
+  "extension_name": "PornGuard AI - Content Blocker",
+  "extension_version": "0.14.0",
+  "notes": {
+    "partial": "Real rule-refusal fallback: custom redirect URL 'http://[bad' is refused by Edge.",
+    "rules_unavailable": "Synthetic storage state (ruleMode 'failed', ruleError 'test rule failure') for the screenshot only.",
+    "blocked_page": "Harmless example.test address; default settings."
+  },
+  "captures": {
+    "popup_operational": {
+      "page": "popup",
+      "state": {
+        "statusText": "AI ready. 501395 sites on the list. 66 rules active. 0 flagged items remembered.",
+        "dot": "dot ok",
+        "enabled": true,
+        "viewport": [
+          300,
+          360
+        ],
+        "horizontalOverflow": false,
+        "statusWidth": 237,
+        "statusHeight": 35,
+        "lineHeight": "17.4px",
+        "statusBoxWidth": 272,
+        "bodyHeight": 238
+      },
+      "image": {
+        "path": "V014_UI_SCREENSHOTS/popup_operational.png",
+        "bytes": 11907
+      }
+    },
+    "options_operational": {
+      "page": "options",
+      "state": {
+        "stateText": "AI ready \u00b7 0 flagged items remembered",
+        "dot": "dot ok",
+        "ruleBannerHidden": true,
+        "ruleText": "",
+        "lockBannerHidden": true,
+        "viewport": [
+          1280,
+          900
+        ],
+        "horizontalOverflow": false,
+        "stateBox": {
+          "width": 262,
+          "height": 35
+        },
+        "ruleBannerBox": null,
+        "lockBannerBox": null,
+        "stateLineHeight": "18.75px",
+        "rulesTextWrapped": false
+      },
+      "image": {
+        "path": "V014_UI_SCREENSHOTS/options_operational.png",
+        "bytes": 80639
+      }
+    },
+    "options_operational_full": {
+      "page": "options",
+      "state": {
+        "stateText": "AI ready \u00b7 0 flagged items remembered",
+        "dot": "dot ok",
+        "ruleBannerHidden": true,
+        "ruleText": "",
+        "lockBannerHidden": true,
+        "viewport": [
+          1280,
+          900
+        ],
+        "horizontalOverflow": false,
+        "stateBox": {
+          "width": 262,
+          "height": 35
+        },
+        "ruleBannerBox": null,
+        "lockBannerBox": null,
+        "stateLineHeight": "18.75px",
+        "rulesTextWrapped": false
+      },
+      "image": {
+        "path": "V014_UI_SCREENSHOTS/options_operational_full.png",
+        "bytes": 242949
+      }
+    },
+    "popup_focus_switch": {
+      "page": "popup",
+      "state": {
+        "focus": {
+          "tag": "INPUT",
+          "id": "enabled",
+          "type": "checkbox",
+          "className": "",
+          "accessibleName": "Protection",
+          "visible": false,
+          "opacity": "0",
+          "outline": "auto 1px rgb(16, 16, 16)",
+          "boxShadow": "none",
+          "siblingOutline": "solid 2px rgb(37, 99, 235)",
+          "rect": {
+            "width": 40,
+            "height": 22
+          }
+        }
+      },
+      "image": {
+        "path": "V014_UI_SCREENSHOTS/popup_focus_switch.png",
+        "bytes": 12579
+      }
+    },
+    "options_focus_switch": {
+      "page": "options",
+      "state": {
+        "focus": {
+          "tag": "INPUT",
+          "id": "fEnabled",
+          "type": "checkbox",
+          "className": "",
+          "accessibleName": "Adult content detection",
+          "visible": false,
+          "opacity": "0",
+          "outline": "auto 1px rgb(16, 16, 16)",
+          "boxShadow": "none",
+          "siblingOutline": "solid 2px rgb(37, 99, 235)",
+          "rect": {
+            "width": 44,
+            "height": 24
+          }
+        }
+      },
+      "image": {
+        "path": "V014_UI_SCREENSHOTS/options_focus_switch.png",
+        "bytes": 81477
+      }
+    },
+    "popup_disabled": {
+      "page": "popup",
+      "state": {
+        "statusText": "Protection is off. No sites are blocked and pictures are not checked.",
+        "dot": "dot",
+        "enabled": false,
+        "viewport": [
+          300,
+          360
+        ],
+        "horizontalOverflow": false,
+        "statusWidth": 237,
+        "statusHeight": 35,
+        "lineHeight": "17.4px",
+        "statusBoxWidth": 272,
+        "bodyHeight": 238
+      },
+      "image": {
+        "path": "V014_UI_SCREENSHOTS/popup_disabled.png",
+        "bytes": 11379
+      }
+    },
+    "options_disabled": {
+      "page": "options",
+      "state": {
+        "stateText": "Protection is off. No sites are blocked and pictures are not checked.",
+        "dot": "dot",
+        "ruleBannerHidden": true,
+        "ruleText": "",
+        "lockBannerHidden": true,
+        "viewport": [
+          1280,
+          900
+        ],
+        "horizontalOverflow": false,
+        "stateBox": {
+          "width": 418,
+          "height": 35
+        },
+        "ruleBannerBox": null,
+        "lockBannerBox": null,
+        "stateLineHeight": "18.75px",
+        "rulesTextWrapped": false
+      },
+      "image": {
+        "path": "V014_UI_SCREENSHOTS/options_disabled.png",
+        "bytes": 81183
+      }
+    },
+    "popup_partial": {
+      "page": "popup",
+      "state": {
+        "statusText": "The AI is ready. Sites are blocked, but the block page cannot show.",
+        "dot": "dot warn",
+        "enabled": true,
+        "viewport": [
+          300,
+          360
+        ],
+        "horizontalOverflow": false,
+        "statusWidth": 237,
+        "statusHeight": 35,
+        "lineHeight": "17.4px",
+        "statusBoxWidth": 272,
+        "bodyHeight": 238
+      },
+      "image": {
+        "path": "V014_UI_SCREENSHOTS/popup_partial.png",
+        "bytes": 11539
+      }
+    },
+    "options_partial": {
+      "page": "options",
+      "state": {
+        "stateText": "The AI is ready. Sites are blocked, but the block page cannot show.",
+        "dot": "dot warn",
+        "ruleBannerHidden": false,
+        "ruleText": "The browser refused the block page link. Websites are blocked with no block page. Browser error: Rule with id 4 does not provide a valid URL for action.redirect.url key.",
+        "lockBannerHidden": true,
+        "viewport": [
+          1280,
+          900
+        ],
+        "horizontalOverflow": false,
+        "stateBox": {
+          "width": 414,
+          "height": 35
+        },
+        "ruleBannerBox": {
+          "width": 1060,
+          "height": 63
+        },
+        "lockBannerBox": null,
+        "stateLineHeight": "18.75px",
+        "rulesTextWrapped": true
+      },
+      "image": {
+        "path": "V014_UI_SCREENSHOTS/options_partial.png",
+        "bytes": 83948
+      }
+    },
+    "popup_rules_unavailable": {
+      "page": "popup",
+      "state": {
+        "statusText": "Site blocking is off. The AI still checks pictures.",
+        "dot": "dot bad",
+        "enabled": true,
+        "viewport": [
+          300,
+          360
+        ],
+        "horizontalOverflow": false,
+        "statusWidth": 237,
+        "statusHeight": 35,
+        "lineHeight": "17.4px",
+        "statusBoxWidth": 272,
+        "bodyHeight": 238
+      },
+      "image": {
+        "path": "V014_UI_SCREENSHOTS/popup_rules_unavailable.png",
+        "bytes": 10985
+      }
+    },
+    "options_rules_unavailable": {
+      "page": "options",
+      "state": {
+        "stateText": "Site blocking is off. The AI still checks pictures.",
+        "dot": "dot bad",
+        "ruleBannerHidden": false,
+        "ruleText": "PornGuard AI could not set its site rules, so no website is blocked. Browser error: test rule failure",
+        "lockBannerHidden": true,
+        "viewport": [
+          1280,
+          900
+        ],
+        "horizontalOverflow": false,
+        "stateBox": {
+          "width": 301,
+          "height": 35
+        },
+        "ruleBannerBox": {
+          "width": 1060,
+          "height": 54
+        },
+        "lockBannerBox": null,
+        "stateLineHeight": "18.75px",
+        "rulesTextWrapped": false
+      },
+      "image": {
+        "path": "V014_UI_SCREENSHOTS/options_rules_unavailable.png",
+        "bytes": 83713
+      }
+    },
+    "options_rules_unavailable_narrow": {
+      "page": "options",
+      "state": {
+        "stateText": "Site blocking is off. The AI still checks pictures.",
+        "dot": "dot bad",
+        "ruleBannerHidden": false,
+        "ruleText": "PornGuard AI could not set its site rules, so no website is blocked. Browser error: test rule failure",
+        "lockBannerHidden": true,
+        "viewport": [
+          760,
+          900
+        ],
+        "horizontalOverflow": false,
+        "stateBox": {
+          "width": 301,
+          "height": 35
+        },
+        "ruleBannerBox": {
+          "width": 705,
+          "height": 54
+        },
+        "lockBannerBox": null,
+        "stateLineHeight": "18.75px",
+        "rulesTextWrapped": false
+      },
+      "image": {
+        "path": "V014_UI_SCREENSHOTS/options_rules_unavailable_narrow.png",
+        "bytes": 60798
+      }
+    },
+    "blocked_desktop": {
+      "page": "blocked",
+      "state": {
+        "host": "example.test is on the block list.",
+        "quoteHidden": false,
+        "quote": "One minute of control now is one hour of calm later.",
+        "viewport": [
+          1280,
+          900
+        ],
+        "horizontalOverflow": false,
+        "bodyHeight": 900
+      },
+      "image": {
+        "path": "V014_UI_SCREENSHOTS/blocked_desktop.png",
+        "bytes": 424128
+      }
+    },
+    "blocked_mobile": {
+      "page": "blocked",
+      "state": {
+        "host": "example.test is on the block list.",
+        "quoteHidden": false,
+        "quote": "One minute of control now is one hour of calm later.",
+        "viewport": [
+          390,
+          844
+        ],
+        "horizontalOverflow": false,
+        "bodyHeight": 844
+      },
+      "image": {
+        "path": "V014_UI_SCREENSHOTS/blocked_mobile.png",
+        "bytes": 175738
+      }
+    },
+    "popup_ai_unavailable": {
+      "page": "popup",
+      "state": {
+        "statusText": "The AI cannot run here. Site blocking still works.",
+        "dot": "dot bad",
+        "enabled": true,
+        "viewport": [
+          300,
+          360
+        ],
+        "horizontalOverflow": false,
+        "statusWidth": 237,
+        "statusHeight": 35,
+        "lineHeight": "17.4px",
+        "statusBoxWidth": 272,
+        "bodyHeight": 238
+      },
+      "image": {
+        "path": "V014_UI_SCREENSHOTS/popup_ai_unavailable.png",
+        "bytes": 10939
+      }
+    },
+    "options_ai_unavailable": {
+      "page": "options",
+      "state": {
+        "stateText": "The AI cannot run here. Site blocking still works.",
+        "dot": "dot bad",
+        "ruleBannerHidden": true,
+        "ruleText": "",
+        "lockBannerHidden": true,
+        "viewport": [
+          1280,
+          900
+        ],
+        "horizontalOverflow": false,
+        "stateBox": {
+          "width": 311,
+          "height": 35
+        },
+        "ruleBannerBox": null,
+        "lockBannerBox": null,
+        "stateLineHeight": "18.75px",
+        "rulesTextWrapped": false
+      },
+      "image": {
+        "path": "V014_UI_SCREENSHOTS/options_ai_unavailable.png",
+        "bytes": 80740
+      }
+    }
+  },
+  "keyboard": {
+    "popup": [
+      {
+        "step": 1,
+        "focused": {
+          "tag": "INPUT",
+          "id": "enabled",
+          "type": "checkbox",
+          "className": "",
+          "accessibleName": "Protection",
+          "visible": false,
+          "opacity": "0",
+          "outline": "auto 1px rgb(16, 16, 16)",
+          "boxShadow": "none",
+          "siblingOutline": "solid 2px rgb(37, 99, 235)",
+          "rect": {
+            "width": 40,
+            "height": 22
+          }
+        }
+      },
+      {
+        "step": 2,
+        "focused": {
+          "tag": "BUTTON",
+          "id": "settings",
+          "type": "submit",
+          "className": "primary",
+          "accessibleName": "Open settings",
+          "visible": true,
+          "opacity": "1",
+          "outline": "auto 1px rgb(16, 16, 16)",
+          "boxShadow": "none",
+          "siblingOutline": "none 3px rgb(255, 255, 255)",
+          "rect": {
+            "width": 272,
+            "height": 34
+          }
+        }
+      },
+      {
+        "step": 3,
+        "focused": {
+          "tag": "BUTTON",
+          "id": "forget",
+          "type": "submit",
+          "className": "",
+          "accessibleName": "Clear media memory",
+          "visible": true,
+          "opacity": "1",
+          "outline": "auto 1px rgb(16, 16, 16)",
+          "boxShadow": "none",
+          "siblingOutline": "none 3px rgb(255, 255, 255)",
+          "rect": {
+            "width": 272,
+            "height": 34
+          }
+        }
+      },
+      {
+        "step": 4,
+        "focused": {
+          "tag": "BODY",
+          "id": "",
+          "type": "",
+          "className": "",
+          "accessibleName": "PornGuard AI\n        AI content blocker\n      \n      \n    \n\n    \n      AI ready. 501395 sites on the list. 66 rules active. 0 flagged items remembered.\n    \n\n    No scans yet.\n\n    Open settings\n    Clear media memory",
+          "visible": true,
+          "opacity": "1",
+          "outline": "none 3px rgb(255, 255, 255)",
+          "boxShadow": "none",
+          "siblingOutline": "",
+          "rect": {
+            "width": 300,
+            "height": 238
+          }
+        }
+      },
+      {
+        "step": 5,
+        "focused": {
+          "tag": "INPUT",
+          "id": "enabled",
+          "type": "checkbox",
+          "className": "",
+          "accessibleName": "Protection",
+          "visible": false,
+          "opacity": "0",
+          "outline": "auto 1px rgb(16, 16, 16)",
+          "boxShadow": "none",
+          "siblingOutline": "solid 2px rgb(37, 99, 235)",
+          "rect": {
+            "width": 40,
+            "height": 22
+          }
+        }
+      },
+      {
+        "step": 6,
+        "focused": {
+          "tag": "BUTTON",
+          "id": "settings",
+          "type": "submit",
+          "className": "primary",
+          "accessibleName": "Open settings",
+          "visible": true,
+          "opacity": "1",
+          "outline": "auto 1px rgb(16, 16, 16)",
+          "boxShadow": "none",
+          "siblingOutline": "none 3px rgb(255, 255, 255)",
+          "rect": {
+            "width": 272,
+            "height": 34
+          }
+        }
+      }
+    ],
+    "options": [
+      {
+        "step": 1,
+        "focused": {
+          "tag": "INPUT",
+          "id": "fEnabled",
+          "type": "checkbox",
+          "className": "",
+          "accessibleName": "Adult content detection",
+          "visible": false,
+          "opacity": "0",
+          "outline": "auto 1px rgb(16, 16, 16)",
+          "boxShadow": "none",
+          "siblingOutline": "solid 2px rgb(37, 99, 235)",
+          "rect": {
+            "width": 44,
+            "height": 24
+          }
+        }
+      },
+      {
+        "step": 2,
+        "focused": {
+          "tag": "SELECT",
+          "id": "fSensitivity",
+          "type": "select-one",
+          "className": "",
+          "accessibleName": "Sensitivity",
+          "visible": true,
+          "opacity": "1",
+          "outline": "auto 1px rgb(16, 16, 16)",
+          "boxShadow": "none",
+          "siblingOutline": "",
+          "rect": {
+            "width": 92,
+            "height": 37
+          }
+        }
+      },
+      {
+        "step": 3,
+        "focused": {
+          "tag": "SELECT",
+          "id": "fMode",
+          "type": "select-one",
+          "className": "",
+          "accessibleName": "Block style",
+          "visible": true,
+          "opacity": "1",
+          "outline": "auto 1px rgb(16, 16, 16)",
+          "boxShadow": "none",
+          "siblingOutline": "",
+          "rect": {
+            "width": 69,
+            "height": 37
+          }
+        }
+      },
+      {
+        "step": 4,
+        "focused": {
+          "tag": "INPUT",
+          "id": "fReveal",
+          "type": "checkbox",
+          "className": "",
+          "accessibleName": "Click to reveal soft content",
+          "visible": false,
+          "opacity": "0",
+          "outline": "auto 1px rgb(16, 16, 16)",
+          "boxShadow": "none",
+          "siblingOutline": "solid 2px rgb(37, 99, 235)",
+          "rect": {
+            "width": 44,
+            "height": 24
+          }
+        }
+      },
+      {
+        "step": 5,
+        "focused": {
+          "tag": "INPUT",
+          "id": "fShorts",
+          "type": "checkbox",
+          "className": "",
+          "accessibleName": "Block Shorts and Reels",
+          "visible": false,
+          "opacity": "0",
+          "outline": "auto 1px rgb(16, 16, 16)",
+          "boxShadow": "none",
+          "siblingOutline": "solid 2px rgb(37, 99, 235)",
+          "rect": {
+            "width": 44,
+            "height": 24
+          }
+        }
+      },
+      {
+        "step": 6,
+        "focused": {
+          "tag": "INPUT",
+          "id": "fAdult",
+          "type": "checkbox",
+          "className": "",
+          "accessibleName": "Adult website blocking",
+          "visible": false,
+          "opacity": "0",
+          "outline": "auto 1px rgb(16, 16, 16)",
+          "boxShadow": "none",
+          "siblingOutline": "solid 2px rgb(37, 99, 235)",
+          "rect": {
+            "width": 44,
+            "height": 24
+          }
+        }
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "operational popup is green and has no overflow",
+      "ok": true,
+      "detail": "{\"statusText\": \"AI ready. 501395 sites on the list. 66 rules active. 0 flagged items remembered.\", \"dot\": \"dot ok\", \"enabled\": true, \"viewport\": [300, 360], \"horizontalOverflow\": false, \"statusWidth\": 237, \"statusHeight\": 35, \"lineHeight\": \"17.4px\", \"statusBoxWidth\": 272, \"bodyHeight\": 238}"
+    },
+    {
+      "name": "operational options is green and has no overflow",
+      "ok": true,
+      "detail": "{\"stateText\": \"AI ready \\u00b7 0 flagged items remembered\", \"dot\": \"dot ok\", \"ruleBannerHidden\": true, \"ruleText\": \"\", \"lockBannerHidden\": true, \"viewport\": [1280, 900], \"horizontalOverflow\": false, \"stateBox\": {\"width\": 262, \"height\": 35}, \"ruleBannerBox\": null, \"lockBannerBox\": null, \"stateLineHeight\": \"18.75px\", \"rulesTextWrapped\": false}"
+    },
+    {
+      "name": "popup_disabled shows the right dot and text",
+      "ok": true,
+      "detail": "{\"statusText\": \"Protection is off. No sites are blocked and pictures are not checked.\", \"dot\": \"dot\", \"enabled\": false, \"viewport\": [300, 360], \"horizontalOverflow\": false, \"statusWidth\": 237, \"statusHeight\": 35, \"lineHeight\": \"17.4px\", \"statusBoxWidth\": 272, \"bodyHeight\": 238}"
+    },
+    {
+      "name": "options_disabled shows the right dot and text",
+      "ok": true,
+      "detail": "{\"stateText\": \"Protection is off. No sites are blocked and pictures are not checked.\", \"dot\": \"dot\", \"ruleBannerHidden\": true, \"ruleText\": \"\", \"lockBannerHidden\": true, \"viewport\": [1280, 900], \"horizontalOverflow\": false, \"stateBox\": {\"width\": 418, \"height\": 35}, \"ruleBannerBox\": null, \"lockBannerBox\": null, \"stateLineHeight\": \"18.75px\", \"rulesTextWrapped\": false}"
+    },
+    {
+      "name": "options_disabled shows the correct rule banner",
+      "ok": true,
+      "detail": "{\"stateText\": \"Protection is off. No sites are blocked and pictures are not checked.\", \"dot\": \"dot\", \"ruleBannerHidden\": true, \"ruleText\": \"\", \"lockBannerHidden\": true, \"viewport\": [1280, 900], \"horizontalOverflow\": false, \"stateBox\": {\"width\": 418, \"height\": 35}, \"ruleBannerBox\": null, \"lockBannerBox\": null, \"stateLineHeight\": \"18.75px\", \"rulesTextWrapped\": false}"
+    },
+    {
+      "name": "popup_ai_unavailable shows the right dot and text",
+      "ok": true,
+      "detail": "{\"statusText\": \"The AI cannot run here. Site blocking still works.\", \"dot\": \"dot bad\", \"enabled\": true, \"viewport\": [300, 360], \"horizontalOverflow\": false, \"statusWidth\": 237, \"statusHeight\": 35, \"lineHeight\": \"17.4px\", \"statusBoxWidth\": 272, \"bodyHeight\": 238}"
+    },
+    {
+      "name": "options_ai_unavailable shows the right dot and text",
+      "ok": true,
+      "detail": "{\"stateText\": \"The AI cannot run here. Site blocking still works.\", \"dot\": \"dot bad\", \"ruleBannerHidden\": true, \"ruleText\": \"\", \"lockBannerHidden\": true, \"viewport\": [1280, 900], \"horizontalOverflow\": false, \"stateBox\": {\"width\": 311, \"height\": 35}, \"ruleBannerBox\": null, \"lockBannerBox\": null, \"stateLineHeight\": \"18.75px\", \"rulesTextWrapped\": false}"
+    },
+    {
+      "name": "options_ai_unavailable shows the correct rule banner",
+      "ok": true,
+      "detail": "{\"stateText\": \"The AI cannot run here. Site blocking still works.\", \"dot\": \"dot bad\", \"ruleBannerHidden\": true, \"ruleText\": \"\", \"lockBannerHidden\": true, \"viewport\": [1280, 900], \"horizontalOverflow\": false, \"stateBox\": {\"width\": 311, \"height\": 35}, \"ruleBannerBox\": null, \"lockBannerBox\": null, \"stateLineHeight\": \"18.75px\", \"rulesTextWrapped\": false}"
+    },
+    {
+      "name": "popup_rules_unavailable shows the right dot and text",
+      "ok": true,
+      "detail": "{\"statusText\": \"Site blocking is off. The AI still checks pictures.\", \"dot\": \"dot bad\", \"enabled\": true, \"viewport\": [300, 360], \"horizontalOverflow\": false, \"statusWidth\": 237, \"statusHeight\": 35, \"lineHeight\": \"17.4px\", \"statusBoxWidth\": 272, \"bodyHeight\": 238}"
+    },
+    {
+      "name": "options_rules_unavailable shows the right dot and text",
+      "ok": true,
+      "detail": "{\"stateText\": \"Site blocking is off. The AI still checks pictures.\", \"dot\": \"dot bad\", \"ruleBannerHidden\": false, \"ruleText\": \"PornGuard AI could not set its site rules, so no website is blocked. Browser error: test rule failure\", \"lockBannerHidden\": true, \"viewport\": [1280, 900], \"horizontalOverflow\": false, \"stateBox\": {\"width\": 301, \"height\": 35}, \"ruleBannerBox\": {\"width\": 1060, \"height\": 54}, \"lockBannerBox\": null, \"stateLineHeight\": \"18.75px\", \"rulesTextWrapped\": false}"
+    },
+    {
+      "name": "options_rules_unavailable shows the correct rule banner",
+      "ok": true,
+      "detail": "{\"stateText\": \"Site blocking is off. The AI still checks pictures.\", \"dot\": \"dot bad\", \"ruleBannerHidden\": false, \"ruleText\": \"PornGuard AI could not set its site rules, so no website is blocked. Browser error: test rule failure\", \"lockBannerHidden\": true, \"viewport\": [1280, 900], \"horizontalOverflow\": false, \"stateBox\": {\"width\": 301, \"height\": 35}, \"ruleBannerBox\": {\"width\": 1060, \"height\": 54}, \"lockBannerBox\": null, \"stateLineHeight\": \"18.75px\", \"rulesTextWrapped\": false}"
+    },
+    {
+      "name": "popup_partial shows the right dot and text",
+      "ok": true,
+      "detail": "{\"statusText\": \"The AI is ready. Sites are blocked, but the block page cannot show.\", \"dot\": \"dot warn\", \"enabled\": true, \"viewport\": [300, 360], \"horizontalOverflow\": false, \"statusWidth\": 237, \"statusHeight\": 35, \"lineHeight\": \"17.4px\", \"statusBoxWidth\": 272, \"bodyHeight\": 238}"
+    },
+    {
+      "name": "options_partial shows the right dot and text",
+      "ok": true,
+      "detail": "{\"stateText\": \"The AI is ready. Sites are blocked, but the block page cannot show.\", \"dot\": \"dot warn\", \"ruleBannerHidden\": false, \"ruleText\": \"The browser refused the block page link. Websites are blocked with no block page. Browser error: Rule with id 4 does not provide a valid URL for action.redirect.url key.\", \"lockBannerHidden\": true, \"viewport\": [1280, 900], \"horizontalOverflow\": false, \"stateBox\": {\"width\": 414, \"height\": 35}, \"ruleBannerBox\": {\"width\": 1060, \"height\": 63}, \"lockBannerBox\": null, \"stateLineHeight\": \"18.75px\", \"rulesTextWrapped\": true}"
+    },
+    {
+      "name": "options_partial shows the correct rule banner",
+      "ok": true,
+      "detail": "{\"stateText\": \"The AI is ready. Sites are blocked, but the block page cannot show.\", \"dot\": \"dot warn\", \"ruleBannerHidden\": false, \"ruleText\": \"The browser refused the block page link. Websites are blocked with no block page. Browser error: Rule with id 4 does not provide a valid URL for action.redirect.url key.\", \"lockBannerHidden\": true, \"viewport\": [1280, 900], \"horizontalOverflow\": false, \"stateBox\": {\"width\": 414, \"height\": 35}, \"ruleBannerBox\": {\"width\": 1060, \"height\": 63}, \"lockBannerBox\": null, \"stateLineHeight\": \"18.75px\", \"rulesTextWrapped\": true}"
+    },
+    {
+      "name": "options narrow layout wraps the long rule text without horizontal overflow",
+      "ok": true,
+      "detail": "{\"stateText\": \"Site blocking is off. The AI still checks pictures.\", \"dot\": \"dot bad\", \"ruleBannerHidden\": false, \"ruleText\": \"PornGuard AI could not set its site rules, so no website is blocked. Browser error: test rule failure\", \"lockBannerHidden\": true, \"viewport\": [760, 900], \"horizontalOverflow\": false, \"stateBox\": {\"width\": 301, \"height\": 35}, \"ruleBannerBox\": {\"width\": 705, \"height\": 54}, \"lockBannerBox\": null, \"stateLineHeight\": \"18.75px\", \"rulesTextWrapped\": false}"
+    },
+    {
+      "name": "blocked_desktop shows the harmless host and no overflow",
+      "ok": true,
+      "detail": "{\"host\": \"example.test is on the block list.\", \"quoteHidden\": false, \"quote\": \"One minute of control now is one hour of calm later.\", \"viewport\": [1280, 900], \"horizontalOverflow\": false, \"bodyHeight\": 900}"
+    },
+    {
+      "name": "blocked_mobile shows the harmless host and no overflow",
+      "ok": true,
+      "detail": "{\"host\": \"example.test is on the block list.\", \"quoteHidden\": false, \"quote\": \"One minute of control now is one hour of calm later.\", \"viewport\": [390, 844], \"horizontalOverflow\": false, \"bodyHeight\": 844}"
+    },
+    {
+      "name": "popup switch is in the tab order",
+      "ok": true,
+      "detail": "[{\"step\": 1, \"focused\": {\"tag\": \"INPUT\", \"id\": \"enabled\", \"type\": \"checkbox\", \"className\": \"\", \"accessibleName\": \"Protection\", \"visible\": false, \"opacity\": \"0\", \"outline\": \"auto 1px rgb(16, 16, 16)\", \"boxShadow\": \"none\", \"siblingOutline\": \"solid 2px rgb(37, 99, 235)\", \"rect\": {\"width\": 40, \"height\": 22}}}, {\"step\": 2, \"focused\": {\"tag\": \"BUTTON\", \"id\": \"settings\", \"type\": \"submit\", \"className\": \"primary\", \"accessibleName\": \"Open settings\", \"visible\": true, \"opacity\": \"1\", \"outline\": \"auto 1px rgb(16, 16, 16)\", \"boxShadow\": \"none\", \"siblingOutline\": \"none 3px rgb(255, 255, 255)\", \"rect\": {\"width\": 272, \"height\": 34}}}]"
+    },
+    {
+      "name": "options first switch is in the tab order",
+      "ok": true,
+      "detail": "[{\"step\": 1, \"focused\": {\"tag\": \"INPUT\", \"id\": \"fEnabled\", \"type\": \"checkbox\", \"className\": \"\", \"accessibleName\": \"Adult content detection\", \"visible\": false, \"opacity\": \"0\", \"outline\": \"auto 1px rgb(16, 16, 16)\", \"boxShadow\": \"none\", \"siblingOutline\": \"solid 2px rgb(37, 99, 235)\", \"rect\": {\"width\": 44, \"height\": 24}}}, {\"step\": 2, \"focused\": {\"tag\": \"SELECT\", \"id\": \"fSensitivity\", \"type\": \"select-one\", \"className\": \"\", \"accessibleName\": \"Sensitivity\", \"visible\": true, \"opacity\": \"1\", \"outline\": \"auto 1px rgb(16, 16, 16)\", \"boxShadow\": \"none\", \"siblingOutline\": \"\", \"rect\": {\"width\": 92, \"height\": 37}}}]"
+    },
+    {
+      "name": "popup switch has a visible focus outline",
+      "ok": true,
+      "detail": "{\"tag\": \"INPUT\", \"id\": \"enabled\", \"type\": \"checkbox\", \"className\": \"\", \"accessibleName\": \"Protection\", \"visible\": false, \"opacity\": \"0\", \"outline\": \"auto 1px rgb(16, 16, 16)\", \"boxShadow\": \"none\", \"siblingOutline\": \"solid 2px rgb(37, 99, 235)\", \"rect\": {\"width\": 40, \"height\": 22}}"
+    },
+    {
+      "name": "popup switch has an accessible name",
+      "ok": true,
+      "detail": "{\"tag\": \"INPUT\", \"id\": \"enabled\", \"type\": \"checkbox\", \"className\": \"\", \"accessibleName\": \"Protection\", \"visible\": false, \"opacity\": \"0\", \"outline\": \"auto 1px rgb(16, 16, 16)\", \"boxShadow\": \"none\", \"siblingOutline\": \"solid 2px rgb(37, 99, 235)\", \"rect\": {\"width\": 40, \"height\": 22}}"
+    },
+    {
+      "name": "options switch has a visible focus outline",
+      "ok": true,
+      "detail": "{\"tag\": \"INPUT\", \"id\": \"fEnabled\", \"type\": \"checkbox\", \"className\": \"\", \"accessibleName\": \"Adult content detection\", \"visible\": false, \"opacity\": \"0\", \"outline\": \"auto 1px rgb(16, 16, 16)\", \"boxShadow\": \"none\", \"siblingOutline\": \"solid 2px rgb(37, 99, 235)\", \"rect\": {\"width\": 44, \"height\": 24}}"
+    },
+    {
+      "name": "options switch has an accessible name",
+      "ok": true,
+      "detail": "{\"tag\": \"INPUT\", \"id\": \"fEnabled\", \"type\": \"checkbox\", \"className\": \"\", \"accessibleName\": \"Adult content detection\", \"visible\": false, \"opacity\": \"0\", \"outline\": \"auto 1px rgb(16, 16, 16)\", \"boxShadow\": \"none\", \"siblingOutline\": \"solid 2px rgb(37, 99, 235)\", \"rect\": {\"width\": 44, \"height\": 24}}"
+    },
+    {
+      "name": "options hidden banners are not visible",
+      "ok": true,
+      "detail": "{\"operational_rule\": null, \"operational_lock\": null, \"disabled_rule\": null, \"disabled_lock\": null}"
+    }
+  ],
+  "extension_id": "lonhoijibhoopfnfolgbgjeiejhpjomk",
+  "no_model_extension_id": "kdicediofhhmljfohelaiepfkedcjmmj"
+}

@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-15 09:40:30",
+  "date": "2026-12-15 10:03:34",
   "browser": "Microsoft Edge 159.0.4402.55",
   "extension_name": "PornGuard AI - Content Blocker",
   "extension_version": "0.14.0",
@@ -112,10 +112,10 @@
     {
       "name": "restored model classifies a synthetic picture",
       "ok": true,
-      "detail": "{\"verdict\": \"safe\", \"score\": 0, \"explicit_score\": 0, \"suggestive_score\": 0, \"sensitivity\": \"medium\", \"reasons\": [], \"ms\": 188.8}"
+      "detail": "{\"verdict\": \"safe\", \"score\": 0, \"explicit_score\": 0, \"suggestive_score\": 0, \"sensitivity\": \"medium\", \"reasons\": [], \"ms\": 191.4}"
     }
   ],
-  "helper_id": "kilhagjkllfljejkgcoonecodgmcfphp",
+  "helper_id": "dbanhmehpchnkampnpepnnclgoeoolol",
   "summary": {
     "passed": 22,
     "failed": 0

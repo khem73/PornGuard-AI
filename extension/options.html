@@ -84,6 +84,7 @@
       .switch input:checked + span::before { transform: translateX(20px); }
       .switch input:disabled { cursor: not-allowed; }
       .switch input:disabled + span { opacity: 0.45; }
+      .switch input:focus-visible + span { outline: 2px solid var(--brand); outline-offset: 2px; }
       select, input[type="text"], input[type="url"], input[type="email"] {
         font: inherit; padding: 7px 9px; border: 1px solid var(--line);
         border-radius: 9px; background: #fff; color: inherit;
@@ -138,7 +139,8 @@
         padding: 12px 16px; margin-bottom: 20px; font-size: 13px;
         display: flex; gap: 10px; align-items: center; justify-content: space-between;
       }
-      .banner button { background: transparent; color: #f8fafc; border-color: rgba(255, 255, 255, 0.4); }
+      .banner[hidden] { display: none; }
+      .banner button { background: transparent; color: #f8fafc; border-color: rgba(255, 255, 255, 0.4); flex: none; white-space: nowrap; }
       .toast {
         position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(12px);
         background: #111827; color: #f9fafb; padding: 10px 16px; border-radius: 10px;
@@ -198,7 +200,7 @@
         <div class="card">
           <div class="head">
             <div class="title"><span class="ico">🛡️</span><h3>Adult content detection</h3></div>
-            <label class="switch"><input type="checkbox" id="fEnabled" /><span></span></label>
+            <label class="switch"><input type="checkbox" id="fEnabled" aria-label="Adult content detection" /><span></span></label>
           </div>
           <p>Blur nudity and soft porn in pictures and videos. The AI runs on this device.</p>
         </div>
@@ -222,7 +224,7 @@
           </div>
           <div class="field">
             <label for="fReveal">Click to reveal soft content</label>
-            <label class="switch"><input type="checkbox" id="fReveal" /><span></span></label>
+            <label class="switch"><input type="checkbox" id="fReveal" aria-label="Click to reveal soft content" /><span></span></label>
           </div>
         </div>
       </div>
@@ -232,7 +234,7 @@
         <div class="card">
           <div class="head">
             <div class="title"><span class="ico">🍪</span><h3>Block Shorts / Reels</h3></div>
-            <label class="switch"><input type="checkbox" id="fShorts" /><span></span></label>
+            <label class="switch"><input type="checkbox" id="fShorts" aria-label="Block Shorts and Reels" /><span></span></label>
           </div>
           <p>Hide short videos and reels on YouTube, Instagram and Facebook. It helps you keep to long videos.</p>
         </div>
@@ -240,7 +242,7 @@
         <div class="card">
           <div class="head">
             <div class="title"><span class="ico">🔞</span><h3>Adult Website Blocking</h3></div>
-            <label class="switch"><input type="checkbox" id="fAdult" /><span></span></label>
+            <label class="switch"><input type="checkbox" id="fAdult" aria-label="Adult website blocking" /><span></span></label>
           </div>
           <p>Block known adult websites, even when the address is not on your list. The AI also checks the pictures on a new site.</p>
         </div>
@@ -248,7 +250,7 @@
         <div class="card">
           <div class="head">
             <div class="title"><span class="ico">🔍</span><h3>Safe Search Enforcement</h3></div>
-            <label class="switch"><input type="checkbox" id="fSafeSearch" /><span></span></label>
+            <label class="switch"><input type="checkbox" id="fSafeSearch" aria-label="Safe search enforcement" /><span></span></label>
           </div>
           <p>Set safe search on Google, Bing and DuckDuckGo. It keeps explicit results out of your searches.</p>
         </div>
@@ -293,7 +295,7 @@
         <div class="card">
           <div class="head">
             <div class="title"><span class="ico">💡</span><h3>Motivational Quotes</h3></div>
-            <label class="switch"><input type="checkbox" id="fQuotes" /><span></span></label>
+            <label class="switch"><input type="checkbox" id="fQuotes" aria-label="Motivational quotes" /><span></span></label>
           </div>
           <p>Show a short quote on the block page. It helps you keep your goal.</p>
         </div>
@@ -319,7 +321,7 @@
         <div class="card">
           <div class="head">
             <div class="title"><span class="ico">✍️</span><h3>Long Sentence Protection</h3></div>
-            <label class="switch"><input type="checkbox" id="fSentence" /><span></span></label>
+            <label class="switch"><input type="checkbox" id="fSentence" aria-label="Long sentence protection" /><span></span></label>
           </div>
           <p>Ask for a typed sentence before protection is turned off. It stops a quick decision in a weak moment.</p>
         </div>
@@ -350,28 +352,28 @@
                 <div class="name">Social media</div>
                 <div class="desc">Facebook, Instagram, X, Reddit and more</div>
               </div>
-              <label class="switch"><input type="checkbox" data-category="social" /><span></span></label>
+              <label class="switch"><input type="checkbox" data-category="social" aria-label="Block social media" /><span></span></label>
             </div>
             <div class="cat-row">
               <div>
                 <div class="name">Gaming</div>
                 <div class="desc">Game stores, streams and game sites</div>
               </div>
-              <label class="switch"><input type="checkbox" data-category="gaming" /><span></span></label>
+              <label class="switch"><input type="checkbox" data-category="gaming" aria-label="Block gaming" /><span></span></label>
             </div>
             <div class="cat-row">
               <div>
                 <div class="name">Gambling</div>
                 <div class="desc">Betting, poker and casino sites</div>
               </div>
-              <label class="switch"><input type="checkbox" data-category="gambling" /><span></span></label>
+              <label class="switch"><input type="checkbox" data-category="gambling" aria-label="Block gambling" /><span></span></label>
             </div>
             <div class="cat-row">
               <div>
                 <div class="name">Dating sites</div>
                 <div class="desc">Dating apps and hookup sites</div>
               </div>
-              <label class="switch"><input type="checkbox" data-category="dating" /><span></span></label>
+              <label class="switch"><input type="checkbox" data-category="dating" aria-label="Block dating sites" /><span></span></label>
             </div>
           </div>
         </section>
@@ -395,12 +397,12 @@
       <h2>Extended features <span class="crown">👑</span></h2>
       <p class="premium-note">These need the PornGuard AI desktop app. They are not in this browser build.</p>
       <div class="premium">
-        <div class="row"><span>Enable Blocking in Incognito Mode</span><label class="switch"><input type="checkbox" disabled checked /><span></span></label></div>
-        <div class="row"><span>Browsing Filter by VPN</span><label class="switch"><input type="checkbox" disabled checked /><span></span></label></div>
-        <div class="row"><span>Block all Unsupported Browsers</span><label class="switch"><input type="checkbox" disabled checked /><span></span></label></div>
-        <div class="row"><span>Block Guest Mode</span><label class="switch"><input type="checkbox" disabled checked /><span></span></label></div>
-        <div class="row"><span>Block Phone Emulators</span><label class="switch"><input type="checkbox" disabled checked /><span></span></label></div>
-        <div class="row"><span>Block Adding User Profiles</span><label class="switch"><input type="checkbox" disabled checked /><span></span></label></div>
+        <div class="row"><span>Enable Blocking in Incognito Mode</span><label class="switch"><input type="checkbox" disabled checked aria-label="Enable blocking in Incognito mode (needs desktop app)" /><span></span></label></div>
+        <div class="row"><span>Browsing Filter by VPN</span><label class="switch"><input type="checkbox" disabled checked aria-label="Browsing filter by VPN (needs desktop app)" /><span></span></label></div>
+        <div class="row"><span>Block all Unsupported Browsers</span><label class="switch"><input type="checkbox" disabled checked aria-label="Block all unsupported browsers (needs desktop app)" /><span></span></label></div>
+        <div class="row"><span>Block Guest Mode</span><label class="switch"><input type="checkbox" disabled checked aria-label="Block guest mode (needs desktop app)" /><span></span></label></div>
+        <div class="row"><span>Block Phone Emulators</span><label class="switch"><input type="checkbox" disabled checked aria-label="Block phone emulators (needs desktop app)" /><span></span></label></div>
+        <div class="row"><span>Block Adding User Profiles</span><label class="switch"><input type="checkbox" disabled checked aria-label="Block adding user profiles (needs desktop app)" /><span></span></label></div>
       </div>
     </div>
 

@@ -1,0 +1,220 @@
+{
+  "date": "2026-12-15 10:01:43",
+  "browser": "Microsoft Edge 159.0.4402.55",
+  "os": "win32 Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "runs_per_version": 3,
+  "method": {
+    "profile": "new temporary profile and new Edge process for every run, headless",
+    "same_flags": "same flags and window size as tools/browser_smoke.py",
+    "picture": "synthetic 640x480 canvas picture (gradient and shapes), then 1280x720 and 300x500",
+    "timing": "performance.now() inside offscreen.js classifyImage(); cold includes model load + decode + resize + inference",
+    "order": "alternating order each run to reduce drift",
+    "v0_13_source": "extracted from preserved dist/pornguard-ai-0.13.0.zip into a temporary folder",
+    "current_source": "extension/ worktree (model, engine and policy math unchanged from 0.14.0)",
+    "network": "DNS mapped to 127.0.0.1; no real site or picture used",
+    "gate": "the four timing steps and numeric timings must pass; the selftest's last status check can see queue=1 while the last message answer is still being delivered, so it is recorded but not used as a timing gate"
+  },
+  "model_sha256": {
+    "current": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f",
+    "v0.13.0": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f"
+  },
+  "versions": {
+    "v0.13.0": {
+      "runs": [
+        {
+          "ok": true,
+          "selftest_ok": false,
+          "failed_steps": [
+            {
+              "name": "engine status says ready",
+              "ready": false,
+              "labels": 18,
+              "threads": 1,
+              "queue": 1
+            }
+          ],
+          "cold_ms": 619.8,
+          "warm_median_ms": 157.25,
+          "warm_max_ms": 185.2,
+          "wide_ms": 110.5,
+          "tall_ms": 109.9,
+          "error": null,
+          "run": 1
+        },
+        {
+          "ok": true,
+          "selftest_ok": false,
+          "failed_steps": [
+            {
+              "name": "engine status says ready",
+              "ready": false,
+              "labels": 18,
+              "threads": 1,
+              "queue": 1
+            }
+          ],
+          "cold_ms": 592.4,
+          "warm_median_ms": 133.60000000000002,
+          "warm_max_ms": 157.5,
+          "wide_ms": 112.5,
+          "tall_ms": 119.9,
+          "error": null,
+          "run": 2
+        },
+        {
+          "ok": true,
+          "selftest_ok": false,
+          "failed_steps": [
+            {
+              "name": "engine status says ready",
+              "ready": false,
+              "labels": 18,
+              "threads": 1,
+              "queue": 1
+            }
+          ],
+          "cold_ms": 594.4,
+          "warm_median_ms": 146.55,
+          "warm_max_ms": 155.4,
+          "wide_ms": 148,
+          "tall_ms": 140.2,
+          "error": null,
+          "run": 3
+        }
+      ],
+      "summary": {
+        "cold_ms": {
+          "min": 592.4,
+          "median": 594.4,
+          "max": 619.8,
+          "mean": 602.2
+        },
+        "warm_median_ms": {
+          "min": 133.6,
+          "median": 146.6,
+          "max": 157.2,
+          "mean": 145.8
+        },
+        "warm_max_ms": {
+          "min": 155.4,
+          "median": 157.5,
+          "max": 185.2,
+          "mean": 166.0
+        },
+        "wide_ms": {
+          "min": 110.5,
+          "median": 112.5,
+          "max": 148,
+          "mean": 123.7
+        },
+        "tall_ms": {
+          "min": 109.9,
+          "median": 119.9,
+          "max": 140.2,
+          "mean": 123.3
+        }
+      }
+    },
+    "current": {
+      "runs": [
+        {
+          "ok": true,
+          "selftest_ok": false,
+          "failed_steps": [
+            {
+              "name": "engine status says ready",
+              "ready": false,
+              "labels": 18,
+              "threads": 1,
+              "queue": 1
+            }
+          ],
+          "cold_ms": 585.3,
+          "warm_median_ms": 140.89999999999998,
+          "warm_max_ms": 146.9,
+          "wide_ms": 127.4,
+          "tall_ms": 133.8,
+          "error": null,
+          "run": 1
+        },
+        {
+          "ok": true,
+          "selftest_ok": false,
+          "failed_steps": [
+            {
+              "name": "engine status says ready",
+              "ready": false,
+              "labels": 18,
+              "threads": 1,
+              "queue": 1
+            }
+          ],
+          "cold_ms": 589.5,
+          "warm_median_ms": 135.05,
+          "warm_max_ms": 174,
+          "wide_ms": 169,
+          "tall_ms": 144,
+          "error": null,
+          "run": 2
+        },
+        {
+          "ok": true,
+          "selftest_ok": false,
+          "failed_steps": [
+            {
+              "name": "engine status says ready",
+              "ready": false,
+              "labels": 18,
+              "threads": 1,
+              "queue": 1
+            }
+          ],
+          "cold_ms": 605.2,
+          "warm_median_ms": 161.35,
+          "warm_max_ms": 178.1,
+          "wide_ms": 146.7,
+          "tall_ms": 157.1,
+          "error": null,
+          "run": 3
+        }
+      ],
+      "summary": {
+        "cold_ms": {
+          "min": 585.3,
+          "median": 589.5,
+          "max": 605.2,
+          "mean": 593.3
+        },
+        "warm_median_ms": {
+          "min": 135.1,
+          "median": 140.9,
+          "max": 161.3,
+          "mean": 145.8
+        },
+        "warm_max_ms": {
+          "min": 146.9,
+          "median": 174,
+          "max": 178.1,
+          "mean": 166.3
+        },
+        "wide_ms": {
+          "min": 127.4,
+          "median": 146.7,
+          "max": 169,
+          "mean": 147.7
+        },
+        "tall_ms": {
+          "min": 133.8,
+          "median": 144,
+          "max": 157.1,
+          "mean": 145.0
+        }
+      }
+    }
+  },
+  "extension_versions": {
+    "v0.13.0": "0.13.0",
+    "current": "0.14.0"
+  },
+  "all_runs_ok": true
+}

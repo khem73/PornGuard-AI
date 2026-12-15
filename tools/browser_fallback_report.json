@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-15 10:04:05",
+  "browser": "Microsoft Edge 159.0.4402.55",
+  "extension_name": "PornGuard AI - Content Blocker",
+  "extension_version": "0.14.0",
+  "checks": [
+    {
+      "name": "an invalid redirect URL makes Edge refuse the redirect rules",
+      "ok": true,
+      "detail": "{\"ruleCount\": 66, \"ruleError\": \"Rule with id 4 does not provide a valid URL for action.redirect.url key.\", \"ruleMode\": \"block\"}"
+    },
+    {
+      "name": "the fallback writes plain block rules",
+      "ok": true,
+      "detail": "{\"ruleCount\": 66, \"ruleError\": \"Rule with id 4 does not provide a valid URL for action.redirect.url key.\", \"ruleMode\": \"block\"}"
+    },
+    {
+      "name": "no refused redirect rule stays in the dynamic rules",
+      "ok": true,
+      "detail": "{\"total\": 66, \"types\": [\"block\", \"redirect\"], \"has_bad_redirect\": false}"
+    },
+    {
+      "name": "a curated adult domain matches a plain block action",
+      "ok": true,
+      "detail": "{\"matched\": [{\"ruleId\": 4, \"rulesetId\": \"_dynamic\"}], \"action_type\": \"block\", \"rule_id\": 4}"
+    },
+    {
+      "name": "the plain block rule blocks a real navigation without a block page",
+      "ok": true,
+      "detail": "{\"landed\": \"https://pornhub.com/\", \"errorText\": \"net::ERR_BLOCKED_BY_CLIENT\", \"frameId\": \"E4D0EEC497C821B37E691E6C2DF113D9\"}"
+    },
+    {
+      "name": "popup shows partial protection in amber with the missing block page",
+      "ok": true,
+      "detail": "{\"text\": \"The AI is ready. Sites are blocked, but the block page cannot show.\", \"dot\": \"dot warn\", \"enabled\": true}"
+    },
+    {
+      "name": "options shows the refused block page banner and the browser error",
+      "ok": true,
+      "detail": "{\"text\": \"The AI is ready. Sites are blocked, but the block page cannot show.\", \"dot\": \"dot warn\", \"ruleBannerHidden\": false, \"ruleText\": \"The browser refused the block page link. Websites are blocked with no block page. Browser error: Rule with id 4 does not provide a valid URL for action.redirect.url key.\"}"
+    },
+    {
+      "name": "clearing the custom URL restores redirect mode with no error",
+      "ok": true,
+      "detail": "{\"ruleCount\": 66, \"ruleError\": \"\", \"ruleMode\": \"redirect\"}"
+    },
+    {
+      "name": "popup is green and operational again",
+      "ok": true,
+      "detail": "{\"text\": \"AI ready. 501395 sites on the list. 66 rules active. 0 flagged items remembered.\", \"dot\": \"dot ok\", \"enabled\": true}"
+    }
+  ],
+  "extension_id": "ajimlohdonaliipmbplnnndmdmfopahd",
+  "fallback_state": {
+    "ruleCount": 66,
+    "ruleError": "Rule with id 4 does not provide a valid URL for action.redirect.url key.",
+    "ruleMode": "block"
+  },
+  "dynamic_actions": {
+    "total": 66,
+    "types": [
+      "block",
+      "redirect"
+    ],
+    "has_bad_redirect": false
+  },
+  "matched_curated": {
+    "matched": [
+      {
+        "ruleId": 4,
+        "rulesetId": "_dynamic"
+      }
+    ],
+    "action_type": "block",
+    "rule_id": 4
+  },
+  "blocked_navigation": {
+    "landed": "https://pornhub.com/",
+    "errorText": "net::ERR_BLOCKED_BY_CLIENT",
+    "frameId": "E4D0EEC497C821B37E691E6C2DF113D9"
+  },
+  "ui": {
+    "popup": {
+      "text": "The AI is ready. Sites are blocked, but the block page cannot show.",
+      "dot": "dot warn",
+      "enabled": true
+    },
+    "options": {
+      "text": "The AI is ready. Sites are blocked, but the block page cannot show.",
+      "dot": "dot warn",
+      "ruleBannerHidden": false,
+      "ruleText": "The browser refused the block page link. Websites are blocked with no block page. Browser error: Rule with id 4 does not provide a valid URL for action.redirect.url key."
+    }
+  },
+  "restored_state": {
+    "ruleCount": 66,
+    "ruleError": "",
+    "ruleMode": "redirect"
+  },
+  "summary": {
+    "passed": 9,
+    "failed": 0
+  }
+}

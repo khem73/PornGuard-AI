@@ -5,6 +5,70 @@ Format: version, date, then one block per file.
 
 ---
 
+## 0.14.1 (proposed, not packaged) - 15 December 2026
+
+Changes after the preserved 0.14.0 ZIP. They are verified in Edge 159.0.4402.55,
+but no 0.14.1 ZIP exists yet. `extension/manifest.json` still says `0.14.0` until
+the release is approved. See `V014_RELEASE_PROPOSAL.md`.
+
+### extension/policy.js
+- **Reason:** NaN, Infinity, missing, string and out-of-range scores could be
+  treated as low or safe values. A remembered record could be incomplete.
+- **Change:** `isScore` accepts only finite numbers in `0..1`.
+  `verdictFromScores` returns `{error:"invalid-score"}`. `scoreVerdict` rejects
+  malformed label lists, label items and scores. `rememberedVerdict` accepts only
+  a plain record with valid scores and a stored `explicit` or `suggestive`
+  verdict. Thresholds did not change.
+- **Tests:** `tools/policy_test.mjs` 127 passed, 0 failed.
+
+### extension/background.js
+- **Reason:** corrupted memory records must never look safe, and bad engine
+  scores must not be stored or turned into zero.
+- **Change:** `loadMemory` drops corrupted records and saves the clean map.
+  `remember` rejects invalid scores and verdicts. `classifyUrl` deletes an invalid
+  record and runs a fresh scan. `cachedVerdicts` omits and removes invalid
+  records. `freshResultError` requires scores that agree with the verdict.
+- **Tests:** `tools/memory_test.mjs` phases 4 and 5, 13 and 4 checks passed;
+  Edge lifecycle 22 of 22.
+
+### extension/settings.js, popup.js, popup.html, options.js, options.html
+- **Reason:** the popup and options page showed a green dot and "AI ready" when
+  protection was off or site rules failed. Visual inspection also found hidden
+  banners that stayed visible, switches without a visible focus ring or
+  accessible name, and a wrapped Try again button.
+- **Change:** one `protectionState` helper for disabled, rules unavailable, AI
+  unavailable, partial, operational, starting and error states. Amber dot for
+  partial protection. Status refresh on setting and rule changes. Add
+  `.banner[hidden] { display: none; }`, a visible `:focus-visible` outline, `aria-label`
+  text for switches and `white-space: nowrap` for the banner button.
+- **Tests:** `tools/status_test.mjs` 54 passed; Edge status 18 of 18; Edge UI
+  screenshots and keyboard checks 24 of 24.
+
+### tools/ (test tooling and evidence, not shipped)
+- `policy_test.mjs`: expanded to 127 tests with boundaries and invalid input.
+- `memory_test.mjs`: phases 4 and 5 for corrupted records and malformed store.
+- `status_test.mjs`: new, 54 tests.
+- `browser_status_test.py`, `browser_lifecycle_test.py`: new Edge tests.
+- `browser_fallback_test.py`: new. Verifies the real rule-refusal fallback path in
+  Edge, 9 of 9 checks.
+- `browser_ui_capture.py`: new. Captures and checks 16 real Edge screenshots; 24 of
+  24 checks.
+- `browser_perf_test.py`: new. Compares 0.13.0 and current code under the same
+  harness, 3 runs each.
+- Report writers use LF line endings. Reports: `browser_ui_report.json`,
+  `browser_fallback_report.json`, `browser_perf_report.json`, updated
+  `browser_smoke_report.json`, `browser_status_report.json`,
+  `browser_lifecycle_report.json`.
+
+### Docs and audit
+- New: `V014_POLICY_AUDIT.md`, `V014_UI_AUDIT.md`, `V014_LIFECYCLE_REPORT.md`,
+  `V014_PERFORMANCE_REPORT.md`, `V014_PRIVACY_SECURITY_REPORT.md`,
+  `V014_TEST_REPORT.md`, `V014_RELEASE_PROPOSAL.md`.
+- Updated: `V014_CHANGE_AUDIT.md`, `CHANGELOG.md`.
+- Screenshots: `V014_UI_SCREENSHOTS/`.
+
+---
+
 ## 0.14.0 - 15 December 2026
 
 Policy split. No behaviour change. Browser smoke passes in Edge 159.0.4402.55:
