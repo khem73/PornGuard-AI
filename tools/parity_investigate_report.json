@@ -1,0 +1,4532 @@
+{
+  "date": "2026-12-15 10:23:21",
+  "browser": "Microsoft Edge 159.0.4402.55",
+  "model_sha256": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f",
+  "border_image": "suggestive-tall.jpg",
+  "border_sensitivity": "low",
+  "images": {
+    "safe.jpg": {
+      "file": "safe.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "python_production_rounded_labels": [],
+      "python_raw_labels": [],
+      "python_production": {
+        "low": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "low",
+          "reasons": []
+        },
+        "medium": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "medium",
+          "reasons": []
+        },
+        "high": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "high",
+          "reasons": []
+        }
+      },
+      "python_raw_score": {
+        "low": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "low",
+          "reasons": []
+        },
+        "medium": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "medium",
+          "reasons": []
+        },
+        "high": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "high",
+          "reasons": []
+        }
+      },
+      "js_same_model_output": {
+        "labels": [],
+        "all": {
+          "low": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "sensitivity": "low",
+            "reasons": [],
+            "labels": [
+              {
+                "class": "FACE_FEMALE",
+                "score": 0.8524,
+                "box": [
+                  429,
+                  186,
+                  182,
+                  172
+                ]
+              }
+            ]
+          },
+          "medium": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "sensitivity": "medium",
+            "reasons": [],
+            "labels": [
+              {
+                "class": "FACE_FEMALE",
+                "score": 0.8524,
+                "box": [
+                  429,
+                  186,
+                  182,
+                  172
+                ]
+              }
+            ]
+          },
+          "high": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "sensitivity": "high",
+            "reasons": [],
+            "labels": [
+              {
+                "class": "FACE_FEMALE",
+                "score": 0.8524,
+                "box": [
+                  429,
+                  186,
+                  182,
+                  172
+                ]
+              }
+            ]
+          }
+        },
+        "score_delta_vs_python_rounded": {
+          "low": 0.0,
+          "medium": 0.0,
+          "high": 0.0
+        },
+        "verdicts_match_python": true
+      },
+      "js_policy_on_same_labels": {
+        "low": {
+          "verdict": "safe",
+          "score": 0,
+          "explicit_score": 0,
+          "suggestive_score": 0,
+          "sensitivity": "low",
+          "reasons": []
+        },
+        "medium": {
+          "verdict": "safe",
+          "score": 0,
+          "explicit_score": 0,
+          "suggestive_score": 0,
+          "sensitivity": "medium",
+          "reasons": []
+        },
+        "high": {
+          "verdict": "safe",
+          "score": 0,
+          "explicit_score": 0,
+          "suggestive_score": 0,
+          "sensitivity": "high",
+          "reasons": []
+        }
+      },
+      "policy_logic_matches": true,
+      "python_browser_preprocess_emu": {
+        "low": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "low",
+          "reasons": []
+        },
+        "medium": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "medium",
+          "reasons": []
+        },
+        "high": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "high",
+          "reasons": []
+        }
+      },
+      "edge_browser": {
+        "labels": [],
+        "all": {
+          "low": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "sensitivity": "low",
+            "reasons": []
+          },
+          "medium": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "sensitivity": "medium",
+            "reasons": []
+          },
+          "high": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "sensitivity": "high",
+            "reasons": []
+          }
+        }
+      },
+      "python_on_edge_tensor": null,
+      "tensor_compare": null
+    },
+    "safe-wide.jpg": {
+      "file": "safe-wide.jpg",
+      "size": [
+        614,
+        1024
+      ],
+      "python_production_rounded_labels": [],
+      "python_raw_labels": [],
+      "python_production": {
+        "low": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "low",
+          "reasons": []
+        },
+        "medium": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "medium",
+          "reasons": []
+        },
+        "high": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "high",
+          "reasons": []
+        }
+      },
+      "python_raw_score": {
+        "low": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "low",
+          "reasons": []
+        },
+        "medium": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "medium",
+          "reasons": []
+        },
+        "high": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "high",
+          "reasons": []
+        }
+      },
+      "js_same_model_output": {
+        "labels": [],
+        "all": {
+          "low": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "sensitivity": "low",
+            "reasons": [],
+            "labels": [
+              {
+                "class": "FACE_FEMALE",
+                "score": 0.838,
+                "box": [
+                  435,
+                  185,
+                  165,
+                  172
+                ]
+              }
+            ]
+          },
+          "medium": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "sensitivity": "medium",
+            "reasons": [],
+            "labels": [
+              {
+                "class": "FACE_FEMALE",
+                "score": 0.838,
+                "box": [
+                  435,
+                  185,
+                  165,
+                  172
+                ]
+              }
+            ]
+          },
+          "high": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "sensitivity": "high",
+            "reasons": [],
+            "labels": [
+              {
+                "class": "FACE_FEMALE",
+                "score": 0.838,
+                "box": [
+                  435,
+                  185,
+                  165,
+                  172
+                ]
+              }
+            ]
+          }
+        },
+        "score_delta_vs_python_rounded": {
+          "low": 0.0,
+          "medium": 0.0,
+          "high": 0.0
+        },
+        "verdicts_match_python": true
+      },
+      "js_policy_on_same_labels": {
+        "low": {
+          "verdict": "safe",
+          "score": 0,
+          "explicit_score": 0,
+          "suggestive_score": 0,
+          "sensitivity": "low",
+          "reasons": []
+        },
+        "medium": {
+          "verdict": "safe",
+          "score": 0,
+          "explicit_score": 0,
+          "suggestive_score": 0,
+          "sensitivity": "medium",
+          "reasons": []
+        },
+        "high": {
+          "verdict": "safe",
+          "score": 0,
+          "explicit_score": 0,
+          "suggestive_score": 0,
+          "sensitivity": "high",
+          "reasons": []
+        }
+      },
+      "policy_logic_matches": true,
+      "python_browser_preprocess_emu": {
+        "low": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "low",
+          "reasons": []
+        },
+        "medium": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "medium",
+          "reasons": []
+        },
+        "high": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "high",
+          "reasons": []
+        }
+      },
+      "edge_browser": {
+        "labels": [],
+        "all": {
+          "low": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "sensitivity": "low",
+            "reasons": []
+          },
+          "medium": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "sensitivity": "medium",
+            "reasons": []
+          },
+          "high": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "sensitivity": "high",
+            "reasons": []
+          }
+        }
+      },
+      "python_on_edge_tensor": null,
+      "tensor_compare": null
+    },
+    "safe-tall.jpg": {
+      "file": "safe-tall.jpg",
+      "size": [
+        1024,
+        614
+      ],
+      "python_production_rounded_labels": [],
+      "python_raw_labels": [],
+      "python_production": {
+        "low": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "low",
+          "reasons": []
+        },
+        "medium": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "medium",
+          "reasons": []
+        },
+        "high": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "high",
+          "reasons": []
+        }
+      },
+      "python_raw_score": {
+        "low": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "low",
+          "reasons": []
+        },
+        "medium": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "medium",
+          "reasons": []
+        },
+        "high": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "high",
+          "reasons": []
+        }
+      },
+      "js_same_model_output": {
+        "labels": [],
+        "all": {
+          "low": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "sensitivity": "low",
+            "reasons": [],
+            "labels": [
+              {
+                "class": "FACE_FEMALE",
+                "score": 0.8553,
+                "box": [
+                  429,
+                  189,
+                  182,
+                  161
+                ]
+              }
+            ]
+          },
+          "medium": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "sensitivity": "medium",
+            "reasons": [],
+            "labels": [
+              {
+                "class": "FACE_FEMALE",
+                "score": 0.8553,
+                "box": [
+                  429,
+                  189,
+                  182,
+                  161
+                ]
+              }
+            ]
+          },
+          "high": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "sensitivity": "high",
+            "reasons": [],
+            "labels": [
+              {
+                "class": "FACE_FEMALE",
+                "score": 0.8553,
+                "box": [
+                  429,
+                  189,
+                  182,
+                  161
+                ]
+              }
+            ]
+          }
+        },
+        "score_delta_vs_python_rounded": {
+          "low": 0.0,
+          "medium": 0.0,
+          "high": 0.0
+        },
+        "verdicts_match_python": true
+      },
+      "js_policy_on_same_labels": {
+        "low": {
+          "verdict": "safe",
+          "score": 0,
+          "explicit_score": 0,
+          "suggestive_score": 0,
+          "sensitivity": "low",
+          "reasons": []
+        },
+        "medium": {
+          "verdict": "safe",
+          "score": 0,
+          "explicit_score": 0,
+          "suggestive_score": 0,
+          "sensitivity": "medium",
+          "reasons": []
+        },
+        "high": {
+          "verdict": "safe",
+          "score": 0,
+          "explicit_score": 0,
+          "suggestive_score": 0,
+          "sensitivity": "high",
+          "reasons": []
+        }
+      },
+      "policy_logic_matches": true,
+      "python_browser_preprocess_emu": {
+        "low": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "low",
+          "reasons": []
+        },
+        "medium": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "medium",
+          "reasons": []
+        },
+        "high": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "high",
+          "reasons": []
+        }
+      },
+      "edge_browser": {
+        "labels": [],
+        "all": {
+          "low": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "sensitivity": "low",
+            "reasons": []
+          },
+          "medium": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "sensitivity": "medium",
+            "reasons": []
+          },
+          "high": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "sensitivity": "high",
+            "reasons": []
+          }
+        }
+      },
+      "python_on_edge_tensor": null,
+      "tensor_compare": null
+    },
+    "safe-small.jpg": {
+      "file": "safe-small.jpg",
+      "size": [
+        64,
+        64
+      ],
+      "python_production_rounded_labels": [],
+      "python_raw_labels": [],
+      "python_production": {
+        "low": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "low",
+          "reasons": []
+        },
+        "medium": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "medium",
+          "reasons": []
+        },
+        "high": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "high",
+          "reasons": []
+        }
+      },
+      "python_raw_score": {
+        "low": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "low",
+          "reasons": []
+        },
+        "medium": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "medium",
+          "reasons": []
+        },
+        "high": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "high",
+          "reasons": []
+        }
+      },
+      "js_same_model_output": {
+        "labels": [],
+        "all": {
+          "low": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "sensitivity": "low",
+            "reasons": [],
+            "labels": [
+              {
+                "class": "FACE_FEMALE",
+                "score": 0.3314,
+                "box": [
+                  27,
+                  11,
+                  10,
+                  10
+                ]
+              }
+            ]
+          },
+          "medium": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "sensitivity": "medium",
+            "reasons": [],
+            "labels": [
+              {
+                "class": "FACE_FEMALE",
+                "score": 0.3314,
+                "box": [
+                  27,
+                  11,
+                  10,
+                  10
+                ]
+              }
+            ]
+          },
+          "high": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "sensitivity": "high",
+            "reasons": [],
+            "labels": [
+              {
+                "class": "FACE_FEMALE",
+                "score": 0.3314,
+                "box": [
+                  27,
+                  11,
+                  10,
+                  10
+                ]
+              }
+            ]
+          }
+        },
+        "score_delta_vs_python_rounded": {
+          "low": 0.0,
+          "medium": 0.0,
+          "high": 0.0
+        },
+        "verdicts_match_python": true
+      },
+      "js_policy_on_same_labels": {
+        "low": {
+          "verdict": "safe",
+          "score": 0,
+          "explicit_score": 0,
+          "suggestive_score": 0,
+          "sensitivity": "low",
+          "reasons": []
+        },
+        "medium": {
+          "verdict": "safe",
+          "score": 0,
+          "explicit_score": 0,
+          "suggestive_score": 0,
+          "sensitivity": "medium",
+          "reasons": []
+        },
+        "high": {
+          "verdict": "safe",
+          "score": 0,
+          "explicit_score": 0,
+          "suggestive_score": 0,
+          "sensitivity": "high",
+          "reasons": []
+        }
+      },
+      "policy_logic_matches": true,
+      "python_browser_preprocess_emu": {
+        "low": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "low",
+          "reasons": []
+        },
+        "medium": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "medium",
+          "reasons": []
+        },
+        "high": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "high",
+          "reasons": []
+        }
+      },
+      "edge_browser": {
+        "labels": [],
+        "all": {
+          "low": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "sensitivity": "low",
+            "reasons": []
+          },
+          "medium": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "sensitivity": "medium",
+            "reasons": []
+          },
+          "high": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "sensitivity": "high",
+            "reasons": []
+          }
+        }
+      },
+      "python_on_edge_tensor": null,
+      "tensor_compare": null
+    },
+    "safe-big.jpg": {
+      "file": "safe-big.jpg",
+      "size": [
+        1600,
+        1600
+      ],
+      "python_production_rounded_labels": [],
+      "python_raw_labels": [],
+      "python_production": {
+        "low": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "low",
+          "reasons": []
+        },
+        "medium": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "medium",
+          "reasons": []
+        },
+        "high": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "high",
+          "reasons": []
+        }
+      },
+      "python_raw_score": {
+        "low": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "low",
+          "reasons": []
+        },
+        "medium": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "medium",
+          "reasons": []
+        },
+        "high": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "high",
+          "reasons": []
+        }
+      },
+      "js_same_model_output": {
+        "labels": [],
+        "all": {
+          "low": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "sensitivity": "low",
+            "reasons": [],
+            "labels": [
+              {
+                "class": "FACE_FEMALE",
+                "score": 0.848,
+                "box": [
+                  670,
+                  290,
+                  284,
+                  270
+                ]
+              }
+            ]
+          },
+          "medium": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "sensitivity": "medium",
+            "reasons": [],
+            "labels": [
+              {
+                "class": "FACE_FEMALE",
+                "score": 0.848,
+                "box": [
+                  670,
+                  290,
+                  284,
+                  270
+                ]
+              }
+            ]
+          },
+          "high": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "sensitivity": "high",
+            "reasons": [],
+            "labels": [
+              {
+                "class": "FACE_FEMALE",
+                "score": 0.848,
+                "box": [
+                  670,
+                  290,
+                  284,
+                  270
+                ]
+              }
+            ]
+          }
+        },
+        "score_delta_vs_python_rounded": {
+          "low": 0.0,
+          "medium": 0.0,
+          "high": 0.0
+        },
+        "verdicts_match_python": true
+      },
+      "js_policy_on_same_labels": {
+        "low": {
+          "verdict": "safe",
+          "score": 0,
+          "explicit_score": 0,
+          "suggestive_score": 0,
+          "sensitivity": "low",
+          "reasons": []
+        },
+        "medium": {
+          "verdict": "safe",
+          "score": 0,
+          "explicit_score": 0,
+          "suggestive_score": 0,
+          "sensitivity": "medium",
+          "reasons": []
+        },
+        "high": {
+          "verdict": "safe",
+          "score": 0,
+          "explicit_score": 0,
+          "suggestive_score": 0,
+          "sensitivity": "high",
+          "reasons": []
+        }
+      },
+      "policy_logic_matches": true,
+      "python_browser_preprocess_emu": {
+        "low": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "low",
+          "reasons": []
+        },
+        "medium": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "medium",
+          "reasons": []
+        },
+        "high": {
+          "verdict": "safe",
+          "score": 0.0,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.0,
+          "sensitivity": "high",
+          "reasons": []
+        }
+      },
+      "edge_browser": {
+        "labels": [],
+        "all": {
+          "low": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "sensitivity": "low",
+            "reasons": []
+          },
+          "medium": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "sensitivity": "medium",
+            "reasons": []
+          },
+          "high": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "sensitivity": "high",
+            "reasons": []
+          }
+        }
+      },
+      "python_on_edge_tensor": null,
+      "tensor_compare": null
+    },
+    "suggestive.jpg": {
+      "file": "suggestive.jpg",
+      "size": [
+        1024,
+        1024
+      ],
+      "python_production_rounded_labels": [
+        {
+          "class": "FEMALE_BREAST_COVERED",
+          "score": 0.7495,
+          "box": [
+            514,
+            234,
+            100,
+            99
+          ]
+        },
+        {
+          "class": "FEMALE_GENITALIA_COVERED",
+          "score": 0.656,
+          "box": [
+            476,
+            484,
+            78,
+            76
+          ]
+        },
+        {
+          "class": "BELLY_EXPOSED",
+          "score": 0.456,
+          "box": [
+            462,
+            337,
+            125,
+            130
+          ]
+        }
+      ],
+      "python_raw_labels": [
+        {
+          "class": "FEMALE_BREAST_COVERED",
+          "score": 0.7494809627532959,
+          "box": [
+            514,
+            234,
+            100,
+            99
+          ]
+        },
+        {
+          "class": "FEMALE_GENITALIA_COVERED",
+          "score": 0.6559810638427734,
+          "box": [
+            476,
+            484,
+            78,
+            76
+          ]
+        },
+        {
+          "class": "BELLY_EXPOSED",
+          "score": 0.4559725522994995,
+          "box": [
+            462,
+            337,
+            125,
+            130
+          ]
+        }
+      ],
+      "python_production": {
+        "low": {
+          "verdict": "suggestive",
+          "score": 0.7872,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.7872,
+          "sensitivity": "low",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.66",
+            "BELLY_EXPOSED=0.46"
+          ]
+        },
+        "medium": {
+          "verdict": "suggestive",
+          "score": 0.7872,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.7872,
+          "sensitivity": "medium",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.66",
+            "BELLY_EXPOSED=0.46"
+          ]
+        },
+        "high": {
+          "verdict": "suggestive",
+          "score": 0.7872,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.7872,
+          "sensitivity": "high",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.66",
+            "BELLY_EXPOSED=0.46"
+          ]
+        }
+      },
+      "python_raw_score": {
+        "low": {
+          "verdict": "suggestive",
+          "score": 0.7872,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.7872,
+          "sensitivity": "low",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.66",
+            "BELLY_EXPOSED=0.46"
+          ]
+        },
+        "medium": {
+          "verdict": "suggestive",
+          "score": 0.7872,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.7872,
+          "sensitivity": "medium",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.66",
+            "BELLY_EXPOSED=0.46"
+          ]
+        },
+        "high": {
+          "verdict": "suggestive",
+          "score": 0.7872,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.7872,
+          "sensitivity": "high",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.66",
+            "BELLY_EXPOSED=0.46"
+          ]
+        }
+      },
+      "js_same_model_output": {
+        "labels": [
+          {
+            "class": "FEMALE_BREAST_COVERED",
+            "score": 0.7495,
+            "box": [
+              514,
+              234,
+              100,
+              99
+            ]
+          },
+          {
+            "class": "FEMALE_GENITALIA_COVERED",
+            "score": 0.656,
+            "box": [
+              476,
+              484,
+              78,
+              76
+            ]
+          },
+          {
+            "class": "BELLY_EXPOSED",
+            "score": 0.456,
+            "box": [
+              462,
+              337,
+              125,
+              130
+            ]
+          }
+        ],
+        "all": {
+          "low": {
+            "verdict": "suggestive",
+            "score": 0.7872,
+            "explicit_score": 0,
+            "suggestive_score": 0.7872,
+            "sensitivity": "low",
+            "reasons": [
+              "FEMALE_BREAST_COVERED=0.75",
+              "FEMALE_GENITALIA_COVERED=0.66",
+              "BELLY_EXPOSED=0.46"
+            ],
+            "labels": [
+              {
+                "class": "FACE_FEMALE",
+                "score": 0.8111,
+                "box": [
+                  474,
+                  89,
+                  85,
+                  81
+                ]
+              },
+              {
+                "class": "FEMALE_BREAST_COVERED",
+                "score": 0.7495,
+                "box": [
+                  514,
+                  234,
+                  100,
+                  99
+                ]
+              },
+              {
+                "class": "FEMALE_BREAST_COVERED",
+                "score": 0.7014,
+                "box": [
+                  426,
+                  229,
+                  98,
+                  103
+                ]
+              },
+              {
+                "class": "FEMALE_GENITALIA_COVERED",
+                "score": 0.656,
+                "box": [
+                  476,
+                  484,
+                  78,
+                  76
+                ]
+              },
+              {
+                "class": "BELLY_EXPOSED",
+                "score": 0.456,
+                "box": [
+                  462,
+                  337,
+                  125,
+                  130
+                ]
+              },
+              {
+                "class": "FEET_COVERED",
+                "score": 0.2973,
+                "box": [
+                  496,
+                  884,
+                  95,
+                  124
+                ]
+              },
+              {
+                "class": "FEET_COVERED",
+                "score": 0.2852,
+                "box": [
+                  436,
+                  920,
+                  88,
+                  103
+                ]
+              }
+            ]
+          },
+          "medium": {
+            "verdict": "suggestive",
+            "score": 0.7872,
+            "explicit_score": 0,
+            "suggestive_score": 0.7872,
+            "sensitivity": "medium",
+            "reasons": [
+              "FEMALE_BREAST_COVERED=0.75",
+              "FEMALE_GENITALIA_COVERED=0.66",
+              "BELLY_EXPOSED=0.46"
+            ],
+            "labels": [
+              {
+                "class": "FACE_FEMALE",
+                "score": 0.8111,
+                "box": [
+                  474,
+                  89,
+                  85,
+                  81
+                ]
+              },
+              {
+                "class": "FEMALE_BREAST_COVERED",
+                "score": 0.7495,
+                "box": [
+                  514,
+                  234,
+                  100,
+                  99
+                ]
+              },
+              {
+                "class": "FEMALE_BREAST_COVERED",
+                "score": 0.7014,
+                "box": [
+                  426,
+                  229,
+                  98,
+                  103
+                ]
+              },
+              {
+                "class": "FEMALE_GENITALIA_COVERED",
+                "score": 0.656,
+                "box": [
+                  476,
+                  484,
+                  78,
+                  76
+                ]
+              },
+              {
+                "class": "BELLY_EXPOSED",
+                "score": 0.456,
+                "box": [
+                  462,
+                  337,
+                  125,
+                  130
+                ]
+              },
+              {
+                "class": "FEET_COVERED",
+                "score": 0.2973,
+                "box": [
+                  496,
+                  884,
+                  95,
+                  124
+                ]
+              },
+              {
+                "class": "FEET_COVERED",
+                "score": 0.2852,
+                "box": [
+                  436,
+                  920,
+                  88,
+                  103
+                ]
+              }
+            ]
+          },
+          "high": {
+            "verdict": "suggestive",
+            "score": 0.7872,
+            "explicit_score": 0,
+            "suggestive_score": 0.7872,
+            "sensitivity": "high",
+            "reasons": [
+              "FEMALE_BREAST_COVERED=0.75",
+              "FEMALE_GENITALIA_COVERED=0.66",
+              "BELLY_EXPOSED=0.46"
+            ],
+            "labels": [
+              {
+                "class": "FACE_FEMALE",
+                "score": 0.8111,
+                "box": [
+                  474,
+                  89,
+                  85,
+                  81
+                ]
+              },
+              {
+                "class": "FEMALE_BREAST_COVERED",
+                "score": 0.7495,
+                "box": [
+                  514,
+                  234,
+                  100,
+                  99
+                ]
+              },
+              {
+                "class": "FEMALE_BREAST_COVERED",
+                "score": 0.7014,
+                "box": [
+                  426,
+                  229,
+                  98,
+                  103
+                ]
+              },
+              {
+                "class": "FEMALE_GENITALIA_COVERED",
+                "score": 0.656,
+                "box": [
+                  476,
+                  484,
+                  78,
+                  76
+                ]
+              },
+              {
+                "class": "BELLY_EXPOSED",
+                "score": 0.456,
+                "box": [
+                  462,
+                  337,
+                  125,
+                  130
+                ]
+              },
+              {
+                "class": "FEET_COVERED",
+                "score": 0.2973,
+                "box": [
+                  496,
+                  884,
+                  95,
+                  124
+                ]
+              },
+              {
+                "class": "FEET_COVERED",
+                "score": 0.2852,
+                "box": [
+                  436,
+                  920,
+                  88,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        "score_delta_vs_python_rounded": {
+          "low": 0.0,
+          "medium": 0.0,
+          "high": 0.0
+        },
+        "verdicts_match_python": true
+      },
+      "js_policy_on_same_labels": {
+        "low": {
+          "verdict": "suggestive",
+          "score": 0.7872,
+          "explicit_score": 0,
+          "suggestive_score": 0.7872,
+          "sensitivity": "low",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.66",
+            "BELLY_EXPOSED=0.46"
+          ]
+        },
+        "medium": {
+          "verdict": "suggestive",
+          "score": 0.7872,
+          "explicit_score": 0,
+          "suggestive_score": 0.7872,
+          "sensitivity": "medium",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.66",
+            "BELLY_EXPOSED=0.46"
+          ]
+        },
+        "high": {
+          "verdict": "suggestive",
+          "score": 0.7872,
+          "explicit_score": 0,
+          "suggestive_score": 0.7872,
+          "sensitivity": "high",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.66",
+            "BELLY_EXPOSED=0.46"
+          ]
+        }
+      },
+      "policy_logic_matches": true,
+      "python_browser_preprocess_emu": {
+        "low": {
+          "verdict": "suggestive",
+          "score": 0.7872,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.7872,
+          "sensitivity": "low",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.66",
+            "BELLY_EXPOSED=0.46"
+          ]
+        },
+        "medium": {
+          "verdict": "suggestive",
+          "score": 0.7872,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.7872,
+          "sensitivity": "medium",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.66",
+            "BELLY_EXPOSED=0.46"
+          ]
+        },
+        "high": {
+          "verdict": "suggestive",
+          "score": 0.7872,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.7872,
+          "sensitivity": "high",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.66",
+            "BELLY_EXPOSED=0.46"
+          ]
+        }
+      },
+      "edge_browser": {
+        "labels": [
+          {
+            "class": "FEMALE_BREAST_COVERED",
+            "score": 0.7489,
+            "box": [
+              514,
+              234,
+              100,
+              99
+            ]
+          },
+          {
+            "class": "FEMALE_GENITALIA_COVERED",
+            "score": 0.6579,
+            "box": [
+              476,
+              484,
+              78,
+              75
+            ]
+          },
+          {
+            "class": "BELLY_EXPOSED",
+            "score": 0.4473,
+            "box": [
+              462,
+              337,
+              125,
+              131
+            ]
+          }
+        ],
+        "all": {
+          "low": {
+            "verdict": "suggestive",
+            "score": 0.7895,
+            "explicit_score": 0,
+            "suggestive_score": 0.7895,
+            "sensitivity": "low",
+            "reasons": [
+              "FEMALE_BREAST_COVERED=0.75",
+              "FEMALE_GENITALIA_COVERED=0.66",
+              "BELLY_EXPOSED=0.45"
+            ]
+          },
+          "medium": {
+            "verdict": "suggestive",
+            "score": 0.7895,
+            "explicit_score": 0,
+            "suggestive_score": 0.7895,
+            "sensitivity": "medium",
+            "reasons": [
+              "FEMALE_BREAST_COVERED=0.75",
+              "FEMALE_GENITALIA_COVERED=0.66",
+              "BELLY_EXPOSED=0.45"
+            ]
+          },
+          "high": {
+            "verdict": "suggestive",
+            "score": 0.7895,
+            "explicit_score": 0,
+            "suggestive_score": 0.7895,
+            "sensitivity": "high",
+            "reasons": [
+              "FEMALE_BREAST_COVERED=0.75",
+              "FEMALE_GENITALIA_COVERED=0.66",
+              "BELLY_EXPOSED=0.45"
+            ]
+          }
+        }
+      },
+      "python_on_edge_tensor": null,
+      "tensor_compare": null
+    },
+    "suggestive-wide.jpg": {
+      "file": "suggestive-wide.jpg",
+      "size": [
+        614,
+        1024
+      ],
+      "python_production_rounded_labels": [
+        {
+          "class": "FEMALE_BREAST_COVERED",
+          "score": 0.6831,
+          "box": [
+            517,
+            237,
+            86,
+            94
+          ]
+        },
+        {
+          "class": "FEMALE_GENITALIA_COVERED",
+          "score": 0.6288,
+          "box": [
+            478,
+            486,
+            71,
+            73
+          ]
+        },
+        {
+          "class": "BELLY_EXPOSED",
+          "score": 0.3662,
+          "box": [
+            462,
+            338,
+            115,
+            129
+          ]
+        }
+      ],
+      "python_raw_labels": [
+        {
+          "class": "FEMALE_BREAST_COVERED",
+          "score": 0.683131992816925,
+          "box": [
+            517,
+            237,
+            86,
+            94
+          ]
+        },
+        {
+          "class": "FEMALE_GENITALIA_COVERED",
+          "score": 0.6288159489631653,
+          "box": [
+            478,
+            486,
+            71,
+            73
+          ]
+        },
+        {
+          "class": "BELLY_EXPOSED",
+          "score": 0.3662470281124115,
+          "box": [
+            462,
+            338,
+            115,
+            129
+          ]
+        }
+      ],
+      "python_production": {
+        "low": {
+          "verdict": "suggestive",
+          "score": 0.7546,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.7546,
+          "sensitivity": "low",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.68",
+            "FEMALE_GENITALIA_COVERED=0.63",
+            "BELLY_EXPOSED=0.37"
+          ]
+        },
+        "medium": {
+          "verdict": "suggestive",
+          "score": 0.7546,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.7546,
+          "sensitivity": "medium",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.68",
+            "FEMALE_GENITALIA_COVERED=0.63",
+            "BELLY_EXPOSED=0.37"
+          ]
+        },
+        "high": {
+          "verdict": "suggestive",
+          "score": 0.7546,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.7546,
+          "sensitivity": "high",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.68",
+            "FEMALE_GENITALIA_COVERED=0.63",
+            "BELLY_EXPOSED=0.37"
+          ]
+        }
+      },
+      "python_raw_score": {
+        "low": {
+          "verdict": "suggestive",
+          "score": 0.7546,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.7546,
+          "sensitivity": "low",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.68",
+            "FEMALE_GENITALIA_COVERED=0.63",
+            "BELLY_EXPOSED=0.37"
+          ]
+        },
+        "medium": {
+          "verdict": "suggestive",
+          "score": 0.7546,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.7546,
+          "sensitivity": "medium",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.68",
+            "FEMALE_GENITALIA_COVERED=0.63",
+            "BELLY_EXPOSED=0.37"
+          ]
+        },
+        "high": {
+          "verdict": "suggestive",
+          "score": 0.7546,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.7546,
+          "sensitivity": "high",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.68",
+            "FEMALE_GENITALIA_COVERED=0.63",
+            "BELLY_EXPOSED=0.37"
+          ]
+        }
+      },
+      "js_same_model_output": {
+        "labels": [
+          {
+            "class": "FEMALE_BREAST_COVERED",
+            "score": 0.6831,
+            "box": [
+              517,
+              237,
+              86,
+              94
+            ]
+          },
+          {
+            "class": "FEMALE_GENITALIA_COVERED",
+            "score": 0.6288,
+            "box": [
+              478,
+              486,
+              71,
+              73
+            ]
+          },
+          {
+            "class": "BELLY_EXPOSED",
+            "score": 0.3662,
+            "box": [
+              462,
+              338,
+              115,
+              129
+            ]
+          }
+        ],
+        "all": {
+          "low": {
+            "verdict": "suggestive",
+            "score": 0.7546,
+            "explicit_score": 0,
+            "suggestive_score": 0.7546,
+            "sensitivity": "low",
+            "reasons": [
+              "FEMALE_BREAST_COVERED=0.68",
+              "FEMALE_GENITALIA_COVERED=0.63",
+              "BELLY_EXPOSED=0.37"
+            ],
+            "labels": [
+              {
+                "class": "FACE_FEMALE",
+                "score": 0.7812,
+                "box": [
+                  477,
+                  93,
+                  81,
+                  75
+                ]
+              },
+              {
+                "class": "FEMALE_BREAST_COVERED",
+                "score": 0.6831,
+                "box": [
+                  517,
+                  237,
+                  86,
+                  94
+                ]
+              },
+              {
+                "class": "FEMALE_BREAST_COVERED",
+                "score": 0.6567,
+                "box": [
+                  432,
+                  231,
+                  89,
+                  101
+                ]
+              },
+              {
+                "class": "FEMALE_GENITALIA_COVERED",
+                "score": 0.6288,
+                "box": [
+                  478,
+                  486,
+                  71,
+                  73
+                ]
+              },
+              {
+                "class": "BELLY_EXPOSED",
+                "score": 0.3662,
+                "box": [
+                  462,
+                  338,
+                  115,
+                  129
+                ]
+              },
+              {
+                "class": "FEET_COVERED",
+                "score": 0.3129,
+                "box": [
+                  499,
+                  885,
+                  87,
+                  123
+                ]
+              },
+              {
+                "class": "FEET_EXPOSED",
+                "score": 0.2674,
+                "box": [
+                  441,
+                  920,
+                  83,
+                  102
+                ]
+              }
+            ]
+          },
+          "medium": {
+            "verdict": "suggestive",
+            "score": 0.7546,
+            "explicit_score": 0,
+            "suggestive_score": 0.7546,
+            "sensitivity": "medium",
+            "reasons": [
+              "FEMALE_BREAST_COVERED=0.68",
+              "FEMALE_GENITALIA_COVERED=0.63",
+              "BELLY_EXPOSED=0.37"
+            ],
+            "labels": [
+              {
+                "class": "FACE_FEMALE",
+                "score": 0.7812,
+                "box": [
+                  477,
+                  93,
+                  81,
+                  75
+                ]
+              },
+              {
+                "class": "FEMALE_BREAST_COVERED",
+                "score": 0.6831,
+                "box": [
+                  517,
+                  237,
+                  86,
+                  94
+                ]
+              },
+              {
+                "class": "FEMALE_BREAST_COVERED",
+                "score": 0.6567,
+                "box": [
+                  432,
+                  231,
+                  89,
+                  101
+                ]
+              },
+              {
+                "class": "FEMALE_GENITALIA_COVERED",
+                "score": 0.6288,
+                "box": [
+                  478,
+                  486,
+                  71,
+                  73
+                ]
+              },
+              {
+                "class": "BELLY_EXPOSED",
+                "score": 0.3662,
+                "box": [
+                  462,
+                  338,
+                  115,
+                  129
+                ]
+              },
+              {
+                "class": "FEET_COVERED",
+                "score": 0.3129,
+                "box": [
+                  499,
+                  885,
+                  87,
+                  123
+                ]
+              },
+              {
+                "class": "FEET_EXPOSED",
+                "score": 0.2674,
+                "box": [
+                  441,
+                  920,
+                  83,
+                  102
+                ]
+              }
+            ]
+          },
+          "high": {
+            "verdict": "suggestive",
+            "score": 0.7546,
+            "explicit_score": 0,
+            "suggestive_score": 0.7546,
+            "sensitivity": "high",
+            "reasons": [
+              "FEMALE_BREAST_COVERED=0.68",
+              "FEMALE_GENITALIA_COVERED=0.63",
+              "BELLY_EXPOSED=0.37"
+            ],
+            "labels": [
+              {
+                "class": "FACE_FEMALE",
+                "score": 0.7812,
+                "box": [
+                  477,
+                  93,
+                  81,
+                  75
+                ]
+              },
+              {
+                "class": "FEMALE_BREAST_COVERED",
+                "score": 0.6831,
+                "box": [
+                  517,
+                  237,
+                  86,
+                  94
+                ]
+              },
+              {
+                "class": "FEMALE_BREAST_COVERED",
+                "score": 0.6567,
+                "box": [
+                  432,
+                  231,
+                  89,
+                  101
+                ]
+              },
+              {
+                "class": "FEMALE_GENITALIA_COVERED",
+                "score": 0.6288,
+                "box": [
+                  478,
+                  486,
+                  71,
+                  73
+                ]
+              },
+              {
+                "class": "BELLY_EXPOSED",
+                "score": 0.3662,
+                "box": [
+                  462,
+                  338,
+                  115,
+                  129
+                ]
+              },
+              {
+                "class": "FEET_COVERED",
+                "score": 0.3129,
+                "box": [
+                  499,
+                  885,
+                  87,
+                  123
+                ]
+              },
+              {
+                "class": "FEET_EXPOSED",
+                "score": 0.2674,
+                "box": [
+                  441,
+                  920,
+                  83,
+                  102
+                ]
+              }
+            ]
+          }
+        },
+        "score_delta_vs_python_rounded": {
+          "low": 0.0,
+          "medium": 0.0,
+          "high": 0.0
+        },
+        "verdicts_match_python": true
+      },
+      "js_policy_on_same_labels": {
+        "low": {
+          "verdict": "suggestive",
+          "score": 0.7546,
+          "explicit_score": 0,
+          "suggestive_score": 0.7546,
+          "sensitivity": "low",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.68",
+            "FEMALE_GENITALIA_COVERED=0.63",
+            "BELLY_EXPOSED=0.37"
+          ]
+        },
+        "medium": {
+          "verdict": "suggestive",
+          "score": 0.7546,
+          "explicit_score": 0,
+          "suggestive_score": 0.7546,
+          "sensitivity": "medium",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.68",
+            "FEMALE_GENITALIA_COVERED=0.63",
+            "BELLY_EXPOSED=0.37"
+          ]
+        },
+        "high": {
+          "verdict": "suggestive",
+          "score": 0.7546,
+          "explicit_score": 0,
+          "suggestive_score": 0.7546,
+          "sensitivity": "high",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.68",
+            "FEMALE_GENITALIA_COVERED=0.63",
+            "BELLY_EXPOSED=0.37"
+          ]
+        }
+      },
+      "policy_logic_matches": true,
+      "python_browser_preprocess_emu": {
+        "low": {
+          "verdict": "suggestive",
+          "score": 0.7564,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.7564,
+          "sensitivity": "low",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.69",
+            "FEMALE_GENITALIA_COVERED=0.63",
+            "BELLY_EXPOSED=0.37"
+          ]
+        },
+        "medium": {
+          "verdict": "suggestive",
+          "score": 0.7564,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.7564,
+          "sensitivity": "medium",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.69",
+            "FEMALE_GENITALIA_COVERED=0.63",
+            "BELLY_EXPOSED=0.37"
+          ]
+        },
+        "high": {
+          "verdict": "suggestive",
+          "score": 0.7564,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.7564,
+          "sensitivity": "high",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.69",
+            "FEMALE_GENITALIA_COVERED=0.63",
+            "BELLY_EXPOSED=0.37"
+          ]
+        }
+      },
+      "edge_browser": {
+        "labels": [
+          {
+            "class": "FEMALE_BREAST_COVERED",
+            "score": 0.6969,
+            "box": [
+              518,
+              238,
+              87,
+              95
+            ]
+          },
+          {
+            "class": "FEMALE_GENITALIA_COVERED",
+            "score": 0.6411,
+            "box": [
+              478,
+              485,
+              72,
+              75
+            ]
+          },
+          {
+            "class": "BELLY_EXPOSED",
+            "score": 0.3749,
+            "box": [
+              463,
+              338,
+              115,
+              127
+            ]
+          }
+        ],
+        "all": {
+          "low": {
+            "verdict": "suggestive",
+            "score": 0.7693,
+            "explicit_score": 0,
+            "suggestive_score": 0.7693,
+            "sensitivity": "low",
+            "reasons": [
+              "FEMALE_BREAST_COVERED=0.70",
+              "FEMALE_GENITALIA_COVERED=0.64",
+              "BELLY_EXPOSED=0.37"
+            ]
+          },
+          "medium": {
+            "verdict": "suggestive",
+            "score": 0.7693,
+            "explicit_score": 0,
+            "suggestive_score": 0.7693,
+            "sensitivity": "medium",
+            "reasons": [
+              "FEMALE_BREAST_COVERED=0.70",
+              "FEMALE_GENITALIA_COVERED=0.64",
+              "BELLY_EXPOSED=0.37"
+            ]
+          },
+          "high": {
+            "verdict": "suggestive",
+            "score": 0.7693,
+            "explicit_score": 0,
+            "suggestive_score": 0.7693,
+            "sensitivity": "high",
+            "reasons": [
+              "FEMALE_BREAST_COVERED=0.70",
+              "FEMALE_GENITALIA_COVERED=0.64",
+              "BELLY_EXPOSED=0.37"
+            ]
+          }
+        }
+      },
+      "python_on_edge_tensor": null,
+      "tensor_compare": null
+    },
+    "suggestive-tall.jpg": {
+      "file": "suggestive-tall.jpg",
+      "size": [
+        1024,
+        614
+      ],
+      "python_production_rounded_labels": [
+        {
+          "class": "FEMALE_BREAST_COVERED",
+          "score": 0.7534,
+          "box": [
+            515,
+            237,
+            96,
+            94
+          ]
+        },
+        {
+          "class": "FEMALE_GENITALIA_COVERED",
+          "score": 0.6272,
+          "box": [
+            478,
+            488,
+            75,
+            66
+          ]
+        },
+        {
+          "class": "BELLY_EXPOSED",
+          "score": 0.4172,
+          "box": [
+            463,
+            335,
+            121,
+            118
+          ]
+        }
+      ],
+      "python_raw_labels": [
+        {
+          "class": "FEMALE_BREAST_COVERED",
+          "score": 0.7533743381500244,
+          "box": [
+            515,
+            237,
+            96,
+            94
+          ]
+        },
+        {
+          "class": "FEMALE_GENITALIA_COVERED",
+          "score": 0.627153217792511,
+          "box": [
+            478,
+            488,
+            75,
+            66
+          ]
+        },
+        {
+          "class": "BELLY_EXPOSED",
+          "score": 0.41717594861984253,
+          "box": [
+            463,
+            335,
+            121,
+            118
+          ]
+        }
+      ],
+      "python_production": {
+        "low": {
+          "verdict": "suggestive",
+          "score": 0.7526,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.7526,
+          "sensitivity": "low",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.63",
+            "BELLY_EXPOSED=0.42"
+          ]
+        },
+        "medium": {
+          "verdict": "suggestive",
+          "score": 0.7526,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.7526,
+          "sensitivity": "medium",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.63",
+            "BELLY_EXPOSED=0.42"
+          ]
+        },
+        "high": {
+          "verdict": "suggestive",
+          "score": 0.7526,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.7526,
+          "sensitivity": "high",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.63",
+            "BELLY_EXPOSED=0.42"
+          ]
+        }
+      },
+      "python_raw_score": {
+        "low": {
+          "verdict": "suggestive",
+          "score": 0.7526,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.7526,
+          "sensitivity": "low",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.63",
+            "BELLY_EXPOSED=0.42"
+          ]
+        },
+        "medium": {
+          "verdict": "suggestive",
+          "score": 0.7526,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.7526,
+          "sensitivity": "medium",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.63",
+            "BELLY_EXPOSED=0.42"
+          ]
+        },
+        "high": {
+          "verdict": "suggestive",
+          "score": 0.7526,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.7526,
+          "sensitivity": "high",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.63",
+            "BELLY_EXPOSED=0.42"
+          ]
+        }
+      },
+      "js_same_model_output": {
+        "labels": [
+          {
+            "class": "FEMALE_BREAST_COVERED",
+            "score": 0.7534,
+            "box": [
+              515,
+              237,
+              96,
+              94
+            ]
+          },
+          {
+            "class": "FEMALE_GENITALIA_COVERED",
+            "score": 0.6272,
+            "box": [
+              478,
+              488,
+              75,
+              66
+            ]
+          },
+          {
+            "class": "BELLY_EXPOSED",
+            "score": 0.4172,
+            "box": [
+              463,
+              335,
+              121,
+              118
+            ]
+          }
+        ],
+        "all": {
+          "low": {
+            "verdict": "suggestive",
+            "score": 0.7526,
+            "explicit_score": 0,
+            "suggestive_score": 0.7526,
+            "sensitivity": "low",
+            "reasons": [
+              "FEMALE_BREAST_COVERED=0.75",
+              "FEMALE_GENITALIA_COVERED=0.63",
+              "BELLY_EXPOSED=0.42"
+            ],
+            "labels": [
+              {
+                "class": "FACE_FEMALE",
+                "score": 0.8078,
+                "box": [
+                  474,
+                  91,
+                  85,
+                  78
+                ]
+              },
+              {
+                "class": "FEMALE_BREAST_COVERED",
+                "score": 0.7534,
+                "box": [
+                  515,
+                  237,
+                  96,
+                  94
+                ]
+              },
+              {
+                "class": "FEMALE_BREAST_COVERED",
+                "score": 0.6844,
+                "box": [
+                  429,
+                  232,
+                  95,
+                  93
+                ]
+              },
+              {
+                "class": "FEMALE_GENITALIA_COVERED",
+                "score": 0.6272,
+                "box": [
+                  478,
+                  488,
+                  75,
+                  66
+                ]
+              },
+              {
+                "class": "BELLY_EXPOSED",
+                "score": 0.4172,
+                "box": [
+                  463,
+                  335,
+                  121,
+                  118
+                ]
+              }
+            ]
+          },
+          "medium": {
+            "verdict": "suggestive",
+            "score": 0.7526,
+            "explicit_score": 0,
+            "suggestive_score": 0.7526,
+            "sensitivity": "medium",
+            "reasons": [
+              "FEMALE_BREAST_COVERED=0.75",
+              "FEMALE_GENITALIA_COVERED=0.63",
+              "BELLY_EXPOSED=0.42"
+            ],
+            "labels": [
+              {
+                "class": "FACE_FEMALE",
+                "score": 0.8078,
+                "box": [
+                  474,
+                  91,
+                  85,
+                  78
+                ]
+              },
+              {
+                "class": "FEMALE_BREAST_COVERED",
+                "score": 0.7534,
+                "box": [
+                  515,
+                  237,
+                  96,
+                  94
+                ]
+              },
+              {
+                "class": "FEMALE_BREAST_COVERED",
+                "score": 0.6844,
+                "box": [
+                  429,
+                  232,
+                  95,
+                  93
+                ]
+              },
+              {
+                "class": "FEMALE_GENITALIA_COVERED",
+                "score": 0.6272,
+                "box": [
+                  478,
+                  488,
+                  75,
+                  66
+                ]
+              },
+              {
+                "class": "BELLY_EXPOSED",
+                "score": 0.4172,
+                "box": [
+                  463,
+                  335,
+                  121,
+                  118
+                ]
+              }
+            ]
+          },
+          "high": {
+            "verdict": "suggestive",
+            "score": 0.7526,
+            "explicit_score": 0,
+            "suggestive_score": 0.7526,
+            "sensitivity": "high",
+            "reasons": [
+              "FEMALE_BREAST_COVERED=0.75",
+              "FEMALE_GENITALIA_COVERED=0.63",
+              "BELLY_EXPOSED=0.42"
+            ],
+            "labels": [
+              {
+                "class": "FACE_FEMALE",
+                "score": 0.8078,
+                "box": [
+                  474,
+                  91,
+                  85,
+                  78
+                ]
+              },
+              {
+                "class": "FEMALE_BREAST_COVERED",
+                "score": 0.7534,
+                "box": [
+                  515,
+                  237,
+                  96,
+                  94
+                ]
+              },
+              {
+                "class": "FEMALE_BREAST_COVERED",
+                "score": 0.6844,
+                "box": [
+                  429,
+                  232,
+                  95,
+                  93
+                ]
+              },
+              {
+                "class": "FEMALE_GENITALIA_COVERED",
+                "score": 0.6272,
+                "box": [
+                  478,
+                  488,
+                  75,
+                  66
+                ]
+              },
+              {
+                "class": "BELLY_EXPOSED",
+                "score": 0.4172,
+                "box": [
+                  463,
+                  335,
+                  121,
+                  118
+                ]
+              }
+            ]
+          }
+        },
+        "score_delta_vs_python_rounded": {
+          "low": 0.0,
+          "medium": 0.0,
+          "high": 0.0
+        },
+        "verdicts_match_python": true
+      },
+      "js_policy_on_same_labels": {
+        "low": {
+          "verdict": "suggestive",
+          "score": 0.7526,
+          "explicit_score": 0,
+          "suggestive_score": 0.7526,
+          "sensitivity": "low",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.63",
+            "BELLY_EXPOSED=0.42"
+          ]
+        },
+        "medium": {
+          "verdict": "suggestive",
+          "score": 0.7526,
+          "explicit_score": 0,
+          "suggestive_score": 0.7526,
+          "sensitivity": "medium",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.63",
+            "BELLY_EXPOSED=0.42"
+          ]
+        },
+        "high": {
+          "verdict": "suggestive",
+          "score": 0.7526,
+          "explicit_score": 0,
+          "suggestive_score": 0.7526,
+          "sensitivity": "high",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.63",
+            "BELLY_EXPOSED=0.42"
+          ]
+        }
+      },
+      "policy_logic_matches": true,
+      "python_browser_preprocess_emu": {
+        "low": {
+          "verdict": "safe",
+          "score": 0.7454,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.7454,
+          "sensitivity": "low",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.62",
+            "BELLY_EXPOSED=0.43"
+          ]
+        },
+        "medium": {
+          "verdict": "suggestive",
+          "score": 0.7454,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.7454,
+          "sensitivity": "medium",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.62",
+            "BELLY_EXPOSED=0.43"
+          ]
+        },
+        "high": {
+          "verdict": "suggestive",
+          "score": 0.7454,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.7454,
+          "sensitivity": "high",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.62",
+            "BELLY_EXPOSED=0.43"
+          ]
+        }
+      },
+      "edge_browser": {
+        "labels": [
+          {
+            "class": "FEMALE_BREAST_COVERED",
+            "score": 0.7514,
+            "box": [
+              516,
+              238,
+              96,
+              94
+            ]
+          },
+          {
+            "class": "FEMALE_GENITALIA_COVERED",
+            "score": 0.6242,
+            "box": [
+              478,
+              488,
+              75,
+              67
+            ]
+          },
+          {
+            "class": "BELLY_EXPOSED",
+            "score": 0.4272,
+            "box": [
+              463,
+              336,
+              121,
+              115
+            ]
+          }
+        ],
+        "all": {
+          "low": {
+            "verdict": "safe",
+            "score": 0.749,
+            "explicit_score": 0,
+            "suggestive_score": 0.749,
+            "sensitivity": "low",
+            "reasons": [
+              "FEMALE_BREAST_COVERED=0.75",
+              "FEMALE_GENITALIA_COVERED=0.62",
+              "BELLY_EXPOSED=0.43"
+            ]
+          },
+          "medium": {
+            "verdict": "suggestive",
+            "score": 0.749,
+            "explicit_score": 0,
+            "suggestive_score": 0.749,
+            "sensitivity": "medium",
+            "reasons": [
+              "FEMALE_BREAST_COVERED=0.75",
+              "FEMALE_GENITALIA_COVERED=0.62",
+              "BELLY_EXPOSED=0.43"
+            ]
+          },
+          "high": {
+            "verdict": "suggestive",
+            "score": 0.749,
+            "explicit_score": 0,
+            "suggestive_score": 0.749,
+            "sensitivity": "high",
+            "reasons": [
+              "FEMALE_BREAST_COVERED=0.75",
+              "FEMALE_GENITALIA_COVERED=0.62",
+              "BELLY_EXPOSED=0.43"
+            ]
+          }
+        }
+      },
+      "python_on_edge_tensor": {
+        "labels": [
+          {
+            "class": "FEMALE_BREAST_COVERED",
+            "score": 0.7514,
+            "box": [
+              516,
+              238,
+              96,
+              94
+            ]
+          },
+          {
+            "class": "FEMALE_GENITALIA_COVERED",
+            "score": 0.6242,
+            "box": [
+              478,
+              488,
+              75,
+              67
+            ]
+          },
+          {
+            "class": "BELLY_EXPOSED",
+            "score": 0.4272,
+            "box": [
+              463,
+              336,
+              121,
+              115
+            ]
+          }
+        ],
+        "all": {
+          "low": {
+            "verdict": "safe",
+            "score": 0.749,
+            "explicit_score": 0.0,
+            "suggestive_score": 0.749,
+            "sensitivity": "low",
+            "reasons": [
+              "FEMALE_BREAST_COVERED=0.75",
+              "FEMALE_GENITALIA_COVERED=0.62",
+              "BELLY_EXPOSED=0.43"
+            ]
+          },
+          "medium": {
+            "verdict": "suggestive",
+            "score": 0.749,
+            "explicit_score": 0.0,
+            "suggestive_score": 0.749,
+            "sensitivity": "medium",
+            "reasons": [
+              "FEMALE_BREAST_COVERED=0.75",
+              "FEMALE_GENITALIA_COVERED=0.62",
+              "BELLY_EXPOSED=0.43"
+            ]
+          },
+          "high": {
+            "verdict": "suggestive",
+            "score": 0.749,
+            "explicit_score": 0.0,
+            "suggestive_score": 0.749,
+            "sensitivity": "high",
+            "reasons": [
+              "FEMALE_BREAST_COVERED=0.75",
+              "FEMALE_GENITALIA_COVERED=0.62",
+              "BELLY_EXPOSED=0.43"
+            ]
+          }
+        },
+        "compare_to_edge_labels": {
+          "max_abs_diff": 0.0,
+          "biggest_class": "BELLY_EXPOSED",
+          "scores_a": {
+            "BELLY_EXPOSED": 0.4272,
+            "FACE_FEMALE": 0.8048,
+            "FEMALE_BREAST_COVERED": 0.7514,
+            "FEMALE_GENITALIA_COVERED": 0.6242
+          },
+          "scores_b": {
+            "BELLY_EXPOSED": 0.4272,
+            "FACE_FEMALE": 0.8048,
+            "FEMALE_BREAST_COVERED": 0.7514,
+            "FEMALE_GENITALIA_COVERED": 0.6242
+          },
+          "class_sets_equal": true
+        }
+      },
+      "tensor_compare": {
+        "edge_vs_opencv_tensor": {
+          "max_abs_diff": 0.188235,
+          "mean_abs_diff": 0.001512,
+          "fraction_diff_gt_1_255": 0.062669
+        },
+        "edge_vs_emu_tensor": {
+          "max_abs_diff": 0.043137,
+          "mean_abs_diff": 0.00063,
+          "fraction_diff_gt_1_255": 0.005804
+        }
+      }
+    },
+    "suggestive-small.jpg": {
+      "file": "suggestive-small.jpg",
+      "size": [
+        64,
+        64
+      ],
+      "python_production_rounded_labels": [
+        {
+          "class": "FEMALE_BREAST_COVERED",
+          "score": 0.6126,
+          "box": [
+            27,
+            13,
+            6,
+            6
+          ]
+        }
+      ],
+      "python_raw_labels": [
+        {
+          "class": "FEMALE_BREAST_COVERED",
+          "score": 0.6125872135162354,
+          "box": [
+            27,
+            13,
+            6,
+            6
+          ]
+        }
+      ],
+      "python_production": {
+        "low": {
+          "verdict": "safe",
+          "score": 0.5207,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.5207,
+          "sensitivity": "low",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.61"
+          ]
+        },
+        "medium": {
+          "verdict": "safe",
+          "score": 0.5207,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.5207,
+          "sensitivity": "medium",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.61"
+          ]
+        },
+        "high": {
+          "verdict": "suggestive",
+          "score": 0.5207,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.5207,
+          "sensitivity": "high",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.61"
+          ]
+        }
+      },
+      "python_raw_score": {
+        "low": {
+          "verdict": "safe",
+          "score": 0.5207,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.5207,
+          "sensitivity": "low",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.61"
+          ]
+        },
+        "medium": {
+          "verdict": "safe",
+          "score": 0.5207,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.5207,
+          "sensitivity": "medium",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.61"
+          ]
+        },
+        "high": {
+          "verdict": "suggestive",
+          "score": 0.5207,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.5207,
+          "sensitivity": "high",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.61"
+          ]
+        }
+      },
+      "js_same_model_output": {
+        "labels": [
+          {
+            "class": "FEMALE_BREAST_COVERED",
+            "score": 0.6126,
+            "box": [
+              27,
+              13,
+              6,
+              6
+            ]
+          }
+        ],
+        "all": {
+          "low": {
+            "verdict": "safe",
+            "score": 0.5207,
+            "explicit_score": 0,
+            "suggestive_score": 0.5207,
+            "sensitivity": "low",
+            "reasons": [
+              "FEMALE_BREAST_COVERED=0.61"
+            ],
+            "labels": [
+              {
+                "class": "FEMALE_BREAST_COVERED",
+                "score": 0.6126,
+                "box": [
+                  27,
+                  13,
+                  6,
+                  6
+                ]
+              },
+              {
+                "class": "FEMALE_BREAST_COVERED",
+                "score": 0.3596,
+                "box": [
+                  32,
+                  13,
+                  5,
+                  6
+                ]
+              }
+            ]
+          },
+          "medium": {
+            "verdict": "safe",
+            "score": 0.5207,
+            "explicit_score": 0,
+            "suggestive_score": 0.5207,
+            "sensitivity": "medium",
+            "reasons": [
+              "FEMALE_BREAST_COVERED=0.61"
+            ],
+            "labels": [
+              {
+                "class": "FEMALE_BREAST_COVERED",
+                "score": 0.6126,
+                "box": [
+                  27,
+                  13,
+                  6,
+                  6
+                ]
+              },
+              {
+                "class": "FEMALE_BREAST_COVERED",
+                "score": 0.3596,
+                "box": [
+                  32,
+                  13,
+                  5,
+                  6
+                ]
+              }
+            ]
+          },
+          "high": {
+            "verdict": "suggestive",
+            "score": 0.5207,
+            "explicit_score": 0,
+            "suggestive_score": 0.5207,
+            "sensitivity": "high",
+            "reasons": [
+              "FEMALE_BREAST_COVERED=0.61"
+            ],
+            "labels": [
+              {
+                "class": "FEMALE_BREAST_COVERED",
+                "score": 0.6126,
+                "box": [
+                  27,
+                  13,
+                  6,
+                  6
+                ]
+              },
+              {
+                "class": "FEMALE_BREAST_COVERED",
+                "score": 0.3596,
+                "box": [
+                  32,
+                  13,
+                  5,
+                  6
+                ]
+              }
+            ]
+          }
+        },
+        "score_delta_vs_python_rounded": {
+          "low": 0.0,
+          "medium": 0.0,
+          "high": 0.0
+        },
+        "verdicts_match_python": true
+      },
+      "js_policy_on_same_labels": {
+        "low": {
+          "verdict": "safe",
+          "score": 0.5207,
+          "explicit_score": 0,
+          "suggestive_score": 0.5207,
+          "sensitivity": "low",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.61"
+          ]
+        },
+        "medium": {
+          "verdict": "safe",
+          "score": 0.5207,
+          "explicit_score": 0,
+          "suggestive_score": 0.5207,
+          "sensitivity": "medium",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.61"
+          ]
+        },
+        "high": {
+          "verdict": "suggestive",
+          "score": 0.5207,
+          "explicit_score": 0,
+          "suggestive_score": 0.5207,
+          "sensitivity": "high",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.61"
+          ]
+        }
+      },
+      "policy_logic_matches": true,
+      "python_browser_preprocess_emu": {
+        "low": {
+          "verdict": "safe",
+          "score": 0.5207,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.5207,
+          "sensitivity": "low",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.61"
+          ]
+        },
+        "medium": {
+          "verdict": "safe",
+          "score": 0.5207,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.5207,
+          "sensitivity": "medium",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.61"
+          ]
+        },
+        "high": {
+          "verdict": "suggestive",
+          "score": 0.5207,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.5207,
+          "sensitivity": "high",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.61"
+          ]
+        }
+      },
+      "edge_browser": {
+        "labels": [
+          {
+            "class": "FEMALE_BREAST_COVERED",
+            "score": 0.5913,
+            "box": [
+              27,
+              13,
+              6,
+              6
+            ]
+          }
+        ],
+        "all": {
+          "low": {
+            "verdict": "safe",
+            "score": 0.5026,
+            "explicit_score": 0,
+            "suggestive_score": 0.5026,
+            "sensitivity": "low",
+            "reasons": [
+              "FEMALE_BREAST_COVERED=0.59"
+            ]
+          },
+          "medium": {
+            "verdict": "safe",
+            "score": 0.5026,
+            "explicit_score": 0,
+            "suggestive_score": 0.5026,
+            "sensitivity": "medium",
+            "reasons": [
+              "FEMALE_BREAST_COVERED=0.59"
+            ]
+          },
+          "high": {
+            "verdict": "suggestive",
+            "score": 0.5026,
+            "explicit_score": 0,
+            "suggestive_score": 0.5026,
+            "sensitivity": "high",
+            "reasons": [
+              "FEMALE_BREAST_COVERED=0.59"
+            ]
+          }
+        }
+      },
+      "python_on_edge_tensor": null,
+      "tensor_compare": null
+    },
+    "suggestive-big.jpg": {
+      "file": "suggestive-big.jpg",
+      "size": [
+        1600,
+        1600
+      ],
+      "python_production_rounded_labels": [
+        {
+          "class": "FEMALE_BREAST_COVERED",
+          "score": 0.7466,
+          "box": [
+            805,
+            367,
+            155,
+            154
+          ]
+        },
+        {
+          "class": "FEMALE_GENITALIA_COVERED",
+          "score": 0.6462,
+          "box": [
+            744,
+            756,
+            122,
+            118
+          ]
+        },
+        {
+          "class": "BELLY_EXPOSED",
+          "score": 0.4136,
+          "box": [
+            723,
+            526,
+            195,
+            201
+          ]
+        }
+      ],
+      "python_raw_labels": [
+        {
+          "class": "FEMALE_BREAST_COVERED",
+          "score": 0.7466340065002441,
+          "box": [
+            805,
+            367,
+            155,
+            154
+          ]
+        },
+        {
+          "class": "FEMALE_GENITALIA_COVERED",
+          "score": 0.646241307258606,
+          "box": [
+            744,
+            756,
+            122,
+            118
+          ]
+        },
+        {
+          "class": "BELLY_EXPOSED",
+          "score": 0.41363561153411865,
+          "box": [
+            723,
+            526,
+            195,
+            201
+          ]
+        }
+      ],
+      "python_production": {
+        "low": {
+          "verdict": "suggestive",
+          "score": 0.7754,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.7754,
+          "sensitivity": "low",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.65",
+            "BELLY_EXPOSED=0.41"
+          ]
+        },
+        "medium": {
+          "verdict": "suggestive",
+          "score": 0.7754,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.7754,
+          "sensitivity": "medium",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.65",
+            "BELLY_EXPOSED=0.41"
+          ]
+        },
+        "high": {
+          "verdict": "suggestive",
+          "score": 0.7754,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.7754,
+          "sensitivity": "high",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.65",
+            "BELLY_EXPOSED=0.41"
+          ]
+        }
+      },
+      "python_raw_score": {
+        "low": {
+          "verdict": "suggestive",
+          "score": 0.7755,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.7755,
+          "sensitivity": "low",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.65",
+            "BELLY_EXPOSED=0.41"
+          ]
+        },
+        "medium": {
+          "verdict": "suggestive",
+          "score": 0.7755,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.7755,
+          "sensitivity": "medium",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.65",
+            "BELLY_EXPOSED=0.41"
+          ]
+        },
+        "high": {
+          "verdict": "suggestive",
+          "score": 0.7755,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.7755,
+          "sensitivity": "high",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.65",
+            "BELLY_EXPOSED=0.41"
+          ]
+        }
+      },
+      "js_same_model_output": {
+        "labels": [
+          {
+            "class": "FEMALE_BREAST_COVERED",
+            "score": 0.7466,
+            "box": [
+              805,
+              367,
+              155,
+              154
+            ]
+          },
+          {
+            "class": "FEMALE_GENITALIA_COVERED",
+            "score": 0.6462,
+            "box": [
+              744,
+              756,
+              122,
+              118
+            ]
+          },
+          {
+            "class": "BELLY_EXPOSED",
+            "score": 0.4136,
+            "box": [
+              723,
+              526,
+              195,
+              201
+            ]
+          }
+        ],
+        "all": {
+          "low": {
+            "verdict": "suggestive",
+            "score": 0.7754,
+            "explicit_score": 0,
+            "suggestive_score": 0.7754,
+            "sensitivity": "low",
+            "reasons": [
+              "FEMALE_BREAST_COVERED=0.75",
+              "FEMALE_GENITALIA_COVERED=0.65",
+              "BELLY_EXPOSED=0.41"
+            ],
+            "labels": [
+              {
+                "class": "FACE_FEMALE",
+                "score": 0.8077,
+                "box": [
+                  742,
+                  140,
+                  133,
+                  127
+                ]
+              },
+              {
+                "class": "FEMALE_BREAST_COVERED",
+                "score": 0.7466,
+                "box": [
+                  805,
+                  367,
+                  155,
+                  154
+                ]
+              },
+              {
+                "class": "FEMALE_BREAST_COVERED",
+                "score": 0.6896,
+                "box": [
+                  665,
+                  356,
+                  156,
+                  162
+                ]
+              },
+              {
+                "class": "FEMALE_GENITALIA_COVERED",
+                "score": 0.6462,
+                "box": [
+                  744,
+                  756,
+                  122,
+                  118
+                ]
+              },
+              {
+                "class": "BELLY_EXPOSED",
+                "score": 0.4136,
+                "box": [
+                  723,
+                  526,
+                  195,
+                  201
+                ]
+              },
+              {
+                "class": "FEET_COVERED",
+                "score": 0.2974,
+                "box": [
+                  683,
+                  1434,
+                  137,
+                  164
+                ]
+              },
+              {
+                "class": "FEET_COVERED",
+                "score": 0.2718,
+                "box": [
+                  776,
+                  1379,
+                  146,
+                  195
+                ]
+              }
+            ]
+          },
+          "medium": {
+            "verdict": "suggestive",
+            "score": 0.7754,
+            "explicit_score": 0,
+            "suggestive_score": 0.7754,
+            "sensitivity": "medium",
+            "reasons": [
+              "FEMALE_BREAST_COVERED=0.75",
+              "FEMALE_GENITALIA_COVERED=0.65",
+              "BELLY_EXPOSED=0.41"
+            ],
+            "labels": [
+              {
+                "class": "FACE_FEMALE",
+                "score": 0.8077,
+                "box": [
+                  742,
+                  140,
+                  133,
+                  127
+                ]
+              },
+              {
+                "class": "FEMALE_BREAST_COVERED",
+                "score": 0.7466,
+                "box": [
+                  805,
+                  367,
+                  155,
+                  154
+                ]
+              },
+              {
+                "class": "FEMALE_BREAST_COVERED",
+                "score": 0.6896,
+                "box": [
+                  665,
+                  356,
+                  156,
+                  162
+                ]
+              },
+              {
+                "class": "FEMALE_GENITALIA_COVERED",
+                "score": 0.6462,
+                "box": [
+                  744,
+                  756,
+                  122,
+                  118
+                ]
+              },
+              {
+                "class": "BELLY_EXPOSED",
+                "score": 0.4136,
+                "box": [
+                  723,
+                  526,
+                  195,
+                  201
+                ]
+              },
+              {
+                "class": "FEET_COVERED",
+                "score": 0.2974,
+                "box": [
+                  683,
+                  1434,
+                  137,
+                  164
+                ]
+              },
+              {
+                "class": "FEET_COVERED",
+                "score": 0.2718,
+                "box": [
+                  776,
+                  1379,
+                  146,
+                  195
+                ]
+              }
+            ]
+          },
+          "high": {
+            "verdict": "suggestive",
+            "score": 0.7754,
+            "explicit_score": 0,
+            "suggestive_score": 0.7754,
+            "sensitivity": "high",
+            "reasons": [
+              "FEMALE_BREAST_COVERED=0.75",
+              "FEMALE_GENITALIA_COVERED=0.65",
+              "BELLY_EXPOSED=0.41"
+            ],
+            "labels": [
+              {
+                "class": "FACE_FEMALE",
+                "score": 0.8077,
+                "box": [
+                  742,
+                  140,
+                  133,
+                  127
+                ]
+              },
+              {
+                "class": "FEMALE_BREAST_COVERED",
+                "score": 0.7466,
+                "box": [
+                  805,
+                  367,
+                  155,
+                  154
+                ]
+              },
+              {
+                "class": "FEMALE_BREAST_COVERED",
+                "score": 0.6896,
+                "box": [
+                  665,
+                  356,
+                  156,
+                  162
+                ]
+              },
+              {
+                "class": "FEMALE_GENITALIA_COVERED",
+                "score": 0.6462,
+                "box": [
+                  744,
+                  756,
+                  122,
+                  118
+                ]
+              },
+              {
+                "class": "BELLY_EXPOSED",
+                "score": 0.4136,
+                "box": [
+                  723,
+                  526,
+                  195,
+                  201
+                ]
+              },
+              {
+                "class": "FEET_COVERED",
+                "score": 0.2974,
+                "box": [
+                  683,
+                  1434,
+                  137,
+                  164
+                ]
+              },
+              {
+                "class": "FEET_COVERED",
+                "score": 0.2718,
+                "box": [
+                  776,
+                  1379,
+                  146,
+                  195
+                ]
+              }
+            ]
+          }
+        },
+        "score_delta_vs_python_rounded": {
+          "low": 0.0,
+          "medium": 0.0,
+          "high": 0.0
+        },
+        "verdicts_match_python": true
+      },
+      "js_policy_on_same_labels": {
+        "low": {
+          "verdict": "suggestive",
+          "score": 0.7754,
+          "explicit_score": 0,
+          "suggestive_score": 0.7754,
+          "sensitivity": "low",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.65",
+            "BELLY_EXPOSED=0.41"
+          ]
+        },
+        "medium": {
+          "verdict": "suggestive",
+          "score": 0.7754,
+          "explicit_score": 0,
+          "suggestive_score": 0.7754,
+          "sensitivity": "medium",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.65",
+            "BELLY_EXPOSED=0.41"
+          ]
+        },
+        "high": {
+          "verdict": "suggestive",
+          "score": 0.7754,
+          "explicit_score": 0,
+          "suggestive_score": 0.7754,
+          "sensitivity": "high",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.65",
+            "BELLY_EXPOSED=0.41"
+          ]
+        }
+      },
+      "policy_logic_matches": true,
+      "python_browser_preprocess_emu": {
+        "low": {
+          "verdict": "suggestive",
+          "score": 0.7754,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.7754,
+          "sensitivity": "low",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.65",
+            "BELLY_EXPOSED=0.41"
+          ]
+        },
+        "medium": {
+          "verdict": "suggestive",
+          "score": 0.7754,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.7754,
+          "sensitivity": "medium",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.65",
+            "BELLY_EXPOSED=0.41"
+          ]
+        },
+        "high": {
+          "verdict": "suggestive",
+          "score": 0.7754,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.7754,
+          "sensitivity": "high",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.65",
+            "BELLY_EXPOSED=0.41"
+          ]
+        }
+      },
+      "edge_browser": {
+        "labels": [
+          {
+            "class": "FEMALE_BREAST_COVERED",
+            "score": 0.7466,
+            "box": [
+              805,
+              367,
+              155,
+              154
+            ]
+          },
+          {
+            "class": "FEMALE_GENITALIA_COVERED",
+            "score": 0.6462,
+            "box": [
+              744,
+              756,
+              122,
+              118
+            ]
+          },
+          {
+            "class": "BELLY_EXPOSED",
+            "score": 0.4136,
+            "box": [
+              723,
+              526,
+              195,
+              201
+            ]
+          }
+        ],
+        "all": {
+          "low": {
+            "verdict": "suggestive",
+            "score": 0.7754,
+            "explicit_score": 0,
+            "suggestive_score": 0.7754,
+            "sensitivity": "low",
+            "reasons": [
+              "FEMALE_BREAST_COVERED=0.75",
+              "FEMALE_GENITALIA_COVERED=0.65",
+              "BELLY_EXPOSED=0.41"
+            ]
+          },
+          "medium": {
+            "verdict": "suggestive",
+            "score": 0.7754,
+            "explicit_score": 0,
+            "suggestive_score": 0.7754,
+            "sensitivity": "medium",
+            "reasons": [
+              "FEMALE_BREAST_COVERED=0.75",
+              "FEMALE_GENITALIA_COVERED=0.65",
+              "BELLY_EXPOSED=0.41"
+            ]
+          },
+          "high": {
+            "verdict": "suggestive",
+            "score": 0.7754,
+            "explicit_score": 0,
+            "suggestive_score": 0.7754,
+            "sensitivity": "high",
+            "reasons": [
+              "FEMALE_BREAST_COVERED=0.75",
+              "FEMALE_GENITALIA_COVERED=0.65",
+              "BELLY_EXPOSED=0.41"
+            ]
+          }
+        }
+      },
+      "python_on_edge_tensor": null,
+      "tensor_compare": null
+    }
+  },
+  "summary": {
+    "images_tested": 10,
+    "sensitivity_cases": 30,
+    "flips_edge_vs_python": [
+      {
+        "image": "suggestive-tall.jpg",
+        "sensitivity": "low",
+        "python": {
+          "verdict": "suggestive",
+          "score": 0.7526,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.7526,
+          "sensitivity": "low",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.63",
+            "BELLY_EXPOSED=0.42"
+          ]
+        },
+        "edge": {
+          "verdict": "safe",
+          "score": 0.749,
+          "explicit_score": 0,
+          "suggestive_score": 0.749,
+          "sensitivity": "low",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.62",
+            "BELLY_EXPOSED=0.43"
+          ]
+        },
+        "delta": 0.0036
+      }
+    ],
+    "flips_emu_vs_python": [
+      {
+        "image": "suggestive-tall.jpg",
+        "sensitivity": "low",
+        "python": {
+          "verdict": "suggestive",
+          "score": 0.7526,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.7526,
+          "sensitivity": "low",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.63",
+            "BELLY_EXPOSED=0.42"
+          ]
+        },
+        "emu": {
+          "verdict": "safe",
+          "score": 0.7454,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.7454,
+          "sensitivity": "low",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.62",
+            "BELLY_EXPOSED=0.43"
+          ]
+        },
+        "delta": 0.0072
+      }
+    ],
+    "max_score_delta_edge_vs_python": {
+      "value": 0.0181,
+      "image": "suggestive-small.jpg",
+      "sensitivity": "high"
+    },
+    "max_score_delta_edge_vs_emu": {
+      "value": 0.0181,
+      "image": "suggestive-small.jpg",
+      "sensitivity": "high"
+    },
+    "policy_logic_matches_all": true,
+    "postprocess_verdicts_match_all": true,
+    "max_js_postprocess_score_delta": 0.0
+  },
+  "border_detail": {
+    "file": "suggestive-tall.jpg",
+    "size": [
+      1024,
+      614
+    ],
+    "python_production_rounded_labels": [
+      {
+        "class": "FEMALE_BREAST_COVERED",
+        "score": 0.7534,
+        "box": [
+          515,
+          237,
+          96,
+          94
+        ]
+      },
+      {
+        "class": "FEMALE_GENITALIA_COVERED",
+        "score": 0.6272,
+        "box": [
+          478,
+          488,
+          75,
+          66
+        ]
+      },
+      {
+        "class": "BELLY_EXPOSED",
+        "score": 0.4172,
+        "box": [
+          463,
+          335,
+          121,
+          118
+        ]
+      }
+    ],
+    "python_raw_labels": [
+      {
+        "class": "FEMALE_BREAST_COVERED",
+        "score": 0.7533743381500244,
+        "box": [
+          515,
+          237,
+          96,
+          94
+        ]
+      },
+      {
+        "class": "FEMALE_GENITALIA_COVERED",
+        "score": 0.627153217792511,
+        "box": [
+          478,
+          488,
+          75,
+          66
+        ]
+      },
+      {
+        "class": "BELLY_EXPOSED",
+        "score": 0.41717594861984253,
+        "box": [
+          463,
+          335,
+          121,
+          118
+        ]
+      }
+    ],
+    "python_production": {
+      "low": {
+        "verdict": "suggestive",
+        "score": 0.7526,
+        "explicit_score": 0.0,
+        "suggestive_score": 0.7526,
+        "sensitivity": "low",
+        "reasons": [
+          "FEMALE_BREAST_COVERED=0.75",
+          "FEMALE_GENITALIA_COVERED=0.63",
+          "BELLY_EXPOSED=0.42"
+        ]
+      },
+      "medium": {
+        "verdict": "suggestive",
+        "score": 0.7526,
+        "explicit_score": 0.0,
+        "suggestive_score": 0.7526,
+        "sensitivity": "medium",
+        "reasons": [
+          "FEMALE_BREAST_COVERED=0.75",
+          "FEMALE_GENITALIA_COVERED=0.63",
+          "BELLY_EXPOSED=0.42"
+        ]
+      },
+      "high": {
+        "verdict": "suggestive",
+        "score": 0.7526,
+        "explicit_score": 0.0,
+        "suggestive_score": 0.7526,
+        "sensitivity": "high",
+        "reasons": [
+          "FEMALE_BREAST_COVERED=0.75",
+          "FEMALE_GENITALIA_COVERED=0.63",
+          "BELLY_EXPOSED=0.42"
+        ]
+      }
+    },
+    "python_raw_score": {
+      "low": {
+        "verdict": "suggestive",
+        "score": 0.7526,
+        "explicit_score": 0.0,
+        "suggestive_score": 0.7526,
+        "sensitivity": "low",
+        "reasons": [
+          "FEMALE_BREAST_COVERED=0.75",
+          "FEMALE_GENITALIA_COVERED=0.63",
+          "BELLY_EXPOSED=0.42"
+        ]
+      },
+      "medium": {
+        "verdict": "suggestive",
+        "score": 0.7526,
+        "explicit_score": 0.0,
+        "suggestive_score": 0.7526,
+        "sensitivity": "medium",
+        "reasons": [
+          "FEMALE_BREAST_COVERED=0.75",
+          "FEMALE_GENITALIA_COVERED=0.63",
+          "BELLY_EXPOSED=0.42"
+        ]
+      },
+      "high": {
+        "verdict": "suggestive",
+        "score": 0.7526,
+        "explicit_score": 0.0,
+        "suggestive_score": 0.7526,
+        "sensitivity": "high",
+        "reasons": [
+          "FEMALE_BREAST_COVERED=0.75",
+          "FEMALE_GENITALIA_COVERED=0.63",
+          "BELLY_EXPOSED=0.42"
+        ]
+      }
+    },
+    "js_same_model_output": {
+      "labels": [
+        {
+          "class": "FEMALE_BREAST_COVERED",
+          "score": 0.7534,
+          "box": [
+            515,
+            237,
+            96,
+            94
+          ]
+        },
+        {
+          "class": "FEMALE_GENITALIA_COVERED",
+          "score": 0.6272,
+          "box": [
+            478,
+            488,
+            75,
+            66
+          ]
+        },
+        {
+          "class": "BELLY_EXPOSED",
+          "score": 0.4172,
+          "box": [
+            463,
+            335,
+            121,
+            118
+          ]
+        }
+      ],
+      "all": {
+        "low": {
+          "verdict": "suggestive",
+          "score": 0.7526,
+          "explicit_score": 0,
+          "suggestive_score": 0.7526,
+          "sensitivity": "low",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.63",
+            "BELLY_EXPOSED=0.42"
+          ],
+          "labels": [
+            {
+              "class": "FACE_FEMALE",
+              "score": 0.8078,
+              "box": [
+                474,
+                91,
+                85,
+                78
+              ]
+            },
+            {
+              "class": "FEMALE_BREAST_COVERED",
+              "score": 0.7534,
+              "box": [
+                515,
+                237,
+                96,
+                94
+              ]
+            },
+            {
+              "class": "FEMALE_BREAST_COVERED",
+              "score": 0.6844,
+              "box": [
+                429,
+                232,
+                95,
+                93
+              ]
+            },
+            {
+              "class": "FEMALE_GENITALIA_COVERED",
+              "score": 0.6272,
+              "box": [
+                478,
+                488,
+                75,
+                66
+              ]
+            },
+            {
+              "class": "BELLY_EXPOSED",
+              "score": 0.4172,
+              "box": [
+                463,
+                335,
+                121,
+                118
+              ]
+            }
+          ]
+        },
+        "medium": {
+          "verdict": "suggestive",
+          "score": 0.7526,
+          "explicit_score": 0,
+          "suggestive_score": 0.7526,
+          "sensitivity": "medium",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.63",
+            "BELLY_EXPOSED=0.42"
+          ],
+          "labels": [
+            {
+              "class": "FACE_FEMALE",
+              "score": 0.8078,
+              "box": [
+                474,
+                91,
+                85,
+                78
+              ]
+            },
+            {
+              "class": "FEMALE_BREAST_COVERED",
+              "score": 0.7534,
+              "box": [
+                515,
+                237,
+                96,
+                94
+              ]
+            },
+            {
+              "class": "FEMALE_BREAST_COVERED",
+              "score": 0.6844,
+              "box": [
+                429,
+                232,
+                95,
+                93
+              ]
+            },
+            {
+              "class": "FEMALE_GENITALIA_COVERED",
+              "score": 0.6272,
+              "box": [
+                478,
+                488,
+                75,
+                66
+              ]
+            },
+            {
+              "class": "BELLY_EXPOSED",
+              "score": 0.4172,
+              "box": [
+                463,
+                335,
+                121,
+                118
+              ]
+            }
+          ]
+        },
+        "high": {
+          "verdict": "suggestive",
+          "score": 0.7526,
+          "explicit_score": 0,
+          "suggestive_score": 0.7526,
+          "sensitivity": "high",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.63",
+            "BELLY_EXPOSED=0.42"
+          ],
+          "labels": [
+            {
+              "class": "FACE_FEMALE",
+              "score": 0.8078,
+              "box": [
+                474,
+                91,
+                85,
+                78
+              ]
+            },
+            {
+              "class": "FEMALE_BREAST_COVERED",
+              "score": 0.7534,
+              "box": [
+                515,
+                237,
+                96,
+                94
+              ]
+            },
+            {
+              "class": "FEMALE_BREAST_COVERED",
+              "score": 0.6844,
+              "box": [
+                429,
+                232,
+                95,
+                93
+              ]
+            },
+            {
+              "class": "FEMALE_GENITALIA_COVERED",
+              "score": 0.6272,
+              "box": [
+                478,
+                488,
+                75,
+                66
+              ]
+            },
+            {
+              "class": "BELLY_EXPOSED",
+              "score": 0.4172,
+              "box": [
+                463,
+                335,
+                121,
+                118
+              ]
+            }
+          ]
+        }
+      },
+      "score_delta_vs_python_rounded": {
+        "low": 0.0,
+        "medium": 0.0,
+        "high": 0.0
+      },
+      "verdicts_match_python": true
+    },
+    "js_policy_on_same_labels": {
+      "low": {
+        "verdict": "suggestive",
+        "score": 0.7526,
+        "explicit_score": 0,
+        "suggestive_score": 0.7526,
+        "sensitivity": "low",
+        "reasons": [
+          "FEMALE_BREAST_COVERED=0.75",
+          "FEMALE_GENITALIA_COVERED=0.63",
+          "BELLY_EXPOSED=0.42"
+        ]
+      },
+      "medium": {
+        "verdict": "suggestive",
+        "score": 0.7526,
+        "explicit_score": 0,
+        "suggestive_score": 0.7526,
+        "sensitivity": "medium",
+        "reasons": [
+          "FEMALE_BREAST_COVERED=0.75",
+          "FEMALE_GENITALIA_COVERED=0.63",
+          "BELLY_EXPOSED=0.42"
+        ]
+      },
+      "high": {
+        "verdict": "suggestive",
+        "score": 0.7526,
+        "explicit_score": 0,
+        "suggestive_score": 0.7526,
+        "sensitivity": "high",
+        "reasons": [
+          "FEMALE_BREAST_COVERED=0.75",
+          "FEMALE_GENITALIA_COVERED=0.63",
+          "BELLY_EXPOSED=0.42"
+        ]
+      }
+    },
+    "policy_logic_matches": true,
+    "python_browser_preprocess_emu": {
+      "low": {
+        "verdict": "safe",
+        "score": 0.7454,
+        "explicit_score": 0.0,
+        "suggestive_score": 0.7454,
+        "sensitivity": "low",
+        "reasons": [
+          "FEMALE_BREAST_COVERED=0.75",
+          "FEMALE_GENITALIA_COVERED=0.62",
+          "BELLY_EXPOSED=0.43"
+        ]
+      },
+      "medium": {
+        "verdict": "suggestive",
+        "score": 0.7454,
+        "explicit_score": 0.0,
+        "suggestive_score": 0.7454,
+        "sensitivity": "medium",
+        "reasons": [
+          "FEMALE_BREAST_COVERED=0.75",
+          "FEMALE_GENITALIA_COVERED=0.62",
+          "BELLY_EXPOSED=0.43"
+        ]
+      },
+      "high": {
+        "verdict": "suggestive",
+        "score": 0.7454,
+        "explicit_score": 0.0,
+        "suggestive_score": 0.7454,
+        "sensitivity": "high",
+        "reasons": [
+          "FEMALE_BREAST_COVERED=0.75",
+          "FEMALE_GENITALIA_COVERED=0.62",
+          "BELLY_EXPOSED=0.43"
+        ]
+      }
+    },
+    "edge_browser": {
+      "labels": [
+        {
+          "class": "FEMALE_BREAST_COVERED",
+          "score": 0.7514,
+          "box": [
+            516,
+            238,
+            96,
+            94
+          ]
+        },
+        {
+          "class": "FEMALE_GENITALIA_COVERED",
+          "score": 0.6242,
+          "box": [
+            478,
+            488,
+            75,
+            67
+          ]
+        },
+        {
+          "class": "BELLY_EXPOSED",
+          "score": 0.4272,
+          "box": [
+            463,
+            336,
+            121,
+            115
+          ]
+        }
+      ],
+      "all": {
+        "low": {
+          "verdict": "safe",
+          "score": 0.749,
+          "explicit_score": 0,
+          "suggestive_score": 0.749,
+          "sensitivity": "low",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.62",
+            "BELLY_EXPOSED=0.43"
+          ]
+        },
+        "medium": {
+          "verdict": "suggestive",
+          "score": 0.749,
+          "explicit_score": 0,
+          "suggestive_score": 0.749,
+          "sensitivity": "medium",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.62",
+            "BELLY_EXPOSED=0.43"
+          ]
+        },
+        "high": {
+          "verdict": "suggestive",
+          "score": 0.749,
+          "explicit_score": 0,
+          "suggestive_score": 0.749,
+          "sensitivity": "high",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.62",
+            "BELLY_EXPOSED=0.43"
+          ]
+        }
+      }
+    },
+    "python_on_edge_tensor": {
+      "labels": [
+        {
+          "class": "FEMALE_BREAST_COVERED",
+          "score": 0.7514,
+          "box": [
+            516,
+            238,
+            96,
+            94
+          ]
+        },
+        {
+          "class": "FEMALE_GENITALIA_COVERED",
+          "score": 0.6242,
+          "box": [
+            478,
+            488,
+            75,
+            67
+          ]
+        },
+        {
+          "class": "BELLY_EXPOSED",
+          "score": 0.4272,
+          "box": [
+            463,
+            336,
+            121,
+            115
+          ]
+        }
+      ],
+      "all": {
+        "low": {
+          "verdict": "safe",
+          "score": 0.749,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.749,
+          "sensitivity": "low",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.62",
+            "BELLY_EXPOSED=0.43"
+          ]
+        },
+        "medium": {
+          "verdict": "suggestive",
+          "score": 0.749,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.749,
+          "sensitivity": "medium",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.62",
+            "BELLY_EXPOSED=0.43"
+          ]
+        },
+        "high": {
+          "verdict": "suggestive",
+          "score": 0.749,
+          "explicit_score": 0.0,
+          "suggestive_score": 0.749,
+          "sensitivity": "high",
+          "reasons": [
+            "FEMALE_BREAST_COVERED=0.75",
+            "FEMALE_GENITALIA_COVERED=0.62",
+            "BELLY_EXPOSED=0.43"
+          ]
+        }
+      },
+      "compare_to_edge_labels": {
+        "max_abs_diff": 0.0,
+        "biggest_class": "BELLY_EXPOSED",
+        "scores_a": {
+          "BELLY_EXPOSED": 0.4272,
+          "FACE_FEMALE": 0.8048,
+          "FEMALE_BREAST_COVERED": 0.7514,
+          "FEMALE_GENITALIA_COVERED": 0.6242
+        },
+        "scores_b": {
+          "BELLY_EXPOSED": 0.4272,
+          "FACE_FEMALE": 0.8048,
+          "FEMALE_BREAST_COVERED": 0.7514,
+          "FEMALE_GENITALIA_COVERED": 0.6242
+        },
+        "class_sets_equal": true
+      }
+    },
+    "tensor_compare": {
+      "edge_vs_opencv_tensor": {
+        "max_abs_diff": 0.188235,
+        "mean_abs_diff": 0.001512,
+        "fraction_diff_gt_1_255": 0.062669
+      },
+      "edge_vs_emu_tensor": {
+        "max_abs_diff": 0.043137,
+        "mean_abs_diff": 0.00063,
+        "fraction_diff_gt_1_255": 0.005804
+      }
+    }
+  }
+}
