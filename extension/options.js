@@ -1,0 +1,431 @@
+// PornGuard AI settings page.
+//
+// Every card writes one key in chrome.storage.local. The worker listens, so a
+// change applies to open tabs at once.
+
+import {
+  getSettings,
+  saveSettings,
+  isLocked,
+  lockMinutesLeft,
+  cleanDomain,
+  CONFIRM_SENTENCE,
+} from "./settings.js";
+
+const $ = (id) => document.getElementById(id);
+
+const LIST_NAMES = { block: "customBlock", allow: "allowList" };
+let listTab = "block";
+let settings = null;
+
+// ------------------------------------------------------------------- toast
+
+let toastTimer = null;
+function toast(text) {
+  const box = $("toast");
+  box.textContent = text;
+  box.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => box.classList.remove("show"), 3200);
+}
+
+// ------------------------------------------------------- confirm sentence
+
+let sentenceResolve = null;
+
+function askSentence() {
+  $("sentenceText").textContent = CONFIRM_SENTENCE;
+  $("sentenceInput").value = "";
+  $("modal").hidden = false;
+  $("sentenceInput").focus();
+  return new Promise((resolve) => {
+    sentenceResolve = resolve;
+  });
+}
+
+function closeModal(ok) {
+  $("modal").hidden = true;
+  if (sentenceResolve) {
+    sentenceResolve(Boolean(ok) && $("sentenceInput").value.trim() === CONFIRM_SENTENCE);
+    sentenceResolve = null;
+  }
+}
+
+$("modalCancel").addEventListener("click", () => closeModal(false));
+$("modalOk").addEventListener("click", () => {
+  if ($("sentenceInput").value.trim() !== CONFIRM_SENTENCE) {
+    toast("The sentence does not match.");
+    return;
+  }
+  closeModal(true);
+});
+$("sentenceInput").addEventListener("keydown", (event) => {
+  if (event.key === "Enter") closeModal(true);
+  if (event.key === "Escape") closeModal(false);
+});
+
+// ------------------------------------------------------------------- guard
+
+// Returns true when the change may go through.
+async function allowChange(isOff) {
+  if (!isOff) return true;
+  if (isLocked(settings)) {
+    toast(`Locked for ${lockMinutesLeft(settings)} more minute(s). You cannot turn this off now.`);
+    return false;
+  }
+  if (settings.longSentence) {
+    const ok = await askSentence();
+    if (!ok) toast("Protection stays on.");
+    return ok;
+  }
+  return true;
+}
+
+function bindSwitch(id, key, isProtected = true) {
+  const input = $(id);
+  input.addEventListener("change", async () => {
+    const wanted = input.checked;
+    if (isProtected && !wanted) {
+      const ok = await allowChange(true);
+      if (!ok) {
+        input.checked = true;
+        return;
+      }
+    }
+    settings = await saveSettings({ [key]: wanted });
+    render();
+  });
+}
+
+// ------------------------------------------------------------------ render
+
+function render() {
+  const locked = isLocked(settings);
+
+  $("fEnabled").checked = settings.enabled;
+  $("fAdult").checked = settings.blockAdult;
+  $("fShorts").checked = settings.shorts;
+  $("fSafeSearch").checked = settings.safeSearch;
+  $("fQuotes").checked = settings.quotes;
+  $("fSentence").checked = settings.longSentence;
+  $("fReveal").checked = settings.revealSuggestive;
+  $("fSensitivity").value = settings.sensitivity;
+  $("fMode").value = settings.mode;
+
+  $("fEnabled").disabled = locked;
+  $("fAdult").disabled = locked;
+  $("fShorts").disabled = locked;
+  $("fSafeSearch").disabled = locked;
+  $("fSentence").disabled = locked;
+  document.querySelectorAll("[data-category]").forEach((box) => {
+    box.checked = Boolean(settings.categories[box.dataset.category]);
+    box.disabled = locked;
+  });
+
+  // Timer banner
+  const banner = $("lockBanner");
+  banner.hidden = !locked;
+  if (locked) {
+    $("lockText").textContent = `Protection is locked for ${lockMinutesLeft(settings)} more minute(s). No feature can be turned off.`;
+    $("timerBadge").hidden = false;
+    $("timerBadge").textContent = `${lockMinutesLeft(settings)} min left`;
+    $("timerState").hidden = false;
+    $("timerState").textContent = `The lock ends at ${new Date(settings.lockUntil).toLocaleTimeString()}.`;
+    $("timerButtons").querySelectorAll("button").forEach((button) => (button.disabled = true));
+  } else {
+    $("timerBadge").hidden = true;
+    $("timerState").hidden = true;
+    $("timerButtons").querySelectorAll("button").forEach((button) => (button.disabled = false));
+  }
+
+  // Custom link and message
+  $("redirectState").hidden = !settings.redirectUrl;
+  $("redirectState").textContent = settings.redirectUrl
+    ? `Blocked pages go to ${settings.redirectUrl}`
+    : "";
+  $("redirectInput").value = settings.redirectUrl || "";
+  $("messageState").hidden = !settings.customMessage;
+  $("messageState").textContent = settings.customMessage
+    ? `Block page says: "${settings.customMessage}"`
+    : "";
+  $("messageInput").value = settings.customMessage || "";
+
+  renderList();
+}
+
+function renderList() {
+  const key = LIST_NAMES[listTab];
+  const box = $("listBox");
+  box.textContent = "";
+  const items = settings[key] || [];
+
+  $("tabBlock").classList.toggle("active", listTab === "block");
+  $("tabAllow").classList.toggle("active", listTab === "allow");
+  $("listInput").placeholder = listTab === "block" ? "youtube.com" : "safe-site.com";
+  $("listAdd").textContent = listTab === "block" ? "Block More +" : "Allow More +";
+
+  if (!items.length) {
+    const empty = document.createElement("p");
+    empty.className = "list-empty";
+    empty.textContent = listTab === "block"
+      ? "No extra sites. Add one below."
+      : "No allowed sites. Add one below.";
+    box.appendChild(empty);
+    return;
+  }
+
+  for (const domain of items) {
+    const row = document.createElement("div");
+    row.className = "list-row";
+    const name = document.createElement("span");
+    name.className = "name";
+    name.textContent = domain;
+    const trash = document.createElement("button");
+    trash.className = "trash";
+    trash.type = "button";
+    trash.title = "Remove";
+    trash.textContent = "🗑";
+    trash.addEventListener("click", async () => {
+      const next = (settings[key] || []).filter((d) => d !== domain);
+      settings = await saveSettings({ [key]: next });
+      render();
+    });
+    row.append(name, trash);
+    box.appendChild(row);
+  }
+}
+
+// ------------------------------------------------------------------ events
+
+bindSwitch("fEnabled", "enabled");
+bindSwitch("fAdult", "blockAdult");
+bindSwitch("fShorts", "shorts");
+bindSwitch("fSafeSearch", "safeSearch");
+bindSwitch("fQuotes", "quotes", false);
+bindSwitch("fSentence", "longSentence", false);
+bindSwitch("fReveal", "revealSuggestive", false);
+
+$("fSensitivity").addEventListener("change", async (event) => {
+  settings = await saveSettings({ sensitivity: event.target.value });
+});
+
+$("fMode").addEventListener("change", async (event) => {
+  settings = await saveSettings({ mode: event.target.value });
+});
+
+document.querySelectorAll("[data-category]").forEach((input) => {
+  input.addEventListener("change", async () => {
+    const name = input.dataset.category;
+    const on = input.checked;
+    if (!on) {
+      const ok = await allowChange(true);
+      if (!ok) {
+        input.checked = true;
+        return;
+      }
+    }
+    settings = await saveSettings({ categories: { ...settings.categories, [name]: on } });
+    render();
+  });
+});
+
+// Timer
+$("timerButtons").querySelectorAll("button").forEach((button) => {
+  button.addEventListener("click", async () => {
+    const minutes = Number(button.dataset.minutes) || 0;
+    if (!minutes) return;
+    settings = await saveSettings({ lockUntil: Date.now() + minutes * 60000 });
+    toast(`Locked for ${minutes} minute(s).`);
+    render();
+    applyNetworkSoon();
+  });
+});
+
+// Custom link
+$("redirectAdd").addEventListener("click", () => $("redirectPanel").classList.toggle("open"));
+$("redirectSave").addEventListener("click", async () => {
+  const value = $("redirectInput").value.trim();
+  if (value && !/^https?:\/\/[^\s]+$/i.test(value)) {
+    toast("Use a full link that starts with http:// or https://.");
+    return;
+  }
+  settings = await saveSettings({ redirectUrl: value });
+  $("redirectPanel").classList.remove("open");
+  toast(value ? "Blocked pages use your link." : "Blocked pages use the PornGuard AI page.");
+  render();
+  applyNetworkSoon();
+});
+
+// Custom message
+$("messageAdd").addEventListener("click", () => $("messagePanel").classList.toggle("open"));
+$("messageSave").addEventListener("click", async () => {
+  settings = await saveSettings({ customMessage: $("messageInput").value.trim() });
+  $("messagePanel").classList.remove("open");
+  toast(settings.customMessage ? "Your block message is saved." : "The default message is back.");
+  render();
+});
+
+// Lists
+$("tabBlock").addEventListener("click", () => {
+  listTab = "block";
+  render();
+});
+$("tabAllow").addEventListener("click", () => {
+  listTab = "allow";
+  render();
+});
+$("listAdd").addEventListener("click", addToList);
+$("listInput").addEventListener("keydown", (event) => {
+  if (event.key === "Enter") addToList();
+});
+
+async function addToList() {
+  const domain = cleanDomain($("listInput").value);
+  if (!domain) {
+    toast("Type a website, for example youtube.com.");
+    return;
+  }
+  const key = LIST_NAMES[listTab];
+  if ((settings[key] || []).includes(domain)) {
+    toast("That site is already in the list.");
+    return;
+  }
+  settings = await saveSettings({ [key]: [...(settings[key] || []), domain] });
+  $("listInput").value = "";
+  toast(listTab === "block" ? `${domain} is blocked.` : `${domain} is allowed.`);
+  render();
+  applyNetworkSoon();
+}
+
+// Ask the worker to rebuild the rules now, not at the next alarm.
+function applyNetworkSoon() {
+  chrome.runtime.sendMessage({ type: "refreshRules" }).catch(() => {});
+}
+
+// ---------------------------------------------------------------- engine
+
+async function showEngine() {
+  let status = null;
+  try {
+    status = await chrome.runtime.sendMessage({ type: "engineStatus" });
+  } catch (err) {
+    status = null;
+  }
+  if (!status) {
+    $("dot").className = "dot bad";
+    $("stateText").textContent = "PornGuard AI is not running. Reload the extension.";
+    return true;
+  }
+  if (status.unavailable) {
+    $("dot").className = "dot bad";
+    $("stateText").textContent = "The AI cannot start here. Site blocking still works.";
+    return true;
+  }
+  if (status.ready) {
+    $("dot").className = "dot ok";
+    $("stateText").textContent = `AI ready · ${status.remembered || 0} flagged items remembered`;
+    return true;
+  }
+  $("dot").className = "dot";
+  $("stateText").textContent = "AI starting. The first check takes a few seconds.";
+  return false;
+}
+
+async function warmEngine() {
+  const ready = await showEngine();
+  if (ready) return;
+  try {
+    await chrome.runtime.sendMessage({ type: "warmUp" });
+  } catch (err) {
+    return;
+  }
+  let tries = 0;
+  const timer = setInterval(async () => {
+    tries += 1;
+    const done = await showEngine();
+    if (done || tries > 20) clearInterval(timer);
+  }, 800);
+}
+
+// ------------------------------------------------------------ rule status
+
+// The worker writes `ruleMode` and `ruleError` when it sets the network rules.
+// A refused rule must not stay silent: the page then shows nothing works.
+async function showRules() {
+  let state = { ruleMode: "off", ruleError: "" };
+  try {
+    state = await chrome.storage.local.get({ ruleMode: "off", ruleError: "" });
+  } catch (err) {
+    state = { ruleMode: "off", ruleError: "" };
+  }
+  const banner = $("ruleBanner");
+  const text = $("ruleText");
+  if (state.ruleMode === "failed") {
+    banner.hidden = false;
+    text.textContent = `PornGuard AI could not set its site rules, so no website is blocked. Browser error: ${state.ruleError || "unknown"}`;
+    return;
+  }
+  if (state.ruleMode === "block" && state.ruleError) {
+    banner.hidden = false;
+    text.textContent = `The browser refused the block page link. Websites are blocked with no block page. Browser error: ${state.ruleError}`;
+    return;
+  }
+  banner.hidden = true;
+  text.textContent = "";
+}
+
+$("ruleRetry").addEventListener("click", async () => {
+  toast("Setting the site rules again…");
+  try {
+    const reply = await chrome.runtime.sendMessage({ type: "refreshRules" });
+    if (reply && reply.error) toast(`The rules did not load: ${reply.error}`);
+  } catch (err) {
+    toast("PornGuard AI is not running. Reload the extension.");
+  }
+  showRules();
+});
+
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area !== "local") return;
+  if (changes.ruleMode || changes.ruleError) showRules();
+});
+
+// ------------------------------------------------------------- incognito
+
+async function showIncognito() {
+  let allowed = false;
+  try {
+    allowed = await chrome.extension.isAllowedIncognitoAccess();
+  } catch (err) {
+    allowed = false;
+  }
+  $("incognitoBadge").textContent = allowed ? "On" : "Off";
+  $("incognitoText").textContent = allowed
+    ? "PornGuard AI also works in private windows."
+    : "Not allowed yet. Open the browser settings and turn on 'Allow in Incognito'.";
+}
+
+$("incognitoButton").addEventListener("click", () => {
+  chrome.tabs.create({ url: `chrome://extensions/?id=${chrome.runtime.id}` });
+});
+
+// The timer countdown. Every second is enough for a minute counter.
+setInterval(() => {
+  if (!settings) return;
+  const locked = isLocked(settings);
+  if (!locked && !$("lockBanner").hidden) render();
+  else if (locked) render();
+}, 15000);
+
+// ------------------------------------------------------------------- init
+
+async function init() {
+  settings = await getSettings();
+  $("version").textContent = chrome.runtime.getManifest().version;
+  render();
+  showRules();
+  showIncognito();
+  warmEngine();
+}
+
+init();

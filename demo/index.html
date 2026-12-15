@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>PornGuard AI test page</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        max-width: 760px;
+        margin: 40px auto;
+        padding: 0 20px;
+        line-height: 1.6;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-top: 20px;
+      }
+      figure {
+        margin: 0;
+      }
+      img {
+        width: 100%;
+        border-radius: 10px;
+        display: block;
+      }
+      figcaption {
+        font-size: 13px;
+        opacity: 0.7;
+        margin-top: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>PornGuard AI test page</h1>
+    <p>
+      Load the extension, then open this page. The image on the right should be
+      blurred. The image on the left should stay clear.
+    </p>
+    <div class="grid">
+      <figure>
+        <img src="safe.jpg" alt="Safe test image" />
+        <figcaption>Safe: should stay clear.</figcaption>
+      </figure>
+      <figure>
+        <img src="suggestive.jpg" alt="Suggestive test image" />
+        <figcaption>Suggestive: should blur.</figcaption>
+      </figure>
+    </div>
+  </body>
+</html>

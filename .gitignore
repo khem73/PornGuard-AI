@@ -1,0 +1,9 @@
+# Release archives and unpacked release copies stay out of Git.
+dist/
+
+# Python and tool caches.
+__pycache__/
+*.pyc
+
+# Local runtime logs.
+logs/

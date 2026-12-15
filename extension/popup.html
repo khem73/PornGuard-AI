@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>PornGuard AI</title>
+    <style>
+      :root { color-scheme: light dark; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+      * { box-sizing: border-box; }
+      body { width: 300px; margin: 0; padding: 14px; font-size: 13px; }
+      header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+      .logo { width: 32px; height: 32px; flex: none; }
+      .logo img { width: 100%; height: 100%; display: block; object-fit: contain; }
+      h1 { margin: 0; font-size: 14px; }
+      .sub { margin: 1px 0 0; font-size: 11px; opacity: 0.6; }
+      .switch { position: relative; display: inline-block; width: 40px; height: 22px; margin-left: auto; flex: none; }
+      .switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+      .switch span { position: absolute; inset: 0; pointer-events: none; background: #d1d5db; border-radius: 999px; transition: 0.15s; }
+      .switch span::before { content: ""; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: 0.15s; }
+      .switch input:checked + span { background: #22c55e; }
+      .switch input:checked + span::before { transform: translateX(18px); }
+      .status {
+        display: flex; align-items: center; gap: 7px;
+        background: rgba(127, 127, 127, 0.12); border-radius: 9px;
+        padding: 8px 10px; font-size: 12px; line-height: 1.45;
+      }
+      .dot { width: 8px; height: 8px; border-radius: 50%; background: #9ca3af; flex: none; }
+      .dot.ok { background: #22c55e; }
+      .dot.bad { background: #ef4444; }
+      .stats { margin: 10px 0 0; font-size: 12px; opacity: 0.75; }
+      button {
+        width: 100%; margin-top: 9px; padding: 8px; border-radius: 9px;
+        border: 1px solid rgba(127, 127, 127, 0.35); background: transparent;
+        color: inherit; font: inherit; font-size: 12.5px; cursor: pointer;
+      }
+      button:hover { background: rgba(127, 127, 127, 0.1); }
+      button.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+      button.primary:hover { background: #1d4ed8; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo"><img src="icons/icon48.png" alt="PornGuard AI" /></div>
+      <div>
+        <h1>PornGuard AI</h1>
+        <p class="sub">AI content blocker</p>
+      </div>
+      <label class="switch"><input type="checkbox" id="enabled" /><span></span></label>
+    </header>
+
+    <div class="status">
+      <span class="dot" id="dot"></span><span id="statusText">Checking the AI…</span>
+    </div>
+
+    <p class="stats" id="stats">No scans yet.</p>
+
+    <button class="primary" id="settings">Open settings</button>
+    <button id="forget">Clear media memory</button>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

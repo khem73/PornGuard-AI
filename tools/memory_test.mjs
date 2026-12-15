@@ -1,0 +1,278 @@
+// Test the worker memory without a browser: a fake chrome API, and two separate
+// processes for the same on-disk store. Phase 2 starts with an empty Map, which
+// is what Chrome does when it stops and restarts the worker.
+//
+//   GUARDIAN_TEST_STORE=/tmp/store.json bun tools/memory_test.mjs --phase=1
+//   GUARDIAN_TEST_STORE=/tmp/store.json bun tools/memory_test.mjs --phase=2
+//
+// Every check prints PASS or FAIL. The exit code is 1 when a check fails.
+
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+
+const phaseArg = (process.argv.find((arg) => arg.startsWith("--phase=")) || "--phase=1").split("=")[1];
+const phase = Number(phaseArg) || 1;
+// Phase 3 pretends the browser refuses the block page link.
+let rejectRedirects = phase === 3;
+let appliedRules = [];
+const storePath = process.env.GUARDIAN_TEST_STORE;
+if (!storePath) {
+  console.error("FAIL set GUARDIAN_TEST_STORE to a file path");
+  process.exit(2);
+}
+
+const failures = [];
+const checks = [];
+function check(name, ok, detail = "") {
+  checks.push({ name, ok, detail });
+  if (!ok) failures.push(`${name}${detail ? ` (${detail})` : ""}`);
+  console.log(`${ok ? "PASS" : "FAIL"} ${name}${detail ? ` - ${detail}` : ""}`);
+}
+
+// ------------------------------------------------------------------- storage
+
+const data = existsSync(storePath) ? JSON.parse(readFileSync(storePath, "utf8")) : {};
+const persist = () => writeFileSync(storePath, JSON.stringify(data, null, 2));
+
+// ---------------------------------------------------------------- fake chrome
+
+const listeners = [];
+let engineAnswer = null;
+let engineCalls = 0;
+
+function fakeEngine(msg) {
+  if (msg.type === "warmUp") return { ready: true, ms: 1 };
+  if (msg.type === "status") {
+    return { ready: true, loading: false, unavailable: null, queue: 0, labels: 18 };
+  }
+  if (msg.type === "classifyBytes") {
+    engineCalls += 1;
+    return engineAnswer;
+  }
+  return { error: "unknown-message" };
+}
+
+globalThis.chrome = {
+  storage: {
+    local: {
+      async get(keys) {
+        if (keys == null) return { ...data };
+        if (typeof keys === "string") return { [keys]: data[keys] };
+        if (Array.isArray(keys)) {
+          const out = {};
+          for (const key of keys) out[key] = data[key];
+          return out;
+        }
+        return { ...keys, ...data };
+      },
+      async set(obj) {
+        Object.assign(data, obj);
+        persist();
+      },
+    },
+    onChanged: { addListener() {} },
+  },
+  runtime: {
+    onMessage: {
+      addListener(fn) {
+        listeners.push(fn);
+      },
+    },
+    onInstalled: { addListener() {} },
+    onStartup: { addListener() {} },
+    getURL: (name) => new URL(`extension/${name}`, `file://${process.cwd()}/`).href,
+    async getContexts() {
+      return [{ contextType: "OFFSCREEN_DOCUMENT" }];
+    },
+    async sendMessage(msg) {
+      if (msg && msg.target === "offscreen") return fakeEngine(msg);
+      return new Promise((resolve, reject) => {
+        const timer = setTimeout(() => reject(new Error(`timeout ${msg && msg.type}`)), 15000);
+        const answer = (value) => {
+          clearTimeout(timer);
+          resolve(value);
+        };
+        let async = false;
+        for (const fn of listeners) async = fn(msg, {}, answer) === true || async;
+        if (!async) {
+          clearTimeout(timer);
+          resolve(undefined);
+        }
+      });
+    },
+  },
+  offscreen: {
+    async createDocument() {},
+  },
+  declarativeNetRequest: {
+    async getDynamicRules() {
+      return appliedRules;
+    },
+    async updateDynamicRules({ addRules = [] } = {}) {
+      const bad = addRules.some(
+        (rule) => rule.action && rule.action.redirect && rule.action.redirect.regexSubstitution
+      );
+      if (rejectRedirects && bad) {
+        throw new Error("Rule with id 1 specifies a redirect action with an invalid regexSubstitution.");
+      }
+      appliedRules = addRules;
+    },
+  },
+  alarms: {
+    create() {},
+    onAlarm: { addListener() {} },
+  },
+};
+
+// fetch: the blocklist comes from the packaged file, media from a fake answer.
+const realFetch = globalThis.fetch;
+globalThis.fetch = async (url) => {
+  const text = String(url);
+  if (text.includes("blocklist.txt")) {
+    const body = readFileSync("extension/blocklist.txt", "utf8");
+    return { ok: true, async text() { return body; } };
+  }
+  if (text.includes("categories.json")) {
+    const body = readFileSync("extension/categories.json", "utf8");
+    return { ok: true, async json() { return JSON.parse(body); } };
+  }
+  if (text.includes("example.test")) {
+    return {
+      ok: true,
+      async blob() {
+        return new Blob([new Uint8Array([1, 2, 3, 4])], { type: "image/jpeg" });
+      },
+    };
+  }
+  return realFetch(url);
+};
+
+await import("../extension/background.js");
+
+const send = (msg) => chrome.runtime.sendMessage(msg);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+const EXPLICIT = {
+  verdict: "explicit",
+  score: 0.91,
+  explicit_score: 0.91,
+  suggestive_score: 0.12,
+  labels: [{ class: "FEMALE_BREAST_EXPOSED", score: 0.91, box: [1, 2, 3, 4] }],
+};
+const SUGGESTIVE = {
+  verdict: "suggestive",
+  score: 0.78,
+  explicit_score: 0.1,
+  suggestive_score: 0.78,
+  labels: [{ class: "FEMALE_BREAST_COVERED", score: 0.8, box: [1, 2, 3, 4] }],
+};
+const SAFE = {
+  verdict: "safe",
+  score: 0.05,
+  explicit_score: 0.05,
+  suggestive_score: 0.02,
+  labels: [],
+};
+
+const IMAGE = "https://example.test/a.jpg";
+const NORMAL = "https://example.test/b.jpg";
+const VIDEO = "https://example.test/v.mp4";
+
+if (phase === 1) {
+  engineAnswer = EXPLICIT;
+  const first = await send({ type: "classify", url: IMAGE });
+  check("a flagged picture is blocked", first && first.verdict === "explicit", JSON.stringify(first));
+  check("the model runs once", engineCalls === 1, `calls=${engineCalls}`);
+
+  engineAnswer = SUGGESTIVE;
+  const second = await send({ type: "classify", url: "https://example.test/c.jpg" });
+  check("soft content is blocked", second && second.verdict === "suggestive");
+
+  engineAnswer = SAFE;
+  const third = await send({ type: "classify", url: NORMAL });
+  check("a safe picture is not blocked", third && third.verdict === "safe");
+
+  // A flagged video keeps its URL, not its frames.
+  await send({ type: "rememberMedia", url: VIDEO, result: { ...EXPLICIT } });
+
+  // The save runs 1.5 s after the last change.
+  await sleep(2200);
+  const saved = Object.keys(data.mediaMemory || {});
+  check("memory is written to disk", saved.includes(IMAGE) && saved.includes(VIDEO), saved.join(","));
+  check("a safe picture is not remembered", !saved.includes(NORMAL));
+  check("labels are not stored", JSON.stringify(data.mediaMemory[IMAGE]).indexOf("labels") === -1);
+
+  engineAnswer = { error: "engine-should-not-run" };
+  const again = await send({ type: "classify", url: IMAGE });
+  check(
+    "a second look uses memory, not the model",
+    again && again.verdict === "explicit" && again.memory === true,
+    JSON.stringify(again)
+  );
+}
+
+if (phase === 2) {
+  // New process: the Map is empty, the disk is not.
+  engineAnswer = { error: "engine-must-not-run" };
+  engineCalls = 0;
+
+  const cached = await send({
+    type: "cachedVerdicts",
+    urls: [IMAGE, NORMAL, VIDEO],
+    sensitivity: "medium",
+  });
+  const verdicts = (cached && cached.verdicts) || {};
+  check("the picture is still known", verdicts[IMAGE] && verdicts[IMAGE].verdict === "explicit");
+  check("the video is still known", verdicts[VIDEO] && verdicts[VIDEO].verdict === "explicit");
+  check("the safe picture is still unknown", !verdicts[NORMAL]);
+
+  const direct = await send({ type: "classify", url: IMAGE });
+  check(
+    "a reopened page gets a verdict with no scan",
+    direct && direct.verdict === "explicit" && engineCalls === 0,
+    JSON.stringify(direct)
+  );
+
+  // The stored scores are re-scored, so a change of sensitivity still works.
+  const low = await send({ type: "cachedVerdicts", urls: [IMAGE], sensitivity: "low" });
+  check("low sensitivity keeps a strong hit", low.verdicts[IMAGE].verdict === "explicit");
+
+  const status = await send({ type: "engineStatus" });
+  check("the popup sees the memory count", status && status.remembered >= 2, `remembered=${status && status.remembered}`);
+
+  const forgotten = await send({ type: "forgetMemory" });
+  await sleep(200);
+  check("the user can clear the memory", forgotten && forgotten.ok === true);
+  const after = await send({ type: "cachedVerdicts", urls: [IMAGE], sensitivity: "medium" });
+  check("a cleared memory forgets the picture", !after || !after.verdicts[IMAGE]);
+}
+
+if (phase === 3) {
+  // A browser that refuses the block page link must still block the site, and
+  // the settings page must learn about it.
+  const first = await send({ type: "refreshRules" });
+  check("a refused redirect falls back to a plain block", first && first.ruleMode === "block", JSON.stringify(first));
+  check("the browser error is kept", Boolean(first && first.ruleError), String(first && first.ruleError));
+  check(
+    "the plain rules block the page",
+    appliedRules.some(
+      (rule) => rule.action.type === "block" && rule.condition.resourceTypes.includes("main_frame")
+    )
+  );
+  check("no broken block page rule is left", !appliedRules.some((rule) => rule.action.redirect && rule.action.redirect.regexSubstitution));
+  const seen = await send({ type: "ruleStatus" });
+  check("the settings page can read the mode", seen && seen.ruleMode === "block", JSON.stringify(seen));
+  check("the settings page can read the error", Boolean(seen && seen.ruleError));
+
+  rejectRedirects = false;
+  const second = await send({ type: "refreshRules" });
+  check("a good browser gets the block page again", second && second.ruleMode === "redirect", JSON.stringify(second));
+  check("no error is left behind", second && second.ruleError === "", String(second && second.ruleError));
+}
+
+console.log();
+if (failures.length) {
+  console.log(`FAIL ${failures.length} of ${checks.length} checks`);
+  for (const item of failures) console.log(`  - ${item}`);
+  process.exit(1);
+}
+console.log(`OK: all ${checks.length} checks passed (phase ${phase})`);

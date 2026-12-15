@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Welcome · PornGuard AI</title>
+    <style>
+      :root {
+        --ink: #f8fafc;
+        --soft: #cbd5e1;
+        --dim: #a5b4fc;
+        --line: rgba(139, 92, 246, 0.35);
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: clamp(12px, 4vw, 40px);
+        background:
+          radial-gradient(120% 90% at 12% 0%, #2b1d63 0%, rgba(11, 6, 32, 0) 58%),
+          radial-gradient(100% 80% at 88% 8%, #172a63 0%, rgba(11, 6, 32, 0) 52%),
+          linear-gradient(160deg, #0b0620 0%, #080516 100%);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+      }
+      .shell { width: 100%; max-width: 760px; }
+
+      .brand { text-align: center; margin-bottom: clamp(12px, 2.2vw, 18px); }
+      .shield {
+        display: block;
+        width: clamp(60px, 12vw, 92px);
+        height: auto;
+        margin: 0 auto clamp(6px, 1.4vw, 10px);
+        filter: drop-shadow(0 12px 34px rgba(124, 58, 237, 0.55));
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(23px, 4.6vw, 34px);
+        line-height: 1.1;
+        letter-spacing: -0.5px;
+      }
+      h1 span { color: #8b5cf6; }
+      .tag {
+        margin: clamp(3px, 1vw, 6px) 0 0;
+        color: var(--dim);
+        font-size: clamp(12px, 2.2vw, 15px);
+      }
+
+      .card {
+        background: linear-gradient(160deg, rgba(30, 27, 75, 0.86), rgba(20, 17, 48, 0.9));
+        border: 1px solid var(--line);
+        border-radius: clamp(14px, 3vw, 20px);
+        padding: clamp(14px, 2.8vw, 22px);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      }
+      .card > h2 {
+        margin: 0 0 3px;
+        font-size: clamp(15px, 3vw, 19px);
+      }
+      .card > p.lead {
+        margin: 0 0 clamp(8px, 2vw, 14px);
+        color: var(--soft);
+        font-size: clamp(12px, 2.2vw, 13.5px);
+      }
+
+      ol.steps { list-style: none; margin: 0; padding: 0; }
+      ol.steps li {
+        display: grid;
+        grid-template-columns: clamp(26px, 5vw, 32px) minmax(0, 1fr);
+        gap: clamp(10px, 2.4vw, 16px);
+        padding: clamp(8px, 1.8vw, 12px) 0;
+        border-top: 1px solid rgba(148, 163, 184, 0.18);
+      }
+      ol.steps li:first-child { border-top: 0; padding-top: 0; }
+      .num {
+        width: clamp(26px, 5vw, 32px);
+        height: clamp(26px, 5vw, 32px);
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        font-size: clamp(13px, 2.8vw, 15px);
+        background: linear-gradient(135deg, #8b5cf6, #5b21b6);
+        box-shadow: 0 6px 16px rgba(124, 58, 237, 0.35);
+      }
+      ol.steps h3 {
+        margin: 0 0 3px;
+        font-size: clamp(13px, 2.4vw, 15px);
+      }
+      ol.steps p {
+        margin: 0;
+        color: var(--soft);
+        font-size: clamp(11.5px, 2vw, 13.5px);
+        line-height: 1.5;
+      }
+      .path {
+        display: inline-block;
+        margin-top: 6px;
+        padding: 3px 8px;
+        border-radius: 7px;
+        background: rgba(8, 5, 20, 0.55);
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+        font-size: clamp(11px, 2.3vw, 12.5px);
+        color: #ddd6fe;
+        word-break: break-word;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        margin-top: clamp(14px, 2.6vw, 22px);
+      }
+      button {
+        font: inherit;
+        font-size: clamp(13px, 2.4vw, 14.5px);
+        padding: 10px 20px;
+        border-radius: 12px;
+        border: 1px solid rgba(148, 163, 184, 0.3);
+        background: rgba(30, 27, 75, 0.6);
+        color: var(--ink);
+        cursor: pointer;
+        min-width: 150px;
+      }
+      button:hover { background: rgba(49, 46, 129, 0.7); }
+      button.primary {
+        background: linear-gradient(135deg, #8b5cf6, #5b21b6);
+        border-color: transparent;
+        font-weight: 600;
+        box-shadow: 0 12px 28px rgba(124, 58, 237, 0.35);
+      }
+      button.primary:hover { background: linear-gradient(135deg, #9d75f8, #6d28d9); }
+
+      .note {
+        text-align: center;
+        color: var(--dim);
+        font-size: clamp(11px, 2vw, 12.5px);
+        margin: clamp(10px, 2vw, 14px) 0 0;
+        line-height: 1.5;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <div class="brand">
+        <svg class="shield" viewBox="0 0 120 132" aria-hidden="true">
+          <defs>
+            <linearGradient id="shieldFill" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#22d3ee" />
+              <stop offset="0.5" stop-color="#6366f1" />
+              <stop offset="1" stop-color="#a855f7" />
+            </linearGradient>
+          </defs>
+          <path d="M60 4 L110 22 V64 C110 98 84 117 60 128 C36 117 10 98 10 64 V22 Z"
+                fill="url(#shieldFill)" stroke="rgba(196, 181, 253, 0.75)" stroke-width="3" />
+          <circle cx="60" cy="64" r="30" fill="rgba(8, 5, 20, 0.38)" stroke="#ede9fe" stroke-width="4" />
+          <text x="60" y="73" text-anchor="middle" font-size="26" font-weight="700" fill="#ede9fe">18+</text>
+          <line x1="38" y1="42" x2="82" y2="86" stroke="#fb7185" stroke-width="6" stroke-linecap="round" />
+        </svg>
+        <h1>PornGuard <span>AI</span></h1>
+        <p class="tag">Welcome. You are protected.</p>
+      </div>
+
+      <section class="card">
+        <h2>Three things to know</h2>
+        <p class="lead">PornGuard AI is on. No account and no setup.</p>
+        <ol class="steps">
+          <li>
+            <span class="num">1</span>
+            <div>
+              <h3>Adult sites are blocked now</h3>
+              <p>
+                Adult sites and adult words stop at the block screen. Pictures on other
+                sites are checked on your computer, so soft porn on Instagram, Reddit and
+                X blurs too. The model loads on the first picture.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="num">2</span>
+            <div>
+              <h3>Turn it on in private windows</h3>
+              <p>
+                Edge keeps extensions off in InPrivate until you allow them. Open the
+                extensions page, open the details of PornGuard AI, and switch on
+                <strong>Allow in InPrivate</strong>.
+              </p>
+              <span class="path">edge://extensions</span>
+            </div>
+          </li>
+          <li>
+            <span class="num">3</span>
+            <div>
+              <h3>Nothing leaves your computer</h3>
+              <p>
+                Pictures and video frames are read on your device. There is no server,
+                no account, no analytics and no ads. The popup shows what it blocked and
+                can clear the memory at any time.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <div class="actions">
+        <button class="primary" id="settings">Open settings</button>
+        <button id="done">Close</button>
+      </div>
+
+      <p class="note" id="note">PornGuard AI <span id="version"></span></p>
+    </main>
+    <script type="module" src="onboarding.js"></script>
+  </body>
+</html>

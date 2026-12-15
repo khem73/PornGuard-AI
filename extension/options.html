@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PornGuard AI settings</title>
+    <style>
+      :root {
+        --bg: #f1f3f7;
+        --card: #ffffff;
+        --ink: #111827;
+        --muted: #6b7280;
+        --line: #e5e7eb;
+        --brand: #2563eb;
+        --green: #22c55e;
+        --radius: 14px;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 28px 20px 60px;
+        background: var(--bg);
+        color: var(--ink);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .wrap { max-width: 1060px; margin: 0 auto; }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+      }
+      .brand { display: flex; align-items: center; gap: 12px; }
+      .logo { width: 42px; height: 42px; flex: none; }
+      .logo img { width: 100%; height: 100%; display: block; object-fit: contain; }
+      h1 { margin: 0; font-size: 19px; }
+      .sub { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+      .state {
+        display: flex; align-items: center; gap: 8px;
+        background: var(--card); border: 1px solid var(--line);
+        border-radius: 999px; padding: 7px 14px; font-size: 12.5px;
+      }
+      .dot { width: 9px; height: 9px; border-radius: 50%; background: #9ca3af; }
+      .dot.ok { background: var(--green); }
+      .dot.bad { background: #ef4444; }
+      h2 { font-size: 15px; margin: 28px 0 12px; }
+      h2:first-of-type { margin-top: 0; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 16px 18px 18px;
+        box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+      }
+      .card.locked { background: #fdfcf7; border-color: #ece2c8; }
+      .card h3 { margin: 0; font-size: 14.5px; font-weight: 600; }
+      .card p { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+      .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .head .title { display: flex; align-items: center; gap: 9px; min-width: 0; }
+      .ico { font-size: 16px; line-height: 1; }
+      .badge {
+        font-size: 10.5px; font-weight: 600; text-transform: uppercase;
+        letter-spacing: 0.04em; color: #92400e; background: #fef3c7;
+        border-radius: 999px; padding: 3px 8px; white-space: nowrap;
+      }
+      .switch { position: relative; display: inline-block; width: 44px; height: 24px; flex: none; }
+      .switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+      .switch span {
+        position: absolute; inset: 0; pointer-events: none;
+        background: #d1d5db; border-radius: 999px; transition: background 0.15s;
+      }
+      .switch span::before {
+        content: ""; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px;
+        background: #fff; border-radius: 50%; transition: transform 0.15s;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+      }
+      .switch input:checked + span { background: var(--green); }
+      .switch input:checked + span::before { transform: translateX(20px); }
+      .switch input:disabled { cursor: not-allowed; }
+      .switch input:disabled + span { opacity: 0.45; }
+      select, input[type="text"], input[type="url"], input[type="email"] {
+        font: inherit; padding: 7px 9px; border: 1px solid var(--line);
+        border-radius: 9px; background: #fff; color: inherit;
+      }
+      select:disabled, input:disabled { opacity: 0.55; }
+      .field { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+      .field label { color: var(--muted); font-size: 13px; }
+      button {
+        font: inherit; font-size: 13px; padding: 7px 12px;
+        border-radius: 9px; border: 1px solid var(--line);
+        background: #fff; color: var(--ink); cursor: pointer;
+      }
+      button:hover { background: #f9fafb; }
+      button.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+      button.primary:hover { background: #1d4ed8; }
+      button.small { padding: 5px 10px; font-size: 12px; }
+      .row-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+      .panel { margin-top: 12px; display: none; gap: 8px; }
+      .panel.open { display: flex; flex-wrap: wrap; }
+      .panel input { flex: 1 1 220px; min-width: 0; }
+      .grid.two { grid-template-columns: 1.1fr 0.9fr; align-items: start; }
+      .cat-row, .list-row {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 12px; padding: 12px 2px; border-bottom: 1px solid var(--line);
+      }
+      .cat-row:last-child, .list-row:last-child { border-bottom: 0; }
+      .cat-row .name { font-weight: 600; font-size: 13.5px; }
+      .cat-row .desc { color: var(--muted); font-size: 12.5px; }
+      .tabs { display: flex; gap: 8px; margin-bottom: 10px; }
+      .tabs button { flex: 1; border-radius: 10px; }
+      .tabs button.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+      .list { min-height: 120px; margin-top: 4px; }
+      .list-row .name { font-size: 13.5px; }
+      .list-empty { color: var(--muted); font-size: 13px; padding: 16px 0; }
+      .trash { border: 0; background: transparent; font-size: 15px; cursor: pointer; color: #9ca3af; padding: 4px 6px; }
+      .trash:hover { color: #ef4444; }
+      .premium {
+        background: linear-gradient(150deg, #3b45f5, #4030d9);
+        border-radius: var(--radius); padding: 8px 22px 14px; color: #fff;
+      }
+      .premium .row {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 14px; padding: 13px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+        font-size: 13.5px;
+      }
+      .premium .row:last-child { border-bottom: 0; }
+      .premium .switch input:disabled + span { background: rgba(255, 255, 255, 0.45); }
+      .premium-note { margin: 6px 0 14px; color: var(--muted); font-size: 13px; }
+      .crown { font-size: 14px; }
+      .banner {
+        background: #1e293b; color: #f8fafc; border-radius: 12px;
+        padding: 12px 16px; margin-bottom: 20px; font-size: 13px;
+        display: flex; gap: 10px; align-items: center; justify-content: space-between;
+      }
+      .banner button { background: transparent; color: #f8fafc; border-color: rgba(255, 255, 255, 0.4); }
+      .toast {
+        position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(12px);
+        background: #111827; color: #f9fafb; padding: 10px 16px; border-radius: 10px;
+        font-size: 13px; opacity: 0; pointer-events: none; transition: 0.2s; max-width: 80vw;
+      }
+      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+      .modal {
+        position: fixed; inset: 0; background: rgba(17, 24, 39, 0.55);
+        display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 10;
+      }
+      .modal[hidden] { display: none; }
+      .modal-box {
+        background: #fff; border-radius: 16px; padding: 22px; max-width: 430px; width: 100%;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      }
+      .modal-box h3 { margin: 0 0 8px; font-size: 16px; }
+      .modal-box p { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
+      .modal-box code {
+        display: block; background: #f3f4f6; border-radius: 8px; padding: 9px 11px;
+        font-size: 13px; margin-bottom: 10px; color: #111827;
+      }
+      .modal-box input { width: 100%; margin-bottom: 14px; }
+      .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+      @media (max-width: 760px) {
+        .grid, .grid.two { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="brand">
+          <div class="logo"><img src="icons/icon48.png" alt="PornGuard AI" /></div>
+          <div>
+            <h1>PornGuard AI</h1>
+            <p class="sub">AI content blocker · version <span id="version">0.12.0</span></p>
+          </div>
+        </div>
+        <div class="state">
+          <span class="dot" id="dot"></span>
+          <span id="stateText">Checking the AI…</span>
+        </div>
+      </header>
+
+      <div class="banner" id="lockBanner" hidden>
+        <span id="lockText">Protection is locked.</span>
+        <span></span>
+      </div>
+
+      <div class="banner" id="ruleBanner" hidden>
+        <span id="ruleText">The browser refused a PornGuard AI rule.</span>
+        <button class="small" id="ruleRetry">Try again</button>
+      </div>
+
+      <h2>Content protection</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="head">
+            <div class="title"><span class="ico">🛡️</span><h3>Adult content detection</h3></div>
+            <label class="switch"><input type="checkbox" id="fEnabled" /><span></span></label>
+          </div>
+          <p>Blur nudity and soft porn in pictures and videos. The AI runs on this device.</p>
+        </div>
+
+        <div class="card">
+          <h3>How strict it is</h3>
+          <div class="field">
+            <label for="fSensitivity">Sensitivity</label>
+            <select id="fSensitivity">
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fMode">Block style</label>
+            <select id="fMode">
+              <option value="blur">Blur</option>
+              <option value="hide">Hide</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fReveal">Click to reveal soft content</label>
+            <label class="switch"><input type="checkbox" id="fReveal" /><span></span></label>
+          </div>
+        </div>
+      </div>
+
+      <h2>Features</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="head">
+            <div class="title"><span class="ico">🍪</span><h3>Block Shorts / Reels</h3></div>
+            <label class="switch"><input type="checkbox" id="fShorts" /><span></span></label>
+          </div>
+          <p>Hide short videos and reels on YouTube, Instagram and Facebook. It helps you keep to long videos.</p>
+        </div>
+
+        <div class="card">
+          <div class="head">
+            <div class="title"><span class="ico">🔞</span><h3>Adult Website Blocking</h3></div>
+            <label class="switch"><input type="checkbox" id="fAdult" /><span></span></label>
+          </div>
+          <p>Block known adult websites, even when the address is not on your list. The AI also checks the pictures on a new site.</p>
+        </div>
+
+        <div class="card">
+          <div class="head">
+            <div class="title"><span class="ico">🔍</span><h3>Safe Search Enforcement</h3></div>
+            <label class="switch"><input type="checkbox" id="fSafeSearch" /><span></span></label>
+          </div>
+          <p>Set safe search on Google, Bing and DuckDuckGo. It keeps explicit results out of your searches.</p>
+        </div>
+
+        <div class="card">
+          <div class="head">
+            <div class="title"><span class="ico">🕶️</span><h3>Incognito Mode Support</h3></div>
+            <span class="badge" id="incognitoBadge">Check</span>
+          </div>
+          <p id="incognitoText">Allow PornGuard AI in private windows in the browser settings.</p>
+          <div class="row-actions">
+            <button class="small" id="incognitoButton">Open browser settings</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="head">
+            <div class="title"><span class="ico">🔗</span><h3>Custom Redirect URL</h3></div>
+            <button class="primary small" id="redirectAdd">Add</button>
+          </div>
+          <p>Send a blocked page to your own link, for example a help page.</p>
+          <div class="panel" id="redirectPanel">
+            <input type="url" id="redirectInput" placeholder="https://example.com/help" />
+            <button class="primary small" id="redirectSave">Save</button>
+          </div>
+          <p id="redirectState" hidden></p>
+        </div>
+
+        <div class="card">
+          <div class="head">
+            <div class="title"><span class="ico">📝</span><h3>Custom Block Message</h3></div>
+            <button class="primary small" id="messageAdd">Add</button>
+          </div>
+          <p>Show your own words on the block page. A short reminder works best.</p>
+          <div class="panel" id="messagePanel">
+            <input type="text" id="messageInput" maxlength="160" placeholder="You chose to stop here." />
+            <button class="primary small" id="messageSave">Save</button>
+          </div>
+          <p id="messageState" hidden></p>
+        </div>
+
+        <div class="card">
+          <div class="head">
+            <div class="title"><span class="ico">💡</span><h3>Motivational Quotes</h3></div>
+            <label class="switch"><input type="checkbox" id="fQuotes" /><span></span></label>
+          </div>
+          <p>Show a short quote on the block page. It helps you keep your goal.</p>
+        </div>
+      </div>
+
+      <h2>Commitment</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="head">
+            <div class="title"><span class="ico">⏱️</span><h3>Timer Based Protection</h3></div>
+            <span class="badge" id="timerBadge" hidden>Locked</span>
+          </div>
+          <p>Lock every setting for a set time. While the timer runs, no feature can be turned off.</p>
+          <div class="row-actions" id="timerButtons">
+            <button class="small" data-minutes="15">15 min</button>
+            <button class="small" data-minutes="30">30 min</button>
+            <button class="small" data-minutes="60">1 hour</button>
+            <button class="small" data-minutes="240">4 hours</button>
+          </div>
+          <p id="timerState" hidden></p>
+        </div>
+
+        <div class="card">
+          <div class="head">
+            <div class="title"><span class="ico">✍️</span><h3>Long Sentence Protection</h3></div>
+            <label class="switch"><input type="checkbox" id="fSentence" /><span></span></label>
+          </div>
+          <p>Ask for a typed sentence before protection is turned off. It stops a quick decision in a weak moment.</p>
+        </div>
+
+        <div class="card locked">
+          <div class="head">
+            <div class="title"><span class="ico">🙋</span><h3>Uninstall Notification</h3></div>
+            <span class="badge">Needs service</span>
+          </div>
+          <p>Tell your partner when someone removes PornGuard AI. This needs a partner account on our server, and this build has no server.</p>
+        </div>
+
+        <div class="card locked">
+          <div class="head">
+            <div class="title"><span class="ico">🤝</span><h3>Email Partner Protection</h3></div>
+            <span class="badge">Needs service</span>
+          </div>
+          <p>Send a code to your partner before a feature is turned off. This needs a partner account on our server, and this build has no server.</p>
+        </div>
+      </div>
+
+      <div class="grid two">
+        <section>
+          <h2>Block categories</h2>
+          <div class="card">
+            <div class="cat-row">
+              <div>
+                <div class="name">Social media</div>
+                <div class="desc">Facebook, Instagram, X, Reddit and more</div>
+              </div>
+              <label class="switch"><input type="checkbox" data-category="social" /><span></span></label>
+            </div>
+            <div class="cat-row">
+              <div>
+                <div class="name">Gaming</div>
+                <div class="desc">Game stores, streams and game sites</div>
+              </div>
+              <label class="switch"><input type="checkbox" data-category="gaming" /><span></span></label>
+            </div>
+            <div class="cat-row">
+              <div>
+                <div class="name">Gambling</div>
+                <div class="desc">Betting, poker and casino sites</div>
+              </div>
+              <label class="switch"><input type="checkbox" data-category="gambling" /><span></span></label>
+            </div>
+            <div class="cat-row">
+              <div>
+                <div class="name">Dating sites</div>
+                <div class="desc">Dating apps and hookup sites</div>
+              </div>
+              <label class="switch"><input type="checkbox" data-category="dating" /><span></span></label>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>Blocklist &amp; whitelist</h2>
+          <div class="card">
+            <div class="tabs">
+              <button class="active" id="tabBlock" type="button">Blocklist</button>
+              <button id="tabAllow" type="button">Whitelist</button>
+            </div>
+            <div class="list" id="listBox"></div>
+            <div class="panel open" id="listPanel">
+              <input type="text" id="listInput" placeholder="youtube.com" />
+              <button class="primary small" id="listAdd">Block More +</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <h2>Extended features <span class="crown">👑</span></h2>
+      <p class="premium-note">These need the PornGuard AI desktop app. They are not in this browser build.</p>
+      <div class="premium">
+        <div class="row"><span>Enable Blocking in Incognito Mode</span><label class="switch"><input type="checkbox" disabled checked /><span></span></label></div>
+        <div class="row"><span>Browsing Filter by VPN</span><label class="switch"><input type="checkbox" disabled checked /><span></span></label></div>
+        <div class="row"><span>Block all Unsupported Browsers</span><label class="switch"><input type="checkbox" disabled checked /><span></span></label></div>
+        <div class="row"><span>Block Guest Mode</span><label class="switch"><input type="checkbox" disabled checked /><span></span></label></div>
+        <div class="row"><span>Block Phone Emulators</span><label class="switch"><input type="checkbox" disabled checked /><span></span></label></div>
+        <div class="row"><span>Block Adding User Profiles</span><label class="switch"><input type="checkbox" disabled checked /><span></span></label></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <div class="modal" id="modal" hidden>
+      <div class="modal-box">
+        <h3>Type to confirm</h3>
+        <p>Type this sentence to turn off protection:</p>
+        <code id="sentenceText">I choose to protect myself.</code>
+        <input type="text" id="sentenceInput" placeholder="Type the sentence" autocomplete="off" />
+        <div class="modal-actions">
+          <button id="modalCancel" type="button">Cancel</button>
+          <button class="primary" id="modalOk" type="button">Turn off</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

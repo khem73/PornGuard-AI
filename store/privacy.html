@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PornGuard AI – Privacy Policy</title>
+<style>
+  :root {
+    --bg: #0f0b1a;
+    --card: #191231;
+    --line: #2c2350;
+    --text: #ece9f6;
+    --muted: #a79ec6;
+    --accent: #a06bff;
+    --accent2: #6b8cff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0 auto;
+    max-width: 760px;
+    padding: 40px 20px 64px;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  header { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+  .mark {
+    width: 40px; height: 40px; border-radius: 12px; flex: 0 0 auto;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: grid; place-items: center;
+    font-weight: 700; font-size: 18px;
+  }
+  h1 { font-size: 26px; margin: 0; letter-spacing: -0.2px; }
+  h2 { font-size: 18px; margin: 32px 0 10px; }
+  p, li { color: var(--text); }
+  .muted { color: var(--muted); font-size: 14px; }
+  ul { padding-left: 20px; }
+  li { margin: 6px 0; }
+  code {
+    background: #241a43; border: 1px solid var(--line);
+    border-radius: 5px; padding: 1px 5px; font-size: 14px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin: 16px 0;
+  }
+  a { color: var(--accent2); }
+  footer {
+    margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 14px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="mark">PG</div>
+  <h1>PornGuard AI – Privacy Policy</h1>
+</header>
+
+<p class="muted">Last updated: 11 December 2026</p>
+
+<p>PornGuard AI is a content blocker for adult material. It runs on your own
+computer. This page says what it keeps, what it reads, and what it sends.</p>
+
+<div class="card">
+  <strong>The short version.</strong> PornGuard AI sends nothing to a server. It has no
+  account, no analytics and no advertising. Pictures are read on your device and they
+  are never uploaded or stored.
+</div>
+
+<h2>1. What PornGuard AI keeps on your computer</h2>
+<ul>
+  <li>Your settings and your own lists of blocked and allowed sites.</li>
+  <li>The timer lock time and the sentence lock state.</li>
+  <li>The web addresses of pictures and videos that the model flagged, with a score.
+      This is the memory, so the same picture is blocked again with no scan. It never
+      leaves your computer. The popup has a <strong>Clear media memory</strong> button.</li>
+</ul>
+<p>All of this stays in the browser storage of the extension on your device.
+Uninstalling the extension deletes it.</p>
+
+<h2>2. What PornGuard AI reads</h2>
+<ul>
+  <li>The address of the page you open, to check it against the block list and the
+      adult word rule.</li>
+  <li>Pictures and video frames on the page, to give them to the AI model.</li>
+</ul>
+<p>PornGuard AI does not read page text, forms, passwords, messages, keystrokes or
+your browsing history list.</p>
+
+<h2>3. What PornGuard AI sends</h2>
+<p>Nothing. PornGuard AI has no server and makes no request to its own service.
+Pictures and video frames are read by the AI model inside the extension, which uses
+WebAssembly. They are not uploaded, stored or copied anywhere.</p>
+<p>The block list ships inside the extension package.</p>
+
+<h2>4. Personal data</h2>
+<ul>
+  <li>No personal data is collected.</li>
+  <li>No data is sold, transferred or shared with a third party.</li>
+  <li>No data is used for credit, advertising or profiling.</li>
+  <li>No data leaves the device.</li>
+</ul>
+
+<h2>5. Permissions and why they are needed</h2>
+<ul>
+  <li><code>storage</code>: keep your settings, lists, timer and media memory.</li>
+  <li><code>declarativeNetRequest</code>: block adult sites, add safe search, and show
+      the block screen. The browser does the work, not a script.</li>
+  <li><code>alarms</code>: keep the timer lock running, so closing a tab does not skip it.</li>
+  <li><code>offscreen</code>: run the AI model in a page that stays alive.</li>
+  <li>Access to all sites: a picture can be on any site, so the block list and the
+      picture check must work on any page you open.</li>
+</ul>
+
+<h2>6. Children</h2>
+<p>PornGuard AI is a tool for adults and for parents who protect a shared computer.
+It is not directed at children and it collects no data from anyone.</p>
+
+<h2>7. Changes to this policy</h2>
+<p>If this policy changes, the new text appears on this page with a new date. A change
+in what PornGuard AI reads or sends is also named in the release notes.</p>
+
+<h2>8. Contact</h2>
+<p>Questions about this policy: <a href="mailto:REPLACE_WITH_SUPPORT_EMAIL">REPLACE_WITH_SUPPORT_EMAIL</a></p>
+
+<footer>
+  PornGuard AI – AI Content Blocker. All detection runs on your device.
+</footer>
+</body>
+</html>

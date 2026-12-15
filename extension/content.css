@@ -1,0 +1,58 @@
+/* PornGuard AI overlay styles */
+
+img.guardian-explicit,
+video.guardian-explicit {
+  filter: blur(30px) saturate(0.3) !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+img.guardian-suggestive,
+video.guardian-suggestive {
+  filter: blur(18px) !important;
+  cursor: pointer !important;
+}
+
+/* Hide style: the element keeps its space but shows nothing. */
+img.guardian-hide,
+video.guardian-hide,
+[data-guardian].guardian-hide {
+  visibility: hidden !important;
+}
+
+/* Some sites draw a video poster as a CSS background. The element is a div,
+   not an img, so the same look is set from the data attribute. */
+[data-guardian="explicit"] {
+  filter: blur(30px) saturate(0.3) !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+[data-guardian="suggestive"] {
+  filter: blur(18px) !important;
+  cursor: pointer !important;
+}
+
+/* Shorts / Reels: the card keeps no space, so the feed skips it. */
+.guardian-shorts-hidden {
+  display: none !important;
+}
+
+#guardian-chip {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483647;
+  display: none;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(17, 24, 39, 0.92);
+  color: #f9fafb;
+  font: 500 12px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+}
+
+#guardian-chip.guardian-chip-visible {
+  display: block;
+}

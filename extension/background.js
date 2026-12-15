@@ -1,0 +1,543 @@
+// PornGuard AI background worker.
+//
+// Four jobs:
+//   1. Turn the settings into network rules (block list, categories, safe
+//      search, custom links, whitelist).
+//   2. Ask the offscreen page for a verdict. The AI model lives there.
+//   3. Remember flagged media on disk, so a page that is closed and opened
+//      again is blurred at once, with no scan and no flash.
+//   4. Keep the rules in step with the settings the user changes.
+//   5. Read the remote block list every 12 hours, so a new adult site is
+//      blocked without a new release.
+
+import { SENSITIVITY } from "./engine.js";
+import { getSettings } from "./settings.js";
+import { buildRules, categoryList, cleanRemoteDomains, KEYWORDS } from "./rules.js";
+
+const BLOCKLIST_FILE = "blocklist.txt";
+const BIG_META_FILE = "blocklist-meta.json";
+const BIG_RULESET_ID = "adult"; // the static ruleset with 500,000 domains
+const CATEGORIES_FILE = "categories.json";
+const OFFSCREEN_FILE = "offscreen.html";
+const MAX_IMAGE_BYTES = 12 * 1024 * 1024;
+const MEMORY_LIMIT = 5000; // flagged URLs kept on disk
+const MEMORY_SAVE_MS = 1500;
+const RULES_DEBOUNCE_MS = 400;
+// Remote block list. Leave the address empty to use only the list inside the
+// package. Set it to an HTTPS JSON file to add new sites without a release.
+// The file is {"domains": ["site.com", ...]} and stays a data file, not code.
+const REMOTE_BLOCKLIST_URL = "";
+const REMOTE_MAX_DOMAINS = 20000;
+const REMOTE_MIN_DOMAINS = 50; // a shorter answer is a broken download
+
+// url -> { explicit_score, suggestive_score, verdict, ts }
+const memory = new Map();
+let memoryLoading = null;
+let saveTimer = null;
+let creating = null;
+let rulesTimer = null;
+
+// Chrome sends extension messages as JSON, so a Uint8Array arrives as a plain
+// object and the offscreen page cannot decode it. Base64 is the safe way to
+// carry bytes. Measured in Edge 159: every image failed with "The source image
+// could not be decoded" before this change.
+function toBase64(bytes) {
+  let binary = "";
+  const chunk = 0x8000; // 32 KB per call keeps the argument list small
+  for (let i = 0; i < bytes.length; i += chunk) {
+    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+  }
+  return btoa(binary);
+}
+
+// ------------------------------------------------------------- data files
+
+async function readLines(file) {
+  const res = await fetch(chrome.runtime.getURL(file), { cache: "no-store" });
+  const text = await res.text();
+  return text
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith("#") && line.includes("."));
+}
+
+// The big list lives in a static ruleset, so there is nothing to read into
+// memory. Only its size, for the settings page, comes from this small file.
+let bigCount = 0;
+async function bigListCount() {
+  if (bigCount) return bigCount;
+  try {
+    const res = await fetch(chrome.runtime.getURL(BIG_META_FILE), { cache: "no-store" });
+    bigCount = Number((await res.json()).count) || 0;
+  } catch (err) {
+    bigCount = 0;
+  }
+  return bigCount;
+}
+
+// Turning the adult switch off must also switch off the big ruleset.
+async function setBigRuleset(on) {
+  try {
+    await chrome.declarativeNetRequest.updateEnabledRulesets(
+      on
+        ? { enableRulesetIds: [BIG_RULESET_ID] }
+        : { disableRulesetIds: [BIG_RULESET_ID] }
+    );
+  } catch (err) {
+    // An older browser may not know the ruleset. The other layers still work.
+  }
+}
+
+let categoryCache = null;
+async function readCategories() {
+  if (categoryCache) return categoryCache;
+  const res = await fetch(chrome.runtime.getURL(CATEGORIES_FILE), { cache: "no-store" });
+  categoryCache = await res.json();
+  return categoryCache;
+}
+
+// --------------------------------------------------------- remote block list
+
+// A failed download returns 0 and keeps the old list. It never throws, so the
+// caller needs no error branch.
+async function refreshBlocklist() {
+  if (!REMOTE_BLOCKLIST_URL) return 0;
+  try {
+    const res = await fetch(REMOTE_BLOCKLIST_URL, { cache: "no-store" });
+    if (!res.ok) return 0;
+    const data = await res.json();
+    const raw = Array.isArray(data) ? data : (data && data.domains) || [];
+    const domains = cleanRemoteDomains(raw, REMOTE_MAX_DOMAINS);
+    if (domains.length < REMOTE_MIN_DOMAINS) return 0; // a broken answer
+    await chrome.storage.local.set({ remoteBlocklist: domains, remoteFetchedAt: Date.now() });
+    return domains.length;
+  } catch (err) {
+    return 0; // offline or bad JSON: the packaged list keeps working
+  }
+}
+
+async function remoteDomains() {
+  const { remoteBlocklist } = await chrome.storage.local.get({ remoteBlocklist: [] });
+  return Array.isArray(remoteBlocklist) ? remoteBlocklist : [];
+}
+
+// ------------------------------------------------------------------ rules
+
+async function writeRules(rules) {
+  const existing = await chrome.declarativeNetRequest.getDynamicRules();
+  await chrome.declarativeNetRequest.updateDynamicRules({
+    removeRuleIds: existing.map((rule) => rule.id),
+    addRules: rules,
+  });
+}
+
+// Settings page shows these values, so a browser that refuses a rule is not a
+// silent failure.
+let ruleMode = "off";
+let ruleError = "";
+
+function errorText(err) {
+  return String((err && err.message) || err || "unknown error");
+}
+
+// One regex the browser refuses makes the whole update fail, and then no rule
+// works. Ask the browser about each pattern first, and keep the rest.
+async function dropUnsupported(rules) {
+  const dnr = chrome.declarativeNetRequest;
+  if (!dnr.isRegexSupported) return { rules, dropped: [] };
+  const kept = [];
+  const dropped = [];
+  for (const rule of rules) {
+    const regex = rule.condition && rule.condition.regexFilter;
+    if (!regex) {
+      kept.push(rule);
+      continue;
+    }
+    try {
+      const answer = await dnr.isRegexSupported({ regex, isCaseSensitive: false });
+      if (answer && answer.isSupported) kept.push(rule);
+      else dropped.push(`${rule.id}:${(answer && answer.reason) || "refused"}`);
+    } catch (err) {
+      dropped.push(`${rule.id}:${errorText(err)}`);
+    }
+  }
+  return { rules: kept, dropped };
+}
+
+async function applyRules() {
+  const settings = await getSettings();
+  const useAdultList = settings.enabled && settings.blockAdult;
+  await setBigRuleset(useAdultList);
+  const packagedDomains = useAdultList ? await readLines(BLOCKLIST_FILE) : [];
+  const remote = useAdultList ? await remoteDomains() : [];
+  const adultDomains = [...new Set([...packagedDomains, ...remote])];
+  let categoryDomains = [];
+  if (settings.enabled) {
+    categoryCache = null;
+    categoryDomains = categoryList(settings, await readCategories());
+  }
+
+  const blockedPageUrl = chrome.runtime.getURL("blocked.html");
+  const plan = {
+    settings,
+    adultDomains,
+    categoryDomains,
+    blockedPageUrl,
+    keywords: settings.enabled && settings.blockAdult ? KEYWORDS : [],
+  };
+  const built = settings.enabled ? buildRules(plan) : [];
+  const checked = await dropUnsupported(built);
+  const rules = checked.rules;
+
+  let count = rules.length;
+  let mode = settings.enabled ? "redirect" : "off";
+  let error = checked.dropped.length
+    ? `${checked.dropped.length} rule(s) refused by the browser (${checked.dropped[0]})`
+    : "";
+
+  try {
+    await writeRules(rules);
+  } catch (err) {
+    error = [error, errorText(err)].filter(Boolean).join(" | ");
+    // Some Chrome builds reject the redirect to our own block page. Block the
+    // page with no block screen, so protection still works.
+    const plainBuilt = settings.enabled ? buildRules({ ...plan, plain: true }) : [];
+    const plain = (await dropUnsupported(plainBuilt)).rules;
+    try {
+      await writeRules(plain);
+      count = plain.length;
+      mode = settings.enabled ? "block" : "off";
+    } catch (err2) {
+      count = 0;
+      mode = "failed";
+      error = [error, errorText(err2)].filter(Boolean).join(" | ");
+    }
+  }
+
+  ruleMode = mode;
+  ruleError = error;
+  await chrome.storage.local.set({
+    blocklistSize: adultDomains.length + (useAdultList ? await bigListCount() : 0),
+    categoryCount: categoryDomains.length,
+    ruleCount: count,
+    ruleMode: mode,
+    ruleError: error,
+  });
+  return count;
+}
+
+function applyRulesSoon() {
+  if (rulesTimer) return;
+  rulesTimer = setTimeout(() => {
+    rulesTimer = null;
+    applyRules().catch(() => {});
+  }, RULES_DEBOUNCE_MS);
+}
+
+// ----------------------------------------------------------- media memory
+
+// The rules need only the scores. The verdict is worked out again, so a change
+// of sensitivity gives the right answer without a new scan.
+function verdictFromScores(entry, sensitivity) {
+  const [explicitThreshold, suggestiveThreshold] =
+    SENSITIVITY[sensitivity] || SENSITIVITY.medium;
+  if (entry.explicit_score >= explicitThreshold) return "explicit";
+  if (entry.suggestive_score >= suggestiveThreshold) return "suggestive";
+  return "safe";
+}
+
+async function loadMemory() {
+  if (!memoryLoading) {
+    memoryLoading = (async () => {
+      const { mediaMemory } = await chrome.storage.local.get("mediaMemory");
+      for (const [url, entry] of Object.entries(mediaMemory || {})) {
+        if (entry && typeof entry === "object") memory.set(url, entry);
+      }
+    })();
+  }
+  return memoryLoading;
+}
+
+function scheduleSave() {
+  if (saveTimer) return;
+  saveTimer = setTimeout(() => {
+    saveTimer = null;
+    saveNow().catch(() => {});
+  }, MEMORY_SAVE_MS);
+}
+
+async function saveNow() {
+  const newest = [...memory.entries()].sort((a, b) => (b[1].ts || 0) - (a[1].ts || 0));
+  const keep = {};
+  for (const [url, entry] of newest.slice(0, MEMORY_LIMIT)) keep[url] = entry;
+  await chrome.storage.local.set({ mediaMemory: keep });
+}
+
+function remember(url, result) {
+  if (!url || !result || result.error) return;
+  if (result.verdict === "safe") {
+    if (memory.delete(url)) scheduleSave();
+    return;
+  }
+  memory.set(url, {
+    explicit_score: Number(result.explicit_score) || 0,
+    suggestive_score: Number(result.suggestive_score) || 0,
+    verdict: result.verdict,
+    ts: Date.now(),
+  });
+  if (memory.size > MEMORY_LIMIT) {
+    const oldest = [...memory.entries()].sort((a, b) => (a[1].ts || 0) - (b[1].ts || 0))[0];
+    if (oldest) memory.delete(oldest[0]);
+  }
+  scheduleSave();
+}
+
+function memoryVerdict(url, entry, sensitivity) {
+  const verdict = verdictFromScores(entry, sensitivity);
+  const score =
+    verdict === "explicit"
+      ? entry.explicit_score
+      : verdict === "suggestive"
+        ? entry.suggestive_score
+        : Math.max(entry.explicit_score, entry.suggestive_score);
+  return {
+    verdict,
+    score: Math.round(score * 10000) / 10000,
+    explicit_score: entry.explicit_score,
+    suggestive_score: entry.suggestive_score,
+    sensitivity,
+    reasons: [],
+    memory: true,
+  };
+}
+
+// ------------------------------------------------------------------ engine
+
+async function ensureOffscreen() {
+  const contexts = await chrome.runtime.getContexts({ contextTypes: ["OFFSCREEN_DOCUMENT"] });
+  if (contexts.length) return;
+  if (!creating) {
+    creating = chrome.offscreen
+      .createDocument({
+        url: OFFSCREEN_FILE,
+        reasons: ["WORKERS"],
+        justification: "Run the local nudity model on images.",
+      })
+      .catch((err) => {
+        // Two calls at the same time: the second one is not a real failure.
+        if (!String(err).includes("Only a single offscreen")) throw err;
+      });
+  }
+  try {
+    await creating;
+  } finally {
+    creating = null;
+  }
+}
+
+async function askOffscreen(message) {
+  await ensureOffscreen();
+  try {
+    const reply = await chrome.runtime.sendMessage({ target: "offscreen", ...message });
+    if (!reply) throw new Error("no answer");
+    return reply;
+  } catch (err) {
+    // The page closes after 5 quiet minutes. Open it again, then ask once more.
+    await ensureOffscreen();
+    return await chrome.runtime.sendMessage({ target: "offscreen", ...message });
+  }
+}
+
+async function warmUp() {
+  try {
+    return await askOffscreen({ type: "warmUp" });
+  } catch (err) {
+    return { error: "ai-unavailable", reason: String(err) };
+  }
+}
+
+async function engineStatus() {
+  let status = { ready: false, loading: false, unavailable: null, queue: 0 };
+  try {
+    const contexts = await chrome.runtime.getContexts({ contextTypes: ["OFFSCREEN_DOCUMENT"] });
+    if (contexts.length) {
+      status = (await chrome.runtime.sendMessage({ target: "offscreen", type: "status" })) || status;
+    }
+  } catch (err) {
+    // The page may have closed between the check and the question. That is not
+    // a broken browser, so `unavailable` stays null.
+    status = { ready: false, loading: false, unavailable: null, queue: 0 };
+  }
+  await loadMemory();
+  return { ...status, remembered: memory.size };
+}
+
+// ---------------------------------------------------------------- classify
+
+async function classifyUrl(url) {
+  const settings = await getSettings();
+  if (!settings.enabled || !settings.blockAdult) return { verdict: "safe", skipped: true };
+
+  await loadMemory();
+  const known = memory.get(url);
+  if (known) return memoryVerdict(url, known, settings.sensitivity);
+
+  let blob;
+  try {
+    const res = await fetch(url, { credentials: "include" });
+    if (!res.ok) return { error: "fetch-failed" };
+    blob = await res.blob();
+  } catch (err) {
+    return { error: "fetch-failed" };
+  }
+  if (!blob.size) return { error: "empty" };
+  if (blob.size > MAX_IMAGE_BYTES) return { error: "too-large" };
+
+  let result;
+  try {
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+    result = await askOffscreen({
+      type: "classifyBytes",
+      bytes64: toBase64(bytes),
+      mime: blob.type || "image/jpeg",
+      sensitivity: settings.sensitivity,
+    });
+  } catch (err) {
+    return { error: "ai-unavailable" };
+  }
+
+  if (!result || result.error) return result || { error: "ai-unavailable" };
+  if (result.labels) delete result.labels; // the page needs the verdict only
+  remember(url, result);
+  return result;
+}
+
+async function classifyDataUrl(dataUrl) {
+  const settings = await getSettings();
+  if (!settings.enabled || !settings.blockAdult) return { verdict: "safe", skipped: true };
+  try {
+    const blob = await (await fetch(dataUrl)).blob();
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+    const result = await askOffscreen({
+      type: "classifyBytes",
+      bytes64: toBase64(bytes),
+      mime: blob.type || "image/jpeg",
+      sensitivity: settings.sensitivity,
+    });
+    if (result && result.labels) delete result.labels;
+    return result;
+  } catch (err) {
+    return { error: "ai-unavailable" };
+  }
+}
+
+// A video is one URL and many frames. When a frame is flagged, keep the URL,
+// so the next visit pauses and blurs at once.
+async function rememberMedia(url, result) {
+  await loadMemory();
+  remember(url, result);
+  scheduleSave();
+  return { ok: true, remembered: memory.size };
+}
+
+// ------------------------------------------------------------------ wiring
+
+chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  if (!msg || !msg.type) return false;
+  if (msg.target === "offscreen") return false;
+
+  if (msg.type === "classify") {
+    classifyUrl(msg.url).then(sendResponse);
+    return true;
+  }
+  if (msg.type === "classifyData") {
+    classifyDataUrl(msg.dataUrl).then(sendResponse);
+    return true;
+  }
+  if (msg.type === "rememberMedia") {
+    rememberMedia(msg.url, msg.result).then(sendResponse).catch(() => sendResponse({ ok: false }));
+    return true;
+  }
+  if (msg.type === "cachedVerdicts") {
+    const sensitivity = msg.sensitivity;
+    loadMemory()
+      .then(() => {
+        const out = {};
+        for (const url of msg.urls || []) {
+          const entry = memory.get(url);
+          if (entry) out[url] = memoryVerdict(url, entry, sensitivity);
+        }
+        sendResponse({ verdicts: out });
+      })
+      .catch(() => sendResponse({ verdicts: {} }));
+    return true;
+  }
+  if (msg.type === "engineStatus") {
+    engineStatus().then(sendResponse);
+    return true;
+  }
+  if (msg.type === "warmUp") {
+    warmUp().then(sendResponse);
+    return true;
+  }
+  if (msg.type === "refreshBlocklist") {
+    // A manual check from the settings page: try the remote file, then rebuild.
+    refreshBlocklist()
+      .then(() => applyRules())
+      .then((count) => sendResponse({ count, ruleMode, ruleError }))
+      .catch((err) => sendResponse({ error: String(err) }));
+    return true;
+  }
+  if (msg.type === "refreshRules") {
+    applyRules()
+      .then((count) => sendResponse({ count, ruleMode, ruleError }))
+      .catch((err) => sendResponse({ error: String(err) }));
+    return true;
+  }
+  if (msg.type === "ruleStatus") {
+    // Read the disk, because the worker may be new and hold no value yet.
+    chrome.storage.local
+      .get({ ruleMode: "off", ruleError: "" })
+      .then((state) => sendResponse({ ruleMode: state.ruleMode, ruleError: state.ruleError }))
+      .catch(() => sendResponse({ ruleMode: "off", ruleError: "" }));
+    return true;
+  }
+  if (msg.type === "forgetMemory") {
+    memory.clear();
+    chrome.storage.local.set({ mediaMemory: {} }).then(() => sendResponse({ ok: true }));
+    return true;
+  }
+  return false;
+});
+
+chrome.runtime.onInstalled.addListener((details) => {
+  applyRules().catch(() => {});
+  chrome.alarms.create("guardian-rules", { periodInMinutes: 720 });
+  // A new user sees what the extension does. An update opens no tab, because
+  // that would steal a tab from someone who is working.
+  if (details && details.reason === "install") openWelcome();
+});
+
+function openWelcome() {
+  chrome.tabs.create({ url: chrome.runtime.getURL("onboarding.html") }).catch(() => {});
+}
+
+// Dynamic rules survive a restart, but a re-apply costs nothing and repairs a
+// lost list.
+chrome.runtime.onStartup.addListener(() => {
+  applyRules().catch(() => {});
+});
+
+chrome.alarms.onAlarm.addListener((alarm) => {
+  if (alarm.name !== "guardian-rules") return;
+  refreshBlocklist()
+    .then(() => applyRules())
+    .catch(() => {});
+});
+
+// The options page and the popup write one settings object. Rebuild the rules
+// when it changes, so a switch works without a restart.
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area !== "local" || !changes.settings) return;
+  applyRulesSoon();
+});
