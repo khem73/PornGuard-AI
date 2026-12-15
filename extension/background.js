@@ -10,7 +10,7 @@
 //   5. Read the remote block list every 12 hours, so a new adult site is
 //      blocked without a new release.
 
-import { verdictFromScores } from "./policy.js";
+import { isScore, rememberedVerdict, verdictFromScores } from "./policy.js";
 import { getSettings } from "./settings.js";
 import { buildRules, categoryList, cleanRemoteDomains, KEYWORDS } from "./rules.js";
 
@@ -240,9 +240,20 @@ async function loadMemory() {
   if (!memoryLoading) {
     memoryLoading = (async () => {
       const { mediaMemory } = await chrome.storage.local.get("mediaMemory");
-      for (const [url, entry] of Object.entries(mediaMemory || {})) {
-        if (entry && typeof entry === "object") memory.set(url, entry);
+      if (mediaMemory === undefined) return;
+      if (!mediaMemory || typeof mediaMemory !== "object" || Array.isArray(mediaMemory)) {
+        scheduleSave();
+        return;
       }
+      let dropped = false;
+      for (const [url, entry] of Object.entries(mediaMemory)) {
+        if (!url || rememberedVerdict(entry, "medium").error) {
+          dropped = true;
+          continue;
+        }
+        memory.set(url, entry);
+      }
+      if (dropped) scheduleSave();
     })();
   }
   return memoryLoading;
@@ -264,14 +275,21 @@ async function saveNow() {
 }
 
 function remember(url, result) {
-  if (!url || !result || result.error) return;
+  if (!url || typeof url !== "string" || !result || typeof result !== "object" || result.error) {
+    return false;
+  }
+  const explicit = result.explicit_score;
+  const suggestive = result.suggestive_score;
+  if (!isScore(explicit) || !isScore(suggestive)) return false;
+  const decision = verdictFromScores(explicit, suggestive, result.sensitivity || "medium");
+  if (decision.error || decision.verdict !== result.verdict) return false;
   if (result.verdict === "safe") {
     if (memory.delete(url)) scheduleSave();
-    return;
+    return true;
   }
   memory.set(url, {
-    explicit_score: Number(result.explicit_score) || 0,
-    suggestive_score: Number(result.suggestive_score) || 0,
+    explicit_score: explicit,
+    suggestive_score: suggestive,
     verdict: result.verdict,
     ts: Date.now(),
   });
@@ -280,24 +298,21 @@ function remember(url, result) {
     if (oldest) memory.delete(oldest[0]);
   }
   scheduleSave();
+  return true;
 }
 
-// The rules need only the scores. The verdict is worked out again, so a change
-// of sensitivity gives the right answer without a new scan. The decision is
-// the same code as a fresh scan (policy.js).
-function memoryVerdict(entry, sensitivity) {
-  const explicit = Number(entry.explicit_score) || 0;
-  const suggestive = Number(entry.suggestive_score) || 0;
-  const { verdict, score } = verdictFromScores(explicit, suggestive, sensitivity);
-  return {
-    verdict,
-    score,
-    explicit_score: explicit,
-    suggestive_score: suggestive,
-    sensitivity,
-    reasons: [],
-    memory: true,
-  };
+// A fresh answer must have real scores that agree with its verdict. Otherwise
+// the caller gets an error, which the page retries; it is never a safe picture.
+function freshResultError(result, sensitivity) {
+  if (!result || typeof result !== "object") return { error: "ai-unavailable" };
+  if (result.error) return result;
+  const checked = verdictFromScores(result.explicit_score, result.suggestive_score, sensitivity);
+  if (checked.error) return checked;
+  if (result.verdict !== "explicit" && result.verdict !== "suggestive" && result.verdict !== "safe") {
+    return { error: "invalid-verdict" };
+  }
+  if (checked.verdict !== result.verdict) return { error: "invalid-verdict" };
+  return null;
 }
 
 // ------------------------------------------------------------------ engine
@@ -369,7 +384,12 @@ async function classifyUrl(url) {
 
   await loadMemory();
   const known = memory.get(url);
-  if (known) return memoryVerdict(known, settings.sensitivity);
+  if (known) {
+    const cached = rememberedVerdict(known, settings.sensitivity);
+    if (!cached.error) return cached;
+    memory.delete(url);
+    scheduleSave();
+  }
 
   let blob;
   try {
@@ -395,7 +415,8 @@ async function classifyUrl(url) {
     return { error: "ai-unavailable" };
   }
 
-  if (!result || result.error) return result || { error: "ai-unavailable" };
+  const invalid = freshResultError(result, settings.sensitivity);
+  if (invalid) return invalid;
   if (result.labels) delete result.labels; // the page needs the verdict only
   remember(url, result);
   return result;
@@ -413,7 +434,9 @@ async function classifyDataUrl(dataUrl) {
       mime: blob.type || "image/jpeg",
       sensitivity: settings.sensitivity,
     });
-    if (result && result.labels) delete result.labels;
+    const invalid = freshResultError(result, settings.sensitivity);
+    if (invalid) return invalid;
+    if (result.labels) delete result.labels;
     return result;
   } catch (err) {
     return { error: "ai-unavailable" };
@@ -424,8 +447,8 @@ async function classifyDataUrl(dataUrl) {
 // so the next visit pauses and blurs at once.
 async function rememberMedia(url, result) {
   await loadMemory();
-  remember(url, result);
-  return { ok: true, remembered: memory.size };
+  const ok = remember(url, result);
+  return { ok, remembered: memory.size };
 }
 
 // ------------------------------------------------------------------ wiring
@@ -451,10 +474,20 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     loadMemory()
       .then(() => {
         const out = {};
-        for (const url of msg.urls || []) {
+        let dropped = false;
+        const urls = Array.isArray(msg.urls) ? msg.urls : [];
+        for (const url of urls) {
           const entry = memory.get(url);
-          if (entry) out[url] = memoryVerdict(entry, sensitivity);
+          if (!entry) continue;
+          const cached = rememberedVerdict(entry, sensitivity);
+          if (cached.error) {
+            memory.delete(url);
+            dropped = true;
+            continue;
+          }
+          out[url] = cached;
         }
+        if (dropped) scheduleSave();
         sendResponse({ verdicts: out });
       })
       .catch(() => sendResponse({ verdicts: {} }));

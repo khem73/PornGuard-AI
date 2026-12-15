@@ -1,9 +1,12 @@
-// Test the worker memory without a browser: a fake chrome API, and two separate
+// Test the worker memory without a browser: a fake chrome API, and separate
 // processes for the same on-disk store. Phase 2 starts with an empty Map, which
 // is what Chrome does when it stops and restarts the worker.
 //
 //   GUARDIAN_TEST_STORE=/tmp/store.json bun tools/memory_test.mjs --phase=1
 //   GUARDIAN_TEST_STORE=/tmp/store.json bun tools/memory_test.mjs --phase=2
+//   GUARDIAN_TEST_STORE=/tmp/store3.json bun tools/memory_test.mjs --phase=3
+//   GUARDIAN_TEST_STORE=/tmp/store4.json bun tools/memory_test.mjs --phase=4
+//   GUARDIAN_TEST_STORE=/tmp/store5.json bun tools/memory_test.mjs --phase=5
 //
 // Every check prints PASS or FAIL. The exit code is 1 when a check fails.
 
@@ -146,6 +149,39 @@ globalThis.fetch = async (url) => {
   return realFetch(url);
 };
 
+// Phase 4: seed valid and corrupted records before the worker loads them.
+const SEED_VALID = "https://example.test/seed-valid.jpg";
+const SEED_BAD = {
+  null_score: "https://example.test/bad-null.jpg",
+  text_score: "https://example.test/bad-text.jpg",
+  high_score: "https://example.test/bad-high.jpg",
+  negative_score: "https://example.test/bad-negative.jpg",
+  missing_score: "https://example.test/bad-missing.jpg",
+  safe_verdict: "https://example.test/bad-safe-verdict.jpg",
+  null_record: "https://example.test/bad-null-record.jpg",
+  number_record: "https://example.test/bad-number-record.jpg",
+};
+if (phase === 4) {
+  data.settings = { ...(data.settings || {}), enabled: true, blockAdult: true, sensitivity: "medium" };
+  data.mediaMemory = {
+    [SEED_VALID]: { explicit_score: 0.91, suggestive_score: 0.12, verdict: "explicit", ts: 1 },
+    [SEED_BAD.null_score]: { explicit_score: null, suggestive_score: 0.12, verdict: "explicit", ts: 2 },
+    [SEED_BAD.text_score]: { explicit_score: "0.91", suggestive_score: 0.12, verdict: "explicit", ts: 3 },
+    [SEED_BAD.high_score]: { explicit_score: 1.5, suggestive_score: 0.12, verdict: "explicit", ts: 4 },
+    [SEED_BAD.negative_score]: { explicit_score: -0.2, suggestive_score: 0.12, verdict: "explicit", ts: 5 },
+    [SEED_BAD.missing_score]: { suggestive_score: 0.12, verdict: "explicit", ts: 6 },
+    [SEED_BAD.safe_verdict]: { explicit_score: 0.1, suggestive_score: 0.1, verdict: "safe", ts: 7 },
+    [SEED_BAD.null_record]: null,
+    [SEED_BAD.number_record]: 42,
+  };
+  persist();
+}
+if (phase === 5) {
+  data.settings = { ...(data.settings || {}), enabled: true, blockAdult: true, sensitivity: "medium" };
+  data.mediaMemory = ["not", "a", "record", "map"];
+  persist();
+}
+
 await import("../extension/background.js");
 
 const send = (msg) => chrome.runtime.sendMessage(msg);
@@ -267,6 +303,116 @@ if (phase === 3) {
   const second = await send({ type: "refreshRules" });
   check("a good browser gets the block page again", second && second.ruleMode === "redirect", JSON.stringify(second));
   check("no error is left behind", second && second.ruleError === "", String(second && second.ruleError));
+}
+
+if (phase === 4) {
+  engineAnswer = { error: "engine-should-not-run" };
+  engineCalls = 0;
+
+  const allBad = Object.values(SEED_BAD);
+  const cached = await send({
+    type: "cachedVerdicts",
+    urls: [SEED_VALID, ...allBad],
+    sensitivity: "medium",
+  });
+  const verdicts = (cached && cached.verdicts) || {};
+  check("a valid record is still remembered", verdicts[SEED_VALID] && verdicts[SEED_VALID].verdict === "explicit");
+  check(
+    "corrupted records are omitted from cached verdicts",
+    allBad.every((url) => !verdicts[url]),
+    JSON.stringify(verdicts)
+  );
+  check(
+    "corrupted records never become safe",
+    allBad.every((url) => !verdicts[url] || verdicts[url].verdict !== "safe")
+  );
+
+  const status = await send({ type: "engineStatus" });
+  check("corrupted records are not counted", status && status.remembered === 1, `remembered=${status && status.remembered}`);
+
+  // The load drops the bad records and saves the clean map.
+  await sleep(2200);
+  const cleaned = Object.keys(data.mediaMemory || {});
+  check(
+    "corrupted records are removed from disk",
+    cleaned.length === 1 && cleaned[0] === SEED_VALID,
+    cleaned.join(",")
+  );
+
+  // A request for a corrupted record must do a fresh scan, not return safe.
+  engineAnswer = EXPLICIT;
+  engineCalls = 0;
+  const fresh = await send({ type: "classify", url: SEED_BAD.null_score });
+  check("a corrupted record triggers a fresh scan", engineCalls === 1, `calls=${engineCalls}`);
+  check(
+    "the fresh scan gives a real verdict, not free from memory",
+    fresh && fresh.verdict === "explicit" && fresh.memory !== true,
+    JSON.stringify(fresh)
+  );
+
+  engineAnswer = { error: "engine-should-not-run" };
+  const second = await send({ type: "classify", url: SEED_BAD.null_score });
+  check(
+    "the fresh verdict is remembered",
+    second && second.verdict === "explicit" && second.memory === true && engineCalls === 1,
+    JSON.stringify(second)
+  );
+
+  // A malformed rememberMedia result must not be stored or zeroed.
+  const badUrl = "https://example.test/bad-remember.jpg";
+  const badRemember = await send({
+    type: "rememberMedia",
+    url: badUrl,
+    result: { verdict: "explicit", explicit_score: NaN, suggestive_score: 0.2 },
+  });
+  check("rememberMedia rejects invalid scores", badRemember && badRemember.ok === false, JSON.stringify(badRemember));
+  const cachedBad = await send({ type: "cachedVerdicts", urls: [badUrl], sensitivity: "medium" });
+  check("a rejected record is not stored", !cachedBad || !cachedBad.verdicts[badUrl]);
+
+  const stringScore = await send({
+    type: "rememberMedia",
+    url: "https://example.test/bad-text-remember.jpg",
+    result: { verdict: "explicit", explicit_score: "0.9", suggestive_score: 0.2 },
+  });
+  check("rememberMedia rejects string scores", stringScore && stringScore.ok === false, JSON.stringify(stringScore));
+
+  const contradictory = await send({
+    type: "rememberMedia",
+    url: "https://example.test/bad-contradiction.jpg",
+    result: { verdict: "explicit", explicit_score: 0.1, suggestive_score: 0.1 },
+  });
+  check("rememberMedia rejects a verdict that does not match the scores", contradictory && contradictory.ok === false);
+
+  await sleep(2200);
+  const saved = Object.keys(data.mediaMemory || {});
+  check(
+    "only valid records remain on disk",
+    saved.includes(SEED_VALID) &&
+      saved.includes(SEED_BAD.null_score) &&
+      !saved.includes(badUrl) &&
+      !saved.includes("https://example.test/bad-text-remember.jpg") &&
+      !saved.includes("https://example.test/bad-contradiction.jpg"),
+    saved.join(",")
+  );
+}
+
+if (phase === 5) {
+  engineAnswer = { error: "engine-should-not-run" };
+  const cached = await send({
+    type: "cachedVerdicts",
+    urls: [IMAGE, VIDEO],
+    sensitivity: "medium",
+  });
+  check("a malformed memory store does not crash", cached && typeof cached.verdicts === "object");
+  check("a malformed memory store gives no verdicts", Object.keys((cached && cached.verdicts) || {}).length === 0);
+  const status = await send({ type: "engineStatus" });
+  check("a malformed memory store counts no records", status && status.remembered === 0, `remembered=${status && status.remembered}`);
+  await sleep(2200);
+  check(
+    "a malformed memory store is cleared",
+    Object.keys(data.mediaMemory || {}).length === 0,
+    JSON.stringify(data.mediaMemory)
+  );
 }
 
 console.log();
