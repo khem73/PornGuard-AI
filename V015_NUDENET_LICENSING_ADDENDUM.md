@@ -184,6 +184,11 @@ an approved future release, if and when licensing is resolved.
 
 ## 7. Draft written clarification request (not sent)
 
+Full formal drafts for both the NudeNet rights holder and Ultralytics are in
+`V015_LICENSING_CLARIFICATION_REQUESTS.md`. Alternative model research is in
+`V015_ALTERNATIVE_MODEL_COMPARISON.md`. No external request was sent; no reply
+was received.
+
 No message was sent during this review. Send only with user approval and from an
 authorised channel. The public maintainer contact in upstream `setup.py` is
 Praneeth Bedapudi (`praneeth@bpraneeth.com`); an issue comment is another
