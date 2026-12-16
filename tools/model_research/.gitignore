@@ -1,0 +1,10 @@
+# Research weights never belong in Git.
+*.onnx
+*.safetensors
+*.bin
+*.pt
+*.h5
+*.tflite
+
+# Local smoke-test outputs.
+*.log

@@ -1,0 +1,237 @@
+{
+  "schema": "pornguard-model-metadata-report/1",
+  "date": "2026-12-16 18:47:45",
+  "note": "Research only. Aggregate metadata; no local paths, filenames, images or credentials.",
+  "weights_location": "temporary folder outside the guardian/ Git repository",
+  "checks": [
+    {
+      "name": "baseline hash/size matches frozen release",
+      "status": "PASS"
+    },
+    {
+      "name": "owen-xs size and SHA-256 match catalog",
+      "status": "PASS"
+    },
+    {
+      "name": "owen-xs ONNX contract matches documented input/output",
+      "status": "PASS"
+    },
+    {
+      "name": "owen-xs opset matches catalog",
+      "status": "PASS",
+      "measured": [
+        {
+          "domain": "ai.onnx",
+          "version": 18
+        }
+      ]
+    },
+    {
+      "name": "marqo-384 size and SHA-256 match catalog",
+      "status": "PASS"
+    },
+    {
+      "name": "marqo-384 ONNX contract matches documented input/output",
+      "status": "PASS"
+    },
+    {
+      "name": "marqo-384 opset matches catalog",
+      "status": "PASS",
+      "measured": [
+        {
+          "domain": "ai.onnx",
+          "version": 17
+        }
+      ]
+    }
+  ],
+  "candidates": {
+    "owen-xs": {
+      "model_id": "owen-xs",
+      "sha256": "8c28c49d9075f3ad15ebdc2961f02d5b3f99be944815b848b49c9f0e6f3fb689",
+      "bytes": 13137569,
+      "opset": [
+        {
+          "domain": "ai.onnx",
+          "version": 18
+        }
+      ],
+      "producer_name": "pytorch",
+      "graph_name": "main_graph",
+      "custom_metadata_keys": [],
+      "inputs": [
+        {
+          "name": "image",
+          "type": "tensor(float)",
+          "shape": [
+            "batch_size",
+            3,
+            224,
+            224
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "probabilities",
+          "type": "tensor(float)",
+          "shape": [
+            "batch_size",
+            3
+          ]
+        }
+      ],
+      "input_ok": true,
+      "output_ok": true,
+      "probe": {
+        "zeros": {
+          "shape": [
+            1,
+            3
+          ],
+          "dtype": "float32",
+          "probabilities": {
+            "NSFL": 0.045218,
+            "NSFW": 0.238564,
+            "SFW": 0.716218
+          },
+          "risk_score": 0.238564,
+          "sum": 1.0
+        },
+        "seeded_uniform": {
+          "shape": [
+            1,
+            3
+          ],
+          "dtype": "float32",
+          "probabilities": {
+            "NSFL": 0.045515,
+            "NSFW": 0.169777,
+            "SFW": 0.784708
+          },
+          "risk_score": 0.169777,
+          "sum": 1.0
+        }
+      }
+    },
+    "marqo-384": {
+      "model_id": "marqo-384",
+      "sha256": "e9350e576608afe4b57a089ffeb0ebafa1389cdcea4882dd61df28c45f1c24d2",
+      "bytes": 22450633,
+      "opset": [
+        {
+          "domain": "ai.onnx",
+          "version": 17
+        }
+      ],
+      "producer_name": "pytorch",
+      "graph_name": "main_graph",
+      "custom_metadata_keys": [],
+      "inputs": [
+        {
+          "name": "input",
+          "type": "tensor(float)",
+          "shape": [
+            1,
+            3,
+            384,
+            384
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "logits",
+          "type": "tensor(float)",
+          "shape": [
+            1,
+            2
+          ]
+        }
+      ],
+      "input_ok": true,
+      "output_ok": true,
+      "probe": {
+        "zeros": {
+          "shape": [
+            1,
+            2
+          ],
+          "dtype": "float32",
+          "probabilities": {
+            "nsfw": 0.209405,
+            "safe": 0.790595
+          },
+          "risk_score": 0.209405,
+          "sum": 1.0
+        },
+        "seeded_uniform": {
+          "shape": [
+            1,
+            2
+          ],
+          "dtype": "float32",
+          "probabilities": {
+            "nsfw": 0.157939,
+            "safe": 0.842061
+          },
+          "risk_score": 0.157939,
+          "sum": 1.0
+        }
+      }
+    }
+  },
+  "baseline": {
+    "model_id": "nudenet-320n",
+    "sha256": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f",
+    "bytes": 12150158,
+    "opset": [
+      {
+        "domain": "ai.onnx",
+        "version": 17
+      }
+    ],
+    "producer_name": "pytorch",
+    "graph_name": "main_graph",
+    "metadata": {
+      "author": "Ultralytics",
+      "version": "8.2.46",
+      "license": "AGPL-3.0 License (https://ultralytics.com/license)",
+      "task": "detect",
+      "imgsz": "[320, 320]",
+      "description": "Ultralytics best model trained on data.yml",
+      "date": "2024-06-29T12:33:11.874221"
+    },
+    "inputs": [
+      {
+        "name": "images",
+        "type": "tensor(float)",
+        "shape": [
+          "batch",
+          3,
+          "height",
+          "width"
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "name": "output0",
+        "type": "tensor(float)",
+        "shape": [
+          "batch",
+          22,
+          "(floor(floor(floor(height/2 - 1/2)/2)/2) + 1)*(floor(floor(floor(width/2 - 1/2)/2)/2) + 1) + (floor(floor(floor(floor(height/2 - 1/2)/2)/2)/2) + 1)*(floor(floor(floor(floor(width/2 - 1/2)/2)/2)/2) + 1) + (floor(floor(floor(floor(floor(height/2 - 1/2)/2)/2)/2)/2) + 1)*(floor(floor(floor(floor(floor(width/2 - 1/2)/2)/2)/2)/2) + 1)"
+        ]
+      }
+    ],
+    "probe_output_shape": [
+      1,
+      22,
+      2100
+    ],
+    "probe_output_dtype": "float32",
+    "model_type": "object detector",
+    "note": "Frozen production baseline. Read-only inspection; file unchanged."
+  }
+}

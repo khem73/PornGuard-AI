@@ -1,0 +1,170 @@
+{
+  "schema": "pornguard-model-research-catalog/1",
+  "date": "2026-12-16",
+  "note": "Research-only licence and provenance manifest. This is engineering evidence, not legal advice. A permissive weight licence does not prove training-data rights. No model here is approved for production distribution.",
+  "baseline": {
+    "id": "nudenet-320n",
+    "display_name": "NudeNet 320n (frozen v0.14.1 production model)",
+    "source_repo": "notAI-tech/NudeNet",
+    "source_revision": "v3.4-weights (release asset, published 2024-06-30)",
+    "artifact": "extension/models/nudenet-320n.onnx",
+    "source_url": "https://github.com/notAI-tech/NudeNet/releases/download/v3.4-weights/320n.onnx",
+    "sha256": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f",
+    "bytes": 12150158,
+    "model_type": "object detector",
+    "redistribution_status": "UNRESOLVED / BLOCKED / PROFESSIONAL REVIEW",
+    "licences": {
+      "model_weights": {
+        "name": "UNRESOLVED (AGPL-3.0 evidence conflicts with PyPI MIT metadata)",
+        "evidence": "Repository, wheel LICENSE files and ONNX metadata say AGPL-3.0; PyPI metadata and setup.py say MIT; maintainer comment in issue #177 says the PyPI MIT label predates YOLOv8."
+      },
+      "architecture_base": {
+        "name": "Ultralytics YOLOv8n; AGPL-3.0 or paid Enterprise licence",
+        "evidence": "ONNX metadata author Ultralytics, version 8.2.46, license AGPL-3.0; NudeNet README says 320n uses ultralytics yolov8n."
+      },
+      "onnx_export": {
+        "name": "Included in the unresolved NudeNet weight licence",
+        "evidence": "File is the upstream v3.4-weights release asset; no separate export grant found."
+      },
+      "runtime_dependency": {
+        "name": "ONNX Runtime Web 1.31.1, MIT",
+        "evidence": "microsoft/onnxruntime licence; vendored in extension/vendor/ort."
+      },
+      "training_data": {
+        "name": "Not public",
+        "provenance": "No public dataset or consent record found; open issue #200 asks for provenance and has no reply.",
+        "rights_status": "UNRESOLVED"
+      }
+    },
+    "commercial_redistribution": "BLOCKED pending written rights-holder clarification and qualified legal review. No new public package containing this model should be distributed.",
+    "modification_conditions": "Unresolved because the weight licence is unresolved. Keep the frozen file and its internal metadata unchanged.",
+    "attribution_notices": [
+      "Project AGPL-3.0 licence text and source offer",
+      "NudeNet name, upstream URL, release tag and exact SHA-256",
+      "Ultralytics YOLOv8n attribution and AGPL-3.0 licence link",
+      "ONNX Runtime Web MIT notice",
+      "Block-list credits"
+    ],
+    "local_research_use": "Already present in the frozen production extension; used only as the read-only baseline."
+  },
+  "candidates": [
+    {
+      "id": "owen-xs",
+      "display_name": "OwenElliott/image-safety-classifier-xs",
+      "source_repo": "OwenElliott/image-safety-classifier-xs",
+      "source_revision": "2b33625727f94d117e9896bec2521d8fa030caa2",
+      "artifact_repo": "OwenElliott/image-safety-classifier-xs",
+      "artifact_revision": "2b33625727f94d117e9896bec2521d8fa030caa2",
+      "artifact": "onnx/image-safety-classifier-xs.onnx",
+      "source_url": "https://huggingface.co/OwenElliott/image-safety-classifier-xs/resolve/2b33625727f94d117e9896bec2521d8fa030caa2/onnx/image-safety-classifier-xs.onnx",
+      "sha256": "8c28c49d9075f3ad15ebdc2961f02d5b3f99be944815b848b49c9f0e6f3fb689",
+      "bytes": 13137569,
+      "model_type": "image classifier (3 classes)",
+      "opset": 18,
+      "local_research_status": "DOWNLOADED AND TESTED LOCALLY; weights kept outside the Git repository",
+      "redistribution_status": "LICENSING REVIEW REQUIRED",
+      "recommendation": "CONDITIONAL GO for further research only. NO-GO for production replacement now.",
+      "licences": {
+        "model_weights": {
+          "name": "MIT",
+          "copyright": "Copyright (c) 2026 Owen Elliott",
+          "evidence": "LICENSE file in the pinned repository revision; README says the fine-tuned weights and modifications are released under the MIT License.",
+          "licence_file": "LICENSE",
+          "licence_file_sha256": "974725c4c00d30a75dad1883552348f5b264f73de6945dbd7540ffe60e84ac2a",
+          "url": "https://huggingface.co/OwenElliott/image-safety-classifier-xs/blob/2b33625727f94d117e9896bec2521d8fa030caa2/LICENSE"
+        },
+        "architecture_base": {
+          "name": "Apache-2.0",
+          "detail": "Fine-tuned from timm/swiftformer_xs.dist_in1k. Repository includes LICENSE-APACHE-SwiftFormer; timm is Apache-2.0.",
+          "licence_file": "LICENSE-APACHE-SwiftFormer",
+          "licence_file_sha256": "47ebdf476fbad27d8828f767857432fb44da84f678497c0e0270e84ac54dd4a0",
+          "url": "https://huggingface.co/OwenElliott/image-safety-classifier-xs/blob/2b33625727f94d117e9896bec2521d8fa030caa2/LICENSE-APACHE-SwiftFormer"
+        },
+        "onnx_export": {
+          "name": "MIT (same repository artifact)",
+          "detail": "The ONNX file is stored in the same MIT-licensed model repository revision; no separate export licence was found.",
+          "evidence": "Repository file listing at the pinned revision and the repository LICENSE."
+        },
+        "runtime_dependency": {
+          "name": "ONNX Runtime Web 1.31.1, MIT",
+          "detail": "Browser runtime already vendored in the project; ONNX Runtime Web runs locally with no paid API.",
+          "url": "https://github.com/microsoft/onnxruntime"
+        },
+        "training_data": {
+          "name": "Proprietary dataset, not released",
+          "provenance": "Model card says about 320,000 images scraped from the web, including real photos, drawings, Rule 34, screenshots, AI-generated images and memes. NSFW/SFW labels were checked with Marqo/nsfw-image-detection-384 and manual review. NSFL is under-represented.",
+          "rights_status": "UNRESOLVED",
+          "detail": "No dataset, image-source list or consent record is published. A permissive weight licence does not establish training-data rights."
+        }
+      },
+      "commercial_redistribution": "Declared MIT on the weight repository permits commercial use and redistribution with the MIT notice and base-model Apache-2.0 notice. NOT CLEARED for shipment because training-data provenance and rights need qualified legal review.",
+      "modification_conditions": "MIT: keep the copyright and permission notice in copies or substantial portions; software is provided without warranty. Apache-2.0 base: keep notices and licence text, state changes, include any NOTICE file. Internal model metadata was not modified.",
+      "attribution_notices": [
+        "MIT copyright notice and permission text: Copyright (c) 2026 Owen Elliott",
+        "Apache-2.0 licence text and notice for timm/swiftformer_xs.dist_in1k and SwiftFormer",
+        "ONNX Runtime Web MIT notice",
+        "Project AGPL-3.0 licence and source offer"
+      ]
+    },
+    {
+      "id": "marqo-384",
+      "display_name": "Marqo/nsfw-image-detection-384 (ONNX export by KanariKanaru)",
+      "source_repo": "Marqo/nsfw-image-detection-384",
+      "source_revision": "0c26ec22111b83f106d72a55f611ec35962bcb65",
+      "artifact_repo": "KanariKanaru/nsfw-image-detection-384-onnx",
+      "artifact_revision": "8edc47eedf74b30fd379673bc202fe3b754b1538",
+      "artifact": "model.onnx",
+      "source_url": "https://huggingface.co/KanariKanaru/nsfw-image-detection-384-onnx/resolve/8edc47eedf74b30fd379673bc202fe3b754b1538/model.onnx",
+      "sha256": "e9350e576608afe4b57a089ffeb0ebafa1389cdcea4882dd61df28c45f1c24d2",
+      "bytes": 22450633,
+      "model_type": "image classifier (2 classes)",
+      "opset": 17,
+      "local_research_status": "DOWNLOADED AND TESTED LOCALLY; weights kept outside the Git repository",
+      "redistribution_status": "LICENSING REVIEW REQUIRED",
+      "recommendation": "CONDITIONAL GO for further research only, lower priority than Owen. NO-GO for production replacement now.",
+      "licences": {
+        "model_weights": {
+          "name": "Apache-2.0 (declared in model card and Hugging Face metadata)",
+          "evidence": "Model card front matter and Hugging Face cardData say apache-2.0. The source repository at the pinned revision lists no separate LICENSE file.",
+          "card_url": "https://huggingface.co/Marqo/nsfw-image-detection-384/blob/0c26ec22111b83f106d72a55f611ec35962bcb65/README.md",
+          "card_sha256": "619f379b00af55e69da0ebaf1ba3f9dda1980e20433a391815e85aa24e475c90"
+        },
+        "architecture_base": {
+          "name": "Apache-2.0 (timm/vit_tiny_patch16_384.augreg_in21k_ft_in1k)",
+          "detail": "timm code and pretrained ViT base are Apache-2.0; model card cites the ViT paper and timm.",
+          "rights_status": "Apache-2.0 per timm repository; confirm NOTICE requirements before distribution"
+        },
+        "onnx_export": {
+          "name": "Apache-2.0 (third-party export by KanariKanaru)",
+          "detail": "The ONNX-onnx repository includes LICENSE-APACHE-2.0.txt and MODEL_NOTICES.md and declares base_model Marqo/nsfw-image-detection-384. conversion_report.json says it converted KanariKanaru/nsfw-image-detection-384 at revision dcbee2f0570c16c3212bc6b81bb8911194b9fa62 with torch.onnx.export, opset 17. Numerical check was one random input: max logit difference 7.15e-7, top-label match 1.",
+          "licence_file_url": "https://huggingface.co/KanariKanaru/nsfw-image-detection-384-onnx/blob/8edc47eedf74b30fd379673bc202fe3b754b1538/LICENSE-APACHE-2.0.txt",
+          "licence_file_sha256": "b4123048cb9e96f48ec9ab9e0ec5fe34b6c5a2eb648e88550cc7a630763134c3",
+          "notices_sha256": "265c7254d699ce034c215fb1c10d0e45a2b7fd5572b4f0786cff8af3bc1fc908",
+          "provenance_chain": "Marqo/nsfw-image-detection-384 -> KanariKanaru/nsfw-image-detection-384 mirror -> KanariKanaru/nsfw-image-detection-384-onnx export. The intermediate mirror is not published by Marqo; byte identity with the Marqo safetensors was not independently verified by us.",
+          "rights_status": "REVIEW REQUIRED: confirm the third-party export chain and licence coverage of the exact ONNX file"
+        },
+        "runtime_dependency": {
+          "name": "ONNX Runtime Web 1.31.1, MIT",
+          "detail": "Browser runtime already vendored in the project; ONNX Runtime Web runs locally with no paid API.",
+          "url": "https://github.com/microsoft/onnxruntime"
+        },
+        "training_data": {
+          "name": "Proprietary dataset, not released",
+          "provenance": "Model card says a proprietary dataset of 220,000 images: 100,000 NSFW and 100,000 SFW training images, plus 10,000 NSFW and 10,000 SFW test images. Content includes real photos, drawings, Rule 34, memes and AI-generated images. Dataset is not released.",
+          "rights_status": "UNRESOLVED",
+          "detail": "No dataset, image-source list or consent record is published. The model card says the NSFW definition is contextual and recommends choosing thresholds per use case."
+        }
+      },
+      "commercial_redistribution": "Declared Apache-2.0 on the model card and on the third-party ONNX export permits commercial use and redistribution with Apache-2.0 notices. NOT CLEARED for shipment because the source repository has no separate LICENSE file, the third-party conversion chain needs confirmation, and training-data provenance needs qualified legal review.",
+      "modification_conditions": "Apache-2.0: keep copyright, licence text and NOTICE, state changes, include patent grant terms. Keep MODEL_NOTICES.md and LICENSE-APACHE-2.0.txt with the ONNX export if redistributed. Internal model metadata was not modified.",
+      "attribution_notices": [
+        "Apache-2.0 licence text (LICENSE-APACHE-2.0.txt)",
+        "Marqo/nsfw-image-detection-384 attribution and model card URL",
+        "KanariKanaru ONNX conversion attribution and MODEL_NOTICES.md",
+        "timm / ViT attribution and Apache-2.0 notice",
+        "ONNX Runtime Web MIT notice",
+        "Project AGPL-3.0 licence and source offer"
+      ]
+    }
+  ]
+}

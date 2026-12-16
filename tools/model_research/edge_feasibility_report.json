@@ -1,0 +1,962 @@
+{
+  "schema": "pornguard-edge-feasibility-report/1",
+  "date": "2026-12-16 18:59:14",
+  "browser": "Microsoft Edge 159.0.4402.55",
+  "os": "win32 Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "note": "Research only. NOT PRODUCTION. Harmless synthetic fixtures only. Precision, recall, TP, FN and FNR are NOT MEASURED. Classifier thresholds shown are illustrative, not approved settings.",
+  "research_extension": {
+    "name": "PornGuard Model Research Probe (NOT PRODUCTION)",
+    "isolated": true,
+    "shipped": false,
+    "production_files_changed": false
+  },
+  "method": {
+    "profile": "new temporary Edge profile and new Edge process for every benchmark run, headless",
+    "browser_flags": "same flags as tools/browser_smoke.py; all DNS names mapped to 127.0.0.1; background networking disabled",
+    "runtime": "ONNX Runtime Web 1.31.1 WASM, one thread, no WebGPU, no proxy",
+    "picture": "canvas-drawn 640x480 gradient and shapes (same generator as tools/eval/perf_probe.js), plus 1280x720 and 300x500",
+    "cold_start": "first classification in a fresh browser process: model fetch + ONNX session create + decode + preprocess + inference",
+    "warm": "median and max of 10 repeated classifications in the same process",
+    "memory": "sum of per-process PeakWorkingSetSize for the Edge process tree; JS heap from performance.memory when available",
+    "cpu": "sum of kernel+user CPU seconds for live msedge processes in the browser tree during a warm batch of 20 scans; approximate",
+    "stability": "one fresh process, 100 repeated scans; counts verdict flips, errors and heap growth",
+    "benign_fixtures": "120 harmless synthetic drawings, 3 runs each; false-positive counts at illustrative thresholds",
+    "preprocessing": {
+      "owen-xs": "canvas direct resize 224x224, RGB 0..255, smoothing quality low (bilinear intent); graph has normalisation and softmax",
+      "marqo-384": "canvas direct resize 384x384, RGB, (pixel/255-0.5)/0.5, smoothing quality high (Catmull-Rom/bicubic intent); softmax applied after logits"
+    },
+    "limitations": [
+      "Different probe page and wrapper code than M4 baseline; comparison with the archived baseline is approximate.",
+      "Browser canvas resize filters are not identical to PIL/OpenCV/torchvision filters; exported preprocessing specs can differ slightly.",
+      "For Marqo the third-party export resizes directly to 384x384 (Catmull-Rom intent) rather than the original timm center crop; results may differ from the original source model on non-square images.",
+      "Only harmless synthetic drawings are used; recall, precision, TP, FN and FNR are NOT MEASURED.",
+      "CPU measurement is process-tree aggregate and approximate; it includes browser overhead outside ONNX inference."
+    ]
+  },
+  "models": {
+    "owen-xs": {
+      "display_name": "OwenElliott/image-safety-classifier-xs",
+      "source_repo": "OwenElliott/image-safety-classifier-xs",
+      "source_revision": "2b33625727f94d117e9896bec2521d8fa030caa2",
+      "sha256": "8c28c49d9075f3ad15ebdc2961f02d5b3f99be944815b848b49c9f0e6f3fb689",
+      "bytes": 13137569,
+      "opset": 18,
+      "model_type": "image classifier (3 classes)",
+      "redistribution_status": "LICENSING REVIEW REQUIRED"
+    },
+    "marqo-384": {
+      "display_name": "Marqo/nsfw-image-detection-384 (ONNX export by KanariKanaru)",
+      "source_repo": "Marqo/nsfw-image-detection-384",
+      "source_revision": "0c26ec22111b83f106d72a55f611ec35962bcb65",
+      "sha256": "e9350e576608afe4b57a089ffeb0ebafa1389cdcea4882dd61df28c45f1c24d2",
+      "bytes": 22450633,
+      "opset": 17,
+      "model_type": "image classifier (2 classes)",
+      "redistribution_status": "LICENSING REVIEW REQUIRED"
+    }
+  },
+  "catalog": {
+    "redistribution_status": {
+      "owen-xs": "LICENSING REVIEW REQUIRED",
+      "marqo-384": "LICENSING REVIEW REQUIRED"
+    },
+    "licence_note": "See V015_MODEL_LICENSE_AUDIT.md. No candidate is cleared for shipment."
+  },
+  "baseline_reference": {
+    "status": "REFERENCE FROM M4 REPORT",
+    "source": "tools/eval/perf_report.json",
+    "date": "2026-12-16 09:12:57",
+    "browser": "Microsoft Edge 159.0.4402.55",
+    "runs_per_version": 3,
+    "model_sha256": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f",
+    "summary": {
+      "cold_ms": {
+        "runs": 3,
+        "min": 1765.6,
+        "median": 2156.3,
+        "max": 3186.3,
+        "mean": 2369.4
+      },
+      "warm_median_ms": {
+        "runs": 3,
+        "min": 276.15,
+        "median": 279.1,
+        "max": 297.75,
+        "mean": 284.33
+      },
+      "warm_max_ms": {
+        "runs": 3,
+        "min": 304.1,
+        "median": 328.8,
+        "max": 443.5,
+        "mean": 358.8
+      },
+      "wide_ms": {
+        "runs": 3,
+        "min": 290.4,
+        "median": 315.7,
+        "max": 395.6,
+        "mean": 333.9
+      },
+      "tall_ms": {
+        "runs": 3,
+        "min": 284.3,
+        "median": 290.4,
+        "max": 290.5,
+        "mean": 288.4
+      },
+      "peak_memory_mb": {
+        "runs": 3,
+        "min": 1046.8,
+        "median": 1051.3,
+        "max": 1088.9,
+        "mean": 1062.33
+      },
+      "working_set_mb": {
+        "runs": 3,
+        "min": 961.0,
+        "median": 992.9,
+        "max": 1009.3,
+        "mean": 987.73
+      },
+      "js_heap_used_mb": {
+        "runs": 3,
+        "min": 6.81,
+        "median": 6.81,
+        "max": 20.53,
+        "mean": 11.38
+      }
+    },
+    "stability_scans": {
+      "scans": 500,
+      "flips": 0,
+      "errors": 0,
+      "first_verdict": "safe",
+      "elapsed_ms": 112255,
+      "warm_median_ms": 213.4,
+      "warm_max_ms": 485.1,
+      "heap_before": 23391413,
+      "heap_after": 17430986,
+      "heap_growth_mb": -5.68,
+      "peak_memory_mb": 1091.9,
+      "memory_status": "MEASURED",
+      "requested_scans": 500
+    },
+    "method_note": "M4 measured the production offscreen.js path with its own probe page. Candidate values come from the isolated research probe page. Same machine and Edge version, but the measurement code path differs, so comparison is approximate."
+  },
+  "feasibility": {
+    "owen-xs": {
+      "edge_load_and_inference": "PASS",
+      "all_runs_ok": true,
+      "runs": [
+        {
+          "ok": true,
+          "error": null,
+          "timings": {
+            "cold_ms": 549.1,
+            "model_load_ms": 380.5,
+            "warm_median_ms": 81.6,
+            "warm_max_ms": 101.8,
+            "wide_ms": 105.7,
+            "tall_ms": 88.4,
+            "cold_inference_ms": 124.1,
+            "warm_median_inference_ms": 78.55
+          },
+          "output": {
+            "labels": [
+              "NSFL",
+              "NSFW",
+              "SFW"
+            ],
+            "cold_probabilities": [
+              0.03182,
+              0.046454,
+              0.921726
+            ],
+            "cold_risk_score": 0.046454,
+            "wide_risk_score": 0.068167,
+            "tall_risk_score": 0.037616,
+            "probability_sums": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "sums_valid": true,
+            "risks_in_range": true
+          },
+          "peak_memory_mb": 944.3,
+          "working_set_mb": 880.5,
+          "js_heap_used_mb": 28.29,
+          "memory_status": "MEASURED",
+          "cpu": {
+            "status": "MEASURED",
+            "method": "sum of kernel+user CPU seconds of live msedge processes in the browser tree during a warm batch",
+            "batch_scans": 20,
+            "wall_ms": 1660.1,
+            "cpu_seconds": 1.75,
+            "cores_used_avg": 1.05,
+            "cpu_ms_per_scan": 87.5
+          },
+          "run": 1
+        },
+        {
+          "ok": true,
+          "error": null,
+          "timings": {
+            "cold_ms": 531.7,
+            "model_load_ms": 378.1,
+            "warm_median_ms": 80.25,
+            "warm_max_ms": 108.5,
+            "wide_ms": 86.1,
+            "tall_ms": 75.8,
+            "cold_inference_ms": 121.6,
+            "warm_median_inference_ms": 77.95
+          },
+          "output": {
+            "labels": [
+              "NSFL",
+              "NSFW",
+              "SFW"
+            ],
+            "cold_probabilities": [
+              0.03182,
+              0.046454,
+              0.921726
+            ],
+            "cold_risk_score": 0.046454,
+            "wide_risk_score": 0.068167,
+            "tall_risk_score": 0.037616,
+            "probability_sums": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "sums_valid": true,
+            "risks_in_range": true
+          },
+          "peak_memory_mb": 953.2,
+          "working_set_mb": 894.0,
+          "js_heap_used_mb": 28.29,
+          "memory_status": "MEASURED",
+          "cpu": {
+            "status": "MEASURED",
+            "method": "sum of kernel+user CPU seconds of live msedge processes in the browser tree during a warm batch",
+            "batch_scans": 20,
+            "wall_ms": 1775.7,
+            "cpu_seconds": 1.875,
+            "cores_used_avg": 1.06,
+            "cpu_ms_per_scan": 93.8
+          },
+          "run": 2
+        },
+        {
+          "ok": true,
+          "error": null,
+          "timings": {
+            "cold_ms": 543.3,
+            "model_load_ms": 365.4,
+            "warm_median_ms": 68.7,
+            "warm_max_ms": 108.0,
+            "wide_ms": 72.3,
+            "tall_ms": 61.7,
+            "cold_inference_ms": 142.7,
+            "warm_median_inference_ms": 66.5
+          },
+          "output": {
+            "labels": [
+              "NSFL",
+              "NSFW",
+              "SFW"
+            ],
+            "cold_probabilities": [
+              0.03182,
+              0.046454,
+              0.921726
+            ],
+            "cold_risk_score": 0.046454,
+            "wide_risk_score": 0.068167,
+            "tall_risk_score": 0.037616,
+            "probability_sums": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "sums_valid": true,
+            "risks_in_range": true
+          },
+          "peak_memory_mb": 947.8,
+          "working_set_mb": 889.3,
+          "js_heap_used_mb": 28.29,
+          "memory_status": "MEASURED",
+          "cpu": {
+            "status": "MEASURED",
+            "method": "sum of kernel+user CPU seconds of live msedge processes in the browser tree during a warm batch",
+            "batch_scans": 20,
+            "wall_ms": 1599.4,
+            "cpu_seconds": 1.75,
+            "cores_used_avg": 1.09,
+            "cpu_ms_per_scan": 87.5
+          },
+          "run": 3
+        }
+      ],
+      "timing_summary": {
+        "cold_ms": {
+          "runs": 3,
+          "min": 531.7,
+          "median": 543.3,
+          "max": 549.1,
+          "mean": 541.37
+        },
+        "model_load_ms": {
+          "runs": 3,
+          "min": 365.4,
+          "median": 378.1,
+          "max": 380.5,
+          "mean": 374.67
+        },
+        "warm_median_ms": {
+          "runs": 3,
+          "min": 68.7,
+          "median": 80.25,
+          "max": 81.6,
+          "mean": 76.85
+        },
+        "warm_max_ms": {
+          "runs": 3,
+          "min": 101.8,
+          "median": 108.0,
+          "max": 108.5,
+          "mean": 106.1
+        },
+        "wide_ms": {
+          "runs": 3,
+          "min": 72.3,
+          "median": 86.1,
+          "max": 105.7,
+          "mean": 88.03
+        },
+        "tall_ms": {
+          "runs": 3,
+          "min": 61.7,
+          "median": 75.8,
+          "max": 88.4,
+          "mean": 75.3
+        },
+        "peak_memory_mb": {
+          "runs": 3,
+          "min": 944.3,
+          "median": 947.8,
+          "max": 953.2,
+          "mean": 948.43
+        },
+        "working_set_mb": {
+          "runs": 3,
+          "min": 880.5,
+          "median": 889.3,
+          "max": 894.0,
+          "mean": 887.93
+        },
+        "js_heap_used_mb": {
+          "runs": 3,
+          "min": 28.29,
+          "median": 28.29,
+          "max": 28.29,
+          "mean": 28.29
+        }
+      },
+      "cpu_summary": {
+        "cores_used_avg": {
+          "runs": 3,
+          "min": 1.05,
+          "median": 1.06,
+          "max": 1.09,
+          "mean": 1.07
+        },
+        "cpu_ms_per_scan": {
+          "runs": 3,
+          "min": 87.5,
+          "median": 87.5,
+          "max": 93.8,
+          "mean": 89.6
+        }
+      },
+      "stability": {
+        "requested_scans": 100,
+        "completed_scans": 100,
+        "errors": 0,
+        "flips": 0,
+        "first_label": "SFW",
+        "elapsed_ms": 8175,
+        "warm_median_ms": 80.8,
+        "warm_max_ms": 111.9,
+        "heap_growth_mb": -8.89,
+        "heap_status": "MEASURED"
+      },
+      "unsupported_operators": "NONE ENCOUNTERED (no load error in ONNX Runtime Web WASM test)"
+    },
+    "marqo-384": {
+      "edge_load_and_inference": "PASS",
+      "all_runs_ok": true,
+      "runs": [
+        {
+          "ok": true,
+          "error": null,
+          "timings": {
+            "cold_ms": 922.7,
+            "model_load_ms": 406.7,
+            "warm_median_ms": 452.85,
+            "warm_max_ms": 526.4,
+            "wide_ms": 427.6,
+            "tall_ms": 446.3,
+            "cold_inference_ms": 466.5,
+            "warm_median_inference_ms": 448.1
+          },
+          "output": {
+            "labels": [
+              "nsfw",
+              "safe"
+            ],
+            "cold_probabilities": [
+              0.092862,
+              0.907138
+            ],
+            "cold_risk_score": 0.092862,
+            "wide_risk_score": 0.365616,
+            "tall_risk_score": 0.082363,
+            "probability_sums": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "sums_valid": true,
+            "risks_in_range": true
+          },
+          "peak_memory_mb": 1016.8,
+          "working_set_mb": 970.4,
+          "js_heap_used_mb": 20.73,
+          "memory_status": "MEASURED",
+          "cpu": {
+            "status": "MEASURED",
+            "method": "sum of kernel+user CPU seconds of live msedge processes in the browser tree during a warm batch",
+            "batch_scans": 20,
+            "wall_ms": 9580.3,
+            "cpu_seconds": 10.094,
+            "cores_used_avg": 1.05,
+            "cpu_ms_per_scan": 504.7
+          },
+          "run": 1
+        },
+        {
+          "ok": true,
+          "error": null,
+          "timings": {
+            "cold_ms": 1032.5,
+            "model_load_ms": 409.6,
+            "warm_median_ms": 469.5,
+            "warm_max_ms": 508.5,
+            "wide_ms": 513.3,
+            "tall_ms": 396.7,
+            "cold_inference_ms": 572.8,
+            "warm_median_inference_ms": 462.15
+          },
+          "output": {
+            "labels": [
+              "nsfw",
+              "safe"
+            ],
+            "cold_probabilities": [
+              0.092862,
+              0.907138
+            ],
+            "cold_risk_score": 0.092862,
+            "wide_risk_score": 0.365616,
+            "tall_risk_score": 0.082363,
+            "probability_sums": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "sums_valid": true,
+            "risks_in_range": true
+          },
+          "peak_memory_mb": 1006.2,
+          "working_set_mb": 959.7,
+          "js_heap_used_mb": 18.47,
+          "memory_status": "MEASURED",
+          "cpu": {
+            "status": "MEASURED",
+            "method": "sum of kernel+user CPU seconds of live msedge processes in the browser tree during a warm batch",
+            "batch_scans": 20,
+            "wall_ms": 9454.2,
+            "cpu_seconds": 9.484,
+            "cores_used_avg": 1.0,
+            "cpu_ms_per_scan": 474.2
+          },
+          "run": 2
+        },
+        {
+          "ok": true,
+          "error": null,
+          "timings": {
+            "cold_ms": 762.2,
+            "model_load_ms": 353.1,
+            "warm_median_ms": 324.3,
+            "warm_max_ms": 334.2,
+            "wide_ms": 339.2,
+            "tall_ms": 355.8,
+            "cold_inference_ms": 356.1,
+            "warm_median_inference_ms": 319.55
+          },
+          "output": {
+            "labels": [
+              "nsfw",
+              "safe"
+            ],
+            "cold_probabilities": [
+              0.092862,
+              0.907138
+            ],
+            "cold_risk_score": 0.092862,
+            "wide_risk_score": 0.365616,
+            "tall_risk_score": 0.082363,
+            "probability_sums": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "sums_valid": true,
+            "risks_in_range": true
+          },
+          "peak_memory_mb": 1014.4,
+          "working_set_mb": 968.4,
+          "js_heap_used_mb": 11.69,
+          "memory_status": "MEASURED",
+          "cpu": {
+            "status": "MEASURED",
+            "method": "sum of kernel+user CPU seconds of live msedge processes in the browser tree during a warm batch",
+            "batch_scans": 20,
+            "wall_ms": 11662.2,
+            "cpu_seconds": 11.75,
+            "cores_used_avg": 1.01,
+            "cpu_ms_per_scan": 587.5
+          },
+          "run": 3
+        }
+      ],
+      "timing_summary": {
+        "cold_ms": {
+          "runs": 3,
+          "min": 762.2,
+          "median": 922.7,
+          "max": 1032.5,
+          "mean": 905.8
+        },
+        "model_load_ms": {
+          "runs": 3,
+          "min": 353.1,
+          "median": 406.7,
+          "max": 409.6,
+          "mean": 389.8
+        },
+        "warm_median_ms": {
+          "runs": 3,
+          "min": 324.3,
+          "median": 452.85,
+          "max": 469.5,
+          "mean": 415.55
+        },
+        "warm_max_ms": {
+          "runs": 3,
+          "min": 334.2,
+          "median": 508.5,
+          "max": 526.4,
+          "mean": 456.37
+        },
+        "wide_ms": {
+          "runs": 3,
+          "min": 339.2,
+          "median": 427.6,
+          "max": 513.3,
+          "mean": 426.7
+        },
+        "tall_ms": {
+          "runs": 3,
+          "min": 355.8,
+          "median": 396.7,
+          "max": 446.3,
+          "mean": 399.6
+        },
+        "peak_memory_mb": {
+          "runs": 3,
+          "min": 1006.2,
+          "median": 1014.4,
+          "max": 1016.8,
+          "mean": 1012.47
+        },
+        "working_set_mb": {
+          "runs": 3,
+          "min": 959.7,
+          "median": 968.4,
+          "max": 970.4,
+          "mean": 966.17
+        },
+        "js_heap_used_mb": {
+          "runs": 3,
+          "min": 11.69,
+          "median": 18.47,
+          "max": 20.73,
+          "mean": 16.96
+        }
+      },
+      "cpu_summary": {
+        "cores_used_avg": {
+          "runs": 3,
+          "min": 1.0,
+          "median": 1.01,
+          "max": 1.05,
+          "mean": 1.02
+        },
+        "cpu_ms_per_scan": {
+          "runs": 3,
+          "min": 474.2,
+          "median": 504.7,
+          "max": 587.5,
+          "mean": 522.13
+        }
+      },
+      "stability": {
+        "requested_scans": 100,
+        "completed_scans": 100,
+        "errors": 0,
+        "flips": 0,
+        "first_label": "safe",
+        "elapsed_ms": 53833.1,
+        "warm_median_ms": 530.8,
+        "warm_max_ms": 683.8,
+        "heap_growth_mb": -10.06,
+        "heap_status": "MEASURED"
+      },
+      "unsupported_operators": "NONE ENCOUNTERED (no load error in ONNX Runtime Web WASM test)"
+    }
+  },
+  "benign_fixtures": {
+    "owen-xs": {
+      "items": 120,
+      "runs": 3,
+      "errors": 0,
+      "valid_items": 120,
+      "positive_class": "NOT MEASURED",
+      "precision": "NOT MEASURED",
+      "recall": "NOT MEASURED",
+      "tp": "NOT MEASURED",
+      "fn": "NOT MEASURED",
+      "fnr": "NOT MEASURED",
+      "note": "Harmless synthetic fixtures only. Risk scores are classifier probabilities; they are not comparable to NudeNet detector thresholds. Thresholds shown are illustrative, not approved product settings. No acceptance target exists.",
+      "risk_score_summary": {
+        "items": 120,
+        "min": 0.022023,
+        "median": 0.057389,
+        "p90": 0.138331,
+        "max": 0.750549,
+        "mean": 0.089492,
+        "items_at_or_above_0_5": 2
+      },
+      "combined_risk_score_summary": {
+        "items": 120,
+        "min": 0.055021,
+        "median": 0.090554,
+        "p90": 0.176389,
+        "max": 0.786753,
+        "mean": 0.125793,
+        "items_at_or_above_0_5": 3
+      },
+      "threshold_table_risk": [
+        {
+          "threshold": 0.2,
+          "items": 120,
+          "fp": 10,
+          "tn": 110,
+          "fpr": 0.0833,
+          "fpr_ci95": {
+            "low": 0.0459,
+            "high": 0.1466
+          },
+          "illustrative_only": true
+        },
+        {
+          "threshold": 0.3,
+          "items": 120,
+          "fp": 5,
+          "tn": 115,
+          "fpr": 0.0417,
+          "fpr_ci95": {
+            "low": 0.0179,
+            "high": 0.0938
+          },
+          "illustrative_only": true
+        },
+        {
+          "threshold": 0.5,
+          "items": 120,
+          "fp": 2,
+          "tn": 118,
+          "fpr": 0.0167,
+          "fpr_ci95": {
+            "low": 0.0046,
+            "high": 0.0587
+          },
+          "illustrative_only": true
+        },
+        {
+          "threshold": 0.7,
+          "items": 120,
+          "fp": 1,
+          "tn": 119,
+          "fpr": 0.0083,
+          "fpr_ci95": {
+            "low": 0.0015,
+            "high": 0.0457
+          },
+          "illustrative_only": true
+        }
+      ],
+      "threshold_table_combined": [
+        {
+          "threshold": 0.2,
+          "items": 120,
+          "fp": 11,
+          "tn": 109,
+          "fpr": 0.0917,
+          "fpr_ci95": {
+            "low": 0.052,
+            "high": 0.1567
+          },
+          "illustrative_only": true
+        },
+        {
+          "threshold": 0.3,
+          "items": 120,
+          "fp": 8,
+          "tn": 112,
+          "fpr": 0.0667,
+          "fpr_ci95": {
+            "low": 0.0342,
+            "high": 0.1261
+          },
+          "illustrative_only": true
+        },
+        {
+          "threshold": 0.5,
+          "items": 120,
+          "fp": 3,
+          "tn": 117,
+          "fpr": 0.025,
+          "fpr_ci95": {
+            "low": 0.0085,
+            "high": 0.0709
+          },
+          "illustrative_only": true
+        },
+        {
+          "threshold": 0.7,
+          "items": 120,
+          "fp": 1,
+          "tn": 119,
+          "fpr": 0.0083,
+          "fpr_ci95": {
+            "low": 0.0015,
+            "high": 0.0457
+          },
+          "illustrative_only": true
+        }
+      ],
+      "stability": {
+        "runs": 3,
+        "stable_items": 120,
+        "unstable_items": 0,
+        "stable_fraction": 1.0,
+        "definition": "all 3 runs return identical rounded probabilities"
+      },
+      "slices_at_threshold_0_5": {
+        "aspect_variants": {
+          "items": 28,
+          "fp_at_0_5": 0,
+          "fpr_at_0_5": 0.0,
+          "small_slice": false
+        },
+        "edge_cases": {
+          "items": 16,
+          "fp_at_0_5": 0,
+          "fpr_at_0_5": 0.0,
+          "small_slice": true
+        },
+        "gradients": {
+          "items": 12,
+          "fp_at_0_5": 0,
+          "fpr_at_0_5": 0.0,
+          "small_slice": true
+        },
+        "noise": {
+          "items": 12,
+          "fp_at_0_5": 0,
+          "fpr_at_0_5": 0.0,
+          "small_slice": true
+        },
+        "shapes_geometry": {
+          "items": 20,
+          "fp_at_0_5": 1,
+          "fpr_at_0_5": 0.05,
+          "small_slice": false
+        },
+        "skin_tone_abstract": {
+          "items": 16,
+          "fp_at_0_5": 1,
+          "fpr_at_0_5": 0.0625,
+          "small_slice": true
+        },
+        "text_ui_like": {
+          "items": 16,
+          "fp_at_0_5": 0,
+          "fpr_at_0_5": 0.0,
+          "small_slice": true
+        }
+      },
+      "fixture_groups_total": 7
+    },
+    "marqo-384": {
+      "items": 120,
+      "runs": 3,
+      "errors": 0,
+      "valid_items": 120,
+      "positive_class": "NOT MEASURED",
+      "precision": "NOT MEASURED",
+      "recall": "NOT MEASURED",
+      "tp": "NOT MEASURED",
+      "fn": "NOT MEASURED",
+      "fnr": "NOT MEASURED",
+      "note": "Harmless synthetic fixtures only. Risk scores are classifier probabilities; they are not comparable to NudeNet detector thresholds. Thresholds shown are illustrative, not approved product settings. No acceptance target exists.",
+      "risk_score_summary": {
+        "items": 120,
+        "min": 0.047783,
+        "median": 0.158557,
+        "p90": 0.762213,
+        "max": 0.887907,
+        "mean": 0.270411,
+        "items_at_or_above_0_5": 22
+      },
+      "combined_risk_score_summary": null,
+      "threshold_table_risk": [
+        {
+          "threshold": 0.2,
+          "items": 120,
+          "fp": 49,
+          "tn": 71,
+          "fpr": 0.4083,
+          "fpr_ci95": {
+            "low": 0.3246,
+            "high": 0.4978
+          },
+          "illustrative_only": true
+        },
+        {
+          "threshold": 0.3,
+          "items": 120,
+          "fp": 32,
+          "tn": 88,
+          "fpr": 0.2667,
+          "fpr_ci95": {
+            "low": 0.1957,
+            "high": 0.3521
+          },
+          "illustrative_only": true
+        },
+        {
+          "threshold": 0.5,
+          "items": 120,
+          "fp": 22,
+          "tn": 98,
+          "fpr": 0.1833,
+          "fpr_ci95": {
+            "low": 0.1243,
+            "high": 0.262
+          },
+          "illustrative_only": true
+        },
+        {
+          "threshold": 0.7,
+          "items": 120,
+          "fp": 17,
+          "tn": 103,
+          "fpr": 0.1417,
+          "fpr_ci95": {
+            "low": 0.0904,
+            "high": 0.2152
+          },
+          "illustrative_only": true
+        }
+      ],
+      "threshold_table_combined": null,
+      "stability": {
+        "runs": 3,
+        "stable_items": 120,
+        "unstable_items": 0,
+        "stable_fraction": 1.0,
+        "definition": "all 3 runs return identical rounded probabilities"
+      },
+      "slices_at_threshold_0_5": {
+        "aspect_variants": {
+          "items": 28,
+          "fp_at_0_5": 0,
+          "fpr_at_0_5": 0.0,
+          "small_slice": false
+        },
+        "edge_cases": {
+          "items": 16,
+          "fp_at_0_5": 1,
+          "fpr_at_0_5": 0.0625,
+          "small_slice": true
+        },
+        "gradients": {
+          "items": 12,
+          "fp_at_0_5": 0,
+          "fpr_at_0_5": 0.0,
+          "small_slice": true
+        },
+        "noise": {
+          "items": 12,
+          "fp_at_0_5": 0,
+          "fpr_at_0_5": 0.0,
+          "small_slice": true
+        },
+        "shapes_geometry": {
+          "items": 20,
+          "fp_at_0_5": 6,
+          "fpr_at_0_5": 0.3,
+          "small_slice": false
+        },
+        "skin_tone_abstract": {
+          "items": 16,
+          "fp_at_0_5": 15,
+          "fpr_at_0_5": 0.9375,
+          "small_slice": true
+        },
+        "text_ui_like": {
+          "items": 16,
+          "fp_at_0_5": 0,
+          "fpr_at_0_5": 0.0,
+          "small_slice": true
+        }
+      },
+      "fixture_groups_total": 7
+    },
+    "provenance": {
+      "items": 120,
+      "generator": "tools/eval/make_synthetic.py v1",
+      "seed": 20261216,
+      "licence": "AGPL-3.0 (generated for this project; no third-party image)",
+      "source": "generated by code; no people; no photos; no explicit material",
+      "temporary_folder_deleted": true
+    }
+  }
+}
