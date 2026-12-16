@@ -69,13 +69,23 @@ def to_markdown(report: dict) -> str:
     lines.append("")
     lines.append("Track A has safe fixtures only. Precision, recall and false-negative rate are **NOT MEASURED**.")
     lines.append("")
-    lines.append("| Sensitivity | Items | FP | TN | FPR | 95% Wilson CI | Near-gate (0.02) | Stable items | Status |")
-    lines.append("|---|---:|---:|---:|---:|---|---:|---:|---|")
+    lines.append("Approved point-estimate rule: observed FPR <= approved provisional target, and 100% of items keep the same verdict across 3 runs. The 95% confidence bound is shown for information only and is **NOT** an acceptance rule.")
+    lines.append("")
+    lines.append("Sample: 120 harmless synthetic drawings, not real-world product accuracy. Small sample; the upper 95% bound is wider than the point estimate.")
+    lines.append("")
+    lines.append("| Sensitivity | Items | FP | TN | Observed FPR | Approved target | Point estimate passes | 95% Wilson CI | Upper 95% bound passes | Near-gate (0.02) | Stable items | Status |")
+    lines.append("|---|---:|---:|---:|---:|---:|---|---:|---|---:|---:|---|")
     for sensitivity in ("low", "medium", "high"):
         row = report.get("sensitivity_results", {}).get(sensitivity, {})
+        target = row.get("approved_fpr_target", row.get("provisional_fpr_target"))
+        point_ok = row.get("point_estimate_meets_target")
+        upper_ok = row.get("upper_95_bound_meets_target")
+        point_label = "NOT MEASURED" if point_ok is None else ("Yes" if point_ok else "No")
+        upper_label = "NOT MEASURED" if upper_ok is None else ("Yes" if upper_ok else "No")
         lines.append(
             f"| {sensitivity} | {row.get('items', 0)} | {row.get('fp', 0)} | {row.get('tn', 0)} | "
-            f"{_fmt_rate(row.get('fpr'))} | {_fmt_ci(row.get('fpr_ci95'))} | "
+            f"{_fmt_rate(row.get('fpr'))} | {_fmt_rate(target)} | {point_label} | "
+            f"{_fmt_ci(row.get('fpr_ci95'))} | {upper_label} | "
             f"{row.get('near_gate_items', 0)} | {row.get('stability', {}).get('stable_items', 0)} "
             f"of {row.get('items', 0)} | {row.get('status', '')} |"
         )

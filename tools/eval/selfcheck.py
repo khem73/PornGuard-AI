@@ -167,6 +167,131 @@ def guard_report() -> None:
     check("aggregate report passes guard", report.check_aggregate_only(clean) == [])
 
 
+def guard_corrected_reports() -> None:
+    archive = os.path.join(HERE, "archive")
+    orig_pre_path = os.path.join(archive, "preprocess_report_v1.json")
+    orig_pre = None
+    if os.path.exists(orig_pre_path):
+        orig_pre = json.load(open(orig_pre_path, encoding="utf-8"))
+        tc = orig_pre["tensor_comparison"]
+        check(
+            "archived M3 original keeps FAIL and 1.98 percent fraction",
+            orig_pre["status"] == "FAIL"
+            and orig_pre["target_status"]["fraction_gt_1_255"] == "FAIL"
+            and abs(tc["fraction_gt_1_255"] - 0.019805) < 1e-9
+            and tc["entries"] == 9216000,
+            str((orig_pre["status"], tc["fraction_gt_1_255"], tc["entries"])),
+        )
+    else:
+        check("archived M3 original exists", False, orig_pre_path)
+
+    orig_eval_path = os.path.join(archive, "eval_report_v1.json")
+    if os.path.exists(orig_eval_path):
+        orig_eval = json.load(open(orig_eval_path, encoding="utf-8"))
+        check(
+            "archived Track A original keeps old 0.02 gate and FAIL",
+            orig_eval["status"] == "FAIL"
+            and orig_eval["sensitivity_results"]["low"]["harmless_fpr_gate"] == 0.02,
+            str((orig_eval["status"], orig_eval["sensitivity_results"]["low"].get("harmless_fpr_gate"))),
+        )
+    else:
+        check("archived Track A original exists", False, orig_eval_path)
+
+    pre_path = os.path.join(HERE, "preprocess_report.json")
+    if os.path.exists(pre_path):
+        pre = json.load(open(pre_path, encoding="utf-8"))
+        tc = pre["tensor_comparison"]
+        denom = tc["denominator"]
+        check(
+            "M3 denominator is 30 x 3 x 320 x 320 = 9,216,000",
+            denom["expected_entries"] == 9216000
+            and denom["measured_entries"] == 9216000
+            and denom["matches"] is True,
+            str(denom),
+        )
+        groups = tc["by_group"]
+        check("M3 reports all 7 fixture groups", len(groups) == 7, str(sorted(groups)))
+        check(
+            "M3 group entries sum to total",
+            sum(g["entries"] for g in groups.values()) == tc["entries"]
+            and denom["groups_match_total"] is True,
+        )
+        check(
+            "M3 group over-threshold counts sum to total",
+            sum(g["over_1_255_entries"] for g in groups.values()) == tc["entries_over_1_255"],
+        )
+        check(
+            "M3 fraction derives from over count / 9,216,000",
+            round(tc["entries_over_1_255"] / tc["entries"], 6) == tc["fraction_gt_1_255"],
+            str((tc["entries_over_1_255"], tc["entries"], tc["fraction_gt_1_255"])),
+        )
+        check(
+            "M3 failed fraction target stays visible",
+            pre["status"] == "FAIL" and pre["target_status"]["fraction_gt_1_255"] == "FAIL",
+        )
+        if orig_pre is not None:
+            otc = orig_pre["tensor_comparison"]
+            check(
+                "M3 rerun reproduces archived original totals",
+                tc["entries"] == otc["entries"]
+                and tc["mean_abs_diff"] == otc["mean_abs_diff"]
+                and tc["max_abs_diff"] == otc["max_abs_diff"]
+                and tc["fraction_gt_1_255"] == otc["fraction_gt_1_255"],
+                str((tc["mean_abs_diff"], tc["fraction_gt_1_255"])),
+            )
+    else:
+        check("corrected preprocess report exists", False, pre_path)
+
+    ev_path = os.path.join(HERE, "eval_report.json")
+    if os.path.exists(ev_path):
+        ev = json.load(open(ev_path, encoding="utf-8"))
+        targets = {"low": 0.03, "medium": 0.06, "high": 0.12}
+        for sensitivity, target in targets.items():
+            row = ev["sensitivity_results"][sensitivity]
+            check(
+                f"Track A {sensitivity} approved target recorded",
+                row.get("approved_fpr_target") == target,
+                str(row.get("approved_fpr_target")),
+            )
+            calc_fpr = round(row["fp"] / (row["fp"] + row["tn"]), 4)
+            check(
+                f"Track A {sensitivity} FPR matches FP/(FP+TN)",
+                row["fpr"] == calc_fpr,
+                str((row["fpr"], calc_fpr)),
+            )
+            check(
+                f"Track A {sensitivity} point-estimate pass matches target",
+                row["point_estimate_meets_target"] is (row["fpr"] <= target),
+                str((row["fpr"], target, row["point_estimate_meets_target"])),
+            )
+            ci_high = row["fpr_ci95"]["high"]
+            check(
+                f"Track A {sensitivity} upper-bound pass matches CI high",
+                row["upper_95_bound_meets_target"] is (ci_high <= target),
+                str((ci_high, target, row["upper_95_bound_meets_target"])),
+            )
+            check(
+                f"Track A {sensitivity} confidence bound is not acceptance rule",
+                row["confidence_bound_is_acceptance_rule"] is False,
+            )
+            expected = "PASS" if (row["fpr"] <= target and row["stability"]["unstable_items"] == 0) else "FAIL"
+            check(
+                f"Track A {sensitivity} status uses point estimate and stability",
+                row["status"] == expected,
+                str((row["status"], expected)),
+            )
+            check(
+                f"Track A {sensitivity} precision/recall/TP/FN stay NOT MEASURED",
+                row["tp"] is None
+                and row["fn"] is None
+                and row["precision"] is None
+                and row["recall"] is None
+                and row["fnr"] is None,
+            )
+    else:
+        check("corrected Track A report exists", False, ev_path)
+
+
 def guard_release() -> None:
     check("model SHA-256 unchanged", sha256_file(MODEL) == MODEL_SHA)
     if os.path.exists(ZIP_0141):
@@ -210,6 +335,7 @@ def main() -> int:
     guard_fixtures()
     guard_no_network()
     guard_report()
+    guard_corrected_reports()
     guard_release()
     print()
     if failures:

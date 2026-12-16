@@ -41,8 +41,10 @@ import metrics  # noqa: E402
 import report as report_writer  # noqa: E402
 
 MODEL = os.path.join(BASE, "extension", "models", "nudenet-320n.onnx")
-HARMLESS_FPR_GATE = 0.02
-PROVISIONAL_FPR_TARGETS = {"low": 0.03, "medium": 0.06, "high": 0.12}
+# Approved provisional FPR targets. The point estimate is checked against these
+# targets. The upper 95% confidence bound is shown for information only and is
+# NOT an acceptance rule without separate approval.
+APPROVED_FPR_TARGETS = {"low": 0.03, "medium": 0.06, "high": 0.12}
 
 
 def sha256_file(path: str) -> str:
@@ -104,12 +106,29 @@ def build_results(records: list[dict], sensitivity: str, runs: int) -> dict:
         for record in records
     ]
     result = metrics.aggregate_negative(adapted, sensitivity, runs)
-    result["provisional_fpr_target"] = PROVISIONAL_FPR_TARGETS[sensitivity]
-    result["harmless_fpr_gate"] = HARMLESS_FPR_GATE
+    target = APPROVED_FPR_TARGETS[sensitivity]
+    result["provisional_fpr_target"] = target
+    result["approved_fpr_target"] = target
     result["sensitivity"] = sensitivity
     fpr = result["fpr"]
+    ci_high = result["fpr_ci95"]["high"] if result["fpr_ci95"] else None
+    result.update(metrics.fpr_target_check(fpr, ci_high, target))
+    result["sample_size"] = {
+        "items": result["items"],
+        "runs": runs,
+        "negative_items": result["fp"] + result["tn"],
+        "positive_items": 0,
+        "note": "120 harmless synthetic drawings only; no positive class",
+    }
+    result["limitations"] = [
+        "Point estimate against the approved provisional FPR target on 120 harmless synthetic fixtures.",
+        "The upper 95% confidence bound is informational and is NOT an acceptance rule.",
+        "Small sample: the Wilson 95% upper bound is wider than the point estimate and exceeds the target at low and medium.",
+        "Drawings only, not real photos; this is not real-world product accuracy.",
+        "Precision, recall, TP, FN and FNR are NOT MEASURED because Track A has no positive class.",
+    ]
     stable = result["stability"]["unstable_items"] == 0
-    gate_ok = fpr is not None and fpr <= HARMLESS_FPR_GATE and stable
+    gate_ok = (result["point_estimate_meets_target"] is True) and stable
     result["status"] = "PASS" if gate_ok else "FAIL"
     return result
 
@@ -126,12 +145,23 @@ def build_report(
     gates = []
     for sensitivity in metrics.SENSITIVITIES:
         row = results[sensitivity]
+        target = APPROVED_FPR_TARGETS[sensitivity]
         gates.append(
             {
-                "name": f"FPR on harmless safe fixtures ({sensitivity})",
-                "target": f"<= {HARMLESS_FPR_GATE}",
+                "name": f"FPR point estimate on harmless synthetic fixtures ({sensitivity})",
+                "target": f"<= {target} (approved provisional FPR target)",
                 "measured": "NOT MEASURED" if row["fpr"] is None else f"{row['fpr']:.4f}",
-                "status": "PASS" if row["fpr"] is not None and row["fpr"] <= HARMLESS_FPR_GATE else "FAIL",
+                "status": "PASS" if row["point_estimate_meets_target"] else "FAIL",
+                "acceptance_rule": True,
+            }
+        )
+        gates.append(
+            {
+                "name": f"Upper 95% confidence bound vs target ({sensitivity})",
+                "target": f"<= {target} (informational only; NOT an acceptance rule)",
+                "measured": "NOT MEASURED" if row["upper_95_bound"] is None else f"{row['upper_95_bound']:.4f}",
+                "status": "MEETS TARGET" if row["upper_95_bound_meets_target"] else "ABOVE TARGET",
+                "acceptance_rule": False,
             }
         )
         gates.append(
@@ -153,9 +183,17 @@ def build_report(
         )
         gates.append(
             {
-                "name": f"Provisional FPR target ({sensitivity})",
-                "target": f"<= {PROVISIONAL_FPR_TARGETS[sensitivity]} (future governed set)",
-                "measured": "NOT MEASURED on a governed set; Track A FPR is harmless fixtures only",
+                "name": f"Precision, TP and FN ({sensitivity})",
+                "target": "NOT MEASURABLE in Track A",
+                "measured": "NOT MEASURED",
+                "status": "NOT MEASURED",
+            }
+        )
+        gates.append(
+            {
+                "name": f"FPR on a future governed real-photo set ({sensitivity})",
+                "target": "NOT MEASURABLE in Track A; future governed set only",
+                "measured": "NOT MEASURED",
                 "status": "NOT MEASURED",
             }
         )
@@ -183,6 +221,12 @@ def build_report(
         "runs_per_item": runs,
         "elapsed_seconds": round(elapsed_s, 1),
         "preprocessing_path": "Edge production path: offscreen.js canvas preprocess + ORT WASM + engine.js + policy.js",
+        "fpr_acceptance_rule": {
+            "rule": "observed FPR point estimate <= approved provisional target, and 100% 3-run verdict stability",
+            "targets": dict(APPROVED_FPR_TARGETS),
+            "confidence_bound_is_acceptance_rule": False,
+            "note": "The upper 95% confidence bound is reported for information only. It is not an acceptance rule.",
+        },
         "positive_class_status": "NOT MEASURED",
         "positive_class_note": (
             "Track A uses harmless safe fixtures only. TP, FN, precision, recall and false-negative "
@@ -219,9 +263,10 @@ def build_report(
         "sensitivity_results": results,
         "gates": gates,
         "limitations": [
-            "Track A has no positive class; recall and precision are NOT MEASURED.",
-            "Track A fixtures are drawings, not real photos; the false-positive rate applies to this harmless set only.",
-            "Passing the harmless FPR gate does not prove the provisional FPR targets on real content.",
+            "Track A has no positive class; precision, recall, TP, FN and FNR are NOT MEASURED.",
+            "Track A has 120 harmless synthetic drawings only; this is not real-world product accuracy.",
+            "Sample size is small: the upper 95% confidence bound is wider than the point estimate and exceeds the target at low and medium. This bound is informational and NOT an acceptance rule.",
+            "Passing the point-estimate target on this harmless set does not prove the target on real content or a governed set.",
             "Chrome compatibility, real social feeds, real video playback and store install are NOT TESTED.",
         ],
     }

@@ -75,6 +75,25 @@ def metrics_from_pairs(pairs: list[tuple[bool, bool]]) -> dict:
     return rates(confusion(pairs))
 
 
+def fpr_target_check(fpr: float | None, ci_high: float | None, target: float) -> dict:
+    """Check the observed FPR point estimate against an approved target.
+
+    The confidence-bound result is reported for information only. It is not an
+    acceptance rule unless a separate approval says so.
+    """
+    point_ok = None if fpr is None else fpr <= target
+    upper_ok = None if ci_high is None else ci_high <= target
+    return {
+        "target": target,
+        "point_estimate": fpr,
+        "point_estimate_meets_target": point_ok,
+        "upper_95_bound": ci_high,
+        "upper_95_bound_meets_target": upper_ok,
+        "confidence_bound_is_acceptance_rule": False,
+        "acceptance_basis": "point estimate <= approved provisional FPR target",
+    }
+
+
 def safe_margin(explicit_score: float, suggestive_score: float, sensitivity: str) -> float:
     """Distance from the blur gates for a safe item.
 

@@ -1,6 +1,6 @@
 {
   "schema": "pornguard-preprocess-report/1",
-  "date": "2026-12-16 09:09:54",
+  "date": "2026-12-16 09:35:56",
   "browser": "Microsoft Edge 159.0.4402.55",
   "model_sha256": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f",
   "sample": {
@@ -13,26 +13,84 @@
     "fraction_gt_1_255_max": 0.01
   },
   "tensor_comparison": {
+    "denominator": {
+      "definition": "tensor entries = images x 3 channels x 320 x 320",
+      "images": 30,
+      "channels": 3,
+      "height": 320,
+      "width": 320,
+      "expected_entries": 9216000,
+      "measured_entries": 9216000,
+      "matches": true,
+      "derived_from_sum_of_groups": 9216000,
+      "groups_match_total": true
+    },
     "entries": 9216000,
+    "entries_over_1_255": 182525,
+    "entries_over_1_255_from_groups": 182525,
+    "threshold_1_255": 0.00392157,
+    "epsilon": 1e-07,
     "mean_abs_diff": 0.00064,
     "max_abs_diff": 0.05098,
     "fraction_gt_1_255": 0.019805,
     "per_image_mean_abs_diff_min": 0.0,
     "per_image_mean_abs_diff_max": 0.004269,
     "by_group": {
-      "high_frequency_noise": {
+      "aspect_variants": {
+        "images": 7,
+        "entries": 2150400,
+        "over_1_255_entries": 16324,
+        "mean_abs_diff": 0.000682,
+        "fraction_gt_1_255": 0.007591,
+        "max_abs_diff": 0.035294
+      },
+      "edge_cases": {
+        "images": 4,
+        "entries": 1228800,
+        "over_1_255_entries": 0,
+        "mean_abs_diff": 6e-05,
+        "fraction_gt_1_255": 0.0,
+        "max_abs_diff": 0.003922
+      },
+      "gradients": {
         "images": 3,
         "entries": 921600,
+        "over_1_255_entries": 0,
+        "mean_abs_diff": 0.000284,
+        "fraction_gt_1_255": 0.0,
+        "max_abs_diff": 0.003922
+      },
+      "noise": {
+        "images": 3,
+        "entries": 921600,
+        "over_1_255_entries": 107079,
         "mean_abs_diff": 0.002806,
         "fraction_gt_1_255": 0.116188,
         "max_abs_diff": 0.039216
       },
-      "other_abstract_generated": {
-        "images": 27,
-        "entries": 8294400,
-        "mean_abs_diff": 0.000399,
-        "fraction_gt_1_255": 0.009096,
+      "shapes_geometry": {
+        "images": 5,
+        "entries": 1536000,
+        "over_1_255_entries": 55646,
+        "mean_abs_diff": 0.000707,
+        "fraction_gt_1_255": 0.036228,
         "max_abs_diff": 0.05098
+      },
+      "skin_tone_abstract": {
+        "images": 4,
+        "entries": 1228800,
+        "over_1_255_entries": 0,
+        "mean_abs_diff": 0.000261,
+        "fraction_gt_1_255": 0.0,
+        "max_abs_diff": 0.003922
+      },
+      "text_ui_like": {
+        "images": 4,
+        "entries": 1228800,
+        "over_1_255_entries": 3476,
+        "mean_abs_diff": 8.3e-05,
+        "fraction_gt_1_255": 0.002829,
+        "max_abs_diff": 0.031373
       }
     }
   },
@@ -50,15 +108,19 @@
     },
     "max_abs_score_delta": 0.0037,
     "mean_abs_score_delta": 0.000123,
-    "edge_classify_ms_median": 110.0
+    "edge_classify_ms_median": 120.8
   },
   "status": "FAIL",
   "notes": [
     "Edge tensor comes from the real extension/offscreen.js preprocess() in headless Edge.",
     "Python tensor comes from tools/eval/browser_preprocess.py (cv2 bilinear resize, then black pad).",
+    "Denominator check: 30 images x 3 channels x 320 x 320 = 9,216,000 entries; the summed group entries and entries-over-threshold values must equal the totals.",
+    "The three noise fixtures are 3 of the 12 random-noise drawings. They land in the 30-item sample and have high-frequency pixel changes; Skia and OpenCV bilinear rounding differs by one 8-bit step on many pixels.",
+    "The original M3 result is preserved at tools/eval/archive/preprocess_report_v1.json; the fixtures and generator are unchanged.",
     "cv2 INTER_LINEAR is the closest match to the Edge canvas; area, cubic, Pillow and box resampling were tried and were worse.",
     "High-frequency random noise fixtures show the largest per-entry difference because bilinear filters in Skia and OpenCV round samples differently.",
     "A prediction mismatch is recorded even when the tensor limits pass; the Track A run uses the Edge path, so its preprocessed tensor is the Edge tensor itself.",
     "The fraction target failed on this sample. The failure is reported, not hidden; the Python fast path is not used for the Track A results."
-  ]
+  ],
+  "fixture_set_sha256": "76fc9b106eaca17ab057ce236259b51aeb605d175fcd5c0f2c356f0bc983cafa"
 }

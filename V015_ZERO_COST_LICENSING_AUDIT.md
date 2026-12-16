@@ -7,6 +7,15 @@ Status: **audit only. No dependency, model, threshold or package file was change
 This is an engineering audit, not legal advice. Items marked **PROFESSIONAL REVIEW**
 need a qualified person before a paid or wider public launch.
 
+**Update (M5–M6):** the NudeNet 320n licence question is now covered in detail
+in the separate component addendum `V015_NUDENET_LICENSING_ADDENDUM.md`. It
+confirms that our model SHA-256 matches the GitHub `v3.4-weights` release asset,
+the upstream repo file and the bundled file inside the PyPI 3.4.2 wheel, and
+that the repository, wheel licence files and model metadata all point to
+AGPL-3.0 while only the PyPI metadata/setup.py say MIT. Written clarification
+from the rights holder is still missing. Redistribution in a new
+advertising-supported package is **UNRESOLVED / BLOCKED** until legal review.
+
 ---
 
 ## 1. What was inspected
@@ -22,7 +31,7 @@ need a qualified person before a paid or wider public launch.
 | `extension/blocklist.txt`, `blocklist.txt` | 150 curated domains, written for this project |
 | `requirements.txt` and the Python imports | nudenet, flask, pillow, requests, numpy; tools also use cv2, onnxruntime, websockets |
 | `build.py`, `DEPLOY_FREE.md`, `store/listing.md` | Build downloads, free hosting plan, store text |
-| Upstream web sources | NudeNet repository licence and issue #198; PyPI metadata; Microsoft Edge Add-ons policies |
+| Upstream web sources | NudeNet repository licence (`AGPL-3.0`), release `v3.4-weights`, issues #177/#198/#200/#204; PyPI `nudenet 3.4.2` metadata and wheel contents; ONNX model metadata; Ultralytics licence; Microsoft Edge Add-ons policies. Full evidence in `V015_NUDENET_LICENSING_ADDENDUM.md`. |
 
 No paid service key, paid API, analytics SDK or remote script was found in the
 extension. `background.js` `REMOTE_BLOCKLIST_URL` is empty in v0.14.1.
@@ -34,7 +43,7 @@ extension. `background.js` `REMOTE_BLOCKLIST_URL` is empty in v0.14.1.
 | Item | Licence found | Duty / finding | Status |
 | --- | --- | --- | --- |
 | PornGuard AI code and icons | AGPL-3.0 (project) | Source must stay available under AGPL-3.0 to anyone who receives the extension. | VERIFIED |
-| `models/nudenet-320n.onnx` | NudeNet GitHub repository is **AGPL-3.0**. PyPI package metadata says **MIT**. The model is based on Ultralytics YOLOv8n (Ultralytics licence is AGPL-3.0). GitHub issue #198 (July 2026, open) asks for exact clarification of the bundled `320n.onnx` licence. | Keeping the extension AGPL-3.0 is the safe choice. The PyPI/MIT statement does not clearly cover the weights. Distribution with advertising revenue must be reviewed before launch. Do not silently replace the model. | **PARTIALLY VERIFIED / PROFESSIONAL REVIEW** |
+| `models/nudenet-320n.onnx` | SHA-256 `c15d8273…0f0f`, 12,150,158 bytes. Byte-identical to (a) GitHub release `v3.4-weights/320n.onnx`, (b) upstream `v3/nudenet/320n.onnx`, and (c) the file bundled in the PyPI `nudenet 3.4.2` wheel. Repository licence is **AGPL-3.0**; wheel `dist-info/LICENSE` is also **AGPL-3.0**; ONNX metadata says `author: Ultralytics`, `license: AGPL-3.0 License`; the NudeNet README says 320n is based on Ultralytics YOLOv8n. Only PyPI metadata and `setup.py` say **MIT**. Maintainer comment in issue #177 (2026-01-07) says YOLOv8 requires AGPL and the PyPI MIT label was from the older RetinaNet model. Open issues #198, #200 and #204 have no replies as of 2026-12-16. | The PyPI MIT metadata does not reliably cover this model file. Keeping the extension AGPL-3.0 is consistent with the repository and model metadata, but distribution inside an advertising-supported extension is unresolved. Written rights-holder clarification and qualified legal review are required. Do not publicly distribute a new package containing the model, and do not replace the model or change frozen v0.14.1. See `V015_NUDENET_LICENSING_ADDENDUM.md`. | **UNRESOLVED / BLOCKED / PROFESSIONAL REVIEW** |
 | ONNX Runtime Web 1.31.1 (`vendor/ort/*`) | MIT (upstream microsoft/onnxruntime; stated in `NOTICE.md`) | MIT requires the copyright and licence notice to travel with copies. The ZIP does **not** contain `LICENSE` or `NOTICE.md`. | **FINDING: add licence notices to the package in an approved future release** |
 | `rules/adult.json` (501,245 domains) | StevenBlack/hosts porn-only (**MIT**, with upstream list credits) + oisd nsfw (**GPL-3.0**) | Attribution and source availability are needed. `NOTICE.md` has the credits in the repo, but the credits are not inside the ZIP. GPL-3.0 data joins an AGPL-3.0 work, so the combined work stays AGPL-3.0. No fee is due. | **PARTIALLY VERIFIED: keep credits with the distributed package** |
 | `blocklist.txt` (150 domains) | Written for this project, AGPL-3.0 | Domain facts, no third-party creative work found. | VERIFIED |
@@ -53,7 +62,7 @@ model change.
 
 | Package | Used by | Licence (as published) | Ships? | Note |
 | --- | --- | --- | --- | --- |
-| `nudenet` (>=3.4) | `detector.py`, parity tools | PyPI metadata MIT; GitHub repo AGPL-3.0 | No | Licence conflict noted above. The extension does not use this package; it runs the ONNX file directly. |
+| `nudenet` (>=3.4) | `detector.py`, parity tools | PyPI metadata/setup.py MIT; GitHub repo and wheel `LICENSE` files AGPL-3.0; bundled model metadata AGPL-3.0 | No | Licence conflict noted above; the wheel embeds the same `320n.onnx` SHA-256. The extension does not use this package; it runs the ONNX file directly. |
 | `numpy` | detector, tools, eval | BSD-3-Clause | No | Permissive. |
 | `pillow` | detector, tests | HPND (permissive) | No | Permissive. |
 | `flask` / `werkzeug` | desktop `server.py` only | BSD-3-Clause | No | Not used by extension. |
@@ -126,9 +135,12 @@ package or repository.
 
 ## 7. Action list (not executed now)
 
-1. **Before monetisation:** get written legal clarification of the
-   `nudenet-320n.onnx` weight licence (AGPL-3.0 vs PyPI MIT metadata) and of
-   advertising use. **PROFESSIONAL REVIEW**
+1. **Before any new public distribution and before monetisation:** get written
+   clarification from the NudeNet rights holder and qualified legal review of the
+   `nudenet-320n.onnx` weight licence (AGPL-3.0 vs PyPI MIT metadata), Ultralytics
+   terms, training-data provenance and advertising use. See
+   `V015_NUDENET_LICENSING_ADDENDUM.md` for evidence, draft request and legal
+   questions. **UNRESOLVED / BLOCKED / PROFESSIONAL REVIEW**
 2. **Before the next public package:** add third-party notices (ONNX Runtime
    MIT, StevenBlack attribution, oisd GPL-3.0, NudeNet AGPL-3.0) inside the
    distributed material or link them clearly from the store listing.

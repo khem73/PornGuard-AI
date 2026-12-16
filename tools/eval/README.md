@@ -1,6 +1,6 @@
 # v0.15 Evaluation Harness (Track A only)
 
-This folder holds the v0.15 M1–M4 evaluation tools. It is **not** part of the
+This folder holds the v0.15 M1–M6 evaluation tools. It is **not** part of the
 extension package. Nothing here is copied into `dist/pornguard-ai-*.zip`.
 
 Track A uses ~120 harmless synthetic drawings. It can measure false positives,
@@ -65,11 +65,19 @@ python tools/eval/perf_mem.py --runs 3
 Outputs: `tools/eval/eval_report.json`, `tools/eval/eval_report.md`,
 `tools/eval/preprocess_report.json`, `tools/eval/perf_report.json`.
 
+Original M3 and Track A results (before the M5 correction) are preserved in
+`tools/eval/archive/`: `preprocess_report_v1.json`, `eval_report_v1.json` and
+`eval_report_v1.md`. The fixture generator and its seed did not change.
+
 ## Target limits (provisional)
 
 - Preprocessing: mean tensor difference <= 0.002; at most 1% of entries above
-  1/255.
-- Harmless false-positive rate: <= 0.02 per sensitivity.
+  1/255. The current result is **FAILED** on the fraction (1.98% vs 1%); the
+  target stays visible.
+- Approved provisional FPR targets on harmless synthetic fixtures: low <= 0.03,
+  medium <= 0.06, high <= 0.12. The observed point estimate is the acceptance
+  check. The upper 95% confidence bound is reported for information only and is
+  **NOT** an acceptance rule.
 - Stability: 100% of items keep the same verdict across 3 runs.
 - Speed and peak memory: median no more than 20% worse than v0.14.1.
 - 500 scans: no verdict flip, no error, heap growth <= 10 MB.

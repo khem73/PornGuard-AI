@@ -107,6 +107,33 @@ def main() -> int:
     stable_flag = agg["slices"]["group"]["g1"]
     check("slice under 20 items is flagged", stable_flag["small_slice"] is True and stable_flag["items"] == 2)
 
+    # 5b. Approved FPR target check: point estimate is the rule; CI is informational.
+    low_check = metrics.fpr_target_check(0.0167, 0.0587, 0.03)
+    check(
+        "low FPR point estimate meets 0.03 target but upper bound does not",
+        low_check["point_estimate_meets_target"] is True
+        and low_check["upper_95_bound_meets_target"] is False,
+        str(low_check),
+    )
+    med_check = metrics.fpr_target_check(0.0417, 0.0938, 0.06)
+    check(
+        "medium FPR point estimate meets 0.06 target but upper bound does not",
+        med_check["point_estimate_meets_target"] is True
+        and med_check["upper_95_bound_meets_target"] is False,
+        str(med_check),
+    )
+    high_check = metrics.fpr_target_check(0.05, 0.1048, 0.12)
+    check(
+        "high FPR point estimate and upper bound meet 0.12 target",
+        high_check["point_estimate_meets_target"] is True
+        and high_check["upper_95_bound_meets_target"] is True,
+        str(high_check),
+    )
+    check(
+        "confidence bound is not an acceptance rule",
+        low_check["confidence_bound_is_acceptance_rule"] is False,
+    )
+
     # 6. Unstable verdicts across runs are counted.
     unstable = [
         {"group": "g1", "size": "small", "shape": "square", "explicit_score": 0.0, "suggestive_score": 0.0,

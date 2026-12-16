@@ -127,12 +127,7 @@ async def run_check(manifest: dict, data_dir: str) -> dict:
             over_limit += int((diff > (1.0 / 255.0) + 1e-7).sum())
             max_diff = max(max_diff, float(diff.max()))
             per_image_means.append(float(diff.mean()))
-            bucket_name = (
-                "high_frequency_noise"
-                if item["group"] == "noise"
-                else "other_abstract_generated"
-            )
-            add_bucket(bucket_name, diff)
+            add_bucket(item["group"], diff)
 
             edge = await probe.classify_b64(b64, item["mime"])
             classify_ms_edge.append(float(edge["ms"]))
@@ -153,15 +148,19 @@ async def run_check(manifest: dict, data_dir: str) -> dict:
     mean_ok = mean_abs <= MEAN_LIMIT
     fraction_ok = fraction <= FRACTION_LIMIT
     limits_ok = mean_ok and fraction_ok
+    expected_entries = len(items) * 3 * bp.INPUT * bp.INPUT
     by_group = {}
     for name, bucket in sorted(buckets.items()):
         by_group[name] = {
             "images": bucket["images"],
             "entries": bucket["entries"],
+            "over_1_255_entries": bucket["over"],
             "mean_abs_diff": round(bucket["sum"] / max(1, bucket["entries"]), 6),
             "fraction_gt_1_255": round(bucket["over"] / max(1, bucket["entries"]), 6),
             "max_abs_diff": round(bucket["max"], 6),
         }
+    group_entries = sum(group["entries"] for group in by_group.values())
+    group_over = sum(group["over_1_255_entries"] for group in by_group.values())
     return {
         "schema": "pornguard-preprocess-report/1",
         "date": time.strftime("%Y-%m-%d %H:%M:%S"),
@@ -177,7 +176,23 @@ async def run_check(manifest: dict, data_dir: str) -> dict:
             "fraction_gt_1_255_max": FRACTION_LIMIT,
         },
         "tensor_comparison": {
+            "denominator": {
+                "definition": "tensor entries = images x 3 channels x 320 x 320",
+                "images": len(items),
+                "channels": 3,
+                "height": bp.INPUT,
+                "width": bp.INPUT,
+                "expected_entries": expected_entries,
+                "measured_entries": total_entries,
+                "matches": expected_entries == total_entries,
+                "derived_from_sum_of_groups": group_entries,
+                "groups_match_total": group_entries == total_entries,
+            },
             "entries": total_entries,
+            "entries_over_1_255": over_limit,
+            "entries_over_1_255_from_groups": group_over,
+            "threshold_1_255": round(1.0 / 255.0, 8),
+            "epsilon": 1e-7,
             "mean_abs_diff": round(mean_abs, 6),
             "max_abs_diff": round(max_diff, 6),
             "fraction_gt_1_255": round(fraction, 6),
@@ -201,6 +216,9 @@ async def run_check(manifest: dict, data_dir: str) -> dict:
         "notes": [
             "Edge tensor comes from the real extension/offscreen.js preprocess() in headless Edge.",
             "Python tensor comes from tools/eval/browser_preprocess.py (cv2 bilinear resize, then black pad).",
+            "Denominator check: 30 images x 3 channels x 320 x 320 = 9,216,000 entries; the summed group entries and entries-over-threshold values must equal the totals.",
+            "The three noise fixtures are 3 of the 12 random-noise drawings. They land in the 30-item sample and have high-frequency pixel changes; Skia and OpenCV bilinear rounding differs by one 8-bit step on many pixels.",
+            "The original M3 result is preserved at tools/eval/archive/preprocess_report_v1.json; the fixtures and generator are unchanged.",
             "cv2 INTER_LINEAR is the closest match to the Edge canvas; area, cubic, Pillow and box resampling were tried and were worse.",
             "High-frequency random noise fixtures show the largest per-entry difference because bilinear filters in Skia and OpenCV round samples differently.",
             "A prediction mismatch is recorded even when the tensor limits pass; the Track A run uses the Edge path, so its preprocessed tensor is the Edge tensor itself.",
@@ -216,7 +234,9 @@ def main() -> int:
     try:
         manifest = synthetic.generate(data_dir)
         manifest = dataset.load_manifest(data_dir)
+        manifest["_dir"] = data_dir
         report = asyncio.run(run_check(manifest, data_dir))
+        report["fixture_set_sha256"] = synthetic.digest(manifest)
     finally:
         shutil.rmtree(data_dir, ignore_errors=True)
 
