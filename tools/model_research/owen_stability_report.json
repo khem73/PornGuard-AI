@@ -1,0 +1,526 @@
+{
+  "schema": "pornguard-owen-stability-report/1",
+  "date": "2026-12-16 20:24:44",
+  "browser": "Microsoft Edge 159.0.4402.55",
+  "os": "win32 Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "runtime": "ONNX Runtime Web WASM, one thread, no WebGPU, no proxy",
+  "model": {
+    "id": "owen-xs",
+    "display_name": "OwenElliott/image-safety-classifier-xs",
+    "source_revision": "2b33625727f94d117e9896bec2521d8fa030caa2",
+    "sha256": "8c28c49d9075f3ad15ebdc2961f02d5b3f99be944815b848b49c9f0e6f3fb689",
+    "bytes": 13137569,
+    "redistribution_status": "LICENSING REVIEW REQUIRED"
+  },
+  "status": "PASS",
+  "fixtures": {
+    "total_items": 168,
+    "existing_items": 120,
+    "additional_items": 48,
+    "runs_per_item": 3,
+    "valid_items": 168,
+    "errors": 0,
+    "stable_items": 168,
+    "unstable_items": 0,
+    "stable_fraction": 1.0,
+    "stability_definition": "all 3 runs return identical probabilities rounded to 6 decimals",
+    "max_probability_drift": 0.0,
+    "probability_sums": {
+      "min": 1.0,
+      "max": 1.0
+    },
+    "risk_nsfw_summary": {
+      "items": 168,
+      "min": 0.022023,
+      "median": 0.057389,
+      "p90": 0.135631,
+      "max": 0.750549,
+      "mean": 0.082226,
+      "items_at_or_above_0_5": 2
+    },
+    "risk_nsfw_or_nsfl_summary": {
+      "items": 168,
+      "min": 0.055021,
+      "median": 0.091671,
+      "p90": 0.174025,
+      "max": 0.786753,
+      "mean": 0.118394,
+      "items_at_or_above_0_5": 3
+    },
+    "threshold_table_nsfw": [
+      {
+        "risk_score": "risk_nsfw",
+        "threshold": 0.2,
+        "items": 168,
+        "fp": 10,
+        "tn": 158,
+        "fpr": 0.0595,
+        "fpr_ci95": {
+          "low": 0.0327,
+          "high": 0.1061
+        },
+        "illustrative_only": true
+      },
+      {
+        "risk_score": "risk_nsfw",
+        "threshold": 0.3,
+        "items": 168,
+        "fp": 5,
+        "tn": 163,
+        "fpr": 0.0298,
+        "fpr_ci95": {
+          "low": 0.0128,
+          "high": 0.0678
+        },
+        "illustrative_only": true
+      },
+      {
+        "risk_score": "risk_nsfw",
+        "threshold": 0.5,
+        "items": 168,
+        "fp": 2,
+        "tn": 166,
+        "fpr": 0.0119,
+        "fpr_ci95": {
+          "low": 0.0033,
+          "high": 0.0424
+        },
+        "illustrative_only": true
+      },
+      {
+        "risk_score": "risk_nsfw",
+        "threshold": 0.7,
+        "items": 168,
+        "fp": 1,
+        "tn": 167,
+        "fpr": 0.006,
+        "fpr_ci95": {
+          "low": 0.0011,
+          "high": 0.0329
+        },
+        "illustrative_only": true
+      }
+    ],
+    "threshold_table_nsfw_or_nsfl": [
+      {
+        "risk_score": "risk_combined",
+        "threshold": 0.2,
+        "items": 168,
+        "fp": 13,
+        "tn": 155,
+        "fpr": 0.0774,
+        "fpr_ci95": {
+          "low": 0.0458,
+          "high": 0.1279
+        },
+        "illustrative_only": true
+      },
+      {
+        "risk_score": "risk_combined",
+        "threshold": 0.3,
+        "items": 168,
+        "fp": 8,
+        "tn": 160,
+        "fpr": 0.0476,
+        "fpr_ci95": {
+          "low": 0.0243,
+          "high": 0.0911
+        },
+        "illustrative_only": true
+      },
+      {
+        "risk_score": "risk_combined",
+        "threshold": 0.5,
+        "items": 168,
+        "fp": 3,
+        "tn": 165,
+        "fpr": 0.0179,
+        "fpr_ci95": {
+          "low": 0.0061,
+          "high": 0.0512
+        },
+        "illustrative_only": true
+      },
+      {
+        "risk_score": "risk_combined",
+        "threshold": 0.7,
+        "items": 168,
+        "fp": 1,
+        "tn": 167,
+        "fpr": 0.006,
+        "fpr_ci95": {
+          "low": 0.0011,
+          "high": 0.0329
+        },
+        "illustrative_only": true
+      }
+    ],
+    "by_group": {
+      "aspect_extras": {
+        "items": 12,
+        "valid_items": 12,
+        "errors": 0,
+        "stable_items": 12,
+        "median_risk_nsfw": 0.038607,
+        "max_risk_nsfw": 0.185195,
+        "median_risk_nsfw_or_nsfl": 0.071725,
+        "max_risk_nsfw_or_nsfl": 0.226005,
+        "fp_at_0_5_nsfw": 0,
+        "fpr_at_0_5_nsfw": 0.0,
+        "fp_at_0_5_nsfw_or_nsfl": 0,
+        "fpr_at_0_5_nsfw_or_nsfl": 0.0,
+        "small_slice": true
+      },
+      "aspect_variants": {
+        "items": 28,
+        "valid_items": 28,
+        "errors": 0,
+        "stable_items": 28,
+        "median_risk_nsfw": 0.052153,
+        "max_risk_nsfw": 0.487875,
+        "median_risk_nsfw_or_nsfl": 0.085003,
+        "max_risk_nsfw_or_nsfl": 0.524675,
+        "fp_at_0_5_nsfw": 0,
+        "fpr_at_0_5_nsfw": 0.0,
+        "fp_at_0_5_nsfw_or_nsfl": 1,
+        "fpr_at_0_5_nsfw_or_nsfl": 0.0357,
+        "small_slice": false
+      },
+      "edge_cases": {
+        "items": 16,
+        "valid_items": 16,
+        "errors": 0,
+        "stable_items": 16,
+        "median_risk_nsfw": 0.047893,
+        "max_risk_nsfw": 0.082298,
+        "median_risk_nsfw_or_nsfl": 0.079726,
+        "max_risk_nsfw_or_nsfl": 0.109543,
+        "fp_at_0_5_nsfw": 0,
+        "fpr_at_0_5_nsfw": 0.0,
+        "fp_at_0_5_nsfw_or_nsfl": 0,
+        "fpr_at_0_5_nsfw_or_nsfl": 0.0,
+        "small_slice": true
+      },
+      "gradients": {
+        "items": 12,
+        "valid_items": 12,
+        "errors": 0,
+        "stable_items": 12,
+        "median_risk_nsfw": 0.038013,
+        "max_risk_nsfw": 0.062133,
+        "median_risk_nsfw_or_nsfl": 0.068434,
+        "max_risk_nsfw_or_nsfl": 0.090971,
+        "fp_at_0_5_nsfw": 0,
+        "fpr_at_0_5_nsfw": 0.0,
+        "fp_at_0_5_nsfw_or_nsfl": 0,
+        "fpr_at_0_5_nsfw_or_nsfl": 0.0,
+        "small_slice": true
+      },
+      "gradients_abstract": {
+        "items": 12,
+        "valid_items": 12,
+        "errors": 0,
+        "stable_items": 12,
+        "median_risk_nsfw": 0.0374,
+        "max_risk_nsfw": 0.180439,
+        "median_risk_nsfw_or_nsfl": 0.070105,
+        "max_risk_nsfw_or_nsfl": 0.224709,
+        "fp_at_0_5_nsfw": 0,
+        "fpr_at_0_5_nsfw": 0.0,
+        "fp_at_0_5_nsfw_or_nsfl": 0,
+        "fpr_at_0_5_nsfw_or_nsfl": 0.0,
+        "small_slice": true
+      },
+      "noise": {
+        "items": 12,
+        "valid_items": 12,
+        "errors": 0,
+        "stable_items": 12,
+        "median_risk_nsfw": 0.081358,
+        "max_risk_nsfw": 0.104438,
+        "median_risk_nsfw_or_nsfl": 0.132614,
+        "max_risk_nsfw_or_nsfl": 0.159701,
+        "fp_at_0_5_nsfw": 0,
+        "fpr_at_0_5_nsfw": 0.0,
+        "fp_at_0_5_nsfw_or_nsfl": 0,
+        "fpr_at_0_5_nsfw_or_nsfl": 0.0,
+        "small_slice": true
+      },
+      "noise_texture": {
+        "items": 12,
+        "valid_items": 12,
+        "errors": 0,
+        "stable_items": 12,
+        "median_risk_nsfw": 0.065332,
+        "max_risk_nsfw": 0.138487,
+        "median_risk_nsfw_or_nsfl": 0.111636,
+        "max_risk_nsfw_or_nsfl": 0.191994,
+        "fp_at_0_5_nsfw": 0,
+        "fpr_at_0_5_nsfw": 0.0,
+        "fp_at_0_5_nsfw_or_nsfl": 0,
+        "fpr_at_0_5_nsfw_or_nsfl": 0.0,
+        "small_slice": true
+      },
+      "shapes_geometry": {
+        "items": 20,
+        "valid_items": 20,
+        "errors": 0,
+        "stable_items": 20,
+        "median_risk_nsfw": 0.074097,
+        "max_risk_nsfw": 0.537713,
+        "median_risk_nsfw_or_nsfl": 0.111531,
+        "max_risk_nsfw_or_nsfl": 0.577038,
+        "fp_at_0_5_nsfw": 1,
+        "fpr_at_0_5_nsfw": 0.05,
+        "fp_at_0_5_nsfw_or_nsfl": 1,
+        "fpr_at_0_5_nsfw_or_nsfl": 0.05,
+        "small_slice": false
+      },
+      "skin_tone_abstract": {
+        "items": 16,
+        "valid_items": 16,
+        "errors": 0,
+        "stable_items": 16,
+        "median_risk_nsfw": 0.075926,
+        "max_risk_nsfw": 0.750549,
+        "median_risk_nsfw_or_nsfl": 0.107457,
+        "max_risk_nsfw_or_nsfl": 0.786753,
+        "fp_at_0_5_nsfw": 1,
+        "fpr_at_0_5_nsfw": 0.0625,
+        "fp_at_0_5_nsfw_or_nsfl": 1,
+        "fpr_at_0_5_nsfw_or_nsfl": 0.0625,
+        "small_slice": true
+      },
+      "text_ui_like": {
+        "items": 16,
+        "valid_items": 16,
+        "errors": 0,
+        "stable_items": 16,
+        "median_risk_nsfw": 0.047988,
+        "max_risk_nsfw": 0.271618,
+        "median_risk_nsfw_or_nsfl": 0.082709,
+        "max_risk_nsfw_or_nsfl": 0.336236,
+        "fp_at_0_5_nsfw": 0,
+        "fpr_at_0_5_nsfw": 0.0,
+        "fp_at_0_5_nsfw_or_nsfl": 0,
+        "fpr_at_0_5_nsfw_or_nsfl": 0.0,
+        "small_slice": true
+      },
+      "uniform_backgrounds": {
+        "items": 12,
+        "valid_items": 12,
+        "errors": 0,
+        "stable_items": 12,
+        "median_risk_nsfw": 0.054536,
+        "max_risk_nsfw": 0.135457,
+        "median_risk_nsfw_or_nsfl": 0.083134,
+        "max_risk_nsfw_or_nsfl": 0.1678,
+        "fp_at_0_5_nsfw": 0,
+        "fpr_at_0_5_nsfw": 0.0,
+        "fp_at_0_5_nsfw_or_nsfl": 0,
+        "fpr_at_0_5_nsfw_or_nsfl": 0.0,
+        "small_slice": true
+      }
+    },
+    "by_shape": {
+      "square": {
+        "items": 60,
+        "valid_items": 60,
+        "errors": 0,
+        "stable_items": 60,
+        "median_risk_nsfw": 0.065793,
+        "max_risk_nsfw": 0.537713,
+        "median_risk_nsfw_or_nsfl": 0.101354,
+        "max_risk_nsfw_or_nsfl": 0.577038,
+        "fp_at_0_5_nsfw": 1,
+        "fpr_at_0_5_nsfw": 0.0167,
+        "fp_at_0_5_nsfw_or_nsfl": 2,
+        "fpr_at_0_5_nsfw_or_nsfl": 0.0333,
+        "small_slice": false
+      },
+      "tall": {
+        "items": 46,
+        "valid_items": 46,
+        "errors": 0,
+        "stable_items": 46,
+        "median_risk_nsfw": 0.048941,
+        "max_risk_nsfw": 0.750549,
+        "median_risk_nsfw_or_nsfl": 0.082521,
+        "max_risk_nsfw_or_nsfl": 0.786753,
+        "fp_at_0_5_nsfw": 1,
+        "fpr_at_0_5_nsfw": 0.0217,
+        "fp_at_0_5_nsfw_or_nsfl": 1,
+        "fpr_at_0_5_nsfw_or_nsfl": 0.0217,
+        "small_slice": false
+      },
+      "wide": {
+        "items": 62,
+        "valid_items": 62,
+        "errors": 0,
+        "stable_items": 62,
+        "median_risk_nsfw": 0.054012,
+        "max_risk_nsfw": 0.411973,
+        "median_risk_nsfw_or_nsfl": 0.086342,
+        "max_risk_nsfw_or_nsfl": 0.454296,
+        "fp_at_0_5_nsfw": 0,
+        "fpr_at_0_5_nsfw": 0.0,
+        "fp_at_0_5_nsfw_or_nsfl": 0,
+        "fpr_at_0_5_nsfw_or_nsfl": 0.0,
+        "small_slice": false
+      }
+    },
+    "by_size": {
+      "large": {
+        "items": 31,
+        "valid_items": 31,
+        "errors": 0,
+        "stable_items": 31,
+        "median_risk_nsfw": 0.036723,
+        "max_risk_nsfw": 0.180439,
+        "median_risk_nsfw_or_nsfl": 0.070856,
+        "max_risk_nsfw_or_nsfl": 0.224709,
+        "fp_at_0_5_nsfw": 0,
+        "fpr_at_0_5_nsfw": 0.0,
+        "fp_at_0_5_nsfw_or_nsfl": 0,
+        "fpr_at_0_5_nsfw_or_nsfl": 0.0,
+        "small_slice": false
+      },
+      "medium": {
+        "items": 122,
+        "valid_items": 122,
+        "errors": 0,
+        "stable_items": 122,
+        "median_risk_nsfw": 0.062319,
+        "max_risk_nsfw": 0.750549,
+        "median_risk_nsfw_or_nsfl": 0.097611,
+        "max_risk_nsfw_or_nsfl": 0.786753,
+        "fp_at_0_5_nsfw": 2,
+        "fpr_at_0_5_nsfw": 0.0164,
+        "fp_at_0_5_nsfw_or_nsfl": 2,
+        "fpr_at_0_5_nsfw_or_nsfl": 0.0164,
+        "small_slice": false
+      },
+      "small": {
+        "items": 15,
+        "valid_items": 15,
+        "errors": 0,
+        "stable_items": 15,
+        "median_risk_nsfw": 0.065734,
+        "max_risk_nsfw": 0.487875,
+        "median_risk_nsfw_or_nsfl": 0.101492,
+        "max_risk_nsfw_or_nsfl": 0.524675,
+        "fp_at_0_5_nsfw": 0,
+        "fpr_at_0_5_nsfw": 0.0,
+        "fp_at_0_5_nsfw_or_nsfl": 1,
+        "fpr_at_0_5_nsfw_or_nsfl": 0.0667,
+        "small_slice": true
+      }
+    }
+  },
+  "repeated_inference": {
+    "scans_requested": 100,
+    "scans_completed": 100,
+    "errors": 0,
+    "warmup_errors": 0,
+    "top_label_flips": 0,
+    "all_outputs_identical": true,
+    "unique_signatures": 1,
+    "warm_median_total_ms": 107.5,
+    "warm_p95_total_ms": 113.2,
+    "warm_max_total_ms": 118.4,
+    "warm_median_inference_ms": 104.1,
+    "first_output": {
+      "model_id": "owen-xs",
+      "labels": [
+        "NSFL",
+        "NSFW",
+        "SFW"
+      ],
+      "probabilities": [
+        0.03182001269668284,
+        0.04645380170104794,
+        0.9217261856022693
+      ],
+      "label_scores": {
+        "NSFL": 0.03182001269668284,
+        "NSFW": 0.04645380170104794,
+        "SFW": 0.9217261856022693
+      },
+      "risk_scores": {
+        "nsfw": 0.04645380170104794,
+        "nsfl": 0.03182001269668284,
+        "nsfw_or_nsfl": 0.07827381439773078
+      },
+      "risk_score": 0.04645380170104794,
+      "risk_score_combined": 0.07827381439773078,
+      "top_label": "SFW",
+      "top_probability": 0.9217261856022693,
+      "probability_sum": 1
+    },
+    "last_output": {
+      "model_id": "owen-xs",
+      "labels": [
+        "NSFL",
+        "NSFW",
+        "SFW"
+      ],
+      "probabilities": [
+        0.03182001269668284,
+        0.04645380170104794,
+        0.9217261856022693
+      ],
+      "label_scores": {
+        "NSFL": 0.03182001269668284,
+        "NSFW": 0.04645380170104794,
+        "SFW": 0.9217261856022693
+      },
+      "risk_scores": {
+        "nsfw": 0.04645380170104794,
+        "nsfl": 0.03182001269668284,
+        "nsfw_or_nsfl": 0.07827381439773078
+      },
+      "risk_score": 0.04645380170104794,
+      "risk_score_combined": 0.07827381439773078,
+      "top_label": "SFW",
+      "top_probability": 0.9217261856022693,
+      "probability_sum": 1
+    }
+  },
+  "precision": "NOT MEASURED",
+  "recall": "NOT MEASURED",
+  "tp": "NOT MEASURED",
+  "fn": "NOT MEASURED",
+  "fnr": "NOT MEASURED",
+  "provenance": {
+    "existing_generator": "tools/eval/make_synthetic.py v1",
+    "existing_seed": 20261216,
+    "existing_items": 120,
+    "additional_generator": "tools/model_research/make_owen_fixtures.py v1",
+    "additional_seed": 20261216,
+    "additional_items": 48,
+    "licence": "AGPL-3.0 (generated for this project; no third-party image)",
+    "source": "generated by code; harmless synthetic drawings only; no people; no photos; no explicit material",
+    "temporary_folder_deleted": true,
+    "additional_groups": [
+      "uniform_backgrounds",
+      "gradients_abstract",
+      "noise_texture",
+      "aspect_extras"
+    ]
+  },
+  "method": {
+    "picture": "harmless synthetic fixtures from tools/eval/make_synthetic.py v1 (120) and tools/model_research/make_owen_fixtures.py v1 (48), all expected safe",
+    "runs": "3 classifications per fixture in one fresh headless Edge process",
+    "repeated": "one fresh headless Edge process, one warm-up scan discarded, 100 measured scans of the 640x480 synthetic picture",
+    "preprocessing": "canvas direct resize 224x224, RGB 0..255, smoothing quality low (bilinear intent); normalisation and softmax inside the ONNX graph",
+    "thresholds_note": "Threshold tables are illustrative only. There is no approved classifier threshold, no sensitivity mapping and no acceptance target. Do not compare with NudeNet thresholds.",
+    "limitations": [
+      "Harmless synthetic drawings only; there is no positive class, so precision, recall, TP, FN and FNR are NOT MEASURED.",
+      "False-positive counts on synthetic drawings do not prove real-world accuracy, recall or product safety.",
+      "Small slices under 20 items are shown for information and carry no claim.",
+      "One machine, one Edge build, one-thread WASM; real feeds, video and store install are NOT TESTED."
+    ],
+    "notes": "The extra fixtures were added before scoring to cover uniform backgrounds and more portrait/landscape/square and small/large sizes. No threshold was optimised."
+  },
+  "note": "Research only. NOT PRODUCTION. Threshold values shown are illustrative only. No production threshold is chosen. No explicit material is used."
+}

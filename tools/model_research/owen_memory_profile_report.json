@@ -1,0 +1,1230 @@
+{
+  "schema": "pornguard-owen-memory-profile-report/1",
+  "date": "2026-12-16 20:16:26",
+  "browser": "Microsoft Edge 159.0.4402.55",
+  "os": "win32 Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "runtime": "ONNX Runtime Web WASM, one thread, no WebGPU, no proxy",
+  "model": {
+    "id": "owen-xs",
+    "display_name": "OwenElliott/image-safety-classifier-xs",
+    "source_revision": "2b33625727f94d117e9896bec2521d8fa030caa2",
+    "sha256": "8c28c49d9075f3ad15ebdc2961f02d5b3f99be944815b848b49c9f0e6f3fb689",
+    "bytes": 13137569,
+    "redistribution_status": "LICENSING REVIEW REQUIRED"
+  },
+  "status": "PASS",
+  "all_runs_ok": true,
+  "errors_total": 0,
+  "method": {
+    "profile": "new temporary Edge profile and new Edge process for every run, headless",
+    "browser_flags": "same base flags as tools/browser_smoke.py plus --enable-precise-memory-info and --js-flags=--expose-gc; all DNS names mapped to 127.0.0.1; background networking disabled",
+    "edge_only": "Edge about:blank open with no extension loaded, settled 2 s",
+    "stages": [
+      "page_no_model: extension loaded and probe page ready, no model session",
+      "model_loaded: after fetch of local extension model bytes and InferenceSession.create",
+      "after_first_inference: after one classification of a 640x480 harmless synthetic picture",
+      "after_repeated_inference: after consecutive rounds of repeated classification",
+      "after_dispose_before_gc: after InferenceSession.release() and clearing references",
+      "after_dispose_after_gc: after forced window.gc() when the flag exposes it and a settle wait",
+      "after_page_close: after closing the probe page target and a settle wait"
+    ],
+    "rounds": 5,
+    "scans_per_round": 40,
+    "repetitions": 3,
+    "memory_metric": "sum over live msedge processes in the browser process tree of WorkingSetSize (current physical pages, shared pages may be counted more than once), PrivateUsage (private committed bytes) and per-process PeakWorkingSetSize",
+    "js_heap_metric": "CDP Runtime.getHeapUsage for the probe page; performance.memory is only a hint",
+    "release_api": "ONNX Runtime Web InferenceSession.release() if supported by the loaded build",
+    "tensor_buffer_estimate": {
+      "description": "input tensor and canvas buffer sizes are memory inside the renderer and are not separately exposed by browser APIs",
+      "input_tensor_mb": 0.574,
+      "canvas_rgba_mb": 0.191
+    },
+    "limitations": [
+      "Process-tree sums include browser, GPU, network, renderer and extension overhead; they are not the model alone.",
+      "WASM linear memory, model bytes and canvas buffers live inside the renderer process and cannot be isolated with standard browser APIs.",
+      "Working set and private bytes include garbage-collection slack; forced GC is best effort when the browser exposes window.gc().",
+      "A browser restart or multi-hour leak test was not done; repeated rounds show short-run growth only.",
+      "Only one harmless synthetic 640x480 picture is used for repeated inference."
+    ]
+  },
+  "interpretation": {
+    "previous_947_8_mb_explanation": "The earlier 947.8 MB figure was the sum of per-process PeakWorkingSetSize for the whole Edge process tree at the end of a benchmark run. It included browser, GPU, network, renderer and extension overhead. It was not the model footprint. This profile reports total process-tree memory and incremental memory separately.",
+    "not_a_model_footprint_claim": true
+  },
+  "edge_only_summary": {
+    "working_set_mb": {
+      "runs": 3,
+      "min": 760.7,
+      "median": 788.2,
+      "p95": 793.0,
+      "max": 793.0,
+      "mean": 780.6
+    },
+    "private_mb": {
+      "runs": 3,
+      "min": 399.7,
+      "median": 408.5,
+      "p95": 412.1,
+      "max": 412.1,
+      "mean": 406.8
+    },
+    "peak_total_mb": {
+      "runs": 3,
+      "min": 776.6,
+      "median": 806.6,
+      "p95": 807.9,
+      "max": 807.9,
+      "mean": 797.0
+    },
+    "processes": {
+      "runs": 3,
+      "min": 15.0,
+      "median": 16.0,
+      "p95": 16.0,
+      "max": 16.0,
+      "mean": 15.7
+    }
+  },
+  "stage_summary": {
+    "page_no_model": {
+      "working_set_mb": {
+        "runs": 3,
+        "min": 805.7,
+        "median": 805.9,
+        "p95": 810.1,
+        "max": 810.1,
+        "mean": 807.2
+      },
+      "private_mb": {
+        "runs": 3,
+        "min": 436.4,
+        "median": 441.1,
+        "p95": 447.2,
+        "max": 447.2,
+        "mean": 441.6
+      },
+      "peak_total_mb": {
+        "runs": 3,
+        "min": 818.7,
+        "median": 819.8,
+        "p95": 820.5,
+        "max": 820.5,
+        "mean": 819.7
+      },
+      "processes": {
+        "runs": 3,
+        "min": 15.0,
+        "median": 15.0,
+        "p95": 15.0,
+        "max": 15.0,
+        "mean": 15.0
+      },
+      "js_heap_used_mb": {
+        "runs": 3,
+        "min": 0.6,
+        "median": 0.6,
+        "p95": 0.6,
+        "max": 0.6,
+        "mean": 0.6
+      },
+      "js_heap_total_mb": {
+        "runs": 3,
+        "min": 1.8,
+        "median": 1.8,
+        "p95": 2.0,
+        "max": 2.0,
+        "mean": 1.8
+      }
+    },
+    "model_loaded": {
+      "working_set_mb": {
+        "runs": 3,
+        "min": 913.6,
+        "median": 916.2,
+        "p95": 919.8,
+        "max": 919.8,
+        "mean": 916.5
+      },
+      "private_mb": {
+        "runs": 3,
+        "min": 548.9,
+        "median": 551.8,
+        "p95": 552.9,
+        "max": 552.9,
+        "mean": 551.2
+      },
+      "peak_total_mb": {
+        "runs": 3,
+        "min": 979.3,
+        "median": 980.5,
+        "p95": 980.7,
+        "max": 980.7,
+        "mean": 980.2
+      },
+      "processes": {
+        "runs": 3,
+        "min": 15.0,
+        "median": 15.0,
+        "p95": 15.0,
+        "max": 15.0,
+        "mean": 15.0
+      },
+      "js_heap_used_mb": {
+        "runs": 3,
+        "min": 2.4,
+        "median": 2.4,
+        "p95": 2.4,
+        "max": 2.4,
+        "mean": 2.4
+      },
+      "js_heap_total_mb": {
+        "runs": 3,
+        "min": 5.4,
+        "median": 5.4,
+        "p95": 5.7,
+        "max": 5.7,
+        "mean": 5.5
+      }
+    },
+    "after_first_inference": {
+      "working_set_mb": {
+        "runs": 3,
+        "min": 932.4,
+        "median": 972.2,
+        "p95": 978.4,
+        "max": 978.4,
+        "mean": 961.0
+      },
+      "private_mb": {
+        "runs": 3,
+        "min": 564.9,
+        "median": 579.0,
+        "p95": 580.0,
+        "max": 580.0,
+        "mean": 574.6
+      },
+      "peak_total_mb": {
+        "runs": 3,
+        "min": 980.7,
+        "median": 1005.1,
+        "p95": 1020.6,
+        "max": 1020.6,
+        "mean": 1002.1
+      },
+      "processes": {
+        "runs": 3,
+        "min": 15.0,
+        "median": 16.0,
+        "p95": 17.0,
+        "max": 17.0,
+        "mean": 16.0
+      },
+      "js_heap_used_mb": {
+        "runs": 3,
+        "min": 2.8,
+        "median": 2.8,
+        "p95": 2.8,
+        "max": 2.8,
+        "mean": 2.8
+      },
+      "js_heap_total_mb": {
+        "runs": 3,
+        "min": 5.7,
+        "median": 5.7,
+        "p95": 5.9,
+        "max": 5.9,
+        "mean": 5.7
+      }
+    },
+    "after_repeated_inference": {
+      "working_set_mb": {
+        "runs": 3,
+        "min": 730.5,
+        "median": 762.4,
+        "p95": 770.3,
+        "max": 770.3,
+        "mean": 754.4
+      },
+      "private_mb": {
+        "runs": 3,
+        "min": 426.1,
+        "median": 427.5,
+        "p95": 438.9,
+        "max": 438.9,
+        "mean": 430.8
+      },
+      "peak_total_mb": {
+        "runs": 3,
+        "min": 793.5,
+        "median": 815.4,
+        "p95": 819.9,
+        "max": 819.9,
+        "mean": 809.6
+      },
+      "processes": {
+        "runs": 3,
+        "min": 11.0,
+        "median": 12.0,
+        "p95": 12.0,
+        "max": 12.0,
+        "mean": 11.7
+      },
+      "js_heap_used_mb": {
+        "runs": 3,
+        "min": 2.7,
+        "median": 2.7,
+        "p95": 2.8,
+        "max": 2.8,
+        "mean": 2.7
+      },
+      "js_heap_total_mb": {
+        "runs": 3,
+        "min": 3.6,
+        "median": 3.9,
+        "p95": 3.9,
+        "max": 3.9,
+        "mean": 3.8
+      }
+    },
+    "after_dispose_before_gc": {
+      "working_set_mb": {
+        "runs": 3,
+        "min": 732.5,
+        "median": 762.8,
+        "p95": 770.4,
+        "max": 770.4,
+        "mean": 755.2
+      },
+      "private_mb": {
+        "runs": 3,
+        "min": 426.6,
+        "median": 427.8,
+        "p95": 439.0,
+        "max": 439.0,
+        "mean": 431.1
+      },
+      "peak_total_mb": {
+        "runs": 3,
+        "min": 793.5,
+        "median": 815.4,
+        "p95": 819.9,
+        "max": 819.9,
+        "mean": 809.6
+      },
+      "processes": {
+        "runs": 3,
+        "min": 11.0,
+        "median": 12.0,
+        "p95": 12.0,
+        "max": 12.0,
+        "mean": 11.7
+      },
+      "js_heap_used_mb": {
+        "runs": 3,
+        "min": 2.7,
+        "median": 2.8,
+        "p95": 2.8,
+        "max": 2.8,
+        "mean": 2.8
+      },
+      "js_heap_total_mb": {
+        "runs": 3,
+        "min": 3.6,
+        "median": 3.9,
+        "p95": 3.9,
+        "max": 3.9,
+        "mean": 3.8
+      }
+    },
+    "after_dispose_after_gc": {
+      "working_set_mb": {
+        "runs": 3,
+        "min": 733.1,
+        "median": 755.6,
+        "p95": 757.3,
+        "max": 757.3,
+        "mean": 748.7
+      },
+      "private_mb": {
+        "runs": 3,
+        "min": 419.4,
+        "median": 420.1,
+        "p95": 424.6,
+        "max": 424.6,
+        "mean": 421.4
+      },
+      "peak_total_mb": {
+        "runs": 3,
+        "min": 800.4,
+        "median": 815.4,
+        "p95": 819.9,
+        "max": 819.9,
+        "mean": 811.9
+      },
+      "processes": {
+        "runs": 3,
+        "min": 12.0,
+        "median": 12.0,
+        "p95": 12.0,
+        "max": 12.0,
+        "mean": 12.0
+      },
+      "js_heap_used_mb": {
+        "runs": 3,
+        "min": 2.6,
+        "median": 2.6,
+        "p95": 2.6,
+        "max": 2.6,
+        "mean": 2.6
+      },
+      "js_heap_total_mb": {
+        "runs": 3,
+        "min": 3.4,
+        "median": 3.6,
+        "p95": 3.6,
+        "max": 3.6,
+        "mean": 3.6
+      }
+    },
+    "after_page_close": {
+      "working_set_mb": {
+        "runs": 3,
+        "min": 760.3,
+        "median": 760.6,
+        "p95": 763.5,
+        "max": 763.5,
+        "mean": 761.5
+      },
+      "private_mb": {
+        "runs": 3,
+        "min": 453.6,
+        "median": 454.5,
+        "p95": 457.0,
+        "max": 457.0,
+        "mean": 455.0
+      },
+      "peak_total_mb": {
+        "runs": 3,
+        "min": 815.4,
+        "median": 818.4,
+        "p95": 819.9,
+        "max": 819.9,
+        "mean": 817.9
+      },
+      "processes": {
+        "runs": 3,
+        "min": 12.0,
+        "median": 12.0,
+        "p95": 12.0,
+        "max": 12.0,
+        "mean": 12.0
+      },
+      "js_heap_used_mb": null,
+      "js_heap_total_mb": null
+    }
+  },
+  "delta_summary": {
+    "extension_page_vs_edge_only_ws_mb": {
+      "runs": 3,
+      "min": 12.7,
+      "median": 21.9,
+      "p95": 45.2,
+      "max": 45.2,
+      "mean": 26.6
+    },
+    "extension_page_vs_edge_only_private_mb": {
+      "runs": 3,
+      "min": 24.3,
+      "median": 38.7,
+      "p95": 41.4,
+      "max": 41.4,
+      "mean": 34.8
+    },
+    "model_load_ws_delta_mb": {
+      "runs": 3,
+      "min": 103.5,
+      "median": 110.3,
+      "p95": 114.1,
+      "max": 114.1,
+      "mean": 109.3
+    },
+    "model_load_private_delta_mb": {
+      "runs": 3,
+      "min": 101.7,
+      "median": 110.7,
+      "p95": 116.5,
+      "max": 116.5,
+      "mean": 109.6
+    },
+    "model_load_heap_delta_mb": {
+      "runs": 3,
+      "min": 1.8,
+      "median": 1.8,
+      "p95": 1.8,
+      "max": 1.8,
+      "mean": 1.8
+    },
+    "first_inference_ws_delta_mb": {
+      "runs": 3,
+      "min": 126.5,
+      "median": 166.5,
+      "p95": 168.3,
+      "max": 168.3,
+      "mean": 153.8
+    },
+    "repeated_inference_ws_delta_mb": {
+      "runs": 3,
+      "min": -75.4,
+      "median": -43.3,
+      "p95": -39.8,
+      "max": -39.8,
+      "mean": -52.8
+    },
+    "repeated_inference_private_delta_mb": {
+      "runs": 3,
+      "min": -15.0,
+      "median": -8.9,
+      "p95": -8.3,
+      "max": -8.3,
+      "mean": -10.7
+    },
+    "repeated_inference_heap_delta_mb": {
+      "runs": 3,
+      "min": 2.1,
+      "median": 2.1,
+      "p95": 2.2,
+      "max": 2.2,
+      "mean": 2.1
+    },
+    "first_to_last_round_ws_delta_mb": {
+      "runs": 3,
+      "min": -197.7,
+      "median": -194.2,
+      "p95": -192.9,
+      "max": -192.9,
+      "mean": -194.9
+    },
+    "first_to_last_round_private_delta_mb": {
+      "runs": 3,
+      "min": -132.3,
+      "median": -127.4,
+      "p95": -125.7,
+      "max": -125.7,
+      "mean": -128.5
+    },
+    "first_to_last_round_heap_delta_mb": {
+      "runs": 3,
+      "min": 0.1,
+      "median": 0.2,
+      "p95": 0.2,
+      "max": 0.2,
+      "mean": 0.2
+    },
+    "dispose_after_gc_ws_delta_mb": {
+      "runs": 3,
+      "min": -183.1,
+      "median": -164.2,
+      "p95": -156.3,
+      "max": -156.3,
+      "mean": -167.9
+    },
+    "dispose_after_gc_private_delta_mb": {
+      "runs": 3,
+      "min": -132.8,
+      "median": -132.4,
+      "p95": -124.3,
+      "max": -124.3,
+      "mean": -129.8
+    },
+    "page_close_ws_delta_mb": {
+      "runs": 3,
+      "min": -49.8,
+      "median": -45.1,
+      "p95": -42.4,
+      "max": -42.4,
+      "mean": -45.8
+    },
+    "page_close_private_delta_mb": {
+      "runs": 3,
+      "min": 7.3,
+      "median": 15.9,
+      "p95": 17.2,
+      "max": 17.2,
+      "mean": 13.5
+    }
+  },
+  "round_memory_curve": [
+    {
+      "round": 1,
+      "scans_cumulative": 40,
+      "working_set_mb": 960.1,
+      "private_mb": 559.8,
+      "js_heap_used_mb": 2.56,
+      "working_set_runs": 3
+    },
+    {
+      "round": 2,
+      "scans_cumulative": 80,
+      "working_set_mb": 959.6,
+      "private_mb": 517.7,
+      "js_heap_used_mb": 2.73,
+      "working_set_runs": 3
+    },
+    {
+      "round": 3,
+      "scans_cumulative": 120,
+      "working_set_mb": 953.4,
+      "private_mb": 510.6,
+      "js_heap_used_mb": 2.63,
+      "working_set_runs": 3
+    },
+    {
+      "round": 4,
+      "scans_cumulative": 160,
+      "working_set_mb": 764.2,
+      "private_mb": 432.6,
+      "js_heap_used_mb": 2.7,
+      "working_set_runs": 3
+    },
+    {
+      "round": 5,
+      "scans_cumulative": 200,
+      "working_set_mb": 762.4,
+      "private_mb": 427.5,
+      "js_heap_used_mb": 2.73,
+      "working_set_runs": 3
+    }
+  ],
+  "runs": [
+    {
+      "ok": true,
+      "first_inference": {
+        "total_ms": 88,
+        "inference_ms": 83.8,
+        "top_label": "SFW",
+        "probability_sum": 1
+      },
+      "load": {
+        "ok": true,
+        "model_id": "owen-xs",
+        "loaded_now": true,
+        "load_ms": 365.1,
+        "fetch_ms": 28.6,
+        "session_create_ms": 336.5,
+        "total_ms": 365.1,
+        "input_names": [
+          "image"
+        ],
+        "output_names": [
+          "probabilities"
+        ]
+      },
+      "page_memory_hint": {
+        "heap_used": 726100,
+        "heap_total": 1929680,
+        "has_gc": true
+      },
+      "stages": {
+        "page_no_model": {
+          "working_set_mb": 810.1,
+          "private_mb": 447.2,
+          "peak_total_mb": 819.8,
+          "processes": 15,
+          "js_heap_used_mb": 0.59,
+          "js_heap_total_mb": 1.75
+        },
+        "model_loaded": {
+          "working_set_mb": 913.6,
+          "private_mb": 548.9,
+          "peak_total_mb": 979.3,
+          "processes": 15,
+          "js_heap_used_mb": 2.43,
+          "js_heap_total_mb": 5.4
+        },
+        "after_first_inference": {
+          "working_set_mb": 978.4,
+          "private_mb": 580.0,
+          "peak_total_mb": 1020.6,
+          "processes": 17,
+          "js_heap_used_mb": 2.77,
+          "js_heap_total_mb": 5.65
+        },
+        "after_repeated_inference": {
+          "working_set_mb": 770.3,
+          "private_mb": 438.9,
+          "peak_total_mb": 815.4,
+          "processes": 12,
+          "js_heap_used_mb": 2.8,
+          "js_heap_total_mb": 3.65
+        },
+        "after_dispose_before_gc": {
+          "working_set_mb": 770.4,
+          "private_mb": 439.0,
+          "peak_total_mb": 815.4,
+          "processes": 12,
+          "js_heap_used_mb": 2.81,
+          "js_heap_total_mb": 3.65
+        },
+        "after_dispose_after_gc": {
+          "working_set_mb": 757.3,
+          "private_mb": 424.6,
+          "peak_total_mb": 815.4,
+          "processes": 12,
+          "js_heap_used_mb": 2.59,
+          "js_heap_total_mb": 3.4
+        },
+        "after_page_close": {
+          "working_set_mb": 760.3,
+          "private_mb": 454.5,
+          "peak_total_mb": 815.4,
+          "processes": 12,
+          "js_heap_used_mb": null,
+          "js_heap_total_mb": null
+        }
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "completed": 40,
+          "errors": 0,
+          "warm_median_ms": 68.7,
+          "warm_max_ms": 108.1,
+          "unique_signatures": 1,
+          "state": {
+            "working_set_mb": 963.2,
+            "private_mb": 566.3,
+            "peak_total_mb": 1010.7,
+            "processes": 16,
+            "js_heap_used_mb": 2.56,
+            "js_heap_total_mb": 4.4
+          }
+        },
+        {
+          "round": 2,
+          "completed": 40,
+          "errors": 0,
+          "warm_median_ms": 98.0,
+          "warm_max_ms": 114.8,
+          "unique_signatures": 1,
+          "state": {
+            "working_set_mb": 966.8,
+            "private_mb": 532.6,
+            "peak_total_mb": 1010.7,
+            "processes": 16,
+            "js_heap_used_mb": 2.7,
+            "js_heap_total_mb": 3.4
+          }
+        },
+        {
+          "round": 3,
+          "completed": 40,
+          "errors": 0,
+          "warm_median_ms": 98.8,
+          "warm_max_ms": 108.8,
+          "unique_signatures": 1,
+          "state": {
+            "working_set_mb": 953.4,
+            "private_mb": 510.6,
+            "peak_total_mb": 1011.0,
+            "processes": 16,
+            "js_heap_used_mb": 2.59,
+            "js_heap_total_mb": 3.4
+          }
+        },
+        {
+          "round": 4,
+          "completed": 40,
+          "errors": 0,
+          "warm_median_ms": 100.8,
+          "warm_max_ms": 113.3,
+          "unique_signatures": 1,
+          "state": {
+            "working_set_mb": 764.2,
+            "private_mb": 432.9,
+            "peak_total_mb": 815.1,
+            "processes": 12,
+            "js_heap_used_mb": 2.7,
+            "js_heap_total_mb": 3.65
+          }
+        },
+        {
+          "round": 5,
+          "completed": 40,
+          "errors": 0,
+          "warm_median_ms": 94.2,
+          "warm_max_ms": 118.9,
+          "unique_signatures": 1,
+          "state": {
+            "working_set_mb": 770.3,
+            "private_mb": 438.9,
+            "peak_total_mb": 815.4,
+            "processes": 12,
+            "js_heap_used_mb": 2.8,
+            "js_heap_total_mb": 3.65
+          }
+        }
+      ],
+      "errors": 0,
+      "dispose": {
+        "model_id": "owen-xs",
+        "release_supported": true,
+        "released": true,
+        "error": null,
+        "session_cleared": true
+      },
+      "gc_called": true,
+      "deltas": {
+        "extension_page_vs_edge_only_ws_mb": 21.9,
+        "extension_page_vs_edge_only_private_mb": 38.7,
+        "model_load_ws_delta_mb": 103.5,
+        "model_load_private_delta_mb": 101.7,
+        "model_load_heap_delta_mb": 1.8,
+        "first_inference_ws_delta_mb": 168.3,
+        "repeated_inference_ws_delta_mb": -39.8,
+        "repeated_inference_private_delta_mb": -8.3,
+        "repeated_inference_heap_delta_mb": 2.2,
+        "first_to_last_round_ws_delta_mb": -192.9,
+        "first_to_last_round_private_delta_mb": -127.4,
+        "first_to_last_round_heap_delta_mb": 0.2,
+        "dispose_after_gc_ws_delta_mb": -156.3,
+        "dispose_after_gc_private_delta_mb": -124.3,
+        "page_close_ws_delta_mb": -49.8,
+        "page_close_private_delta_mb": 7.3
+      },
+      "output_errors": 0,
+      "run": 1
+    },
+    {
+      "ok": true,
+      "first_inference": {
+        "total_ms": 128,
+        "inference_ms": 121.5,
+        "top_label": "SFW",
+        "probability_sum": 1
+      },
+      "load": {
+        "ok": true,
+        "model_id": "owen-xs",
+        "loaded_now": true,
+        "load_ms": 428.9,
+        "fetch_ms": 21.9,
+        "session_create_ms": 406.9,
+        "total_ms": 429,
+        "input_names": [
+          "image"
+        ],
+        "output_names": [
+          "probabilities"
+        ]
+      },
+      "page_memory_hint": {
+        "heap_used": 726100,
+        "heap_total": 1929680,
+        "has_gc": true
+      },
+      "stages": {
+        "page_no_model": {
+          "working_set_mb": 805.9,
+          "private_mb": 441.1,
+          "peak_total_mb": 818.7,
+          "processes": 15,
+          "js_heap_used_mb": 0.59,
+          "js_heap_total_mb": 1.75
+        },
+        "model_loaded": {
+          "working_set_mb": 916.2,
+          "private_mb": 551.8,
+          "peak_total_mb": 980.7,
+          "processes": 15,
+          "js_heap_used_mb": 2.43,
+          "js_heap_total_mb": 5.65
+        },
+        "after_first_inference": {
+          "working_set_mb": 932.4,
+          "private_mb": 564.9,
+          "peak_total_mb": 980.7,
+          "processes": 15,
+          "js_heap_used_mb": 2.77,
+          "js_heap_total_mb": 5.9
+        },
+        "after_repeated_inference": {
+          "working_set_mb": 730.5,
+          "private_mb": 426.1,
+          "peak_total_mb": 793.5,
+          "processes": 11,
+          "js_heap_used_mb": 2.73,
+          "js_heap_total_mb": 3.9
+        },
+        "after_dispose_before_gc": {
+          "working_set_mb": 732.5,
+          "private_mb": 426.6,
+          "peak_total_mb": 793.5,
+          "processes": 11,
+          "js_heap_used_mb": 2.75,
+          "js_heap_total_mb": 3.9
+        },
+        "after_dispose_after_gc": {
+          "working_set_mb": 733.1,
+          "private_mb": 419.4,
+          "peak_total_mb": 800.4,
+          "processes": 12,
+          "js_heap_used_mb": 2.59,
+          "js_heap_total_mb": 3.65
+        },
+        "after_page_close": {
+          "working_set_mb": 763.5,
+          "private_mb": 457.0,
+          "peak_total_mb": 818.4,
+          "processes": 12,
+          "js_heap_used_mb": null,
+          "js_heap_total_mb": null
+        }
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "completed": 40,
+          "errors": 0,
+          "warm_median_ms": 103.8,
+          "warm_max_ms": 123.0,
+          "unique_signatures": 1,
+          "state": {
+            "working_set_mb": 924.7,
+            "private_mb": 551.8,
+            "peak_total_mb": 985.6,
+            "processes": 15,
+            "js_heap_used_mb": 2.56,
+            "js_heap_total_mb": 4.4
+          }
+        },
+        {
+          "round": 2,
+          "completed": 40,
+          "errors": 0,
+          "warm_median_ms": 100.8,
+          "warm_max_ms": 191.9,
+          "unique_signatures": 1,
+          "state": {
+            "working_set_mb": 924.2,
+            "private_mb": 514.9,
+            "peak_total_mb": 985.9,
+            "processes": 15,
+            "js_heap_used_mb": 2.73,
+            "js_heap_total_mb": 4.65
+          }
+        },
+        {
+          "round": 3,
+          "completed": 40,
+          "errors": 0,
+          "warm_median_ms": 108.0,
+          "warm_max_ms": 156.5,
+          "unique_signatures": 1,
+          "state": {
+            "working_set_mb": 920.0,
+            "private_mb": 505.8,
+            "peak_total_mb": 986.0,
+            "processes": 15,
+            "js_heap_used_mb": 2.64,
+            "js_heap_total_mb": 3.9
+          }
+        },
+        {
+          "round": 4,
+          "completed": 40,
+          "errors": 0,
+          "warm_median_ms": 124.5,
+          "warm_max_ms": 139.3,
+          "unique_signatures": 1,
+          "state": {
+            "working_set_mb": 721.4,
+            "private_mb": 416.7,
+            "peak_total_mb": 793.5,
+            "processes": 11,
+            "js_heap_used_mb": 2.59,
+            "js_heap_total_mb": 3.65
+          }
+        },
+        {
+          "round": 5,
+          "completed": 40,
+          "errors": 0,
+          "warm_median_ms": 125.2,
+          "warm_max_ms": 142.0,
+          "unique_signatures": 1,
+          "state": {
+            "working_set_mb": 730.5,
+            "private_mb": 426.1,
+            "peak_total_mb": 793.5,
+            "processes": 11,
+            "js_heap_used_mb": 2.73,
+            "js_heap_total_mb": 3.9
+          }
+        }
+      ],
+      "errors": 0,
+      "dispose": {
+        "model_id": "owen-xs",
+        "release_supported": true,
+        "released": true,
+        "error": null,
+        "session_cleared": true
+      },
+      "gc_called": true,
+      "deltas": {
+        "extension_page_vs_edge_only_ws_mb": 45.2,
+        "extension_page_vs_edge_only_private_mb": 41.4,
+        "model_load_ws_delta_mb": 110.3,
+        "model_load_private_delta_mb": 110.7,
+        "model_load_heap_delta_mb": 1.8,
+        "first_inference_ws_delta_mb": 126.5,
+        "repeated_inference_ws_delta_mb": -75.4,
+        "repeated_inference_private_delta_mb": -15.0,
+        "repeated_inference_heap_delta_mb": 2.1,
+        "first_to_last_round_ws_delta_mb": -194.2,
+        "first_to_last_round_private_delta_mb": -125.7,
+        "first_to_last_round_heap_delta_mb": 0.2,
+        "dispose_after_gc_ws_delta_mb": -183.1,
+        "dispose_after_gc_private_delta_mb": -132.4,
+        "page_close_ws_delta_mb": -42.4,
+        "page_close_private_delta_mb": 15.9
+      },
+      "output_errors": 0,
+      "run": 2
+    },
+    {
+      "ok": true,
+      "first_inference": {
+        "total_ms": 141.8,
+        "inference_ms": 135.6,
+        "top_label": "SFW",
+        "probability_sum": 1
+      },
+      "load": {
+        "ok": true,
+        "model_id": "owen-xs",
+        "loaded_now": true,
+        "load_ms": 468.8,
+        "fetch_ms": 41.2,
+        "session_create_ms": 427.5,
+        "total_ms": 468.9,
+        "input_names": [
+          "image"
+        ],
+        "output_names": [
+          "probabilities"
+        ]
+      },
+      "page_memory_hint": {
+        "heap_used": 726100,
+        "heap_total": 2191824,
+        "has_gc": true
+      },
+      "stages": {
+        "page_no_model": {
+          "working_set_mb": 805.7,
+          "private_mb": 436.4,
+          "peak_total_mb": 820.5,
+          "processes": 15,
+          "js_heap_used_mb": 0.59,
+          "js_heap_total_mb": 2.0
+        },
+        "model_loaded": {
+          "working_set_mb": 919.8,
+          "private_mb": 552.9,
+          "peak_total_mb": 980.5,
+          "processes": 15,
+          "js_heap_used_mb": 2.43,
+          "js_heap_total_mb": 5.4
+        },
+        "after_first_inference": {
+          "working_set_mb": 972.2,
+          "private_mb": 579.0,
+          "peak_total_mb": 1005.1,
+          "processes": 16,
+          "js_heap_used_mb": 2.77,
+          "js_heap_total_mb": 5.65
+        },
+        "after_repeated_inference": {
+          "working_set_mb": 762.4,
+          "private_mb": 427.5,
+          "peak_total_mb": 819.9,
+          "processes": 12,
+          "js_heap_used_mb": 2.69,
+          "js_heap_total_mb": 3.9
+        },
+        "after_dispose_before_gc": {
+          "working_set_mb": 762.8,
+          "private_mb": 427.8,
+          "peak_total_mb": 819.9,
+          "processes": 12,
+          "js_heap_used_mb": 2.7,
+          "js_heap_total_mb": 3.9
+        },
+        "after_dispose_after_gc": {
+          "working_set_mb": 755.6,
+          "private_mb": 420.1,
+          "peak_total_mb": 819.9,
+          "processes": 12,
+          "js_heap_used_mb": 2.59,
+          "js_heap_total_mb": 3.65
+        },
+        "after_page_close": {
+          "working_set_mb": 760.6,
+          "private_mb": 453.6,
+          "peak_total_mb": 819.9,
+          "processes": 12,
+          "js_heap_used_mb": null,
+          "js_heap_total_mb": null
+        }
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "completed": 40,
+          "errors": 0,
+          "warm_median_ms": 106.0,
+          "warm_max_ms": 113.7,
+          "unique_signatures": 1,
+          "state": {
+            "working_set_mb": 960.1,
+            "private_mb": 559.8,
+            "peak_total_mb": 1012.8,
+            "processes": 16,
+            "js_heap_used_mb": 2.56,
+            "js_heap_total_mb": 4.15
+          }
+        },
+        {
+          "round": 2,
+          "completed": 40,
+          "errors": 0,
+          "warm_median_ms": 94.0,
+          "warm_max_ms": 137.4,
+          "unique_signatures": 1,
+          "state": {
+            "working_set_mb": 959.6,
+            "private_mb": 517.7,
+            "peak_total_mb": 1013.0,
+            "processes": 16,
+            "js_heap_used_mb": 2.73,
+            "js_heap_total_mb": 4.4
+          }
+        },
+        {
+          "round": 3,
+          "completed": 40,
+          "errors": 0,
+          "warm_median_ms": 108.3,
+          "warm_max_ms": 140.3,
+          "unique_signatures": 1,
+          "state": {
+            "working_set_mb": 955.6,
+            "private_mb": 511.8,
+            "peak_total_mb": 1013.0,
+            "processes": 16,
+            "js_heap_used_mb": 2.63,
+            "js_heap_total_mb": 3.9
+          }
+        },
+        {
+          "round": 4,
+          "completed": 40,
+          "errors": 0,
+          "warm_median_ms": 110.2,
+          "warm_max_ms": 140.4,
+          "unique_signatures": 1,
+          "state": {
+            "working_set_mb": 766.8,
+            "private_mb": 432.6,
+            "peak_total_mb": 819.4,
+            "processes": 12,
+            "js_heap_used_mb": 2.76,
+            "js_heap_total_mb": 3.9
+          }
+        },
+        {
+          "round": 5,
+          "completed": 40,
+          "errors": 0,
+          "warm_median_ms": 122.3,
+          "warm_max_ms": 145.0,
+          "unique_signatures": 1,
+          "state": {
+            "working_set_mb": 762.4,
+            "private_mb": 427.5,
+            "peak_total_mb": 819.9,
+            "processes": 12,
+            "js_heap_used_mb": 2.69,
+            "js_heap_total_mb": 3.9
+          }
+        }
+      ],
+      "errors": 0,
+      "dispose": {
+        "model_id": "owen-xs",
+        "release_supported": true,
+        "released": true,
+        "error": null,
+        "session_cleared": true
+      },
+      "gc_called": true,
+      "deltas": {
+        "extension_page_vs_edge_only_ws_mb": 12.7,
+        "extension_page_vs_edge_only_private_mb": 24.3,
+        "model_load_ws_delta_mb": 114.1,
+        "model_load_private_delta_mb": 116.5,
+        "model_load_heap_delta_mb": 1.8,
+        "first_inference_ws_delta_mb": 166.5,
+        "repeated_inference_ws_delta_mb": -43.3,
+        "repeated_inference_private_delta_mb": -8.9,
+        "repeated_inference_heap_delta_mb": 2.1,
+        "first_to_last_round_ws_delta_mb": -197.7,
+        "first_to_last_round_private_delta_mb": -132.3,
+        "first_to_last_round_heap_delta_mb": 0.1,
+        "dispose_after_gc_ws_delta_mb": -164.2,
+        "dispose_after_gc_private_delta_mb": -132.8,
+        "page_close_ws_delta_mb": -45.1,
+        "page_close_private_delta_mb": 17.2
+      },
+      "output_errors": 0,
+      "run": 3
+    }
+  ],
+  "edge_only_runs": [
+    {
+      "ok": true,
+      "process_tree": {
+        "status": "MEASURED",
+        "processes": 16,
+        "working_set_mb": 788.2,
+        "private_mb": 408.5,
+        "peak_working_set_total_mb": 806.6,
+        "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+      }
+    },
+    {
+      "ok": true,
+      "process_tree": {
+        "status": "MEASURED",
+        "processes": 15,
+        "working_set_mb": 760.7,
+        "private_mb": 399.7,
+        "peak_working_set_total_mb": 776.6,
+        "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+      }
+    },
+    {
+      "ok": true,
+      "process_tree": {
+        "status": "MEASURED",
+        "processes": 16,
+        "working_set_mb": 793.0,
+        "private_mb": 412.1,
+        "peak_working_set_total_mb": 807.9,
+        "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+      }
+    }
+  ],
+  "note": "Research only. NOT PRODUCTION. Harmless synthetic picture only. Precision, recall, TP, FN and FNR are NOT MEASURED."
+}

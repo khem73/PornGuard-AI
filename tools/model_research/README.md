@@ -21,6 +21,15 @@ Status words: **VERIFIED**, **PARTIALLY VERIFIED**, **FAILED**, **NOT TESTED**,
 | `tests.py` | Automated checks for metadata, input/output validation, invalid values, loading errors, deterministic helpers, no-network behaviour, report redaction and isolation. |
 | `metadata_report.json` | Aggregate ONNX metadata report for baseline and both candidates (no local paths). |
 | `edge_feasibility_report.json` | Aggregate Edge results (latency, memory, CPU, stability, benign fixture counts). |
+| `owen_scoring.py` / `qual_harness/owen_scoring.js` | Research-only Owen XS model-specific adapter: output validation and normalised score conversion. No thresholds. |
+| `validate_owen_outputs.py` / `owen_output_validation_report.json` | Inspect the pinned Owen ONNX contract, graph operators and deterministic probes; aggregate report. |
+| `qual_harness/` | Isolated qualification probe (`PornGuard Owen Qualification Probe (NOT PRODUCTION)`, no permissions) with `owen_scoring.js`, `qual_probe.js`, `baseline_adapter.js`. |
+| `qual_common.py` | Shared temp-extension builder, Edge launch, probe control, process-tree memory/private/peak snapshots, CDP heap and stats. |
+| `owen_memory_profile.py` / `owen_memory_profile_report.json` | Stage-by-stage Edge memory profile, incremental deltas, repeated-inference growth and session release check. |
+| `owen_benchmark.py` / `owen_benchmark_report.json` | 5 alternating repetitions comparing frozen v0.14.1 and Owen XS with one script and protocol. |
+| `make_owen_fixtures.py`, `owen_stability.py` / `owen_stability_report.json` | 48 additional harmless synthetic fixtures, 168-fixture stability test (3 runs each) and 100-scan repeated inference. |
+| `owen_scoring_test.mjs` | Deterministic JavaScript checks for the Owen scoring adapter (run with Bun). |
+| `owen_tests.py` | Automated checks for the Owen adapter, malformed results, fixtures, aggregate reports, no-network rules, isolation and frozen release. |
 
 ## Data and licence rules
 
@@ -57,6 +66,14 @@ python tools/model_research/edge_feasibility.py --weights-dir "C:/Users/<you>/Ap
 
 # 4. Automated tests (no candidate weights needed).
 python tools/model_research/tests.py
+
+# 5. Owen XS qualification phase (research only; run Edge scripts one at a time).
+python tools/model_research/validate_owen_outputs.py --weights-dir "<temp-weights>"
+python tools/model_research/owen_memory_profile.py --weights-dir "<temp-weights>"
+python tools/model_research/owen_benchmark.py --weights-dir "<temp-weights>"
+python tools/model_research/owen_stability.py --weights-dir "<temp-weights>"
+bun tools/model_research/owen_scoring_test.mjs
+python tools/model_research/owen_tests.py
 ```
 
 Quick smoke test without fixtures:

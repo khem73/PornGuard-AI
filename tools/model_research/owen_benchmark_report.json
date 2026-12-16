@@ -1,0 +1,3037 @@
+{
+  "schema": "pornguard-owen-benchmark-report/1",
+  "date": "2026-12-16 20:19:54",
+  "browser": "Microsoft Edge 159.0.4402.55",
+  "os": "win32 Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "runtime": "ONNX Runtime Web from the frozen v0.14.1 package, WASM, one thread, no WebGPU, no proxy",
+  "status": "PASS",
+  "all_runs_ok": true,
+  "errors_total": 0,
+  "repetitions": 5,
+  "alternating_order": [
+    {
+      "repetition": 1,
+      "order": [
+        "v0.14.1",
+        "owen-xs"
+      ]
+    },
+    {
+      "repetition": 2,
+      "order": [
+        "owen-xs",
+        "v0.14.1"
+      ]
+    },
+    {
+      "repetition": 3,
+      "order": [
+        "v0.14.1",
+        "owen-xs"
+      ]
+    },
+    {
+      "repetition": 4,
+      "order": [
+        "owen-xs",
+        "v0.14.1"
+      ]
+    },
+    {
+      "repetition": 5,
+      "order": [
+        "v0.14.1",
+        "owen-xs"
+      ]
+    }
+  ],
+  "models": {
+    "v0.14.1": {
+      "source": "frozen dist/pornguard-ai-0.14.1.zip extracted to a temporary research folder",
+      "model_sha256": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f",
+      "model_bytes": 12150158,
+      "model_type": "object detector (frozen baseline)"
+    },
+    "owen-xs": {
+      "display_name": "OwenElliott/image-safety-classifier-xs",
+      "source_revision": "2b33625727f94d117e9896bec2521d8fa030caa2",
+      "artifact": "onnx/image-safety-classifier-xs.onnx",
+      "model_sha256": "8c28c49d9075f3ad15ebdc2961f02d5b3f99be944815b848b49c9f0e6f3fb689",
+      "model_bytes": 13137569,
+      "model_type": "image classifier (3 classes)",
+      "redistribution_status": "LICENSING REVIEW REQUIRED"
+    }
+  },
+  "method": {
+    "profile": "new temporary Edge profile and new Edge process for every model repetition, headless",
+    "browser_flags": "same flags as tools/browser_smoke.py; all DNS names mapped to 127.0.0.1; background networking disabled",
+    "measurement_script": "one qualification probe page and wrapper for both models; frozen v0.14.1 engine.js, policy.js and offscreen.js run from a temporary copy with only two extra exports for timing; parity against production classifyImage is checked",
+    "picture": "canvas-drawn 640x480 gradient and shapes (same generator and seed as tools/eval/perf_probe.js)",
+    "model_load": "local extension fetch + byte read + ONNX InferenceSession.create before any inference; measured separately from inference",
+    "first_inference": "first classification after the model is loaded: decode + preprocess + ONNX run + postprocess; total and ONNX run portion reported separately",
+    "warm_protocol": "5 warm-up classifications discarded, then 25 measured classifications; median, nearest-rank p95 and maximum reported per run",
+    "order": "models alternate order every repetition: baseline then Owen, then reversed, and so on",
+    "memory": "process-tree WorkingSetSize and PrivateUsage before load / after load / after warm; peak total is the sum of per-process PeakWorkingSetSize for live msedge processes; incremental model memory is the working set or private delta after session load relative to the probe page before load; all values include browser overhead",
+    "output_consistency": "within each run and across fresh runs; Owen XS probabilities to 8 decimals and top label; v0.14.1 verdict and explicit/suggestive scores",
+    "limitations": [
+      "Research probe, not the production offscreen message path; this is not a product speedup claim.",
+      "Memory values include Edge browser, renderer, GPU and extension overhead; only deltas approximate added model memory.",
+      "One harmless synthetic 640x480 picture; real photo/video behaviour is NOT TESTED.",
+      "One machine, one Edge build, one-thread WASM, no WebGPU.",
+      "Precision, recall, TP, FN and FNR are NOT MEASURED.",
+      "No approved classifier threshold exists; no threshold is chosen or compared here."
+    ]
+  },
+  "summary": {
+    "v0.14.1": {
+      "model_load_ms": {
+        "runs": 5,
+        "min": 355.5,
+        "median": 378.2,
+        "p95": 431.0,
+        "max": 431.0,
+        "mean": 383.86
+      },
+      "first_inference_total_ms": {
+        "runs": 5,
+        "min": 162.5,
+        "median": 181.7,
+        "p95": 192.8,
+        "max": 192.8,
+        "mean": 180.58
+      },
+      "first_inference_onnx_ms": {
+        "runs": 5,
+        "min": 149.4,
+        "median": 172.8,
+        "p95": 184.9,
+        "max": 184.9,
+        "mean": 171.08
+      },
+      "warm_median_total_ms": {
+        "runs": 5,
+        "min": 77.6,
+        "median": 120.6,
+        "p95": 122.0,
+        "max": 122.0,
+        "mean": 112.3
+      },
+      "warm_p95_total_ms": {
+        "runs": 5,
+        "min": 132.3,
+        "median": 144.8,
+        "p95": 163.7,
+        "max": 163.7,
+        "mean": 146.38
+      },
+      "warm_max_total_ms": {
+        "runs": 5,
+        "min": 136.3,
+        "median": 160.2,
+        "p95": 171.0,
+        "max": 171.0,
+        "mean": 153.78
+      },
+      "warm_median_inference_ms": {
+        "runs": 5,
+        "min": 72.8,
+        "median": 116.6,
+        "p95": 117.5,
+        "max": 117.5,
+        "mean": 108.16
+      },
+      "warm_p95_inference_ms": {
+        "runs": 5,
+        "min": 126.5,
+        "median": 141.0,
+        "p95": 159.4,
+        "max": 159.4,
+        "mean": 141.92
+      },
+      "warm_max_inference_ms": {
+        "runs": 5,
+        "min": 130.7,
+        "median": 157.4,
+        "p95": 166.6,
+        "max": 166.6,
+        "mean": 150.16
+      },
+      "peak_total_process_tree_mb": {
+        "runs": 5,
+        "min": 1058.1,
+        "median": 1063.1,
+        "p95": 1095.0,
+        "max": 1095.0,
+        "mean": 1071.26
+      },
+      "settled_working_set_mb": {
+        "runs": 5,
+        "min": 916.2,
+        "median": 929.0,
+        "p95": 964.5,
+        "max": 964.5,
+        "mean": 937.14
+      },
+      "incremental_model_ws_mb": {
+        "runs": 5,
+        "min": 99.3,
+        "median": 103.3,
+        "p95": 104.7,
+        "max": 104.7,
+        "mean": 102.16
+      },
+      "incremental_model_private_mb": {
+        "runs": 5,
+        "min": 103.5,
+        "median": 106.4,
+        "p95": 107.7,
+        "max": 107.7,
+        "mean": 106.1
+      },
+      "incremental_warm_ws_mb": {
+        "runs": 5,
+        "min": 104.6,
+        "median": 118.9,
+        "p95": 152.9,
+        "max": 152.9,
+        "mean": 127.76
+      },
+      "incremental_warm_private_mb": {
+        "runs": 5,
+        "min": 99.2,
+        "median": 111.2,
+        "p95": 124.7,
+        "max": 124.7,
+        "mean": 113.22
+      },
+      "js_heap_after_warm_mb": {
+        "runs": 5,
+        "min": 2.6,
+        "median": 2.61,
+        "p95": 2.63,
+        "max": 2.63,
+        "mean": 2.61
+      },
+      "errors_count": {
+        "runs": 5,
+        "min": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "mean": 0.0
+      }
+    },
+    "owen-xs": {
+      "model_load_ms": {
+        "runs": 5,
+        "min": 391.9,
+        "median": 395.5,
+        "p95": 411.0,
+        "max": 411.0,
+        "mean": 399.44
+      },
+      "first_inference_total_ms": {
+        "runs": 5,
+        "min": 124.7,
+        "median": 136.1,
+        "p95": 144.0,
+        "max": 144.0,
+        "mean": 135.98
+      },
+      "first_inference_onnx_ms": {
+        "runs": 5,
+        "min": 119.3,
+        "median": 128.9,
+        "p95": 138.8,
+        "max": 138.8,
+        "mean": 129.88
+      },
+      "warm_median_total_ms": {
+        "runs": 5,
+        "min": 85.1,
+        "median": 93.7,
+        "p95": 95.5,
+        "max": 95.5,
+        "mean": 91.7
+      },
+      "warm_p95_total_ms": {
+        "runs": 5,
+        "min": 101.2,
+        "median": 108.0,
+        "p95": 111.2,
+        "max": 111.2,
+        "mean": 107.88
+      },
+      "warm_max_total_ms": {
+        "runs": 5,
+        "min": 103.5,
+        "median": 108.9,
+        "p95": 112.6,
+        "max": 112.6,
+        "mean": 109.1
+      },
+      "warm_median_inference_ms": {
+        "runs": 5,
+        "min": 83.2,
+        "median": 91.1,
+        "p95": 93.4,
+        "max": 93.4,
+        "mean": 89.22
+      },
+      "warm_p95_inference_ms": {
+        "runs": 5,
+        "min": 98.4,
+        "median": 105.6,
+        "p95": 108.4,
+        "max": 108.4,
+        "mean": 105.04
+      },
+      "warm_max_inference_ms": {
+        "runs": 5,
+        "min": 100.6,
+        "median": 106.0,
+        "p95": 109.6,
+        "max": 109.6,
+        "mean": 106.14
+      },
+      "peak_total_process_tree_mb": {
+        "runs": 5,
+        "min": 980.7,
+        "median": 985.2,
+        "p95": 991.0,
+        "max": 991.0,
+        "mean": 986.5
+      },
+      "settled_working_set_mb": {
+        "runs": 5,
+        "min": 941.0,
+        "median": 943.6,
+        "p95": 952.9,
+        "max": 952.9,
+        "mean": 945.02
+      },
+      "incremental_model_ws_mb": {
+        "runs": 5,
+        "min": 107.2,
+        "median": 108.4,
+        "p95": 116.1,
+        "max": 116.1,
+        "mean": 110.56
+      },
+      "incremental_model_private_mb": {
+        "runs": 5,
+        "min": 106.5,
+        "median": 108.1,
+        "p95": 117.1,
+        "max": 117.1,
+        "mean": 109.72
+      },
+      "incremental_warm_ws_mb": {
+        "runs": 5,
+        "min": 128.7,
+        "median": 135.5,
+        "p95": 139.4,
+        "max": 139.4,
+        "mean": 134.44
+      },
+      "incremental_warm_private_mb": {
+        "runs": 5,
+        "min": 122.6,
+        "median": 128.9,
+        "p95": 136.1,
+        "max": 136.1,
+        "mean": 128.52
+      },
+      "js_heap_after_warm_mb": {
+        "runs": 5,
+        "min": 2.66,
+        "median": 2.68,
+        "p95": 2.68,
+        "max": 2.68,
+        "mean": 2.67
+      },
+      "errors_count": {
+        "runs": 5,
+        "min": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "mean": 0.0
+      }
+    }
+  },
+  "output_consistency": {
+    "v0.14.1": {
+      "within_run_identical": true,
+      "across_runs_identical": true,
+      "unique_first_signatures": 1,
+      "max_probability_difference_across_runs": null,
+      "max_score_difference_across_runs": 0.0,
+      "first_top_labels": null,
+      "first_verdicts": [
+        "safe"
+      ],
+      "definition": "same signature within each run (rounded probabilities to 8 decimals for Owen; verdict and scores for v0.14.1); across fresh runs same first signature and probability difference <= 1e-6 for Owen or identical verdict/scores for v0.14.1"
+    },
+    "owen-xs": {
+      "within_run_identical": true,
+      "across_runs_identical": true,
+      "unique_first_signatures": 1,
+      "max_probability_difference_across_runs": 0.0,
+      "max_score_difference_across_runs": null,
+      "first_top_labels": [
+        "SFW"
+      ],
+      "first_verdicts": null,
+      "definition": "same signature within each run (rounded probabilities to 8 decimals for Owen; verdict and scores for v0.14.1); across fresh runs same first signature and probability difference <= 1e-6 for Owen or identical verdict/scores for v0.14.1"
+    }
+  },
+  "comparison_information_only": {
+    "model_load_ms": {
+      "v0_14_1_median": 378.2,
+      "owen_xs_median": 395.5,
+      "owen_over_baseline_ratio": 1.046,
+      "information_only": true,
+      "note": "Research probe values. No production acceptance rule is approved."
+    },
+    "first_inference_total_ms": {
+      "v0_14_1_median": 181.7,
+      "owen_xs_median": 136.1,
+      "owen_over_baseline_ratio": 0.749,
+      "information_only": true,
+      "note": "Research probe values. No production acceptance rule is approved."
+    },
+    "first_inference_onnx_ms": {
+      "v0_14_1_median": 172.8,
+      "owen_xs_median": 128.9,
+      "owen_over_baseline_ratio": 0.746,
+      "information_only": true,
+      "note": "Research probe values. No production acceptance rule is approved."
+    },
+    "warm_median_total_ms": {
+      "v0_14_1_median": 120.6,
+      "owen_xs_median": 93.7,
+      "owen_over_baseline_ratio": 0.777,
+      "information_only": true,
+      "note": "Research probe values. No production acceptance rule is approved."
+    },
+    "warm_p95_total_ms": {
+      "v0_14_1_median": 144.8,
+      "owen_xs_median": 108.0,
+      "owen_over_baseline_ratio": 0.746,
+      "information_only": true,
+      "note": "Research probe values. No production acceptance rule is approved."
+    },
+    "warm_max_total_ms": {
+      "v0_14_1_median": 160.2,
+      "owen_xs_median": 108.9,
+      "owen_over_baseline_ratio": 0.68,
+      "information_only": true,
+      "note": "Research probe values. No production acceptance rule is approved."
+    },
+    "warm_median_inference_ms": {
+      "v0_14_1_median": 116.6,
+      "owen_xs_median": 91.1,
+      "owen_over_baseline_ratio": 0.781,
+      "information_only": true,
+      "note": "Research probe values. No production acceptance rule is approved."
+    },
+    "warm_p95_inference_ms": {
+      "v0_14_1_median": 141.0,
+      "owen_xs_median": 105.6,
+      "owen_over_baseline_ratio": 0.749,
+      "information_only": true,
+      "note": "Research probe values. No production acceptance rule is approved."
+    },
+    "warm_max_inference_ms": {
+      "v0_14_1_median": 157.4,
+      "owen_xs_median": 106.0,
+      "owen_over_baseline_ratio": 0.673,
+      "information_only": true,
+      "note": "Research probe values. No production acceptance rule is approved."
+    },
+    "peak_total_process_tree_mb": {
+      "v0_14_1_median": 1063.1,
+      "owen_xs_median": 985.2,
+      "owen_over_baseline_ratio": 0.927,
+      "information_only": true,
+      "note": "Research probe values. No production acceptance rule is approved."
+    },
+    "incremental_model_ws_mb": {
+      "v0_14_1_median": 103.3,
+      "owen_xs_median": 108.4,
+      "owen_over_baseline_ratio": 1.049,
+      "information_only": true,
+      "note": "Research probe values. No production acceptance rule is approved."
+    },
+    "incremental_model_private_mb": {
+      "v0_14_1_median": 106.4,
+      "owen_xs_median": 108.1,
+      "owen_over_baseline_ratio": 1.016,
+      "information_only": true,
+      "note": "Research probe values. No production acceptance rule is approved."
+    }
+  },
+  "runs": {
+    "v0.14.1": [
+      {
+        "model_id": "v0.14.1",
+        "ok": true,
+        "error": null,
+        "errors": {
+          "load": 0,
+          "first_inference": 0,
+          "warmup": 0,
+          "measured": 0,
+          "parity": 0
+        },
+        "errors_count": 0,
+        "load": {
+          "load_ms": 431,
+          "fetch_ms": null,
+          "session_create_ms": null,
+          "total_ms": 431,
+          "input_names": [
+            "images"
+          ],
+          "output_names": [
+            "output0"
+          ]
+        },
+        "first_inference": {
+          "total_ms": 192.8,
+          "inference_ms": 184.9,
+          "decode_ms": 2.3,
+          "preprocess_ms": 4.1,
+          "postprocess_ms": 1.2,
+          "output": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "label_count": 0
+          },
+          "signature": "{\"verdict\":\"safe\",\"explicit_score\":0,\"suggestive_score\":0,\"score\":0,\"label_count\":0}"
+        },
+        "warm": {
+          "warmup": 5,
+          "requested": 25,
+          "completed": 25,
+          "errors": 0,
+          "total_ms": [
+            127.6,
+            117.6,
+            128.3,
+            110.9,
+            127.7,
+            122.2,
+            126.3,
+            126.6,
+            108.4,
+            103.7,
+            129.4,
+            116.7,
+            109.3,
+            132.3,
+            118.2,
+            119.3,
+            121.5,
+            126.8,
+            119.7,
+            120.8,
+            123.7,
+            104.0,
+            136.3,
+            115.7,
+            94.5
+          ],
+          "inference_ms": [
+            123.4,
+            112.8,
+            124.9,
+            106.6,
+            124.2,
+            118.5,
+            122.5,
+            121.1,
+            104.4,
+            100.0,
+            123.2,
+            114.1,
+            105.8,
+            126.5,
+            114.4,
+            115.6,
+            116.9,
+            123.7,
+            115.1,
+            116.6,
+            119.6,
+            101.0,
+            130.7,
+            111.9,
+            91.6
+          ],
+          "unique_signatures": 1,
+          "first_signature": "{\"verdict\":\"safe\",\"explicit_score\":0,\"suggestive_score\":0,\"score\":0,\"label_count\":0}",
+          "last_signature": "{\"verdict\":\"safe\",\"explicit_score\":0,\"suggestive_score\":0,\"score\":0,\"label_count\":0}",
+          "first_output": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "label_count": 0
+          },
+          "last_output": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "label_count": 0
+          },
+          "median_total_ms": 120.8,
+          "p95_total_ms": 132.3,
+          "max_total_ms": 136.3,
+          "median_inference_ms": 116.6,
+          "p95_inference_ms": 126.5,
+          "max_inference_ms": 130.7
+        },
+        "memory": {
+          "page_no_model": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 15,
+              "working_set_mb": 803.5,
+              "private_mb": 435.4,
+              "peak_working_set_total_mb": 818.2,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 0.59,
+              "total_mb": 2.0,
+              "embedder_used_mb": 1.32
+            }
+          },
+          "after_model_load": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 15,
+              "working_set_mb": 908.2,
+              "private_mb": 541.8,
+              "peak_working_set_total_mb": 974.3,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 2.51,
+              "total_mb": 4.9,
+              "embedder_used_mb": 0.48
+            }
+          },
+          "after_first_inference": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 15,
+              "working_set_mb": 916.2,
+              "private_mb": 545.7,
+              "peak_working_set_total_mb": 974.4,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 2.49,
+              "total_mb": 5.65,
+              "embedder_used_mb": 0.77
+            }
+          },
+          "after_warm": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 15,
+              "working_set_mb": 922.4,
+              "private_mb": 546.6,
+              "peak_working_set_total_mb": 1058.8,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 2.61,
+              "total_mb": 3.9,
+              "embedder_used_mb": 0.48
+            }
+          },
+          "incremental_model_ws_mb": 104.7,
+          "incremental_model_private_mb": 106.4,
+          "incremental_warm_ws_mb": 118.9,
+          "incremental_warm_private_mb": 111.2,
+          "peak_total_process_tree_mb": 1058.8,
+          "settled_working_set_mb": 922.4,
+          "settled_private_mb": 546.6,
+          "js_heap_after_warm_mb": 2.61
+        },
+        "parity": {
+          "status": "PASS",
+          "production": {
+            "verdict": "safe",
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "label_count": 0
+          },
+          "adapter": {
+            "verdict": "safe",
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "label_count": 0
+          }
+        },
+        "model_load_ms": 431,
+        "first_inference_total_ms": 192.8,
+        "first_inference_onnx_ms": 184.9,
+        "warm_median_total_ms": 120.8,
+        "warm_p95_total_ms": 132.3,
+        "warm_max_total_ms": 136.3,
+        "warm_median_inference_ms": 116.6,
+        "warm_p95_inference_ms": 126.5,
+        "warm_max_inference_ms": 130.7,
+        "peak_total_process_tree_mb": 1058.8,
+        "settled_working_set_mb": 922.4,
+        "incremental_model_ws_mb": 104.7,
+        "incremental_model_private_mb": 106.4,
+        "incremental_warm_ws_mb": 118.9,
+        "incremental_warm_private_mb": 111.2,
+        "js_heap_after_warm_mb": 2.61,
+        "run_consistent": true,
+        "run": 1,
+        "order_position": 1
+      },
+      {
+        "model_id": "v0.14.1",
+        "ok": true,
+        "error": null,
+        "errors": {
+          "load": 0,
+          "first_inference": 0,
+          "warmup": 0,
+          "measured": 0,
+          "parity": 0
+        },
+        "errors_count": 0,
+        "load": {
+          "load_ms": 369.6,
+          "fetch_ms": null,
+          "session_create_ms": null,
+          "total_ms": 369.6,
+          "input_names": [
+            "images"
+          ],
+          "output_names": [
+            "output0"
+          ]
+        },
+        "first_inference": {
+          "total_ms": 162.5,
+          "inference_ms": 149.4,
+          "decode_ms": 3.6,
+          "preprocess_ms": 7.7,
+          "postprocess_ms": 1.2,
+          "output": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "label_count": 0
+          },
+          "signature": "{\"verdict\":\"safe\",\"explicit_score\":0,\"suggestive_score\":0,\"score\":0,\"label_count\":0}"
+        },
+        "warm": {
+          "warmup": 5,
+          "requested": 25,
+          "completed": 25,
+          "errors": 0,
+          "total_ms": [
+            140.2,
+            91.9,
+            123.4,
+            127.0,
+            108.0,
+            120.5,
+            124.4,
+            121.8,
+            124.7,
+            115.0,
+            120.5,
+            93.7,
+            122.4,
+            125.4,
+            100.3,
+            97.6,
+            120.1,
+            121.4,
+            111.2,
+            128.7,
+            129.6,
+            87.0,
+            133.2,
+            96.2,
+            89.9
+          ],
+          "inference_ms": [
+            137.3,
+            88.5,
+            120.5,
+            123.2,
+            105.3,
+            116.2,
+            119.2,
+            119.1,
+            119.1,
+            111.2,
+            116.5,
+            90.8,
+            119.9,
+            121.3,
+            97.4,
+            94.2,
+            115.6,
+            117.9,
+            108.0,
+            123.3,
+            124.5,
+            83.9,
+            129.2,
+            93.8,
+            87.3
+          ],
+          "unique_signatures": 1,
+          "first_signature": "{\"verdict\":\"safe\",\"explicit_score\":0,\"suggestive_score\":0,\"score\":0,\"label_count\":0}",
+          "last_signature": "{\"verdict\":\"safe\",\"explicit_score\":0,\"suggestive_score\":0,\"score\":0,\"label_count\":0}",
+          "first_output": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "label_count": 0
+          },
+          "last_output": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "label_count": 0
+          },
+          "median_total_ms": 120.5,
+          "p95_total_ms": 133.2,
+          "max_total_ms": 140.2,
+          "median_inference_ms": 116.5,
+          "p95_inference_ms": 129.2,
+          "max_inference_ms": 137.3
+        },
+        "memory": {
+          "page_no_model": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 15,
+              "working_set_mb": 814.6,
+              "private_mb": 445.2,
+              "peak_working_set_total_mb": 826.2,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 0.59,
+              "total_mb": 1.75,
+              "embedder_used_mb": 1.32
+            }
+          },
+          "after_model_load": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 15,
+              "working_set_mb": 914.0,
+              "private_mb": 550.5,
+              "peak_working_set_total_mb": 978.5,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 2.51,
+              "total_mb": 4.9,
+              "embedder_used_mb": 0.47
+            }
+          },
+          "after_first_inference": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 15,
+              "working_set_mb": 919.3,
+              "private_mb": 551.3,
+              "peak_working_set_total_mb": 978.5,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 2.51,
+              "total_mb": 5.65,
+              "embedder_used_mb": 0.87
+            }
+          },
+          "after_warm": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 15,
+              "working_set_mb": 929.0,
+              "private_mb": 556.3,
+              "peak_working_set_total_mb": 1063.1,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 2.63,
+              "total_mb": 5.15,
+              "embedder_used_mb": 0.69
+            }
+          },
+          "incremental_model_ws_mb": 99.4,
+          "incremental_model_private_mb": 105.3,
+          "incremental_warm_ws_mb": 114.4,
+          "incremental_warm_private_mb": 111.1,
+          "peak_total_process_tree_mb": 1063.1,
+          "settled_working_set_mb": 929.0,
+          "settled_private_mb": 556.3,
+          "js_heap_after_warm_mb": 2.63
+        },
+        "parity": {
+          "status": "PASS",
+          "production": {
+            "verdict": "safe",
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "label_count": 0
+          },
+          "adapter": {
+            "verdict": "safe",
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "label_count": 0
+          }
+        },
+        "model_load_ms": 369.6,
+        "first_inference_total_ms": 162.5,
+        "first_inference_onnx_ms": 149.4,
+        "warm_median_total_ms": 120.5,
+        "warm_p95_total_ms": 133.2,
+        "warm_max_total_ms": 140.2,
+        "warm_median_inference_ms": 116.5,
+        "warm_p95_inference_ms": 129.2,
+        "warm_max_inference_ms": 137.3,
+        "peak_total_process_tree_mb": 1063.1,
+        "settled_working_set_mb": 929.0,
+        "incremental_model_ws_mb": 99.4,
+        "incremental_model_private_mb": 105.3,
+        "incremental_warm_ws_mb": 114.4,
+        "incremental_warm_private_mb": 111.1,
+        "js_heap_after_warm_mb": 2.63,
+        "run_consistent": true,
+        "run": 2,
+        "order_position": 2
+      },
+      {
+        "model_id": "v0.14.1",
+        "ok": true,
+        "error": null,
+        "errors": {
+          "load": 0,
+          "first_inference": 0,
+          "warmup": 0,
+          "measured": 0,
+          "parity": 0
+        },
+        "errors_count": 0,
+        "load": {
+          "load_ms": 385,
+          "fetch_ms": null,
+          "session_create_ms": null,
+          "total_ms": 385,
+          "input_names": [
+            "images"
+          ],
+          "output_names": [
+            "output0"
+          ]
+        },
+        "first_inference": {
+          "total_ms": 180.5,
+          "inference_ms": 171.2,
+          "decode_ms": 2.7,
+          "preprocess_ms": 4.8,
+          "postprocess_ms": 1.4,
+          "output": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "label_count": 0
+          },
+          "signature": "{\"verdict\":\"safe\",\"explicit_score\":0,\"suggestive_score\":0,\"score\":0,\"label_count\":0}"
+        },
+        "warm": {
+          "warmup": 5,
+          "requested": 25,
+          "completed": 25,
+          "errors": 0,
+          "total_ms": [
+            163.7,
+            155.9,
+            171.0,
+            134.8,
+            118.0,
+            95.5,
+            105.7,
+            104.8,
+            93.6,
+            120.6,
+            133.8,
+            90.9,
+            119.1,
+            118.6,
+            160.9,
+            105.5,
+            109.7,
+            145.7,
+            143.3,
+            138.5,
+            104.0,
+            132.3,
+            146.4,
+            121.8,
+            90.2
+          ],
+          "inference_ms": [
+            159.4,
+            152.9,
+            166.6,
+            131.4,
+            115.2,
+            92.2,
+            102.5,
+            102.2,
+            90.4,
+            117.4,
+            125.1,
+            87.7,
+            116.3,
+            114.8,
+            158.3,
+            102.7,
+            107.1,
+            143.2,
+            138.6,
+            133.9,
+            99.6,
+            128.9,
+            141.8,
+            119.4,
+            86.3
+          ],
+          "unique_signatures": 1,
+          "first_signature": "{\"verdict\":\"safe\",\"explicit_score\":0,\"suggestive_score\":0,\"score\":0,\"label_count\":0}",
+          "last_signature": "{\"verdict\":\"safe\",\"explicit_score\":0,\"suggestive_score\":0,\"score\":0,\"label_count\":0}",
+          "first_output": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "label_count": 0
+          },
+          "last_output": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "label_count": 0
+          },
+          "median_total_ms": 120.6,
+          "p95_total_ms": 163.7,
+          "max_total_ms": 171.0,
+          "median_inference_ms": 117.4,
+          "p95_inference_ms": 159.4,
+          "max_inference_ms": 166.6
+        },
+        "memory": {
+          "page_no_model": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 15,
+              "working_set_mb": 805.6,
+              "private_mb": 438.8,
+              "peak_working_set_total_mb": 817.7,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 0.59,
+              "total_mb": 2.0,
+              "embedder_used_mb": 1.32
+            }
+          },
+          "after_model_load": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 15,
+              "working_set_mb": 904.9,
+              "private_mb": 542.3,
+              "peak_working_set_total_mb": 969.9,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 2.51,
+              "total_mb": 4.9,
+              "embedder_used_mb": 0.48
+            }
+          },
+          "after_first_inference": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 15,
+              "working_set_mb": 912.9,
+              "private_mb": 546.2,
+              "peak_working_set_total_mb": 969.9,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 2.51,
+              "total_mb": 5.65,
+              "embedder_used_mb": 0.77
+            }
+          },
+          "after_warm": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 16,
+              "working_set_mb": 953.6,
+              "private_mb": 558.7,
+              "peak_working_set_total_mb": 1081.3,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 2.61,
+              "total_mb": 4.15,
+              "embedder_used_mb": 0.48
+            }
+          },
+          "incremental_model_ws_mb": 99.3,
+          "incremental_model_private_mb": 103.5,
+          "incremental_warm_ws_mb": 148.0,
+          "incremental_warm_private_mb": 119.9,
+          "peak_total_process_tree_mb": 1081.3,
+          "settled_working_set_mb": 953.6,
+          "settled_private_mb": 558.7,
+          "js_heap_after_warm_mb": 2.61
+        },
+        "parity": {
+          "status": "PASS",
+          "production": {
+            "verdict": "safe",
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "label_count": 0
+          },
+          "adapter": {
+            "verdict": "safe",
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "label_count": 0
+          }
+        },
+        "model_load_ms": 385,
+        "first_inference_total_ms": 180.5,
+        "first_inference_onnx_ms": 171.2,
+        "warm_median_total_ms": 120.6,
+        "warm_p95_total_ms": 163.7,
+        "warm_max_total_ms": 171.0,
+        "warm_median_inference_ms": 117.4,
+        "warm_p95_inference_ms": 159.4,
+        "warm_max_inference_ms": 166.6,
+        "peak_total_process_tree_mb": 1081.3,
+        "settled_working_set_mb": 953.6,
+        "incremental_model_ws_mb": 99.3,
+        "incremental_model_private_mb": 103.5,
+        "incremental_warm_ws_mb": 148.0,
+        "incremental_warm_private_mb": 119.9,
+        "js_heap_after_warm_mb": 2.61,
+        "run_consistent": true,
+        "run": 3,
+        "order_position": 1
+      },
+      {
+        "model_id": "v0.14.1",
+        "ok": true,
+        "error": null,
+        "errors": {
+          "load": 0,
+          "first_inference": 0,
+          "warmup": 0,
+          "measured": 0,
+          "parity": 0
+        },
+        "errors_count": 0,
+        "load": {
+          "load_ms": 355.5,
+          "fetch_ms": null,
+          "session_create_ms": null,
+          "total_ms": 355.5,
+          "input_names": [
+            "images"
+          ],
+          "output_names": [
+            "output0"
+          ]
+        },
+        "first_inference": {
+          "total_ms": 185.4,
+          "inference_ms": 177.1,
+          "decode_ms": 2.4,
+          "preprocess_ms": 4.3,
+          "postprocess_ms": 1.2,
+          "output": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "label_count": 0
+          },
+          "signature": "{\"verdict\":\"safe\",\"explicit_score\":0,\"suggestive_score\":0,\"score\":0,\"label_count\":0}"
+        },
+        "warm": {
+          "warmup": 5,
+          "requested": 25,
+          "completed": 25,
+          "errors": 0,
+          "total_ms": [
+            129.4,
+            144.1,
+            157.9,
+            124.1,
+            161.2,
+            123.1,
+            112.8,
+            110.4,
+            140.7,
+            126.9,
+            121.0,
+            129.5,
+            152.3,
+            110.9,
+            87.2,
+            104.0,
+            109.4,
+            111.2,
+            113.2,
+            119.6,
+            131.4,
+            129.9,
+            115.5,
+            122.0,
+            80.7
+          ],
+          "inference_ms": [
+            126.1,
+            140.8,
+            153.5,
+            119.9,
+            158.8,
+            118.2,
+            109.0,
+            107.8,
+            137.3,
+            124.2,
+            117.5,
+            121.9,
+            148.3,
+            106.2,
+            82.9,
+            100.1,
+            106.8,
+            108.7,
+            110.3,
+            116.2,
+            127.5,
+            125.6,
+            111.7,
+            116.7,
+            77.4
+          ],
+          "unique_signatures": 1,
+          "first_signature": "{\"verdict\":\"safe\",\"explicit_score\":0,\"suggestive_score\":0,\"score\":0,\"label_count\":0}",
+          "last_signature": "{\"verdict\":\"safe\",\"explicit_score\":0,\"suggestive_score\":0,\"score\":0,\"label_count\":0}",
+          "first_output": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "label_count": 0
+          },
+          "last_output": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "label_count": 0
+          },
+          "median_total_ms": 122.0,
+          "p95_total_ms": 157.9,
+          "max_total_ms": 161.2,
+          "median_inference_ms": 117.5,
+          "p95_inference_ms": 153.5,
+          "max_inference_ms": 158.8
+        },
+        "memory": {
+          "page_no_model": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 15,
+              "working_set_mb": 811.6,
+              "private_mb": 443.3,
+              "peak_working_set_total_mb": 827.4,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 0.59,
+              "total_mb": 2.0,
+              "embedder_used_mb": 1.32
+            }
+          },
+          "after_model_load": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 15,
+              "working_set_mb": 915.7,
+              "private_mb": 551.0,
+              "peak_working_set_total_mb": 980.1,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 2.51,
+              "total_mb": 4.9,
+              "embedder_used_mb": 0.47
+            }
+          },
+          "after_first_inference": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 15,
+              "working_set_mb": 919.9,
+              "private_mb": 550.6,
+              "peak_working_set_total_mb": 980.1,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 2.49,
+              "total_mb": 5.65,
+              "embedder_used_mb": 0.87
+            }
+          },
+          "after_warm": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 16,
+              "working_set_mb": 964.5,
+              "private_mb": 568.0,
+              "peak_working_set_total_mb": 1095.0,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 2.6,
+              "total_mb": 4.4,
+              "embedder_used_mb": 0.57
+            }
+          },
+          "incremental_model_ws_mb": 104.1,
+          "incremental_model_private_mb": 107.7,
+          "incremental_warm_ws_mb": 152.9,
+          "incremental_warm_private_mb": 124.7,
+          "peak_total_process_tree_mb": 1095.0,
+          "settled_working_set_mb": 964.5,
+          "settled_private_mb": 568.0,
+          "js_heap_after_warm_mb": 2.6
+        },
+        "parity": {
+          "status": "PASS",
+          "production": {
+            "verdict": "safe",
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "label_count": 0
+          },
+          "adapter": {
+            "verdict": "safe",
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "label_count": 0
+          }
+        },
+        "model_load_ms": 355.5,
+        "first_inference_total_ms": 185.4,
+        "first_inference_onnx_ms": 177.1,
+        "warm_median_total_ms": 122.0,
+        "warm_p95_total_ms": 157.9,
+        "warm_max_total_ms": 161.2,
+        "warm_median_inference_ms": 117.5,
+        "warm_p95_inference_ms": 153.5,
+        "warm_max_inference_ms": 158.8,
+        "peak_total_process_tree_mb": 1095.0,
+        "settled_working_set_mb": 964.5,
+        "incremental_model_ws_mb": 104.1,
+        "incremental_model_private_mb": 107.7,
+        "incremental_warm_ws_mb": 152.9,
+        "incremental_warm_private_mb": 124.7,
+        "js_heap_after_warm_mb": 2.6,
+        "run_consistent": true,
+        "run": 4,
+        "order_position": 2
+      },
+      {
+        "model_id": "v0.14.1",
+        "ok": true,
+        "error": null,
+        "errors": {
+          "load": 0,
+          "first_inference": 0,
+          "warmup": 0,
+          "measured": 0,
+          "parity": 0
+        },
+        "errors_count": 0,
+        "load": {
+          "load_ms": 378.2,
+          "fetch_ms": null,
+          "session_create_ms": null,
+          "total_ms": 378.2,
+          "input_names": [
+            "images"
+          ],
+          "output_names": [
+            "output0"
+          ]
+        },
+        "first_inference": {
+          "total_ms": 181.7,
+          "inference_ms": 172.8,
+          "decode_ms": 1.6,
+          "preprocess_ms": 4.4,
+          "postprocess_ms": 2.6,
+          "output": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "label_count": 0
+          },
+          "signature": "{\"verdict\":\"safe\",\"explicit_score\":0,\"suggestive_score\":0,\"score\":0,\"label_count\":0}"
+        },
+        "warm": {
+          "warmup": 5,
+          "requested": 25,
+          "completed": 25,
+          "errors": 0,
+          "total_ms": [
+            160.2,
+            144.8,
+            120.9,
+            112.7,
+            113.6,
+            132.4,
+            92.5,
+            79.1,
+            73.6,
+            77.7,
+            80.0,
+            72.5,
+            74.4,
+            75.4,
+            78.2,
+            73.7,
+            74.3,
+            71.8,
+            73.5,
+            73.6,
+            72.3,
+            72.8,
+            83.3,
+            70.4,
+            77.6
+          ],
+          "inference_ms": [
+            157.4,
+            141.0,
+            117.4,
+            110.3,
+            111.0,
+            128.4,
+            89.8,
+            76.5,
+            70.9,
+            75.2,
+            72.7,
+            69.0,
+            71.9,
+            72.8,
+            75.6,
+            71.3,
+            71.5,
+            68.8,
+            70.8,
+            71.2,
+            69.7,
+            69.9,
+            78.8,
+            67.8,
+            74.8
+          ],
+          "unique_signatures": 1,
+          "first_signature": "{\"verdict\":\"safe\",\"explicit_score\":0,\"suggestive_score\":0,\"score\":0,\"label_count\":0}",
+          "last_signature": "{\"verdict\":\"safe\",\"explicit_score\":0,\"suggestive_score\":0,\"score\":0,\"label_count\":0}",
+          "first_output": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "label_count": 0
+          },
+          "last_output": {
+            "verdict": "safe",
+            "score": 0,
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "label_count": 0
+          },
+          "median_total_ms": 77.6,
+          "p95_total_ms": 144.8,
+          "max_total_ms": 160.2,
+          "median_inference_ms": 72.8,
+          "p95_inference_ms": 141.0,
+          "max_inference_ms": 157.4
+        },
+        "memory": {
+          "page_no_model": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 15,
+              "working_set_mb": 811.6,
+              "private_mb": 443.6,
+              "peak_working_set_total_mb": 823.3,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 0.59,
+              "total_mb": 2.25,
+              "embedder_used_mb": 1.32
+            }
+          },
+          "after_model_load": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 15,
+              "working_set_mb": 914.9,
+              "private_mb": 551.2,
+              "peak_working_set_total_mb": 978.1,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 2.51,
+              "total_mb": 4.9,
+              "embedder_used_mb": 0.48
+            }
+          },
+          "after_first_inference": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 15,
+              "working_set_mb": 922.4,
+              "private_mb": 554.6,
+              "peak_working_set_total_mb": 978.1,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 2.52,
+              "total_mb": 5.65,
+              "embedder_used_mb": 0.77
+            }
+          },
+          "after_warm": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 15,
+              "working_set_mb": 916.2,
+              "private_mb": 542.8,
+              "peak_working_set_total_mb": 1058.1,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 2.6,
+              "total_mb": 3.9,
+              "embedder_used_mb": 0.48
+            }
+          },
+          "incremental_model_ws_mb": 103.3,
+          "incremental_model_private_mb": 107.6,
+          "incremental_warm_ws_mb": 104.6,
+          "incremental_warm_private_mb": 99.2,
+          "peak_total_process_tree_mb": 1058.1,
+          "settled_working_set_mb": 916.2,
+          "settled_private_mb": 542.8,
+          "js_heap_after_warm_mb": 2.6
+        },
+        "parity": {
+          "status": "PASS",
+          "production": {
+            "verdict": "safe",
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "label_count": 0
+          },
+          "adapter": {
+            "verdict": "safe",
+            "explicit_score": 0,
+            "suggestive_score": 0,
+            "label_count": 0
+          }
+        },
+        "model_load_ms": 378.2,
+        "first_inference_total_ms": 181.7,
+        "first_inference_onnx_ms": 172.8,
+        "warm_median_total_ms": 77.6,
+        "warm_p95_total_ms": 144.8,
+        "warm_max_total_ms": 160.2,
+        "warm_median_inference_ms": 72.8,
+        "warm_p95_inference_ms": 141.0,
+        "warm_max_inference_ms": 157.4,
+        "peak_total_process_tree_mb": 1058.1,
+        "settled_working_set_mb": 916.2,
+        "incremental_model_ws_mb": 103.3,
+        "incremental_model_private_mb": 107.6,
+        "incremental_warm_ws_mb": 104.6,
+        "incremental_warm_private_mb": 99.2,
+        "js_heap_after_warm_mb": 2.6,
+        "run_consistent": true,
+        "run": 5,
+        "order_position": 1
+      }
+    ],
+    "owen-xs": [
+      {
+        "model_id": "owen-xs",
+        "ok": true,
+        "error": null,
+        "errors": {
+          "load": 0,
+          "first_inference": 0,
+          "warmup": 0,
+          "measured": 0,
+          "parity": 0
+        },
+        "errors_count": 0,
+        "load": {
+          "load_ms": 395.5,
+          "fetch_ms": 26.8,
+          "session_create_ms": 368.7,
+          "total_ms": 395.6,
+          "input_names": [
+            "image"
+          ],
+          "output_names": [
+            "probabilities"
+          ]
+        },
+        "first_inference": {
+          "total_ms": 133,
+          "inference_ms": 126.9,
+          "decode_ms": 3.2,
+          "preprocess_ms": 2.1,
+          "postprocess_ms": 0.6,
+          "output": {
+            "model_id": "owen-xs",
+            "labels": [
+              "NSFL",
+              "NSFW",
+              "SFW"
+            ],
+            "probabilities": [
+              0.03182001269668284,
+              0.04645380170104794,
+              0.9217261856022693
+            ],
+            "label_scores": {
+              "NSFL": 0.03182001269668284,
+              "NSFW": 0.04645380170104794,
+              "SFW": 0.9217261856022693
+            },
+            "risk_scores": {
+              "nsfw": 0.04645380170104794,
+              "nsfl": 0.03182001269668284,
+              "nsfw_or_nsfl": 0.07827381439773078
+            },
+            "risk_score": 0.04645380170104794,
+            "risk_score_combined": 0.07827381439773078,
+            "top_label": "SFW",
+            "top_probability": 0.9217261856022693,
+            "probability_sum": 1
+          },
+          "signature": "{\"top_label\":\"SFW\",\"probabilities\":[0.03182001,0.0464538,0.92172619]}"
+        },
+        "warm": {
+          "warmup": 5,
+          "requested": 25,
+          "completed": 25,
+          "errors": 0,
+          "total_ms": [
+            70.6,
+            109.1,
+            92.2,
+            107.0,
+            92.1,
+            96.3,
+            61.8,
+            89.5,
+            72.2,
+            102.6,
+            91.7,
+            102.3,
+            101.6,
+            109.6,
+            93.5,
+            91.8,
+            112.6,
+            80.5,
+            91.1,
+            99.4,
+            99.7,
+            111.1,
+            108.5,
+            76.9,
+            93.7
+          ],
+          "inference_ms": [
+            67.6,
+            104.7,
+            90.0,
+            103.6,
+            88.2,
+            93.2,
+            59.7,
+            86.6,
+            68.6,
+            99.6,
+            88.6,
+            100.1,
+            99.3,
+            107.5,
+            91.1,
+            89.0,
+            109.6,
+            77.6,
+            88.9,
+            97.0,
+            95.5,
+            106.6,
+            104.2,
+            73.0,
+            87.1
+          ],
+          "unique_signatures": 1,
+          "first_signature": "{\"top_label\":\"SFW\",\"probabilities\":[0.03182001,0.0464538,0.92172619]}",
+          "last_signature": "{\"top_label\":\"SFW\",\"probabilities\":[0.03182001,0.0464538,0.92172619]}",
+          "first_output": {
+            "model_id": "owen-xs",
+            "labels": [
+              "NSFL",
+              "NSFW",
+              "SFW"
+            ],
+            "probabilities": [
+              0.03182001269668284,
+              0.04645380170104794,
+              0.9217261856022693
+            ],
+            "label_scores": {
+              "NSFL": 0.03182001269668284,
+              "NSFW": 0.04645380170104794,
+              "SFW": 0.9217261856022693
+            },
+            "risk_scores": {
+              "nsfw": 0.04645380170104794,
+              "nsfl": 0.03182001269668284,
+              "nsfw_or_nsfl": 0.07827381439773078
+            },
+            "risk_score": 0.04645380170104794,
+            "risk_score_combined": 0.07827381439773078,
+            "top_label": "SFW",
+            "top_probability": 0.9217261856022693,
+            "probability_sum": 1
+          },
+          "last_output": {
+            "model_id": "owen-xs",
+            "labels": [
+              "NSFL",
+              "NSFW",
+              "SFW"
+            ],
+            "probabilities": [
+              0.03182001269668284,
+              0.04645380170104794,
+              0.9217261856022693
+            ],
+            "label_scores": {
+              "NSFL": 0.03182001269668284,
+              "NSFW": 0.04645380170104794,
+              "SFW": 0.9217261856022693
+            },
+            "risk_scores": {
+              "nsfw": 0.04645380170104794,
+              "nsfl": 0.03182001269668284,
+              "nsfw_or_nsfl": 0.07827381439773078
+            },
+            "risk_score": 0.04645380170104794,
+            "risk_score_combined": 0.07827381439773078,
+            "top_label": "SFW",
+            "top_probability": 0.9217261856022693,
+            "probability_sum": 1
+          },
+          "median_total_ms": 93.7,
+          "p95_total_ms": 111.1,
+          "max_total_ms": 112.6,
+          "median_inference_ms": 91.1,
+          "p95_inference_ms": 107.5,
+          "max_inference_ms": 109.6
+        },
+        "memory": {
+          "page_no_model": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 15,
+              "working_set_mb": 812.5,
+              "private_mb": 446.5,
+              "peak_working_set_total_mb": 823.6,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 0.59,
+              "total_mb": 2.0,
+              "embedder_used_mb": 1.32
+            }
+          },
+          "after_model_load": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 15,
+              "working_set_mb": 925.6,
+              "private_mb": 556.0,
+              "peak_working_set_total_mb": 990.1,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 2.51,
+              "total_mb": 5.65,
+              "embedder_used_mb": 0.36
+            }
+          },
+          "after_first_inference": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 15,
+              "working_set_mb": 931.0,
+              "private_mb": 559.9,
+              "peak_working_set_total_mb": 990.1,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 2.69,
+              "total_mb": 5.65,
+              "embedder_used_mb": 0.87
+            }
+          },
+          "after_warm": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 15,
+              "working_set_mb": 943.6,
+              "private_mb": 569.1,
+              "peak_working_set_total_mb": 990.7,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 2.66,
+              "total_mb": 5.15,
+              "embedder_used_mb": 0.87
+            }
+          },
+          "incremental_model_ws_mb": 113.1,
+          "incremental_model_private_mb": 109.5,
+          "incremental_warm_ws_mb": 131.1,
+          "incremental_warm_private_mb": 122.6,
+          "peak_total_process_tree_mb": 990.7,
+          "settled_working_set_mb": 943.6,
+          "settled_private_mb": 569.1,
+          "js_heap_after_warm_mb": 2.66
+        },
+        "parity": null,
+        "model_load_ms": 395.5,
+        "first_inference_total_ms": 133,
+        "first_inference_onnx_ms": 126.9,
+        "warm_median_total_ms": 93.7,
+        "warm_p95_total_ms": 111.1,
+        "warm_max_total_ms": 112.6,
+        "warm_median_inference_ms": 91.1,
+        "warm_p95_inference_ms": 107.5,
+        "warm_max_inference_ms": 109.6,
+        "peak_total_process_tree_mb": 990.7,
+        "settled_working_set_mb": 943.6,
+        "incremental_model_ws_mb": 113.1,
+        "incremental_model_private_mb": 109.5,
+        "incremental_warm_ws_mb": 131.1,
+        "incremental_warm_private_mb": 122.6,
+        "js_heap_after_warm_mb": 2.66,
+        "run_consistent": true,
+        "run": 1,
+        "order_position": 2
+      },
+      {
+        "model_id": "owen-xs",
+        "ok": true,
+        "error": null,
+        "errors": {
+          "load": 0,
+          "first_inference": 0,
+          "warmup": 0,
+          "measured": 0,
+          "parity": 0
+        },
+        "errors_count": 0,
+        "load": {
+          "load_ms": 411,
+          "fetch_ms": 27.1,
+          "session_create_ms": 383.9,
+          "total_ms": 411.1,
+          "input_names": [
+            "image"
+          ],
+          "output_names": [
+            "probabilities"
+          ]
+        },
+        "first_inference": {
+          "total_ms": 142.1,
+          "inference_ms": 135.5,
+          "decode_ms": 3,
+          "preprocess_ms": 2.7,
+          "postprocess_ms": 0.6,
+          "output": {
+            "model_id": "owen-xs",
+            "labels": [
+              "NSFL",
+              "NSFW",
+              "SFW"
+            ],
+            "probabilities": [
+              0.03182001269668284,
+              0.04645380170104794,
+              0.9217261856022693
+            ],
+            "label_scores": {
+              "NSFL": 0.03182001269668284,
+              "NSFW": 0.04645380170104794,
+              "SFW": 0.9217261856022693
+            },
+            "risk_scores": {
+              "nsfw": 0.04645380170104794,
+              "nsfl": 0.03182001269668284,
+              "nsfw_or_nsfl": 0.07827381439773078
+            },
+            "risk_score": 0.04645380170104794,
+            "risk_score_combined": 0.07827381439773078,
+            "top_label": "SFW",
+            "top_probability": 0.9217261856022693,
+            "probability_sum": 1
+          },
+          "signature": "{\"top_label\":\"SFW\",\"probabilities\":[0.03182001,0.0464538,0.92172619]}"
+        },
+        "warm": {
+          "warmup": 5,
+          "requested": 25,
+          "completed": 25,
+          "errors": 0,
+          "total_ms": [
+            97.3,
+            106.2,
+            104.9,
+            108.4,
+            100.3,
+            108.1,
+            100.3,
+            73.7,
+            95.4,
+            78.0,
+            78.8,
+            86.7,
+            90.8,
+            95.5,
+            72.0,
+            112.3,
+            79.0,
+            95.3,
+            99.0,
+            79.1,
+            81.1,
+            79.8,
+            99.2,
+            111.2,
+            108.3
+          ],
+          "inference_ms": [
+            95.0,
+            103.4,
+            101.8,
+            105.7,
+            98.3,
+            105.0,
+            98.1,
+            70.6,
+            92.8,
+            76.1,
+            75.3,
+            84.2,
+            88.1,
+            93.4,
+            69.9,
+            109.1,
+            76.5,
+            92.5,
+            97.0,
+            75.7,
+            78.8,
+            77.8,
+            95.8,
+            108.4,
+            104.5
+          ],
+          "unique_signatures": 1,
+          "first_signature": "{\"top_label\":\"SFW\",\"probabilities\":[0.03182001,0.0464538,0.92172619]}",
+          "last_signature": "{\"top_label\":\"SFW\",\"probabilities\":[0.03182001,0.0464538,0.92172619]}",
+          "first_output": {
+            "model_id": "owen-xs",
+            "labels": [
+              "NSFL",
+              "NSFW",
+              "SFW"
+            ],
+            "probabilities": [
+              0.03182001269668284,
+              0.04645380170104794,
+              0.9217261856022693
+            ],
+            "label_scores": {
+              "NSFL": 0.03182001269668284,
+              "NSFW": 0.04645380170104794,
+              "SFW": 0.9217261856022693
+            },
+            "risk_scores": {
+              "nsfw": 0.04645380170104794,
+              "nsfl": 0.03182001269668284,
+              "nsfw_or_nsfl": 0.07827381439773078
+            },
+            "risk_score": 0.04645380170104794,
+            "risk_score_combined": 0.07827381439773078,
+            "top_label": "SFW",
+            "top_probability": 0.9217261856022693,
+            "probability_sum": 1
+          },
+          "last_output": {
+            "model_id": "owen-xs",
+            "labels": [
+              "NSFL",
+              "NSFW",
+              "SFW"
+            ],
+            "probabilities": [
+              0.03182001269668284,
+              0.04645380170104794,
+              0.9217261856022693
+            ],
+            "label_scores": {
+              "NSFL": 0.03182001269668284,
+              "NSFW": 0.04645380170104794,
+              "SFW": 0.9217261856022693
+            },
+            "risk_scores": {
+              "nsfw": 0.04645380170104794,
+              "nsfl": 0.03182001269668284,
+              "nsfw_or_nsfl": 0.07827381439773078
+            },
+            "risk_score": 0.04645380170104794,
+            "risk_score_combined": 0.07827381439773078,
+            "top_label": "SFW",
+            "top_probability": 0.9217261856022693,
+            "probability_sum": 1
+          },
+          "median_total_ms": 95.5,
+          "p95_total_ms": 111.2,
+          "max_total_ms": 112.3,
+          "median_inference_ms": 93.4,
+          "p95_inference_ms": 108.4,
+          "max_inference_ms": 109.1
+        },
+        "memory": {
+          "page_no_model": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 15,
+              "working_set_mb": 805.5,
+              "private_mb": 437.5,
+              "peak_working_set_total_mb": 817.6,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 0.59,
+              "total_mb": 1.75,
+              "embedder_used_mb": 1.32
+            }
+          },
+          "after_model_load": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 15,
+              "working_set_mb": 912.7,
+              "private_mb": 544.0,
+              "peak_working_set_total_mb": 976.6,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 2.51,
+              "total_mb": 5.65,
+              "embedder_used_mb": 0.36
+            }
+          },
+          "after_first_inference": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 15,
+              "working_set_mb": 920.8,
+              "private_mb": 550.4,
+              "peak_working_set_total_mb": 976.6,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 2.69,
+              "total_mb": 5.65,
+              "embedder_used_mb": 0.76
+            }
+          },
+          "after_warm": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 15,
+              "working_set_mb": 941.0,
+              "private_mb": 566.4,
+              "peak_working_set_total_mb": 980.7,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 2.68,
+              "total_mb": 5.15,
+              "embedder_used_mb": 0.78
+            }
+          },
+          "incremental_model_ws_mb": 107.2,
+          "incremental_model_private_mb": 106.5,
+          "incremental_warm_ws_mb": 135.5,
+          "incremental_warm_private_mb": 128.9,
+          "peak_total_process_tree_mb": 980.7,
+          "settled_working_set_mb": 941.0,
+          "settled_private_mb": 566.4,
+          "js_heap_after_warm_mb": 2.68
+        },
+        "parity": null,
+        "model_load_ms": 411,
+        "first_inference_total_ms": 142.1,
+        "first_inference_onnx_ms": 135.5,
+        "warm_median_total_ms": 95.5,
+        "warm_p95_total_ms": 111.2,
+        "warm_max_total_ms": 112.3,
+        "warm_median_inference_ms": 93.4,
+        "warm_p95_inference_ms": 108.4,
+        "warm_max_inference_ms": 109.1,
+        "peak_total_process_tree_mb": 980.7,
+        "settled_working_set_mb": 941.0,
+        "incremental_model_ws_mb": 107.2,
+        "incremental_model_private_mb": 106.5,
+        "incremental_warm_ws_mb": 135.5,
+        "incremental_warm_private_mb": 128.9,
+        "js_heap_after_warm_mb": 2.68,
+        "run_consistent": true,
+        "run": 2,
+        "order_position": 1
+      },
+      {
+        "model_id": "owen-xs",
+        "ok": true,
+        "error": null,
+        "errors": {
+          "load": 0,
+          "first_inference": 0,
+          "warmup": 0,
+          "measured": 0,
+          "parity": 0
+        },
+        "errors_count": 0,
+        "load": {
+          "load_ms": 394.6,
+          "fetch_ms": 24.7,
+          "session_create_ms": 369.9,
+          "total_ms": 394.7,
+          "input_names": [
+            "image"
+          ],
+          "output_names": [
+            "probabilities"
+          ]
+        },
+        "first_inference": {
+          "total_ms": 136.1,
+          "inference_ms": 128.9,
+          "decode_ms": 2.6,
+          "preprocess_ms": 3.2,
+          "postprocess_ms": 0.7,
+          "output": {
+            "model_id": "owen-xs",
+            "labels": [
+              "NSFL",
+              "NSFW",
+              "SFW"
+            ],
+            "probabilities": [
+              0.03182001269668284,
+              0.04645380170104794,
+              0.9217261856022693
+            ],
+            "label_scores": {
+              "NSFL": 0.03182001269668284,
+              "NSFW": 0.04645380170104794,
+              "SFW": 0.9217261856022693
+            },
+            "risk_scores": {
+              "nsfw": 0.04645380170104794,
+              "nsfl": 0.03182001269668284,
+              "nsfw_or_nsfl": 0.07827381439773078
+            },
+            "risk_score": 0.04645380170104794,
+            "risk_score_combined": 0.07827381439773078,
+            "top_label": "SFW",
+            "top_probability": 0.9217261856022693,
+            "probability_sum": 1
+          },
+          "signature": "{\"top_label\":\"SFW\",\"probabilities\":[0.03182001,0.0464538,0.92172619]}"
+        },
+        "warm": {
+          "warmup": 5,
+          "requested": 25,
+          "completed": 25,
+          "errors": 0,
+          "total_ms": [
+            88.2,
+            73.1,
+            90.8,
+            103.5,
+            73.8,
+            85.1,
+            84.7,
+            81.6,
+            84.4,
+            96.8,
+            100.9,
+            72.5,
+            76.2,
+            79.3,
+            98.5,
+            60.4,
+            81.6,
+            101.2,
+            87.4,
+            93.7,
+            87.5,
+            74.6,
+            96.5,
+            79.8,
+            93.5
+          ],
+          "inference_ms": [
+            85.3,
+            70.8,
+            87.5,
+            100.6,
+            71.6,
+            83.2,
+            81.9,
+            79.0,
+            81.6,
+            94.9,
+            98.2,
+            69.2,
+            73.7,
+            76.1,
+            96.5,
+            57.9,
+            79.4,
+            98.4,
+            85.3,
+            91.5,
+            84.3,
+            71.7,
+            93.4,
+            77.8,
+            88.9
+          ],
+          "unique_signatures": 1,
+          "first_signature": "{\"top_label\":\"SFW\",\"probabilities\":[0.03182001,0.0464538,0.92172619]}",
+          "last_signature": "{\"top_label\":\"SFW\",\"probabilities\":[0.03182001,0.0464538,0.92172619]}",
+          "first_output": {
+            "model_id": "owen-xs",
+            "labels": [
+              "NSFL",
+              "NSFW",
+              "SFW"
+            ],
+            "probabilities": [
+              0.03182001269668284,
+              0.04645380170104794,
+              0.9217261856022693
+            ],
+            "label_scores": {
+              "NSFL": 0.03182001269668284,
+              "NSFW": 0.04645380170104794,
+              "SFW": 0.9217261856022693
+            },
+            "risk_scores": {
+              "nsfw": 0.04645380170104794,
+              "nsfl": 0.03182001269668284,
+              "nsfw_or_nsfl": 0.07827381439773078
+            },
+            "risk_score": 0.04645380170104794,
+            "risk_score_combined": 0.07827381439773078,
+            "top_label": "SFW",
+            "top_probability": 0.9217261856022693,
+            "probability_sum": 1
+          },
+          "last_output": {
+            "model_id": "owen-xs",
+            "labels": [
+              "NSFL",
+              "NSFW",
+              "SFW"
+            ],
+            "probabilities": [
+              0.03182001269668284,
+              0.04645380170104794,
+              0.9217261856022693
+            ],
+            "label_scores": {
+              "NSFL": 0.03182001269668284,
+              "NSFW": 0.04645380170104794,
+              "SFW": 0.9217261856022693
+            },
+            "risk_scores": {
+              "nsfw": 0.04645380170104794,
+              "nsfl": 0.03182001269668284,
+              "nsfw_or_nsfl": 0.07827381439773078
+            },
+            "risk_score": 0.04645380170104794,
+            "risk_score_combined": 0.07827381439773078,
+            "top_label": "SFW",
+            "top_probability": 0.9217261856022693,
+            "probability_sum": 1
+          },
+          "median_total_ms": 85.1,
+          "p95_total_ms": 101.2,
+          "max_total_ms": 103.5,
+          "median_inference_ms": 83.2,
+          "p95_inference_ms": 98.4,
+          "max_inference_ms": 100.6
+        },
+        "memory": {
+          "page_no_model": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 15,
+              "working_set_mb": 813.4,
+              "private_mb": 441.7,
+              "peak_working_set_total_mb": 823.8,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 0.59,
+              "total_mb": 1.75,
+              "embedder_used_mb": 1.32
+            }
+          },
+          "after_model_load": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 15,
+              "working_set_mb": 921.4,
+              "private_mb": 549.1,
+              "peak_working_set_total_mb": 983.1,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 2.51,
+              "total_mb": 5.65,
+              "embedder_used_mb": 0.36
+            }
+          },
+          "after_first_inference": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 15,
+              "working_set_mb": 928.8,
+              "private_mb": 555.0,
+              "peak_working_set_total_mb": 983.1,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 2.69,
+              "total_mb": 5.65,
+              "embedder_used_mb": 0.76
+            }
+          },
+          "after_warm": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 15,
+              "working_set_mb": 942.1,
+              "private_mb": 564.7,
+              "peak_working_set_total_mb": 985.2,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 2.68,
+              "total_mb": 5.15,
+              "embedder_used_mb": 0.78
+            }
+          },
+          "incremental_model_ws_mb": 108.0,
+          "incremental_model_private_mb": 107.4,
+          "incremental_warm_ws_mb": 128.7,
+          "incremental_warm_private_mb": 123.0,
+          "peak_total_process_tree_mb": 985.2,
+          "settled_working_set_mb": 942.1,
+          "settled_private_mb": 564.7,
+          "js_heap_after_warm_mb": 2.68
+        },
+        "parity": null,
+        "model_load_ms": 394.6,
+        "first_inference_total_ms": 136.1,
+        "first_inference_onnx_ms": 128.9,
+        "warm_median_total_ms": 85.1,
+        "warm_p95_total_ms": 101.2,
+        "warm_max_total_ms": 103.5,
+        "warm_median_inference_ms": 83.2,
+        "warm_p95_inference_ms": 98.4,
+        "warm_max_inference_ms": 100.6,
+        "peak_total_process_tree_mb": 985.2,
+        "settled_working_set_mb": 942.1,
+        "incremental_model_ws_mb": 108.0,
+        "incremental_model_private_mb": 107.4,
+        "incremental_warm_ws_mb": 128.7,
+        "incremental_warm_private_mb": 123.0,
+        "js_heap_after_warm_mb": 2.68,
+        "run_consistent": true,
+        "run": 3,
+        "order_position": 2
+      },
+      {
+        "model_id": "owen-xs",
+        "ok": true,
+        "error": null,
+        "errors": {
+          "load": 0,
+          "first_inference": 0,
+          "warmup": 0,
+          "measured": 0,
+          "parity": 0
+        },
+        "errors_count": 0,
+        "load": {
+          "load_ms": 391.9,
+          "fetch_ms": 21.7,
+          "session_create_ms": 370.2,
+          "total_ms": 392,
+          "input_names": [
+            "image"
+          ],
+          "output_names": [
+            "probabilities"
+          ]
+        },
+        "first_inference": {
+          "total_ms": 124.7,
+          "inference_ms": 119.3,
+          "decode_ms": 2.4,
+          "preprocess_ms": 2.2,
+          "postprocess_ms": 0.4,
+          "output": {
+            "model_id": "owen-xs",
+            "labels": [
+              "NSFL",
+              "NSFW",
+              "SFW"
+            ],
+            "probabilities": [
+              0.03182001269668284,
+              0.04645380170104794,
+              0.9217261856022693
+            ],
+            "label_scores": {
+              "NSFL": 0.03182001269668284,
+              "NSFW": 0.04645380170104794,
+              "SFW": 0.9217261856022693
+            },
+            "risk_scores": {
+              "nsfw": 0.04645380170104794,
+              "nsfl": 0.03182001269668284,
+              "nsfw_or_nsfl": 0.07827381439773078
+            },
+            "risk_score": 0.04645380170104794,
+            "risk_score_combined": 0.07827381439773078,
+            "top_label": "SFW",
+            "top_probability": 0.9217261856022693,
+            "probability_sum": 1
+          },
+          "signature": "{\"top_label\":\"SFW\",\"probabilities\":[0.03182001,0.0464538,0.92172619]}"
+        },
+        "warm": {
+          "warmup": 5,
+          "requested": 25,
+          "completed": 25,
+          "errors": 0,
+          "total_ms": [
+            71.0,
+            69.5,
+            101.2,
+            102.5,
+            89.2,
+            75.3,
+            84.3,
+            108.0,
+            82.1,
+            65.4,
+            64.3,
+            93.1,
+            65.4,
+            107.2,
+            104.2,
+            106.4,
+            84.9,
+            69.8,
+            81.8,
+            91.2,
+            85.3,
+            98.0,
+            108.9,
+            97.6,
+            100.8
+          ],
+          "inference_ms": [
+            68.1,
+            66.9,
+            98.1,
+            100.4,
+            86.7,
+            72.8,
+            82.3,
+            105.6,
+            80.0,
+            62.3,
+            62.0,
+            90.8,
+            61.9,
+            104.0,
+            100.9,
+            103.4,
+            81.7,
+            67.6,
+            78.2,
+            89.4,
+            83.2,
+            95.1,
+            106.0,
+            94.5,
+            96.9
+          ],
+          "unique_signatures": 1,
+          "first_signature": "{\"top_label\":\"SFW\",\"probabilities\":[0.03182001,0.0464538,0.92172619]}",
+          "last_signature": "{\"top_label\":\"SFW\",\"probabilities\":[0.03182001,0.0464538,0.92172619]}",
+          "first_output": {
+            "model_id": "owen-xs",
+            "labels": [
+              "NSFL",
+              "NSFW",
+              "SFW"
+            ],
+            "probabilities": [
+              0.03182001269668284,
+              0.04645380170104794,
+              0.9217261856022693
+            ],
+            "label_scores": {
+              "NSFL": 0.03182001269668284,
+              "NSFW": 0.04645380170104794,
+              "SFW": 0.9217261856022693
+            },
+            "risk_scores": {
+              "nsfw": 0.04645380170104794,
+              "nsfl": 0.03182001269668284,
+              "nsfw_or_nsfl": 0.07827381439773078
+            },
+            "risk_score": 0.04645380170104794,
+            "risk_score_combined": 0.07827381439773078,
+            "top_label": "SFW",
+            "top_probability": 0.9217261856022693,
+            "probability_sum": 1
+          },
+          "last_output": {
+            "model_id": "owen-xs",
+            "labels": [
+              "NSFL",
+              "NSFW",
+              "SFW"
+            ],
+            "probabilities": [
+              0.03182001269668284,
+              0.04645380170104794,
+              0.9217261856022693
+            ],
+            "label_scores": {
+              "NSFL": 0.03182001269668284,
+              "NSFW": 0.04645380170104794,
+              "SFW": 0.9217261856022693
+            },
+            "risk_scores": {
+              "nsfw": 0.04645380170104794,
+              "nsfl": 0.03182001269668284,
+              "nsfw_or_nsfl": 0.07827381439773078
+            },
+            "risk_score": 0.04645380170104794,
+            "risk_score_combined": 0.07827381439773078,
+            "top_label": "SFW",
+            "top_probability": 0.9217261856022693,
+            "probability_sum": 1
+          },
+          "median_total_ms": 89.2,
+          "p95_total_ms": 108.0,
+          "max_total_ms": 108.9,
+          "median_inference_ms": 86.7,
+          "p95_inference_ms": 105.6,
+          "max_inference_ms": 106.0
+        },
+        "memory": {
+          "page_no_model": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 15,
+              "working_set_mb": 815.4,
+              "private_mb": 446.2,
+              "peak_working_set_total_mb": 827.1,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 0.59,
+              "total_mb": 1.75,
+              "embedder_used_mb": 1.32
+            }
+          },
+          "after_model_load": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 15,
+              "working_set_mb": 923.8,
+              "private_mb": 554.3,
+              "peak_working_set_total_mb": 986.9,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 2.51,
+              "total_mb": 5.9,
+              "embedder_used_mb": 0.36
+            }
+          },
+          "after_first_inference": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 15,
+              "working_set_mb": 932.2,
+              "private_mb": 560.9,
+              "peak_working_set_total_mb": 986.9,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 2.69,
+              "total_mb": 5.9,
+              "embedder_used_mb": 0.76
+            }
+          },
+          "after_warm": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 15,
+              "working_set_mb": 952.9,
+              "private_mb": 578.2,
+              "peak_working_set_total_mb": 991.0,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 2.68,
+              "total_mb": 5.4,
+              "embedder_used_mb": 0.78
+            }
+          },
+          "incremental_model_ws_mb": 108.4,
+          "incremental_model_private_mb": 108.1,
+          "incremental_warm_ws_mb": 137.5,
+          "incremental_warm_private_mb": 132.0,
+          "peak_total_process_tree_mb": 991.0,
+          "settled_working_set_mb": 952.9,
+          "settled_private_mb": 578.2,
+          "js_heap_after_warm_mb": 2.68
+        },
+        "parity": null,
+        "model_load_ms": 391.9,
+        "first_inference_total_ms": 124.7,
+        "first_inference_onnx_ms": 119.3,
+        "warm_median_total_ms": 89.2,
+        "warm_p95_total_ms": 108.0,
+        "warm_max_total_ms": 108.9,
+        "warm_median_inference_ms": 86.7,
+        "warm_p95_inference_ms": 105.6,
+        "warm_max_inference_ms": 106.0,
+        "peak_total_process_tree_mb": 991.0,
+        "settled_working_set_mb": 952.9,
+        "incremental_model_ws_mb": 108.4,
+        "incremental_model_private_mb": 108.1,
+        "incremental_warm_ws_mb": 137.5,
+        "incremental_warm_private_mb": 132.0,
+        "js_heap_after_warm_mb": 2.68,
+        "run_consistent": true,
+        "run": 4,
+        "order_position": 1
+      },
+      {
+        "model_id": "owen-xs",
+        "ok": true,
+        "error": null,
+        "errors": {
+          "load": 0,
+          "first_inference": 0,
+          "warmup": 0,
+          "measured": 0,
+          "parity": 0
+        },
+        "errors_count": 0,
+        "load": {
+          "load_ms": 404.2,
+          "fetch_ms": 24.3,
+          "session_create_ms": 379.9,
+          "total_ms": 404.3,
+          "input_names": [
+            "image"
+          ],
+          "output_names": [
+            "probabilities"
+          ]
+        },
+        "first_inference": {
+          "total_ms": 144,
+          "inference_ms": 138.8,
+          "decode_ms": 2.3,
+          "preprocess_ms": 1.8,
+          "postprocess_ms": 0.7,
+          "output": {
+            "model_id": "owen-xs",
+            "labels": [
+              "NSFL",
+              "NSFW",
+              "SFW"
+            ],
+            "probabilities": [
+              0.03182001269668284,
+              0.04645380170104794,
+              0.9217261856022693
+            ],
+            "label_scores": {
+              "NSFL": 0.03182001269668284,
+              "NSFW": 0.04645380170104794,
+              "SFW": 0.9217261856022693
+            },
+            "risk_scores": {
+              "nsfw": 0.04645380170104794,
+              "nsfl": 0.03182001269668284,
+              "nsfw_or_nsfl": 0.07827381439773078
+            },
+            "risk_score": 0.04645380170104794,
+            "risk_score_combined": 0.07827381439773078,
+            "top_label": "SFW",
+            "top_probability": 0.9217261856022693,
+            "probability_sum": 1
+          },
+          "signature": "{\"top_label\":\"SFW\",\"probabilities\":[0.03182001,0.0464538,0.92172619]}"
+        },
+        "warm": {
+          "warmup": 5,
+          "requested": 25,
+          "completed": 25,
+          "errors": 0,
+          "total_ms": [
+            102.8,
+            105.2,
+            101.9,
+            97.3,
+            106.3,
+            104.7,
+            95.0,
+            98.5,
+            107.3,
+            108.2,
+            83.8,
+            78.5,
+            62.1,
+            89.0,
+            83.7,
+            95.0,
+            93.7,
+            80.9,
+            84.8,
+            107.9,
+            75.7,
+            99.4,
+            93.9,
+            79.8,
+            77.1
+          ],
+          "inference_ms": [
+            100.5,
+            102.2,
+            98.6,
+            93.0,
+            103.5,
+            101.4,
+            92.2,
+            95.5,
+            104.1,
+            105.3,
+            81.2,
+            75.7,
+            58.2,
+            87.1,
+            81.5,
+            91.7,
+            91.5,
+            78.1,
+            82.9,
+            105.4,
+            73.0,
+            96.8,
+            90.3,
+            77.3,
+            72.2
+          ],
+          "unique_signatures": 1,
+          "first_signature": "{\"top_label\":\"SFW\",\"probabilities\":[0.03182001,0.0464538,0.92172619]}",
+          "last_signature": "{\"top_label\":\"SFW\",\"probabilities\":[0.03182001,0.0464538,0.92172619]}",
+          "first_output": {
+            "model_id": "owen-xs",
+            "labels": [
+              "NSFL",
+              "NSFW",
+              "SFW"
+            ],
+            "probabilities": [
+              0.03182001269668284,
+              0.04645380170104794,
+              0.9217261856022693
+            ],
+            "label_scores": {
+              "NSFL": 0.03182001269668284,
+              "NSFW": 0.04645380170104794,
+              "SFW": 0.9217261856022693
+            },
+            "risk_scores": {
+              "nsfw": 0.04645380170104794,
+              "nsfl": 0.03182001269668284,
+              "nsfw_or_nsfl": 0.07827381439773078
+            },
+            "risk_score": 0.04645380170104794,
+            "risk_score_combined": 0.07827381439773078,
+            "top_label": "SFW",
+            "top_probability": 0.9217261856022693,
+            "probability_sum": 1
+          },
+          "last_output": {
+            "model_id": "owen-xs",
+            "labels": [
+              "NSFL",
+              "NSFW",
+              "SFW"
+            ],
+            "probabilities": [
+              0.03182001269668284,
+              0.04645380170104794,
+              0.9217261856022693
+            ],
+            "label_scores": {
+              "NSFL": 0.03182001269668284,
+              "NSFW": 0.04645380170104794,
+              "SFW": 0.9217261856022693
+            },
+            "risk_scores": {
+              "nsfw": 0.04645380170104794,
+              "nsfl": 0.03182001269668284,
+              "nsfw_or_nsfl": 0.07827381439773078
+            },
+            "risk_score": 0.04645380170104794,
+            "risk_score_combined": 0.07827381439773078,
+            "top_label": "SFW",
+            "top_probability": 0.9217261856022693,
+            "probability_sum": 1
+          },
+          "median_total_ms": 95.0,
+          "p95_total_ms": 107.9,
+          "max_total_ms": 108.2,
+          "median_inference_ms": 91.7,
+          "p95_inference_ms": 105.3,
+          "max_inference_ms": 105.4
+        },
+        "memory": {
+          "page_no_model": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 15,
+              "working_set_mb": 806.1,
+              "private_mb": 435.5,
+              "peak_working_set_total_mb": 815.9,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 0.59,
+              "total_mb": 1.75,
+              "embedder_used_mb": 1.32
+            }
+          },
+          "after_model_load": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 15,
+              "working_set_mb": 922.2,
+              "private_mb": 552.6,
+              "peak_working_set_total_mb": 981.5,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 2.51,
+              "total_mb": 5.65,
+              "embedder_used_mb": 0.36
+            }
+          },
+          "after_first_inference": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 15,
+              "working_set_mb": 929.8,
+              "private_mb": 558.5,
+              "peak_working_set_total_mb": 981.5,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 2.69,
+              "total_mb": 5.65,
+              "embedder_used_mb": 0.76
+            }
+          },
+          "after_warm": {
+            "process_tree": {
+              "status": "MEASURED",
+              "processes": 15,
+              "working_set_mb": 945.5,
+              "private_mb": 571.6,
+              "peak_working_set_total_mb": 984.9,
+              "method": "sum of WorkingSetSize, PrivateUsage and per-process PeakWorkingSetSize for live msedge processes in the browser process tree"
+            },
+            "js_heap": {
+              "status": "MEASURED",
+              "used_mb": 2.67,
+              "total_mb": 5.15,
+              "embedder_used_mb": 0.78
+            }
+          },
+          "incremental_model_ws_mb": 116.1,
+          "incremental_model_private_mb": 117.1,
+          "incremental_warm_ws_mb": 139.4,
+          "incremental_warm_private_mb": 136.1,
+          "peak_total_process_tree_mb": 984.9,
+          "settled_working_set_mb": 945.5,
+          "settled_private_mb": 571.6,
+          "js_heap_after_warm_mb": 2.67
+        },
+        "parity": null,
+        "model_load_ms": 404.2,
+        "first_inference_total_ms": 144,
+        "first_inference_onnx_ms": 138.8,
+        "warm_median_total_ms": 95.0,
+        "warm_p95_total_ms": 107.9,
+        "warm_max_total_ms": 108.2,
+        "warm_median_inference_ms": 91.7,
+        "warm_p95_inference_ms": 105.3,
+        "warm_max_inference_ms": 105.4,
+        "peak_total_process_tree_mb": 984.9,
+        "settled_working_set_mb": 945.5,
+        "incremental_model_ws_mb": 116.1,
+        "incremental_model_private_mb": 117.1,
+        "incremental_warm_ws_mb": 139.4,
+        "incremental_warm_private_mb": 136.1,
+        "js_heap_after_warm_mb": 2.67,
+        "run_consistent": true,
+        "run": 5,
+        "order_position": 2
+      }
+    ]
+  },
+  "note": "Research only. NOT PRODUCTION. Timings are research measurements, not a production speedup claim. Both models ran on the same hardware, OS, Edge build, runtime, warm-up protocol and measurement script."
+}
