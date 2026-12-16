@@ -1,0 +1,353 @@
+{
+  "schema": "pornguard-perf-report/1",
+  "date": "2026-12-16 09:12:57",
+  "browser": "Microsoft Edge 159.0.4402.55",
+  "os": "win32 Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "runs_per_version": 3,
+  "gate": "median must not be worse than 19% above v0.14.1; scan heap growth <= 10.0 MB",
+  "baseline": {
+    "source": "dist/pornguard-ai-0.14.1.zip",
+    "zip_sha256": "e259b0e5b26b832b42d34b7b2c8da024bf2914b54f9520ab1dc228c3dc04ed0d",
+    "model_sha256": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f",
+    "version": "0.14.1"
+  },
+  "current": {
+    "source": "extension/ worktree",
+    "model_sha256": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f",
+    "version": "0.14.1"
+  },
+  "method": {
+    "profile": "new temporary Edge profile and new Edge process for every run, headless",
+    "flags": "same flags as tools/browser_smoke.py; DNS mapped to 127.0.0.1",
+    "picture": "canvas-drawn 640x480 gradient and shapes, then 1280x720 and 300x500",
+    "timing": "performance.now() around offscreen.js classifyImage() in the probe page",
+    "memory": "sum of per-process PeakWorkingSetSize for the Edge process tree; JS heap via performance.memory when present",
+    "order": "alternating baseline/current order each run"
+  },
+  "versions": {
+    "v0.14.1": {
+      "runs": [
+        {
+          "ok": true,
+          "error": null,
+          "timings": {
+            "cold_ms": 3186.3,
+            "warm_median_ms": 297.75,
+            "warm_max_ms": 443.5,
+            "wide_ms": 395.6,
+            "tall_ms": 284.3
+          },
+          "verdicts": {
+            "cold": "safe",
+            "wide": "safe",
+            "tall": "safe"
+          },
+          "js_heap_used_mb": 6.81,
+          "peak_memory_mb": 1051.3,
+          "working_set_mb": 1009.3,
+          "memory_processes": 16,
+          "memory_status": "MEASURED",
+          "run": 1
+        },
+        {
+          "ok": true,
+          "error": null,
+          "timings": {
+            "cold_ms": 2156.3,
+            "warm_median_ms": 279.1,
+            "warm_max_ms": 328.8,
+            "wide_ms": 315.7,
+            "tall_ms": 290.5
+          },
+          "verdicts": {
+            "cold": "safe",
+            "wide": "safe",
+            "tall": "safe"
+          },
+          "js_heap_used_mb": 6.81,
+          "peak_memory_mb": 1046.8,
+          "working_set_mb": 992.9,
+          "memory_processes": 15,
+          "memory_status": "MEASURED",
+          "run": 2
+        },
+        {
+          "ok": true,
+          "error": null,
+          "timings": {
+            "cold_ms": 1765.6,
+            "warm_median_ms": 276.15,
+            "warm_max_ms": 304.1,
+            "wide_ms": 290.4,
+            "tall_ms": 290.4
+          },
+          "verdicts": {
+            "cold": "safe",
+            "wide": "safe",
+            "tall": "safe"
+          },
+          "js_heap_used_mb": 20.53,
+          "peak_memory_mb": 1088.9,
+          "working_set_mb": 961.0,
+          "memory_processes": 17,
+          "memory_status": "MEASURED",
+          "run": 3
+        }
+      ],
+      "summary": {
+        "cold_ms": {
+          "runs": 3,
+          "min": 1765.6,
+          "median": 2156.3,
+          "max": 3186.3,
+          "mean": 2369.4
+        },
+        "warm_median_ms": {
+          "runs": 3,
+          "min": 276.15,
+          "median": 279.1,
+          "max": 297.75,
+          "mean": 284.33
+        },
+        "warm_max_ms": {
+          "runs": 3,
+          "min": 304.1,
+          "median": 328.8,
+          "max": 443.5,
+          "mean": 358.8
+        },
+        "wide_ms": {
+          "runs": 3,
+          "min": 290.4,
+          "median": 315.7,
+          "max": 395.6,
+          "mean": 333.9
+        },
+        "tall_ms": {
+          "runs": 3,
+          "min": 284.3,
+          "median": 290.4,
+          "max": 290.5,
+          "mean": 288.4
+        },
+        "peak_memory_mb": {
+          "runs": 3,
+          "min": 1046.8,
+          "median": 1051.3,
+          "max": 1088.9,
+          "mean": 1062.33
+        },
+        "working_set_mb": {
+          "runs": 3,
+          "min": 961.0,
+          "median": 992.9,
+          "max": 1009.3,
+          "mean": 987.73
+        },
+        "js_heap_used_mb": {
+          "runs": 3,
+          "min": 6.81,
+          "median": 6.81,
+          "max": 20.53,
+          "mean": 11.38
+        }
+      }
+    },
+    "current": {
+      "runs": [
+        {
+          "ok": true,
+          "error": null,
+          "timings": {
+            "cold_ms": 2765.6,
+            "warm_median_ms": 302.95000000000005,
+            "warm_max_ms": 344,
+            "wide_ms": 249.6,
+            "tall_ms": 242.2
+          },
+          "verdicts": {
+            "cold": "safe",
+            "wide": "safe",
+            "tall": "safe"
+          },
+          "js_heap_used_mb": 20.55,
+          "peak_memory_mb": 1032.1,
+          "working_set_mb": 989.3,
+          "memory_processes": 15,
+          "memory_status": "MEASURED",
+          "run": 1
+        },
+        {
+          "ok": true,
+          "error": null,
+          "timings": {
+            "cold_ms": 2423.6,
+            "warm_median_ms": 274.25,
+            "warm_max_ms": 334.3,
+            "wide_ms": 260.8,
+            "tall_ms": 233.4
+          },
+          "verdicts": {
+            "cold": "safe",
+            "wide": "safe",
+            "tall": "safe"
+          },
+          "js_heap_used_mb": 20.55,
+          "peak_memory_mb": 1040.3,
+          "working_set_mb": 1004.4,
+          "memory_processes": 15,
+          "memory_status": "MEASURED",
+          "run": 2
+        },
+        {
+          "ok": true,
+          "error": null,
+          "timings": {
+            "cold_ms": 1514.6,
+            "warm_median_ms": 139.10000000000002,
+            "warm_max_ms": 154.3,
+            "wide_ms": 243.7,
+            "tall_ms": 242.9
+          },
+          "verdicts": {
+            "cold": "safe",
+            "wide": "safe",
+            "tall": "safe"
+          },
+          "js_heap_used_mb": 19.95,
+          "peak_memory_mb": 1056.6,
+          "working_set_mb": 934.0,
+          "memory_processes": 15,
+          "memory_status": "MEASURED",
+          "run": 3
+        }
+      ],
+      "summary": {
+        "cold_ms": {
+          "runs": 3,
+          "min": 1514.6,
+          "median": 2423.6,
+          "max": 2765.6,
+          "mean": 2234.6
+        },
+        "warm_median_ms": {
+          "runs": 3,
+          "min": 139.1,
+          "median": 274.25,
+          "max": 302.95,
+          "mean": 238.77
+        },
+        "warm_max_ms": {
+          "runs": 3,
+          "min": 154.3,
+          "median": 334.3,
+          "max": 344.0,
+          "mean": 277.53
+        },
+        "wide_ms": {
+          "runs": 3,
+          "min": 243.7,
+          "median": 249.6,
+          "max": 260.8,
+          "mean": 251.37
+        },
+        "tall_ms": {
+          "runs": 3,
+          "min": 233.4,
+          "median": 242.2,
+          "max": 242.9,
+          "mean": 239.5
+        },
+        "peak_memory_mb": {
+          "runs": 3,
+          "min": 1032.1,
+          "median": 1040.3,
+          "max": 1056.6,
+          "mean": 1043.0
+        },
+        "working_set_mb": {
+          "runs": 3,
+          "min": 934.0,
+          "median": 989.3,
+          "max": 1004.4,
+          "mean": 975.9
+        },
+        "js_heap_used_mb": {
+          "runs": 3,
+          "min": 19.95,
+          "median": 20.55,
+          "max": 20.55,
+          "mean": 20.35
+        }
+      }
+    }
+  },
+  "stability_scans": {
+    "scans": 500,
+    "flips": 0,
+    "errors": 0,
+    "first_verdict": "safe",
+    "elapsed_ms": 112255,
+    "warm_median_ms": 213.4,
+    "warm_max_ms": 485.1,
+    "heap_before": 23391413,
+    "heap_after": 17430986,
+    "heap_growth_mb": -5.68,
+    "peak_memory_mb": 1091.9,
+    "memory_status": "MEASURED",
+    "requested_scans": 500
+  },
+  "gates": [
+    {
+      "name": "cold_ms",
+      "baseline": 2156.3,
+      "current": 2423.6,
+      "ratio": 1.124,
+      "status": "PASS"
+    },
+    {
+      "name": "warm_median_ms",
+      "baseline": 279.1,
+      "current": 274.25,
+      "ratio": 0.983,
+      "status": "PASS"
+    },
+    {
+      "name": "warm_max_ms",
+      "baseline": 328.8,
+      "current": 334.3,
+      "ratio": 1.017,
+      "status": "PASS"
+    },
+    {
+      "name": "wide_ms",
+      "baseline": 315.7,
+      "current": 249.6,
+      "ratio": 0.791,
+      "status": "PASS"
+    },
+    {
+      "name": "tall_ms",
+      "baseline": 290.4,
+      "current": 242.2,
+      "ratio": 0.834,
+      "status": "PASS"
+    },
+    {
+      "name": "peak_memory_mb",
+      "baseline": 1051.3,
+      "current": 1040.3,
+      "ratio": 0.99,
+      "status": "PASS"
+    },
+    {
+      "name": "500-scan stability",
+      "baseline": null,
+      "current": "flips=0, errors=0, heap_growth_mb=-5.68",
+      "ratio": null,
+      "status": "PASS"
+    }
+  ],
+  "all_runs_ok": true,
+  "overall_status": "PASS"
+}

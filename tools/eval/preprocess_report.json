@@ -1,0 +1,64 @@
+{
+  "schema": "pornguard-preprocess-report/1",
+  "date": "2026-12-16 09:09:54",
+  "browser": "Microsoft Edge 159.0.4402.55",
+  "model_sha256": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f",
+  "sample": {
+    "images": 30,
+    "method": "30 evenly spaced items from the 120 harmless synthetic fixtures (fixed seed)",
+    "source": "tools/eval/make_synthetic.py (harmless drawings only)"
+  },
+  "targets": {
+    "mean_abs_diff_max": 0.002,
+    "fraction_gt_1_255_max": 0.01
+  },
+  "tensor_comparison": {
+    "entries": 9216000,
+    "mean_abs_diff": 0.00064,
+    "max_abs_diff": 0.05098,
+    "fraction_gt_1_255": 0.019805,
+    "per_image_mean_abs_diff_min": 0.0,
+    "per_image_mean_abs_diff_max": 0.004269,
+    "by_group": {
+      "high_frequency_noise": {
+        "images": 3,
+        "entries": 921600,
+        "mean_abs_diff": 0.002806,
+        "fraction_gt_1_255": 0.116188,
+        "max_abs_diff": 0.039216
+      },
+      "other_abstract_generated": {
+        "images": 27,
+        "entries": 8294400,
+        "mean_abs_diff": 0.000399,
+        "fraction_gt_1_255": 0.009096,
+        "max_abs_diff": 0.05098
+      }
+    }
+  },
+  "target_status": {
+    "mean_abs_diff": "PASS",
+    "fraction_gt_1_255": "FAIL"
+  },
+  "prediction_comparison": {
+    "sensitivity_cases": 90,
+    "verdict_mismatches": 0,
+    "mismatches_by_sensitivity": {
+      "low": 0,
+      "medium": 0,
+      "high": 0
+    },
+    "max_abs_score_delta": 0.0037,
+    "mean_abs_score_delta": 0.000123,
+    "edge_classify_ms_median": 110.0
+  },
+  "status": "FAIL",
+  "notes": [
+    "Edge tensor comes from the real extension/offscreen.js preprocess() in headless Edge.",
+    "Python tensor comes from tools/eval/browser_preprocess.py (cv2 bilinear resize, then black pad).",
+    "cv2 INTER_LINEAR is the closest match to the Edge canvas; area, cubic, Pillow and box resampling were tried and were worse.",
+    "High-frequency random noise fixtures show the largest per-entry difference because bilinear filters in Skia and OpenCV round samples differently.",
+    "A prediction mismatch is recorded even when the tensor limits pass; the Track A run uses the Edge path, so its preprocessed tensor is the Edge tensor itself.",
+    "The fraction target failed on this sample. The failure is reported, not hidden; the Python fast path is not used for the Track A results."
+  ]
+}
