@@ -3,6 +3,8 @@
 // The old keys keep their names: `enabled`, `mode`, `sensitivity` and
 // `revealSuggestive`. A user who updates keeps their choice.
 
+import { normalizeDomain, domainMatches } from "./domains.js";
+
 export const DEFAULTS = {
   // Content protection (AI)
   enabled: true,
@@ -68,19 +70,14 @@ export function lockMinutesLeft(settings) {
 }
 
 // "https://www.Example.com/x" -> "example.com". Empty string when it is not a
-// domain name.
+// valid registrable domain name. The shared normalizer keeps public suffixes
+// such as "co.uk" out of allow and block lists.
 export function cleanDomain(value) {
-  let text = String(value || "").trim().toLowerCase();
-  if (!text) return "";
-  text = text.replace(/^[a-z]+:\/\//, "").replace(/^www\./, "");
-  text = text.split(/[/?#]/)[0].replace(/:\d+$/, "");
-  if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(text)) return "";
-  return text;
+  return normalizeDomain(value);
 }
 
 export function hostAllowed(host, allowList) {
-  const name = String(host || "").toLowerCase();
-  return (allowList || []).some((d) => name === d || name.endsWith("." + d));
+  return (allowList || []).some((d) => domainMatches(host, d));
 }
 
 // One place that decides whether protection is fully on, off, or only partly

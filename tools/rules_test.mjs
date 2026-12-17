@@ -60,6 +60,23 @@ console.log("rules: whitelist");
     "allow beats the block rule",
     allow[0].priority > Math.max(...rules.filter((r) => r.priority !== PRIORITY.allow).map((r) => r.priority))
   );
+
+  const suffixRules = buildRules({
+    settings: {
+      allowList: ["www.co.uk", "co.uk", "www.com.au", "com.au", "www.co.jp", "co.jp", "bad-.com"],
+    },
+    blockedPageUrl: PAGE,
+  });
+  const allowDomains = suffixRules
+    .filter((r) => r.action.type === "allow")
+    .flatMap((r) => r.condition.requestDomains || []);
+  check(
+    "allow rules keep only registrable public-suffix entries",
+    allowDomains.join() === "www.co.uk,www.com.au,www.co.jp",
+    allowDomains.join()
+  );
+  check("allow rules never contain a bare public suffix", !allowDomains.includes("co.uk") && !allowDomains.includes("com.au") && !allowDomains.includes("co.jp"));
+  check("allow rules drop invalid labels", !allowDomains.includes("bad-.com"));
 }
 
 console.log("rules: block list");
@@ -133,6 +150,10 @@ console.log("rules: regex");
   check("look-alike host is safe", !re.test("https://notpornhub.com/x"));
   check("other host is safe", !re.test("https://example.com/pornhub.com"));
   check("clean list drops junk", cleanList(["A.com", "", "#x", "nodot", "a.com"]).length === 1);
+  check(
+    "clean list drops public suffixes and bad labels",
+    cleanList(["co.uk", "www.co.uk", "bad-.com", "-bad.com", "a..com"]).join() === "www.co.uk"
+  );
 }
 
 console.log("rules: adult words");

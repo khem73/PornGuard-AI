@@ -45,6 +45,7 @@ export function createEnv(options = {}) {
       videoWidth: item.width || 800,
       videoHeight: item.height || 600,
       paused: item.paused !== false,
+      ended: item.ended === true,
       readyState: item.readyState === undefined ? 4 : item.readyState,
       textContent: "",
       id: "",
@@ -199,6 +200,17 @@ export function createEnv(options = {}) {
       for (const fn of changeListeners) {
         fn({ settings: { oldValue, newValue: next } }, "local");
       }
+    },
+    changeStorage(next) {
+      const changes = {};
+      for (const [key, value] of Object.entries(next || {})) {
+        changes[key] = { oldValue: storage[key], newValue: value };
+        storage[key] = value;
+      }
+      for (const fn of changeListeners) fn(changes, "local");
+    },
+    intervalCount() {
+      return intervalMap.size;
     },
     chip() {
       return body.children.find((el) => el.id === "guardian-chip") || null;

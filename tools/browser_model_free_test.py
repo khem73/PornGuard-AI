@@ -103,6 +103,53 @@ async def run_checks(report: dict, root: str, headless: bool) -> None:
         await bst.wait_rule_state(browser, session, "redirect")
         await asyncio.sleep(0.5)
         report["states"]["enabled_again"] = await bst.capture(browser, ext_id)
+
+        # Public-suffix allowlist behavior in the real browser DNR engine.
+        await bst.worker_eval(
+            browser,
+            session,
+            """
+            (async () => {
+              const { settings } = await chrome.storage.local.get('settings');
+              await chrome.storage.local.set({
+                settings: {
+                  ...(settings || {}),
+                  allowList: ['www.co.uk', 'co.uk', 'www.com.au', 'com.au', 'www.co.jp', 'co.jp'],
+                  customBlock: ['www.co.uk', 'bad.co.uk', 'www.com.au', 'bad.com.au', 'www.co.jp', 'bad.co.jp'],
+                },
+              });
+            })()
+            """,
+        )
+        await bst.send_from_page(browser, ext_id, {"type": "refreshRules"})
+        report["suffix_allowlist"] = await bst.worker_eval(
+            browser,
+            session,
+            """
+            (async () => {
+              const rules = await chrome.declarativeNetRequest.getDynamicRules();
+              const allowRules = rules.filter((rule) => rule.action.type === 'allow');
+              const allowDomains = allowRules.flatMap((rule) => rule.condition.requestDomains || []);
+              const match = async (url) => {
+                const res = await chrome.declarativeNetRequest.testMatchOutcome({ url, type: 'main_frame' });
+                const ids = new Set((res.matchedRules || []).map((rule) => rule.ruleId));
+                return {
+                  allow: allowRules.filter((rule) => ids.has(rule.id)).length,
+                  total: (res.matchedRules || []).length,
+                };
+              };
+              return {
+                allowDomains,
+                wwwUk: await match('https://www.co.uk/'),
+                badUk: await match('https://bad.co.uk/'),
+                wwwAu: await match('https://www.com.au/'),
+                badAu: await match('https://bad.com.au/'),
+                wwwJp: await match('https://www.co.jp/'),
+                badJp: await match('https://bad.co.jp/'),
+              };
+            })()
+            """,
+        )
     finally:
         bs.stop(browser)
 
@@ -119,6 +166,7 @@ def build_checks(report: dict) -> list[tuple[str, bool, str]]:
     stored = rules.get("stored") or {}
     disabled = (states.get("disabled") or {}).get("popup") or {}
     again = (states.get("enabled_again") or {}).get("popup") or {}
+    suffix = report.get("suffix_allowlist") or {}
     checks = [
         ("model-free build is made", report.get("build", {}).get("returncode") == 0),
         (
@@ -172,6 +220,29 @@ def build_checks(report: dict) -> list[tuple[str, bool, str]]:
             "enabled again says AI image detection is unavailable",
             "ai image detection is unavailable" in again.get("text", "").lower(),
             json.dumps(again),
+        ),
+        (
+            "DNR allow rules keep only registrable public-suffix entries",
+            suffix.get("allowDomains") == ["www.co.uk", "www.com.au", "www.co.jp"],
+            json.dumps(suffix),
+        ),
+        (
+            "DNR allows www.co.uk but not unrelated co.uk sites",
+            (suffix.get("wwwUk") or {}).get("allow", 0) > 0
+            and (suffix.get("badUk") or {}).get("allow", -1) == 0,
+            json.dumps(suffix),
+        ),
+        (
+            "DNR allows www.com.au but not unrelated com.au sites",
+            (suffix.get("wwwAu") or {}).get("allow", 0) > 0
+            and (suffix.get("badAu") or {}).get("allow", -1) == 0,
+            json.dumps(suffix),
+        ),
+        (
+            "DNR allows www.co.jp but not unrelated co.jp sites",
+            (suffix.get("wwwJp") or {}).get("allow", 0) > 0
+            and (suffix.get("badJp") or {}).get("allow", -1) == 0,
+            json.dumps(suffix),
         ),
     ]
     return checks

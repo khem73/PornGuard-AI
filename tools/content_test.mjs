@@ -273,8 +273,9 @@ console.log("content.js: model-free build never pretends a picture is safe");
     chip?.textContent
   );
   check(
-    "the chip says site and keyword blocking still works",
-    /site and keyword blocking still works/i.test(chip?.textContent || ""),
+    "the chip says site and keyword blocking still work and pictures are not checked",
+    /site and keyword blocking still work/i.test(chip?.textContent || "") &&
+      /pictures and videos are not checked/i.test(chip?.textContent || ""),
     chip?.textContent
   );
   const before = env.messages.length;
@@ -338,6 +339,245 @@ console.log("content.js: disable clears marks, stops the timer, enable checks ag
   await flush(60);
   check("enable checks again", env.messages.length > before, `${env.messages.length} vs ${before}`);
   check("enable blocks the picture again", env.elements[0].classList.contains("guardian-explicit"));
+}
+
+console.log("content.js: video frame unavailable stops sampling and shows the warning");
+{
+  const env = await start(
+    { media: [{ tag: "VIDEO", url: "https://example.com/video.mp4", poster: "", paused: false }] },
+    async (message) => {
+      if (message.type === "cachedVerdicts") return { verdicts: {} };
+      if (message.type === "classifyData") {
+        return { error: "ai-unavailable", reason: "model-not-bundled", modelFree: true };
+      }
+      return { verdict: "safe" };
+    }
+  );
+  check("video sampling timer starts", env.intervalCount() === 2, String(env.intervalCount()));
+  env.runInterval();
+  await flush(40);
+  const calls = env.messages.filter((m) => m.type === "classifyData").length;
+  check("one video frame was sent", calls === 1, String(calls));
+  check("video timer is removed after unavailable", env.intervalCount() === 1, String(env.intervalCount()));
+  check(
+    "video page shows the AI unavailable warning",
+    (env.chip()?.textContent || "").includes("AI image detection is unavailable"),
+    env.chip()?.textContent
+  );
+  check("video is not marked after unavailable", marked(env).length === 0);
+  for (let i = 0; i < 3; i += 1) {
+    env.runInterval();
+    await flush(20);
+  }
+  check(
+    "no more video frames are sent after unavailable",
+    env.messages.filter((m) => m.type === "classifyData").length === 1
+  );
+}
+
+console.log("content.js: video timer cleanup at maximum samples and video end");
+{
+  const env = await start(
+    { media: [{ tag: "VIDEO", url: "https://example.com/max.mp4", poster: "", paused: false }] },
+    async (message) => {
+      if (message.type === "cachedVerdicts") return { verdicts: {} };
+      return { verdict: "safe" };
+    }
+  );
+  for (let i = 0; i < 20; i += 1) {
+    env.runInterval();
+    await flush(10);
+  }
+  check("maximum sample count sends 20 frames", env.messages.filter((m) => m.type === "classifyData").length === 20);
+  check("video timer is removed at maximum samples", env.intervalCount() === 1, String(env.intervalCount()));
+
+  const ended = await start(
+    { media: [{ tag: "VIDEO", url: "https://example.com/ended.mp4", poster: "", paused: false }] },
+    async (message) => {
+      if (message.type === "cachedVerdicts") return { verdicts: {} };
+      return { verdict: "safe" };
+    }
+  );
+  ended.elements[0].ended = true;
+  ended.runInterval();
+  await flush(30);
+  check("an ended video sends no frame", ended.messages.filter((m) => m.type === "classifyData").length === 0);
+  check("an ended video removes its timer", ended.intervalCount() === 1, String(ended.intervalCount()));
+}
+
+console.log("content.js: disabling protection stops video timers and ignores in-flight results");
+{
+  const env = await start(
+    { media: [{ tag: "VIDEO", url: "https://example.com/stop.mp4", poster: "", paused: false }] },
+    async (message) => {
+      if (message.type === "cachedVerdicts") return { verdicts: {} };
+      return { verdict: "safe" };
+    }
+  );
+  check("video timer is active before disable", env.intervalCount() === 2, String(env.intervalCount()));
+  env.changeSettings({ enabled: false });
+  await flush(20);
+  check("disable removes all timers", env.intervalCount() === 0, String(env.intervalCount()));
+  env.runInterval();
+  await flush(20);
+  check("disabled video sends no frame", env.messages.filter((m) => m.type === "classifyData").length === 0);
+}
+
+console.log("content.js: in-flight image result after disable adds no mark");
+{
+  let resolveScan;
+  const pending = new Promise((resolve) => {
+    resolveScan = resolve;
+  });
+  const env = await start(
+    { media: [{ tag: "IMG", url: "https://example.com/inflight.jpg" }] },
+    async () => pending
+  );
+  check("image request is in flight", env.messages.filter((m) => m.type === "classify").length === 1);
+  env.changeSettings({ enabled: false });
+  await flush(20);
+  resolveScan({ verdict: "explicit", score: 0.9 });
+  await flush(40);
+  check("late image result adds no mark", marked(env).length === 0);
+  check("late image result adds no blocked count", stats(env).blocked === 0, JSON.stringify(stats(env)));
+  check("late image result leaves chip hidden", !(env.chip()?.classList.contains("guardian-chip-visible")));
+}
+
+console.log("content.js: in-flight video result after disable adds no mark");
+{
+  let resolveFrame;
+  const pending = new Promise((resolve) => {
+    resolveFrame = resolve;
+  });
+  const env = await start(
+    { media: [{ tag: "VIDEO", url: "https://example.com/inflight.mp4", poster: "", paused: false }] },
+    async (message) => {
+      if (message.type === "cachedVerdicts") return { verdicts: {} };
+      if (message.type === "classifyData") return pending;
+      return { verdict: "safe" };
+    }
+  );
+  env.runInterval();
+  await flush(20);
+  check("video frame request is in flight", env.messages.filter((m) => m.type === "classifyData").length === 1);
+  env.changeSettings({ enabled: false });
+  await flush(20);
+  resolveFrame({ verdict: "explicit", score: 0.9 });
+  await flush(40);
+  check("late video result adds no mark", marked(env).length === 0);
+  check("late video result adds no blocked count", stats(env).blocked === 0, JSON.stringify(stats(env)));
+  check("late video result sends no memory write", !env.messages.some((m) => m.type === "rememberMedia"));
+}
+
+console.log("content.js: model-free disable and enable restores the warning");
+{
+  const env = await start(
+    { media: [{ tag: "IMG", url: "https://example.com/mode.jpg" }], storage: { aiMode: "none" } },
+    async () => ({ verdict: "safe" })
+  );
+  check("model-free warning is visible on load", env.chip()?.classList.contains("guardian-chip-visible"));
+  env.changeSettings({ enabled: false });
+  await flush(20);
+  check("model-free warning hides when disabled", !env.chip()?.classList.contains("guardian-chip-visible"));
+  env.changeSettings({ enabled: true });
+  await flush(40);
+  check("model-free warning returns after enable", env.chip()?.classList.contains("guardian-chip-visible"));
+  check("model-free enable sends no scan request", env.messages.filter((m) => m.type === "classify").length === 0);
+}
+
+console.log("content.js: allowlist add and remove transitions");
+{
+  const env = await start(
+    { hostname: "safe.example", media: [{ tag: "IMG", url: "https://safe.example/a.jpg" }], storage: { aiMode: "none" } },
+    async () => ({ verdict: "safe" })
+  );
+  check("warning shows before allowlist", env.chip()?.classList.contains("guardian-chip-visible"));
+  env.changeSettings({ enabled: true, allowList: ["https://WWW.Safe.Example./"] });
+  await flush(30);
+  check("normalized allowlist hides warning", !env.chip()?.classList.contains("guardian-chip-visible"));
+  env.changeSettings({ enabled: true, allowList: [] });
+  await flush(30);
+  check("removing allowlist restores warning", env.chip()?.classList.contains("guardian-chip-visible"));
+
+  const suffix = await start(
+    { hostname: "bad.co.uk", media: [{ tag: "IMG", url: "https://bad.co.uk/a.jpg" }], storage: { aiMode: "none" } },
+    async () => ({ verdict: "safe" })
+  );
+  suffix.changeSettings({ enabled: true, allowList: ["www.co.uk"] });
+  await flush(30);
+  check("www.co.uk allowlist does not hide warning on bad.co.uk", suffix.chip()?.classList.contains("guardian-chip-visible"));
+  const own = await start(
+    { hostname: "www.co.uk", media: [{ tag: "IMG", url: "https://www.co.uk/a.jpg" }], storage: { aiMode: "none" } },
+    async () => ({ verdict: "safe" })
+  );
+  own.changeSettings({ enabled: true, allowList: ["www.co.uk"] });
+  await flush(30);
+  check("www.co.uk allowlist hides warning on www.co.uk", !own.chip()?.classList.contains("guardian-chip-visible"));
+}
+
+console.log("content.js: aiMode none to model and back");
+{
+  const env = await start(
+    { media: [{ tag: "IMG", url: "https://example.com/ai-mode.jpg" }], storage: { aiMode: "none" } },
+    async (message) => (message.type === "classify" ? { verdict: "safe" } : { verdicts: {} })
+  );
+  check("none mode sends no scan", env.messages.filter((m) => m.type === "classify").length === 0);
+  env.changeStorage({ aiMode: "model" });
+  await flush(60);
+  check("model mode starts scanning", env.messages.filter((m) => m.type === "classify").length === 1);
+  check("model mode hides the warning", !env.chip()?.classList.contains("guardian-chip-visible"));
+  env.changeStorage({ aiMode: "none" });
+  await flush(30);
+  check("returning to none shows the warning", env.chip()?.classList.contains("guardian-chip-visible"));
+  const before = env.messages.filter((m) => m.type === "classify").length;
+  env.runInterval();
+  await flush(30);
+  check("returning to none stops new scans", env.messages.filter((m) => m.type === "classify").length === before);
+}
+
+console.log("content.js: only explicit safe follows the clean path");
+{
+  const cases = [
+    { name: "unknown", result: { verdict: "unknown" }, retry: true },
+    { name: "missing verdict", result: {}, retry: true },
+    { name: "empty verdict", result: { verdict: "" }, retry: true },
+    { name: "malformed result", result: "bad", retry: true },
+    { name: "explicit", result: { verdict: "explicit", score: 0.9 }, explicit: true },
+    { name: "suggestive", result: { verdict: "suggestive", score: 0.6 }, suggestive: true },
+    { name: "safe", result: { verdict: "safe", score: 0 }, safe: true },
+  ];
+  for (const item of cases) {
+    const env = await start(
+      { media: [{ tag: "IMG", url: `https://example.com/${item.name.replace(/ /g, "-")}.jpg` }] },
+      async () => item.result
+    );
+    const el = env.elements[0];
+    if (item.explicit) check(`${item.name} is marked explicit`, el.classList.contains("guardian-explicit"));
+    else check(`${item.name} is not marked explicit`, !el.classList.contains("guardian-explicit"));
+    if (item.suggestive) check(`${item.name} is marked suggestive`, el.classList.contains("guardian-suggestive"));
+    else check(`${item.name} is not marked suggestive`, !el.classList.contains("guardian-suggestive"));
+    if (item.retry) {
+      check(`${item.name} is retried`, el.dataset.guardianRetry === "1", el.dataset.guardianRetry);
+      check(`${item.name} is not counted as scanned`, stats(env).scanned === 0, JSON.stringify(stats(env)));
+    } else {
+      check(`${item.name} is not retried`, el.dataset.guardianRetry === undefined, el.dataset.guardianRetry);
+      check(`${item.name} is counted as scanned`, stats(env).scanned === 1, JSON.stringify(stats(env)));
+    }
+    if (item.explicit) check("explicit is blocked", stats(env).blocked === 1 && el.attributes["data-guardian"] === "explicit");
+    if (item.suggestive) check("suggestive is marked", stats(env).blocked === 1 && el.attributes["data-guardian"] === "suggestive");
+    if (item.safe) check("safe is not blocked", stats(env).blocked === 0 && marked(env).length === 0);
+  }
+
+  let calls = 0;
+  const env = await start(
+    { media: [{ tag: "IMG", url: "https://example.com/retry-unknown.jpg" }] },
+    async () => (calls++ === 0 ? { verdict: "unknown" } : { verdict: "safe" })
+  );
+  check("unknown verdict is not cached as clean", env.elements[0].dataset.guardianRetry === "1");
+  env.runInterval();
+  await flush(40);
+  check("unknown verdict is asked again", calls === 2, String(calls));
+  check("second safe answer clears retry", env.elements[0].dataset.guardianRetry === undefined);
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

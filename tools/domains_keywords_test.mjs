@@ -9,7 +9,9 @@ import {
   mergeDomainLists,
   classifyHost,
   validateRemoteUpdate,
+  isPublicSuffix,
 } from "../extension/domains.js";
+import { cleanDomain, hostAllowed } from "../extension/settings.js";
 import {
   URL_KEYWORDS,
   TEXT_KEYWORDS,
@@ -51,6 +53,29 @@ console.log("domains: normalization");
   check("space is invalid", normalizeDomain("space .com") === "");
   check("too long is invalid", normalizeDomain(`${"x".repeat(260)}.com`) === "");
   check("www alone is not stripped into a one-label name", normalizeDomain("www.com") === "www.com");
+  check("www.co.uk is not collapsed to the public suffix", normalizeDomain("www.co.uk") === "www.co.uk");
+  check("co.uk is a public suffix and is rejected", normalizeDomain("co.uk") === "" && isPublicSuffix("co.uk"));
+  check("www.com.au is not collapsed to the public suffix", normalizeDomain("www.com.au") === "www.com.au");
+  check("com.au is rejected", normalizeDomain("com.au") === "");
+  check("co.jp is rejected", normalizeDomain("co.jp") === "");
+  check("www.co.jp is not collapsed to the public suffix", normalizeDomain("www.co.jp") === "www.co.jp");
+  check("www.example.co.uk keeps the registrable name", normalizeDomain("www.example.co.uk") === "example.co.uk");
+  check("www.example.com.au keeps the registrable name", normalizeDomain("www.example.com.au") === "example.com.au");
+  check("www.example.co.jp keeps the registrable name", normalizeDomain("www.example.co.jp") === "example.co.jp");
+  check("org.uk is rejected", normalizeDomain("org.uk") === "");
+  check("www.org.uk is not collapsed", normalizeDomain("www.org.uk") === "www.org.uk");
+  check("blogspot.com is rejected as a private public suffix", normalizeDomain("blogspot.com") === "");
+  check("www.blogspot.com is not collapsed", normalizeDomain("www.blogspot.com") === "www.blogspot.com");
+  check("leading hyphen is invalid", normalizeDomain("-bad.com") === "");
+  check("trailing hyphen is invalid", normalizeDomain("bad-.com") === "");
+  check("empty label is invalid", normalizeDomain("a..com") === "");
+  check("a 63 character label is accepted", normalizeDomain(`${'a'.repeat(63)}.com`) === `${'a'.repeat(63)}.com`);
+  check("a 64 character label is rejected", normalizeDomain(`${'a'.repeat(64)}.com`) === "");
+  check("settings cleanDomain uses the same public-suffix rule", cleanDomain("www.co.uk") === "www.co.uk" && cleanDomain("co.uk") === "");
+  check("settings cleanDomain keeps normal www stripping", cleanDomain("https://www.Example.com/x") === "example.com");
+  check("settings cleanDomain rejects bad labels", cleanDomain("bad-.com") === "" && cleanDomain("-bad.com") === "");
+  check("hostAllowed does not allow a public suffix from www.co.uk", !hostAllowed("bad.co.uk", ["www.co.uk"]));
+  check("hostAllowed allows the exact www.co.uk host", hostAllowed("www.co.uk", ["www.co.uk"]));
 }
 
 console.log("domains: lists and matching");
@@ -92,6 +117,27 @@ console.log("domains: state of one host is allowed, blocked or unknown");
   check("allow suffix look-alike is not allowed", fakeLookalike.state === "unknown", JSON.stringify(fakeLookalike));
   check("no result ever carries a safe state", ![allowed, own, adult, keyword, clean, invalid].some((r) => r.state === "safe"));
   check("allow list beats adult list", classifyHost("safe.example", { allowList: ["safe.example"], adultDomains: ["safe.example"] }).state === "allowed");
+  check(
+    "www.co.uk allow entry does not allow unrelated co.uk sites",
+    classifyHost("bad.co.uk", { allowList: ["www.co.uk"] }).state === "unknown"
+  );
+  check(
+    "www.co.uk allow entry allows its own host and subdomains",
+    classifyHost("www.co.uk", { allowList: ["www.co.uk"] }).state === "allowed" &&
+      classifyHost("sub.www.co.uk", { allowList: ["www.co.uk"] }).state === "allowed"
+  );
+  check(
+    "bare co.uk allow entry is dropped",
+    classifyHost("bad.co.uk", { allowList: ["co.uk"] }).state === "unknown"
+  );
+  check(
+    "www.com.au allow entry does not allow unrelated com.au sites",
+    classifyHost("bad.com.au", { allowList: ["www.com.au"] }).state === "unknown"
+  );
+  check(
+    "www.co.jp allow entry does not allow unrelated co.jp sites",
+    classifyHost("bad.co.jp", { allowList: ["www.co.jp"] }).state === "unknown"
+  );
 }
 
 console.log("domains: remote update validation");
