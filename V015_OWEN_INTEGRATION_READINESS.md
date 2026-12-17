@@ -291,6 +291,10 @@ Keep the existing error path and extend it carefully:
   model-specific adapter prototypes (validation + result normalisation, no
   thresholds).
 - Added `owen_scoring_test.mjs` and tests in `owen_tests.py`.
+- Added `owen_policy_mapping.py` as a research-only policy-evidence mapping
+  proposal (three class scores preserved, model prediction, score margin,
+  near-tie diagnostic, invalid result as UNKNOWN/ERROR, no production verdict).
+- Added licensing resolution, policy mapping and final performance reports.
 - No production integration code was written. No model, threshold, manifest,
   ZIP or production file changed.
 
@@ -307,7 +311,149 @@ Keep the existing error path and extend it carefully:
   validation in the real browser path for output validation, memory, benchmark
   and stability runs.
 
-## 13. What remains uncertain
+## 13. Migration architecture details (PROPOSED — NOT IMPLEMENTED)
+
+Everything in this section is a design proposal. No production feature flag,
+model selector, threshold, policy rule or migration code was added.
+
+### 13.1 Why the two models need different adapters
+
+Owen XS is a whole-image **classifier**: input 224x224 RGB 0..255 NCHW,
+output `[1, 3]` Softmax scores for NSFL, NSFW and SFW, no boxes. NudeNet 320n
+is an **object detector**: input 320x320 padded BGR, raw output `[1, 22, 2100]`
+that becomes boxes and 18 body-part labels. Their tensor shapes, colour order,
+resize behaviour and output structures differ. A model-specific adapter hides
+that difference from shared code. It validates raw output and returns a
+normalised result. See `owen_scoring.py`, `qual_harness/owen_scoring.js` and
+`owen_policy_mapping.py`.
+
+The five proposed layers are:
+
+1. **Model inference** — load pinned ONNX bytes, decode image, resize, run
+   ONNX Runtime Web (one thread, WASM, local only).
+2. **Model-output validation** — require one output named `probabilities`,
+   shape `[1, 3]`, finite values, valid range and sum; reject invalid output
+   with an error code.
+3. **Model-specific evidence mapping** — preserve NSFL, NSFW and SFW scores,
+   name the highest-scoring class as a model prediction (not guaranteed truth),
+   compute score margin and near-tie diagnostic, map separate signals. No
+   threshold and no final protection verdict.
+4. **Shared policy interpretation** — apply separately approved calibrated
+   rules and sensitivity mapping to the evidence. Keep fail-closed invalid
+   rules; never copy NudeNet thresholds onto Owen probabilities.
+5. **Protection response** — apply the existing whole-element blur/hide;
+   store only a versioned verdict record; show accurate status.
+
+### 13.2 Invalid output and shared policy preservation
+
+- Invalid or missing output returns `error` and `UNKNOWN`, never zero or
+  `SAFE`. This includes missing output, wrong shape or length, non-numeric
+  values, NaN, positive/negative Infinity, out-of-range scores, bad probability
+  sums and malformed normalised result fields.
+- `policy.js` currently has pure functions and fail-closed checks
+  (`isScore`, `verdictFromScores`, `rememberedVerdict`). The migration should
+  keep those safety rules and add a classifier policy path only after
+  thresholds are calibrated and approved. Policy receives checked evidence,
+  not raw ONNX tensors.
+- Unknown sensitivity should keep the existing medium fallback only if that
+  product rule is approved; it must not silently treat bad data as safe.
+- Near ties are diagnostic evidence only. They do not decide blur or allow.
+
+### 13.3 Whole-image blur reuse
+
+Current `content.js` blurs or hides the whole `<img>`/`<video>` element and
+`background.js` removes detector labels before replying. No region blur exists
+today. The classifier therefore reuses the existing whole-image response
+without changing CSS blur behaviour. Whether a reveal-for-suggestive button
+stays depends on the product decision about a suggestive band; Owen has no
+suggestive class.
+
+### 13.4 Memory storage change and schema versioning
+
+Current detector memory record in `background.js`:
+
+```text
+url -> { explicit_score, suggestive_score, verdict, ts }
+```
+
+A future classifier record must include model identity, policy version and
+record schema so old and new values cannot be mixed:
+
+```text
+url -> {
+  schema_version: 2,
+  model_id: "owen-xs",
+  model_sha256: "8c28...b689",
+  policy_version: 1,
+  verdict: "explicit" | "suggestive" | "safe" | "unknown",
+  class_scores: { NSFL, NSFW, SFW },
+  score_margin: ...,
+  ts: ...
+}
+```
+
+Rules: keep local storage only and never store image bytes or thumbnails; old
+NudeNet records must be ignored and rescanned, never read as probabilities; a
+record with missing/wrong schema or model id triggers a fresh scan; new
+policy/model versions invalidate old cached verdicts; remember only validated
+verdicts.
+
+### 13.5 Queue and recovery behaviour
+
+Current verified behaviour in frozen v0.14.1:
+
+- `offscreen.js` loads one model session lazily, has a serial promise queue
+  with limit `MAX_QUEUE = 8`, returns `{error: "busy"}` when full, keeps a
+  cached `unavailable` reason on load failure, and closes after 5 idle minutes.
+- `background.js` opens the offscreen page, retries once if the page closed,
+  returns `ai-unavailable` on failure, and deletes `labels` before replying.
+- `content.js` retries a failed check up to `MAX_RETRY = 2` times, then stops;
+  a missing verdict or error is never treated as safe.
+
+Proposed classifier path keeps the same bounded queue, busy response and
+fail-closed retry rules. On session close, call `InferenceSession.release()`
+when supported by the vendored ONNX Runtime Web build. Invalid output or load
+failure returns an error; the page may retry a bounded number of times, but
+never becomes `safe`. Do not add unbounded retries or a background retry loop.
+
+### 13.6 Existing tests that need migration (future work)
+
+| Existing test area | Needed migration work |
+| --- | --- |
+| `tools/policy_test.mjs` | Keep frozen detector policy tests. Add classifier policy boundary tests only after thresholds are approved: invalid score, unknown sensitivity, versioned record, NSFL/NSFW/SFW separation. |
+| `tools/parity_test.py` / `tools/parity_run.mjs` | Keep NudeNet parity against frozen v0.14.1. Add Owen Python/browser adapter parity on harmless pictures and exact input preprocessing. |
+| `tools/browser_smoke.py` | Add Owen hash/file checks, missing-model fail-closed check, valid output check, queue/busy behaviour and one inference. Keep existing NudeNet smoke frozen. |
+| `tools/memory_test.mjs` | Keep detector record tests. Add old-record rejection, wrong model/policy version rejection, remember validation and no-image-storage checks for classifier record. |
+| `tools/content_test.mjs`, `status_test.mjs` | Verify whole-element blur still applies, no detector labels reach page, error/unknown not shown as safe, status wording matches scope. |
+| `tools/eval/` and Track A fixtures | Rerun after governed dataset approval; harmless synthetic fixtures remain NOT accuracy evidence. Precision, recall, TP, FN and FNR stay NOT MEASURED until then. |
+| `tools/model_research/owen_tests.py`, `owen_scoring_test.mjs` | Keep adapter and mapping tests green; extend only for approved migration behavior. |
+
+### 13.7 Model switching and rollback strategy
+
+- **No production feature flag now.** No model selector or dual-model runtime
+  is added in this phase. Cutover requires separate gates and approval.
+- **Keep the frozen baseline.** Preserve `v0.14.1`, its tag, `dist/pornguard-ai-0.14.1.zip`,
+the NudeNet model file and its SHA-256 unchanged. Do not reuse or rename that
+artifact for Owen.
+- **Hash check at load.** A future classifier package must pin the Owen ONNX
+  SHA-256 (`8c28c49d...b689`) and byte size. A mismatch or missing file must
+  fail closed (`ai-unavailable`/error), never return safe.
+- **Rollback by previous release.** If a future release regresses, the user or
+  maintainer can reinstall the frozen v0.14.1 package. Its detector code and
+  model are untouched. Test this path before any future release.
+- **Storage compatibility on rollback.** Old v0.14.1 `rememberedVerdict`
+  requires `explicit_score` and `suggestive_score`; classifier records without
+  those fields are rejected/dropped and rescanned. The classifier path must
+  likewise ignore old NudeNet records. Never reinterpret one model's scores as
+  another model's scores.
+- **No silent downgrade of protection.** If rollback occurs while model files
+  or records are missing, the extension must report an error or unavailable
+  state, not show media as processed or safe.
+- **Optional future dual-model test mode** (if separately approved) would need
+  explicit `model_id` in every message and cache record. It is not designed
+  or implemented here.
+
+## 14. What remains uncertain
 
 - Real-world accuracy, precision, recall, TP, FN and FNR: **NOT MEASURED**.
 - Correct thresholds and sensitivity mapping: **NOT APPROVED / NOT CALIBRATED**.

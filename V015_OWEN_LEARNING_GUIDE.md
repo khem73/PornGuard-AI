@@ -493,9 +493,273 @@ ONNX files, images or fixtures to Git. Reports are aggregate-only.
 ## 10. Final status in one paragraph
 
 The Owen XS contract, output validation, memory profile, same-script
-benchmark, harmless-fixture stability and integration design are documented
-and tested in research code. No production file, threshold, model, manifest or
-ZIP changed. Precision, recall, TP, FN and FNR are NOT MEASURED. Real feeds,
-video, Chrome, WebGPU and store install are NOT TESTED. Owen XS remains
-**LICENSING REVIEW REQUIRED** because training-data rights are unresolved.
-Stop for project-owner review before any integration.
+benchmark, harmless-fixture stability, licensing resolution, policy-evidence
+mapping and integration design are documented and tested in research code. No
+production file, threshold, model, manifest or ZIP changed. Precision,
+recall, TP, FN and FNR are NOT MEASURED. Real feeds, video, Chrome, WebGPU and
+store install are NOT TESTED. Owen XS remains **LICENSING REVIEW REQUIRED**
+because training-data rights are unresolved. Stop for project-owner review
+before any integration.
+
+---
+
+## 11. Core concept refresher with small examples
+
+This section explains each term in simple English. For every concept it says
+what the term means, why PornGuard AI needs it, where it appears in the
+project and what can go wrong.
+
+### 11.1 Classifier versus object detector
+
+- **What it means:** A classifier gives one label and score for the whole
+  picture. An object detector finds each object with a box and a label.
+- **Why PornGuard AI needs it:** NudeNet is a detector. Owen XS is a
+  classifier. They do not return the same kind of answer.
+- **Where it appears:** `engine.js` decodes NudeNet boxes. `owen_scoring.py`
+  reads Owen's three whole-image scores `[NSFL, NSFW, SFW]`.
+- **What can go wrong:** Treating three class scores as if they were body-part
+  boxes, or copying detector thresholds to a classifier, gives wrong policy.
+
+```text
+NudeNet detector: boxes + 18 labels, for example [1, 22, 2100] raw
+Owen XS classifier: one row, three scores, for example [1, 3]
+```
+
+### 11.2 Tensor shapes
+
+- **What it means:** A tensor is a grid of numbers. Its shape says how many
+  values are in each direction.
+- **Why PornGuard AI needs it:** The model rejects or misreads a picture if
+  the tensor shape is wrong.
+- **Where it appears:** `CONTRACTS` in `models.py`; input `[1, 3, 224, 224]`,
+  output `[1, 3]` in `owen_scoring.py`.
+- **What can go wrong:** Sending `[1, 224, 224, 3]` instead of `[1, 3, 224, 224]`
+  gives wrong results or a runtime error.
+
+```python
+batch = 1
+channels = 3
+height = width = 224
+print(batch * channels * height * width)  # 150528 float values
+```
+
+### 11.3 NCHW layout
+
+- **What it means:** NCHW order is `[batch, channels, height, width]`.
+- **Why PornGuard AI needs it:** ONNX Runtime expects the input in this
+  order for Owen XS.
+- **Where it appears:** `models.py` `CONTRACTS['owen-xs']['input_layout']` is
+  `NCHW`; canvas pixel data is rearranged to planar channels.
+- **What can go wrong:** Swapping height/width or mixing pixels and channels
+  can scramble the image without any error.
+
+```python
+# One pixel has RGB values [r, g, b]. NCHW stores all red values,
+# then all green values, then all blue values.
+```
+
+### 11.4 RGB image data
+
+- **What it means:** RGB means red is channel 0, green is channel 1 and blue
+  is channel 2.
+- **Why PornGuard AI needs it:** Owen XS expects RGB. NudeNet's frozen code
+  uses BGR convention.
+- **Where it appears:** `owen_scoring.py` input contract; test red picture
+  checks channel 0 is 255 and channels 1 and 2 are 0.
+- **What can go wrong:** Passing BGR swaps red and blue and changes scores
+  with no error.
+
+```python
+red_pixel = (255, 0, 0)  # R=255, G=0, B=0 in RGB
+```
+
+### 11.5 Float32
+
+- **What it means:** Float32 is a 32-bit number that can hold decimals.
+- **Why PornGuard AI needs it:** The ONNX graph expects `tensor(float)`
+  (float32) input and returns float32 output.
+- **Where it appears:** `models.py` validates `tensor.dtype == np.float32`;
+  browser code creates `Float32Array`.
+- **What can go wrong:** Sending 8-bit integers or float64 causes a contract
+  error or bad numbers if converted incorrectly.
+
+```python
+import numpy as np
+pixels = np.array([0, 128, 255], dtype=np.float32)
+```
+
+### 11.6 Normalisation
+
+- **What it means:** Scaling or shifting input values to the range the model
+  expects. For Owen XS, normalisation is already inside the ONNX graph, so
+  pixels stay 0..255.
+- **Why PornGuard AI needs it:** Double-scaling or using the wrong mean and
+  standard deviation gives the model wrong inputs.
+- **Where it appears:** `models.py` contract says Owen range `[0, 255]` and
+  normalisation is inside the graph; pin README confirms it.
+- **What can go wrong:** Applying ImageNet mean/std in JavaScript before Owen
+  would normalise twice and produce poor scores.
+
+```text
+Owen XS:  pixel 0..255 -> ONNX graph normalisation -> model
+Bad:      pixel 0..255 -> extra manual normalisation -> wrong input
+```
+
+### 11.7 Logits versus Softmax probabilities
+
+- **What it means:** Logits are raw unrestricted scores. Softmax turns them
+  into positive numbers that sum to 1. Softmax values are valid probabilities
+  in form, but they are not automatically calibrated real-world probabilities.
+- **Why PornGuard AI needs it:** Owen's graph already contains Softmax, so the
+  adapter must expect probabilities, not apply Softmax again.
+- **Where it appears:** `validate_owen_outputs.py` found 1 Softmax node;
+  `owen_scoring.py` validates the `probabilities` output and checks sum 1.
+- **What can go wrong:** Applying Softmax twice makes values too flat. Reading
+  logits as probabilities can make range/sum checks fail or hide wrong output.
+
+```python
+import math
+logits = [2.0, 1.0, 0.0]
+exp = [math.exp(x) for x in logits]
+probs = [e / sum(exp) for e in exp]
+print([round(p, 3) for p in probs])  # [0.665, 0.245, 0.09]
+```
+
+### 11.8 Class ordering
+
+- **What it means:** The position of each class in the output row is fixed:
+  index 0 NSFL (gore), index 1 NSFW (adult/suggestive), index 2 SFW (other).
+- **Why PornGuard AI needs it:** Reading index 0 as SFW would reverse safety
+  meaning and cause real harm.
+- **Where it appears:** `OWEN_LABELS = ("NSFL", "NSFW", "SFW")` in
+  `owen_scoring.py`; fixed order in `owen_policy_mapping.py`; pinned config
+  and README are the source because ONNX metadata is empty.
+- **What can go wrong:** Guessing order or reordering outputs silently maps
+  gore to adult content or safe content.
+
+```python
+labels = ["NSFL", "NSFW", "SFW"]
+scores = [0.10, 0.80, 0.10]
+for label, score in zip(labels, scores):
+    print(label, score)
+```
+
+### 11.9 Model-output validation
+
+- **What it means:** Checking shape, type, range, sum and required fields
+  before policy uses a score. Bad data raises an error.
+- **Why PornGuard AI needs it:** A broken model output must never look like a
+  clean picture or zero risk.
+- **Where it appears:** `owen_scoring.py` and `qual_harness/owen_scoring.js`;
+  errors like `wrong_shape`, `non_finite`, `out_of_range`, `invalid_sum`.
+- **What can go wrong:** Clamping missing/NaN values to 0 turns an error into
+  `safe`. An invalid shape can cause silent garbage or a crash later.
+
+```python
+def valid_probabilities(values):
+    if values is None or len(values) != 3:
+        raise ValueError("invalid_probabilities")
+    if any(v < 0 or v > 1 or v != v for v in values):
+        raise ValueError("invalid_value")
+    if abs(sum(values) - 1.0) > 1e-3:
+        raise ValueError("invalid_sum")
+    return True
+```
+
+### 11.10 Score margin
+
+- **What it means:** The difference between the highest and second-highest
+  class scores. A tiny margin is a near tie or exact tie.
+- **Why PornGuard AI needs it:** It shows when the model is unsure between two
+  classes. It is diagnostic evidence, not a verdict.
+- **Where it appears:** `owen_policy_mapping.py` returns `score_margin` and
+  `diagnostic_information` with `exact_tie` and `near_tie`.
+- **What can go wrong:** Treating a near tie as `explicit` or `safe` by itself
+  would make an uncalibrated diagnostic act like a product threshold.
+
+```python
+scores = {"NSFL": 0.10, "NSFW": 0.46, "SFW": 0.44}
+top_two = sorted(scores.values(), reverse=True)[:2]
+margin = round(top_two[0] - top_two[1], 12)  # 0.02
+print(margin <= 0.10)  # True: near tie, diagnostic only
+```
+
+### 11.11 Model-specific adapters
+
+- **What it means:** A small layer that knows one model's input rules, output
+  shape and score conversion, then returns a shared result shape.
+- **Why PornGuard AI needs it:** Detector and classifier use different maths.
+  Shared policy should not contain model-specific parsing.
+- **Where it appears:** `owen_scoring.py` and `qual_harness/owen_scoring.js`;
+  `owen_policy_mapping.py` maps validated scores to evidence.
+- **What can go wrong:** Mixing model maths into `policy.js` or producing
+  NudeNet fields for a classifier creates bugs that are hard to test.
+
+```javascript
+// Research adapter entry point (not production):
+// makeOwenResult(outputs) -> validated named result with NSFL/NSFW/SFW
+```
+
+### 11.12 Policy-evidence separation
+
+- **What it means:** Model layer reports facts and uncertainty. Policy layer
+  applies separately approved product rules and thresholds.
+- **Why PornGuard AI needs it:** No classifier threshold is approved yet.
+  Model evidence must not silently become a block/allow decision.
+- **Where it appears:** `owen_policy_mapping.py` returns `status:
+  EVIDENCE_ONLY`, `policy_decision.verdict: UNKNOWN`, separate NSFL/NSFW/SFW
+  scores, and `UNSUPPORTED_BY_MODEL` for suggestive.
+- **What can go wrong:** Turning highest SFW into SAFE or highest NSFW into
+  BLOCK before calibration gives false confidence. Collapsing NSFL into NSFW
+  hides gore. Invalid results must stay UNKNOWN/ERROR.
+
+```python
+# Research mapping result (short example):
+# status: EVIDENCE_ONLY
+# highest_scoring_class: SFW  -> model prediction, not truth
+# policy_decision: {verdict: UNKNOWN, thresholds_approved: False}
+```
+
+### 11.13 Memory profiling
+
+- **What it means:** Measuring memory at stages: Edge only, page open, model
+  loaded, first inference, repeated scans, dispose. Working set, private bytes
+  and JS heap are different numbers.
+- **Why PornGuard AI needs it:** A browser uses hundreds of MB before any
+  model loads. We must not call total browser memory the model size.
+- **Where it appears:** `owen_memory_profile.py`, `qual_common.py`,
+  `V015_OWEN_MEMORY_PROFILE.md`; earlier 947.8 MB was whole Edge tree peak,
+  not model memory.
+- **What can go wrong:** Reporting total process-tree memory as model
+  footprint misleads reviewers. Ignoring process-count changes can look like
+  a fake memory drop.
+
+```text
+Incremental memory = value after model load - value before model load
+Still includes renderer/WASM overhead; it is not model bytes alone.
+```
+
+### 11.14 Cold and warm benchmarking
+
+- **What it means:** Cold load reads model bytes and creates a session. First
+  inference is the first classification. Warm scans reuse the loaded session.
+- **Why PornGuard AI needs it:** Users feel first-use delay and repeated-scan
+  cost differently. We report them separately with median and p95.
+- **Where it appears:** `owen_benchmark.py` and
+  `V015_OWEN_BENCHMARK_REPORT.md`; 5 alternating repetitions, 5 warm-ups,
+  25 measured warm scans per run.
+- **What can go wrong:** Mixing load time with inference time, using one run,
+  or comparing different probe scripts produces misleading speed claims.
+  Research probe results are not guaranteed production performance.
+
+```text
+cold load -> first inference -> 5 warm-up scans (discarded)
+-> 25 warm scans (report median, p95, max)
+```
+
+### 11.15 What remains uncertain after this guide
+
+Precision, recall, TP, FN and FNR are **NOT MEASURED**. Thresholds are not
+calibrated or approved. The near-tie margin 0.10 is diagnostic only. Licensing
+remains `LICENSING REVIEW REQUIRED — NOT CLEARED FOR PUBLIC REDISTRIBUTION`.
+No production integration was implemented.
