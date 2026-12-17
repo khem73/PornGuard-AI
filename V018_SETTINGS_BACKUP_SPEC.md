@@ -1,6 +1,6 @@
 # PornGuard AI v0.18 — Settings Backup Specification
 
-Status: Design only. Restore is not implemented in this sprint.
+Status: Implemented in V019. See V019_SETTINGS_BACKUP_IMPLEMENTATION.md.
 
 ## Backup contents
 
