@@ -22,6 +22,8 @@ Status words: **VERIFIED**, **PARTIALLY VERIFIED**, **FAILED**, **NOT TESTED**,
 | `metadata_report.json` | Aggregate ONNX metadata report for baseline and both candidates (no local paths). |
 | `edge_feasibility_report.json` | Aggregate Edge results (latency, memory, CPU, stability, benign fixture counts). |
 | `owen_scoring.py` / `qual_harness/owen_scoring.js` | Research-only Owen XS model-specific adapter: output validation and normalised score conversion. No thresholds. |
+| `owen_policy_mapping.py` | Research-only policy-evidence mapping: preserves NSFL/NSFW/SFW, model prediction, score margin and near-tie diagnostic, invalid result as UNKNOWN/ERROR. No thresholds or production verdict. |
+| `V015_OWEN_LICENSE_RESOLUTION.md`, `V015_OWEN_POLICY_MAPPING_PROPOSAL.md`, `V015_OWEN_FINAL_PERFORMANCE_REPORT.md` | Final research-only licensing, policy mapping and performance reports. |
 | `validate_owen_outputs.py` / `owen_output_validation_report.json` | Inspect the pinned Owen ONNX contract, graph operators and deterministic probes; aggregate report. |
 | `qual_harness/` | Isolated qualification probe (`PornGuard Owen Qualification Probe (NOT PRODUCTION)`, no permissions) with `owen_scoring.js`, `qual_probe.js`, `baseline_adapter.js`. |
 | `qual_common.py` | Shared temp-extension builder, Edge launch, probe control, process-tree memory/private/peak snapshots, CDP heap and stats. |

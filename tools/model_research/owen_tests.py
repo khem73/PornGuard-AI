@@ -37,6 +37,7 @@ for path in (HERE, EVAL, TOOLS):
 
 import make_owen_fixtures as extra  # noqa: E402
 import models  # noqa: E402
+import owen_policy_mapping as mapping  # noqa: E402
 import owen_scoring  # noqa: E402
 import report as report_writer  # noqa: E402
 
@@ -185,7 +186,7 @@ def test_fixture_generator() -> None:
     check("additional fixture count is 48", len(specs) == 48)
     check("additional fixture ids unique", len({spec["id"] for spec in specs}) == 48)
     check("additional groups cover all four", {spec["group"] for spec in specs} == set(extra.GROUPS))
-    check("additional fixtures have all expected safe", True)
+    check("additional fixture kinds valid", all(spec["kind"] in {"uniform", "gradient", "noise", "aspect"} for spec in specs))
     check("additional sizes include small and large", any(max(s["w"], s["h"]) < 200 for s in specs) and any(max(s["w"], s["h"]) > 1000 for s in specs))
     check("additional sizes include portrait landscape square", any(s["w"] > s["h"] for s in specs) and any(s["w"] < s["h"] for s in specs) and any(s["w"] == s["h"] for s in specs))
     folder = tempfile.mkdtemp(prefix="pg-owen-fixture-test-")
@@ -279,11 +280,9 @@ def test_no_network_and_isolation() -> None:
             text = fh.read()
         hits = [token for token in forbidden if token in text]
         check(f"no remote-network tokens in {os.path.basename(path)}", hits == [], ",".join(hits))
-        py = path.endswith(".py")
-        if py:
-            pass
     python_files = [
         os.path.join(HERE, "owen_scoring.py"),
+        os.path.join(HERE, "owen_policy_mapping.py"),
         os.path.join(HERE, "validate_owen_outputs.py"),
         os.path.join(HERE, "qual_common.py"),
         os.path.join(HERE, "owen_memory_profile.py"),
@@ -341,6 +340,9 @@ def test_licensing_and_docs() -> None:
         "V015_OWEN_BENCHMARK_REPORT.md",
         "V015_OWEN_STABILITY_REPORT.md",
         "V015_OWEN_LICENSE_REVIEW.md",
+        "V015_OWEN_LICENSE_RESOLUTION.md",
+        "V015_OWEN_POLICY_MAPPING_PROPOSAL.md",
+        "V015_OWEN_FINAL_PERFORMANCE_REPORT.md",
         "V015_OWEN_INTEGRATION_READINESS.md",
         "V015_OWEN_LEARNING_GUIDE.md",
     ]
@@ -351,6 +353,122 @@ def test_licensing_and_docs() -> None:
             with open(path, encoding="utf-8") as fh:
                 text = fh.read()
             check(f"{name} has teaching sections", "What problem is being investigated" in text and "What remains uncertain" in text)
+    license_doc_path = os.path.join(BASE, "V015_OWEN_LICENSE_RESOLUTION.md")
+    if os.path.isfile(license_doc_path):
+        with open(license_doc_path, encoding="utf-8") as fh:
+            license_text = fh.read()
+        check("license resolution has blocked status", "LICENSING REVIEW REQUIRED — NOT CLEARED FOR PUBLIC REDISTRIBUTION" in license_text)
+        check("license resolution separates sections", all(token in license_text for token in ("Verified information", "Partially verified", "Unresolved")))
+    policy_doc_path = os.path.join(BASE, "V015_OWEN_POLICY_MAPPING_PROPOSAL.md")
+    if os.path.isfile(policy_doc_path):
+        with open(policy_doc_path, encoding="utf-8") as fh:
+            policy_text = fh.read()
+        check("policy proposal documents margin and versioning", "score margin" in policy_text.lower() and "schema_version" in policy_text)
+
+
+def test_policy_mapping() -> None:
+    sfw = mapping.policy_evidence_from_result(valid_result())
+    check("policy mapping schema", sfw.get("schema") == mapping.POLICY_MAPPING_SCHEMA)
+    check("policy mapping evidence only", sfw.get("status") == "EVIDENCE_ONLY")
+    check("policy mapping class order NSFL NSFW SFW", sfw.get("class_order") == ["NSFL", "NSFW", "SFW"])
+    check("policy mapping keeps three original scores", sfw.get("class_scores") == {"NSFL": 0.2, "NSFW": 0.3, "SFW": 0.5})
+    check("policy mapping highest SFW", sfw.get("highest_scoring_class") == "SFW")
+    check("policy mapping highest score stored", math.isclose(sfw.get("highest_scoring_score"), 0.5, abs_tol=1e-12))
+    check("policy mapping score margin", math.isclose(sfw.get("score_margin"), 0.2, abs_tol=1e-12))
+    check("policy mapping not near tie", sfw["diagnostic_information"]["near_tie"] is False and sfw["diagnostic_information"]["exact_tie"] is False)
+    check("policy mapping prediction not guaranteed truth", sfw["model_prediction"]["class"] == "SFW" and sfw["model_prediction"]["is_guaranteed_truth"] is False)
+    check("SFW top is not SAFE verdict", sfw["policy_decision"]["verdict"] == "UNKNOWN" and sfw["policy_decision"]["status"] == "NOT_EVALUATED")
+    check("policy mapping adult uses NSFW only", sfw["signals"]["adult"]["source_labels"] == ["NSFW"] and math.isclose(sfw["signals"]["adult"]["probability"], 0.3, abs_tol=1e-12))
+    check("policy mapping gore uses NSFL only", sfw["signals"]["gore"]["source_labels"] == ["NSFL"] and math.isclose(sfw["signals"]["gore"]["probability"], 0.2, abs_tol=1e-12))
+    check("policy mapping suggestive unsupported", sfw["signals"]["suggestive"]["state"] == "UNSUPPORTED_BY_MODEL" and sfw["signals"]["suggestive"]["probability"] is None)
+    check("policy mapping combined derived optional", sfw["signals"]["combined_nsfw_or_nsfl"]["source_labels"] == ["NSFW", "NSFL"] and math.isclose(sfw["signals"]["combined_nsfw_or_nsfl"]["probability"], 0.5, abs_tol=1e-12) and "OPTIONAL" in sfw["signals"]["combined_nsfw_or_nsfl"]["state"])
+    check("policy mapping thresholds not approved", sfw.get("thresholds_approved") is False and all(sig.get("threshold") == "NOT_APPROVED" for sig in sfw["signals"].values()))
+
+    nsfl = mapping.policy_evidence_from_probabilities([0.7, 0.2, 0.1])
+    check("NSFL mapping highest NSFL", nsfl["highest_scoring_class"] == "NSFL" and math.isclose(nsfl["class_scores"]["NSFL"], 0.7, abs_tol=1e-12))
+    check("NSFL is not collapsed into NSFW", math.isclose(nsfl["signals"]["gore"]["probability"], 0.7, abs_tol=1e-12) and math.isclose(nsfl["signals"]["adult"]["probability"], 0.2, abs_tol=1e-12))
+    check("NSFL top is not BLOCK verdict", nsfl["policy_decision"]["verdict"] == "UNKNOWN")
+
+    nsfw = mapping.policy_evidence_from_probabilities([0.1, 0.8, 0.1])
+    check("NSFW mapping highest NSFW", nsfw["highest_scoring_class"] == "NSFW" and math.isclose(nsfw["class_scores"]["NSFW"], 0.8, abs_tol=1e-12))
+    check("NSFW top is not BLOCK verdict", nsfw["policy_decision"]["verdict"] == "UNKNOWN")
+
+    swapped = mapping.policy_evidence_from_probabilities([0.1, 0.3, 0.6])
+    check("class order fixed for reversed SFW values", swapped["highest_scoring_class"] == "SFW" and swapped["class_order"] == ["NSFL", "NSFW", "SFW"])
+    check("SFW top is not SAFE verdict", swapped["policy_decision"]["verdict"] == "UNKNOWN")
+
+    tie = mapping.policy_evidence_from_probabilities([0.5, 0.5, 0.0])
+    check("exact tie highest first class NSFL", tie["highest_scoring_class"] == "NSFL")
+    check("exact tie margin zero", math.isclose(tie["score_margin"], 0.0, abs_tol=1e-12))
+    check("exact tie diagnostic", tie["diagnostic_information"]["exact_tie"] is True and tie["diagnostic_information"]["near_tie"] is True)
+    check("exact tie diagnostic never verdict", tie["policy_decision"]["verdict"] == "UNKNOWN" and tie["model_prediction"]["is_guaranteed_truth"] is False)
+
+    near = mapping.policy_evidence_from_probabilities([0.1, 0.46, 0.44])
+    check("near tie highest NSFW", near["highest_scoring_class"] == "NSFW")
+    check("near tie margin calculated", math.isclose(near["score_margin"], 0.02, abs_tol=1e-12))
+    check("near tie diagnostic", near["diagnostic_information"]["near_tie"] is True and near["diagnostic_information"]["exact_tie"] is False)
+    check("near tie diagnostic never verdict", near["policy_decision"]["verdict"] == "UNKNOWN")
+    for label, result in (("SFW", sfw), ("NSFL", nsfl), ("NSFW", nsfw), ("exact tie", tie), ("near tie", near)):
+        check(f"diagnostic {label} is not final production verdict", result["policy_decision"]["verdict"] == "UNKNOWN" and "verdict" not in result)
+
+    invalid_vectors = (
+        ("wrong array length", [0.5, 0.5], "invalid_probabilities"),
+        ("missing vector", None, "invalid_probabilities"),
+        ("missing value", [0.2, None, 0.8], "invalid_type"),
+        ("NaN", [float("nan"), 0.5, 0.5], "non_finite"),
+        ("positive Infinity", [float("inf"), 0.0, 0.0], "non_finite"),
+        ("negative Infinity", [float("-inf"), 0.0, 0.0], "non_finite"),
+        ("negative score", [-0.1, 0.5, 0.6], "out_of_range"),
+        ("score above one", [1.1, 0.0, 0.0], "out_of_range"),
+        ("sum too low", [0.2, 0.3, 0.4], "invalid_sum"),
+        ("sum too high", [0.5, 0.5, 0.5], "invalid_sum"),
+        ("non-number", ["0.2", 0.3, 0.5], "invalid_type"),
+    )
+    for name, vector, code in invalid_vectors:
+        info = mapping.policy_evidence_from_probabilities(vector)
+        check(f"policy mapping rejects {name}", info.get("status") == "ERROR" and info.get("error") == code and info["policy_decision"]["verdict"] == "UNKNOWN")
+        check(f"policy mapping {name} has no safe result", info.get("class_scores") is None and info.get("score_margin") is None and info.get("diagnostic_information") is None)
+
+    malformed_results = (
+        ("null result", lambda: None, "invalid_result"),
+        ("missing field", lambda: _without_field(valid_result(), "top_label"), "missing_field"),
+        ("bad probability sum", lambda: _with_field(valid_result(), "probabilities", [0.2, 0.2, 0.2]), "invalid_sum"),
+        ("out of range result", lambda: _with_field(valid_result(), "probabilities", [-0.1, 0.5, 0.6]), "out_of_range"),
+        ("wrong top label", lambda: _with_field(valid_result(), "top_label", "NSFW"), "top_label_mismatch"),
+        ("wrong risk score", lambda: _with_field(valid_result(), "risk_scores", {"nsfw": 0.9, "nsfl": 0.2, "nsfw_or_nsfl": 1.1}), "score_mismatch"),
+    )
+    for name, build_result, code in malformed_results:
+        info = mapping.policy_evidence_from_result(build_result())
+        check(f"policy mapping harmless {name} is ERROR/UNKNOWN", info.get("status") == "ERROR" and info.get("error") == code and info["policy_decision"]["verdict"] == "UNKNOWN")
+        check(f"policy mapping {name} is not SAFE", info.get("class_scores") is None and info["policy_decision"]["thresholds_approved"] is False)
+
+    raw_valid = mapping.policy_evidence_from_outputs({"probabilities": Tensor([1, 3], [0.2, 0.3, 0.5])})
+    check("raw output mapping valid evidence only", raw_valid.get("status") == "EVIDENCE_ONLY" and raw_valid.get("class_scores") == {"NSFL": 0.2, "NSFW": 0.3, "SFW": 0.5} and raw_valid["policy_decision"]["verdict"] == "UNKNOWN")
+    raw_invalid = (
+        ("missing output map", None, "missing_output"),
+        ("wrong output name", {"logits": Tensor([1, 3], [0.2, 0.3, 0.5])}, "missing_output"),
+        ("wrong dimensions", {"probabilities": Tensor([1, 2], [0.5, 0.5])}, "wrong_shape"),
+        ("wrong raw length", {"probabilities": Tensor([1, 3], [0.2, 0.8])}, "wrong_shape"),
+        ("non-finite raw output", {"probabilities": Tensor([1, 3], [float("nan"), 0.5, 0.5])}, "non_finite"),
+        ("out-of-range raw output", {"probabilities": Tensor([1, 3], [1.2, 0.0, 0.0])}, "out_of_range"),
+        ("invalid raw sum", {"probabilities": Tensor([1, 3], [0.2, 0.2, 0.2])}, "invalid_sum"),
+    )
+    for name, output_map, code in raw_invalid:
+        info = mapping.policy_evidence_from_outputs(output_map)
+        check(f"raw mapping rejects {name}", info.get("status") == "ERROR" and info.get("error") == code and info["policy_decision"]["verdict"] == "UNKNOWN")
+        check(f"raw mapping {name} is not SAFE", info.get("class_scores") is None and info["policy_decision"]["thresholds_approved"] is False)
+
+
+def _without_field(result: dict, field: str) -> dict:
+    broken = copy.deepcopy(result)
+    del broken[field]
+    return broken
+
+
+def _with_field(result: dict, field: str, value) -> dict:
+    broken = copy.deepcopy(result)
+    broken[field] = value
+    return broken
 
 
 def test_js_adapter() -> None:
@@ -372,6 +490,7 @@ def main() -> int:
         test_malformed_outputs,
         test_input_contract,
         test_fixture_generator,
+        test_policy_mapping,
         test_reports,
         test_no_network_and_isolation,
         test_licensing_and_docs,
