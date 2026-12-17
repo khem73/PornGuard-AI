@@ -29,6 +29,33 @@ const MODELS = {
     kind: "marqo",
     labels: ["nsfw", "safe"],
   },
+  "notsosafety-fp32": {
+    file: "models/notsosafety-fp32.onnx",
+    inputName: "pixels",
+    outputName: "probs",
+    size: 256,
+    quality: "high",
+    kind: "notsosafety",
+    labels: ["sexual/explicit", "violence/gore", "sexual/suggestive", "medium/photo"],
+  },
+  "notsosafety-fp16": {
+    file: "models/notsosafety-fp16.onnx",
+    inputName: "pixels",
+    outputName: "probs",
+    size: 256,
+    quality: "high",
+    kind: "notsosafety",
+    labels: ["sexual/explicit", "violence/gore", "sexual/suggestive", "medium/photo"],
+  },
+  "notsosafety-int8": {
+    file: "models/notsosafety-int8.onnx",
+    inputName: "pixels",
+    outputName: "probs",
+    size: 256,
+    quality: "high",
+    kind: "notsosafety",
+    labels: ["sexual/explicit", "violence/gore", "sexual/suggestive", "medium/photo"],
+  },
 };
 
 const sessions = {};
@@ -82,9 +109,23 @@ function ensureCanvas(size) {
 function preprocessBitmap(bitmap, model) {
   const size = model.size;
   ensureCanvas(size);
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = model.quality;
-  ctx.drawImage(bitmap, 0, 0, size, size);
+  if (model.kind === "notsosafety") {
+    // Letterbox to size: bicubic scale, pad with (128,128,128), centred.
+    const scale = size / Math.max(bitmap.width, bitmap.height);
+    const nw = Math.max(1, Math.round(bitmap.width * scale));
+    const nh = Math.max(1, Math.round(bitmap.height * scale));
+    const ox = Math.floor((size - nw) / 2);
+    const oy = Math.floor((size - nh) / 2);
+    ctx.fillStyle = "rgb(128,128,128)";
+    ctx.fillRect(0, 0, size, size);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(bitmap, 0, 0, bitmap.width, bitmap.height, ox, oy, nw, nh);
+  } else {
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = model.quality;
+    ctx.drawImage(bitmap, 0, 0, size, size);
+  }
   const rgba = ctx.getImageData(0, 0, size, size).data;
   const area = size * size;
   const data = new Float32Array(3 * area);
@@ -93,12 +134,14 @@ function preprocessBitmap(bitmap, model) {
     const g = rgba[p + 1];
     const b = rgba[p + 2];
     if (model.kind === "owen") {
-      // Graph contains normalisation and softmax; input is RGB 0..255.
       data[i] = r;
       data[area + i] = g;
       data[2 * area + i] = b;
+    } else if (model.kind === "notsosafety") {
+      data[i] = (r / 255 - 0.5) / 0.5;
+      data[area + i] = (g / 255 - 0.5) / 0.5;
+      data[2 * area + i] = (b / 255 - 0.5) / 0.5;
     } else {
-      // Softmax is outside the graph; input is RGB (pixel/255 - 0.5) / 0.5.
       data[i] = (r / 255 - 0.5) / 0.5;
       data[area + i] = (g / 255 - 0.5) / 0.5;
       data[2 * area + i] = (b / 255 - 0.5) / 0.5;
@@ -139,6 +182,13 @@ function outputToProbabilities(model, output) {
     const clipped = values.map((value) => Math.min(1, Math.max(0, value)));
     const norm = clipped.reduce((a, b) => a + b, 0);
     probs = clipped.map((value) => value / norm);
+  } else if (model.kind === "notsosafety") {
+    for (const value of values) {
+      if (!Number.isFinite(value) || value < 0 || value > 1) {
+        throw new Error("invalid probability output");
+      }
+    }
+    probs = values.slice();
   } else {
     probs = softmax(values);
   }
@@ -196,7 +246,7 @@ async function classifyBytes(id, bytes, mime) {
   const output = outputs[model.outputName];
   if (!output) throw new Error(`missing output ${model.outputName}`);
   const parsed = outputToProbabilities(model, output);
-  const riskLabel = model.kind === "owen" ? "NSFW" : "nsfw";
+  const riskLabel = model.kind === "owen" ? "NSFW" : (model.kind === "notsosafety" ? model.labels[0] : "nsfw");
   const total = Math.round((performance.now() - started) * 10) / 10;
   const result = {
     ms: total,
