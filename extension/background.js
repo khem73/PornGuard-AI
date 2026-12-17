@@ -31,6 +31,10 @@ const RULES_DEBOUNCE_MS = 400;
 const REMOTE_BLOCKLIST_URL = "";
 const REMOTE_MAX_DOMAINS = 20000;
 const REMOTE_MIN_DOMAINS = 50; // a shorter answer is a broken download
+// Remote blocklist updates are disabled until a signed, authenticated update
+// mechanism exists. An HTTPS URL alone is not enough to trust a list.
+const REMOTE_UPDATES_ENABLED = false;
+const REMOTE_DISABLED_REASON = "disabled-pending-authentication";
 
 function modelFreeResult() {
   return { error: "ai-unavailable", reason: MODEL_FREE_REASON, modelFree: true };
@@ -117,45 +121,25 @@ async function readCategories() {
 // --------------------------------------------------------- remote block list
 
 async function remoteSourceUrl() {
-  const settings = await getSettings();
-  const raw = String(settings.remoteBlocklistUrl || REMOTE_BLOCKLIST_URL || "").trim();
-  return /^https:\/\/[^\s]+$/i.test(raw) ? raw : "";
+  // Remote updates are disabled in every build. Ignore any stored URL.
+  return "";
+}
+
+async function disableRemoteUpdates() {
+  await chrome.storage.local.set({
+    remoteBlocklist: [],
+    remoteStatus: { ok: false, reason: REMOTE_DISABLED_REASON, at: Date.now(), kept: 0 },
+  });
 }
 
 // A failed download returns 0 and keeps the old list. It never throws, so the
 // caller needs no error branch. A bad update is rejected and recorded, so the
 // settings page can show that the old list is still in use.
 async function refreshBlocklist() {
-  const url = await remoteSourceUrl();
-  if (!url) return 0;
-  const previous = await remoteDomains();
-  const at = Date.now();
-  try {
-    const res = await fetch(url, { cache: "no-store" });
-    if (!res.ok) {
-      await chrome.storage.local.set({ remoteStatus: { ok: false, reason: `http-${res.status}`, at, kept: previous.length } });
-      return 0;
-    }
-    const data = await res.json();
-    const checked = validateRemoteUpdate(data, {
-      max: REMOTE_MAX_DOMAINS,
-      min: REMOTE_MIN_DOMAINS,
-      previous,
-    });
-    if (!checked.ok) {
-      await chrome.storage.local.set({ remoteStatus: { ok: false, reason: checked.reason, at, kept: previous.length } });
-      return 0;
-    }
-    await chrome.storage.local.set({
-      remoteBlocklist: checked.domains,
-      remoteFetchedAt: at,
-      remoteStatus: { ok: true, reason: "ok", at, count: checked.domains.length, replaced: previous.length },
-    });
-    return checked.domains.length;
-  } catch (err) {
-    await chrome.storage.local.set({ remoteStatus: { ok: false, reason: "fetch-failed", at, kept: previous.length } });
-    return 0; // offline or bad JSON: the packaged list keeps working
-  }
+  // Remote updates are disabled until an authenticated signed-update mechanism
+  // exists. No network request is made, even when a URL is stored.
+  await disableRemoteUpdates();
+  return 0;
 }
 
 async function remoteDomains() {
@@ -211,7 +195,7 @@ async function applyRules() {
   const useAdultList = settings.enabled && settings.blockAdult;
   await setBigRuleset(useAdultList);
   const packagedDomains = useAdultList ? await readLines(BLOCKLIST_FILE) : [];
-  const remote = useAdultList ? await remoteDomains() : [];
+  const remote = REMOTE_UPDATES_ENABLED && useAdultList ? await remoteDomains() : [];
   const adultDomains = [...new Set([...packagedDomains, ...remote])];
   let categoryDomains = [];
   if (settings.enabled) {
@@ -570,6 +554,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 });
 
 chrome.runtime.onInstalled.addListener((details) => {
+  disableRemoteUpdates().catch(() => {});
   applyRules().catch(() => {});
   chrome.alarms.create("guardian-rules", { periodInMinutes: 720 });
   // A new user sees what the extension does. An update opens no tab, because
@@ -584,6 +569,7 @@ function openWelcome() {
 // Dynamic rules survive a restart, but a re-apply costs nothing and repairs a
 // lost list.
 chrome.runtime.onStartup.addListener(() => {
+  disableRemoteUpdates().catch(() => {});
   applyRules().catch(() => {});
 });
 

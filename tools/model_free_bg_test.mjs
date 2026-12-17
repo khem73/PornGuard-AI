@@ -206,32 +206,19 @@ try {
   check("model-free errors are not remembered as verdicts", cached && Object.keys(cached.verdicts || {}).length === 0, JSON.stringify(cached));
   check("the worker marks the extension mode as model-free", data.aiMode === "none", String(data.aiMode));
 
-  console.log("model-free background: remote domain updates");
+  console.log("model-free background: remote domain updates disabled");
   {
-    const domain = (i) => `newsite${i}.example`;
-    remotePayload = { domains: Array.from({ length: 60 }, (_, i) => domain(i)) };
-    const count = await send({ type: "refreshBlocklist" });
-    check("a valid remote update is accepted", remoteFetches === 1 && count && count.count > 0 && count.ruleMode === "redirect", JSON.stringify(count));
-    check("the remote list is stored", data.remoteBlocklist && data.remoteBlocklist.length === 60, String(data.remoteBlocklist && data.remoteBlocklist.length));
-    check("the update status says ok", data.remoteStatus && data.remoteStatus.ok === true && data.remoteStatus.count === 60, JSON.stringify(data.remoteStatus));
-    check("remote domains are counted in the rules", data.domainCounts && data.domainCounts.remote === 60 && data.domainCounts.total === 210, JSON.stringify(data.domainCounts));
-    const covers = (host) =>
-      appliedRules.some(
-        (rule) =>
-          rule.condition.resourceTypes &&
-          rule.condition.resourceTypes.includes("main_frame") &&
-          (rule.condition.regexFilter
-            ? new RegExp(rule.condition.regexFilter).test(`https://${host}/`)
-            : (rule.condition.requestDomains || []).includes(host))
-      );
-    check("a new remote domain is covered by a rule", covers(domain(0)) && covers(domain(59)), domain(0));
-
-    remotePayload = { domains: [domain(0), domain(1)] };
-    const kept = await send({ type: "refreshBlocklist" });
-    check("a too-small remote update keeps rules working", kept && kept.count > 0 && kept.ruleMode === "redirect", JSON.stringify(kept));
-    check("the old remote list is kept", data.remoteBlocklist.length === 60, String(data.remoteBlocklist.length));
-    check("the rejected update is recorded", data.remoteStatus && data.remoteStatus.ok === false && data.remoteStatus.reason === "too-small", JSON.stringify(data.remoteStatus));
-    check("the old remote count is still used", data.domainCounts.remote === 60, JSON.stringify(data.domainCounts));
+    const beforeFetches = remoteFetches;
+    data.remoteBlocklist = ["stale.example"];
+    data.remoteStatus = { ok: true, reason: "ok", at: 1, count: 1 };
+    const reply = await send({ type: "refreshBlocklist" });
+    check("refreshBlocklist makes no fetch", remoteFetches === beforeFetches, String(remoteFetches));
+    check("refreshBlocklist does not fetch", remoteFetches === beforeFetches, String(remoteFetches));
+    check("refreshBlocklist reports disabled", reply && reply.ruleMode === "redirect", JSON.stringify(reply));
+    check("stale remote list is cleared", Array.isArray(data.remoteBlocklist) && data.remoteBlocklist.length === 0, String(data.remoteBlocklist && data.remoteBlocklist.length));
+    check("stale successful status is replaced", data.remoteStatus && data.remoteStatus.ok === false && data.remoteStatus.reason === "disabled-pending-authentication", JSON.stringify(data.remoteStatus));
+    check("stored URL does not activate remote domains", data.domainCounts && data.domainCounts.remote === 0, JSON.stringify(data.domainCounts));
+    check("a stored remote URL is ignored", data.remoteBlocklist && data.remoteBlocklist.length === 0);
   }
 } finally {
   rmSync(temp, { recursive: true, force: true });

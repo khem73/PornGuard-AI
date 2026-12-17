@@ -310,8 +310,8 @@ It contains no model weights and no ONNX Runtime files.
 
 - Site blocking from the packaged domain lists, categories, safe search,
   custom block/allow lists and URL keyword rules.
-- Remote domain updates when an HTTPS JSON URL is set, with shape, size and
-  sudden-shrink checks. A bad update keeps the old list.
+- Remote domain updates are disabled in this build. No network fetch is made,
+  even when a URL is stored. Signed updates are not implemented yet.
 
 ## What is off
 
