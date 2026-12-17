@@ -67,24 +67,49 @@ def main() -> int:
         if not os.path.isdir(ext_out):
             return 1
 
-        for name in ("models", "vendor", "engine.js", "model_nudenet.js"):
+        for name in ("models", "vendor", "engine.js", "model_nudenet.js", "offscreen.js", "offscreen.html"):
             check(f"no {name} in the model-free copy", not os.path.exists(os.path.join(ext_out, name)))
 
         onnx_files = []
+        wasm_files = []
+        mjs_files = []
+        bin_files = []
+        weight_files = []
+        forbidden_js = []
         zip_files = []
-        for folder, _dirs, files in os.walk(out):
+        vendor_dirs = []
+        for folder, dirs, files in os.walk(out):
+            if os.path.basename(folder) == "vendor":
+                vendor_dirs.append(folder)
             for name in files:
-                if name.endswith(".onnx"):
+                lower = name.lower()
+                if lower.endswith(".onnx"):
                     onnx_files.append(name)
+                if lower.endswith(".wasm"):
+                    wasm_files.append(name)
+                if lower.endswith(".mjs"):
+                    mjs_files.append(name)
+                if lower.endswith(".bin"):
+                    bin_files.append(name)
+                if lower.endswith((".weights", ".pt", ".pth", ".ckpt", ".safetensors")):
+                    weight_files.append(name)
+                if name in ("engine.js", "model_nudenet.js", "offscreen.js", "offscreen.html"):
+                    forbidden_js.append(name)
                 if name.endswith(".zip"):
                     zip_files.append(name)
         check("no .onnx file in the output", onnx_files == [], ",".join(onnx_files))
+        check("no .wasm file in the output", wasm_files == [], ",".join(wasm_files))
+        check("no .mjs file in the output", mjs_files == [], ",".join(mjs_files))
+        check("no .bin file in the output", bin_files == [], ",".join(bin_files))
+        check("no model weight file in the output", weight_files == [], ",".join(weight_files))
+        check("no forbidden AI runtime file in the output", forbidden_js == [], ",".join(forbidden_js))
+        check("no vendor directory in the output", vendor_dirs == [], ",".join(vendor_dirs))
         check("no release ZIP is made", zip_files == [], ",".join(zip_files))
 
         for name in (
             "manifest.json", "background.js", "content.js", "popup.html", "popup.js",
             "options.html", "options.js", "settings.js", "policy.js", "rules.js",
-            "domains.js", "keywords.js", "ai_config.js", "offscreen.js", "offscreen.html",
+            "domains.js", "keywords.js", "ai_config.js", "psl_data.js",
             "blocklist.txt", "categories.json", "rules/adult.json",
         ):
             check(f"{name} is present", os.path.isfile(os.path.join(ext_out, name)))
@@ -112,6 +137,12 @@ def main() -> int:
         check("config provider is none", 'provider: "none"' in config)
         check("config marks MODEL_FREE true", "MODEL_FREE = true" in config)
         check("config has no model file", 'modelFile: ""' in config)
+
+        with open(os.path.join(ext_out, "onboarding.html"), encoding="utf-8") as fh:
+            onboarding = fh.read()
+        check("model-free onboarding says development build", "Development build" in onboarding)
+        check("model-free onboarding says AI image detection is unavailable", "AI image detection" in onboarding and "unavailable" in onboarding)
+        check("model-free onboarding does not claim pictures are checked", "Pictures on other" not in onboarding)
 
         with open(os.path.join(out, "README_DEV.md"), encoding="utf-8") as fh:
             readme = fh.read()
