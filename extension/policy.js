@@ -2,21 +2,6 @@
 // Pure functions only: no browser API and no imports, so the same code runs
 // under Bun in tools/policy_test.mjs and tools/parity_test.py.
 
-export const EXPLICIT_CLASSES = new Set([
-  "FEMALE_GENITALIA_EXPOSED",
-  "MALE_GENITALIA_EXPOSED",
-  "ANUS_EXPOSED",
-  "FEMALE_BREAST_EXPOSED",
-  "BUTTOCKS_EXPOSED",
-]);
-
-export const SUGGESTIVE_CLASSES = new Set([
-  "FEMALE_GENITALIA_COVERED",
-  "FEMALE_BREAST_COVERED",
-  "BUTTOCKS_COVERED",
-  "BELLY_EXPOSED",
-]);
-
 // Sensitivity -> [explicit threshold, suggestive threshold].
 export const SENSITIVITY = {
   low: [0.45, 0.75],
@@ -54,54 +39,6 @@ export function verdictFromScores(explicitScore, suggestiveScore, sensitivity = 
     return { verdict: "suggestive", score: round4(suggestiveScore) };
   }
   return { verdict: "safe", score: round4(Math.max(explicitScore, suggestiveScore)) };
-}
-
-// Same rules as detector.Detector._score.
-export function scoreVerdict(labels, sensitivity = "medium") {
-  if (!Array.isArray(labels)) return { error: "invalid-labels" };
-
-  const best = new Map();
-  for (const item of labels) {
-    if (!isPlainRecord(item) || typeof item.class !== "string" || item.class.length === 0) {
-      return { error: "invalid-labels" };
-    }
-    if (!isScore(item.score)) return { error: "invalid-score" };
-    if (!EXPLICIT_CLASSES.has(item.class) && !SUGGESTIVE_CLASSES.has(item.class)) continue;
-    best.set(item.class, Math.max(best.get(item.class) || 0, item.score));
-  }
-
-  let explicitScore = 0;
-  for (const name of EXPLICIT_CLASSES) {
-    explicitScore = Math.max(explicitScore, best.get(name) || 0);
-  }
-
-  const coveredBreast = best.get("FEMALE_BREAST_COVERED") || 0;
-  const coveredGenitalia = best.get("FEMALE_GENITALIA_COVERED") || 0;
-  const belly = best.get("BELLY_EXPOSED") || 0;
-  const suggested = Math.max(
-    Math.min(coveredBreast, coveredGenitalia) * 1.2,
-    coveredBreast * 0.85,
-    belly * 0.9
-  );
-  const suggestiveScore = round4(Math.min(suggested, 1));
-
-  const decision = verdictFromScores(explicitScore, suggestiveScore, sensitivity);
-  if (decision.error) return decision;
-  const { verdict, score } = decision;
-
-  const reasons = [...best.entries()]
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 4)
-    .map(([name, value]) => `${name}=${value.toFixed(2)}`);
-
-  return {
-    verdict,
-    score,
-    explicit_score: round4(explicitScore),
-    suggestive_score: suggestiveScore,
-    sensitivity,
-    reasons,
-  };
 }
 
 // A fresh model answer must have real scores that agree with its verdict.

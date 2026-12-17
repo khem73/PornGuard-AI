@@ -53,7 +53,7 @@ BORDER_SENSITIVITY = "low"
 
 PROBE_JS = r"""
 import { classifyImage, preprocess } from "./offscreen.js";
-import { scoreVerdict } from "./policy.js";
+import { scoreVerdict } from "./engine.js";
 
 function b64ToBytes(text) {
   const binary = atob(text);
@@ -143,7 +143,7 @@ def js_policy(js_labels: list[dict]) -> dict:
     if not bun:
         raise RuntimeError("Bun not found")
     code = (
-        'import { scoreVerdict } from "./extension/policy.js";\n'
+        'import { scoreVerdict } from "./extension/engine.js";\n'
         "const data = JSON.parse(await Bun.stdin.text());\n"
         "const out = {};\n"
         'for (const s of ["low", "medium", "high"]) out[s] = scoreVerdict(data.labels, s);\n'

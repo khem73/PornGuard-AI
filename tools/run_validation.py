@@ -52,7 +52,9 @@ def main():
         failures += 1
     for f in ["tools/v020_backup_restore.mjs", "tools/v020_diagnostic_privacy.mjs",
               "tools/domains_keywords_test.mjs", "tools/rules_test.mjs",
-              "tools/v022_mock_provider_test.mjs"]:
+              "tools/v022_mock_provider_test.mjs",
+              "tools/v024_golden_parity_test.mjs",
+              "tools/v024_evidence_test.mjs"]:
         if run(f"Bun {f}", [bun, f]) != 0:
             failures += 1
 

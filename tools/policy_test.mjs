@@ -5,9 +5,9 @@ import {
   SENSITIVITY,
   isScore,
   verdictFromScores,
-  scoreVerdict,
   rememberedVerdict,
 } from "../extension/policy.js";
+import { scoreVerdict } from "../extension/engine.js";
 
 let pass = 0;
 let fail = 0;

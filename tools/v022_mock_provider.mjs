@@ -1,5 +1,6 @@
 // V022 mock AI provider (research/test only). Not shipped in the extension.
 import { isScore, verdictFromScores, validateFreshResult, rememberedVerdict } from "../extension/policy.js";
+import { createQueue as createSharedQueue } from "../extension/queue.js";
 
 export const MOCK_PROVIDER_ID = "mock-v022";
 export const MAX_QUEUE = 8;
@@ -92,15 +93,7 @@ export function createMockProvider(opts = {}) {
 }
 
 export function createQueue(provider) {
-  let queueLength = 0;
-  const chain = { tail: Promise.resolve() };
-  return function enqueue(task) {
-    if (queueLength >= MAX_QUEUE) return Promise.resolve({ error: "busy" });
-    queueLength += 1;
-    const run = chain.tail.then(task, task);
-    chain.tail = run.then(() => undefined, () => undefined);
-    return run.finally(() => { queueLength -= 1; });
-  };
+  return createSharedQueue(MAX_QUEUE).enqueue;
 }
 
 export function createProtectionState() {

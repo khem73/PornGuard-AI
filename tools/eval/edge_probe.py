@@ -31,7 +31,7 @@ import browser_smoke as bs  # noqa: E402
 
 PROBE_JS = r"""
 import { classifyImage, preprocess } from "./offscreen.js";
-import { scoreVerdict } from "./policy.js";
+import { scoreVerdict } from "./engine.js";
 
 function b64ToBytes(text) {
   const binary = atob(text);
