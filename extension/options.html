@@ -427,6 +427,18 @@
       </div>
     </section>
 
+    <section style="margin-top:24px">
+      <h2>Settings backup</h2>
+      <div class="card">
+        <p>Export or restore user settings as a local JSON file. No browsing data is included.</p>
+        <button class="small" id="backupExport">Export settings backup</button>
+        <input type="file" id="backupFile" accept="application/json" />
+        <button class="small" id="backupPreview">Preview restore</button>
+        <button class="primary small" id="backupApply" disabled>Apply restore</button>
+        <pre id="backupOut" style="white-space:pre-wrap;margin-top:8px;font-size:12px"></pre>
+      </div>
+    </section>
+
     <div class="toast" id="toast"></div>
 
     <div class="modal" id="modal" hidden>

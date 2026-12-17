@@ -596,3 +596,112 @@ $("diagDownload").addEventListener("click", () => {
   a.click();
   URL.revokeObjectURL(url);
 });
+
+// ---------------------------------------------------------------- settings backup/restore
+
+import { DEFAULTS } from "./settings.js";
+
+const BACKUP_SCHEMA_VERSION = 1;
+let backupPending = null;
+
+function approvedKeys() { return Object.keys(DEFAULTS); }
+
+function validateBackup(obj) {
+  const errors = [];
+  if (!obj || typeof obj !== "object" || Array.isArray(obj)) {
+    return { ok: false, errors: ["Backup must be a JSON object."], settings: null };
+  }
+  if (obj.schemaVersion !== BACKUP_SCHEMA_VERSION) {
+    errors.push(`Unsupported schema version: ${obj.schemaVersion}`);
+  }
+  if (!obj.settings || typeof obj.settings !== "object" || Array.isArray(obj.settings)) {
+    errors.push("Missing or invalid settings object.");
+    return { ok: false, errors, settings: null };
+  }
+  const incoming = obj.settings;
+  const unknown = Object.keys(incoming).filter((k) => !approvedKeys().includes(k));
+  if (unknown.length) errors.push(`Unknown fields: ${unknown.join(", ")}`);
+
+  const next = {};
+  for (const key of approvedKeys()) {
+    if (incoming[key] === undefined) { next[key] = DEFAULTS[key]; continue; }
+    const val = incoming[key];
+    const def = DEFAULTS[key];
+    if (Array.isArray(def)) {
+      if (!Array.isArray(val)) { errors.push(`${key} must be an array.`); continue; }
+      const cleaned = [];
+      for (const item of val) {
+        const host = cleanDomain(item);
+        if (!host) { errors.push(`Invalid domain in ${key}: ${item}`); continue; }
+        if (key === "allowList" && isPublicSuffix(host)) { errors.push(`Public suffix not allowed in allowList: ${host}`); continue; }
+        if (!cleaned.includes(host)) cleaned.push(host);
+      }
+      next[key] = cleaned;
+    } else if (def && typeof def === "object" && !Array.isArray(def)) {
+      if (!val || typeof val !== "object" || Array.isArray(val)) { errors.push(`${key} must be an object.`); continue; }
+      next[key] = { ...def, ...val };
+    } else if (typeof def === "boolean") {
+      if (typeof val !== "boolean") { errors.push(`${key} must be boolean.`); continue; }
+      next[key] = val;
+    } else if (typeof def === "number") {
+      if (typeof val !== "number" || !Number.isFinite(val)) { errors.push(`${key} must be a number.`); continue; }
+      next[key] = val;
+    } else {
+      if (typeof val !== "string") { errors.push(`${key} must be a string.`); continue; }
+      next[key] = val;
+    }
+  }
+  if (errors.length) return { ok: false, errors, settings: null };
+  return { ok: true, errors: [], settings: next };
+}
+
+$("backupExport").addEventListener("click", async () => {
+  const s = await getSettings();
+  const approved = {};
+  for (const key of approvedKeys()) approved[key] = s[key];
+  const backup = {
+    schemaVersion: BACKUP_SCHEMA_VERSION,
+    exportedAt: new Date().toISOString(),
+    extensionVersion: chrome.runtime.getManifest().version,
+    settings: approved,
+  };
+  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "pornguard-settings-backup.json";
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+$("backupPreview").addEventListener("click", async () => {
+  const file = $("backupFile").files?.[0];
+  if (!file) { toast("Choose a backup file first."); return; }
+  if (file.size > 1024 * 1024) { toast("Backup file is too large."); return; }
+  const text = await file.text();
+  let parsed;
+  try { parsed = JSON.parse(text); } catch (e) { parsed = null; }
+  const res = validateBackup(parsed);
+  backupPending = res.ok ? res.settings : null;
+  $("backupOut").textContent = res.ok
+    ? `Valid backup.\nWill replace ${Object.keys(res.settings).length} settings.\nCustom blocked: ${res.settings.customBlock.length}\nAllowlisted: ${res.settings.allowList.length}`
+    : `Invalid backup:\n${res.errors.join("\n")}`;
+  $("backupApply").disabled = !res.ok;
+});
+
+$("backupApply").addEventListener("click", async () => {
+  if (!backupPending) return;
+  const previous = await getSettings();
+  try {
+    settings = await saveSettings(backupPending);
+    await chrome.runtime.sendMessage({ type: "refreshRules" }).catch(() => {});
+    render();
+    toast("Settings restored.");
+  } catch (e) {
+    await saveSettings(previous);
+    await chrome.runtime.sendMessage({ type: "refreshRules" }).catch(() => {});
+    toast("Restore failed. Previous settings restored.");
+  }
+  backupPending = null;
+  $("backupApply").disabled = true;
+});
