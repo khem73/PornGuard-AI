@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-17 22:04:20",
+  "date": "2026-12-17 22:43:24",
   "browser": "",
   "extension_version": "0.14.1",
   "checks": [
@@ -74,8 +74,8 @@
   ],
   "os": "win32 Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
   "extension_name": "PornGuard AI - Content Blocker",
-  "extension_id": "khdaajoiepaamfojaamjeilldpiogfnl",
-  "worker_start_s": 2.47,
+  "extension_id": "lecfhjmblofhelkbonpmablmlccfcaac",
+  "worker_start_s": 2.55,
   "worker_state": {
     "version": "0.14.1",
     "ruleMode": "redirect",
@@ -139,7 +139,7 @@
   },
   "redirect": {
     "from": "https://0-0.asia/",
-    "landed": "chrome-extension://khdaajoiepaamfojaamjeilldpiogfnl/blocked.html",
+    "landed": "chrome-extension://lecfhjmblofhelkbonpmablmlccfcaac/blocked.html",
     "ok": true
   },
   "control_navigation": {
@@ -168,8 +168,8 @@
   },
   "queue": {
     "total": 20,
-    "busy": 12,
-    "verdicts": 8,
+    "busy": 11,
+    "verdicts": 9,
     "other": 0,
     "sample": {
       "verdict": "safe",
@@ -179,7 +179,7 @@
       "sensitivity": "medium",
       "reasons": [],
       "labels": [],
-      "ms": 253.6
+      "ms": 235.8
     }
   },
   "selftest": {
@@ -188,28 +188,28 @@
         "name": "cold run returns a verdict",
         "ok": true,
         "verdict": "safe",
-        "ms": 153.9,
+        "ms": 128.5,
         "labels": 0
       },
       {
         "name": "ten warm runs",
         "ok": true,
-        "first": 147,
-        "median": 145.55,
-        "max": 178,
-        "min": 135.1
+        "first": 124.6,
+        "median": 114.8,
+        "max": 125.4,
+        "min": 97.3
       },
       {
         "name": "wide picture returns a verdict",
         "ok": true,
         "verdict": "safe",
-        "ms": 158
+        "ms": 103.5
       },
       {
         "name": "tall picture returns a verdict",
         "ok": true,
         "verdict": "safe",
-        "ms": 140.5
+        "ms": 96.9
       },
       {
         "name": "junk bytes do not give a safe answer",
@@ -227,7 +227,7 @@
           "suggestive_score": 0,
           "sensitivity": "medium",
           "reasons": [],
-          "ms": 145.1
+          "ms": 102.3
         }
       },
       {
@@ -241,10 +241,10 @@
     ],
     "ok": true,
     "timings": {
-      "cold_ms": 153.9,
-      "warm_median_ms": 145.55,
-      "warm_max_ms": 178,
-      "wide_ms": 158,
+      "cold_ms": 128.5,
+      "warm_median_ms": 114.8,
+      "warm_max_ms": 125.4,
+      "wide_ms": 103.5,
       "model_and_inference": "cold_ms is model load + decode + resize + inference"
     },
     "done": true

@@ -170,6 +170,12 @@ def instrument_background(ext_dir: str) -> None:
     if old not in text:
         raise RuntimeError("background.js test hook target was not found")
     text = text.replace(old, new, 1)
+    # Test-only override: let a scenario force aiMode without fighting applyRules.
+    ai_old = "    aiMode: MODEL_FREE || AI_CONFIG.provider === \"none\" ? \"none\" : \"model\",\n"
+    ai_new = "    aiMode: (await chrome.storage.local.get(\"__testAiMode\")).__testAiMode || (MODEL_FREE || AI_CONFIG.provider === \"none\" ? \"none\" : \"model\"),\n"
+    if ai_old not in text:
+        raise RuntimeError("background.js aiMode target was not found")
+    text = text.replace(ai_old, ai_new, 1)
     listener = "chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {"
     if listener not in text:
         raise RuntimeError("background.js listener target was not found")
@@ -314,9 +320,9 @@ async def run_checks(report: dict, root: str, headless: bool) -> None:
         await worker_set(
             browser,
             session,
-            {"aiMode": "model", "testCalls": {"classify": 0, "classifyData": 0}, "testDataQueue": []},
+            {"aiMode": "model", "__testAiMode": "model", "testCalls": {"classify": 0, "classifyData": 0}, "testDataQueue": []},
         )
-        await asyncio.sleep(0.2)
+        await asyncio.sleep(0.6)
         target, page = await open_page(browser, f"{base_url}/video.html")
         try:
             report["first_page_debug"] = await browser.evaluate(
@@ -372,6 +378,7 @@ async def run_checks(report: dict, root: str, headless: bool) -> None:
             }
         finally:
             await close_page(browser, target)
+        await worker_set(browser, session, {"__testAiMode": None})
 
         # 2. Model-free disable/enable and allowlist transitions.
         await set_settings(browser, session, {"enabled": True, "blockAdult": True, "allowList": []})
@@ -425,6 +432,7 @@ async def run_checks(report: dict, root: str, headless: bool) -> None:
         report["content_public_suffix"] = {"bad": bad, "own": own}
 
         # 4. aiMode none -> model -> none.
+        await worker_set(browser, session, {"__testAiMode": None})
         await set_settings(browser, session, {"enabled": True, "allowList": []})
         await worker_set(
             browser,
