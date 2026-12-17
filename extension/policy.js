@@ -104,6 +104,21 @@ export function scoreVerdict(labels, sensitivity = "medium") {
   };
 }
 
+// A fresh model answer must have real scores that agree with its verdict.
+// Otherwise the caller gets an error, which the page retries; it is never a
+// safe picture.
+export function validateFreshResult(result, sensitivity = "medium") {
+  if (!result || typeof result !== "object") return { error: "ai-unavailable" };
+  if (result.error) return result;
+  const checked = verdictFromScores(result.explicit_score, result.suggestive_score, sensitivity);
+  if (checked.error) return checked;
+  if (result.verdict !== "explicit" && result.verdict !== "suggestive" && result.verdict !== "safe") {
+    return { error: "invalid-verdict" };
+  }
+  if (checked.verdict !== result.verdict) return { error: "invalid-verdict" };
+  return null;
+}
+
 // A remembered record must be a complete, valid record. An invalid record is
 // rejected so the caller can ask for a fresh scan; it is never treated as zero
 // or as a safe picture.

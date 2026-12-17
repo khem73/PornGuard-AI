@@ -5,6 +5,12 @@
 //   allow list (300) > safe search (260) > own block list (200)
 //   > categories (150) > adult list (100) > adult words (90)
 
+import { cleanDomainList, normalizeDomain } from "./domains.js";
+import { URL_KEYWORDS, asciiKeywords } from "./keywords.js";
+
+// The adult word list lives in keywords.js and is re-exported here for callers.
+export { URL_KEYWORDS as KEYWORDS };
+
 export const PRIORITY = {
   allow: 300,
   safeSearch: 260,
@@ -17,21 +23,6 @@ export const PRIORITY = {
 // Adult words. They catch a new site that is not on the list yet, for example
 // "https://www.reddit.com/r/porn/" or "https://example.com/nude-pics".
 // A word must stand alone: "essex.gov.uk" and "pornfree" do not match.
-export const KEYWORDS = [
-  "porn",
-  "porno",
-  "xxx",
-  "nude",
-  "nudes",
-  "naked",
-  "hentai",
-  "nsfw",
-  "milf",
-  "onlyfans",
-  "camgirl",
-  "sextape",
-];
-
 const MAIN_FRAME = ["main_frame"];
 const SUB_FRAME = [
   "sub_frame",
@@ -63,6 +54,11 @@ const SUB_FRAME = [
 export const MAX_REGEX_DOMAINS = 5;
 export const MAX_REGEX_CHARS = 120;
 export const MAX_REQUEST_DOMAINS = 1000;
+// Above this count a list switches to requestDomains and a fixed block page.
+// A regex rule needs one rule per small group; a long list would hit the
+// browser limit of 5000 dynamic rules. The curated list (150) keeps the site
+// name; a large merged list keeps blocking without the name.
+export const MAX_NAMED_DOMAINS = 200;
 
 export const SAFE_SEARCH = [
   {
@@ -93,37 +89,19 @@ export function cleanList(list) {
   const out = [];
   const seen = new Set();
   for (const item of items) {
-    const text = String(item).trim().toLowerCase();
-    if (!text || text.startsWith("#") || !text.includes(".")) continue;
-    if (seen.has(text)) continue;
+    const text = normalizeDomain(item);
+    if (!text || seen.has(text)) continue;
     seen.add(text);
     out.push(text);
   }
   return out;
 }
 
-
 // Domains from the remote JSON file. A bad line is dropped, not trusted: the
 // file comes from the network. The shape is checked, and the length is capped
 // so one broken file cannot fill the disk or the rule limit.
 export function cleanRemoteDomains(list, limit = 20000) {
-  const seen = new Set();
-  const out = [];
-  for (const item of Array.isArray(list) ? list : []) {
-    const text = String(item)
-      .trim()
-      .toLowerCase()
-      .replace(/^https?:\/\//, "")
-      .replace(/\/.*$/, "")
-      .replace(/^\.+/, "");
-    if (!text || text.length > 253) continue;
-    if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(text)) continue;
-    if (seen.has(text)) continue;
-    seen.add(text);
-    out.push(text);
-    if (out.length >= limit) break;
-  }
-  return out;
+  return cleanDomainList(list, limit);
 }
 
 function chunk(list, size = MAX_REQUEST_DOMAINS) {
@@ -158,11 +136,10 @@ function groupDomains(domains, maxChars = MAX_REGEX_CHARS, maxItems = MAX_REGEX_
 }
 
 // One regular expression for all the adult words. Chrome DNR wants a valid
-// RE2 pattern, so the words are plain letters only.
+// RE2 pattern, so the words are plain ASCII tokens, de-duplicated after
+// normalization (upper case and accented input is folded first).
 export function keywordRegex(words) {
-  const list = (Array.isArray(words) ? words : [])
-    .map((word) => String(word).trim().toLowerCase())
-    .filter((word) => /^[a-z0-9]+$/.test(word));
+  const list = asciiKeywords(words);
   if (!list.length) return "";
   const body = list.map(escapeRe).join("|");
   // The word must stand between two non-letters, so "pornfree" and
@@ -254,7 +231,9 @@ export function buildRules({
     if (!withName) {
       const page = plain
         ? { type: "block" }
-        : { type: "redirect", redirect: { extensionPath: extensionPath(blockedPageUrl) } };
+        : target.url
+          ? { type: "redirect", redirect: { url: target.url } }
+          : { type: "redirect", redirect: { extensionPath: extensionPath(blockedPageUrl) } };
       for (const group of chunk(clean)) {
         push({ priority, action: page, condition: { requestDomains: group, resourceTypes: MAIN_FRAME } });
         push({
@@ -265,7 +244,9 @@ export function buildRules({
       }
       return;
     }
-    for (const group of groupDomains(clean)) {
+    // Keep the named block page for the first short part of the list, then
+    // use requestDomains for the rest so a large list never runs out of rules.
+    for (const group of groupDomains(clean.slice(0, MAX_NAMED_DOMAINS))) {
       const regexFilter = regexFor(group);
       push({
         priority,
@@ -278,6 +259,8 @@ export function buildRules({
         condition: { regexFilter, resourceTypes: SUB_FRAME },
       });
     }
+    const rest = clean.slice(MAX_NAMED_DOMAINS);
+    if (rest.length) addBlock(rest, priority, false);
   };
 
   addBlock(settings.customBlock, PRIORITY.customBlock);

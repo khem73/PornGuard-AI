@@ -142,5 +142,43 @@ console.log("status: starting and defaults");
   check("an empty input says off", /off/i.test(empty.text), empty.text);
 }
 
+console.log("status: model-free development build");
+{
+  const MODEL_FREE = {
+    ready: false,
+    loading: false,
+    unavailable: "model-not-bundled",
+    modelFree: true,
+    provider: "none",
+    queue: 0,
+    remembered: 0,
+  };
+  const result = state({ enabled: true, engine: MODEL_FREE, ruleMode: "redirect" });
+  check("model-free with working rules is model_free", result.state === "model_free", JSON.stringify(result));
+  check("model-free is red and done", result.tone === "bad" && result.done === true, JSON.stringify(result));
+  check("model-free says AI image detection is unavailable", /AI image detection is unavailable/i.test(result.text), result.text);
+  check("model-free says site and keyword filtering still work", /site and keyword filtering still work/i.test(result.text), result.text);
+  check("model-free says pictures and videos are not checked", /not checked/i.test(result.text), result.text);
+  check("model-free never says AI ready", !/AI ready/i.test(result.text), result.text);
+  check("model-free reports aiAvailable false", result.aiAvailable === false);
+
+  const block = state({ enabled: true, engine: MODEL_FREE, ruleMode: "block" });
+  check("model-free with plain block is partial", block.state === "partial" && block.tone === "warn", JSON.stringify(block));
+  check("model-free plain block names the missing block page", /block page/i.test(block.text) && /AI image detection is unavailable/i.test(block.text), block.text);
+  check("model-free partial says filtering still works", /Site and keyword filtering still work/i.test(block.text), block.text);
+
+  const limited = state({ enabled: true, engine: MODEL_FREE, ruleMode: "redirect", ruleError: "1 rule refused" });
+  check("model-free with limited rules is partial", limited.state === "partial" && limited.tone === "warn", JSON.stringify(limited));
+  check("model-free limited rules names the limit", /some site rules are limited/i.test(limited.text), limited.text);
+
+  const noRules = state({ enabled: true, engine: MODEL_FREE, ruleMode: "failed" });
+  check("model-free with failed rules is rules_unavailable", noRules.state === "rules_unavailable", JSON.stringify(noRules));
+  check("model-free failed rules says protection is not working", /not working/i.test(noRules.text), noRules.text);
+  check("model-free failed rules does not claim AI checks pictures", !/AI still checks/i.test(noRules.text), noRules.text);
+
+  const off = state({ enabled: false, engine: MODEL_FREE, ruleMode: "redirect" });
+  check("model-free disabled still says off", off.state === "disabled" && /off/i.test(off.text), JSON.stringify(off));
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

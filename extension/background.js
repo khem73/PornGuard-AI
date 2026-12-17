@@ -10,9 +10,11 @@
 //   5. Read the remote block list every 12 hours, so a new adult site is
 //      blocked without a new release.
 
-import { isScore, rememberedVerdict, verdictFromScores } from "./policy.js";
+import { validateFreshResult, isScore, rememberedVerdict, verdictFromScores } from "./policy.js";
 import { getSettings } from "./settings.js";
-import { buildRules, categoryList, cleanRemoteDomains, KEYWORDS } from "./rules.js";
+import { buildRules, categoryList, KEYWORDS } from "./rules.js";
+import { validateRemoteUpdate } from "./domains.js";
+import { AI_CONFIG, MODEL_FREE, MODEL_FREE_REASON } from "./ai_config.js";
 
 const BLOCKLIST_FILE = "blocklist.txt";
 const BIG_META_FILE = "blocklist-meta.json";
@@ -29,6 +31,22 @@ const RULES_DEBOUNCE_MS = 400;
 const REMOTE_BLOCKLIST_URL = "";
 const REMOTE_MAX_DOMAINS = 20000;
 const REMOTE_MIN_DOMAINS = 50; // a shorter answer is a broken download
+
+function modelFreeResult() {
+  return { error: "ai-unavailable", reason: MODEL_FREE_REASON, modelFree: true };
+}
+
+function modelFreeStatus(base = {}) {
+  return {
+    ready: false,
+    loading: false,
+    unavailable: MODEL_FREE_REASON,
+    modelFree: true,
+    provider: "none",
+    queue: 0,
+    ...base,
+  };
+}
 
 // url -> { explicit_score, suggestive_score, verdict, ts }
 const memory = new Map();
@@ -98,20 +116,44 @@ async function readCategories() {
 
 // --------------------------------------------------------- remote block list
 
+async function remoteSourceUrl() {
+  const settings = await getSettings();
+  const raw = String(settings.remoteBlocklistUrl || REMOTE_BLOCKLIST_URL || "").trim();
+  return /^https:\/\/[^\s]+$/i.test(raw) ? raw : "";
+}
+
 // A failed download returns 0 and keeps the old list. It never throws, so the
-// caller needs no error branch.
+// caller needs no error branch. A bad update is rejected and recorded, so the
+// settings page can show that the old list is still in use.
 async function refreshBlocklist() {
-  if (!REMOTE_BLOCKLIST_URL) return 0;
+  const url = await remoteSourceUrl();
+  if (!url) return 0;
+  const previous = await remoteDomains();
+  const at = Date.now();
   try {
-    const res = await fetch(REMOTE_BLOCKLIST_URL, { cache: "no-store" });
-    if (!res.ok) return 0;
+    const res = await fetch(url, { cache: "no-store" });
+    if (!res.ok) {
+      await chrome.storage.local.set({ remoteStatus: { ok: false, reason: `http-${res.status}`, at, kept: previous.length } });
+      return 0;
+    }
     const data = await res.json();
-    const raw = Array.isArray(data) ? data : (data && data.domains) || [];
-    const domains = cleanRemoteDomains(raw, REMOTE_MAX_DOMAINS);
-    if (domains.length < REMOTE_MIN_DOMAINS) return 0; // a broken answer
-    await chrome.storage.local.set({ remoteBlocklist: domains, remoteFetchedAt: Date.now() });
-    return domains.length;
+    const checked = validateRemoteUpdate(data, {
+      max: REMOTE_MAX_DOMAINS,
+      min: REMOTE_MIN_DOMAINS,
+      previous,
+    });
+    if (!checked.ok) {
+      await chrome.storage.local.set({ remoteStatus: { ok: false, reason: checked.reason, at, kept: previous.length } });
+      return 0;
+    }
+    await chrome.storage.local.set({
+      remoteBlocklist: checked.domains,
+      remoteFetchedAt: at,
+      remoteStatus: { ok: true, reason: "ok", at, count: checked.domains.length, replaced: previous.length },
+    });
+    return checked.domains.length;
   } catch (err) {
+    await chrome.storage.local.set({ remoteStatus: { ok: false, reason: "fetch-failed", at, kept: previous.length } });
     return 0; // offline or bad JSON: the packaged list keeps working
   }
 }
@@ -219,6 +261,8 @@ async function applyRules() {
   await chrome.storage.local.set({
     blocklistSize: adultDomains.length + (useAdultList ? await bigListCount() : 0),
     categoryCount: categoryDomains.length,
+    domainCounts: { packaged: packagedDomains.length, remote: remote.length, total: adultDomains.length },
+    aiMode: MODEL_FREE || AI_CONFIG.provider === "none" ? "none" : "model",
     ruleCount: count,
     ruleMode: mode,
     ruleError: error,
@@ -301,23 +345,10 @@ function remember(url, result) {
   return true;
 }
 
-// A fresh answer must have real scores that agree with its verdict. Otherwise
-// the caller gets an error, which the page retries; it is never a safe picture.
-function freshResultError(result, sensitivity) {
-  if (!result || typeof result !== "object") return { error: "ai-unavailable" };
-  if (result.error) return result;
-  const checked = verdictFromScores(result.explicit_score, result.suggestive_score, sensitivity);
-  if (checked.error) return checked;
-  if (result.verdict !== "explicit" && result.verdict !== "suggestive" && result.verdict !== "safe") {
-    return { error: "invalid-verdict" };
-  }
-  if (checked.verdict !== result.verdict) return { error: "invalid-verdict" };
-  return null;
-}
-
 // ------------------------------------------------------------------ engine
 
 async function ensureOffscreen() {
+  if (MODEL_FREE || AI_CONFIG.provider === "none") throw new Error(MODEL_FREE_REASON);
   const contexts = await chrome.runtime.getContexts({ contextTypes: ["OFFSCREEN_DOCUMENT"] });
   if (contexts.length) return;
   if (!creating) {
@@ -340,6 +371,7 @@ async function ensureOffscreen() {
 }
 
 async function askOffscreen(message) {
+  if (MODEL_FREE || AI_CONFIG.provider === "none") return modelFreeResult();
   await ensureOffscreen();
   try {
     const reply = await chrome.runtime.sendMessage({ target: "offscreen", ...message });
@@ -353,6 +385,7 @@ async function askOffscreen(message) {
 }
 
 async function warmUp() {
+  if (MODEL_FREE || AI_CONFIG.provider === "none") return modelFreeResult();
   try {
     return await askOffscreen({ type: "warmUp" });
   } catch (err) {
@@ -361,7 +394,11 @@ async function warmUp() {
 }
 
 async function engineStatus() {
-  let status = { ready: false, loading: false, unavailable: null, queue: 0 };
+  await loadMemory();
+  if (MODEL_FREE || AI_CONFIG.provider === "none") {
+    return modelFreeStatus({ remembered: memory.size });
+  }
+  let status = { ready: false, loading: false, unavailable: null, queue: 0, modelFree: false, provider: AI_CONFIG.provider };
   try {
     const contexts = await chrome.runtime.getContexts({ contextTypes: ["OFFSCREEN_DOCUMENT"] });
     if (contexts.length) {
@@ -370,9 +407,8 @@ async function engineStatus() {
   } catch (err) {
     // The page may have closed between the check and the question. That is not
     // a broken browser, so `unavailable` stays null.
-    status = { ready: false, loading: false, unavailable: null, queue: 0 };
+    status = { ready: false, loading: false, unavailable: null, queue: 0, modelFree: false, provider: AI_CONFIG.provider };
   }
-  await loadMemory();
   return { ...status, remembered: memory.size };
 }
 
@@ -381,6 +417,7 @@ async function engineStatus() {
 async function classifyUrl(url) {
   const settings = await getSettings();
   if (!settings.enabled || !settings.blockAdult) return { verdict: "safe", skipped: true };
+  if (MODEL_FREE || AI_CONFIG.provider === "none") return modelFreeResult();
 
   await loadMemory();
   const known = memory.get(url);
@@ -415,7 +452,7 @@ async function classifyUrl(url) {
     return { error: "ai-unavailable" };
   }
 
-  const invalid = freshResultError(result, settings.sensitivity);
+  const invalid = validateFreshResult(result, settings.sensitivity);
   if (invalid) return invalid;
   if (result.labels) delete result.labels; // the page needs the verdict only
   remember(url, result);
@@ -425,6 +462,7 @@ async function classifyUrl(url) {
 async function classifyDataUrl(dataUrl) {
   const settings = await getSettings();
   if (!settings.enabled || !settings.blockAdult) return { verdict: "safe", skipped: true };
+  if (MODEL_FREE || AI_CONFIG.provider === "none") return modelFreeResult();
   try {
     const blob = await (await fetch(dataUrl)).blob();
     const bytes = new Uint8Array(await blob.arrayBuffer());
@@ -434,7 +472,7 @@ async function classifyDataUrl(dataUrl) {
       mime: blob.type || "image/jpeg",
       sensitivity: settings.sensitivity,
     });
-    const invalid = freshResultError(result, settings.sensitivity);
+    const invalid = validateFreshResult(result, settings.sensitivity);
     if (invalid) return invalid;
     if (result.labels) delete result.labels;
     return result;

@@ -13,6 +13,7 @@ import {
   categoryList,
   cleanList,
   cleanRemoteDomains,
+  keywordRegex,
 } from "../extension/rules.js";
 
 let pass = 0;
@@ -197,7 +198,7 @@ console.log("rules: remote block list");
     `${"x".repeat(300)}.com`,
   ]);
   check("a plain domain is kept and made lower case", clean.includes("newsite.com"), clean.join());
-  check("the scheme and the path are dropped", clean.includes("www.other.com"), clean.join());
+  check("the scheme, www and the path are dropped", clean.includes("other.com"), clean.join());
   check("a leading dot is dropped", clean.includes("dot.com"), clean.join());
   check("a line with a space is dropped", !clean.some((d) => /\s/.test(d)));
   check("a line with no dot is dropped", !clean.includes("no-dot"));
@@ -220,14 +221,60 @@ console.log("rules: size");
   check("rule ids are unique", ids.size === rules.length);
   check(
     "every regex fits the browser memory limit",
-    rules.every((r) => r.condition.regexFilter.length <= MAX_REGEX_CHARS)
+    rules.every((r) => !r.condition.regexFilter || r.condition.regexFilter.length <= MAX_REGEX_CHARS)
   );
   check("under the Chrome limit of 5000", rules.length < 5000, String(rules.length));
-  const page = rules
-    .filter((r) => r.action.type === "redirect")
-    .map((r) => new RegExp(r.condition.regexFilter));
-  const missing = many.filter((d) => !page.some((re) => re.test(`https://${d}/`)));
+  const redirects = rules.filter(
+    (r) => r.action.type === "redirect" && r.condition.resourceTypes.includes("main_frame")
+  );
+  const covered = (host) =>
+    redirects.some((r) =>
+      r.condition.regexFilter
+        ? new RegExp(r.condition.regexFilter).test(`https://${host}/`)
+        : (r.condition.requestDomains || []).includes(host)
+    );
+  const missing = many.filter((d) => !covered(d));
   check("3000 domains are covered", missing.length === 0, missing.slice(0, 3).join());
+}
+
+console.log("rules: large domain list stays under the rule limit");
+{
+  const many = Array.from({ length: 20000 }, (_, i) => `s${i}.example`);
+  const rules = buildRules({
+    settings: {},
+    adultDomains: many,
+    keywords: KEYWORDS,
+    blockedPageUrl: PAGE,
+  });
+  check("20000 domains use fewer than 200 rules", rules.length < 200, String(rules.length));
+  check("the whole set stays under 5000", rules.length < 5000);
+  const pageRules = rules.filter(
+    (r) => r.priority === PRIORITY.adult && r.condition.resourceTypes.includes("main_frame")
+  );
+  check("the short named part keeps the site name", pageRules.some((r) => Boolean(r.condition.regexFilter)));
+  check("the long rest uses requestDomains", pageRules.some((r) => Array.isArray(r.condition.requestDomains)));
+  check(
+    "requestDomains stays at the browser cap of 1000",
+    pageRules.every((r) => !r.condition.requestDomains || r.condition.requestDomains.length <= 1000)
+  );
+  const covered = (host) =>
+    pageRules.some((r) =>
+      r.condition.regexFilter
+        ? new RegExp(r.condition.regexFilter).test(`https://${host}/`)
+        : (r.condition.requestDomains || []).includes(host)
+    );
+  const missing = many.filter((d) => !covered(d));
+  check("all 20000 domains are covered", missing.length === 0, missing.slice(0, 3).join());
+}
+
+console.log("rules: keyword normalization");
+{
+  const re = new RegExp(keywordRegex(["PORN", "porn", " Porno ", "pornografía", "色情"]));
+  check("upper case and duplicates are folded", re.test("https://example.com/porn/"), re.source);
+  check("an accented Latin word folds to ASCII", re.test("https://example.com/pornografia/"), re.source);
+  check("the word still needs a boundary", !re.test("https://example.com/pornfree/"), re.source);
+  check("empty input gives an empty pattern", keywordRegex([]) === "" && keywordRegex(null) === "");
+  check("non-ASCII-only input adds no browser regex", keywordRegex(["色情"]) === "");
 }
 
 console.log("rules: the browser memory limit (Edge 159)");

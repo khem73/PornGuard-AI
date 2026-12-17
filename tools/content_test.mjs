@@ -255,5 +255,90 @@ console.log("content.js: a known-bad media URL is blocked with no scan");
   check("no picture was sent for a known video", !env.messages.some((m) => m.type === "classifyData"));
 }
 
+console.log("content.js: model-free build never pretends a picture is safe");
+{
+  const media = [1, 2, 3].map((i) => ({ tag: "IMG", url: `https://example.com/m${i}.jpg` }));
+  const env = await start({ media }, async () => ({
+    error: "ai-unavailable",
+    reason: "model-not-bundled",
+    modelFree: true,
+  }));
+  check("no picture is marked", marked(env).length === 0);
+  check("nothing is counted as blocked", stats(env).blocked === 0);
+  check("nothing is counted as scanned", stats(env).scanned === 0, JSON.stringify(stats(env)));
+  const chip = env.chip();
+  check(
+    "the chip says AI image detection is unavailable",
+    (chip?.textContent || "").includes("AI image detection is unavailable"),
+    chip?.textContent
+  );
+  check(
+    "the chip says site and keyword blocking still works",
+    /site and keyword blocking still works/i.test(chip?.textContent || ""),
+    chip?.textContent
+  );
+  const before = env.messages.length;
+  for (let i = 0; i < 3; i += 1) {
+    env.runInterval();
+    await flush(30);
+  }
+  check(
+    "model-free stops scanning after the unavailable answer",
+    env.messages.length === before,
+    `${env.messages.length} vs ${before}`
+  );
+}
+
+console.log("content.js: a known model-free mode sends no scan requests");
+{
+  const media = [1, 2].map((i) => ({ tag: "IMG", url: `https://example.com/n${i}.jpg` }));
+  const env = await start({ media, storage: { aiMode: "none" } }, async () => ({ verdict: "safe" }));
+  check("no picture request is sent", env.messages.length === 0, String(env.messages.length));
+  check("no picture is marked", marked(env).length === 0);
+  const chip = env.chip();
+  check(
+    "the chip tells the user AI image detection is unavailable",
+    (chip?.textContent || "").includes("AI image detection is unavailable"),
+    chip?.textContent
+  );
+}
+
+console.log("content.js: the same image URL is checked once");
+{
+  const url = "https://example.com/same.jpg";
+  const env = await start({ media: [{ tag: "IMG", url }, { tag: "IMG", url }] }, async () => ({
+    verdict: "explicit",
+    score: 0.9,
+  }));
+  const asked = env.messages.filter((m) => m.type === "classify" && m.url === url).length;
+  check("one request for two elements", asked === 1, String(asked));
+  check("both elements are blocked", env.elements.every((el) => el.classList.contains("guardian-explicit")));
+  check("two items are counted as blocked", stats(env).blocked === 2, JSON.stringify(stats(env)));
+}
+
+console.log("content.js: disable clears marks, stops the timer, enable checks again");
+{
+  const url = "https://example.com/loop.jpg";
+  const env = await start({ media: [{ tag: "IMG", url }] }, async () => ({
+    verdict: "explicit",
+    score: 0.9,
+  }));
+  check("blocked while enabled", env.elements[0].classList.contains("guardian-explicit"));
+  env.changeSettings({ enabled: false });
+  await flush(20);
+  check(
+    "marks clear when disabled",
+    !env.elements[0].classList.contains("guardian-explicit") && !env.elements[0].attributes["data-guardian"]
+  );
+  const before = env.messages.length;
+  env.runInterval();
+  await flush(30);
+  check("the disabled timer does not scan", env.messages.length === before, `${env.messages.length} vs ${before}`);
+  env.changeSettings({ enabled: true });
+  await flush(60);
+  check("enable checks again", env.messages.length > before, `${env.messages.length} vs ${before}`);
+  check("enable blocks the picture again", env.elements[0].classList.contains("guardian-explicit"));
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

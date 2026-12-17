@@ -1,6 +1,9 @@
 # Release archives and unpacked release copies stay out of Git.
 dist/
 
+# Generated model-free development copy (python build.py dev).
+dev/
+
 # Python and tool caches.
 __pycache__/
 *.pyc

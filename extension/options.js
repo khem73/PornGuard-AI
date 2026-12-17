@@ -330,8 +330,13 @@ async function showEngine() {
   $("dot").className = `dot ${status.tone}`.trim();
   if (status.state === "operational") {
     $("stateText").textContent = `AI ready · ${engine.remembered || 0} flagged items remembered`;
+    $("adultDesc").textContent = "Blur nudity and soft porn in pictures and videos. The AI runs on this device.";
   } else {
     $("stateText").textContent = status.text;
+    $("adultDesc").textContent =
+      status.state === "model_free"
+        ? "AI image detection is unavailable in this build. Site and keyword filtering still work; pictures and videos are not checked."
+        : "Blur nudity and soft porn in pictures and videos. The AI runs on this device.";
   }
   return status.done;
 }

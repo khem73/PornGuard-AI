@@ -1,142 +1,68 @@
-// PornGuard AI offscreen document: the AI engine.
+// PornGuard AI offscreen document: the image-analysis runtime.
 //
 // A service worker is stopped after about 30 seconds and does not run
-// WebAssembly well, so the model lives here, in a normal page. The worker asks
-// one question and gets one answer.
+// WebAssembly well, so the model lives here, in a normal page. This file is
+// provider-neutral: it loads the provider named in ai_config.js and shows an
+// explicit unavailable state when no model is bundled. It never answers
+// "safe" without a real model result.
 
-import * as ort from "./vendor/ort/ort.wasm.min.mjs";
-import { INPUT, LABELS, toTensorFromRGBA, classifyTensor } from "./engine.js";
+import { AI_CONFIG, MODEL_FREE, MODEL_FREE_REASON } from "./ai_config.js";
 
-const MODEL_FILE = "models/nudenet-320n.onnx";
 const IDLE_CLOSE_MS = 5 * 60 * 1000;
 const MAX_QUEUE = 8;
 
-// One thread: threads need a cross-origin isolated page, and that would ask
-// every image host for a CORP header.
-ort.env.wasm.numThreads = 1;
-ort.env.wasm.proxy = false;
-ort.env.wasm.wasmPaths = chrome.runtime.getURL("vendor/ort/");
-
-let session = null;
-let loading = null;
-let unavailable = null; // string reason, once the engine cannot run
+let provider = null;
+let providerLoading = null;
+let unavailable = MODEL_FREE ? MODEL_FREE_REASON : null;
 let queueLength = 0;
 let lastWork = Date.now();
 
-let canvas = null;
-let ctx = null;
-
 const chain = { tail: Promise.resolve() };
 
-// --------------------------------------------------------------- model load
+// --------------------------------------------------------------- provider
 
-async function loadSession() {
-  if (session) return session;
-  if (loading) return loading;
-  loading = (async () => {
-    const url = chrome.runtime.getURL(MODEL_FILE);
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(`model HTTP ${res.status}`);
-    const bytes = new Uint8Array(await res.arrayBuffer());
-    const created = await ort.InferenceSession.create(bytes, {
-      executionProviders: ["wasm"],
-      graphOptimizationLevel: "all",
-    });
-    session = created;
-    return session;
-  })();
+async function getProvider() {
+  if (MODEL_FREE || AI_CONFIG.provider === "none") {
+    unavailable = MODEL_FREE_REASON;
+    throw new Error(MODEL_FREE_REASON);
+  }
+  if (provider) return provider;
+  if (!providerLoading) {
+    providerLoading = (async () => {
+      const module = await import("./model_nudenet.js");
+      const created = module.createProvider();
+      await created.load();
+      provider = created;
+      return created;
+    })();
+  }
   try {
-    return await loading;
+    return await providerLoading;
   } catch (err) {
     unavailable = String(err && err.message ? err.message : err);
     throw err;
   } finally {
-    loading = null;
+    providerLoading = null;
   }
 }
 
-// -------------------------------------------------------------- preprocess
-
-function ensureCanvas() {
-  if (!canvas) {
-    canvas = new OffscreenCanvas(INPUT, INPUT);
-    ctx = canvas.getContext("2d", { willReadFrequently: true });
+async function disposeProvider() {
+  const active = provider;
+  provider = null;
+  if (active && typeof active.dispose === "function") {
+    try {
+      await active.dispose();
+    } catch (err) {
+      // Closing the page is more important than a clean release.
+    }
   }
 }
 
-// Chrome sends extension messages as JSON, so the background worker sends the
-// image as base64. A real Uint8Array is still accepted, for a direct call.
-function base64ToBytes(text) {
-  const binary = atob(text);
-  const out = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i += 1) out[i] = binary.charCodeAt(i);
-  return out;
-}
-
-function readBytes(message) {
-  if (typeof message.bytes64 === "string") return base64ToBytes(message.bytes64);
-  if (message.bytes instanceof Uint8Array) return message.bytes;
-  throw new Error("no image bytes in the message");
-}
-
-async function decode(bytes, mime) {
-  const blob = new Blob([bytes], { type: mime || "image/jpeg" });
-  const bitmap = await createImageBitmap(blob);
-  return bitmap;
-}
-
-// Pad to a square with black on the right and bottom only, like
-// cv2.copyMakeBorder in nudenet.py. The picture stays in the top-left corner.
-function preprocess(bitmap) {
-  ensureCanvas();
-  const width = bitmap.width;
-  const height = bitmap.height;
-  const side = Math.max(width, height) || 1;
-  const targetWidth = Math.max(1, Math.round((width * INPUT) / side));
-  const targetHeight = Math.max(1, Math.round((height * INPUT) / side));
-
-  ctx.fillStyle = "#000";
-  ctx.fillRect(0, 0, INPUT, INPUT);
-  ctx.imageSmoothingEnabled = true;
-  // "low" is plain bilinear, the closest match to OpenCV's INTER_LINEAR.
-  ctx.imageSmoothingQuality = "low";
-  ctx.drawImage(bitmap, 0, 0, targetWidth, targetHeight);
-
-  const image = ctx.getImageData(0, 0, INPUT, INPUT);
-  return {
-    data: toTensorFromRGBA(image.data, INPUT, INPUT),
-    width,
-    height,
-  };
-}
-
-// ---------------------------------------------------------------- classify
-
+// Direct helper used by the browser self-test page and by other extension
+// pages. It uses the same provider and returns the same verdict shape.
 export async function classifyImage(bytes, sensitivity = "medium", mime = "image/jpeg") {
-  const started = performance.now();
-  const model = await loadSession();
-
-  const bitmap = await decode(bytes, mime);
-  let prepared;
-  try {
-    prepared = preprocess(bitmap);
-  } finally {
-    bitmap.close();
-  }
-
-  const inputName = model.inputNames[0];
-  const tensor = new ort.Tensor("float32", prepared.data, [1, 3, INPUT, INPUT]);
-  const outputs = await model.run({ [inputName]: tensor });
-  const result = outputs[model.outputNames[0]];
-
-  const verdict = classifyTensor(
-    result.data,
-    result.dims,
-    { width: prepared.width, height: prepared.height, input: INPUT },
-    sensitivity
-  );
-
-  return { ...verdict, ms: Math.round((performance.now() - started) * 10) / 10 };
+  const active = await getProvider();
+  return active.classify({ bytes, sensitivity, mime });
 }
 
 // --------------------------------------------------------------------- queue
@@ -161,22 +87,43 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (!msg || msg.target !== "offscreen") return false;
 
   if (msg.type === "classifyBytes") {
+    if (MODEL_FREE || AI_CONFIG.provider === "none") {
+      sendResponse({ error: "ai-unavailable", reason: MODEL_FREE_REASON, modelFree: true });
+      return false;
+    }
     if (unavailable) {
       sendResponse({ error: "ai-unavailable", reason: unavailable });
       return false;
     }
-    enqueue(() => classifyImage(readBytes(msg), msg.sensitivity, msg.mime))
+    enqueue(async () => {
+      const active = await getProvider();
+      return active.classify({
+        bytes64: msg.bytes64,
+        bytes: msg.bytes,
+        mime: msg.mime,
+        sensitivity: msg.sensitivity,
+      });
+    })
       .then(sendResponse)
       .catch((err) => {
-        sendResponse({ error: "ai-failed", reason: String(err && err.message ? err.message : err) });
+        const reason = String(err && err.message ? err.message : err);
+        const missing = /HTTP 404/.test(reason);
+        sendResponse({
+          error: missing ? "ai-unavailable" : "ai-failed",
+          reason: missing ? MODEL_FREE_REASON : reason,
+        });
       });
     return true;
   }
 
   if (msg.type === "warmUp") {
+    if (MODEL_FREE || AI_CONFIG.provider === "none") {
+      sendResponse({ error: "ai-unavailable", reason: MODEL_FREE_REASON, modelFree: true });
+      return false;
+    }
     const started = performance.now();
     enqueue(async () => {
-      await loadSession();
+      await getProvider();
       return { ready: true, ms: Math.round(performance.now() - started) };
     })
       .then(sendResponse)
@@ -186,18 +133,20 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 
   if (msg.type === "status") {
     sendResponse({
-      ready: Boolean(session),
-      loading: Boolean(loading),
+      ready: Boolean(provider && provider.isReady()),
+      loading: Boolean(providerLoading),
       unavailable,
+      modelFree: MODEL_FREE,
+      provider: AI_CONFIG.provider,
       queue: queueLength,
-      labels: LABELS.length,
-      threads: ort.env.wasm.numThreads,
+      labels: MODEL_FREE ? 0 : AI_CONFIG.labelCount,
+      threads: 1,
     });
     return false;
   }
 
   if (msg.type === "close") {
-    window.close();
+    disposeProvider().finally(() => window.close());
     return false;
   }
 
@@ -205,8 +154,14 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 });
 
 // Close this page after 5 quiet minutes so the model does not hold memory.
-setInterval(() => {
+let idleTimer = null;
+idleTimer = setInterval(() => {
   if (queueLength === 0 && Date.now() - lastWork > IDLE_CLOSE_MS) {
-    window.close();
+    clearInterval(idleTimer);
+    disposeProvider().finally(() => window.close());
   }
 }, 30 * 1000);
+
+window.addEventListener("pagehide", () => {
+  disposeProvider();
+});

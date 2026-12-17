@@ -14,8 +14,11 @@
   };
 
   const AI_DOWN = "PornGuard AI: the AI did not start. Reload the page.";
+  const MODEL_FREE_CHIP =
+    "AI image detection is unavailable in this build. Site and keyword blocking still works.";
 
   const MAX_SCANS = 800;
+  const MAX_CACHE = 500;
   const MAX_RETRY = 2; // a failed check is tried again, but not forever
   const MIN_SIZE = 96;
   const MAX_BACKGROUNDS = 60;
@@ -51,10 +54,14 @@
   let failures = 0;
   let chip = null;
   let sweepTimer = null;
+  let sweepInterval = null;
+  let aiUnavailable = false;
+  const verdictCache = new Map();
+  const pending = new Map();
 
   // One <img> can show many pictures in a feed. The URL is the true key, so a
   // new picture in an old element gets a new scan.
-  const lastUrl = new WeakMap();
+  let lastUrl = new WeakMap();
   // A poster is a URL string, so this must be a Set. A WeakSet throws on a
   // string, and one throw stopped the whole sweep: no picture after the first
   // video was ever checked.
@@ -66,24 +73,32 @@
 
   async function loadSettings() {
     try {
-      const { settings: saved } = await chrome.storage.local.get("settings");
-      settings = { ...DEFAULTS, ...(saved || {}) };
+      const stored = await chrome.storage.local.get(["settings", "aiMode"]);
+      settings = { ...DEFAULTS, ...(stored.settings || {}) };
+      // The worker writes this when it loads the rules. A model-free build
+      // says so at once, so the first page does not send a scan per picture.
+      if (stored.aiMode === "none") aiUnavailable = true;
     } catch (err) {
       settings = { ...DEFAULTS };
     }
     if (!settings.enabled) clearAll();
+    else if (aiUnavailable) showChip(MODEL_FREE_CHIP);
   }
 
+  // Serialize updates so two pictures that finish together do not overwrite
+  // each other's count.
+  let statsChain = Promise.resolve();
   function bumpStats(flagged) {
-    chrome.storage.local
-      .get("stats")
-      .then(({ stats }) => {
+    statsChain = statsChain
+      .then(async () => {
+        const { stats } = await chrome.storage.local.get("stats");
         const next = stats || { scanned: 0, blocked: 0 };
         next.scanned += 1;
         if (flagged) next.blocked += 1;
-        return chrome.storage.local.set({ stats: next });
+        await chrome.storage.local.set({ stats: next });
       })
       .catch(() => {});
+    return statsChain;
   }
 
   // ----------------------------------------------------------------- chip
@@ -99,7 +114,16 @@
   }
 
   function updateChip() {
-    if (blocked > 0) showChip(`PornGuard AI blocked ${blocked} item${blocked === 1 ? "" : "s"}`);
+    if (aiUnavailable) showChip(MODEL_FREE_CHIP);
+    else if (blocked > 0) showChip(`PornGuard AI blocked ${blocked} item${blocked === 1 ? "" : "s"}`);
+  }
+
+  // The build has no image model. Stop scanning pictures, keep site and keyword
+  // rules, and say so. No picture is marked as checked or safe.
+  function markAiUnavailable() {
+    if (aiUnavailable) return;
+    aiUnavailable = true;
+    showChip(MODEL_FREE_CHIP);
   }
 
   // -------------------------------------------------------------- verdicts
@@ -114,14 +138,20 @@
   }
 
   function applyVerdict(el, result) {
-    // No answer is not a safe answer. Count it, tell the user after three, and
-    // let the caller ask again. The old code stopped at this line, so a failed
-    // check looked like a clean picture.
+    // No answer is not a safe answer. A model-free build is reported as an
+    // explicit unavailable state. Other failures are counted, told to the user
+    // after three, and retried by the caller. A failed check never looks like a
+    // clean picture.
     if (!result || result.error || !result.verdict) {
+      if (result && (result.modelFree || result.reason === "model-not-bundled")) {
+        markAiUnavailable();
+        return "unavailable";
+      }
       noteFailure();
       return "retry";
     }
 
+    failures = 0;
     const verdict = result.verdict;
     if (verdict === "explicit") {
       el.classList.add("guardian-explicit");
@@ -146,9 +176,38 @@
       updateChip();
     } else {
       bumpStats(false);
+      if (blocked === 0 && chip && !aiUnavailable) chip.classList.remove("guardian-chip-visible");
     }
     delete el.dataset.guardianRetry;
     return "done";
+  }
+
+  function cachedFor(url) {
+    if (!url || url.startsWith("data:") || url.startsWith("blob:")) return null;
+    return verdictCache.get(url) || null;
+  }
+
+  function cacheResult(url, result) {
+    if (!url || url.startsWith("data:") || url.startsWith("blob:")) return;
+    if (!result || result.error || !result.verdict) return;
+    if (verdictCache.size >= MAX_CACHE) verdictCache.clear();
+    verdictCache.set(url, result);
+  }
+
+  // Many elements can use one image URL. Share one request while it is in
+  // flight, and cache a real verdict, so a page does not scan the same URL
+  // again and again.
+  function sharedClassify(url) {
+    if (pending.has(url)) return pending.get(url);
+    const request = chrome.runtime
+      .sendMessage({ type: "classify", url })
+      .then((result) => {
+        cacheResult(url, result);
+        return result;
+      })
+      .finally(() => pending.delete(url));
+    pending.set(url, request);
+    return request;
   }
 
   function noteFailure() {
@@ -263,6 +322,11 @@
     chrome.runtime
       .sendMessage({ type: "classify", url: poster })
       .then((result) => {
+        if (result && (result.modelFree || result.reason === "model-not-bundled")) {
+          markAiUnavailable();
+          return;
+        }
+        cacheResult(poster, result);
         if (result && (result.verdict === "explicit" || result.verdict === "suggestive")) {
           applyVerdict(video, result);
           stopVideo(video); // a known bad poster needs no frames
@@ -274,7 +338,12 @@
   function startVideoSamples(video) {
     let samples = 0;
     const timer = setInterval(async () => {
-      if (!settings.enabled || video.dataset.guardian) return;
+      if (!settings.enabled || !settings.blockAdult || aiUnavailable) {
+        clearInterval(timer);
+        videoTimers.delete(video);
+        return;
+      }
+      if (video.dataset.guardian) return;
       if (video.paused || video.readyState < 2) return;
       if (samples >= MAX_VIDEO_SAMPLES) {
         clearInterval(timer);
@@ -337,9 +406,15 @@
       return;
     }
 
+    const known = cachedFor(url);
+    if (known) {
+      applyVerdict(el, known);
+      return;
+    }
+
     const request = url.startsWith("data:")
       ? chrome.runtime.sendMessage({ type: "classifyData", dataUrl: url })
-      : chrome.runtime.sendMessage({ type: "classify", url });
+      : sharedClassify(url);
 
     request
       .then((result) => {
@@ -374,8 +449,12 @@
       lastUrl.set(el, url);
       scans += 1;
       budget -= 1;
-      chrome.runtime
-        .sendMessage({ type: "classify", url })
+      const known = cachedFor(url);
+      if (known) {
+        applyVerdict(el, known);
+        continue;
+      }
+      sharedClassify(url)
         .then((result) => {
           if (applyVerdict(el, result) === "retry") allowRetry(el);
         })
@@ -393,10 +472,20 @@
       return;
     }
     if (settings.shorts) applyShorts();
-    if (settings.blockAdult) {
+    if (settings.blockAdult && !aiUnavailable) {
       document.querySelectorAll("img, video").forEach(scanMedia);
       if (onSocialSite()) scanBackgrounds();
     }
+  }
+
+  function startSweepTimer() {
+    if (!sweepInterval) sweepInterval = setInterval(sweep, 2500);
+  }
+
+  function stopSweepTimer() {
+    if (!sweepInterval) return;
+    clearInterval(sweepInterval);
+    sweepInterval = null;
   }
 
   function scheduleSweep() {
@@ -413,26 +502,41 @@
       el.removeAttribute("data-guardian");
     });
     if (chip) chip.classList.remove("guardian-chip-visible");
+    lastUrl = new WeakMap();
+    seenPosters.clear();
+    verdictCache.clear();
+    pending.clear();
+    scans = 0;
+    failures = 0;
+    blocked = 0;
   }
 
   // ----------------------------------------------------------------- init
 
   function start() {
     loadSettings().then(() => {
-      sweep();
+      if (settings.enabled) {
+        sweep();
+        startSweepTimer();
+      }
       const observer = new MutationObserver(scheduleSweep);
       observer.observe(document.documentElement, { childList: true, subtree: true });
       window.addEventListener("scroll", scheduleSweep, { passive: true });
-      setInterval(sweep, 2500);
     });
   }
 
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area !== "local" || !changes.settings) return;
+    const wasEnabled = settings.enabled;
     settings = { ...DEFAULTS, ...(changes.settings.newValue || {}) };
     if (!settings.enabled) {
       clearAll();
+      stopSweepTimer();
     } else {
+      if (!wasEnabled) {
+        clearAll();
+        startSweepTimer();
+      }
       sweep();
     }
   });

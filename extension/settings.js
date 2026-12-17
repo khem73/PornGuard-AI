@@ -29,6 +29,10 @@ export const DEFAULTS = {
   customBlock: [],
   allowList: [],
 
+  // Optional HTTPS JSON file with extra adult domains. Empty means the
+  // packaged lists only. A bad or refused update keeps the old list.
+  remoteBlocklistUrl: "",
+
   // Needs the partner service. Kept here so the page can show the state.
   partnerEmail: "",
 };
@@ -102,6 +106,7 @@ export function protectionState({ enabled, engine, ruleMode = "off", ruleError =
 
   const ready = Boolean(engine.ready);
   const unavailable = Boolean(engine.unavailable);
+  const modelFree = Boolean(engine.modelFree) || engine.provider === "none";
   const rulesWorking = ruleMode === "redirect" || ruleMode === "block";
   const rulesFull = ruleMode === "redirect" && !ruleError;
 
@@ -112,6 +117,14 @@ export function protectionState({ enabled, engine, ruleMode = "off", ruleError =
         tone: "bad",
         done: true,
         text: "Site blocking is off. The AI still checks pictures.",
+      };
+    }
+    if (modelFree) {
+      return {
+        state: "rules_unavailable",
+        tone: "bad",
+        done: true,
+        text: "Protection is not working. Site blocking and keyword filtering are off in this build.",
       };
     }
     if (unavailable) {
@@ -131,6 +144,27 @@ export function protectionState({ enabled, engine, ruleMode = "off", ruleError =
   }
 
   if (unavailable) {
+    if (modelFree) {
+      if (ruleMode === "redirect" && !ruleError) {
+        return {
+          state: "model_free",
+          tone: "bad",
+          done: true,
+          aiAvailable: false,
+          text: "AI image detection is unavailable in this build. Site and keyword filtering still work, but pictures and videos are not checked.",
+        };
+      }
+      return {
+        state: "partial",
+        tone: "warn",
+        done: true,
+        aiAvailable: false,
+        text:
+          ruleMode === "block"
+            ? "Protection is partial. AI image detection is unavailable and the block page is off. Site and keyword filtering still work."
+            : "Protection is partial. AI image detection is unavailable and some site rules are limited.",
+      };
+    }
     if (ruleMode === "redirect" && !ruleError) {
       return {
         state: "ai_unavailable",

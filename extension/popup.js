@@ -41,9 +41,12 @@ async function showEngine() {
   if (status.state === "operational") {
     const sites = blocklistSize ? `${blocklistSize} sites on the list. ` : "";
     const rules = ruleCount ? `${ruleCount} rules active. ` : "";
+    $("subtitle").textContent = "AI content blocker";
     setStatus(status.tone, `AI ready. ${sites}${rules}${engine.remembered || 0} flagged items remembered.`);
     return status.done;
   }
+  $("subtitle").textContent =
+    status.state === "model_free" ? "Site blocker · AI images off" : "AI content blocker";
   setStatus(status.tone, status.text);
   return status.done;
 }

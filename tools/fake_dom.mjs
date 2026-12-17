@@ -8,6 +8,8 @@ export function createEnv(options = {}) {
   const storage = { ...(options.storage || {}) };
   const timers = { timeouts: [], intervals: [] };
   const listenerCount = { onChanged: 0 };
+  const changeListeners = [];
+  const intervalMap = new Map();
   const messages = [];
   let messageHandler = options.onMessage || (async () => ({ verdict: "safe" }));
 
@@ -153,8 +155,9 @@ export function createEnv(options = {}) {
         },
       },
       onChanged: {
-        addListener() {
+        addListener(fn) {
           listenerCount.onChanged += 1;
+          if (typeof fn === "function") changeListeners.push(fn);
         },
       },
     },
@@ -177,16 +180,25 @@ export function createEnv(options = {}) {
     elements,
     body,
     listenerCount,
+    _intervals: intervalMap,
     setMessageHandler(fn) {
       messageHandler = fn;
     },
-    // Run one scheduled sweep, like the page does every 2.5 s.
+    // Run one scheduled sweep, like the page does every 2.5 s. Cleared
+    // intervals are not run.
     runInterval() {
-      for (const fn of timers.intervals) fn();
+      for (const fn of [...intervalMap.values()]) fn();
     },
     runTimeouts() {
       const list = timers.timeouts.splice(0, timers.timeouts.length);
       for (const fn of list) fn();
+    },
+    changeSettings(next) {
+      const oldValue = storage.settings;
+      storage.settings = next;
+      for (const fn of changeListeners) {
+        fn({ settings: { oldValue, newValue: next } }, "local");
+      }
     },
     chip() {
       return body.children.find((el) => el.id === "guardian-chip") || null;
@@ -200,16 +212,20 @@ export function createEnv(options = {}) {
 
 // Run the real content.js in the fake environment.
 export function loadContentScript(code, env) {
-  let intervalId = 0;
+  let timerCounter = 0;
   const fakeSetTimeout = (fn) => {
     env.timers.timeouts.push(fn);
-    return ++intervalId;
+    return ++timerCounter;
   };
   const fakeSetInterval = (fn) => {
+    const id = ++timerCounter;
     env.timers.intervals.push(fn);
-    return ++intervalId;
+    env._intervals.set(id, fn);
+    return id;
   };
-  const fakeClearInterval = () => {};
+  const fakeClearInterval = (id) => {
+    env._intervals.delete(id);
+  };
   const run = new Function(
     "chrome",
     "document",
