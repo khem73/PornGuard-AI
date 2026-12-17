@@ -492,7 +492,7 @@ console.log("content.js: allowlist add and remove transitions");
     async () => ({ verdict: "safe" })
   );
   check("warning shows before allowlist", env.chip()?.classList.contains("guardian-chip-visible"));
-  env.changeSettings({ enabled: true, allowList: ["https://WWW.Safe.Example./"] });
+  env.changeSettings({ enabled: true, allowList: ["safe.example"] });
   await flush(30);
   check("normalized allowlist hides warning", !env.chip()?.classList.contains("guardian-chip-visible"));
   env.changeSettings({ enabled: true, allowList: [] });

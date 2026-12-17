@@ -78,6 +78,30 @@ console.log("domains: normalization");
   check("hostAllowed allows the exact www.co.uk host", hostAllowed("www.co.uk", ["www.co.uk"]));
 }
 
+console.log("domains: complete Public Suffix List");
+{
+  check("ck is rejected as a public suffix", normalizeDomain("ck") === "");
+  check("foo.ck is rejected as a wildcard public suffix", normalizeDomain("foo.ck") === "");
+  check("isPublicSuffix recognizes foo.ck", isPublicSuffix("foo.ck"));
+  check("www.ck is a registrable domain, not a suffix", normalizeDomain("www.ck") === "www.ck" && !isPublicSuffix("www.ck"));
+  check("exception www.ck keeps www.ck registrable", normalizeDomain("www.ck") === "www.ck");
+  check("bar.foo.ck keeps its registrable name", normalizeDomain("bar.foo.ck") === "bar.foo.ck");
+  check("www.foo.ck is not collapsed to foo.ck", normalizeDomain("www.foo.ck") === "www.foo.ck");
+  check("github.io is rejected as a private suffix", normalizeDomain("github.io") === "");
+  check("foo.github.io keeps its name", normalizeDomain("foo.github.io") === "foo.github.io");
+  check("www.foo.github.io keeps its name", normalizeDomain("www.foo.github.io") === "foo.github.io");
+  check("blogspot.com is rejected", normalizeDomain("blogspot.com") === "");
+  check("example.blogspot.com keeps its name", normalizeDomain("example.blogspot.com") === "example.blogspot.com");
+  check("IDN münchen.de is converted to punycode", normalizeDomain("münchen.de") === "xn--mnchen-3ya.de");
+  check("IDN www.公司.cn is not collapsed", normalizeDomain("www.公司.cn") === "www.xn--55qx5d.cn");
+  check("www.co.uk is not collapsed", normalizeDomain("www.co.uk") === "www.co.uk");
+  check("example.co.uk strips www", normalizeDomain("www.example.co.uk") === "example.co.uk");
+  check("allowlist www.ck does not allow bad.ck", !hostAllowed("bad.ck", ["www.ck"]));
+  check("allowlist www.ck allows its own host", hostAllowed("www.ck", ["www.ck"]));
+  check("allowlist example.com allows www.example.com", hostAllowed("www.example.com", ["example.com"]));
+  check("allowlist example.com does not allow example.com.evil.test", !hostAllowed("example.com.evil.test", ["example.com"]));
+}
+
 console.log("domains: lists and matching");
 {
   const clean = cleanDomainList(["A.com", "https://www.a.com/x", "B.COM", "bad_domain.com", "nodot"]);

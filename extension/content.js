@@ -23,79 +23,10 @@
   const MIN_SIZE = 96;
   const MAX_BACKGROUNDS = 60;
 
-  // Content scripts cannot import ES modules. This is the same curated
-  // public-suffix list as extension/domains.js; keep the two lists in sync.
-  const PUBLIC_SUFFIXES = new Set(
-    `
-    co.uk org.uk me.uk ltd.uk plc.uk net.uk ac.uk gov.uk mod.uk nhs.uk police.uk sch.uk
-    com.au net.au org.au edu.au gov.au asn.au id.au
-    co.jp ne.jp or.jp go.jp ac.jp ed.jp gr.jp lg.jp
-    co.nz net.nz org.nz govt.nz ac.nz school.nz geek.nz gen.nz kiwi.nz maori.nz
-    com.br net.br org.br gov.br edu.br mil.br art.br blog.br
-    co.in net.in org.in gov.in ac.in edu.in res.in
-    com.cn net.cn org.cn gov.cn edu.cn ac.cn
-    com.mx org.mx gob.mx edu.mx net.mx
-    co.za org.za gov.za ac.za net.za
-    com.sg edu.sg gov.sg org.sg net.sg
-    com.hk edu.hk gov.hk org.hk net.hk idv.hk
-    com.tw edu.tw gov.tw org.tw net.tw
-    com.tr gov.tr edu.tr org.tr net.tr
-    com.ar gob.ar org.ar net.ar
-    com.co gov.co edu.co org.co net.co
-    com.pe gob.pe org.pe edu.pe net.pe
-    com.my gov.my edu.my org.my net.my
-    com.ph gov.ph edu.ph org.ph net.ph
-    com.vn gov.vn edu.vn org.vn net.vn
-    co.id go.id ac.id or.id web.id
-    com.pk gov.pk edu.pk org.pk net.pk
-    com.eg gov.eg edu.eg org.eg net.eg
-    co.ke go.ke ac.ke or.ke
-    com.ng gov.ng edu.ng org.ng
-    co.il gov.il ac.il org.il
-    com.ua gov.ua edu.ua org.ua net.ua
-    co.kr or.kr go.kr ac.kr ne.kr
-    com.ru org.ru net.ru
-    com.pl net.pl org.pl info.pl
-    co.th or.th ac.th go.th in.th
-    com.sa gov.sa edu.sa org.sa net.sa
-    com.qa gov.qa edu.qa org.qa net.qa
-    com.kw gov.kw edu.kw org.kw net.kw
-    com.ec gov.ec edu.ec org.ec net.ec
-    com.uy gub.uy org.uy net.uy
-    com.py gov.py org.py net.py
-    com.bo gob.bo org.bo net.bo
-    com.do gob.do org.do net.do
-    com.gt gob.gt org.gt net.gt
-    com.sv gob.sv org.sv net.sv
-    com.hn gob.hn org.hn net.hn
-    com.ni gob.ni org.ni net.ni
-    com.pa gob.pa org.pa net.pa
-    com.ve gob.ve org.ve net.ve
-    co.zw gov.zw ac.zw org.zw
-    com.gh gov.gh edu.gh org.gh
-    com.et gov.et edu.et org.et
-    com.tz go.tz ac.tz or.tz
-    com.ug go.ug ac.ug or.ug
-    com.bd gov.bd edu.bd org.bd net.bd
-    com.np gov.np edu.np org.np net.np
-    com.lk gov.lk edu.lk org.lk net.lk
-    com.mm gov.mm edu.mm org.mm net.mm
-    com.kh gov.kh edu.kh org.kh net.kh
-    com.la gov.la edu.la org.la net.la
-    com.mo gov.mo edu.mo org.mo net.mo
-    blogspot.com github.io pages.dev netlify.app vercel.app herokuapp.com appspot.com
-    `.trim().split(/\s+/)
-  );
-
-  function baseHostDomain(text) {
-    const labels = text.split(".");
-    for (let i = 0; i < labels.length; i += 1) {
-      const candidate = labels.slice(i).join(".");
-      if (PUBLIC_SUFFIXES.has(candidate)) return candidate;
-    }
-    return labels[labels.length - 1];
-  }
-
+  // Content scripts cannot import ES modules. The options page normalizes
+  // allow-list entries with domains.js (full Public Suffix List snapshot).
+  // Here we only match the exact host or its subdomains and do not strip
+  // "www.", so an unnormalized "www.co.uk" entry can never allow "bad.co.uk".
   function validHostText(text) {
     if (!text || text.length > 253) return "";
     const labels = text.split(".");
@@ -105,8 +36,6 @@
       if (!/^[a-z0-9-]+$/.test(label)) return "";
       if (label.startsWith("-") || label.endsWith("-")) return "";
     }
-    const suffix = baseHostDomain(text);
-    if (!suffix || suffix === text) return "";
     return text;
   }
 
@@ -119,9 +48,12 @@
     text = text.replace(/:\d+$/, "");
     text = text.replace(/^\*?\.+/, "").replace(/\.+$/, "");
     if (!text) return "";
-    if (text.startsWith("www.")) {
-      const withoutWww = validHostText(text.slice(4));
-      if (withoutWww) text = withoutWww;
+    if (/[^\x00-\x7f]/.test(text)) {
+      try {
+        text = new URL(`http://${text}`).hostname.toLowerCase();
+      } catch (err) {
+        return "";
+      }
     }
     return validHostText(text);
   }
