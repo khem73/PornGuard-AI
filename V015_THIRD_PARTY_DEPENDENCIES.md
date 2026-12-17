@@ -23,6 +23,7 @@ dataset, font, API or paid service was introduced.
 | NudeNet 320n model `models/nudenet-320n.onnx` | SHA-256 `c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f`, 12,150,158 bytes | Repository, wheel licence files and model metadata say AGPL-3.0; PyPI metadata/setup.py says MIT | Frozen v0.14.1 image model | Written rights-holder clarification and qualified legal review missing; do not put the weight in a new public package | **UNRESOLVED / BLOCKED / PROFESSIONAL REVIEW** |
 | `rules/adult.json` | 501,245 domains in 502 rules, metadata updated 2026-12-11 | StevenBlack/hosts porn-only (MIT with upstream credits) + oisd nsfw (GPL-3.0 data) | Static adult domain ruleset | Keep source credits; GPL-3.0 data combined with AGPL-3.0 stays AGPL-3.0; no fee due | PARTIALLY VERIFIED |
 | `blocklist.txt` | 150 domains, built for this project | AGPL-3.0 | Curated adult domains | Source credits in `NOTICE.md` | VERIFIED |
+| Public Suffix List snapshot | Commit `d55ac0cf...`, SHA-256 `8fbacf...`, MPL-2.0 | MPL-2.0 | Domain normalization in `domains.js` and `psl_data.js` | Keep MPL-2.0 notice; no dynamic update | VERIFIED |
 | `categories.json` | Built for this project | AGPL-3.0 | Domain categories | None extra | VERIFIED |
 | Fonts, other JavaScript libraries | None | — | UI uses system fonts and our own modules | None | VERIFIED |
 
@@ -39,6 +40,7 @@ phase. Adding a notices file to a future approved release is still an open item.
 | Our own extension code | `models/nudenet-320n.onnx` (NudeNet weight) |
 | `blocklist.txt`, `categories.json`, `rules/adult.json`, `blocklist-meta.json` | `vendor/ort/*` (ONNX Runtime Web) |
 | `blocklist.txt` and static ruleset data only | `engine.js` (NudeNet output interpretation) and `model_nudenet.js` (NudeNet preprocessing and inference) |
+| `offscreen.js` and `offscreen.html` |
 
 The model-free copy still carries the two third-party domain lists (StevenBlack
 MIT and oisd GPL-3.0 data). The same attribution duties apply before any wider
@@ -82,10 +84,11 @@ is empty.
 
 1. Keep `LICENSE` and `NOTICE.md` with the source. The project remains
    AGPL-3.0.
-2. Before any new public package: add a `THIRD_PARTY_NOTICES` file (ONNX
-   Runtime MIT, StevenBlack credits, oisd GPL-3.0, NudeNet status) inside the
-   package or link it clearly from the store listing. **Not done in this
-   phase.**
+2. A `THIRD_PARTY_NOTICES.md` file now ships in `extension/` for the
+   model-free development build and any future package. It records AGPL-3.0,
+   the MPL-2.0 Public Suffix List, StevenBlack/oisd credits and the unresolved
+   NudeNet status. **Done for model-free build; full model-containing build
+   still needs its own notice review.**
 3. Record `onnxruntime`, `opencv-python` and `websockets` in test setup notes
    before a future release. **Not done in this phase.**
 4. Do not send licensing requests, sign agreements, make purchases or claim

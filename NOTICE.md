@@ -11,8 +11,12 @@ This page lists the outside work that the package carries, and its licence.
 - Licence: **AGPL-3.0**
 - Duty: the AGPL-3.0 licence of the extension meets this licence. That is why
   the extension is AGPL-3.0 and not a closed licence.
-- In the package as `models/nudenet.onnx`, run by ONNX Runtime Web
+- In the frozen v0.14.1 package as `models/nudenet-320n.onnx`, run by ONNX Runtime Web
   (MIT licence, https://github.com/microsoft/onnxruntime).
+- The NudeNet weight licence and training-data rights are UNRESOLVED /
+  BLOCKED / NOT CLEARED FOR PUBLIC REDISTRIBUTION. The repository, wheel and
+  model metadata do not agree, and no rights-holder clarification has been
+  received.
 
 ## The big block list
 
@@ -34,6 +38,17 @@ lists and shipped as a static network ruleset.
   the AGPL-3.0. Our source is public, so this duty is met. No payment is due.
 
 Both lists are free. Made by `tools/make_big_list.py`. Run it to refresh them.
+
+## Public Suffix List
+
+**`extension/psl_data.js`** — derived from the pinned Public Suffix List snapshot.
+
+- Source repository: https://github.com/publicsuffix/list
+- Pinned commit: `d55ac0cfb7319178f9a0fa26a12a5d259a553226`
+- Snapshot SHA-256: `8fbacf569307c10b03a6e0a751722f853e88522af788ae9052b26e02ef7af0c2`
+- Licence: **MPL-2.0**
+- Duty: keep the MPL-2.0 notice with the data. The vendored snapshot and its
+  licence text live in `vendor/public_suffix_list/`.
 
 ## The curated block list
 

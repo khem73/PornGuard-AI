@@ -137,6 +137,11 @@ def main() -> int:
         check("config provider is none", 'provider: "none"' in config)
         check("config marks MODEL_FREE true", "MODEL_FREE = true" in config)
         check("config has no model file", 'modelFile: ""' in config)
+        check("third-party notices are present", os.path.isfile(os.path.join(ext_out, "THIRD_PARTY_NOTICES.md")))
+        with open(os.path.join(ext_out, "THIRD_PARTY_NOTICES.md"), encoding="utf-8") as fh:
+            notices = fh.read()
+        check("third-party notices name the model-free build", "model-free development build" in notices.lower())
+        check("third-party notices state NudeNet is unresolved", "UNRESOLVED / BLOCKED" in notices)
 
         with open(os.path.join(ext_out, "onboarding.html"), encoding="utf-8") as fh:
             onboarding = fh.read()
