@@ -345,6 +345,7 @@ def test_licensing_and_docs() -> None:
         "V015_OWEN_FINAL_PERFORMANCE_REPORT.md",
         "V015_OWEN_INTEGRATION_READINESS.md",
         "V015_OWEN_LEARNING_GUIDE.md",
+        "V015_NEXT_PHASE_MODEL_SELECTION_PLAN.md",
     ]
     for name in docs:
         path = os.path.join(BASE, name)
@@ -359,11 +360,25 @@ def test_licensing_and_docs() -> None:
             license_text = fh.read()
         check("license resolution has blocked status", "LICENSING REVIEW REQUIRED — NOT CLEARED FOR PUBLIC REDISTRIBUTION" in license_text)
         check("license resolution separates sections", all(token in license_text for token in ("Verified information", "Partially verified", "Unresolved")))
+        check("license resolution has rights-holder questions", all(token in license_text for token in ("RH-1", "RH-9", "NOT SENT", "No request was sent")))
+        check("license resolution has legal-review questions", all(token in license_text for token in ("LR-1", "LR-8", "qualified legal review")))
     policy_doc_path = os.path.join(BASE, "V015_OWEN_POLICY_MAPPING_PROPOSAL.md")
     if os.path.isfile(policy_doc_path):
         with open(policy_doc_path, encoding="utf-8") as fh:
             policy_text = fh.read()
         check("policy proposal documents margin and versioning", "score margin" in policy_text.lower() and "schema_version" in policy_text)
+    plan_doc_path = os.path.join(BASE, "V015_NEXT_PHASE_MODEL_SELECTION_PLAN.md")
+    if os.path.isfile(plan_doc_path):
+        with open(plan_doc_path, encoding="utf-8") as fh:
+            plan_text = fh.read()
+        check("next phase plan compares all three options", all(token in plan_text for token in ("Retain NudeNet", "Use Owen XS", "another permissively licensed alternative")))
+        check("next phase plan keeps downloads and approvals closed", all(token in plan_text for token in ("No new model download was made", "No external request was sent", "NOT APPROVED")))
+        check("next phase plan keeps legal gate first", "legal gate is pass/fail first" in plan_text and "keep v0.14.1 frozen" in plan_text)
+    guide_doc_path = os.path.join(BASE, "V015_OWEN_LEARNING_GUIDE.md")
+    if os.path.isfile(guide_doc_path):
+        with open(guide_doc_path, encoding="utf-8") as fh:
+            guide_text = fh.read()
+        check("learning guide has worked examples", all(token in guide_text for token in ("12.1 One picture through the four layers", "schema_version", "EVIDENCE_ONLY", "verdict: \"UNKNOWN\"", "policy separation".lower())))
 
 
 def test_policy_mapping() -> None:

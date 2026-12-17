@@ -1,6 +1,6 @@
 # v0.15 Owen XS License Resolution Report
 
-Date: 16 December 2026
+Date: 16 December 2026 (section 11 added 17 December 2026; status unchanged)
 Candidate: `OwenElliott/image-safety-classifier-xs`
 Pinned revision: `2b33625727f94d117e9896bec2521d8fa030caa2`
 Artifact: `onnx/image-safety-classifier-xs.onnx`
@@ -187,6 +187,8 @@ decision is incomplete.
 ## 7. What changed in the research code and records
 
 - No production file changed.
+- Added section 11 with the final questions for written rights-holder
+  clarification and qualified legal review (17 December 2026).
 - Added this license resolution report and renamed the earlier draft filename
   to the required `V015_OWEN_LICENSE_RESOLUTION.md`.
 - Added the research-only policy-evidence mapping module and proposal.
@@ -238,3 +240,64 @@ ONNX export coverage and the complete notice package also need confirmation.
 Until then, the honest licensing state is:
 
 **LICENSING REVIEW REQUIRED — NOT CLEARED FOR PUBLIC REDISTRIBUTION**
+
+---
+
+## 11. Final questions for rights-holder clarification and qualified legal review
+
+Date added: 17 December 2026
+Status: **DRAFT LIST — NOT SENT. NO RESPONSE RECEIVED.**
+No question below changes the current status. Written answers are evidence, not
+permission by themselves. Qualified legal review is still required. No external
+request was sent. Send only after project-owner approval, and keep any reply
+verbatim with this report.
+
+### 11.1 Questions for written clarification from the rights holder
+
+Addressee: Owen Elliott, author and rights holder of
+`OwenElliott/image-safety-classifier-xs`, pinned revision
+`2b33625727f94d117e9896bec2521d8fa030caa2`.
+
+| ID | Exact question | Why it is needed |
+| --- | --- | --- |
+| RH-1 | Does the MIT `LICENSE` at the pinned revision cover the exact ONNX file `onnx/image-safety-classifier-xs.onnx` (SHA-256 `8c28c49d9075f3ad15ebdc2961f02d5b3f99be944815b848b49c9f0e6f3fb689`, 13,137,569 bytes)? If not, which licence applies to this file? | Confirms ONNX export coverage. |
+| RH-2 | Did you carry out the fine-tuning and do you hold the rights needed to license the fine-tuned weights and this ONNX export under MIT? | Confirms authority to grant the licence. |
+| RH-3 | What are the sources of the about 320,000 training images? Please list the datasets, websites or collection methods used. | Training-data provenance is UNRESOLVED. |
+| RH-4 | What licence, consent, terms of service or other permission applied to those image sources, and did those terms allow training, model creation and commercial redistribution of a derived model? | Checks whether image rights support distribution. |
+| RH-5 | Did the training data include images of minors, private individuals, personal data or non-consensual content? How were such images excluded, handled or removed? | Privacy, consent and safety risk are UNKNOWN. |
+| RH-6 | Were third-party datasets or model outputs used beyond `Marqo/nsfw-image-detection-384` for label checking? Do any terms attach to those labels or require notices? | Checks the third-party dependency chain. |
+| RH-7 | What exact copyright, licence, attribution and NOTICE text must accompany the ONNX file, the SwiftFormer/timm base and any fine-tuned weights? Is there a NOTICE file? | Builds the future notice package. |
+| RH-8 | Are there any restrictions on commercial use, advertising-supported distribution, sublicensing or content-filtering products that are not written in the repository `LICENSE`? | Confirms no hidden restrictions. |
+| RH-9 | What is the source of the evaluation images, and what takedown or correction process exists for the training data or model? | Evaluates provenance and takedown duties. |
+
+### 11.2 Questions for qualified legal review
+
+These questions need a qualified lawyer, not the rights holder alone. The
+reviewer should see this report, the pinned repository files, the answers to
+section 11.1 and the planned notice package.
+
+| ID | Exact question | Why it is needed |
+| --- | --- | --- |
+| LR-1 | Given MIT on the fine-tuned weights and Apache-2.0 on the SwiftFormer/timm base, may the exact ONNX file be distributed inside PornGuard AI, a free advertising-supported Edge extension released under AGPL-3.0, if the required notices are included? | Decides the public distribution question. |
+| LR-2 | What rights and liability risk arises from training on about 320,000 web-scraped images without a published source list, consent record or dataset licence? Does this risk block public or commercial distribution in the target jurisdictions? | Main blocker for Owen XS. |
+| LR-3 | What evidence is enough to close training-data provenance: written rights-holder answers, an image-source list, a dataset audit or a legal opinion? Is a rights-holder statement alone enough? | Defines the exit test for the legal gate. |
+| LR-4 | What duties apply for possible images of minors, private individuals, personal data or copyrighted works in the training data (for example privacy, data protection, publicity and copyright)? What must the project do before shipping? | Covers non-copyright risks. |
+| LR-5 | Does advertising-supported distribution change the analysis under the declared MIT and Apache-2.0 licences, or add duties for the project? | Advertising is part of the product model. |
+| LR-6 | Is the repository MIT `LICENSE` enough for the ONNX export, or is a separate written grant needed, given the README filename wording? | ONNX export coverage is only PARTIALLY VERIFIED. |
+| LR-7 | Is the planned notice package enough for MIT, Apache-2.0, ONNX Runtime Web MIT and AGPL-3.0? What exact text and placement are needed in the package and UI? | Notice package is not yet assembled. |
+| LR-8 | What written record should the project keep to show due diligence for this decision? | Supports an auditable final decision. |
+
+### 11.3 What would change the status
+
+The status changes only when all of these are recorded:
+
+1. written answers to RH-1 to RH-9 that can be verified;
+2. a qualified legal review that answers LR-1 to LR-8 and permits
+   distribution of the exact pinned ONNX file in the ad-supported extension;
+3. a reviewed notice package containing all required copyright, licence,
+   attribution and modification statements;
+4. a product decision on NSFL/gore and suggestive behaviour, plus calibrated
+   thresholds from a separately approved governed dataset.
+
+Until then the status stays **LICENSING REVIEW REQUIRED — NOT CLEARED FOR
+PUBLIC REDISTRIBUTION**. No request was sent. No licence was purchased.

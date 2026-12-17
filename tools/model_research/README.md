@@ -23,7 +23,9 @@ Status words: **VERIFIED**, **PARTIALLY VERIFIED**, **FAILED**, **NOT TESTED**,
 | `edge_feasibility_report.json` | Aggregate Edge results (latency, memory, CPU, stability, benign fixture counts). |
 | `owen_scoring.py` / `qual_harness/owen_scoring.js` | Research-only Owen XS model-specific adapter: output validation and normalised score conversion. No thresholds. |
 | `owen_policy_mapping.py` | Research-only policy-evidence mapping: preserves NSFL/NSFW/SFW, model prediction, score margin and near-tie diagnostic, invalid result as UNKNOWN/ERROR. No thresholds or production verdict. |
-| `V015_OWEN_LICENSE_RESOLUTION.md`, `V015_OWEN_POLICY_MAPPING_PROPOSAL.md`, `V015_OWEN_FINAL_PERFORMANCE_REPORT.md` | Final research-only licensing, policy mapping and performance reports. |
+| `V015_OWEN_LICENSE_RESOLUTION.md`, `V015_OWEN_POLICY_MAPPING_PROPOSAL.md`, `V015_OWEN_FINAL_PERFORMANCE_REPORT.md` | Final research-only licensing, policy mapping and performance reports. The license report includes the rights-holder and legal-review question list. |
+| `V015_NEXT_PHASE_MODEL_SELECTION_PLAN.md` | Proposed plan to resolve licensing and choose the final model. No downloads, external requests, purchases or integration. |
+| `V015_OWEN_LEARNING_GUIDE.md` | Beginner guide with worked adapter, schema versioning, evidence mapping and policy separation examples. |
 | `validate_owen_outputs.py` / `owen_output_validation_report.json` | Inspect the pinned Owen ONNX contract, graph operators and deterministic probes; aggregate report. |
 | `qual_harness/` | Isolated qualification probe (`PornGuard Owen Qualification Probe (NOT PRODUCTION)`, no permissions) with `owen_scoring.js`, `qual_probe.js`, `baseline_adapter.js`. |
 | `qual_common.py` | Shared temp-extension builder, Edge launch, probe control, process-tree memory/private/peak snapshots, CDP heap and stats. |
@@ -31,7 +33,7 @@ Status words: **VERIFIED**, **PARTIALLY VERIFIED**, **FAILED**, **NOT TESTED**,
 | `owen_benchmark.py` / `owen_benchmark_report.json` | 5 alternating repetitions comparing frozen v0.14.1 and Owen XS with one script and protocol. |
 | `make_owen_fixtures.py`, `owen_stability.py` / `owen_stability_report.json` | 48 additional harmless synthetic fixtures, 168-fixture stability test (3 runs each) and 100-scan repeated inference. |
 | `owen_scoring_test.mjs` | Deterministic JavaScript checks for the Owen scoring adapter (run with Bun). |
-| `owen_tests.py` | Automated checks for the Owen adapter, malformed results, fixtures, aggregate reports, no-network rules, isolation and frozen release. |
+| `owen_tests.py` | Automated checks for the Owen adapter, malformed results, fixtures, aggregate reports, no-network rules, isolation, licensing documents and frozen release. |
 
 ## Data and licence rules
 

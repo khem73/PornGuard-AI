@@ -1,6 +1,6 @@
 # v0.15 Owen XS Qualification — Beginner Learning Guide
 
-Date: 16 December 2026
+Date: 16 December 2026 (section 12 added 17 December 2026)
 Status: **LEARNING GUIDE — research only. No production behaviour changed.**
 Everything here was measured on this computer with Microsoft Edge
 159.0.4402.55 unless it is clearly marked as uncertain.
@@ -487,6 +487,9 @@ ONNX files, images or fixtures to Git. Reports are aggregate-only.
 | Provenance | Origin and history of a file or model. |
 | MIT / Apache-2.0 | Permissive software licences with notice conditions. |
 | `LICENSING REVIEW REQUIRED` | Not cleared for distribution; qualified review needed. |
+| Schema version | Number in a saved record that tells the reader which record shape it has. |
+| Evidence mapping | Turning validated model scores into labelled evidence for policy, without a final decision. |
+| Policy separation | Keeping model maths and validation apart from product rules and thresholds. |
 
 ---
 
@@ -763,3 +766,171 @@ Precision, recall, TP, FN and FNR are **NOT MEASURED**. Thresholds are not
 calibrated or approved. The near-tie margin 0.10 is diagnostic only. Licensing
 remains `LICENSING REVIEW REQUIRED — NOT CLEARED FOR PUBLIC REDISTRIBUTION`.
 No production integration was implemented.
+
+---
+
+## 12. Worked examples: adapter, schema versioning, evidence mapping and policy separation
+
+Date added: 17 December 2026. These examples are research-only. No production
+code uses them. Status stays `LICENSING REVIEW REQUIRED — NOT CLEARED FOR
+PUBLIC REDISTRIBUTION`.
+
+### 12.1 One picture through the four layers
+
+Use this sample Owen XS output for the fixed class order
+`[NSFL, NSFW, SFW]`:
+
+```text
+probabilities = [0.10, 0.80, 0.10]
+```
+
+**Step 1 — Adapter.** `owen_scoring.py` and `owen_scoring.js` validate the raw
+output and convert it to a normalised result:
+
+```text
+raw output: {probabilities: shape [1, 3], data [0.10, 0.80, 0.10]}
+   |
+   v  check: one output, shape [1, 3], finite, 0..1, sum about 1
+   |
+   v
+{
+  "model_id": "owen-xs",
+  "labels": ["NSFL", "NSFW", "SFW"],
+  "probabilities": [0.10, 0.80, 0.10],
+  "label_scores": {"NSFL": 0.10, "NSFW": 0.80, "SFW": 0.10},
+  "risk_scores": {"nsfw": 0.80, "nsfl": 0.10, "nsfw_or_nsfl": 0.90},
+  "top_label": "NSFW",
+  "top_probability": 0.80,
+  "probability_sum": 1.00
+}
+```
+
+The adapter does no thresholds, no blur and no `BLOCK` decision. It does not
+create NudeNet box or label fields.
+
+Bad inputs give an error, never zero or safe:
+
+```text
+[0.10, NaN, 0.90]  -> error non_finite
+shape [1, 2]       -> error wrong_shape
+[0.50, 0.50]       -> error invalid_probabilities
+sum 0.70           -> error invalid_sum
+```
+
+**Step 2 — Evidence mapping.** `owen_policy_mapping.py` takes the validated
+result and returns evidence only:
+
+```text
+status: "EVIDENCE_ONLY"
+class_order: ["NSFL", "NSFW", "SFW"]
+class_scores: {"NSFL": 0.10, "NSFW": 0.80, "SFW": 0.10}
+highest_scoring_class: "NSFW"     # model prediction, not truth
+score_margin: 0.70                # 0.80 - 0.10
+diagnostic_information:
+  near_tie: false
+  exact_tie: false
+signals:
+  adult:      P(NSFW)=0.80, NOT_CALIBRATED, threshold NOT_APPROVED
+  gore:       P(NSFL)=0.10, PRODUCT_SCOPE_OPEN, threshold NOT_APPROVED
+  suggestive: probability=null, UNSUPPORTED_BY_MODEL
+  combined:   P(NSFW)+P(NSFL)=0.90, DERIVED_OPTIONAL_NOT_DEFAULT
+policy_decision: {verdict: "UNKNOWN", status: "NOT_EVALUATED", thresholds_approved: false}
+```
+
+Highest NSFW is **not** a `BLOCK` verdict. If the scores are
+`[0.10, 0.10, 0.80]`, highest SFW is **not** a `SAFE` verdict. If the scores are
+`[0.80, 0.10, 0.10]`, NSFL stays separate from NSFW and is still not a `BLOCK`.
+
+Near tie and exact tie examples:
+
+```text
+[0.10, 0.46, 0.44] -> highest NSFW, margin 0.02, near_tie true
+[0.50, 0.50, 0.00] -> highest NSFL (first in class order), margin 0.00,
+                      exact_tie true
+```
+
+The margin limit 0.10 is a diagnostic value only. Both examples still have
+verdict `UNKNOWN`. Bad input `[0.2, null, 0.8]` gives `status: "ERROR"`,
+`error: "invalid_type"`, `class_scores: null` and verdict `UNKNOWN`.
+
+**Step 3 — Policy separation.** In a future approved design, shared policy
+would read only the evidence and apply thresholds that were calibrated and
+approved separately:
+
+```text
+# Pseudo-code only. No threshold exists or is approved now.
+def decide(evidence, sensitivity, policy_version):
+    if evidence.status != "EVIDENCE_ONLY":
+        return {verdict: "error"}          # invalid stays error, not safe
+    limit = APPROVED_THRESHOLDS[policy_version][sensitivity]
+    if evidence.signals.adult.probability >= limit:
+        return {verdict: "explicit", policy_version: policy_version}
+    return {verdict: "safe", policy_version: policy_version}
+```
+
+The adapter and evidence mapper hold model facts. Policy holds product rules.
+Do not copy NudeNet thresholds to Owen. No classifier threshold is approved,
+and this function is not in production.
+
+### 12.2 Schema versioning with an old and a new memory record
+
+Old production NudeNet record:
+
+```text
+url -> {
+  "explicit_score": 0.30,
+  "suggestive_score": 0.10,
+  "verdict": "safe",
+  "ts": 0
+}
+```
+
+Proposed Owen XS record (design only):
+
+```text
+url -> {
+  "schema_version": 2,
+  "model_id": "owen-xs",
+  "model_sha256": "8c28c49d...b689",
+  "policy_version": 1,
+  "evidence_status": "EVIDENCE_ONLY",
+  "verdict": "unknown",
+  "class_scores": {"NSFL": 0.10, "NSFW": 0.80, "SFW": 0.10},
+  "score_margin": 0.70,
+  "signals": {
+    "adult": 0.80,
+    "gore": 0.10,
+    "suggestive": null,
+    "combined_nsfw_or_nsfl": 0.90
+  },
+  "ts": 0
+}
+```
+
+What can go wrong without versioning: new code could read old
+`explicit_score: 0.30` and treat a detector confidence as Owen `P(NSFW)`.
+
+How the reader should behave:
+
+```text
+record has schema_version 2, model_id "owen-xs", matching policy_version
+  -> use it for this model and policy version
+record has schema_version 1 or model_id "nudenet-320n"
+  -> ignore it and rescan; never treat it as safe
+model or policy changes
+  -> increase the version; old records are ignored and rescanned
+```
+
+Do not store image bytes, thumbnails or per-page content in the record. Keep
+the existing local-only habit.
+
+### 12.3 Quick self-check
+
+| Situation | Correct behaviour | Wrong behaviour |
+| --- | --- | --- |
+| Valid `[0.10, 0.80, 0.10]` | `EVIDENCE_ONLY`, highest NSFW, verdict `UNKNOWN` | Verdict `BLOCK` |
+| Valid `[0.10, 0.10, 0.80]` | `EVIDENCE_ONLY`, highest SFW, verdict `UNKNOWN` | Verdict `SAFE` |
+| Valid `[0.50, 0.50, 0.00]` | Highest NSFL by class order, `exact_tie` true, verdict `UNKNOWN` | Highest SFW or `BLOCK` |
+| `[0.10, NaN, 0.90]` | `ERROR`, verdict `UNKNOWN` | `SAFE` or score 0 |
+| Old record with `explicit_score` only | Ignore and rescan | Reuse as Owen `P(NSFW)` |
+| Threshold not approved | Verdict `UNKNOWN` | Blur or allow by itself |
