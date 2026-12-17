@@ -516,3 +516,49 @@ source licence; whether NudeNet weights may be redistributed at all.
 
 No candidate is declared legally cleared. No model is selected for
 production.
+---
+
+## 12. v0.16 validation update (verified facts only)
+
+This section records new verified information from the v0.16 experiment. It does
+not change any earlier candidate status to legally cleared.
+
+### 12.1 NotSoSafety Vision Nano (measured by us)
+
+Pinned revision: `041103cabdb720ba15c9bfb8418ab6b9ae600d43` (`v0.9-preview`).
+
+- ONNX: input `pixels` float32 [batch,3,256,256] NCHW RGB; output `probs`
+  float32 [batch,4]; labels 0 `sexual/explicit`, 1 `violence/gore`,
+  2 `sexual/suggestive`, 3 `medium/photo`; opset 18; standard `ai.onnx` ops only.
+- Exports: fp32 19,871,776 B; fp16 10,202,145 B; int8 5,475,392 B.
+- Edge 159 WASM, 1 thread: all three load and run 100 scans with 0 errors
+  and 0 flips.
+- Warm median total: fp32 155.9 ms, fp16 162.65 ms, int8 134.1 ms.
+- Peak process-tree memory: fp32 1606.3 MB, fp16 1011.5 MB, int8 929.7 MB.
+- Harmless-fixture results (120 synthetic images): 27/120 any label > 0.5;
+  18/120 trigger the publisher `nsfw_rule`; INT8 triggers 16/120.
+- INT8 vs FP32 drift: mean abs 0.0239, max 0.3304, p95 0.1072.
+  FP16 vs FP32 drift: mean abs 0.000098, max 0.001801.
+- FP32 repeated-run stability: 0 flips across 3 runs.
+- Preprocessing: letterbox bicubic, pad 128, normalise [-1, 1]; tiling for
+  aspect > 2.5. Browser canvas uses bilinear, not bicubic.
+- Legal status: UNRESOLVED (fair-use reliance, preview release, missed gates).
+
+### 12.2 NotSoSafety Vision Small (card facts, not measured by us)
+
+Pinned revision: `db752a00ee2d3888ab04ad05bd8e2540372f2cca` (last modified
+2026-12-09), tag `v0.9-preview`.
+
+- 93.0M parameters, SigLIP 2 Base at 256 px, plus one calibrated linear head.
+- 28 output labels.
+- Base model: `google/siglip2-base-patch16-256`.
+- Apache-2.0 declared for weights, ONNX exports, and loader.
+- ONNX exports: fp32 373.1 MB, fp16 187.2 MB, int8 106.7 MB (MatMulNBits,
+  CPU/WASM only).
+- Publisher-reported speed: 19.7 ms p50 WebGPU on M3 Max; 270 ms WASM on
+  M3 Max (4 threads); 1,023 ms WASM (1 thread).
+- Ship gates: 4 of 5 pass; misses false-alarm fairness gap by 0.14 points.
+- Validation mAP 0.854; explicit photo recall 97.5%; explicit drawing recall
+  73.9% at 1% FPR.
+- int8 fails to load on WebGPU in onnxruntime-web 1.31.1.
+- Not tested by us in this phase (size and WebGPU dependency).
