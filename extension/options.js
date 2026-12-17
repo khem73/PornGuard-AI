@@ -12,6 +12,7 @@ import {
   CONFIRM_SENTENCE,
   protectionState,
 } from "./settings.js";
+import { normalizeDomain, isPublicSuffix } from "./domains.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -460,3 +461,138 @@ async function init() {
 }
 
 init();
+
+// ---------------------------------------------------------------- bulk import/export
+
+let bulkPending = null;
+
+function parseBulk(text, isAllow) {
+  const lines = String(text || "").split(/\r?\n/);
+  const total = lines.length;
+  const valid = [];
+  const seen = new Set();
+  const invalid = [];
+  const duplicates = [];
+  const existing = new Set(settings?.[isAllow ? "allowList" : "customBlock"] || []);
+  const already = [];
+  let suffixRejects = 0;
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line || line.startsWith("#")) continue;
+    const host = normalizeDomain(line);
+    if (!host || isPublicSuffix(host)) {
+      if (host === "" && isPublicSuffix(line)) suffixRejects += 0;
+      if (isPublicSuffix(line)) suffixRejects += 1;
+      invalid.push(line);
+      continue;
+    }
+    if (seen.has(host)) { duplicates.push(host); continue; }
+    seen.add(host);
+    if (existing.has(host)) already.push(host);
+    else valid.push(host);
+  }
+  // Count public-suffix rejections separately among invalid.
+  let ps = 0;
+  for (const v of invalid) { if (isPublicSuffix(v)) ps += 1; }
+  return { total, valid, invalid, duplicates, already, publicSuffixRejects: ps };
+}
+
+function renderBulkPreview(info) {
+  const out = $("bulkPreviewOut");
+  out.textContent =
+    `Total lines: ${info.total}\n` +
+    `Valid new entries: ${info.valid.length}\n` +
+    `Duplicates in input: ${info.duplicates.length}\n` +
+    `Already present: ${info.already.length}\n` +
+    `Invalid entries: ${info.invalid.length}\n` +
+    `Public-suffix rejections: ${info.publicSuffixRejects}\n` +
+    (info.invalid.length ? `Invalid: ${info.invalid.slice(0, 10).join(", ")}${info.invalid.length > 10 ? "..." : ""}` : "");
+}
+
+$("bulkPreview").addEventListener("click", () => {
+  const isAllow = listTab === "allow";
+  const info = parseBulk($("bulkInput").value, isAllow);
+  bulkPending = info;
+  renderBulkPreview(info);
+  $("bulkApply").disabled = info.valid.length === 0 && info.already.length === 0;
+});
+
+$("bulkApply").addEventListener("click", async () => {
+  if (!bulkPending) return;
+  const isAllow = listTab === "allow";
+  const key = isAllow ? "allowList" : "customBlock";
+  const mode = $("bulkMode").value;
+  const current = settings?.[key] || [];
+  const incoming = [...bulkPending.valid, ...bulkPending.already];
+  const next = mode === "replace" ? Array.from(new Set(incoming)) : Array.from(new Set([...current, ...incoming]));
+  // Conservative cap: 200 entries.
+  if (next.length > 200) {
+    toast("Import exceeds the 200-entry limit.");
+    return;
+  }
+  settings = await saveSettings({ [key]: next });
+  await chrome.runtime.sendMessage({ type: "refreshRules" }).catch(() => {});
+  render();
+  showEngine?.();
+  toast(`Imported ${bulkPending.valid.length} new entries.`);
+  bulkPending = null;
+  $("bulkApply").disabled = true;
+});
+
+$("bulkExport").addEventListener("click", () => {
+  const isAllow = listTab === "allow";
+  const key = isAllow ? "allowList" : "customBlock";
+  const entries = settings?.[key] || [];
+  const blob = new Blob([entries.join("\n") + (entries.length ? "\n" : "")], { type: "text/plain" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${key}.txt`;
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+// ---------------------------------------------------------------- diagnostics
+
+let diagPending = null;
+
+async function buildDiagnostic() {
+  const s = await getSettings();
+  let engine = {};
+  try { engine = await chrome.runtime.sendMessage({ type: "engineStatus" }) || {}; } catch (e) { engine = { error: "unavailable" }; }
+  return {
+    generatedAt: new Date().toISOString(),
+    extensionVersion: chrome.runtime.getManifest().version,
+    buildType: "model-free",
+    protectionEnabled: Boolean(s.enabled),
+    blockAdult: Boolean(s.blockAdult),
+    ruleEngineAvailable: Boolean(engine && !engine.error),
+    activeRuleCount: Number(engine.ruleCount || 0),
+    customBlockedCount: (s.customBlock || []).length,
+    allowlistedCount: (s.allowList || []).length,
+    aiAvailable: Boolean(aiAvailable),
+    featureAvailability: {
+      domainBlocking: true,
+      keywordBlocking: true,
+      aiImageDetection: Boolean(aiAvailable),
+    },
+    errorCategories: engine.error ? [engine.error] : [],
+  };
+}
+
+$("diagPreview").addEventListener("click", async () => {
+  diagPending = await buildDiagnostic();
+  $("diagOut").textContent = JSON.stringify(diagPending, null, 2);
+  $("diagDownload").disabled = false;
+});
+
+$("diagDownload").addEventListener("click", () => {
+  if (!diagPending) return;
+  const blob = new Blob([JSON.stringify(diagPending, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "pornguard-diagnostics.json";
+  a.click();
+  URL.revokeObjectURL(url);
+});

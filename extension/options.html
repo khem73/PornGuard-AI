@@ -391,6 +391,16 @@
               <input type="text" id="listInput" placeholder="youtube.com" />
               <button class="primary small" id="listAdd">Block More +</button>
             </div>
+            <div class="panel open" style="margin-top:12px">
+              <textarea id="bulkInput" rows="6" placeholder="One domain per line. Lines starting with # are comments."></textarea>
+              <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                <select id="bulkMode"><option value="merge">Merge</option><option value="replace">Replace</option></select>
+                <button class="small" id="bulkPreview">Preview import</button>
+                <button class="primary small" id="bulkApply" disabled>Apply import</button>
+                <button class="small" id="bulkExport">Export list</button>
+              </div>
+              <pre id="bulkPreviewOut" style="white-space:pre-wrap;margin-top:8px;font-size:12px"></pre>
+            </div>
           </div>
         </section>
       </div>
@@ -406,6 +416,16 @@
         <div class="row"><span>Block Adding User Profiles</span><label class="switch"><input type="checkbox" disabled aria-label="Block adding user profiles (needs desktop app)" /><span></span></label></div>
       </div>
     </div>
+
+    <section style="margin-top:24px">
+      <h2>Diagnostics</h2>
+      <div class="card">
+        <p>Generate a local privacy-safe diagnostic report. No browsing data is included.</p>
+        <button class="small" id="diagPreview">Preview diagnostic report</button>
+        <button class="primary small" id="diagDownload" disabled>Download diagnostic report</button>
+        <pre id="diagOut" style="white-space:pre-wrap;margin-top:8px;font-size:12px"></pre>
+      </div>
+    </section>
 
     <div class="toast" id="toast"></div>
 
