@@ -346,6 +346,8 @@ def test_licensing_and_docs() -> None:
         "V015_OWEN_INTEGRATION_READINESS.md",
         "V015_OWEN_LEARNING_GUIDE.md",
         "V015_NEXT_PHASE_MODEL_SELECTION_PLAN.md",
+        "V015_NEXT_PHASE_DECISION_MATRIX.md",
+        "V015_LICENSING_REQUEST_REVIEW_PACKET.md",
     ]
     for name in docs:
         path = os.path.join(BASE, name)
@@ -379,6 +381,31 @@ def test_licensing_and_docs() -> None:
         with open(guide_doc_path, encoding="utf-8") as fh:
             guide_text = fh.read()
         check("learning guide has worked examples", all(token in guide_text for token in ("12.1 One picture through the four layers", "schema_version", "EVIDENCE_ONLY", "verdict: \"UNKNOWN\"", "policy separation".lower())))
+        check("learning guide explains all matrix criteria", all(token in guide_text for token in ("## 13. Practical examples", "Redistribution rights", "Training-data provenance", "Edge performance", "Memory requirements", "Model output structure", "Browser compatibility", "Expected implementation effort", "Long-term maintenance")))
+    matrix_doc_path = os.path.join(BASE, "V015_NEXT_PHASE_DECISION_MATRIX.md")
+    if os.path.isfile(matrix_doc_path):
+        with open(matrix_doc_path, encoding="utf-8") as fh:
+            matrix_text = fh.read()
+        criteria = (
+            "Redistribution rights",
+            "Training-data provenance",
+            "Edge performance",
+            "Memory requirements",
+            "Model output structure",
+            "Browser compatibility",
+            "Expected implementation effort",
+            "Long-term maintenance",
+        )
+        check("decision matrix covers all eight criteria", all(token in matrix_text for token in criteria))
+        check("decision matrix selects no model", "NO FINAL MODEL SELECTED" in matrix_text and "NOT SENT" in matrix_text)
+        check("decision matrix keeps risks and recommendation", all(token in matrix_text for token in ("Technical risks", "Recommendations", "NOT MEASURED", "UNRESOLVED")))
+    packet_path = os.path.join(BASE, "V015_LICENSING_REQUEST_REVIEW_PACKET.md")
+    if os.path.isfile(packet_path):
+        with open(packet_path, encoding="utf-8") as fh:
+            packet_text = fh.read()
+        check("review packet has parent guardian form", "parent/guardian" in packet_text.lower() and "Parent/guardian review form" in packet_text)
+        check("review packet has legal reviewer brief", "qualified legal reviewer" in packet_text.lower() and "Qualified legal reviewer brief" in packet_text)
+        check("review packet keeps questions and no-send status", all(token in packet_text for token in ("RH-1", "RH-9", "LR-1", "LR-8", "NOT SENT", "Do not send")))
 
 
 def test_policy_mapping() -> None:

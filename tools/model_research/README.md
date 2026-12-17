@@ -25,6 +25,8 @@ Status words: **VERIFIED**, **PARTIALLY VERIFIED**, **FAILED**, **NOT TESTED**,
 | `owen_policy_mapping.py` | Research-only policy-evidence mapping: preserves NSFL/NSFW/SFW, model prediction, score margin and near-tie diagnostic, invalid result as UNKNOWN/ERROR. No thresholds or production verdict. |
 | `V015_OWEN_LICENSE_RESOLUTION.md`, `V015_OWEN_POLICY_MAPPING_PROPOSAL.md`, `V015_OWEN_FINAL_PERFORMANCE_REPORT.md` | Final research-only licensing, policy mapping and performance reports. The license report includes the rights-holder and legal-review question list. |
 | `V015_NEXT_PHASE_MODEL_SELECTION_PLAN.md` | Proposed plan to resolve licensing and choose the final model. No downloads, external requests, purchases or integration. |
+| `V015_NEXT_PHASE_DECISION_MATRIX.md` | Final-for-review matrix of the three model paths on eight criteria, outstanding licensing questions, technical risks and recommendations. |
+| `V015_LICENSING_REQUEST_REVIEW_PACKET.md` | Draft request packet and review forms for parent/guardian and qualified legal reviewer; NOT SENT. |
 | `V015_OWEN_LEARNING_GUIDE.md` | Beginner guide with worked adapter, schema versioning, evidence mapping and policy separation examples. |
 | `validate_owen_outputs.py` / `owen_output_validation_report.json` | Inspect the pinned Owen ONNX contract, graph operators and deterministic probes; aggregate report. |
 | `qual_harness/` | Isolated qualification probe (`PornGuard Owen Qualification Probe (NOT PRODUCTION)`, no permissions) with `owen_scoring.js`, `qual_probe.js`, `baseline_adapter.js`. |

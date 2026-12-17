@@ -490,6 +490,9 @@ ONNX files, images or fixtures to Git. Reports are aggregate-only.
 | Schema version | Number in a saved record that tells the reader which record shape it has. |
 | Evidence mapping | Turning validated model scores into labelled evidence for policy, without a final decision. |
 | Policy separation | Keeping model maths and validation apart from product rules and thresholds. |
+| Redistribution rights | Permission to give copies of a model file to users. Training-data rights are separate. |
+| Browser compatibility | Whether the model runs correctly in the target browser and runtime. |
+| Maintenance | The work needed to keep the model, policy, notices and tests correct over time. |
 
 ---
 
@@ -934,3 +937,117 @@ the existing local-only habit.
 | `[0.10, NaN, 0.90]` | `ERROR`, verdict `UNKNOWN` | `SAFE` or score 0 |
 | Old record with `explicit_score` only | Ignore and rescan | Reuse as Owen `P(NSFW)` |
 | Threshold not approved | Verdict `UNKNOWN` | Blur or allow by itself |
+
+---
+
+## 13. Practical examples: reading the three-path decision matrix
+
+Date added: 17 December 2026. These examples explain the criteria in
+`V015_NEXT_PHASE_DECISION_MATRIX.md`. No model is selected. No production
+behaviour changed.
+
+The matrix compares three paths: retain NudeNet, adopt Owen XS, or investigate
+another permissive model. It uses eight criteria. Each example shows what the
+criterion means and how it changes the decision.
+
+### 13.1 Redistribution rights
+
+**Meaning:** permission to give copies of the exact model file to users. This
+is separate from permission to use the training images.
+
+**Example:** Owen XS has a real MIT `LICENSE` file for its weights. That is
+good evidence for copying the weights. It does **not** answer whether the
+320,000 training images were used with permission. So the redistribution status
+is still `NOT CLEARED`.
+
+**NudeNet example:** the repository says AGPL-3.0, while PyPI metadata says
+MIT. When two sources disagree, the safe record is `UNRESOLVED`, not "pick the
+one we like".
+
+### 13.2 Training-data provenance
+
+**Meaning:** where the training images came from, who owns them, and what
+permission applied.
+
+**Example:** a good provenance record would list the image sources and the
+licence or consent for each source. Today both NudeNet and Owen XS have
+`UNRESOLVED` provenance. "We scraped the web" is a statement of method, not
+proof of permission.
+
+### 13.3 Edge performance
+
+**Meaning:** how long the model takes in the browser. Measure load, first use
+and warm scans separately.
+
+**Example from the same-script benchmark:**
+
+```text
+                    NudeNet 320n    Owen XS
+cold model load     378.2 ms        395.5 ms   (Owen ~4.6% slower)
+first inference     181.7 ms        136.1 ms   (Owen faster)
+warm median         120.6 ms        93.7 ms    (Owen ~22% faster)
+warm p95            144.8 ms        108.0 ms
+```
+
+One number is not enough. Owen loads a little slower but classifies faster.
+These are research probe results, not a production speed promise.
+
+### 13.4 Memory requirements
+
+**Meaning:** how much memory the model adds. Do not confuse total browser
+memory with model memory.
+
+**Example:** the measured whole-browser peak was 1063.1 MB for NudeNet and
+985.2 MB for Owen. That does not mean Owen's model is 985 MB. The incremental
+model load was 103.3 MB working set for NudeNet and 108.4 MB for Owen. The
+smaller whole-browser peak comes from fewer helper processes, not a smaller
+model.
+
+### 13.5 Model output structure
+
+**Meaning:** the shape and meaning of what the model returns.
+
+**Example:** NudeNet is a detector. It returns raw `[1, 22, 2100]` data that
+becomes boxes and 18 labels. Owen is a classifier. It returns `[1, 3]`
+probabilities for NSFL, NSFW and SFW, with no boxes. You cannot copy NudeNet
+thresholds to Owen because the numbers mean different things.
+
+### 13.6 Browser compatibility
+
+**Meaning:** whether the exact model file runs in the target browser with the
+existing runtime.
+
+**Example:** NudeNet runs in the current Edge production path. Owen XS ran in
+Edge 159 with the same ONNX Runtime Web WASM build, opset 18, and passed
+stability checks. Chrome, WebGPU and video were NOT TESTED. "Works in Edge
+WASM" does not prove "works everywhere".
+
+### 13.7 Expected implementation effort
+
+**Meaning:** how much code, testing and review is needed before a safe
+release.
+
+**Example:** NudeNet is already integrated. If its rights clear, the code work
+is small and the main work is legal review and notices. Owen XS needs a new
+policy, product decisions, calibrated thresholds, versioned memory records and
+new tests. That is much more work even though the research code exists.
+
+### 13.8 Long-term maintenance
+
+**Meaning:** the ongoing work to keep the model, policy, notices and tests
+correct after release.
+
+**Example:** if a future version changes the model or policy, old memory
+records must have a new `model_id` or `policy_version`. The code ignores old
+records and rescans. Without that, a cached "safe" verdict from an old model
+could be trusted by mistake. A fallback model may also add conversion tools
+and less documented dependencies.
+
+### 13.9 How to use the matrix
+
+1. Check legal gates first. A fast model with no redistribution rights is not
+   a usable option.
+2. Read measured values as evidence, not promises. `NOT MEASURED` is not zero.
+3. Compare implementation effort and maintenance only after the legal gate.
+4. Remember the rule: no model selected now; keep v0.14.1 frozen; wait for
+   parent/guardian approval and qualified legal review before any contact.
