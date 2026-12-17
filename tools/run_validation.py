@@ -51,7 +51,8 @@ def main():
     if run("Bun unit tests", [bun, "test"]) != 0:
         failures += 1
     for f in ["tools/v020_backup_restore.mjs", "tools/v020_diagnostic_privacy.mjs",
-              "tools/domains_keywords_test.mjs", "tools/rules_test.mjs"]:
+              "tools/domains_keywords_test.mjs", "tools/rules_test.mjs",
+              "tools/v022_mock_provider_test.mjs"]:
         if run(f"Bun {f}", [bun, f]) != 0:
             failures += 1
 
@@ -62,10 +63,13 @@ def main():
     # Model-free build validation
     if run("Model-free build tests", [python, "tools/model_free_build_test.py"]) != 0:
         failures += 1
+    if run("Build required files tests", [python, "tools/build_required_files_test.py"]) != 0:
+        failures += 1
 
     # Browser tests (require Edge)
     for f in ["tools/browser_status_test.py", "tools/browser_content_test.py",
-              "tools/browser_lifecycle_test.py", "tools/browser_smoke.py"]:
+              "tools/browser_lifecycle_test.py", "tools/browser_smoke.py",
+              "tools/browser_model_free_test.py"]:
         code = run(f"Browser {f}", [python, f])
         if code != 0:
             failures += 1
