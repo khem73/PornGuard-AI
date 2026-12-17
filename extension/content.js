@@ -48,6 +48,10 @@
     text = text.replace(/:\d+$/, "");
     text = text.replace(/^\*?\.+/, "").replace(/\.+$/, "");
     if (!text) return "";
+    if (text.startsWith("www.")) {
+      const rest = text.slice(4);
+      if (rest.split(".").length >= 3 && validHostText(rest)) text = rest;
+    }
     if (/[^\x00-\x7f]/.test(text)) {
       try {
         text = new URL(`http://${text}`).hostname.toLowerCase();

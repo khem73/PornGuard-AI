@@ -520,7 +520,7 @@ def build_checks(report: dict) -> list[tuple[str, bool, str]]:
     checks.append(
         (
             "video unavailable shows AI warning",
-            "ai image detection is unavailable" in (vstate.get("chipText") or "").lower()
+            "image and video checks are unavailable" in (vstate.get("chipText") or "").lower()
             and vstate.get("chipVisible") is True,
             json.dumps(video),
         )
