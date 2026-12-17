@@ -330,6 +330,32 @@ def cmd_dev(args: argparse.Namespace) -> int:
         shutil.rmtree(ext_out)
     shutil.copytree(EXT, ext_out, ignore=shutil.ignore_patterns(*DEV_IGNORE))
 
+    # Model-free onboarding: do not inherit the full product's image claims.
+    onboarding_path = os.path.join(ext_out, "onboarding.html")
+    with open(onboarding_path, encoding="utf-8") as fh:
+        onboarding = fh.read()
+    onboarding = onboarding.replace(
+        '<p class="tag">Welcome. You are protected.</p>',
+        '<p class="tag">Development build. Site blocking only.</p>',
+    )
+    old_step = '''              <h3>Adult sites are blocked now</h3>
+              <p>
+                Adult sites and adult words stop at the block screen. Pictures on other
+                sites are checked on your computer, so soft porn on Instagram, Reddit and
+                X blurs too. The model loads on the first picture.
+              </p>'''
+    new_step = '''              <h3>Development build: site blocking only</h3>
+              <p>
+                This build blocks adult websites and adult words in addresses. Domain
+                blocking and keyword filtering work. AI image detection and video
+                analysis are unavailable because no model is bundled. Pictures are not
+                checked or marked safe. This is a development build, not the full product.
+              </p>'''
+    if old_step in onboarding:
+        onboarding = onboarding.replace(old_step, new_step)
+    with open(onboarding_path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(onboarding)
+
     manifest_path = os.path.join(ext_out, "manifest.json")
     with open(manifest_path, encoding="utf-8") as fh:
         manifest = json.load(fh)

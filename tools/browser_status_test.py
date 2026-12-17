@@ -64,7 +64,7 @@ POPUP_SCRIPT = """
   const enabled = document.getElementById('enabled');
   if (!dot || !text || !enabled) return null;
   const value = text.textContent || '';
-  if (value.includes('Checking the AI')) return null;
+  if (value.includes('Checking protection')) return null;
   return { text: value, dot: dot.className, enabled: enabled.checked };
 })()
 """
@@ -77,7 +77,7 @@ OPTIONS_SCRIPT = """
   const ruleText = document.getElementById('ruleText');
   if (!dot || !text || !banner || !ruleText) return null;
   const value = text.textContent || '';
-  if (value.includes('Checking the AI')) return null;
+  if (value.includes('Checking protection')) return null;
   return {
     text: value,
     dot: dot.className,

@@ -18,6 +18,7 @@ const $ = (id) => document.getElementById(id);
 const LIST_NAMES = { block: "customBlock", allow: "allowList" };
 let listTab = "block";
 let settings = null;
+let aiAvailable = true;
 
 // ------------------------------------------------------------------- toast
 
@@ -119,6 +120,9 @@ function render() {
   $("fShorts").disabled = locked;
   $("fSafeSearch").disabled = locked;
   $("fSentence").disabled = locked;
+  $("fSensitivity").disabled = locked || !aiAvailable;
+  $("fMode").disabled = locked || !aiAvailable;
+  $("fReveal").disabled = locked || !aiAvailable;
   document.querySelectorAll("[data-category]").forEach((box) => {
     box.checked = Boolean(settings.categories[box.dataset.category]);
     box.disabled = locked;
@@ -128,7 +132,7 @@ function render() {
   const banner = $("lockBanner");
   banner.hidden = !locked;
   if (locked) {
-    $("lockText").textContent = `Protection is locked for ${lockMinutesLeft(settings)} more minute(s). No feature can be turned off.`;
+    $("lockText").textContent = `Protected features are locked for ${lockMinutesLeft(settings)} more minute(s). Other settings can still change.`;
     $("timerBadge").hidden = false;
     $("timerBadge").textContent = `${lockMinutesLeft(settings)} min left`;
     $("timerState").hidden = false;
@@ -327,16 +331,32 @@ async function showEngine() {
     ruleMode: rule.ruleMode,
     ruleError: rule.ruleError,
   });
+  const modelFree = Boolean(engine && (engine.modelFree === true || engine.provider === "none"));
+  const unavailable = Boolean(engine && engine.unavailable);
+  aiAvailable = !modelFree && !unavailable;
   $("dot").className = `dot ${status.tone}`.trim();
+  const lockedNow = settings ? isLocked(settings) : false;
+  $("fSensitivity").disabled = lockedNow || !aiAvailable;
+  $("fMode").disabled = lockedNow || !aiAvailable;
+  $("fReveal").disabled = lockedNow || !aiAvailable;
   if (status.state === "operational") {
     $("stateText").textContent = `AI ready · ${engine.remembered || 0} flagged items remembered`;
     $("adultDesc").textContent = "Blur nudity and soft porn in pictures and videos. The AI runs on this device.";
   } else {
     $("stateText").textContent = status.text;
-    $("adultDesc").textContent =
-      status.state === "model_free"
-        ? "AI image detection is unavailable in this build. Site and keyword filtering still work; pictures and videos are not checked."
-        : "Blur nudity and soft porn in pictures and videos. The AI runs on this device.";
+    if (status.state === "model_free") {
+      $("adultDesc").textContent =
+        "AI image detection is unavailable in this build. Site and keyword filtering still work; pictures and videos are not checked.";
+    } else if (status.state === "ai_unavailable") {
+      $("adultDesc").textContent =
+        "The AI cannot run here. Site blocking still works; pictures and videos are not checked.";
+    } else if (status.state === "partial") {
+      $("adultDesc").textContent = "Protection is partial. Some site rules or image checks are limited.";
+    } else if (status.state === "disabled") {
+      $("adultDesc").textContent = "Protection is off. No sites are blocked and pictures are not checked.";
+    } else {
+      $("adultDesc").textContent = "Blur nudity and soft porn in pictures and videos. The AI runs on this device.";
+    }
   }
   return status.done;
 }

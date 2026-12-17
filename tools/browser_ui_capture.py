@@ -92,7 +92,7 @@ POPUP_READY = """
   const text = document.getElementById('statusText');
   if (!text) return false;
   const value = text.textContent || '';
-  if (value.includes('Checking the AI')) return false;
+  if (value.includes('Checking protection')) return false;
   return VALUE_OK(value);
 })()
 """
@@ -125,7 +125,7 @@ OPTIONS_READY = """
   const text = document.getElementById('stateText');
   if (!text) return false;
   const value = text.textContent || '';
-  if (value.includes('Checking the AI')) return false;
+  if (value.includes('Checking protection')) return false;
   return VALUE_OK(value);
 })()
 """
@@ -209,7 +209,7 @@ async def press_tab(browser, session):
 
 async def capture_popup(browser, ext_id, out_dir, name, value_ok, report, full_wait=25.0):
     url = f"chrome-extension://{ext_id}/popup.html"
-    script = "(() => { const t = document.getElementById('statusText'); if (!t) return false; const v = t.textContent || ''; if (v.includes('Checking the AI')) return false; return (" + value_ok + ")(v); })()"
+    script = "(() => { const t = document.getElementById('statusText'); if (!t) return false; const v = t.textContent || ''; if (v.includes('Checking protection')) return false; return (" + value_ok + ")(v); })()"
     target, session = await open_page(browser, url, 300, 360, script, timeout=full_wait)
     info = await browser.evaluate(POPUP_INFO, session)
     shot = await capture(browser, session, os.path.join(out_dir, f"{name}.png"))
@@ -219,7 +219,7 @@ async def capture_popup(browser, ext_id, out_dir, name, value_ok, report, full_w
 
 async def capture_options(browser, ext_id, out_dir, name, value_ok, report, width=1280, height=900, full=False, wait=25.0):
     url = f"chrome-extension://{ext_id}/options.html"
-    script = "(() => { const t = document.getElementById('stateText'); if (!t) return false; const v = t.textContent || ''; if (v.includes('Checking the AI')) return false; return (" + value_ok + ")(v); })()"
+    script = "(() => { const t = document.getElementById('stateText'); if (!t) return false; const v = t.textContent || ''; if (v.includes('Checking protection')) return false; return (" + value_ok + ")(v); })()"
     target, session = await open_page(browser, url, width, height, script, timeout=wait)
     info = await browser.evaluate(OPTIONS_INFO, session)
     shot = await capture(browser, session, os.path.join(out_dir, f"{name}.png"), full=full)

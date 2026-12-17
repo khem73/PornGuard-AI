@@ -268,14 +268,13 @@ console.log("content.js: model-free build never pretends a picture is safe");
   check("nothing is counted as scanned", stats(env).scanned === 0, JSON.stringify(stats(env)));
   const chip = env.chip();
   check(
-    "the chip says AI image detection is unavailable",
-    (chip?.textContent || "").includes("AI image detection is unavailable"),
+    "the chip says site and keyword blocking work",
+    (chip?.textContent || "").includes("Site and keyword blocking work."),
     chip?.textContent
   );
   check(
-    "the chip says site and keyword blocking still work and pictures are not checked",
-    /site and keyword blocking still work/i.test(chip?.textContent || "") &&
-      /pictures and videos are not checked/i.test(chip?.textContent || ""),
+    "the chip says image and video checks are unavailable",
+    /image and video checks are unavailable/i.test(chip?.textContent || ""),
     chip?.textContent
   );
   const before = env.messages.length;
@@ -298,8 +297,8 @@ console.log("content.js: a known model-free mode sends no scan requests");
   check("no picture is marked", marked(env).length === 0);
   const chip = env.chip();
   check(
-    "the chip tells the user AI image detection is unavailable",
-    (chip?.textContent || "").includes("AI image detection is unavailable"),
+    "the chip tells the user image and video checks are unavailable",
+    (chip?.textContent || "").includes("Image and video checks are unavailable."),
     chip?.textContent
   );
 }
@@ -361,7 +360,7 @@ console.log("content.js: video frame unavailable stops sampling and shows the wa
   check("video timer is removed after unavailable", env.intervalCount() === 1, String(env.intervalCount()));
   check(
     "video page shows the AI unavailable warning",
-    (env.chip()?.textContent || "").includes("AI image detection is unavailable"),
+    (env.chip()?.textContent || "").includes("Image and video checks are unavailable."),
     env.chip()?.textContent
   );
   check("video is not marked after unavailable", marked(env).length === 0);

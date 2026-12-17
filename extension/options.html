@@ -181,7 +181,7 @@
         </div>
         <div class="state">
           <span class="dot" id="dot"></span>
-          <span id="stateText">Checking the AI…</span>
+          <span id="stateText">Checking protection...</span>
         </div>
       </header>
 
@@ -199,10 +199,10 @@
       <div class="grid">
         <div class="card">
           <div class="head">
-            <div class="title"><span class="ico">🛡️</span><h3>Adult content detection</h3></div>
-            <label class="switch"><input type="checkbox" id="fEnabled" aria-label="Adult content detection" /><span></span></label>
+            <div class="title"><span class="ico">🛡️</span><h3>Protection</h3></div>
+            <label class="switch"><input type="checkbox" id="fEnabled" aria-label="Protection" /><span></span></label>
           </div>
-          <p id="adultDesc">Blur nudity and soft porn in pictures and videos. The AI runs on this device.</p>
+          <p id="adultDesc">Turn all protection on or off. Site blocking, categories, safe search and image checks follow this switch.</p>
         </div>
 
         <div class="card">
@@ -226,6 +226,7 @@
             <label for="fReveal">Click to reveal soft content</label>
             <label class="switch"><input type="checkbox" id="fReveal" aria-label="Click to reveal soft content" /><span></span></label>
           </div>
+          <p id="aiOnlyNote">These settings apply only when image detection is available.</p>
         </div>
       </div>
 
@@ -308,7 +309,7 @@
             <div class="title"><span class="ico">⏱️</span><h3>Timer Based Protection</h3></div>
             <span class="badge" id="timerBadge" hidden>Locked</span>
           </div>
-          <p>Lock every setting for a set time. While the timer runs, no feature can be turned off.</p>
+          <p>Lock the main protection switches for a set time. Other settings can still change.</p>
           <div class="row-actions" id="timerButtons">
             <button class="small" data-minutes="15">15 min</button>
             <button class="small" data-minutes="30">30 min</button>
@@ -397,12 +398,12 @@
       <h2>Extended features <span class="crown">👑</span></h2>
       <p class="premium-note">These need the PornGuard AI desktop app. They are not in this browser build.</p>
       <div class="premium">
-        <div class="row"><span>Enable Blocking in Incognito Mode</span><label class="switch"><input type="checkbox" disabled checked aria-label="Enable blocking in Incognito mode (needs desktop app)" /><span></span></label></div>
-        <div class="row"><span>Browsing Filter by VPN</span><label class="switch"><input type="checkbox" disabled checked aria-label="Browsing filter by VPN (needs desktop app)" /><span></span></label></div>
-        <div class="row"><span>Block all Unsupported Browsers</span><label class="switch"><input type="checkbox" disabled checked aria-label="Block all unsupported browsers (needs desktop app)" /><span></span></label></div>
-        <div class="row"><span>Block Guest Mode</span><label class="switch"><input type="checkbox" disabled checked aria-label="Block guest mode (needs desktop app)" /><span></span></label></div>
-        <div class="row"><span>Block Phone Emulators</span><label class="switch"><input type="checkbox" disabled checked aria-label="Block phone emulators (needs desktop app)" /><span></span></label></div>
-        <div class="row"><span>Block Adding User Profiles</span><label class="switch"><input type="checkbox" disabled checked aria-label="Block adding user profiles (needs desktop app)" /><span></span></label></div>
+        <div class="row"><span>Enable Blocking in Incognito Mode</span><label class="switch"><input type="checkbox" disabled aria-label="Enable blocking in Incognito mode (needs desktop app)" /><span></span></label></div>
+        <div class="row"><span>Browsing Filter by VPN</span><label class="switch"><input type="checkbox" disabled aria-label="Browsing filter by VPN (needs desktop app)" /><span></span></label></div>
+        <div class="row"><span>Block all Unsupported Browsers</span><label class="switch"><input type="checkbox" disabled aria-label="Block all unsupported browsers (needs desktop app)" /><span></span></label></div>
+        <div class="row"><span>Block Guest Mode</span><label class="switch"><input type="checkbox" disabled aria-label="Block guest mode (needs desktop app)" /><span></span></label></div>
+        <div class="row"><span>Block Phone Emulators</span><label class="switch"><input type="checkbox" disabled aria-label="Block phone emulators (needs desktop app)" /><span></span></label></div>
+        <div class="row"><span>Block Adding User Profiles</span><label class="switch"><input type="checkbox" disabled aria-label="Block adding user profiles (needs desktop app)" /><span></span></label></div>
       </div>
     </div>
 

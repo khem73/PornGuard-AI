@@ -15,7 +15,7 @@
 
   const AI_DOWN = "PornGuard AI: the AI did not start. Reload the page.";
   const MODEL_FREE_CHIP =
-    "AI image detection is unavailable in this build. Site and keyword blocking still work; pictures and videos are not checked.";
+    "Site and keyword blocking work. Image and video checks are unavailable.";
 
   const MAX_SCANS = 800;
   const MAX_CACHE = 500;
