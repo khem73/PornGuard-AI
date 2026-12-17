@@ -13,6 +13,9 @@ import {
   protectionState,
 } from "./settings.js";
 import { normalizeDomain, isPublicSuffix } from "./domains.js";
+import { BACKUP_SCHEMA_VERSION, approvedKeys, validateBackup } from "./backup.js";
+import { parseBulkText } from "./bulk_import.js";
+import { buildDiagnostic as buildDiagnosticReport } from "./diagnostics.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -298,6 +301,14 @@ async function addToList() {
     toast("That site is already in the list.");
     return;
   }
+  if ((settings[key] || []).length >= 200) {
+    toast("This list has reached the 200-entry limit.");
+    return;
+  }
+  if (listTab === "allow" && isPublicSuffix(domain)) {
+    toast("Public suffixes cannot be allowlisted.");
+    return;
+  }
   settings = await saveSettings({ [key]: [...(settings[key] || []), domain] });
   $("listInput").value = "";
   toast(listTab === "block" ? `${domain} is blocked.` : `${domain} is allowed.`);
@@ -467,34 +478,8 @@ init();
 let bulkPending = null;
 
 function parseBulk(text, isAllow) {
-  const lines = String(text || "").split(/\r?\n/);
-  const total = lines.length;
-  const valid = [];
-  const seen = new Set();
-  const invalid = [];
-  const duplicates = [];
-  const existing = new Set(settings?.[isAllow ? "allowList" : "customBlock"] || []);
-  const already = [];
-  let suffixRejects = 0;
-  for (const raw of lines) {
-    const line = raw.trim();
-    if (!line || line.startsWith("#")) continue;
-    const host = normalizeDomain(line);
-    if (!host || isPublicSuffix(host)) {
-      if (host === "" && isPublicSuffix(line)) suffixRejects += 0;
-      if (isPublicSuffix(line)) suffixRejects += 1;
-      invalid.push(line);
-      continue;
-    }
-    if (seen.has(host)) { duplicates.push(host); continue; }
-    seen.add(host);
-    if (existing.has(host)) already.push(host);
-    else valid.push(host);
-  }
-  // Count public-suffix rejections separately among invalid.
-  let ps = 0;
-  for (const v of invalid) { if (isPublicSuffix(v)) ps += 1; }
-  return { total, valid, invalid, duplicates, already, publicSuffixRejects: ps };
+  const key = isAllow ? "allowList" : "customBlock";
+  return parseBulkText(text, isAllow, settings?.[key] || []);
 }
 
 function renderBulkPreview(info) {
@@ -531,10 +516,11 @@ $("bulkApply").addEventListener("click", async () => {
     return;
   }
   settings = await saveSettings({ [key]: next });
-  await chrome.runtime.sendMessage({ type: "refreshRules" }).catch(() => {});
+  const res = await chrome.runtime.sendMessage({ type: "refreshRules" }).catch((e) => ({ error: String(e) }));
   render();
   showEngine?.();
-  toast(`Imported ${bulkPending.valid.length} new entries.`);
+  if (res && res.error) toast(`Imported ${bulkPending.valid.length} new entries, but rule update failed: ${res.error}`);
+  else toast(`Imported ${bulkPending.valid.length} new entries.`);
   bulkPending = null;
   $("bulkApply").disabled = true;
 });
@@ -560,24 +546,12 @@ async function buildDiagnostic() {
   const s = await getSettings();
   let engine = {};
   try { engine = await chrome.runtime.sendMessage({ type: "engineStatus" }) || {}; } catch (e) { engine = { error: "unavailable" }; }
-  return {
-    generatedAt: new Date().toISOString(),
+  return buildDiagnosticReport({
+    settings: s,
+    engine,
+    aiAvailable,
     extensionVersion: chrome.runtime.getManifest().version,
-    buildType: "model-free",
-    protectionEnabled: Boolean(s.enabled),
-    blockAdult: Boolean(s.blockAdult),
-    ruleEngineAvailable: Boolean(engine && !engine.error),
-    activeRuleCount: Number(engine.ruleCount || 0),
-    customBlockedCount: (s.customBlock || []).length,
-    allowlistedCount: (s.allowList || []).length,
-    aiAvailable: Boolean(aiAvailable),
-    featureAvailability: {
-      domainBlocking: true,
-      keywordBlocking: true,
-      aiImageDetection: Boolean(aiAvailable),
-    },
-    errorCategories: engine.error ? [engine.error] : [],
-  };
+  });
 }
 
 $("diagPreview").addEventListener("click", async () => {
@@ -599,61 +573,7 @@ $("diagDownload").addEventListener("click", () => {
 
 // ---------------------------------------------------------------- settings backup/restore
 
-import { DEFAULTS } from "./settings.js";
-
-const BACKUP_SCHEMA_VERSION = 1;
 let backupPending = null;
-
-function approvedKeys() { return Object.keys(DEFAULTS); }
-
-function validateBackup(obj) {
-  const errors = [];
-  if (!obj || typeof obj !== "object" || Array.isArray(obj)) {
-    return { ok: false, errors: ["Backup must be a JSON object."], settings: null };
-  }
-  if (obj.schemaVersion !== BACKUP_SCHEMA_VERSION) {
-    errors.push(`Unsupported schema version: ${obj.schemaVersion}`);
-  }
-  if (!obj.settings || typeof obj.settings !== "object" || Array.isArray(obj.settings)) {
-    errors.push("Missing or invalid settings object.");
-    return { ok: false, errors, settings: null };
-  }
-  const incoming = obj.settings;
-  const unknown = Object.keys(incoming).filter((k) => !approvedKeys().includes(k));
-  if (unknown.length) errors.push(`Unknown fields: ${unknown.join(", ")}`);
-
-  const next = {};
-  for (const key of approvedKeys()) {
-    if (incoming[key] === undefined) { next[key] = DEFAULTS[key]; continue; }
-    const val = incoming[key];
-    const def = DEFAULTS[key];
-    if (Array.isArray(def)) {
-      if (!Array.isArray(val)) { errors.push(`${key} must be an array.`); continue; }
-      const cleaned = [];
-      for (const item of val) {
-        const host = cleanDomain(item);
-        if (!host) { errors.push(`Invalid domain in ${key}: ${item}`); continue; }
-        if (key === "allowList" && isPublicSuffix(host)) { errors.push(`Public suffix not allowed in allowList: ${host}`); continue; }
-        if (!cleaned.includes(host)) cleaned.push(host);
-      }
-      next[key] = cleaned;
-    } else if (def && typeof def === "object" && !Array.isArray(def)) {
-      if (!val || typeof val !== "object" || Array.isArray(val)) { errors.push(`${key} must be an object.`); continue; }
-      next[key] = { ...def, ...val };
-    } else if (typeof def === "boolean") {
-      if (typeof val !== "boolean") { errors.push(`${key} must be boolean.`); continue; }
-      next[key] = val;
-    } else if (typeof def === "number") {
-      if (typeof val !== "number" || !Number.isFinite(val)) { errors.push(`${key} must be a number.`); continue; }
-      next[key] = val;
-    } else {
-      if (typeof val !== "string") { errors.push(`${key} must be a string.`); continue; }
-      next[key] = val;
-    }
-  }
-  if (errors.length) return { ok: false, errors, settings: null };
-  return { ok: true, errors: [], settings: next };
-}
 
 $("backupExport").addEventListener("click", async () => {
   const s = await getSettings();
@@ -692,15 +612,20 @@ $("backupPreview").addEventListener("click", async () => {
 $("backupApply").addEventListener("click", async () => {
   if (!backupPending) return;
   const previous = await getSettings();
+  let applied = false;
   try {
     settings = await saveSettings(backupPending);
-    await chrome.runtime.sendMessage({ type: "refreshRules" }).catch(() => {});
+    applied = true;
+    const res = await chrome.runtime.sendMessage({ type: "refreshRules" }).catch((e) => ({ error: String(e) }));
+    if (res && res.error) throw new Error(res.error);
     render();
     toast("Settings restored.");
   } catch (e) {
-    await saveSettings(previous);
+    try { await saveSettings(previous); } catch (_) {}
     await chrome.runtime.sendMessage({ type: "refreshRules" }).catch(() => {});
-    toast("Restore failed. Previous settings restored.");
+    settings = previous;
+    render();
+    toast(applied ? "Restore failed. Previous settings restored." : "Restore failed. Previous settings kept.");
   }
   backupPending = null;
   $("backupApply").disabled = true;

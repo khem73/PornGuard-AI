@@ -19,7 +19,8 @@
 - Comments start with #.
 - Schemes and paths are removed before validation.
 - Invalid domains are rejected.
-- Public suffixes are rejected in the allowlist.
+- Public suffixes are rejected in both lists.
+- Each list is limited to 200 entries.
 
 ## Export
 

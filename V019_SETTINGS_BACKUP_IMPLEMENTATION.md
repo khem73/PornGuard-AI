@@ -22,7 +22,7 @@ Browsing history, URLs, image data, scores, caches, diagnostic data, model weigh
 1. Parse JSON.
 2. Validate schema version.
 3. Validate every setting.
-4. Normalize domains and reject public-suffix allowlist entries.
+4. Normalize domains, reject public-suffix allowlist entries, and enforce the 200-entry cap.
 5. Preview changes.
 6. Require explicit confirmation.
 7. Save previous settings.
