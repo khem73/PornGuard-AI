@@ -91,6 +91,23 @@ async def run_checks(report: dict, root: str, headless: bool) -> None:
             })()
             """,
         )
+        report["keyword_cases"] = await bst.worker_eval(
+            browser,
+            session,
+            """
+            (async () => {
+              const match = async (url) => {
+                const res = await chrome.declarativeNetRequest.testMatchOutcome({ url, type: 'main_frame' });
+                return (res.matchedRules || []).length;
+              };
+              return {
+                uppercase: await match('https://www.reddit.com/r/PORN/'),
+                percentEncoded: await match('https://www.reddit.com/r/%70orn/'),
+                trailingDotHost: await match('https://porn.example.com./'),
+              };
+            })()
+            """,
+        )
         targets = await browser.targets()
         report["offscreen_targets"] = [
             target.get("url", "") for target in targets if "offscreen.html" in target.get("url", "")
@@ -243,6 +260,16 @@ def build_checks(report: dict) -> list[tuple[str, bool, str]]:
             (suffix.get("wwwJp") or {}).get("allow", 0) > 0
             and (suffix.get("badJp") or {}).get("allow", -1) == 0,
             json.dumps(suffix),
+        ),
+        (
+            "DNR keyword rule is case-insensitive",
+            (report.get("keyword_cases") or {}).get("uppercase", 0) > 0,
+            json.dumps(report.get("keyword_cases")),
+        ),
+        (
+            "DNR keyword rule does not decode percent encoding",
+            (report.get("keyword_cases") or {}).get("percentEncoded", -1) == 0,
+            json.dumps(report.get("keyword_cases")),
         ),
     ]
     return checks
