@@ -37,6 +37,7 @@ function isSensitive(el) {
   if (!el || el.nodeType !== 1) return false;
   const tag = (el.tagName || "").toLowerCase();
   if (tag === "input" || tag === "textarea" || tag === "select" || tag === "form") return true;
+  if (tag === "nav" || tag === "footer" || tag === "aside" || tag === "header") return true;
   if (el.isContentEditable) return true;
   if (el.getAttribute && el.getAttribute("contenteditable") != null) return true;
   // skip script/style/noscript/template
@@ -91,14 +92,20 @@ export function extractVisibleText(root, options) {
     if (isSensitive(el)) continue;
     if (isHidden(el, win)) continue;
     if (isCrossOriginIframe(el, win)) continue;
-    // skip if inside a sensitive ancestor
-    let sensitiveAncestor = false;
+    // skip if inside a sensitive or non-content ancestor
+    let skipAncestor = false;
     let p = el.parentElement;
     while (p && p !== scope) {
-      if (isSensitive(p)) { sensitiveAncestor = true; break; }
+      if (isSensitive(p)) { skipAncestor = true; break; }
+      const tag = (p.tagName || "").toLowerCase();
+      if (tag === "nav" || tag === "footer" || tag === "aside" || tag === "header") { skipAncestor = true; break; }
+      if (p.getAttribute) {
+        const role = (p.getAttribute("role") || "").toLowerCase();
+        if (role === "navigation" || role === "banner" || role === "contentinfo" || role === "complementary") { skipAncestor = true; break; }
+      }
       p = p.parentElement;
     }
-    if (sensitiveAncestor) continue;
+    if (skipAncestor) continue;
 
     const text = (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim();
     if (!text) continue;

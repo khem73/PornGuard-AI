@@ -195,3 +195,37 @@ export class ToyCentroidClassifier {
 export function createMockClassifier() {
   return new MockClassifier();
 }
+// --- Model export / import (research-only) ---
+
+export function exportToyModel(tfidfModel, classifier) {
+  return {
+    schema: "page-text-model/1",
+    modality: "webpage-text",
+    research: true,
+    advisory: true,
+    toyLabel: TOY_LABEL,
+    featureSchemaVersion: "page-text-features/1",
+    modelId: classifier.id,
+    modelVersion: classifier.version,
+    categories: Object.keys(classifier.centroids || {}),
+    vocabulary: tfidfModel.vocab.terms,
+    termToIndex: tfidfModel.vocab.termToIndex,
+    idf: tfidfModel.idf,
+    centroids: classifier.centroids || {},
+    provenance: {
+      dataset: "synthetic in-repo neutral examples (no external dataset)",
+      licence: "in-repo synthetic data, no third-party rights",
+      trainedIn: "tools/page_text_research",
+    },
+  };
+}
+
+export function importToyModel(obj) {
+  if (!obj || obj.schema !== "page-text-model/1") return null;
+  const clf = new ToyCentroidClassifier({ vocab: { terms: obj.vocabulary, termToIndex: obj.termToIndex }, idf: obj.idf });
+  clf.centroids = obj.centroids;
+  clf._trained = true;
+  clf.id = obj.modelId;
+  clf.version = obj.modelVersion;
+  return { tfidfModel: { vocab: { terms: obj.vocabulary, termToIndex: obj.termToIndex }, idf: obj.idf }, classifier: clf };
+}
