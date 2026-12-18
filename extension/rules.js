@@ -268,17 +268,35 @@ export function buildRules({
   addBlock(categoryDomains, PRIORITY.category, false);
   addBlock(adultDomains, PRIORITY.adult);
 
-  // 4. Adult words and custom URL keywords in the address. One page rule only:
-  //    a subresource block is too broad for a word. Custom url-scope entries
-  //    that are not ASCII single tokens are checked by the content script.
-  const urlKeywords = [...(Array.isArray(keywords) ? keywords : []), ...customUrlAsciiKeywords(customKeywords)];
-  const keywordFilter = keywordRegex(urlKeywords);
-  if (keywordFilter) {
+  // 4. Adult words in the address. One page rule. A subresource block is too
+  //    broad for a word, so only main frames are matched.
+  const adultWords = Array.isArray(keywords) ? keywords : [];
+  const adultFilter = keywordRegex(adultWords);
+  if (adultFilter) {
     push({
       priority: PRIORITY.keyword,
       action: mainFrameAction(target, plain),
-      condition: { regexFilter: keywordFilter, resourceTypes: MAIN_FRAME },
+      condition: { regexFilter: adultFilter, resourceTypes: MAIN_FRAME },
     });
+  }
+
+  // 4b. Custom URL keywords (ASCII single tokens) in the address. They are
+  //    grouped into small rules so one large or memory-heavy alternation
+  //    cannot drop the adult-word rule or every custom keyword at once.
+  //    Entries beyond the 40-token cap and non-ASCII/phrases are checked by
+  //    the content script after the page loads.
+  const customAscii = customUrlAsciiKeywords(customKeywords);
+  const CHUNK = 8;
+  for (let i = 0; i < customAscii.length; i += CHUNK) {
+    const group = customAscii.slice(i, i + CHUNK);
+    const filter = keywordRegex(group);
+    if (filter) {
+      push({
+        priority: PRIORITY.keyword,
+        action: mainFrameAction(target, plain),
+        condition: { regexFilter: filter, resourceTypes: MAIN_FRAME },
+      });
+    }
   }
 
   return rules;
