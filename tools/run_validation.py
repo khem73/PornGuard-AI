@@ -69,7 +69,8 @@ def main():
               "tools/v026_provider_lifecycle_test.mjs",
               "tools/v026_security_test.mjs",
               "tools/v027_timeout_recovery_test.mjs",
-              "tools/v027_privacy_test.mjs"]:
+              "tools/v027_privacy_test.mjs",
+              "tools/v028_page_text_test.mjs"]:
         if run(f"Bun {f}", [bun, f]) != 0:
             failures += 1
 
@@ -90,7 +91,8 @@ def main():
               "tools/browser_lifecycle_test.py", "tools/browser_smoke.py",
               "tools/browser_model_free_test.py", "tools/browser_provider_pipeline_test.py",
               "tools/browser_timeout_recovery_test.py",
-              "tools/browser_real_nudenet_pipeline_test.py"]:
+              "tools/browser_real_nudenet_pipeline_test.py",
+              "tools/browser_page_text_test.py"]:
         code = run(f"Browser {f}", [python, f])
         if code != 0:
             failures += 1
