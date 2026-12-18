@@ -70,7 +70,7 @@ Unchanged.
 
 - Extension ZIP: `dist/pornguard-ai-v030.zip`
   - Size: 17,122,661 bytes
-  - SHA-256: `c4b0822fade3b030a746e150981e9e6545eceb0d72e9cdc7838cb37ab83d28fb`
+  - SHA-256: `6eafd57f5120b90a3667d17faf595081be34898a201e488e975aeab837cfefda`
   - Built from commit: `eb1fa2da858873117413114b2e8159535dca1037`
   - Source: `extension/` directory (42 files, manifest name "PornGuard AI - Content Blocker", version 0.14.1)
 - Demonstration video: `dist/v030-demo.mp4` (real screen recording of Edge with the extension loaded)
