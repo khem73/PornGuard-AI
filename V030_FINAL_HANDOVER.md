@@ -2,7 +2,7 @@
 
 Date: 18 December 2026
 Branch: `v030-final-product-acceptance`
-HEAD: `bb551cb344ec8115c80019196592e1d813a2079b`
+HEAD: see `git rev-parse HEAD` on branch `v030-final-product-acceptance`
 
 ## Working tree
 
