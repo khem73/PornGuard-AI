@@ -348,13 +348,35 @@
 
   // ------------------------------------------------------------ short feeds
 
+  function entryHostname(value) {
+    if (value && typeof value === "object" && !Array.isArray(value)) {
+      return value.hostname || value.domain || value.host || "";
+    }
+    return value;
+  }
+  function entryEnabled(value) {
+    if (value && typeof value === "object" && !Array.isArray(value)) {
+      return value.enabled !== false;
+    }
+    return true;
+  }
+  function entryIncludesSubdomains(value) {
+    if (value && typeof value === "object" && !Array.isArray(value)) {
+      return value.includeSubdomains !== false;
+    }
+    return true;
+  }
   function siteAllowed() {
     const host = normalizeHostText(location.hostname);
     if (!host) return false;
     return (settings.allowList || []).some((d) => {
-      const allowed = normalizeHostText(d);
+      if (!entryEnabled(d)) return false;
+      const allowed = normalizeHostText(entryHostname(d));
       if (!allowed) return false;
-      return host === allowed || host.endsWith("." + allowed);
+      if (entryIncludesSubdomains(d)) {
+        return host === allowed || host.endsWith("." + allowed);
+      }
+      return host === allowed;
     });
   }
 

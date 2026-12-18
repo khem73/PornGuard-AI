@@ -64,8 +64,55 @@
       <section id="section-websites" class="hidden">
         <h2>Website Blocking</h2>
         <div class="card">
-          <p class="muted">Website manager redesign is planned. Use the legacy settings page for now.</p>
-          <button id="goOptions1">Open legacy settings</button>
+          <p class="muted">Block websites or add trusted exceptions. Changes apply without reinstalling.</p>
+          <div class="row" style="gap:12px;margin:12px 0">
+            <input id="wbSearch" placeholder="Search websites" />
+            <select id="wbFilter">
+              <option value="all">All</option>
+              <option value="enabled">Active</option>
+              <option value="disabled">Disabled</option>
+            </select>
+            <select id="wbScopeFilter">
+              <option value="all">All scopes</option>
+              <option value="sub">Host + subdomains</option>
+              <option value="exact">Exact host only</option>
+            </select>
+          </div>
+          <h3>Blocked Websites</h3>
+          <div class="row">
+            <input id="wbHost" placeholder="example.com" />
+            <label><input type="checkbox" id="wbSub" checked /> Include subdomains</label>
+            <button id="wbAdd" class="primary">Add blocked site</button>
+          </div>
+          <p class="muted" id="wbStatus"></p>
+          <table>
+            <thead><tr><th>Host</th><th>Scope</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="wbTable"></tbody>
+          </table>
+          <div class="row" style="margin-top:12px">
+            <button id="wbImportBtn">Import</button>
+            <button id="wbExportBtn">Export</button>
+            <input type="file" id="wbImportFile" accept="text/plain,application/json" />
+          </div>
+          <textarea id="wbBulk" rows="4" placeholder="One domain per line." style="width:100%;margin-top:8px"></textarea>
+          <div class="row" style="margin-top:8px">
+            <button id="wbBulkPreview">Preview import</button>
+            <button id="wbBulkApply" class="primary" disabled>Apply import</button>
+          </div>
+          <pre id="wbBulkOut" class="muted" style="white-space:pre-wrap"></pre>
+
+          <h3 style="margin-top:20px">Trusted Exceptions (Allowlist)</h3>
+          <p class="muted">Adding a website to Trusted Exceptions may bypass PornGuard website rules, keyword checks and supported image/video scanning for that website and its selected subdomains.</p>
+          <div class="row">
+            <input id="weHost" placeholder="safe-site.com" />
+            <label><input type="checkbox" id="weSub" checked /> Include subdomains</label>
+            <button id="weAdd" class="primary">Add trusted site</button>
+          </div>
+          <p class="muted" id="weStatus"></p>
+          <table>
+            <thead><tr><th>Host</th><th>Scope</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="weTable"></tbody>
+          </table>
         </div>
       </section>
 

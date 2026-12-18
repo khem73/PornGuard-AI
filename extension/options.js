@@ -163,6 +163,10 @@ function render() {
   renderList();
 }
 
+function entryHostname(value) {
+  if (value && typeof value === "object" && !Array.isArray(value)) return value.hostname || value.domain || value.host || "";
+  return String(value || "");
+}
 function renderList() {
   const key = LIST_NAMES[listTab];
   const box = $("listBox");
@@ -184,7 +188,8 @@ function renderList() {
     return;
   }
 
-  for (const domain of items) {
+  for (const item of items) {
+    const domain = entryHostname(item);
     const row = document.createElement("div");
     row.className = "list-row";
     const name = document.createElement("span");
@@ -196,7 +201,7 @@ function renderList() {
     trash.title = "Remove";
     trash.textContent = "🗑";
     trash.addEventListener("click", async () => {
-      const next = (settings[key] || []).filter((d) => d !== domain);
+      const next = (settings[key] || []).filter((d) => entryHostname(d) !== domain);
       settings = await saveSettings({ [key]: next });
       render();
     });
@@ -297,7 +302,7 @@ async function addToList() {
     return;
   }
   const key = LIST_NAMES[listTab];
-  if ((settings[key] || []).includes(domain)) {
+  if ((settings[key] || []).some((d) => entryHostname(d) === domain)) {
     toast("That site is already in the list.");
     return;
   }

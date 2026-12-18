@@ -3,7 +3,7 @@
 // The old keys keep their names: `enabled`, `mode`, `sensitivity` and
 // `revealSuggestive`. A user who updates keeps their choice.
 
-import { normalizeDomain, domainMatches } from "./domains.js";
+import { normalizeDomain, domainMatches, websiteEntryHostname, websiteEntryEnabled, websiteEntryIncludesSubdomains } from "./domains.js";
 
 export const DEFAULTS = {
   // Content protection (AI)
@@ -48,14 +48,49 @@ export const CONFIRM_SENTENCE = "I choose to protect myself.";
 // A switch that turns one of these off is a "protection change".
 export const PROTECTED_KEYS = ["enabled", "blockAdult", "shorts", "safeSearch", "categories"];
 
+function migrateWebsiteList(list) {
+  if (!Array.isArray(list)) return list;
+  if (!list.some((item) => typeof item === "string")) return list;
+  const out = [];
+  const seen = new Set();
+  for (const item of list) {
+    if (item && typeof item === "object" && !Array.isArray(item)) { out.push(item); continue; }
+    const host = normalizeDomain(item);
+    if (!host || seen.has(host)) continue;
+    seen.add(host);
+    out.push({
+      id: (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : `web-${Date.now()}-${Math.random().toString(36).slice(2)}`,
+      hostname: host,
+      enabled: true,
+      includeSubdomains: true,
+      createdAt: Date.now(),
+    });
+  }
+  return out;
+}
+
 export async function getSettings() {
   const { settings } = await chrome.storage.local.get("settings");
   const saved = settings || {};
-  return {
+  const merged = {
     ...DEFAULTS,
     ...saved,
     categories: { ...DEFAULTS.categories, ...(saved.categories || {}) },
   };
+  // Migrate legacy string-array website lists to per-entry objects once.
+  let migrated = false;
+  if (Array.isArray(merged.customBlock) && merged.customBlock.some((x) => typeof x === "string")) {
+    merged.customBlock = migrateWebsiteList(merged.customBlock);
+    migrated = true;
+  }
+  if (Array.isArray(merged.allowList) && merged.allowList.some((x) => typeof x === "string")) {
+    merged.allowList = migrateWebsiteList(merged.allowList);
+    migrated = true;
+  }
+  if (migrated) {
+    saveSettings({ customBlock: merged.customBlock, allowList: merged.allowList }).catch(() => {});
+  }
+  return merged;
 }
 
 export async function saveSettings(patch) {
@@ -80,7 +115,18 @@ export function cleanDomain(value) {
 }
 
 export function hostAllowed(host, allowList) {
-  return (allowList || []).some((d) => domainMatches(host, d));
+  return (allowList || []).some((d) => {
+    if (!websiteEntryEnabled(d)) return false;
+    const allowed = websiteEntryHostname(d);
+    if (!allowed) return false;
+    const h = normalizeDomain(host);
+    const a = normalizeDomain(allowed);
+    if (!h || !a) return false;
+    if (websiteEntryIncludesSubdomains(d)) {
+      return h === a || h.endsWith(`.${a}`);
+    }
+    return h === a;
+  });
 }
 
 // One place that decides whether protection is fully on, off, or only partly

@@ -5,7 +5,7 @@
 //   allow list (300) > safe search (260) > own block list (200)
 //   > categories (150) > adult list (100) > adult words (90)
 
-import { cleanDomainList, normalizeDomain } from "./domains.js";
+import { cleanDomainList, normalizeDomain, websiteEntryHostname, websiteEntryEnabled, websiteEntryIncludesSubdomains } from "./domains.js";
 import { URL_KEYWORDS, asciiKeywords, customUrlAsciiKeywords } from "./keywords.js";
 
 // The adult word list lives in keywords.js and is re-exported here for callers.
@@ -89,7 +89,10 @@ export function cleanList(list) {
   const out = [];
   const seen = new Set();
   for (const item of items) {
-    const text = normalizeDomain(item);
+    const value = (item && typeof item === "object" && !Array.isArray(item))
+      ? (item.hostname ?? item.domain ?? item.host ?? "")
+      : item;
+    const text = normalizeDomain(value);
     if (!text || seen.has(text)) continue;
     seen.add(text);
     out.push(text);
@@ -119,12 +122,12 @@ function extensionPath(blockedPageUrl) {
 }
 
 // Groups by the length of the real pattern, so the cap and the test agree.
-function groupDomains(domains, maxChars = MAX_REGEX_CHARS, maxItems = MAX_REGEX_DOMAINS) {
+function groupDomains(domains, maxChars = MAX_REGEX_CHARS, maxItems = MAX_REGEX_DOMAINS, regexFn = regexFor) {
   const groups = [];
   let current = [];
   for (const domain of domains) {
     const trial = [...current, domain];
-    if (current.length && (trial.length > maxItems || regexFor(trial).length > maxChars)) {
+    if (current.length && (trial.length > maxItems || regexFn(trial).length > maxChars)) {
       groups.push(current);
       current = [domain];
     } else {
@@ -133,6 +136,12 @@ function groupDomains(domains, maxChars = MAX_REGEX_CHARS, maxItems = MAX_REGEX_
   }
   if (current.length) groups.push(current);
   return groups;
+}
+
+// Matches only the exact host (no subdomain prefix).
+export function exactRegexFor(domains) {
+  const body = (Array.isArray(domains) ? domains : [domains]).map(escapeRe).join("|");
+  return `^https?://(${body})(:\\d+)?(?:/.*)?$`;
 }
 
 // One regular expression for all the adult words. Chrome DNR wants a valid
@@ -189,11 +198,24 @@ export function buildRules({
   };
 
   // 1. Whitelist. It also stops the AI scan in content.js.
-  for (const group of groupDomains(cleanList(settings.allowList))) {
+  // Split entries by scope: subdomain-inclusive uses requestDomains (which
+  // covers the host and its subdomains); exact-host uses a regex so only the
+  // named host is allowed.
+  const allowEntries = (settings.allowList || []).filter(websiteEntryEnabled);
+  const allowSubdomainHosts = cleanDomainList(allowEntries.filter(websiteEntryIncludesSubdomains).map(websiteEntryHostname));
+  const allowExactHosts = cleanDomainList(allowEntries.filter((e) => !websiteEntryIncludesSubdomains(e)).map(websiteEntryHostname));
+  for (const group of groupDomains(allowSubdomainHosts)) {
     push({
       priority: PRIORITY.allow,
       action: { type: "allow" },
       condition: { requestDomains: group, resourceTypes: [...MAIN_FRAME, ...SUB_FRAME] },
+    });
+  }
+  for (const group of groupDomains(allowExactHosts, MAX_REGEX_CHARS, MAX_REGEX_DOMAINS, exactRegexFor)) {
+    push({
+      priority: PRIORITY.allow,
+      action: { type: "allow" },
+      condition: { regexFilter: exactRegexFor(group), resourceTypes: [...MAIN_FRAME, ...SUB_FRAME] },
     });
   }
 
@@ -227,7 +249,7 @@ export function buildRules({
   // `withName`: the block page names the site, which needs a regex so the rule
   // can pass the matched address. Costs rules, so it is used only for the short
   // lists. A long list uses requestDomains and a fixed block page.
-  const addBlock = (domains, priority, withName = true) => {
+  const addBlockSubdomain = (domains, priority, withName = true) => {
     const clean = cleanList(domains);
     if (!withName) {
       const page = plain
@@ -245,8 +267,6 @@ export function buildRules({
       }
       return;
     }
-    // Keep the named block page for the first short part of the list, then
-    // use requestDomains for the rest so a large list never runs out of rules.
     for (const group of groupDomains(clean.slice(0, MAX_NAMED_DOMAINS))) {
       const regexFilter = regexFor(group);
       push({
@@ -261,12 +281,45 @@ export function buildRules({
       });
     }
     const rest = clean.slice(MAX_NAMED_DOMAINS);
-    if (rest.length) addBlock(rest, priority, false);
+    if (rest.length) addBlockSubdomain(rest, priority, false);
+  };
+  const addBlockExact = (domains, priority) => {
+    const clean = cleanList(domains);
+    for (const group of groupDomains(clean, MAX_REGEX_CHARS, MAX_REGEX_DOMAINS, exactRegexFor)) {
+      const regexFilter = exactRegexFor(group);
+      push({
+        priority,
+        action: mainFrameAction(target, plain),
+        condition: { regexFilter, resourceTypes: MAIN_FRAME },
+      });
+      push({
+        priority,
+        action: { type: "block" },
+        condition: { regexFilter, resourceTypes: SUB_FRAME },
+      });
+    }
   };
 
-  addBlock(settings.customBlock, PRIORITY.customBlock);
-  addBlock(categoryDomains, PRIORITY.category, false);
-  addBlock(adultDomains, PRIORITY.adult);
+  const splitByScope = (list) => {
+    const sub = [];
+    const exact = [];
+    for (const item of Array.isArray(list) ? list : []) {
+      if (!websiteEntryEnabled(item)) continue;
+      const host = websiteEntryHostname(item);
+      if (!host) continue;
+      if (websiteEntryIncludesSubdomains(item)) sub.push(host);
+      else exact.push(host);
+    }
+    return { sub, exact };
+  };
+
+  const customSplit = splitByScope(settings.customBlock);
+  addBlockSubdomain(customSplit.sub, PRIORITY.customBlock);
+  addBlockExact(customSplit.exact, PRIORITY.customBlock);
+
+  // category and adult lists are always subdomain-inclusive strings.
+  addBlockSubdomain(categoryDomains, PRIORITY.category, false);
+  addBlockSubdomain(adultDomains, PRIORITY.adult);
 
   // 4. Adult words in the address. One page rule. A subresource block is too
   //    broad for a word, so only main frames are matched.

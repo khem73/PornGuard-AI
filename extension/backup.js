@@ -63,11 +63,30 @@ export function validateBackup(obj) {
     if (Array.isArray(def)) {
       if (!Array.isArray(val)) { errors.push(`${key} must be an array.`); continue; }
       const cleaned = [];
+      const seenIds = new Set();
       for (const item of val) {
-        const host = normalizeDomain(item);
+        let host = "";
+        let enabled = true;
+        let includeSubdomains = true;
+        let id = "";
+        if (item && typeof item === "object" && !Array.isArray(item)) {
+          host = normalizeDomain(item.hostname ?? item.domain ?? item.host ?? "");
+          if (typeof item.enabled === "boolean") enabled = item.enabled;
+          if (typeof item.includeSubdomains === "boolean") includeSubdomains = item.includeSubdomains;
+          if (typeof item.id === "string" && item.id) id = item.id;
+        } else {
+          host = normalizeDomain(item);
+        }
         if (!host) { errors.push(`Invalid domain in ${key}: ${item}`); continue; }
         if (key === "allowList" && isPublicSuffix(host)) { errors.push(`Public suffix not allowed in allowList: ${host}`); continue; }
-        if (!cleaned.includes(host)) cleaned.push(host);
+        // De-duplicate by hostname.
+        if (cleaned.some((e) => (typeof e === "string" ? e : e.hostname) === host)) continue;
+        const entry = (item && typeof item === "object" && !Array.isArray(item))
+          ? { id: id || `web-${cleaned.length + 1}`, hostname: host, enabled, includeSubdomains, createdAt: Number(item.createdAt) || Date.now() }
+          : host;
+        // Preserve legacy string format only when input was strings.
+        cleaned.push(entry);
+        if (id) seenIds.add(id);
       }
       // The 200-entry cap is a deliberate product limit. Restore must not
       // bypass it, even through a hand-edited backup file.

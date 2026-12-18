@@ -208,6 +208,53 @@ export function classifyHost(
   return { state: "unknown", reason: "not-on-list", matched: "" };
 }
 
+// Helpers for website entries that may be stored as either a plain domain
+// string (legacy format) or a per-entry object with id, hostname, enabled,
+// includeSubdomains and createdAt. Every helper accepts both forms so old
+// settings keep working.
+export function websiteEntryHostname(value) {
+  if (value && typeof value === "object" && !Array.isArray(value)) {
+    return normalizeDomain(value.hostname ?? value.domain ?? value.host ?? "");
+  }
+  return normalizeDomain(value);
+}
+
+export function websiteEntryEnabled(value) {
+  if (value && typeof value === "object" && !Array.isArray(value)) {
+    return value.enabled !== false;
+  }
+  return true;
+}
+
+export function websiteEntryIncludesSubdomains(value) {
+  if (value && typeof value === "object" && !Array.isArray(value)) {
+    return value.includeSubdomains !== false;
+  }
+  return true;
+}
+
+export function websiteEntryId(value, fallback = "") {
+  if (value && typeof value === "object" && !Array.isArray(value) && typeof value.id === "string" && value.id) {
+    return value.id;
+  }
+  return fallback;
+}
+
+// Convert a mixed list of strings/objects into a clean list of hostname
+// strings (enabled entries only), preserving order and de-duplicating.
+export function cleanWebsiteHostnames(list) {
+  const seen = new Set();
+  const out = [];
+  for (const item of Array.isArray(list) ? list : []) {
+    if (!websiteEntryEnabled(item)) continue;
+    const host = websiteEntryHostname(item);
+    if (!host || seen.has(host)) continue;
+    seen.add(host);
+    out.push(host);
+  }
+  return out;
+}
+
 // Validate a remote list update before it replaces the stored list.
 // Rules:
 //   - the answer must be a list or {domains: [...]}
