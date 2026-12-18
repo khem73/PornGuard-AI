@@ -11,6 +11,7 @@
     blockAdult: true,
     shorts: true,
     allowList: [],
+    customKeywords: [],
   };
 
   const AI_DOWN = "PornGuard AI: the AI did not start. Reload the page.";
@@ -60,6 +61,49 @@
       }
     }
     return validHostText(text);
+  }
+
+  // Text normalization copied from extension/keywords.js so custom keyword
+  // matching stays consistent. Keep them in sync.
+  const ZERO_WIDTH = /[\u00AD\u200B-\u200D\u2060\uFEFF]/g;
+  const LEET_DIGITS = { 0: "o", 1: "i", 3: "e", 4: "a", 5: "s", 7: "t" };
+  function foldToken(token) {
+    if (!/[a-z]/.test(token) || !/[013457]/.test(token)) return token;
+    return token.replace(/[013457]/g, (digit) => LEET_DIGITS[digit] || digit);
+  }
+  function normalizeText(value) {
+    if (typeof value !== "string") return "";
+    let text = value.normalize("NFKC").toLowerCase();
+    text = text.replace(ZERO_WIDTH, "");
+    text = text.normalize("NFD").replace(/\p{M}+/gu, "");
+    text = text.replace(/[_\-./\\]+/g, " ");
+    text = text.replace(/[^\p{L}\p{N}]+/gu, " ");
+    return text
+      .split(/\s+/)
+      .filter(Boolean)
+      .map(foldToken)
+      .join(" ");
+  }
+  function customEntryEnabled(entry) {
+    return Boolean(entry && entry.enabled !== false && entry.text);
+  }
+  function matchCustomKeyword(value, entry) {
+    if (!customEntryEnabled(entry)) return false;
+    const text = normalizeText(value);
+    if (!text) return false;
+    const needle = normalizeText(entry.text);
+    if (!needle) return false;
+    const mode = entry.matchMode === "any_word" ? "any_word" : "exact_phrase";
+    if (mode === "any_word") {
+      const tokens = new Set(text.split(" "));
+      return needle.split(" ").some((t) => tokens.has(t));
+    }
+    return ` ${text} `.includes(` ${needle} `);
+  }
+  function entriesForScope(scope) {
+    return (settings.customKeywords || []).filter(
+      (e) => customEntryEnabled(e) && (!Array.isArray(e.scopes) || e.scopes.includes(scope))
+    );
   }
 
   // Feeds on these sites reuse one element for many pictures, and draw some
@@ -605,6 +649,7 @@
     }
     if (settings.shorts) applyShorts();
     if (aiUnavailable) updateChip();
+    scheduleKeywordScan();
     if (settings.blockAdult && !aiUnavailable) {
       document.querySelectorAll("img, video").forEach(scanMedia);
       if (onSocialSite()) scanBackgrounds();
@@ -626,7 +671,134 @@
     sweepTimer = setTimeout(() => {
       sweepTimer = null;
       sweep();
+      scheduleKeywordScan();
     }, 400);
+  }
+
+  function customUrlText() {
+    try {
+      const parsed = new URL(location.href);
+      const decode = (t) => {
+        try {
+          return decodeURIComponent(t);
+        } catch (err) {
+          return t;
+        }
+      };
+      const host = parsed.hostname.replace(/^www\./, "");
+      return [host, decode(parsed.pathname), decode(parsed.search), decode(parsed.hash)].join(" ");
+    } catch (err) {
+      return String(location.href || "");
+    }
+  }
+
+  let keywordOverlay = null;
+  function showKeywordOverlay(message) {
+    if (keywordOverlay) return;
+    keywordOverlay = document.createElement("div");
+    keywordOverlay.className = "guardian-keyword-overlay";
+    keywordOverlay.textContent = message;
+    (document.body || document.documentElement).appendChild(keywordOverlay);
+  }
+  function hideKeywordOverlay() {
+    if (keywordOverlay) {
+      keywordOverlay.remove();
+      keywordOverlay = null;
+    }
+  }
+  function enforceUrlKeywords() {
+    if (!settings.enabled) return;
+    if (String(location.href || "").includes("blocked.html")) return;
+    const entries = entriesForScope("url");
+    if (!entries.length) return;
+    if (entries.some((e) => matchCustomKeyword(customUrlText(), e))) {
+      try {
+        if (typeof window.location.replace === "function") window.location.replace(chrome.runtime.getURL("blocked.html"));
+      } catch (err) {}
+    }
+  }
+  function enforceTitleKeywords() {
+    if (!settings.enabled) {
+      hideKeywordOverlay();
+      return;
+    }
+    const entries = entriesForScope("title");
+    if (!entries.length) {
+      hideKeywordOverlay();
+      return;
+    }
+    if (entries.some((e) => matchCustomKeyword(document.title || "", e))) {
+      showKeywordOverlay("PornGuard AI: this page matches a blocked keyword.");
+    } else {
+      hideKeywordOverlay();
+    }
+  }
+  function isExcludedElement(el) {
+    if (!el) return true;
+    const tag = String(el.tagName || "").toUpperCase();
+    if ("SCRIPT STYLE NOSCRIPT INPUT TEXTAREA SELECT OPTION".split(" ").includes(tag)) return true;
+    if (el.isContentEditable) return true;
+    let cur = el;
+    while (cur && cur !== document.body && cur !== document.documentElement) {
+      if (cur.isContentEditable) return true;
+      let style = null;
+      try {
+        style = window.getComputedStyle ? window.getComputedStyle(cur) : null;
+      } catch (err) {
+        style = null;
+      }
+      if (style && (style.display === "none" || style.visibility === "hidden")) return true;
+      cur = cur.parentElement;
+    }
+    return false;
+  }
+  function safeContainer(node) {
+    let el = node && node.parentElement;
+    while (el && el !== document.body && el !== document.documentElement) {
+      if (el.matches && el.matches('article, li, section, [role="listitem"], .card, .post, .item, .entry')) return el;
+      if (el.parentElement === document.body || el.parentElement === document.documentElement) {
+        const tag = String(el.tagName || "").toUpperCase();
+        if (tag === "DIV" || tag === "SECTION" || tag === "ARTICLE" || tag === "LI" || tag === "ASIDE") return el;
+        return null;
+      }
+      el = el.parentElement;
+    }
+    return null;
+  }
+  function applyVisibleKeywordBlocks() {
+    if (!settings.enabled || !document.createTreeWalker) return;
+    const entries = entriesForScope("visible_text");
+    document.querySelectorAll(".guardian-keyword-hidden").forEach((el) => el.classList.remove("guardian-keyword-hidden"));
+    if (!entries.length) return;
+    const root = document.body || document.documentElement;
+    if (!root) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    let node;
+    let count = 0;
+    const toHide = new Set();
+    while ((node = walker.nextNode()) && count < 5000) {
+      count++;
+      const parent = node.parentElement;
+      if (!parent || isExcludedElement(parent)) continue;
+      const txt = node.nodeValue || "";
+      if (!normalizeText(txt)) continue;
+      if (entries.some((e) => matchCustomKeyword(txt, e))) {
+        const container = safeContainer(node);
+        if (container) toHide.add(container);
+      }
+    }
+    toHide.forEach((el) => el.classList.add("guardian-keyword-hidden"));
+  }
+  let keywordScanTimer = null;
+  function scheduleKeywordScan() {
+    if (keywordScanTimer) return;
+    keywordScanTimer = setTimeout(() => {
+      keywordScanTimer = null;
+      try {
+        enforceTitleKeywords();
+        applyVisibleKeywordBlocks();
+      } catch (err) {}
+    }, 300);
   }
 
   function clearAll() {
@@ -651,6 +823,7 @@
   function start() {
     loadSettings().then(() => {
       if (settings.enabled) {
+        enforceUrlKeywords();
         sweep();
         startSweepTimer();
       }
@@ -678,7 +851,9 @@
     if (!settings.enabled) {
       clearAll();
       stopSweepTimer();
+      hideKeywordOverlay();
     } else {
+      enforceUrlKeywords();
       if (!wasEnabled) {
         clearAll();
         startSweepTimer();

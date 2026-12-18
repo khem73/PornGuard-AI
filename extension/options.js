@@ -448,7 +448,14 @@ async function showIncognito() {
     : "Not allowed yet. Open the browser settings and turn on 'Allow in Incognito'.";
 }
 
-$("incognitoButton").addEventListener("click", () => {
+  const openDashboard = document.getElementById("openDashboard");
+  if (openDashboard) {
+    openDashboard.addEventListener("click", () => {
+      chrome.tabs.create({ url: chrome.runtime.getURL("dashboard.html") });
+    });
+  }
+
+  $("incognitoButton").addEventListener("click", () => {
   chrome.tabs.create({ url: `chrome://extensions/?id=${chrome.runtime.id}` });
 });
 

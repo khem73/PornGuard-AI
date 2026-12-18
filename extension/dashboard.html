@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PornGuard AI dashboard</title>
+  <style>
+    :root {
+      --bg: #0f172a; --panel: #111827; --card: #1f2937; --ink: #f9fafb;
+      --muted: #9ca3af; --line: #374151; --brand: #2563eb; --green: #22c55e;
+      --radius: 12px; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-size: 14px; }
+    .layout { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+    nav { background: var(--panel); border-right: 1px solid var(--line); padding: 18px 12px; }
+    nav h1 { font-size: 16px; margin: 0 0 16px; }
+    nav button {
+      width: 100%; text-align: left; border: 0; background: transparent;
+      color: var(--ink); padding: 10px 12px; border-radius: 8px; cursor: pointer;
+      font: inherit; font-size: 13px; margin-bottom: 4px;
+    }
+    nav button.active { background: var(--brand); }
+    nav button:hover:not(.active) { background: rgba(255,255,255,0.06); }
+    main { padding: 24px; }
+    h2 { margin: 0 0 12px; font-size: 18px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+    input, select { font: inherit; padding: 7px 9px; border: 1px solid var(--line); border-radius: 8px; background: #111827; color: var(--ink); }
+    button { font: inherit; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); background: #374151; color: var(--ink); cursor: pointer; }
+    button.primary { background: var(--brand); border-color: var(--brand); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); font-size: 13px; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .hidden { display: none; }
+    .chip { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #374151; font-size: 11px; }
+    .toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #111827; padding: 10px 16px; border-radius: 8px; display: none; }
+    .toast.show { display: block; }
+    @media (max-width: 720px) { .layout { grid-template-columns: 1fr; } nav { border-right: 0; border-bottom: 1px solid var(--line); } }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <nav>
+      <h1>PornGuard AI</h1>
+      <button data-section="overview" class="active">Overview</button>
+      <button data-section="websites">Website Blocking</button>
+      <button data-section="keywords">Keyword Blocking</button>
+      <button data-section="shorts">Shorts &amp; Reels</button>
+      <button data-section="ai">AI Protection</button>
+      <button data-section="activity">Activity &amp; Diagnostics</button>
+      <button data-section="settings">General Settings</button>
+      <button id="openOptions">Open legacy settings</button>
+    </nav>
+    <main>
+      <section id="section-overview">
+        <h2>Overview</h2>
+        <div class="card">
+          <p>Protection and keyword counts are shown here. Use the sidebar to manage features.</p>
+          <p class="muted">Some sections are still being migrated from the legacy settings page.</p>
+        </div>
+      </section>
+
+      <section id="section-websites" class="hidden">
+        <h2>Website Blocking</h2>
+        <div class="card">
+          <p class="muted">Website manager redesign is planned. Use the legacy settings page for now.</p>
+          <button id="goOptions1">Open legacy settings</button>
+        </div>
+      </section>
+
+      <section id="section-keywords">
+        <h2>Keyword Blocking</h2>
+        <div class="card">
+          <div class="row">
+            <input id="kwText" placeholder="Enter keyword or phrase" />
+            <select id="kwMode">
+              <option value="exact_phrase">Exact phrase</option>
+              <option value="any_word">Any word</option>
+            </select>
+            <label><input type="checkbox" value="url" class="kwScope" checked /> URL</label>
+            <label><input type="checkbox" value="title" class="kwScope" checked /> Title</label>
+            <label><input type="checkbox" value="visible_text" class="kwScope" checked /> Visible text</label>
+            <button id="kwAdd" class="primary">Add</button>
+          </div>
+          <p class="muted" id="kwStatus"></p>
+          <table>
+            <thead><tr><th>Text</th><th>Mode</th><th>Scopes</th><th>Enabled</th><th>Actions</th></tr></thead>
+            <tbody id="kwTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="section-shorts" class="hidden">
+        <h2>Shorts &amp; Reels</h2>
+        <div class="card"><p class="muted">Independent Shorts/Reels switches are planned. Use legacy settings for the global switch.</p></div>
+      </section>
+
+      <section id="section-ai" class="hidden">
+        <h2>AI Protection</h2>
+        <div class="card"><p class="muted">AI status and thresholds are managed by the existing engine. No changes in this phase.</p></div>
+      </section>
+
+      <section id="section-activity" class="hidden">
+        <h2>Activity &amp; Diagnostics</h2>
+        <div class="card"><p class="muted">Diagnostics are available on the legacy settings page.</p></div>
+      </section>
+
+      <section id="section-settings" class="hidden">
+        <h2>General Settings</h2>
+        <div class="card"><p class="muted">General settings are on the legacy settings page.</p></div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>

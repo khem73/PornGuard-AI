@@ -262,6 +262,7 @@ async function applyRules() {
     categoryDomains,
     blockedPageUrl,
     keywords: settings.enabled && settings.blockAdult ? KEYWORDS : [],
+    customKeywords: settings.enabled ? settings.customKeywords || [] : [],
   };
   const built = settings.enabled ? buildRules(plan) : [];
   const checked = await dropUnsupported(built);

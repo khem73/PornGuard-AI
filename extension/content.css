@@ -56,3 +56,13 @@ video.guardian-hide,
 #guardian-chip.guardian-chip-visible {
   display: block;
 }
+
+/* Custom keyword blocks */
+.guardian-keyword-hidden { display: none !important; }
+.guardian-keyword-overlay {
+  position: fixed; inset: 0; z-index: 2147483647;
+  background: #111827; color: #f9fafb;
+  display: flex; align-items: center; justify-content: center;
+  font: 600 18px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  text-align: center; padding: 24px;
+}

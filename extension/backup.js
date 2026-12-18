@@ -6,7 +6,8 @@
 import { DEFAULTS } from "./settings.js";
 import { normalizeDomain, isPublicSuffix } from "./domains.js";
 
-export const BACKUP_SCHEMA_VERSION = 1;
+export const BACKUP_SCHEMA_VERSION = 2;
+export const SUPPORTED_BACKUP_VERSIONS = [1, 2];
 
 export function approvedKeys() {
   return Object.keys(DEFAULTS);
@@ -19,7 +20,7 @@ export function validateBackup(obj) {
   if (!obj || typeof obj !== "object" || Array.isArray(obj)) {
     return { ok: false, errors: ["Backup must be a JSON object."], settings: null };
   }
-  if (obj.schemaVersion !== BACKUP_SCHEMA_VERSION) {
+  if (!SUPPORTED_BACKUP_VERSIONS.includes(obj.schemaVersion)) {
     errors.push(`Unsupported schema version: ${obj.schemaVersion}`);
   }
   if (!obj.settings || typeof obj.settings !== "object" || Array.isArray(obj.settings)) {
@@ -35,6 +36,30 @@ export function validateBackup(obj) {
     if (incoming[key] === undefined) { next[key] = DEFAULTS[key]; continue; }
     const val = incoming[key];
     const def = DEFAULTS[key];
+    if (key === "customKeywords") {
+      if (!Array.isArray(val)) { errors.push(`${key} must be an array.`); continue; }
+      const cleaned = [];
+      const seen = new Set();
+      for (const item of val) {
+        if (!item || typeof item !== "object" || Array.isArray(item)) {
+          errors.push(`Invalid keyword entry in ${key}.`);
+          continue;
+        }
+        const text = typeof item.text === "string" ? item.text.trim() : "";
+        if (!text || text.length > 120) { errors.push(`Invalid keyword text in ${key}: ${item.text}`); continue; }
+        if (typeof item.enabled !== "boolean") { errors.push(`Invalid enabled value in ${key}.`); continue; }
+        const scopes = Array.isArray(item.scopes) ? item.scopes.filter((s) => ["url", "title", "visible_text"].includes(s)) : [];
+        if (!scopes.length) { errors.push(`Missing scope in ${key}.`); continue; }
+        const matchMode = item.matchMode === "any_word" ? "any_word" : "exact_phrase";
+        const id = typeof item.id === "string" && item.id ? item.id : `kw-${cleaned.length + 1}`;
+        if (seen.has(id)) continue;
+        seen.add(id);
+        cleaned.push({ id, text, enabled: item.enabled, scopes, matchMode });
+      }
+      if (cleaned.length > 200) { errors.push(`${key} exceeds the 200-entry limit.`); continue; }
+      next[key] = cleaned;
+      continue;
+    }
     if (Array.isArray(def)) {
       if (!Array.isArray(val)) { errors.push(`${key} must be an array.`); continue; }
       const cleaned = [];

@@ -6,7 +6,7 @@
 //   > categories (150) > adult list (100) > adult words (90)
 
 import { cleanDomainList, normalizeDomain } from "./domains.js";
-import { URL_KEYWORDS, asciiKeywords } from "./keywords.js";
+import { URL_KEYWORDS, asciiKeywords, customUrlAsciiKeywords } from "./keywords.js";
 
 // The adult word list lives in keywords.js and is re-exported here for callers.
 export { URL_KEYWORDS as KEYWORDS };
@@ -178,6 +178,7 @@ export function buildRules({
   categoryDomains = {},
   blockedPageUrl = "blocked.html",
   keywords = [],
+  customKeywords = [],
   limit = 5000,
   plain = false,
 } = {}) {
@@ -267,9 +268,11 @@ export function buildRules({
   addBlock(categoryDomains, PRIORITY.category, false);
   addBlock(adultDomains, PRIORITY.adult);
 
-  // 4. Adult words in the address. One page rule only: a subresource block is
-  //    too broad for a word.
-  const keywordFilter = keywordRegex(keywords);
+  // 4. Adult words and custom URL keywords in the address. One page rule only:
+  //    a subresource block is too broad for a word. Custom url-scope entries
+  //    that are not ASCII single tokens are checked by the content script.
+  const urlKeywords = [...(Array.isArray(keywords) ? keywords : []), ...customUrlAsciiKeywords(customKeywords)];
+  const keywordFilter = keywordRegex(urlKeywords);
   if (keywordFilter) {
     push({
       priority: PRIORITY.keyword,

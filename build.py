@@ -52,6 +52,8 @@ REQUIRED_IN_PACKAGE = [
     "popup.js",
     "options.html",
     "options.js",
+    "dashboard.html",
+    "dashboard.js",
     "blocked.html",
     "blocked.js",
     "onboarding.html",

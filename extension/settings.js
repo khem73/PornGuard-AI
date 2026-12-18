@@ -35,6 +35,9 @@ export const DEFAULTS = {
   // packaged lists only. A bad or refused update keeps the old list.
   remoteBlocklistUrl: "",
 
+  // User-created keyword rules. Each entry: {id, text, enabled, scopes, matchMode}.
+  customKeywords: [],
+
   // Needs the partner service. Kept here so the page can show the state.
   partnerEmail: "",
 };

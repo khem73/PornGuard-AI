@@ -133,6 +133,64 @@ export function urlSignal(url, words = TEXT_KEYWORDS) {
   return keywordMatch(text, words);
 }
 
+// A custom keyword entry shape:
+// { id, text, enabled, scopes: ["url"|"title"|"visible_text"], matchMode: "exact_phrase"|"any_word" }
+//
+// Matching helpers for custom keywords. They reuse normalizeText and never
+// store or return matched text.
+
+export function normalizeCustomKeywordText(value) {
+  return normalizeText(value);
+}
+
+export function validCustomKeywordText(value) {
+  if (typeof value !== "string") return false;
+  const trimmed = value.trim();
+  if (!trimmed) return false;
+  if (trimmed.length > 120) return false;
+  return normalizeText(trimmed).length > 0;
+}
+
+export function matchCustomKeyword(value, entry) {
+  if (!entry || entry.enabled === false) return false;
+  if (!entry.text) return false;
+  const text = normalizeText(value);
+  if (!text) return false;
+  const needle = normalizeText(entry.text);
+  if (!needle) return false;
+  const mode = entry.matchMode === "any_word" ? "any_word" : "exact_phrase";
+  if (mode === "exact_phrase") {
+    const padded = ` ${text} `;
+    return padded.includes(` ${needle} `);
+  }
+  const textTokens = new Set(text.split(" "));
+  return needle.split(" ").some((token) => textTokens.has(token));
+}
+
+export function customKeywordsMatch(value, entries, scope) {
+  const hits = [];
+  if (!Array.isArray(entries)) return hits;
+  for (const entry of entries) {
+    if (!entry || entry.enabled === false) continue;
+    if (scope && Array.isArray(entry.scopes) && !entry.scopes.includes(scope)) continue;
+    if (matchCustomKeyword(value, entry)) hits.push(entry);
+  }
+  return hits;
+}
+
+// ASCII single tokens from custom keyword entries with URL scope. Used for DNR.
+export function customUrlAsciiKeywords(entries) {
+  const words = [];
+  if (!Array.isArray(entries)) return words;
+  for (const entry of entries) {
+    if (!entry || entry.enabled === false) continue;
+    if (Array.isArray(entry.scopes) && !entry.scopes.includes("url")) continue;
+    words.push(entry.text);
+  }
+  // Cap to keep the compiled regex under browser memory limits.
+  return asciiKeywords(words).slice(0, 40);
+}
+
 // Words that are safe to put in the browser DNR regex: normalized, single
 // ASCII tokens, no duplicates.
 export function asciiKeywords(words) {
