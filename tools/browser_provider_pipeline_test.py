@@ -364,7 +364,7 @@ async def run_checks(report: dict, root: str, headless: bool) -> None:
         report["status"] = status
         check("status ready", status and status.get("ready") is True, json.dumps(status))
         check("status reports configured provider", status and status.get("provider") == "nudenet-320n", json.dumps(status))
-        check("status reports approved provider metadata", status and status.get("approvedProvider") is True and status.get("modelVersion") == "v0.14.1" and status.get("evidenceSchema") == "pornguard-evidence/1", json.dumps(status))
+        check("status reports allowlisted provider metadata", status and status.get("providerAllowlisted") is True and status.get("modelVersion") == "v0.14.1" and status.get("evidenceSchema") == "pornguard-evidence/1", json.dumps(status))
 
         print("v026 edge pipeline: successful inference and repeated requests", flush=True)
         safe = await send({"type": "classifyData", "dataUrl": data_url("safe")})

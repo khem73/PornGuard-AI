@@ -8,9 +8,9 @@ import { verdictFromEvidence } from "../extension/policy.js";
 import { createGenerationGate, MAX_QUEUE, runProviderConformance, classifyThroughPolicy } from "./v025_provider_conformance.mjs";
 import { createQueue } from "../extension/queue.js";
 import {
-  approvedProviderMetadata,
+  allowlistedProviderMetadata,
   createProvider as createFactoryProvider,
-  listApprovedProviders,
+  listAllowlistedProviders,
   validateProviderDescriptor,
 } from "../extension/provider_factory.js";
 import { EVIDENCE_SCHEMA } from "../extension/evidence.js";
@@ -250,7 +250,7 @@ export async function runMandatoryConformance(suite) {
 
   // Repository approved-provider metadata must match for production adapters.
   if (policyApproved && providerId === "nudenet-320n") {
-    const approved = approvedProviderMetadata(providerId);
+    const approved = allowlistedProviderMetadata(providerId);
     checks.push({
       label: "A approved registry metadata matches adapter",
       ok: Boolean(
@@ -465,7 +465,7 @@ async function runResearchConformance(name, createProvider, expectedInfo) {
 // Adapter acceptance gate: a production-registered provider without a
 // conformance test, or with a failed conformance run, fails the gate.
 export function evaluateAdapterAcceptanceGate(records = [], options = {}) {
-  const registered = options.registeredProviders || listApprovedProviders();
+  const registered = options.registeredProviders || listAllowlistedProviders();
   const failures = [];
   const list = Array.isArray(records) ? records : [];
   for (const id of registered) {

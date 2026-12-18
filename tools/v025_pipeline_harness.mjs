@@ -74,6 +74,9 @@ export function createProvider() {
       return value;
     };
     if (code === 9) await sleep(45);
+    if (code === 10) await new Promise(() => {}); // never settles (V027)
+    if (code === 11) await sleep(Number(P.lateMs || 400)); // late result (V027)
+    if (code === 12) await sleep(Number(P.delayMs || 40)); // delayed result (V027)
     if (code === 6) { P.active -= 1; throw new Error("infer-failed"); }
     if (code === 4) return finish({ foo: "bar" });
     if (code === 7) return finish({ verdict: "safe", score: 0.05, explicit_score: 0.05, suggestive_score: 0.02 });
@@ -140,6 +143,9 @@ export function createProvider() {
 `;
 
 const MARKERS = [
+  ["/hang", 10],
+  ["/late", 11],
+  ["/delayed", 12],
   ["/noevidence", 7],
   ["/badverdict", 8],
   ["/badevidence", 5],
@@ -184,6 +190,20 @@ export async function createPipelineHarness(options = {}) {
     copyFileSync(join(EXT, name), join(temp, name));
   }
   writeFileSync(join(temp, "model_nudenet.js"), TEST_PROVIDER_SOURCE);
+  if (options.timeoutMs) {
+    // V027 timeout tests use a shorter deadline in the temporary copy so the
+    // real offscreen.js timeout logic can be tested without 10 s per case.
+    // Production offscreen.js keeps its fixed constant; the Edge timeout test
+    // exercises the real production value.
+    const offscreenPath = join(temp, "offscreen.js");
+    const source = readFileSync(offscreenPath, "utf8");
+    const marker = "const INFERENCE_TIMEOUT_MS = 10000;";
+    if (!source.includes(marker)) throw new Error("offscreen timeout constant not found");
+    writeFileSync(
+      offscreenPath,
+      source.replace(marker, `const INFERENCE_TIMEOUT_MS = ${Number(options.timeoutMs)};`)
+    );
+  }
 
   const data = {
     settings: {
@@ -206,7 +226,15 @@ export async function createPipelineHarness(options = {}) {
     offscreenCreates: 0,
     fetchCount: 0,
   };
-  const pipeline = { log: [], calls: 0, active: 0, maxActive: 0, initFail: Boolean(options.initFail) };
+  const pipeline = {
+    log: [],
+    calls: 0,
+    active: 0,
+    maxActive: 0,
+    initFail: Boolean(options.initFail),
+    lateMs: 400,
+    delayMs: 40,
+  };
   globalThis.__V025_PIPELINE__ = pipeline;
 
   const realFetch = globalThis.fetch;

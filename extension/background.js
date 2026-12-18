@@ -16,7 +16,7 @@ import { getSettings } from "./settings.js";
 import { buildRules, categoryList, KEYWORDS } from "./rules.js";
 import { validateRemoteUpdate } from "./domains.js";
 import { AI_CONFIG, MODEL_FREE, MODEL_FREE_REASON } from "./ai_config.js";
-import { approvedProviderMetadata } from "./provider_factory.js";
+import { allowlistedProviderMetadata } from "./provider_factory.js";
 
 const BLOCKLIST_FILE = "blocklist.txt";
 const BIG_META_FILE = "blocklist-meta.json";
@@ -61,7 +61,7 @@ function modelFreeStatus(base = {}) {
 const memory = new Map();
 
 function memoryExpectation() {
-  const meta = approvedProviderMetadata(AI_CONFIG.provider);
+  const meta = allowlistedProviderMetadata(AI_CONFIG.provider);
   return {
     schemaVersion: EVIDENCE_SCHEMA_VERSION,
     provider: AI_CONFIG.provider,
@@ -82,7 +82,7 @@ function validateProviderResult(result, sensitivity) {
   if (!result.evidence || typeof result.evidence !== "object") {
     return { error: "invalid-evidence", reason: "missing-evidence" };
   }
-  const meta = approvedProviderMetadata(AI_CONFIG.provider);
+  const meta = allowlistedProviderMetadata(AI_CONFIG.provider);
   const invalid = validateEvidence(result.evidence, {
     knownProviders: [AI_CONFIG.provider],
     expectedModel: AI_CONFIG.model,
@@ -363,7 +363,7 @@ function remember(url, result) {
   }
   const evidence = result.evidence;
   if (!evidence || typeof evidence !== "object") return false;
-  const meta = approvedProviderMetadata(AI_CONFIG.provider);
+  const meta = allowlistedProviderMetadata(AI_CONFIG.provider);
   const invalid = validateEvidence(evidence, {
     knownProviders: [AI_CONFIG.provider],
     expectedModel: AI_CONFIG.model,

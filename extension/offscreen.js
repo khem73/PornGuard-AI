@@ -10,13 +10,18 @@ import { AI_CONFIG, MODEL_FREE, MODEL_FREE_REASON } from "./ai_config.js";
 import { createQueue } from "./queue.js";
 import { validateEvidence } from "./evidence.js";
 import {
-  approvedProviderMetadata,
+  allowlistedProviderMetadata,
   createProvider as createRuntimeProvider,
-  isApprovedProvider,
+  isAllowlistedProvider,
 } from "./provider_factory.js";
 
 const IDLE_CLOSE_MS = 5 * 60 * 1000;
 const MAX_QUEUE = 8;
+// Bounded internal inference deadline. Measured warm NudeNet inference in
+// Edge is about 100-200 ms, so this gives a large safety margin while still
+// bounding pending work. This is not a user setting. See
+// V027_INFERENCE_TIMEOUT_AND_RECOVERY.md for the contract and limits.
+const INFERENCE_TIMEOUT_MS = 10000;
 
 let provider = null;
 let providerLoading = null;
@@ -25,6 +30,10 @@ let lastWork = Date.now();
 // Provider lifecycle generation. Every disposal (or provider change) bumps
 // it, so an in-flight answer from the old provider is rejected as stale.
 let providerGeneration = 0;
+// A timed-out classify call that has not settled yet. While it is set, new
+// inference work is refused so there is at most one outstanding operation.
+let stalledProvider = null;
+let requestSerial = 0;
 
 const queue = createQueue(MAX_QUEUE);
 
@@ -35,11 +44,11 @@ async function getProvider() {
     unavailable = MODEL_FREE_REASON;
     throw new Error(MODEL_FREE_REASON);
   }
-  if (!isApprovedProvider(AI_CONFIG.provider)) {
+  if (!isAllowlistedProvider(AI_CONFIG.provider)) {
     unavailable = "unsupported-provider";
     throw new Error("unsupported-provider");
   }
-  const expected = approvedProviderMetadata(AI_CONFIG.provider);
+  const expected = allowlistedProviderMetadata(AI_CONFIG.provider);
   if (!expected || expected.model !== AI_CONFIG.model) {
     unavailable = "invalid-config";
     throw new Error("invalid-config");
@@ -75,10 +84,7 @@ async function getProvider() {
   }
 }
 
-async function disposeProvider() {
-  providerGeneration += 1;
-  const active = provider;
-  provider = null;
+async function releaseProvider(active) {
   if (active && typeof active.dispose === "function") {
     try {
       await active.dispose();
@@ -86,6 +92,77 @@ async function disposeProvider() {
       // Closing the page is more important than a clean release.
     }
   }
+}
+
+async function disposeProvider() {
+  providerGeneration += 1;
+  requestSerial += 1;
+  const active = provider;
+  provider = null;
+  stalledProvider = null;
+  await releaseProvider(active);
+}
+
+// Retire the provider after a timed-out call finally settled. Disposing it
+// gives the next request a clean model instance, and we never create a second
+// instance while the timed-out call is still pending.
+async function retireProvider(active) {
+  if (provider !== active) return;
+  providerGeneration += 1;
+  requestSerial += 1;
+  provider = null;
+  if (stalledProvider === active) stalledProvider = null;
+  await releaseProvider(active);
+}
+
+// Run classify with a bounded deadline. A timeout returns an explicit error,
+// never a verdict. A late result is ignored: it is not validated, returned or
+// stored. While the timed-out call is pending, further inference is refused.
+function classifyWithDeadline(active, payload, startedGeneration) {
+  if (stalledProvider) return Promise.resolve({ error: "inference-timeout", reason: "provider-stalled" });
+  const token = ++requestSerial;
+  return new Promise((resolve, reject) => {
+    let done = false;
+    const timer = setTimeout(() => {
+      if (done) return;
+      done = true;
+      requestSerial += 1;
+      if (provider === active && startedGeneration === providerGeneration) {
+        stalledProvider = active;
+      }
+      resolve({ error: "inference-timeout" });
+    }, INFERENCE_TIMEOUT_MS);
+    Promise.resolve()
+      .then(() => active.classify(payload))
+      .then(
+        (result) => {
+          if (done) {
+            // Late result after the deadline: drop it, then retire the
+            // provider once the old operation has actually settled.
+            if (stalledProvider === active) stalledProvider = null;
+            retireProvider(active);
+            return;
+          }
+          done = true;
+          clearTimeout(timer);
+          if (token !== requestSerial || startedGeneration !== providerGeneration) {
+            resolve({ error: "stale-provider" });
+            return;
+          }
+          resolve(result);
+        },
+        (err) => {
+          if (done) {
+            if (stalledProvider === active) stalledProvider = null;
+            retireProvider(active);
+            return;
+          }
+          done = true;
+          clearTimeout(timer);
+          reject(err);
+        }
+      );
+  });
 }
 
 // The provider answer must carry valid normalized evidence for this provider,
@@ -99,7 +176,7 @@ function checkProviderResult(result) {
   if (result.evidence === undefined) {
     return { error: "ai-failed", reason: "missing-evidence" };
   }
-  const meta = approvedProviderMetadata(AI_CONFIG.provider);
+  const meta = allowlistedProviderMetadata(AI_CONFIG.provider);
   if (!meta) return { error: "ai-failed", reason: "unsupported-provider" };
   const invalid = validateEvidence(result.evidence, {
     knownProviders: [AI_CONFIG.provider],
@@ -124,7 +201,8 @@ function checkProviderResult(result) {
 export async function classifyImage(bytes, sensitivity = "medium", mime = "image/jpeg") {
   const startedGeneration = providerGeneration;
   const active = await getProvider();
-  const result = await active.classify({ bytes, sensitivity, mime });
+  const result = await classifyWithDeadline(active, { bytes, sensitivity, mime }, startedGeneration);
+  if (result && result.error) throw new Error(result.reason || result.error);
   if (startedGeneration !== providerGeneration) throw new Error("provider-stale");
   const invalid = checkProviderResult(result);
   if (invalid) throw new Error(invalid.reason || invalid.error);
@@ -171,14 +249,20 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     }
     enqueue(async () => {
       const startedGeneration = providerGeneration;
+      if (stalledProvider) return { error: "inference-timeout", reason: "provider-stalled" };
       const active = await getProvider();
       if (startedGeneration !== providerGeneration) return { error: "stale-provider" };
-      const result = await active.classify({
-        bytes64: msg.bytes64,
-        bytes: msg.bytes,
-        mime: typeof msg.mime === "string" ? msg.mime : "image/jpeg",
-        sensitivity: typeof msg.sensitivity === "string" ? msg.sensitivity : "medium",
-      });
+      const result = await classifyWithDeadline(
+        active,
+        {
+          bytes64: msg.bytes64,
+          bytes: msg.bytes,
+          mime: typeof msg.mime === "string" ? msg.mime : "image/jpeg",
+          sensitivity: typeof msg.sensitivity === "string" ? msg.sensitivity : "medium",
+        },
+        startedGeneration
+      );
+      if (result && result.error) return result;
       if (startedGeneration !== providerGeneration) return { error: "stale-provider" };
       const invalid = checkProviderResult(result);
       return invalid || result;
@@ -211,14 +295,14 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   }
 
   if (msg.type === "status") {
-    const meta = approvedProviderMetadata(AI_CONFIG.provider);
+    const meta = allowlistedProviderMetadata(AI_CONFIG.provider);
     sendResponse({
       ready: Boolean(provider && provider.isReady()),
       loading: Boolean(providerLoading),
       unavailable,
       modelFree: MODEL_FREE,
       provider: AI_CONFIG.provider,
-      approvedProvider: isApprovedProvider(AI_CONFIG.provider),
+      providerAllowlisted: isAllowlistedProvider(AI_CONFIG.provider),
       model: AI_CONFIG.model,
       modelVersion: meta ? meta.modelVersion : null,
       evidenceSchema: meta ? meta.evidenceSchema : null,

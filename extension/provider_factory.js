@@ -1,9 +1,13 @@
 // PornGuard AI internal provider factory.
 //
 // One place creates the image-analysis provider named in ai_config.js.
-// Only approved providers are listed here. Research adapters live under
-// tools/ and are never imported by this file. No message, page or setting can
-// choose a provider id or a module path.
+// Only runtime-allowlisted providers are listed here. Research adapters live
+// under tools/ and are never imported by this file. No message, page or
+// setting can choose a provider id or a module path.
+//
+// The allowlist is a technical runtime boundary, not a legal clearance. A
+// model's weights may be allowed here and still be blocked for public
+// redistribution. See V027_PROVIDER_APPROVAL_SEPARATION.md.
 //
 // The factory separates: creation (createProvider), initialization (load),
 // readiness (isReady/isLoading), classification (classify) and disposal
@@ -14,10 +18,11 @@ import { EVIDENCE_SCHEMA } from "./evidence.js";
 
 export const PROVIDER_CONTRACT = "pornguard-provider-contract/1";
 
-// Approved production providers. Static module paths only. Adding a provider
-// here is a production change and needs the V026 registration standard:
-// rights gate + mandatory conformance + browser compatibility tests.
-const APPROVED_PROVIDERS = Object.freeze({
+// Runtime-allowlisted production providers. Static module paths only. Adding
+// a provider here is a production change and needs the release gates:
+// technical gates + independent rights gate + mandatory conformance + browser
+// compatibility tests. Membership here never means legal clearance.
+const RUNTIME_PROVIDER_ALLOWLIST = Object.freeze({
   "nudenet-320n": Object.freeze({
     id: "nudenet-320n",
     model: "nudenet-320n",
@@ -33,17 +38,17 @@ const APPROVED_PROVIDERS = Object.freeze({
   }),
 });
 
-export function listApprovedProviders() {
-  return Object.keys(APPROVED_PROVIDERS);
+export function listAllowlistedProviders() {
+  return Object.keys(RUNTIME_PROVIDER_ALLOWLIST);
 }
 
-export function isApprovedProvider(id) {
-  return typeof id === "string" && Object.hasOwn(APPROVED_PROVIDERS, id);
+export function isAllowlistedProvider(id) {
+  return typeof id === "string" && Object.hasOwn(RUNTIME_PROVIDER_ALLOWLIST, id);
 }
 
-export function approvedProviderMetadata(id) {
-  if (!isApprovedProvider(id)) return null;
-  const entry = APPROVED_PROVIDERS[id];
+export function allowlistedProviderMetadata(id) {
+  if (!isAllowlistedProvider(id)) return null;
+  const entry = RUNTIME_PROVIDER_ALLOWLIST[id];
   return {
     id: entry.id,
     model: entry.model,
@@ -95,7 +100,7 @@ export function validateProviderDescriptor(provider) {
 // reach it. The returned provider is not loaded yet; the caller calls load().
 export async function createProvider(options = {}) {
   const config = Object.hasOwn(options, "config") && options.config !== undefined ? options.config : AI_CONFIG;
-  const loaders = Object.hasOwn(options, "loaders") && options.loaders !== undefined ? options.loaders : APPROVED_PROVIDERS;
+  const loaders = Object.hasOwn(options, "loaders") && options.loaders !== undefined ? options.loaders : RUNTIME_PROVIDER_ALLOWLIST;
   if (!config || typeof config !== "object" || Array.isArray(config)) {
     throw new Error("invalid-config");
   }

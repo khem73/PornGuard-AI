@@ -6,7 +6,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createPipelineHarness } from "./v025_pipeline_harness.mjs";
-import { listApprovedProviders } from "../extension/provider_factory.js";
+import { listAllowlistedProviders } from "../extension/provider_factory.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const EXT = join(HERE, "..", "extension");
@@ -29,7 +29,7 @@ const background = readFileSync(join(EXT, "background.js"), "utf8");
 const manifest = JSON.parse(readFileSync(join(EXT, "manifest.json"), "utf8"));
 
 console.log("v026 security: provider selection and module loading");
-check("only NudeNet is registered", JSON.stringify(listApprovedProviders()) === JSON.stringify(["nudenet-320n"]));
+check("only NudeNet is runtime-allowlisted", JSON.stringify(listAllowlistedProviders()) === JSON.stringify(["nudenet-320n"]));
 check("factory contains one static module import", factory.includes('import("./model_nudenet.js")') && !/import\s*\(\s*(msg|message|config|provider|url)/.test(factory));
 check("factory has no network APIs", !/\b(fetch|XMLHttpRequest|WebSocket|sendBeacon)\s*\(/.test(factory));
 check("factory has no telemetry or analytics markers", !/(analytics|telemetry|sentry|posthog|mixpanel)/i.test(factory));

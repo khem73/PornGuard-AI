@@ -9,10 +9,10 @@ import { SENSITIVITY } from "../extension/policy.js";
 import { EVIDENCE_SCHEMA } from "../extension/evidence.js";
 import {
   PROVIDER_CONTRACT,
-  approvedProviderMetadata,
+  allowlistedProviderMetadata,
   createProvider,
-  isApprovedProvider,
-  listApprovedProviders,
+  isAllowlistedProvider,
+  listAllowlistedProviders,
   validateProviderDescriptor,
 } from "../extension/provider_factory.js";
 import { createNudenetSyntheticProvider, NUDENET_SYNTHETIC_META } from "./v026_adapters.mjs";
@@ -40,13 +40,13 @@ check(
 
 // Approved registry
 check("contract version", PROVIDER_CONTRACT === "pornguard-provider-contract/1", PROVIDER_CONTRACT);
-check("only NudeNet is approved", JSON.stringify(listApprovedProviders()) === JSON.stringify(["nudenet-320n"]));
-check("isApprovedProvider accepts NudeNet", isApprovedProvider("nudenet-320n") === true);
-check("isApprovedProvider rejects Owen", isApprovedProvider("owen-xs") === false);
-check("isApprovedProvider rejects Nano", isApprovedProvider("notsosafety-vision-nano") === false);
-check("isApprovedProvider rejects synthetic", isApprovedProvider("synthetic-grid-v1") === false);
-check("isApprovedProvider rejects non-string", isApprovedProvider({}) === false);
-const meta = approvedProviderMetadata("nudenet-320n");
+check("only NudeNet is runtime-allowlisted", JSON.stringify(listAllowlistedProviders()) === JSON.stringify(["nudenet-320n"]));
+check("isAllowlistedProvider accepts NudeNet", isAllowlistedProvider("nudenet-320n") === true);
+check("isAllowlistedProvider rejects Owen", isAllowlistedProvider("owen-xs") === false);
+check("isAllowlistedProvider rejects Nano", isAllowlistedProvider("notsosafety-vision-nano") === false);
+check("isAllowlistedProvider rejects synthetic", isAllowlistedProvider("synthetic-grid-v1") === false);
+check("isAllowlistedProvider rejects non-string", isAllowlistedProvider({}) === false);
+const meta = allowlistedProviderMetadata("nudenet-320n");
 check(
   "approved metadata matches V026 schema",
   Boolean(meta) &&
@@ -57,8 +57,8 @@ check(
     meta.capabilities.regions === true &&
     meta.capabilities.input === "image-bytes"
 );
-check("approvedProviderMetadata rejects unregistered", approvedProviderMetadata("owen-xs") === null);
-check("approved metadata is a copy", (() => { const m = approvedProviderMetadata("nudenet-320n"); m.model = "x"; return approvedProviderMetadata("nudenet-320n").model === "nudenet-320n"; })());
+check("allowlistedProviderMetadata rejects unregistered", allowlistedProviderMetadata("owen-xs") === null);
+check("allowlisted metadata is a copy", (() => { const m = allowlistedProviderMetadata("nudenet-320n"); m.model = "x"; return allowlistedProviderMetadata("nudenet-320n").model === "nudenet-320n"; })());
 
 // Descriptor validation
 {

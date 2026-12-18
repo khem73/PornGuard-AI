@@ -3,7 +3,7 @@
 // build (no production test hooks).
 
 import { createPipelineHarness } from "./v025_pipeline_harness.mjs";
-import { listApprovedProviders } from "../extension/provider_factory.js";
+import { listAllowlistedProviders } from "../extension/provider_factory.js";
 
 let pass = 0;
 let fail = 0;
@@ -25,11 +25,11 @@ try {
     check("first request returns safe", first && first.verdict === "safe", JSON.stringify(first));
     const status = await h.send({ target: "offscreen", type: "status" });
     check("status reports configured provider", status && status.provider === "nudenet-320n", JSON.stringify(status));
-    check("status shows approved provider", status && status.approvedProvider === true);
+    check("status shows runtime-allowlisted provider", status && status.providerAllowlisted === true);
     check("status shows model version", status && status.modelVersion === "v0.14.1", String(status && status.modelVersion));
     check("status shows evidence schema", status && status.evidenceSchema === "pornguard-evidence/1");
     check("status ready after first load", status && status.ready === true);
-    check("registry approves only NudeNet", JSON.stringify(listApprovedProviders()) === JSON.stringify(["nudenet-320n"]));
+    check("runtime allowlist lists only NudeNet", JSON.stringify(listAllowlistedProviders()) === JSON.stringify(["nudenet-320n"]));
   }
 
   console.log("v026 lifecycle: one provider instance per runtime lifecycle");
@@ -61,7 +61,7 @@ try {
     });
     check("classifyBytes ignores provider fields in message", r && r.verdict === "safe" && r.provider === "nudenet-320n", JSON.stringify(r));
     const status = await h.send({ target: "offscreen", type: "status" });
-    check("provider identity unchanged after injection attempts", status && status.provider === "nudenet-320n" && status.approvedProvider === true);
+    check("provider identity unchanged after injection attempts", status && status.provider === "nudenet-320n" && status.providerAllowlisted === true);
     check("requests still reached the configured provider", h.pipeline.calls >= beforeCalls + 1);
   }
 

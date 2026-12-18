@@ -1,13 +1,13 @@
 // V026 adapter acceptance gate focused tests (no conformance run here).
 import { evaluateAdapterAcceptanceGate } from "./v026_provider_conformance.mjs";
-import { listApprovedProviders } from "../extension/provider_factory.js";
+import { listAllowlistedProviders } from "../extension/provider_factory.js";
 
 const checks = [];
 function check(label, ok, detail = "") {
   checks.push({ label, ok: Boolean(ok), detail: String(detail) });
 }
 
-const registered = listApprovedProviders();
+const registered = listAllowlistedProviders();
 check("registry lists only NudeNet", JSON.stringify(registered) === JSON.stringify(["nudenet-320n"]), registered.join(","));
 
 const ok = evaluateAdapterAcceptanceGate(
