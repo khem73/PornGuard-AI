@@ -2,7 +2,7 @@
 
 Date: 18 December 2026
 Branch: `v030-final-product-acceptance`
-HEAD: `73170b112d91f4a4919bd2fe9ac882c19e4d06d2`
+HEAD: `bb551cb344ec8115c80019196592e1d813a2079b`
 
 ## Working tree
 
@@ -71,7 +71,7 @@ Unchanged.
 - Extension ZIP: `dist/pornguard-ai-v030.zip`
   - Size: 17,122,661 bytes
   - SHA-256: `c4b0822fade3b030a746e150981e9e6545eceb0d72e9cdc7838cb37ab83d28fb`
-  - Built from commit: `73170b112d91f4a4919bd2fe9ac882c19e4d06d2`
+  - Built from commit: `bb551cb344ec8115c80019196592e1d813a2079b`
   - Source: `extension/` directory (42 files, manifest name "PornGuard AI - Content Blocker", version 0.14.1)
 - Demonstration video: `dist/v030-demo.mp4` (real screen recording of Edge with the extension loaded)
 - Source code: this repository, branch `v030-final-product-acceptance`
