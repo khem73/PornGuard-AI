@@ -28,7 +28,7 @@ function check(name, ok, extra = "") {
 
 const temp = mkdtempSync(join(tmpdir(), "pornguard-nomodel-"));
 try {
-  for (const name of ["background.js", "policy.js", "settings.js", "rules.js", "domains.js", "psl_data.js", "keywords.js"]) {
+  for (const name of ["background.js", "policy.js", "evidence.js", "settings.js", "rules.js", "domains.js", "psl_data.js", "keywords.js"]) {
     copyFileSync(join(EXT, name), join(temp, name));
   }
   writeFileSync(

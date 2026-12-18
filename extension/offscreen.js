@@ -8,6 +8,7 @@
 
 import { AI_CONFIG, MODEL_FREE, MODEL_FREE_REASON } from "./ai_config.js";
 import { createQueue } from "./queue.js";
+import { validateEvidence } from "./evidence.js";
 
 const IDLE_CLOSE_MS = 5 * 60 * 1000;
 const MAX_QUEUE = 8;
@@ -58,11 +59,35 @@ async function disposeProvider() {
   }
 }
 
+// The provider answer must carry valid normalized evidence for this provider.
+// A missing or invalid evidence object is an error, never a safe picture.
+function checkProviderResult(result) {
+  if (!result || typeof result !== "object" || Array.isArray(result)) {
+    return { error: "ai-failed", reason: "malformed-result" };
+  }
+  if (result.error) return result;
+  if (result.evidence === undefined) {
+    return { error: "ai-failed", reason: "missing-evidence" };
+  }
+  const invalid = validateEvidence(result.evidence, { knownProviders: [AI_CONFIG.provider] });
+  if (invalid) return { error: "ai-failed", reason: `invalid-evidence:${invalid}` };
+  if (result.evidence.provider !== AI_CONFIG.provider) {
+    return { error: "ai-failed", reason: "provider-mismatch" };
+  }
+  if (result.evidence.model !== AI_CONFIG.model) {
+    return { error: "ai-failed", reason: "model-mismatch" };
+  }
+  return null;
+}
+
 // Direct helper used by the browser self-test page and by other extension
 // pages. It uses the same provider and returns the same verdict shape.
 export async function classifyImage(bytes, sensitivity = "medium", mime = "image/jpeg") {
   const active = await getProvider();
-  return active.classify({ bytes, sensitivity, mime });
+  const result = await active.classify({ bytes, sensitivity, mime });
+  const invalid = checkProviderResult(result);
+  if (invalid) throw new Error(invalid.reason || invalid.error);
+  return result;
 }
 
 // --------------------------------------------------------------------- queue
@@ -77,8 +102,24 @@ function enqueue(task) {
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (!msg || msg.target !== "offscreen") return false;
+  // Only extension pages (the background worker and our own pages) may talk
+  // to this page. A content script runs under the web page origin, so its
+  // sender.url is http/https, never chrome-extension://.
+  if (sender) {
+    if (typeof sender.url === "string" && sender.url.length > 0) {
+      if (!sender.url.startsWith("chrome-extension://")) return false;
+    } else if (sender.tab) {
+      return false;
+    }
+  }
 
   if (msg.type === "classifyBytes") {
+    const hasBytes64 = typeof msg.bytes64 === "string" && msg.bytes64.length > 0 && msg.bytes64.length <= 20 * 1024 * 1024;
+    const hasBytes = msg.bytes instanceof Uint8Array && msg.bytes.length > 0 && msg.bytes.length <= 12 * 1024 * 1024;
+    if (!hasBytes64 && !hasBytes) {
+      sendResponse({ error: "invalid-request" });
+      return false;
+    }
     if (MODEL_FREE || AI_CONFIG.provider === "none") {
       sendResponse({ error: "ai-unavailable", reason: MODEL_FREE_REASON, modelFree: true });
       return false;
@@ -89,12 +130,14 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     }
     enqueue(async () => {
       const active = await getProvider();
-      return active.classify({
+      const result = await active.classify({
         bytes64: msg.bytes64,
         bytes: msg.bytes,
-        mime: msg.mime,
-        sensitivity: msg.sensitivity,
+        mime: typeof msg.mime === "string" ? msg.mime : "image/jpeg",
+        sensitivity: typeof msg.sensitivity === "string" ? msg.sensitivity : "medium",
       });
+      const invalid = checkProviderResult(result);
+      return invalid || result;
     })
       .then(sendResponse)
       .catch((err) => {

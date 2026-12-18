@@ -4,7 +4,7 @@ let pass = 0, fail = 0;
 function check(name, ok) { if (ok) { pass++; console.log("  ok   " + name); } else { fail++; console.log("  FAIL " + name); } }
 
 {
-  const e = makeEvidence({ provider: "mock", status: "ok", category: "explicit", score: 0.9 });
+  const e = makeEvidence({ provider: "mock", status: "ok", type: "classification", category: "explicit", score: 0.9 });
   check("valid evidence", validateEvidence(e) === null);
 }
 {

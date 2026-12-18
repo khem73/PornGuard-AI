@@ -4,7 +4,8 @@
 
 import * as ort from "./vendor/ort/ort.wasm.min.mjs";
 import { AI_CONFIG } from "./ai_config.js";
-import { INPUT, classifyTensor, toTensorFromRGBA } from "./engine.js";
+import { INPUT, NUDENET_PROVIDER, classifyTensor, evidenceFromLabels, toTensorFromRGBA } from "./engine.js";
+import { validateEvidence } from "./evidence.js";
 
 // One thread: threads need a cross-origin isolated page, and that would ask
 // every image host for a CORP header.
@@ -107,7 +108,25 @@ export function createProvider() {
       { width: prepared.width, height: prepared.height, input: INPUT },
       message.sensitivity
     );
-    return { ...verdict, ms: Math.round((performance.now() - started) * 10) / 10 };
+    // Normalized evidence is the production boundary. Invalid or unsupported
+    // output is an error; it never becomes a safe answer.
+    const evidence = evidenceFromLabels(verdict.labels, {
+      sensitivity: message.sensitivity,
+      inputDims: [prepared.width, prepared.height],
+    });
+    const invalid = validateEvidence(evidence, { knownProviders: [NUDENET_PROVIDER] });
+    if (invalid) throw new Error(`invalid-evidence:${invalid}`);
+    if (evidence.status !== "ok") {
+      throw new Error(`evidence-${evidence.status}:${evidence.error || "no-verdict"}`);
+    }
+    return {
+      ...verdict,
+      provider: evidence.provider,
+      model: evidence.model,
+      modelVersion: evidence.modelVersion,
+      evidence,
+      ms: Math.round((performance.now() - started) * 10) / 10,
+    };
   }
 
   async function dispose() {

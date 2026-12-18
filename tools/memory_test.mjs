@@ -11,6 +11,7 @@
 // Every check prints PASS or FAIL. The exit code is 1 when a check fails.
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { makeEvidence, EVIDENCE_SCHEMA_VERSION } from "../extension/evidence.js";
 
 const phaseArg = (process.argv.find((arg) => arg.startsWith("--phase=")) || "--phase=1").split("=")[1];
 const phase = Number(phaseArg) || 1;
@@ -158,19 +159,30 @@ const SEED_BAD = {
   negative_score: "https://example.test/bad-negative.jpg",
   missing_score: "https://example.test/bad-missing.jpg",
   safe_verdict: "https://example.test/bad-safe-verdict.jpg",
+  legacy_record: "https://example.test/legacy-record.jpg",
+  wrong_provider: "https://example.test/wrong-provider.jpg",
+  wrong_model: "https://example.test/wrong-model.jpg",
+  wrong_schema: "https://example.test/wrong-schema.jpg",
+  expired_record: "https://example.test/expired-record.jpg",
   null_record: "https://example.test/bad-null-record.jpg",
   number_record: "https://example.test/bad-number-record.jpg",
 };
+const NOW = Date.now();
 if (phase === 4) {
   data.settings = { ...(data.settings || {}), enabled: true, blockAdult: true, sensitivity: "medium" };
   data.mediaMemory = {
-    [SEED_VALID]: { explicit_score: 0.91, suggestive_score: 0.12, verdict: "explicit", ts: 1 },
-    [SEED_BAD.null_score]: { explicit_score: null, suggestive_score: 0.12, verdict: "explicit", ts: 2 },
-    [SEED_BAD.text_score]: { explicit_score: "0.91", suggestive_score: 0.12, verdict: "explicit", ts: 3 },
-    [SEED_BAD.high_score]: { explicit_score: 1.5, suggestive_score: 0.12, verdict: "explicit", ts: 4 },
-    [SEED_BAD.negative_score]: { explicit_score: -0.2, suggestive_score: 0.12, verdict: "explicit", ts: 5 },
-    [SEED_BAD.missing_score]: { suggestive_score: 0.12, verdict: "explicit", ts: 6 },
-    [SEED_BAD.safe_verdict]: { explicit_score: 0.1, suggestive_score: 0.1, verdict: "safe", ts: 7 },
+    [SEED_VALID]: { schemaVersion: EVIDENCE_SCHEMA_VERSION, provider: "nudenet-320n", model: "nudenet-320n", modelVersion: "v0.14.1", explicit_score: 0.91, suggestive_score: 0.12, verdict: "explicit", ts: NOW },
+    [SEED_BAD.null_score]: { schemaVersion: EVIDENCE_SCHEMA_VERSION, provider: "nudenet-320n", model: "nudenet-320n", explicit_score: null, suggestive_score: 0.12, verdict: "explicit", ts: NOW },
+    [SEED_BAD.text_score]: { schemaVersion: EVIDENCE_SCHEMA_VERSION, provider: "nudenet-320n", model: "nudenet-320n", explicit_score: "0.91", suggestive_score: 0.12, verdict: "explicit", ts: NOW },
+    [SEED_BAD.high_score]: { schemaVersion: EVIDENCE_SCHEMA_VERSION, provider: "nudenet-320n", model: "nudenet-320n", explicit_score: 1.5, suggestive_score: 0.12, verdict: "explicit", ts: NOW },
+    [SEED_BAD.negative_score]: { schemaVersion: EVIDENCE_SCHEMA_VERSION, provider: "nudenet-320n", model: "nudenet-320n", explicit_score: -0.2, suggestive_score: 0.12, verdict: "explicit", ts: NOW },
+    [SEED_BAD.missing_score]: { schemaVersion: EVIDENCE_SCHEMA_VERSION, provider: "nudenet-320n", model: "nudenet-320n", suggestive_score: 0.12, verdict: "explicit", ts: NOW },
+    [SEED_BAD.safe_verdict]: { schemaVersion: EVIDENCE_SCHEMA_VERSION, provider: "nudenet-320n", model: "nudenet-320n", explicit_score: 0.1, suggestive_score: 0.1, verdict: "safe", ts: NOW },
+    [SEED_BAD.legacy_record]: { explicit_score: 0.91, suggestive_score: 0.12, verdict: "explicit", ts: NOW },
+    [SEED_BAD.wrong_provider]: { schemaVersion: EVIDENCE_SCHEMA_VERSION, provider: "owen-xs", model: "owen-xs", explicit_score: 0.91, suggestive_score: 0.12, verdict: "explicit", ts: NOW },
+    [SEED_BAD.wrong_model]: { schemaVersion: EVIDENCE_SCHEMA_VERSION, provider: "nudenet-320n", model: "nano", explicit_score: 0.91, suggestive_score: 0.12, verdict: "explicit", ts: NOW },
+    [SEED_BAD.wrong_schema]: { schemaVersion: 999, provider: "nudenet-320n", model: "nudenet-320n", explicit_score: 0.91, suggestive_score: 0.12, verdict: "explicit", ts: NOW },
+    [SEED_BAD.expired_record]: { schemaVersion: EVIDENCE_SCHEMA_VERSION, provider: "nudenet-320n", model: "nudenet-320n", explicit_score: 0.91, suggestive_score: 0.12, verdict: "explicit", ts: NOW - 31 * 24 * 60 * 60 * 1000 },
     [SEED_BAD.null_record]: null,
     [SEED_BAD.number_record]: 42,
   };
@@ -187,11 +199,29 @@ await import("../extension/background.js");
 const send = (msg) => chrome.runtime.sendMessage(msg);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+function evidenceFor(verdict, explicit, suggestive, score) {
+  return makeEvidence({
+    provider: "nudenet-320n",
+    model: "nudenet-320n",
+    modelVersion: "v0.14.1",
+    type: "detection",
+    status: "ok",
+    category: verdict,
+    score,
+    explicitScore: explicit,
+    suggestiveScore: suggestive,
+    classes: [],
+    regions: [],
+  });
+}
+
 const EXPLICIT = {
   verdict: "explicit",
   score: 0.91,
   explicit_score: 0.91,
   suggestive_score: 0.12,
+  provider: "nudenet-320n",
+  evidence: evidenceFor("explicit", 0.91, 0.12, 0.91),
   labels: [{ class: "FEMALE_BREAST_EXPOSED", score: 0.91, box: [1, 2, 3, 4] }],
 };
 const SUGGESTIVE = {
@@ -199,6 +229,8 @@ const SUGGESTIVE = {
   score: 0.78,
   explicit_score: 0.1,
   suggestive_score: 0.78,
+  provider: "nudenet-320n",
+  evidence: evidenceFor("suggestive", 0.1, 0.78, 0.78),
   labels: [{ class: "FEMALE_BREAST_COVERED", score: 0.8, box: [1, 2, 3, 4] }],
 };
 const SAFE = {
@@ -206,6 +238,8 @@ const SAFE = {
   score: 0.05,
   explicit_score: 0.05,
   suggestive_score: 0.02,
+  provider: "nudenet-320n",
+  evidence: evidenceFor("safe", 0.05, 0.02, 0.05),
   labels: [],
 };
 
@@ -363,7 +397,7 @@ if (phase === 4) {
   const badRemember = await send({
     type: "rememberMedia",
     url: badUrl,
-    result: { verdict: "explicit", explicit_score: NaN, suggestive_score: 0.2 },
+    result: { ...EXPLICIT, verdict: "explicit", explicit_score: NaN, suggestive_score: 0.2, evidence: evidenceFor("explicit", NaN, 0.2, 0.91) },
   });
   check("rememberMedia rejects invalid scores", badRemember && badRemember.ok === false, JSON.stringify(badRemember));
   const cachedBad = await send({ type: "cachedVerdicts", urls: [badUrl], sensitivity: "medium" });
@@ -372,14 +406,14 @@ if (phase === 4) {
   const stringScore = await send({
     type: "rememberMedia",
     url: "https://example.test/bad-text-remember.jpg",
-    result: { verdict: "explicit", explicit_score: "0.9", suggestive_score: 0.2 },
+    result: { ...EXPLICIT, verdict: "explicit", explicit_score: "0.9", suggestive_score: 0.2, evidence: evidenceFor("explicit", "0.9", 0.2, 0.9) },
   });
   check("rememberMedia rejects string scores", stringScore && stringScore.ok === false, JSON.stringify(stringScore));
 
   const contradictory = await send({
     type: "rememberMedia",
     url: "https://example.test/bad-contradiction.jpg",
-    result: { verdict: "explicit", explicit_score: 0.1, suggestive_score: 0.1 },
+    result: { ...EXPLICIT, verdict: "explicit", explicit_score: 0.1, suggestive_score: 0.1, evidence: evidenceFor("safe", 0.1, 0.1, 0.1) },
   });
   check("rememberMedia rejects a verdict that does not match the scores", contradictory && contradictory.ok === false);
 

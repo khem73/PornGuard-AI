@@ -54,7 +54,14 @@ def main():
               "tools/domains_keywords_test.mjs", "tools/rules_test.mjs",
               "tools/v022_mock_provider_test.mjs",
               "tools/v024_golden_parity_test.mjs",
-              "tools/v024_evidence_test.mjs"]:
+              "tools/v024_evidence_test.mjs",
+              "tools/v025_evidence_schema_test.mjs",
+              "tools/v025_golden_parity_test.mjs",
+              "tools/v025_provider_conformance_test.mjs",
+              "tools/v025_multi_model_adapter_test.mjs",
+              "tools/v025_pipeline_test.mjs",
+              "tools/v025_cache_test.mjs",
+              "tools/v025_security_test.mjs"]:
         if run(f"Bun {f}", [bun, f]) != 0:
             failures += 1
 

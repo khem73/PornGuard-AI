@@ -140,10 +140,22 @@ def instrument_background(ext_dir: str) -> None:
     with open(path, encoding="utf-8") as fh:
         text = fh.read()
     old = """  if (msg.type === "classify") {
+    if (typeof msg.url !== "string" || msg.url.length === 0 || msg.url.length > 8192) {
+      sendResponse({ error: "invalid-request" });
+      return false;
+    }
     classifyUrl(msg.url).then(sendResponse);
     return true;
   }
   if (msg.type === "classifyData") {
+    if (
+      typeof msg.dataUrl !== "string" ||
+      !msg.dataUrl.startsWith("data:image/") ||
+      msg.dataUrl.length > 20 * 1024 * 1024
+    ) {
+      sendResponse({ error: "invalid-request" });
+      return false;
+    }
     classifyDataUrl(msg.dataUrl).then(sendResponse);
     return true;
   }"""

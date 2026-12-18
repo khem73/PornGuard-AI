@@ -1,6 +1,7 @@
 // V022 mock AI provider (research/test only). Not shipped in the extension.
 import { isScore, verdictFromScores, validateFreshResult, rememberedVerdict } from "../extension/policy.js";
 import { createQueue as createSharedQueue } from "../extension/queue.js";
+import { makeEvidence } from "../extension/evidence.js";
 
 export const MOCK_PROVIDER_ID = "mock-v022";
 export const MAX_QUEUE = 8;
@@ -59,8 +60,27 @@ export function createMockProvider(opts = {}) {
     if (!active) throw new Error("no-session");
     classifyCount += 1;
     const base = SCENARIOS[scenario] || SCENARIOS.safe;
+    const sensitivity = message && typeof message.sensitivity === "string" ? message.sensitivity : "medium";
     const result = { ...base, ms: 1.0, provider: MOCK_PROVIDER_ID };
-    if (message && typeof message.sensitivity === "string") result.sensitivity = message.sensitivity;
+    if (message && typeof message.sensitivity === "string") result.sensitivity = sensitivity;
+    // Valid scenarios carry normalized evidence so they pass the production
+    // evidence boundary. Malformed scenarios stay without evidence on purpose.
+    if (scenario === "safe" || scenario === "explicit" || scenario === "suggestive") {
+      result.evidence = makeEvidence({
+        provider: MOCK_PROVIDER_ID,
+        model: "mock-v022",
+        modelVersion: "1",
+        type: "classification",
+        status: "ok",
+        category: base.verdict,
+        score: base.verdict === "explicit" ? base.explicit_score : base.verdict === "suggestive" ? base.suggestive_score : Math.max(base.explicit_score, base.suggestive_score),
+        explicitScore: base.explicit_score,
+        suggestiveScore: base.suggestive_score,
+        classes: [],
+        regions: [],
+        inputDims: null,
+      });
+    }
     return result;
   }
 

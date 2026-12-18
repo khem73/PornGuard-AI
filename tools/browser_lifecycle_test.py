@@ -292,8 +292,8 @@ async def run_main(report: dict, root: str, headless: bool):
               await chrome.storage.local.set({{
                 settings: {{ ...(settings || {{}}), sensitivity: 'high', customMessage: 'restart check' }},
                 mediaMemory: {{
-                  {json.dumps(seed_valid)}: {{ explicit_score: 0.91, suggestive_score: 0.12, verdict: 'explicit', ts: Date.now() }},
-                  {json.dumps(seed_bad)}: {{ explicit_score: null, suggestive_score: 0.12, verdict: 'explicit', ts: Date.now() }},
+                  {json.dumps(seed_valid)}: {{ schemaVersion: 1, provider: 'nudenet-320n', model: 'nudenet-320n', modelVersion: 'v0.14.1', explicit_score: 0.91, suggestive_score: 0.12, verdict: 'explicit', ts: Date.now() }},
+                  {json.dumps(seed_bad)}: {{ schemaVersion: 1, provider: 'nudenet-320n', model: 'nudenet-320n', modelVersion: 'v0.14.1', explicit_score: null, suggestive_score: 0.12, verdict: 'explicit', ts: Date.now() }},
                 }},
               }});
             }})()

@@ -4,6 +4,11 @@
 // The thresholds and the verdict live in policy.js.
 
 import { verdictFromScores } from "./policy.js";
+import { makeEvidence } from "./evidence.js";
+
+export const NUDENET_PROVIDER = "nudenet-320n";
+export const NUDENET_MODEL = "nudenet-320n";
+export const NUDENET_MODEL_VERSION = "v0.14.1";
 
 // NudeNet-specific class sets and scoring live here, not in shared policy.
 export const EXPLICIT_CLASSES = new Set([
@@ -204,4 +209,58 @@ export function postprocess(data, dims, meta) {
 export function classifyTensor(data, dims, meta, sensitivity = "medium") {
   const labels = postprocess(data, dims, meta);
   return { ...scoreVerdict(labels, sensitivity), labels };
+}
+
+const KNOWN_LABELS = new Set(LABELS);
+
+// Model-specific adapter: NudeNet labels + boxes -> normalized evidence.
+// Shared policy only sees the evidence, never NudeNet class names. Invalid
+// output is status "error" and a class outside the NudeNet label set is
+// status "unsupported"; neither can become a safe verdict.
+export function evidenceFromLabels(labels, options = {}) {
+  const sensitivity = options.sensitivity || "medium";
+  const base = {
+    provider: NUDENET_PROVIDER,
+    model: NUDENET_MODEL,
+    modelVersion: NUDENET_MODEL_VERSION,
+    type: "detection",
+    inputDims: Array.isArray(options.inputDims) ? options.inputDims : null,
+    provenance: { adapter: "extension/engine.js", scoring: "nudenet-class-sets/1" },
+  };
+
+  const verdict = scoreVerdict(labels, sensitivity);
+  if (verdict.error) {
+    return makeEvidence({ ...base, status: "error", error: verdict.error });
+  }
+
+  const classes = [];
+  const regions = [];
+  let unsupported = false;
+  for (const item of labels) {
+    classes.push({ label: item.class, score: item.score });
+    regions.push({
+      label: item.class,
+      score: item.score,
+      box: Array.isArray(item.box) ? item.box.slice() : [0, 0, 0, 0],
+    });
+    if (!KNOWN_LABELS.has(item.class)) unsupported = true;
+  }
+
+  const common = {
+    ...base,
+    classes,
+    regions,
+    score: verdict.score,
+    explicitScore: verdict.explicit_score,
+    suggestiveScore: verdict.suggestive_score,
+  };
+  if (unsupported) {
+    return makeEvidence({
+      ...common,
+      status: "unsupported",
+      category: null,
+      error: "unsupported-class",
+    });
+  }
+  return makeEvidence({ ...common, status: "ok", category: verdict.verdict });
 }

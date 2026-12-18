@@ -10,7 +10,8 @@
 //   5. Read the remote block list every 12 hours, so a new adult site is
 //      blocked without a new release.
 
-import { validateFreshResult, isScore, rememberedVerdict, verdictFromScores } from "./policy.js";
+import { isScore, rememberedVerdict, verdictFromScores, verdictFromEvidence } from "./policy.js";
+import { validateEvidence, EVIDENCE_SCHEMA_VERSION } from "./evidence.js";
 import { getSettings } from "./settings.js";
 import { buildRules, categoryList, KEYWORDS } from "./rules.js";
 import { validateRemoteUpdate } from "./domains.js";
@@ -24,6 +25,8 @@ const OFFSCREEN_FILE = "offscreen.html";
 const MAX_IMAGE_BYTES = 12 * 1024 * 1024;
 const MEMORY_LIMIT = 5000; // flagged URLs kept on disk
 const MEMORY_SAVE_MS = 1500;
+// A remembered verdict is valid for 30 days. An expired record is rescanned.
+const MEMORY_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
 const RULES_DEBOUNCE_MS = 400;
 // Remote block list. Leave the address empty to use only the list inside the
 // package. Set it to an HTTPS JSON file to add new sites without a release.
@@ -52,8 +55,49 @@ function modelFreeStatus(base = {}) {
   };
 }
 
-// url -> { explicit_score, suggestive_score, verdict, ts }
+// url -> { schemaVersion, provider, model, modelVersion,
+//          explicit_score, suggestive_score, verdict, ts }
 const memory = new Map();
+
+function memoryExpectation() {
+  return {
+    schemaVersion: EVIDENCE_SCHEMA_VERSION,
+    provider: AI_CONFIG.provider,
+    model: AI_CONFIG.model,
+    maxAgeMs: MEMORY_MAX_AGE_MS,
+  };
+}
+
+// Production boundary: a fresh answer must carry valid normalized evidence
+// for the configured provider, and the flat verdict fields returned to the
+// page must agree with that evidence. Invalid evidence is never safe.
+function validateProviderResult(result, sensitivity) {
+  if (!result || typeof result !== "object" || Array.isArray(result)) {
+    return { error: "ai-unavailable" };
+  }
+  if (result.error) return result;
+  if (!result.evidence || typeof result.evidence !== "object") {
+    return { error: "invalid-evidence", reason: "missing-evidence" };
+  }
+  const invalid = validateEvidence(result.evidence, {
+    knownProviders: [AI_CONFIG.provider],
+    expectedModel: AI_CONFIG.model,
+  });
+  if (invalid) return { error: "invalid-evidence", reason: invalid };
+  const checked = verdictFromEvidence(result.evidence, sensitivity);
+  if (checked.error) return checked;
+  if (result.verdict !== checked.verdict) return { error: "invalid-verdict" };
+  if (!isScore(result.explicit_score) || !isScore(result.suggestive_score)) {
+    return { error: "invalid-score" };
+  }
+  if (
+    result.explicit_score !== checked.explicit_score ||
+    result.suggestive_score !== checked.suggestive_score
+  ) {
+    return { error: "invalid-score" };
+  }
+  return null;
+}
 let memoryLoading = null;
 let saveTimer = null;
 let creating = null;
@@ -274,8 +318,11 @@ async function loadMemory() {
         return;
       }
       let dropped = false;
+      const expected = memoryExpectation();
       for (const [url, entry] of Object.entries(mediaMemory)) {
-        if (!url || rememberedVerdict(entry, "medium").error) {
+        // Legacy records without provider/model/schema are rejected and
+        // rescanned. They never become records of the current model.
+        if (!url || rememberedVerdict(entry, "medium", expected).error) {
           dropped = true;
           continue;
         }
@@ -306,6 +353,14 @@ function remember(url, result) {
   if (!url || typeof url !== "string" || !result || typeof result !== "object" || result.error) {
     return false;
   }
+  const evidence = result.evidence;
+  if (!evidence || typeof evidence !== "object") return false;
+  const invalid = validateEvidence(evidence, {
+    knownProviders: [AI_CONFIG.provider],
+    expectedModel: AI_CONFIG.model,
+  });
+  if (invalid || evidence.status !== "ok") return false;
+  if (evidence.category !== result.verdict) return false;
   const explicit = result.explicit_score;
   const suggestive = result.suggestive_score;
   if (!isScore(explicit) || !isScore(suggestive)) return false;
@@ -316,6 +371,10 @@ function remember(url, result) {
     return true;
   }
   memory.set(url, {
+    schemaVersion: EVIDENCE_SCHEMA_VERSION,
+    provider: evidence.provider,
+    model: evidence.model,
+    modelVersion: evidence.modelVersion || null,
     explicit_score: explicit,
     suggestive_score: suggestive,
     verdict: result.verdict,
@@ -406,7 +465,7 @@ async function classifyUrl(url) {
   await loadMemory();
   const known = memory.get(url);
   if (known) {
-    const cached = rememberedVerdict(known, settings.sensitivity);
+    const cached = rememberedVerdict(known, settings.sensitivity, memoryExpectation());
     if (!cached.error) return cached;
     memory.delete(url);
     scheduleSave();
@@ -436,10 +495,10 @@ async function classifyUrl(url) {
     return { error: "ai-unavailable" };
   }
 
-  const invalid = validateFreshResult(result, settings.sensitivity);
+  const invalid = validateProviderResult(result, settings.sensitivity);
   if (invalid) return invalid;
-  if (result.labels) delete result.labels; // the page needs the verdict only
   remember(url, result);
+  if (result.labels) delete result.labels; // the page needs the verdict only
   return result;
 }
 
@@ -456,7 +515,7 @@ async function classifyDataUrl(dataUrl) {
       mime: blob.type || "image/jpeg",
       sensitivity: settings.sensitivity,
     });
-    const invalid = validateFreshResult(result, settings.sensitivity);
+    const invalid = validateProviderResult(result, settings.sensitivity);
     if (invalid) return invalid;
     if (result.labels) delete result.labels;
     return result;
@@ -480,10 +539,22 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg.target === "offscreen") return false;
 
   if (msg.type === "classify") {
+    if (typeof msg.url !== "string" || msg.url.length === 0 || msg.url.length > 8192) {
+      sendResponse({ error: "invalid-request" });
+      return false;
+    }
     classifyUrl(msg.url).then(sendResponse);
     return true;
   }
   if (msg.type === "classifyData") {
+    if (
+      typeof msg.dataUrl !== "string" ||
+      !msg.dataUrl.startsWith("data:image/") ||
+      msg.dataUrl.length > 20 * 1024 * 1024
+    ) {
+      sendResponse({ error: "invalid-request" });
+      return false;
+    }
     classifyDataUrl(msg.dataUrl).then(sendResponse);
     return true;
   }
@@ -497,11 +568,11 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       .then(() => {
         const out = {};
         let dropped = false;
-        const urls = Array.isArray(msg.urls) ? msg.urls : [];
+        const urls = Array.isArray(msg.urls) ? msg.urls.slice(0, 2000) : [];
         for (const url of urls) {
           const entry = memory.get(url);
           if (!entry) continue;
-          const cached = rememberedVerdict(entry, sensitivity);
+          const cached = rememberedVerdict(entry, sensitivity, memoryExpectation());
           if (cached.error) {
             memory.delete(url);
             dropped = true;

@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-18T04:20:37.232Z",
+  "environment": {
+    "bun": "1.4.2",
+    "platform": "win32",
+    "note": "synthetic mock provider, JavaScript heap only"
+  },
+  "initialization_ms": [
+    0.3305000000000007,
+    0.02240000000000464,
+    0.008600000000001273,
+    0.002300000000005298,
+    0.0018000000000029104
+  ],
+  "reinitialization_ms": [
+    0.013999999999995794,
+    0.004900000000006344,
+    0.002900000000011005,
+    0.0018999999999920192,
+    0.0017999999999886995
+  ],
+  "disposal_ms": [
+    0.05119999999999436,
+    0.0027999999999934744,
+    0.0018000000000029104,
+    0.000999999999990564,
+    0.0009000000000014552
+  ],
+  "queue_wait_ms": [],
+  "processing_ms": [],
+  "completion_ms": [],
+  "workload": {
+    "requests": 200,
+    "rejected": 0,
+    "elapsed_ms": 380.4,
+    "queue_wait_avg_ms": 6.47,
+    "queue_wait_p95_ms": 12.72,
+    "processing_avg_ms": 1.88,
+    "processing_p95_ms": 2.43,
+    "completion_avg_ms": 8.35,
+    "completion_p95_ms": 14.89,
+    "queue_length_after": 0,
+    "heap_before_mb": 1.16,
+    "heap_after_mb": 1.55,
+    "heap_delta_mb": 0.39,
+    "provider_calls": 200
+  },
+  "queue_saturation": {
+    "busy_returned": true,
+    "length_after_drain": 0
+  },
+  "initialization_avg_ms": 0.073,
+  "reinitialization_avg_ms": 0.005,
+  "disposal_avg_ms": 0.012
+}
