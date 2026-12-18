@@ -1,12 +1,14 @@
 // PornGuard AI diagnostic report helpers. Pure functions only.
 
+import { MODEL_FREE } from "./ai_config.js";
+
 export function buildDiagnostic({ settings, engine, aiAvailable, extensionVersion }) {
   const s = settings || {};
   const e = engine;
   return {
     generatedAt: new Date().toISOString(),
     extensionVersion: extensionVersion || "",
-    buildType: "model-free",
+    buildType: MODEL_FREE ? "model-free" : "model-backed",
     protectionEnabled: Boolean(s.enabled),
     blockAdult: Boolean(s.blockAdult),
     ruleEngineAvailable: Boolean(e && !e.error),
