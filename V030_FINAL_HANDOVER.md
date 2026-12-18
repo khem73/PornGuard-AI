@@ -2,7 +2,7 @@
 
 Date: 18 December 2026
 Branch: `v030-final-product-acceptance`
-HEAD: `2afa5d16e5f7270c99c730b1bfff2fbd19390f2e` (pre-commit; updated after commit)
+HEAD: `73170b112d91f4a4919bd2fe9ac882c19e4d06d2`
 
 ## Working tree
 
@@ -63,6 +63,27 @@ Unchanged.
 - Chrome not tested on this machine.
 - Model licensing unresolved (AGPL evidence vs PyPI MIT).
 - No public release ZIP or store submission.
+
+
+
+## Delivered artifacts
+
+- Extension ZIP: `dist/pornguard-ai-v030.zip`
+  - Size: 17,122,661 bytes
+  - SHA-256: `c4b0822fade3b030a746e150981e9e6545eceb0d72e9cdc7838cb37ab83d28fb`
+  - Built from commit: `73170b112d91f4a4919bd2fe9ac882c19e4d06d2`
+  - Source: `extension/` directory (42 files, manifest name "PornGuard AI - Content Blocker", version 0.14.1)
+- Demonstration video: `dist/v030-demo.mp4` (real screen recording of Edge with the extension loaded)
+- Source code: this repository, branch `v030-final-product-acceptance`
+
+## Installation instructions
+
+1. Download `pornguard-ai-v030.zip`.
+2. Unzip it to a folder (e.g. `pornguard-ai-v030`).
+3. Open Edge or Chrome and go to `edge://extensions` or `chrome://extensions`.
+4. Turn on "Developer mode".
+5. Click "Load unpacked" and select the unzipped folder.
+6. The extension "PornGuard AI - Content Blocker" appears in the toolbar.
 
 ## Installation and usage
 
