@@ -78,6 +78,7 @@ REQUIRED_IN_PACKAGE = [
     "policy.js",
     "evidence.js",
     "queue.js",
+    "provider_factory.js",
     "icons/icon16.png",
     "icons/icon32.png",
     "icons/icon48.png",

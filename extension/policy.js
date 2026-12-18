@@ -145,6 +145,10 @@ export function rememberedVerdict(entry, sensitivity = "medium", expected = null
 
   const decision = verdictFromScores(explicit, suggestive, sensitivity);
   if (decision.error) return { error: "invalid-record" };
+  // A stored verdict must still equal the decision for the current
+  // thresholds. A mismatch means the record is stale for this policy, so
+  // reject it and rescan instead of silently changing the outcome.
+  if (decision.verdict !== entry.verdict) return { error: "invalid-record" };
 
   return {
     verdict: decision.verdict,

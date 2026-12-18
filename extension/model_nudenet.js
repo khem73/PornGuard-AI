@@ -4,8 +4,16 @@
 
 import * as ort from "./vendor/ort/ort.wasm.min.mjs";
 import { AI_CONFIG } from "./ai_config.js";
-import { INPUT, NUDENET_PROVIDER, classifyTensor, evidenceFromLabels, toTensorFromRGBA } from "./engine.js";
-import { validateEvidence } from "./evidence.js";
+import {
+  INPUT,
+  NUDENET_MODEL,
+  NUDENET_MODEL_VERSION,
+  NUDENET_PROVIDER,
+  classifyTensor,
+  evidenceFromLabels,
+  toTensorFromRGBA,
+} from "./engine.js";
+import { EVIDENCE_SCHEMA, validateEvidence } from "./evidence.js";
 
 // One thread: threads need a cross-origin isolated page, and that would ask
 // every image host for a CORP header.
@@ -143,8 +151,12 @@ export function createProvider() {
   }
 
   return {
-    id: "nudenet-320n",
+    id: NUDENET_PROVIDER,
     displayName: "NudeNet 320n",
+    model: NUDENET_MODEL,
+    modelVersion: NUDENET_MODEL_VERSION,
+    evidenceSchema: EVIDENCE_SCHEMA,
+    capabilities: { input: "image-bytes", output: "detection", regions: true, wholeImage: false },
     labelCount: AI_CONFIG.labelCount,
     load,
     classify,

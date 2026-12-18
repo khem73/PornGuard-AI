@@ -16,6 +16,7 @@ import { getSettings } from "./settings.js";
 import { buildRules, categoryList, KEYWORDS } from "./rules.js";
 import { validateRemoteUpdate } from "./domains.js";
 import { AI_CONFIG, MODEL_FREE, MODEL_FREE_REASON } from "./ai_config.js";
+import { approvedProviderMetadata } from "./provider_factory.js";
 
 const BLOCKLIST_FILE = "blocklist.txt";
 const BIG_META_FILE = "blocklist-meta.json";
@@ -60,10 +61,12 @@ function modelFreeStatus(base = {}) {
 const memory = new Map();
 
 function memoryExpectation() {
+  const meta = approvedProviderMetadata(AI_CONFIG.provider);
   return {
     schemaVersion: EVIDENCE_SCHEMA_VERSION,
     provider: AI_CONFIG.provider,
     model: AI_CONFIG.model,
+    modelVersion: meta ? meta.modelVersion : undefined,
     maxAgeMs: MEMORY_MAX_AGE_MS,
   };
 }
@@ -79,11 +82,16 @@ function validateProviderResult(result, sensitivity) {
   if (!result.evidence || typeof result.evidence !== "object") {
     return { error: "invalid-evidence", reason: "missing-evidence" };
   }
+  const meta = approvedProviderMetadata(AI_CONFIG.provider);
   const invalid = validateEvidence(result.evidence, {
     knownProviders: [AI_CONFIG.provider],
     expectedModel: AI_CONFIG.model,
+    allowedVersions: meta ? [meta.modelVersion] : undefined,
   });
   if (invalid) return { error: "invalid-evidence", reason: invalid };
+  if (meta && result.evidence.modelVersion !== meta.modelVersion) {
+    return { error: "invalid-evidence", reason: "model-version-mismatch" };
+  }
   const checked = verdictFromEvidence(result.evidence, sensitivity);
   if (checked.error) return checked;
   if (result.verdict !== checked.verdict) return { error: "invalid-verdict" };
@@ -355,11 +363,14 @@ function remember(url, result) {
   }
   const evidence = result.evidence;
   if (!evidence || typeof evidence !== "object") return false;
+  const meta = approvedProviderMetadata(AI_CONFIG.provider);
   const invalid = validateEvidence(evidence, {
     knownProviders: [AI_CONFIG.provider],
     expectedModel: AI_CONFIG.model,
+    allowedVersions: meta ? [meta.modelVersion] : undefined,
   });
   if (invalid || evidence.status !== "ok") return false;
+  if (meta && evidence.modelVersion !== meta.modelVersion) return false;
   if (evidence.category !== result.verdict) return false;
   const explicit = result.explicit_score;
   const suggestive = result.suggestive_score;

@@ -61,7 +61,13 @@ def main():
               "tools/v025_multi_model_adapter_test.mjs",
               "tools/v025_pipeline_test.mjs",
               "tools/v025_cache_test.mjs",
-              "tools/v025_security_test.mjs"]:
+              "tools/v025_security_test.mjs",
+              "tools/v026_provider_factory_test.mjs",
+              "tools/v026_provider_conformance_test.mjs",
+              "tools/v026_adapter_gate_test.mjs",
+              "tools/v026_cache_provider_change_test.mjs",
+              "tools/v026_provider_lifecycle_test.mjs",
+              "tools/v026_security_test.mjs"]:
         if run(f"Bun {f}", [bun, f]) != 0:
             failures += 1
 
@@ -74,11 +80,13 @@ def main():
         failures += 1
     if run("Build required files tests", [python, "tools/build_required_files_test.py"]) != 0:
         failures += 1
+    if run("V026 build boundary tests", [python, "tools/v026_build_boundary_test.py"]) != 0:
+        failures += 1
 
     # Browser tests (require Edge)
     for f in ["tools/browser_status_test.py", "tools/browser_content_test.py",
               "tools/browser_lifecycle_test.py", "tools/browser_smoke.py",
-              "tools/browser_model_free_test.py"]:
+              "tools/browser_model_free_test.py", "tools/browser_provider_pipeline_test.py"]:
         code = run(f"Browser {f}", [python, f])
         if code != 0:
             failures += 1

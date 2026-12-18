@@ -2,13 +2,18 @@
 //
 // A service worker is stopped after about 30 seconds and does not run
 // WebAssembly well, so the model lives here, in a normal page. This file is
-// provider-neutral: it loads the provider named in ai_config.js and shows an
-// explicit unavailable state when no model is bundled. It never answers
-// "safe" without a real model result.
+// provider-neutral: it asks provider_factory.js for the provider named in
+// ai_config.js and shows an explicit unavailable state when no model is
+// bundled. It never answers "safe" without a real model result.
 
 import { AI_CONFIG, MODEL_FREE, MODEL_FREE_REASON } from "./ai_config.js";
 import { createQueue } from "./queue.js";
 import { validateEvidence } from "./evidence.js";
+import {
+  approvedProviderMetadata,
+  createProvider as createRuntimeProvider,
+  isApprovedProvider,
+} from "./provider_factory.js";
 
 const IDLE_CLOSE_MS = 5 * 60 * 1000;
 const MAX_QUEUE = 8;
@@ -17,6 +22,9 @@ let provider = null;
 let providerLoading = null;
 let unavailable = MODEL_FREE ? MODEL_FREE_REASON : null;
 let lastWork = Date.now();
+// Provider lifecycle generation. Every disposal (or provider change) bumps
+// it, so an in-flight answer from the old provider is rejected as stale.
+let providerGeneration = 0;
 
 const queue = createQueue(MAX_QUEUE);
 
@@ -27,12 +35,32 @@ async function getProvider() {
     unavailable = MODEL_FREE_REASON;
     throw new Error(MODEL_FREE_REASON);
   }
+  if (!isApprovedProvider(AI_CONFIG.provider)) {
+    unavailable = "unsupported-provider";
+    throw new Error("unsupported-provider");
+  }
+  const expected = approvedProviderMetadata(AI_CONFIG.provider);
+  if (!expected || expected.model !== AI_CONFIG.model) {
+    unavailable = "invalid-config";
+    throw new Error("invalid-config");
+  }
   if (provider) return provider;
   if (!providerLoading) {
+    const startedGeneration = providerGeneration;
     providerLoading = (async () => {
-      const module = await import("./model_nudenet.js");
-      const created = module.createProvider();
+      // Production call: only the config from ai_config.js. No loaders or
+      // provider id from any message or setting reaches the factory.
+      const created = await createRuntimeProvider({ config: AI_CONFIG });
       await created.load();
+      if (startedGeneration !== providerGeneration) {
+        // Disposed or replaced while loading: release and fail closed.
+        try {
+          await created.dispose();
+        } catch (err) {
+          // ignore release errors
+        }
+        throw new Error("provider-stale");
+      }
       provider = created;
       return created;
     })();
@@ -48,6 +76,7 @@ async function getProvider() {
 }
 
 async function disposeProvider() {
+  providerGeneration += 1;
   const active = provider;
   provider = null;
   if (active && typeof active.dispose === "function") {
@@ -59,8 +88,9 @@ async function disposeProvider() {
   }
 }
 
-// The provider answer must carry valid normalized evidence for this provider.
-// A missing or invalid evidence object is an error, never a safe picture.
+// The provider answer must carry valid normalized evidence for this provider,
+// model and model version. A missing or invalid evidence object is an error,
+// never a safe picture.
 function checkProviderResult(result) {
   if (!result || typeof result !== "object" || Array.isArray(result)) {
     return { error: "ai-failed", reason: "malformed-result" };
@@ -69,13 +99,22 @@ function checkProviderResult(result) {
   if (result.evidence === undefined) {
     return { error: "ai-failed", reason: "missing-evidence" };
   }
-  const invalid = validateEvidence(result.evidence, { knownProviders: [AI_CONFIG.provider] });
+  const meta = approvedProviderMetadata(AI_CONFIG.provider);
+  if (!meta) return { error: "ai-failed", reason: "unsupported-provider" };
+  const invalid = validateEvidence(result.evidence, {
+    knownProviders: [AI_CONFIG.provider],
+    expectedModel: AI_CONFIG.model,
+    allowedVersions: [meta.modelVersion],
+  });
   if (invalid) return { error: "ai-failed", reason: `invalid-evidence:${invalid}` };
-  if (result.evidence.provider !== AI_CONFIG.provider) {
+  if (result.evidence.provider !== meta.id) {
     return { error: "ai-failed", reason: "provider-mismatch" };
   }
-  if (result.evidence.model !== AI_CONFIG.model) {
+  if (result.evidence.model !== meta.model) {
     return { error: "ai-failed", reason: "model-mismatch" };
+  }
+  if (result.evidence.modelVersion !== meta.modelVersion) {
+    return { error: "ai-failed", reason: "model-version-mismatch" };
   }
   return null;
 }
@@ -83,8 +122,10 @@ function checkProviderResult(result) {
 // Direct helper used by the browser self-test page and by other extension
 // pages. It uses the same provider and returns the same verdict shape.
 export async function classifyImage(bytes, sensitivity = "medium", mime = "image/jpeg") {
+  const startedGeneration = providerGeneration;
   const active = await getProvider();
   const result = await active.classify({ bytes, sensitivity, mime });
+  if (startedGeneration !== providerGeneration) throw new Error("provider-stale");
   const invalid = checkProviderResult(result);
   if (invalid) throw new Error(invalid.reason || invalid.error);
   return result;
@@ -129,13 +170,16 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       return false;
     }
     enqueue(async () => {
+      const startedGeneration = providerGeneration;
       const active = await getProvider();
+      if (startedGeneration !== providerGeneration) return { error: "stale-provider" };
       const result = await active.classify({
         bytes64: msg.bytes64,
         bytes: msg.bytes,
         mime: typeof msg.mime === "string" ? msg.mime : "image/jpeg",
         sensitivity: typeof msg.sensitivity === "string" ? msg.sensitivity : "medium",
       });
+      if (startedGeneration !== providerGeneration) return { error: "stale-provider" };
       const invalid = checkProviderResult(result);
       return invalid || result;
     })
@@ -167,12 +211,17 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   }
 
   if (msg.type === "status") {
+    const meta = approvedProviderMetadata(AI_CONFIG.provider);
     sendResponse({
       ready: Boolean(provider && provider.isReady()),
       loading: Boolean(providerLoading),
       unavailable,
       modelFree: MODEL_FREE,
       provider: AI_CONFIG.provider,
+      approvedProvider: isApprovedProvider(AI_CONFIG.provider),
+      model: AI_CONFIG.model,
+      modelVersion: meta ? meta.modelVersion : null,
+      evidenceSchema: meta ? meta.evidenceSchema : null,
       queue: queue.getLength(),
       labels: MODEL_FREE ? 0 : AI_CONFIG.labelCount,
       threads: 1,

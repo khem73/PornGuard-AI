@@ -23,6 +23,7 @@ const COPY_FILES = [
   "keywords.js",
   "ai_config.js",
   "queue.js",
+  "provider_factory.js",
   "offscreen.js",
   "offscreen.html",
   "blocklist.txt",
@@ -31,7 +32,7 @@ const COPY_FILES = [
 ];
 
 const TEST_PROVIDER_SOURCE = `
-import { makeEvidence } from "./evidence.js";
+import { makeEvidence, EVIDENCE_SCHEMA } from "./evidence.js";
 import { verdictFromScores } from "./policy.js";
 
 const P = globalThis.__V025_PIPELINE__;
@@ -127,6 +128,8 @@ export function createProvider() {
     displayName: "V025 test provider",
     model,
     modelVersion,
+    evidenceSchema: EVIDENCE_SCHEMA,
+    capabilities: { input: "image-bytes", output: "detection", regions: true, wholeImage: false },
     load,
     classify,
     dispose,
