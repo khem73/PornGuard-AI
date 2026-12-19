@@ -80,8 +80,6 @@ def launch(root: str, profile: str, ext_dirs: list[str], tag: str, headless: boo
         bs.edge_path(),
         f"--user-data-dir={profile}",
         f"--remote-debugging-port={port}",
-        f"--load-extension={ext_arg}",
-        f"--disable-extensions-except={ext_arg}",
         "--no-first-run",
         "--no-default-browser-check",
         "--disable-sync",
@@ -97,7 +95,7 @@ def launch(root: str, profile: str, ext_dirs: list[str], tag: str, headless: boo
         args.insert(1, "--headless=new")
     log = open(os.path.join(root, f"edge-{tag}.log"), "w", encoding="utf-8")
     process = subprocess.Popen(args, stdout=log, stderr=subprocess.STDOUT)
-    browser = bs.Browser(process, port)
+    browser = bs.Browser(process, port, ext_dir=ext_dirs)
     browser.log_file = log
     return browser
 

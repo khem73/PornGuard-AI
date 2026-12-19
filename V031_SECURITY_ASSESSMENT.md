@@ -128,7 +128,7 @@ Host permissions: `<all_urls>`.
 
 | ID | Severity | Status | Description |
 |---|---|---|---|
-| SEC-01 | High | UNRESOLVED | NudeNet model licence/provenance unresolved; public redistribution blocked |
+| LIC-01 | High (licensing/compliance, not cybersecurity) | UNRESOLVED | NudeNet model licence/provenance unresolved; public redistribution blocked. Moved from SEC-01 to a clearly identified licensing/compliance finding. |
 | SEC-02 | Medium | CONFIRMED (mitigated) | Credentialed fetch sends cookies to image origin |
 | SEC-03 | Medium | THEORETICAL | Broad `<all_urls>` host permission |
 | SEC-04 | Low | THEORETICAL | ORT supply-chain hash not independently verified |

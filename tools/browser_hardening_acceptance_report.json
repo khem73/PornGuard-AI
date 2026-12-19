@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-19 14:30:40",
+  "browser": "",
+  "extension_name": "PornGuard AI - Model-Free Dev",
+  "extension_id": "ibfcijdkibmomacokfeepdojjibkmkgk",
+  "checks": [
+    {
+      "name": "dashboard Long Sentence opens confirmation for protection off",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dashboard cancel keeps protection on with explanation",
+      "ok": true,
+      "detail": "Change refused: The confirmation sentence was not accepted. No change was saved."
+    },
+    {
+      "name": "dashboard wrong sentence is refused",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dashboard exact sentence authorizes protection off",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dashboard trusted exception addition asks Long Sentence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dashboard trusted cancellation preserves list",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "dashboard exact sentence authorizes trusted exception",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dashboard keyword >120 shows inline error and does not truncate or save",
+      "ok": true,
+      "detail": "Keyword must be 120 characters or fewer. Text was not truncated."
+    },
+    {
+      "name": "dashboard duplicate keyword shows inline error and preserves list",
+      "ok": true,
+      "detail": "This keyword already exists."
+    },
+    {
+      "name": "dashboard exactly 120-char keyword saves",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dashboard edit at 200-entry cap succeeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dashboard add at 200-entry cap refused with inline error",
+      "ok": true,
+      "detail": "Keyword list is limited to 200 entries. Delete an entry before adding another."
+    },
+    {
+      "name": "dashboard timer lock disables general controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dashboard timer lock refuses protected general write with explanation",
+      "ok": true,
+      "detail": "Change refused: Settings are locked for 10 more minute(s). This protected change was not saved."
+    },
+    {
+      "name": "dashboard timer lock refuses protected website write",
+      "ok": true,
+      "detail": "Change refused: Settings are locked for 10 more minute(s). This protected change was not saved."
+    },
+    {
+      "name": "dashboard discloses media memory cap, retention, purpose and clear location",
+      "ok": true,
+      "detail": "To re-blur flagged media immediately, PornGuard AI keeps a local mediaMemory record. It stores only flagged media URLs and their verdict metadata (for example model, sensitivity, score and timestamp), with a maximum of 5,000 entries kept for up to 30 days. It is stored in this browser profile only a"
+    },
+    {
+      "name": "popup Clear media memory deletes retained entries",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy Long Sentence opens confirmation for protection off",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy cancel keeps protection on",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy exact sentence authorizes protection off",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy timer lock disables protected controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy timer lock refuses protected write with explanation",
+      "ok": true,
+      "detail": "Settings are locked for 10 more minute(s). This protected change was not saved."
+    },
+    {
+      "name": "legacy block export serializes hostnames not [object Object]",
+      "ok": true,
+      "detail": "=exact-legacy.test\nsub-legacy.test\n!=disabled-legacy.test\n"
+    },
+    {
+      "name": "legacy allow export is separate and preserves scope",
+      "ok": true,
+      "detail": "=allow-legacy.test\n"
+    },
+    {
+      "name": "legacy import round-trip restores hostname and exact/subdomain scope",
+      "ok": true,
+      "detail": "[{'createdAt': 1797670876021, 'enabled': True, 'hostname': 'exact-legacy.test', 'id': 'a72a9f31-ba36-4aef-81ef-7541e5fb4085', 'includeSubdomains': False}, {'createdAt': 1797670876021, 'enabled': True, 'hostname': 'sub-legacy.test', 'id': '7c6adcd4-5e39-410c-9d2f-34b7a0a931bd', 'includeSubdomains': T"
+    }
+  ],
+  "passed": 25,
+  "failed": 0
+}

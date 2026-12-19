@@ -1,0 +1,3771 @@
+bun test v1.4.2 (744846f84)
+
+tools\activity_ai_status_test.mjs:
+activity: empty and normalize
+  ok   unit is scan attempts
+  ok   all counters start at zero
+  ok   definitions cover required counters
+  ok   negative and invalid values clamp
+  ok   since kept when positive
+  ok   null becomes empty
+  ok   no accuracy field is stored
+activity: scan attempts are counted separately
+  ok   three image attempts counted
+  ok   explicit and suggestive flagged
+  ok   safe is not flagged
+  ok   video frames counted separately
+  ok   video frames not added to images
+  ok   average latency uses valid verdicts
+  ok   successful scan rate is 100%
+  ok   latency max is kept
+activity: failures are never counted as scanned or clean
+  ok   three failed attempts counted
+  ok   failures add no scanned images
+  ok   failures add no scanned frames
+  ok   failures add no flagged items
+  ok   scan rate is 0% with only failures
+  ok   latency is not recorded for failures
+  ok   busy counted as queue failure and failed inference
+  ok   timeout counted separately
+  ok   model-free attempt counted separately from failures
+  ok   model-free attempt is not clean
+  ok   invalid verdict is a failure, not clean
+activity: media events and double-count avoidance
+  ok   notScanned accumulates per-element events
+  ok   captureUnavailable accumulates events
+  ok   unknown events are ignored
+  ok   event counts are bounded per event
+  ok   repeated attempts count as three attempts, not unique media
+  ok   successful scan rate has no data with zero attempts
+ai status: build type separate from runtime state
+  ok   disabled state
+  ok   disabled capabilities false
+  ok   all required capabilities present
+  ok   accuracy is not part of status
+  ok   missing engine is unavailable
+  ok   not-started engine is initializing
+  ok   loading engine is initializing
+  ok   image scanning unavailable while initializing
+  ok   website filtering available while initializing
+  ok   ready engine with working rules is ready
+  ok   ready capabilities all true
+  ok   rules failure gives partially available
+  ok   AI capabilities still available with rules failed
+  ok   website filtering unavailable with rules failed
+  ok   block mode with error is partially available
+  ok   engine unavailable state
+  ok   unavailable image capability
+  ok   model-free runtime is flagged
+  ok   model-free runtime is unavailable
+  ok   model-free keeps site/keyword/title capabilities
+  ok   model-free image/video capabilities are unavailable
+  ok   every capability has a label
+diagnostics: extended privacy-safe report
+  ok   sentinel absent: PRIVATE_DOMAIN_XYZ
+  ok   sentinel absent: PRIVATE_KEYWORD_XYZ
+  ok   sentinel absent: PRIVATE_MESSAGE_XYZ
+  ok   sentinel absent: PRIVATE_RULE_ERROR_XYZ
+  ok   sentinel absent: PRIVATE_URL_XYZ
+  ok   raw init error text absent
+  ok   activity counts exported
+  ok   activity unit is scan attempts
+  ok   accuracy explicitly NOT MEASURED
+  ok   average latency exported
+  ok   successful scan rate is 75% (not accuracy)
+  ok   capabilities exported as booleans
+  ok   shorts prefs exported as booleans
+  ok   engine runtime exported
+  ok   runtime average inference exported
+  ok   runtime error category only
+  ok   engine error gives unavailable runtime state
+  ok   disabled diagnostic state
+  ok   diagnostic without activity has zero counters
+
+73 passed, 0 failed
+backup: schema
+  ok   null backup rejected
+  ok   string rejected
+  ok   future schema rejected
+  ok   non-object settings rejected
+backup: approved keys only
+  ok   valid backup accepted
+  ok   unknown field rejected
+backup: domain validation
+  ok   public suffix in allowlist rejected
+  ok   invalid domain rejected
+  ok   duplicates removed
+backup: 200 cap
+  ok   over 200 customBlock rejected
+  ok   over 200 allowList rejected
+  ok   exactly 200 accepted
+backup: non-domain fields
+  ok   boolean type checked
+  ok   string type checked
+  ok   object merged
+bulk import: parsing
+  ok   total lines counted
+  ok   valid new entries
+  ok   already present
+  ok   duplicates counted
+  ok   invalid counted
+  ok   public suffix counted
+bulk import: allowlist cross-contamination
+  ok   single valid entry
+
+22 passed, 0 failed
+diagnostics: privacy
+  ok   sentinel absent from JSON: PRIVATE_TEST_DOMAIN_123
+  ok   sentinel absent from JSON: PRIVATE_TEST_URL_456
+  ok   sentinel absent from JSON: PRIVATE_TEST_TOKEN_789
+  ok   sentinel absent from JSON: PRIVATE_TEST_TEXT_012
+  ok   no raw list contents
+  ok   has customBlockedCount
+  ok   has allowlistedCount
+  ok   no settings object
+  ok   no urls field
+  ok   no domains field
+diagnostics: engine failure states
+  ok   ai unavailable path produces error category
+  ok   protection disabled reflected
+  ok   null engine handled
+  ok   no custom lists counts zero
+
+14 passed, 0 failed
+domains: normalization
+  ok   lower case and trailing dot are removed
+  ok   scheme, user info, port and path are removed
+  ok   a wildcard prefix is removed
+  ok   a leading dot is removed
+  ok   plain domain is unchanged
+  ok   empty input is invalid
+  ok   null input is invalid
+  ok   no dot is invalid
+  ok   underscore is invalid
+  ok   space is invalid
+  ok   too long is invalid
+  ok   www alone is not stripped into a one-label name
+  ok   www.co.uk is not collapsed to the public suffix
+  ok   co.uk is a public suffix and is rejected
+  ok   www.com.au is not collapsed to the public suffix
+  ok   com.au is rejected
+  ok   co.jp is rejected
+  ok   www.co.jp is not collapsed to the public suffix
+  ok   www.example.co.uk keeps the registrable name
+  ok   www.example.com.au keeps the registrable name
+  ok   www.example.co.jp keeps the registrable name
+  ok   org.uk is rejected
+  ok   www.org.uk is not collapsed
+  ok   blogspot.com is rejected as a private public suffix
+  ok   www.blogspot.com is not collapsed
+  ok   leading hyphen is invalid
+  ok   trailing hyphen is invalid
+  ok   empty label is invalid
+  ok   a 63 character label is accepted
+  ok   a 64 character label is rejected
+  ok   settings cleanDomain uses the same public-suffix rule
+  ok   settings cleanDomain keeps normal www stripping
+  ok   settings cleanDomain rejects bad labels
+  ok   hostAllowed does not allow a public suffix from www.co.uk
+  ok   hostAllowed allows the exact www.co.uk host
+domains: complete Public Suffix List
+  ok   ck is rejected as a public suffix
+  ok   foo.ck is rejected as a wildcard public suffix
+  ok   isPublicSuffix recognizes foo.ck
+  ok   www.ck is a registrable domain, not a suffix
+  ok   exception www.ck keeps www.ck registrable
+  ok   bar.foo.ck keeps its registrable name
+  ok   www.foo.ck is not collapsed to foo.ck
+  ok   github.io is rejected as a private suffix
+  ok   foo.github.io keeps its name
+  ok   www.foo.github.io keeps its name
+  ok   blogspot.com is rejected
+  ok   example.blogspot.com keeps its name
+  ok   IDN münchen.de is converted to punycode
+  ok   IDN www.公司.cn is not collapsed
+  ok   www.co.uk is not collapsed
+  ok   example.co.uk strips www
+  ok   allowlist www.ck does not allow bad.ck
+  ok   allowlist www.ck allows its own host
+  ok   allowlist example.com allows www.example.com
+  ok   allowlist example.com does not allow example.com.evil.test
+domains: lists and matching
+  ok   duplicates after normalization are removed
+  ok   clean list keeps order
+  ok   exact host matches
+  ok   subdomain matches
+  ok   look-alike does not match
+  ok   suffix in path does not match
+  ok   invalid host never matches
+  ok   host list matches a subdomain
+  ok   host list does not match a look-alike
+  ok   merge keeps first source order and removes duplicates
+domains: state of one host is allowed, blocked or unknown
+  ok   allow list wins
+  ok   custom block is blocked
+  ok   adult list subdomain is blocked
+  ok   URL keyword is blocked
+  ok   unlisted clean host is unknown, not safe
+  ok   invalid host is unknown
+  ok   allow suffix look-alike is not allowed
+  ok   no result ever carries a safe state
+  ok   allow list beats adult list
+  ok   www.co.uk allow entry does not allow unrelated co.uk sites
+  ok   www.co.uk allow entry allows its own host and subdomains
+  ok   bare co.uk allow entry is dropped
+  ok   www.com.au allow entry does not allow unrelated com.au sites
+  ok   www.co.jp allow entry does not allow unrelated co.jp sites
+domains: classifyHost honors per-entry scope and enabled state
+  ok   exact allow entry allows the host
+  ok   exact allow entry does not allow a subdomain
+  ok   subdomain block entry blocks the host
+  ok   subdomain block entry blocks a subdomain
+  ok   exact block entry blocks the host
+  ok   exact block entry does not block a subdomain
+  ok   disabled allow entry does not allow
+  ok   disabled block entry does not block
+  ok   object allow entry beats object block entry
+domains: remote update validation
+  ok   not a list is rejected
+  ok   null is rejected
+  ok   too few domains are rejected
+  ok   mostly invalid lines are rejected
+  ok   a small clean update is accepted
+  ok   object with domains is accepted
+  ok   a cap is applied
+  ok   sudden shrink below half is rejected
+  ok   half of the previous list is accepted
+  ok   small previous list does not trigger shrink rule
+  ok   accepted update is normalized and de-duplicated
+  ok   failed update returns no replacement domains
+keywords: normalization
+  ok   upper case is folded
+  ok   full-width text is folded with NFKC
+  ok   accents are removed
+  ok   zero-width letters do not hide a word
+  ok   digit for letter is folded inside a mixed token
+  ok   underscore and hyphen separate words
+  ok   pure numbers are not changed
+  ok   non-string input becomes empty text
+  ok   tokenize gives words
+  ok   URL keywords stay the short browser list
+  ok   text keywords include extra multilingual terms
+keywords: matching and harmless false-positive cases
+  ok   plain word matches
+  ok   accents and case match
+  ok   zero-width variant matches
+  ok   digit variant matches
+  ok   separator variant matches
+  ok   underscore variant matches
+  ok   Russian variant matches
+  ok   Japanese variant matches
+  ok   Chinese variant matches
+  ok   Korean variant matches
+  ok   German variant matches
+  ok   Spanish variant matches
+  ok   Essex is clear
+  ok   Sussex is clear
+  ok   pornfree is clear
+  ok   pornography is clear
+  ok   sextant is clear
+  ok   nudel is clear
+  ok   classroom is clear
+  ok   empty text is unknown, not clear
+  ok   whitespace text is unknown
+  ok   null text is unknown
+  ok   number input is unknown
+  ok   no result ever says safe
+  ok   custom phrase matches
+  ok   phrase needs its words
+  ok   empty word list is no-match for valid text
+keywords: URL signal
+  ok   path keyword matches
+  ok   percent-encoded UTF-8 matches
+  ok   query keyword matches
+  ok   clean URL is no-match
+  ok   pornography path is clear
+  ok   a hostname word is left to the domain lists
+  ok   an invalid URL is unknown
+  ok   a non-http plan is unknown
+  ok   null URL is unknown
+keywords: browser regex words
+  ok   ASCII single tokens are normalized and de-duplicated
+  ok   empty input gives no words
+
+149 passed, 0 failed
+rules: safe search
+  ok   one rule per search engine
+  ok   google gets safe=active
+  ok   only main_frame is redirected
+  ok   only a search page is touched
+rules: whitelist
+  ok   allow rule exists
+  ok   allow has top priority
+  ok   allow beats the block rule
+  ok   allow rules keep only registrable public-suffix entries
+  ok   allow rules never contain a bare public suffix
+  ok   allow rules drop invalid labels
+rules: block list
+  ok   one page rule for three domains
+  ok   page goes to the block screen
+  ok   subresources are blocked
+  ok   block rules use the adult priority
+  ok   regex stays small
+rules: priority order
+  ok   own list wins over a category
+  ok   a category wins over the adult list
+  ok   a category uses requestDomains, not a regex
+  ok   a category still sends the page to the block screen
+  ok   the adult list keeps the site name in the link
+rules: plain fallback
+  ok   plain mode blocks the page
+  ok   plain mode has no block screen
+  ok   plain mode keeps the adult priority
+  ok   plain mode drops the custom link too
+  ok   plain mode still hides the site
+rules: custom redirect
+  ok   a full link is accepted
+  ok   the page rule uses the link
+  ok   a broken link falls back to the block screen
+rules: regex
+  ok   plain host matches
+  ok   subdomain matches
+  ok   port matches
+  ok   look-alike host is safe
+  ok   other host is safe
+  ok   clean list drops junk
+  ok   clean list drops public suffixes and bad labels
+rules: adult words
+  ok   one word rule only
+  ok   the word rule sends a page away
+  ok   a porn subreddit matches
+  ok   a nude link matches
+  ok   an nsfw page matches
+  ok   essex is safe
+  ok   pornfree is safe
+  ok   the wikipedia article is safe
+  ok   an empty word list adds no rule
+  ok   plain mode never redirects
+  ok   the whitelist beats a word
+rules: sites that hide behind a friendly name
+  ok   the site gets a page rule
+  ok   superchatlive is blocked
+  ok   its www host is blocked
+  ok   a look-alike stays open
+rules: remote block list
+  ok   a plain domain is kept and made lower case
+  ok   the scheme, www and the path are dropped
+  ok   a leading dot is dropped
+  ok   a line with a space is dropped
+  ok   a line with no dot is dropped
+  ok   a host with an underscore is dropped
+  ok   a duplicate is kept once
+  ok   a very long line is dropped
+  ok   an empty answer is possible
+  ok   the cap works
+  ok   a string instead of a list is ignored
+rules: size
+  ok   rule ids are unique
+  ok   every regex fits the browser memory limit
+  ok   under the Chrome limit of 5000
+  ok   3000 domains are covered
+rules: large domain list stays under the rule limit
+  ok   20000 domains use fewer than 200 rules
+  ok   the whole set stays under 5000
+  ok   the short named part keeps the site name
+  ok   the long rest uses requestDomains
+  ok   requestDomains stays at the browser cap of 1000
+  ok   all 20000 domains are covered
+rules: keyword normalization
+  ok   upper case and duplicates are folded
+  ok   an accented Latin word folds to ASCII
+  ok   the word still needs a boundary
+  ok   empty input gives an empty pattern
+  ok   non-ASCII-only input adds no browser regex
+rules: the browser memory limit (Edge 159)
+  ok   the curated list is split into groups
+  ok   no group holds more than 5 domains
+  ok   every curated domain is in some rule
+  ok   the whole set stays under 100 rules
+  ok   the first domain still matches
+rules: categories
+  ok   only chosen categories
+  ok   nothing chosen gives nothing
+
+83 passed, 0 failed
+custom keyword validation
+  ok   empty rejected
+  ok   whitespace rejected
+  ok   valid accepted
+  ok   too long rejected
+exact phrase matching
+  ok   exact phrase matches
+  ok   exact phrase case-insensitive
+  ok   reordered words do not match
+  ok   substring inside word does not match
+any word matching
+  ok   any word matches red
+  ok   any word matches blue
+  ok   unrelated word does not match
+  ok   token boundary: redx does not match
+punctuation and normalization
+  ok   punctuation normalized
+  ok   disabled entry does not match
+scope filtering
+  ok   scope filters out non-matching scope
+  ok   scope includes matching
+dynamic text handled by normalize
+  ok   accent fold
+
+17 passed, 0 failed
+backup: custom keywords v2
+  ok   v2 backup accepted
+  ok   enabled state preserved
+  ok   disabled state preserved
+  ok   matchMode preserved
+  ok   scopes preserved
+backup: v1 backup migrates (no customKeywords)
+  ok   v1 backup accepted
+  ok   v1 gets default customKeywords
+backup: malformed custom keyword rejected
+  ok   empty text rejected
+  ok   empty scopes rejected
+  ok   non-array rejected
+backup: enabled/disabled preserved round-trip
+  ok   round-trip count
+
+11 passed, 0 failed
+keywords: URL signal case and encoding
+  ok   uppercase URL keyword matches
+  ok   lowercase URL keyword matches
+  ok   percent-encoded keyword matches after valid decode
+  ok   invalid percent encoding does not throw and does not match
+  ok   trailing dot host still matches a keyword
+  ok   harmless word pornography does not match
+  ok   harmless word pornfree does not match
+  ok   valid UTF-8 percent decoding matches multilingual keyword
+keywords: JavaScript decoding versus browser DNR
+  ok   DNR regex blocks a plain porn path
+  ok   DNR regex is case-insensitive
+  ok   DNR regex does not decode percent encoding
+  ok   DNR regex keeps pornfree open
+  ok   JS text matching and DNR matching are intentionally different for encoded URLs
+keywords: text matching
+  ok   empty text is unknown
+  ok   invalid URL is unknown
+  ok   unsupported protocol is unknown
+  ok   asciiKeywords removes non-ASCII terms
+
+17 passed, 0 failed
+content.js: a picture the AI clears
+  ok   the picture keeps no mark
+  ok   nothing is counted as blocked
+  ok   the scan is counted
+  ok   one request was sent
+  ok   a clean picture is not asked again
+content.js: a picture the AI flags
+  ok   the explicit class is added
+  ok   the mark is written
+  ok   one item is counted as blocked
+  ok   the chip tells the user
+  ok   the chip text counts the item
+content.js: an error is not a safe answer
+  ok   an error adds no explicit class
+  ok   an error adds no suggestive class
+  ok   an error writes no verdict mark
+  ok   an error is not counted as blocked
+  ok   the item is asked again on the next sweep
+content.js: retry budget is one try plus two retries
+  ok   first try happened
+  ok   second try happened
+  ok   third try happened
+  ok   no fourth try
+  ok   no verdict was invented
+  ok   nothing was counted as blocked
+content.js: a busy queue is a failure, not a clean picture
+  ok   busy leaves the picture unmarked
+  ok   busy is not counted as blocked
+  ok   busy gives the scan back
+content.js: a thrown request is a failure
+  ok   a throw adds no mark
+  ok   a throw is retried
+  ok   a throw is not counted as blocked
+content.js: three failures tell the user protection is weak
+  ok   a chip shows
+  ok   the chip says the AI did not start
+  ok   no picture is marked
+content.js: unknown shapes of answer are failures
+  ok   a null answer is not safe
+  ok   answer 1 (undefined) counts as a failure
+  ok   answer 2 ({}) counts as a failure
+  ok   answer 3 ({"verdict":""}) counts as a failure
+  ok   answer 4 ({"error":"ai-failed","reason":"bad tensor"}) counts as a failure
+  ok   answer 5 ({"labels":[]}) counts as a failure
+content.js: settings off clears marks and stops work
+  ok   no request when protection is off
+  ok   no mark when protection is off
+content.js: a video poster is checked once
+  ok   the poster is asked once
+  ok   the poster is not asked twice
+content.js: a video with a poster does not stop the sweep
+  ok   the video poster is scanned
+  ok   the picture after the video is scanned
+  ok   both items are scanned
+  ok   the picture is counted
+content.js: a flagged video poster stops the frame samples
+  ok   the video is marked from its poster
+content.js: a known-bad media URL is blocked with no scan
+  ok   memory marks the video
+  ok   no picture was sent for a known video
+content.js: model-free build never pretends a picture is safe
+  ok   no picture is marked
+  ok   nothing is counted as blocked
+  ok   nothing is counted as scanned
+  ok   the chip says site and keyword blocking work
+  ok   the chip says image and video checks are unavailable
+  ok   model-free stops scanning after the unavailable answer
+  ok   unscanned pictures are reported once per element as not scanned
+  ok   activity events contain no URL or image data
+content.js: a known model-free mode sends no scan requests
+  ok   no picture request is sent
+  ok   two unscanned pictures are reported as not scanned
+  ok   no picture is marked
+  ok   the chip tells the user image and video checks are unavailable
+content.js: the same image URL is checked once
+  ok   one request for two elements
+  ok   both elements are blocked
+  ok   two items are counted as blocked
+content.js: disable clears marks, stops the timer, enable checks again
+  ok   blocked while enabled
+  ok   marks clear when disabled
+  ok   the disabled timer does not scan
+  ok   enable checks again
+  ok   enable blocks the picture again
+content.js: video frame unavailable stops sampling and shows the warning
+  ok   video sampling timer starts
+  ok   one video frame was sent
+  ok   video timer is removed after unavailable
+  ok   video page shows the AI unavailable warning
+  ok   video is not marked after unavailable
+  ok   no more video frames are sent after unavailable
+content.js: video timer cleanup at maximum samples and video end
+  ok   maximum sample count sends 20 frames
+  ok   video timer is removed at maximum samples
+  ok   an ended video sends no frame
+  ok   an ended video removes its timer
+content.js: disabling protection stops video timers and ignores in-flight results
+  ok   video timer is active before disable
+  ok   disable removes all timers
+  ok   disabled video sends no frame
+content.js: in-flight image result after disable adds no mark
+  ok   image request is in flight
+  ok   late image result adds no mark
+  ok   late image result adds no blocked count
+  ok   late image result leaves chip hidden
+content.js: in-flight video result after disable adds no mark
+  ok   video frame request is in flight
+  ok   late video result adds no mark
+  ok   late video result adds no blocked count
+  ok   late video result sends no memory write
+content.js: model-free disable and enable restores the warning
+  ok   model-free warning is visible on load
+  ok   model-free warning hides when disabled
+  ok   model-free warning returns after enable
+  ok   model-free enable sends no scan request
+content.js: allowlist add and remove transitions
+  ok   warning shows before allowlist
+  ok   normalized allowlist hides warning
+  ok   removing allowlist restores warning
+  ok   www.co.uk allowlist does not hide warning on bad.co.uk
+  ok   www.co.uk allowlist hides warning on www.co.uk
+content.js: aiMode none to model and back
+  ok   none mode sends no scan
+  ok   model mode starts scanning
+  ok   model mode hides the warning
+  ok   returning to none shows the warning
+  ok   returning to none stops new scans
+content.js: only explicit safe follows the clean path
+  ok   unknown is not marked explicit
+  ok   unknown is not marked suggestive
+  ok   unknown is retried
+  ok   unknown is not counted as scanned
+  ok   missing verdict is not marked explicit
+  ok   missing verdict is not marked suggestive
+  ok   missing verdict is retried
+  ok   missing verdict is not counted as scanned
+  ok   empty verdict is not marked explicit
+  ok   empty verdict is not marked suggestive
+  ok   empty verdict is retried
+  ok   empty verdict is not counted as scanned
+  ok   malformed result is not marked explicit
+  ok   malformed result is not marked suggestive
+  ok   malformed result is retried
+  ok   malformed result is not counted as scanned
+  ok   explicit is marked explicit
+  ok   explicit is not marked suggestive
+  ok   explicit is not retried
+  ok   explicit is counted as scanned
+  ok   explicit is blocked
+  ok   suggestive is not marked explicit
+  ok   suggestive is marked suggestive
+  ok   suggestive is not retried
+  ok   suggestive is counted as scanned
+  ok   suggestive is marked
+  ok   safe is not marked explicit
+  ok   safe is not marked suggestive
+  ok   safe is not retried
+  ok   safe is counted as scanned
+  ok   safe is not blocked
+  ok   unknown verdict is not cached as clean
+  ok   unknown verdict is asked again
+  ok   second safe answer clears retry
+
+136 passed, 0 failed
+diagnostics: model-backed build
+  ok   buildType is model-backed
+  ok   aiAvailable stays separate
+diagnostics: model-free build
+  ok   buildType is model-free
+  ok   aiAvailable stays separate
+
+4 passed, 0 failed
+shorts: platform definitions
+  ok   three independent platforms
+  ok   youtube host listed
+  ok   instagram host listed
+  ok   facebook host listed
+  ok   each platform has its own verification text
+  ok   verification is not marked full
+  ok   defaults are separate booleans
+shorts: master and platform semantics
+  ok   master on keeps active platform on
+  ok   master on keeps disabled platform off
+  ok   master off disables an enabled platform
+  ok   master off keeps saved preferences
+  ok   master back on restores previous preference
+  ok   master does not change stored preferences
+shorts: normalization and migration
+  ok   missing object uses defaults
+  ok   partial object fills missing defaults
+  ok   non-boolean values fall back to defaults
+  ok   unknown platform key is dropped
+  ok   legacy settings without shortsPlatforms get defaults
+shorts: backup validation
+  ok   backup accepts per-platform choices
+  ok   non-object shortsPlatforms rejected
+  ok   non-boolean platform choice rejected
+  ok   unknown platform rejected
+  ok   missing platform defaults to true
+  ok   backup without shortsPlatforms gets defaults
+
+24 passed, 0 failed
+activity: empty and normalize
+  ok   unit is scan attempts
+  ok   all counters start at zero
+  ok   definitions cover required counters
+  ok   negative and invalid values clamp
+  ok   since kept when positive
+  ok   null becomes empty
+  ok   no accuracy field is stored
+activity: scan attempts are counted separately
+  ok   three image attempts counted
+  ok   explicit and suggestive flagged
+  ok   safe is not flagged
+  ok   video frames counted separately
+  ok   video frames not added to images
+  ok   average latency uses valid verdicts
+  ok   successful scan rate is 100%
+  ok   latency max is kept
+activity: failures are never counted as scanned or clean
+  ok   three failed attempts counted
+  ok   failures add no scanned images
+  ok   failures add no scanned frames
+  ok   failures add no flagged items
+  ok   scan rate is 0% with only failures
+  ok   latency is not recorded for failures
+  ok   busy counted as queue failure and failed inference
+  ok   timeout counted separately
+  ok   model-free attempt counted separately from failures
+  ok   model-free attempt is not clean
+  ok   invalid verdict is a failure, not clean
+activity: media events and double-count avoidance
+  ok   notScanned accumulates per-element events
+  ok   captureUnavailable accumulates events
+  ok   unknown events are ignored
+  ok   event counts are bounded per event
+  ok   repeated attempts count as three attempts, not unique media
+  ok   successful scan rate has no data with zero attempts
+ai status: build type separate from runtime state
+  ok   disabled state
+  ok   disabled capabilities false
+  ok   all required capabilities present
+  ok   accuracy is not part of status
+  ok   missing engine is unavailable
+  ok   not-started engine is initializing
+  ok   loading engine is initializing
+  ok   image scanning unavailable while initializing
+  ok   website filtering available while initializing
+  ok   ready engine with working rules is ready
+  ok   ready capabilities all true
+  ok   rules failure gives partially available
+  ok   AI capabilities still available with rules failed
+  ok   website filtering unavailable with rules failed
+  ok   block mode with error is partially available
+  ok   engine unavailable state
+  ok   unavailable image capability
+  ok   model-free runtime is flagged
+  ok   model-free runtime is unavailable
+  ok   model-free keeps site/keyword/title capabilities
+  ok   model-free image/video capabilities are unavailable
+  ok   every capability has a label
+diagnostics: extended privacy-safe report
+  ok   sentinel absent: PRIVATE_DOMAIN_XYZ
+  ok   sentinel absent: PRIVATE_KEYWORD_XYZ
+  ok   sentinel absent: PRIVATE_MESSAGE_XYZ
+  ok   sentinel absent: PRIVATE_RULE_ERROR_XYZ
+  ok   sentinel absent: PRIVATE_URL_XYZ
+  ok   raw init error text absent
+  ok   activity counts exported
+  ok   activity unit is scan attempts
+  ok   accuracy explicitly NOT MEASURED
+  ok   average latency exported
+  ok   successful scan rate is 75% (not accuracy)
+  ok   capabilities exported as booleans
+  ok   shorts prefs exported as booleans
+  ok   engine runtime exported
+  ok   runtime average inference exported
+  ok   runtime error category only
+  ok   engine error gives unavailable runtime state
+  ok   disabled diagnostic state
+  ok   diagnostic without activity has zero counters
+
+73 passed, 0 failed
+  ok   engine status is model-free
+  ok   engine status says provider none
+  ok   engine status is not ready
+  ok   engine status names model-not-bundled
+  ok   engine status does not create an offscreen page
+  ok   warmUp returns ai-unavailable
+  ok   warmUp does not create an offscreen page
+  ok   classify returns an error, not a verdict
+  ok   classify has no safe verdict
+  ok   classify says the mode is model-free
+  ok   classify does not download the picture
+  ok   classify does not call the offscreen page
+  ok   classifyData also returns unavailable
+  ok   classifyData does not call the offscreen page
+  ok   rules still load without a model
+  ok   no rule error is recorded
+  ok   domain list is counted
+  ok   the URL keyword rule is applied
+  ok   the keyword rule blocks a porn path
+  ok   the keyword rule keeps pornfree open
+  ok   an adult domain rule is applied
+  ok   the adult rule matches a curated domain
+  ok   safe search rules are still applied
+  ok   the big ruleset is still enabled
+  ok   model-free errors are not remembered as verdicts
+  ok   the worker marks the extension mode as model-free
+model-free background: remote domain updates disabled
+  ok   refreshBlocklist makes no fetch
+  ok   refreshBlocklist does not fetch
+  ok   refreshBlocklist reports disabled
+  ok   stale remote list is cleared
+  ok   stale successful status is replaced
+  ok   stored URL does not activate remote domains
+  ok   a stored remote URL is ignored
+
+33 passed, 0 failed
+policy: thresholds
+  ok   three sensitivity levels
+  ok   high is not less sensitive than medium
+  ok   medium is not less sensitive than low
+  ok   an unknown level falls back to medium
+  ok   a prototype name falls back to medium
+policy: thresholds at the boundary
+  ok   low explicit at the threshold
+  ok   low explicit just below is safe
+  ok   low suggestive at the threshold
+  ok   low suggestive just below is safe
+  ok   medium explicit at the threshold
+  ok   medium explicit just below is safe
+  ok   medium suggestive at the threshold
+  ok   medium suggestive just below is safe
+  ok   high explicit at the threshold
+  ok   high explicit just below is safe
+  ok   high suggestive at the threshold
+  ok   high suggestive just below is safe
+  ok   zero is a valid safe score
+  ok   one is a valid explicit score
+policy: verdict from scores
+  ok   a high explicit score is explicit
+  ok   the explicit score is the value
+  ok   a high suggestive score is suggestive
+  ok   the suggestive score is the value
+  ok   low scores are safe
+  ok   a safe score keeps the bigger value
+  ok   explicit beats suggestive
+  ok   the threshold itself is enough
+  ok   just below the threshold is not enough
+  ok   low needs more than medium
+  ok   high needs less than medium
+  ok   the score is rounded to 4 places
+policy: score validation
+  ok   zero is a valid score
+  ok   one is a valid score
+  ok   a middle value is a valid score
+  ok   NaN is not a valid score
+  ok   explicit NaN is rejected
+  ok   suggestive NaN is rejected
+  ok   Infinity is not a valid score
+  ok   explicit Infinity is rejected
+  ok   suggestive Infinity is rejected
+  ok   -Infinity is not a valid score
+  ok   explicit -Infinity is rejected
+  ok   suggestive -Infinity is rejected
+  ok   a negative number is not a valid score
+  ok   explicit a negative number is rejected
+  ok   suggestive a negative number is rejected
+  ok   a value above one is not a valid score
+  ok   explicit a value above one is rejected
+  ok   suggestive a value above one is rejected
+  ok   a string is not a valid score
+  ok   explicit a string is rejected
+  ok   suggestive a string is rejected
+  ok   null is not a valid score
+  ok   explicit null is rejected
+  ok   suggestive null is rejected
+  ok   undefined is not a valid score
+  ok   explicit undefined is rejected
+  ok   suggestive undefined is rejected
+  ok   a boolean is not a valid score
+  ok   explicit a boolean is rejected
+  ok   suggestive a boolean is rejected
+  ok   an object is not a valid score
+  ok   explicit an object is rejected
+  ok   suggestive an object is rejected
+  ok   an array is not a valid score
+  ok   explicit an array is rejected
+  ok   suggestive an array is rejected
+  ok   a missing explicit score is rejected
+  ok   a missing suggestive score is rejected
+  ok   invalid scores never give safe
+policy: score labels
+  ok   an exposed label is explicit
+  ok   an ignored label never scores
+  ok   reasons name the class
+  ok   covered breast scores 0.85 of the value
+  ok   that is suggestive at medium
+  ok   belly scores 0.9 of the value
+  ok   two covered labels score 1.2 of the smaller
+  ok   no relevant label is safe
+  ok   the answer carries the sensitivity
+  ok   the reason list stops at four
+  ok   an empty label list is valid and safe
+  ok   a zero score is valid and safe
+  ok   a score of one is explicit
+policy: malformed labels
+  ok   null labels are rejected
+  ok   undefined labels are rejected
+  ok   an object are rejected
+  ok   a string are rejected
+  ok   a number are rejected
+  ok   a null item is rejected
+  ok   a string item is rejected
+  ok   an array item is rejected
+  ok   an item without class is rejected
+  ok   an item with numeric class is rejected
+  ok   an item with empty class is rejected
+  ok   a label with score missing is rejected
+  ok   a label with score NaN is rejected
+  ok   a label with score Infinity is rejected
+  ok   a label with score negative is rejected
+  ok   a label with score above one is rejected
+  ok   a label with score a string is rejected
+  ok   a label with score null is rejected
+  ok   an ignored label with a bad score is rejected
+  ok   one bad label rejects the whole answer
+policy: remembered records
+  ok   a valid record gives its verdict
+  ok   a valid record keeps its scores
+  ok   a valid record gives no reasons
+  ok   a valid soft record is suggestive
+  ok   a record score of one is valid
+  ok   a stored explicit verdict below the low threshold is rejected for rescan
+  ok   null record is rejected
+  ok   undefined record is rejected
+  ok   an array record is rejected
+  ok   a string record is rejected
+  ok   a number record is rejected
+  ok   an empty object record is rejected
+  ok   a missing explicit score record is rejected
+  ok   a missing suggestive score record is rejected
+  ok   a NaN explicit score record is rejected
+  ok   a NaN suggestive score record is rejected
+  ok   an Infinity score record is rejected
+  ok   a negative score record is rejected
+  ok   a score above one record is rejected
+  ok   a string score record is rejected
+  ok   a null score record is rejected
+  ok   a missing verdict record is rejected
+  ok   a safe stored verdict record is rejected
+  ok   an unknown stored verdict record is rejected
+
+127 passed, 0 failed
+  ok   1 safe result validates
+  ok   1 safe verdict
+  ok   2 explicit validates
+  ok   2 explicit verdict
+  ok   3 suggestive validates
+  ok   3 suggestive verdict
+  ok   4 malformed is not safe
+  ok   4 malformed rejected
+  ok   5 invalid score rejected
+  ok   6 malformed rejected
+  ok   7 inference failure throws
+  ok   8 unavailable has error
+  ok   8 unavailable no verdict
+  ok   9 disposed throws
+  ok   9 state disposed
+  ok   10 newer applied
+  ok   10 older ignored
+  ok   10 current explicit
+  ok   11 queue saturation returns busy
+  ok   12 init fails
+  ok   12 reinit ready
+  ok   13 same session
+  ok   13 init count 1
+  ok   14 repeated dispose safe
+  ok   15 remembered valid
+  ok   15 bad remembered rejected
+  ok   timeout detected
+  ok   delayed resolves safe
+  ok   wrongVerdict rejected
+  ok   nanScore rejected
+  ok   100 deterministic safe calls
+  ok   classify count >= 100
+  ok   20 concurrent calls resolve
+
+33 passed, 0 failed
+  ok   golden explicit breast
+  ok   golden suggestive covered
+  ok   golden safe face
+  ok   golden empty safe
+  ok   golden nan rejected
+  ok   golden verdictFromScores explicit
+6 passed, 0 failed
+  ok   valid evidence
+  ok   error evidence
+  ok   invalid score rejected
+  ok   empty provider rejected
+  ok   unknown status rejected
+  ok   statuses set size
+6 passed, 0 failed
+  ok   valid detection evidence
+  ok   valid classification evidence
+  ok   valid multilabel evidence
+numeric and structural defects
+  ok   NaN score rejected
+  ok   Infinity score rejected
+  ok   negative score rejected
+  ok   score above one rejected
+  ok   suggestive NaN rejected
+  ok   score above one on summary rejected
+  ok   missing regions array rejected
+  ok   missing classes array rejected
+  ok   invalid bbox length rejected
+  ok   negative bbox rejected
+  ok   NaN bbox rejected
+  ok   bbox outside dims rejected
+  ok   invalid dimensions rejected
+  ok   negative dimensions rejected
+  ok   fractional dimensions rejected
+  ok   unknown category rejected
+  ok   unknown provider identity rejected
+  ok   provider not in known list rejected
+  ok   unsupported schema rejected
+  ok   missing schema rejected
+  ok   unknown status rejected
+  ok   unknown type rejected
+  ok   missing type rejected
+  ok   missing category rejected
+  ok   error without message rejected
+  ok   unknown with category rejected
+  ok   unsupported with safe category rejected
+  ok   model mismatch rejected
+  ok   unsupported model version rejected
+  ok   too many regions rejected
+  ok   too many classes rejected
+  ok   oversized evidence object rejected
+  ok   circular evidence rejected
+status set and fail-closed policy
+  ok   statuses set
+  ok   types set
+  ok   categories set
+  ok   unknown evidence error
+  ok   unsupported evidence error
+  ok   error evidence error
+  ok   invalid evidence error
+  ok   valid safe evidence passes
+
+44 passed, 0 failed
+golden parity: thresholds and classes
+  ok   parity below thresholds (medium)
+  ok   parity at explicit threshold medium (medium)
+  ok   parity above explicit threshold (medium)
+  ok   parity at explicit threshold low (low)
+  ok   parity at explicit threshold high (high)
+  ok   parity at suggestive threshold medium (medium)
+  ok   parity covered breast suggestive (medium)
+  ok   parity covered pair min rule (medium)
+  ok   parity belly suggestive (medium)
+  ok   parity all explicit classes (medium)
+  ok   parity non-relevant known labels stay safe (medium)
+  ok   parity multiple detections same class max (medium)
+  ok   parity empty detections (medium)
+golden parity: malformed and unsupported
+  ok   invalid NaN old error
+  ok   invalid NaN never safe
+  ok   invalid Infinity old error
+  ok   invalid Infinity never safe
+  ok   invalid negative old error
+  ok   invalid negative never safe
+  ok   invalid above one old error
+  ok   invalid above one never safe
+  ok   invalid string old error
+  ok   invalid string never safe
+  ok   invalid missing old error
+  ok   invalid missing never safe
+  ok   malformed detections rejected
+  ok   malformed item rejected
+  ok   unknown label is unsupported, not safe
+  ok   unknown label verdict is error
+  ok   invalid bbox rejected by evidence schema
+  ok   bbox outside dims rejected
+golden parity: detector postprocess -> evidence -> policy
+  ok   parity synthetic detector tensor (medium)
+  ok   synthetic tensor verdict explicit
+  ok   regions preserved
+  ok   input dims preserved
+  ok   provider identity preserved
+  ok   fresh result with matching evidence validates
+golden parity: evidence category mismatch rejected
+  ok   tampered category cannot be safe
+  ok   tampered fresh result rejected
+
+39 passed, 0 failed
+  ok   A init succeeds
+  ok   A repeated init returns the same session
+  ok   A initialization failure is reported
+  ok   A missing provider is detected
+  ok   A supported model version passes
+  ok   A unsupported model version is rejected
+  ok   B valid safe result
+  ok   B valid explicit result
+  ok   B valid suggestive result
+  ok   B unknown result never safe
+  ok   B failed inference never safe
+  ok   B malformed output rejected
+  ok   B invalid numeric score rejected
+  ok   B wrong tensor dimensions rejected
+  ok   B unsupported classes never safe
+  ok   B missing evidence rejected
+  ok   C dispose marks provider not ready
+  ok   C disposed provider cannot answer safe
+  ok   C reinitialize works
+  ok   C dispose during pending inference rejects stale result
+  ok   C timeout is reported as error
+  ok   C delayed inference resolves valid
+  ok   C worker failure is not safe
+  ok   C worker recovery returns a valid verdict
+  ok   C queue saturation returns busy
+  ok   C queue drains back to zero
+  ok   C stale result rejected
+  ok   C duplicate request gives both correlated answers
+  ok   C shared queue is reused by the framework
+  ok   D valid evidence reaches shared validation
+  ok   D unknown evidence never becomes SAFE
+  ok   D errors never become SAFE
+  ok   D unsupported evidence never becomes SAFE
+  ok   D remembered verdict is validated
+  ok   D malformed remembered verdict is rejected
+  ok   D cached result cannot bypass evidence validation
+  ok   D inconsistent category rejected
+
+Conformance suite: 37 passed, 0 failed, 24 classify calls
+  ok   conformance suite has no failures
+
+200-request deterministic workload
+  ok   at least 200 requests were run
+  ok   valid requests passed the evidence boundary
+  ok   invalid requests never became safe
+  ok   no invalid request leaked as safe
+  ok   verdict counts include explicit and suggestive
+  requests=200 valid=76 rejectedOrNotSafe=124 verdicts={"safe":20,"explicit":20,"suggestive":20}
+
+43 passed, 0 failed
+A. NudeNet detector adapter (production)
+  ok   valid evidence
+  ok   type is detection
+  ok   provider identity
+  ok   regions preserved
+  ok   policy verdict matches scoreVerdict
+  ok   unknown label is unsupported
+B. Owen XS classifier adapter (research only)
+  ok   exact pinned class order
+  ok   clearly separated scores valid evidence
+  ok   class order preserved in evidence
+  ok   class scores preserved
+  ok   top label is SFW
+  ok   clearly separated not near tie
+  ok   no approved verdict -> status unknown
+  ok   unknown evidence never safe
+  ok   near tie flagged
+  ok   exact tie flagged
+  ok   tie follows class order NSFL
+  ok   Owen invalid NaN -> error evidence
+  ok   Owen invalid NaN never safe
+  ok   Owen invalid Infinity -> error evidence
+  ok   Owen invalid Infinity never safe
+  ok   Owen invalid negative -> error evidence
+  ok   Owen invalid negative never safe
+  ok   Owen invalid above one -> error evidence
+  ok   Owen invalid above one never safe
+  ok   Owen invalid bad sum -> error evidence
+  ok   Owen invalid bad sum never safe
+  ok   Owen invalid wrong length -> error evidence
+  ok   Owen invalid wrong length never safe
+  ok   Owen invalid not array -> error evidence
+  ok   Owen invalid not array never safe
+C. NotSoSafety Nano multilabel adapter (research only)
+  ok   exact metadata label order
+  ok   valid multilabel evidence
+  ok   type is multilabel
+  ok   all four class identities preserved
+  ok   not collapsed into one policy verdict
+  ok   never becomes safe
+  ok   publisher thresholds not approved
+  ok   Nano invalid wrong length -> error evidence
+  ok   Nano invalid NaN -> error evidence
+  ok   Nano invalid negative -> error evidence
+  ok   Nano invalid above one -> error evidence
+  ok   Nano invalid wrong type -> error evidence
+D. Hypothetical future adapter (synthetic, not registered)
+  ok   safe evidence passes shared policy
+  ok   safe fresh result validates
+  ok   explicit uses shared threshold
+  ok   sensitivity changes verdict through shared policy only
+  ok   verdict matches verdictFromScores
+  ok   invalid grid never safe
+  ok   hypothetical provider not registered in production
+  ok   content.js has no provider-specific code
+  ok   background.js has no model-specific label names
+  ok   shared policy has no NudeNet labels
+
+53 passed, 0 failed
+pipeline: request -> background -> offscreen -> queue -> provider -> evidence -> policy -> response
+  ok   safe response has policy verdict
+  ok   safe response carries valid evidence schema
+  ok   provider identity preserved to response
+  ok   offscreen page was created once
+  ok   explicit response
+  ok   suggestive response
+  ok   data-url explicit response
+pipeline: request correlation and concurrent ordering
+  ok   concurrent request 1 correlated
+  ok   concurrent request 2 correlated
+  ok   concurrent request 3 correlated
+  ok   shared queue processes concurrent requests serially
+  ok   active inference never exceeded 1
+pipeline: malformed results and errors never become safe
+  ok   malformed is an error, not safe
+  ok   invalid evidence is an error, not safe
+  ok   missing evidence is an error, not safe
+  ok   evidence/verdict mismatch is an error, not safe
+  ok   provider throw is an error, not safe
+  ok   fetch failure is an error, not safe
+pipeline: duplicate requests and error recovery
+  ok   duplicate requests both resolve
+  ok   duplicate requests both reached provider
+  ok   error recovery returns a real verdict
+pipeline: queue saturation
+  ok   saturation returns busy errors
+  ok   busy is never safe
+  ok   all saturated requests got a response
+pipeline: close/dispose during pending inference and worker restart
+  ok   pending request does not hang or return forged safe
+  ok   next request restarts the offscreen page
+pipeline: provider unavailable and recovery
+  ok   initialization failure never safe
+  ok   unavailable state stays an error
+  ok   recovery after unavailable returns a verdict
+
+29 passed, 0 failed
+cache: only the current, valid record is accepted
+  ok   current record is served
+  ok   all legacy/bad records are rejected
+  ok   no rejected record becomes safe
+cache: rejected records are rescanned, not reinterpreted
+  ok   legacy record triggers a fresh scan
+  ok   fresh scan result is remembered
+  ok   remembered record has current provider identity
+cache: safe records are not stored as blocked
+  ok   fresh safe verdict
+  ok   safe verdict is not remembered
+cache: corrupt stored map does not crash
+  ok   cachedVerdicts stays an object
+
+9 passed, 0 failed
+security: malformed messages are rejected
+  ok   reject {"type":"classify"}
+  ok   reject {"type":"classify","url":""}
+  ok   reject {"type":"classify","url":123}
+  ok   reject {"type":"classify","url":{}}
+  ok   reject {"type":"classify","url":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+  ok   reject {"type":"classifyData"}
+  ok   reject {"type":"classifyData","dataUrl":"javascript:alert(1)"}
+  ok   reject {"type":"classifyData","dataUrl":"data:text/html,<script>"}
+  ok   reject {"type":"rememberMedia","url":42,"result":{}}
+  ok   reject {"type":"rememberMedia","url":"https://example.test/forged.j
+  ok   reject {"type":"unknown-type"}
+security: forged rememberMedia cannot manufacture a safe or blocked record
+  ok   flat legacy result is rejected
+  ok   evidence mismatch is rejected
+  ok   unknown provider evidence is rejected
+  ok   unknown status is rejected
+  ok   invalid score is rejected
+  ok   valid evidence can still be remembered
+security: cached verdict queries are bounded
+  ok   weird url entries do not crash
+  ok   untrusted values give no verdicts
+  ok   very large query is bounded and completes
+  ok   prototype-shaped message does not crash
+  ok   protection settings stay enabled
+security: stale async results cannot overwrite newer page state
+  ok   stale result is ignored
+  ok   current result applies
+security: offscreen rejects content-script sender and invalid requests
+  ok   offscreen listener is registered
+  ok   content-script sender is rejected
+  ok   empty bytes are rejected
+  ok   message without offscreen target is ignored
+
+28 passed, 0 failed
+V026 provider factory: 50 passed, 0 failed
+
+nudenet-320n synthetic: 61 passed, 0 failed, 24 requests
+
+mock-conformance: 60 passed, 0 failed, 24 requests
+
+owen-xs synthetic (research): 50 passed, 0 failed, 19 requests
+
+notsosafety-vision-nano synthetic (research): 50 passed, 0 failed, 19 requests
+
+synthetic-grid-v1 hypothetical: 60 passed, 0 failed, 24 requests
+
+V026 conformance: 281 passed, 0 failed, 110 requests; gate 6/6
+V026 adapter gate: 9 passed, 0 failed
+v026 cache: cross-provider records are rejected, not reinterpreted
+  ok   valid NudeNet record accepted by NudeNet
+  ok   NudeNet record rejected after hypothetical provider
+  ok   NudeNet record rejected under Owen expectations
+  ok   Owen research record valid only under Owen identity
+  ok   Owen research record rejected under NudeNet
+  ok   Nano research record valid only under Nano identity
+  ok   Nano research record rejected under NudeNet
+  ok   Nano research record rejected under hypothetical provider
+  ok   hypothetical record accepted under its identity
+  ok   hypothetical record rejected under NudeNet
+  ok   record verdict must match current thresholds
+v026 cache: model version, schema, expiry, corruption and identity fields
+  ok   unknown model version rejected
+  ok   missing model version rejected
+  ok   missing provider identity rejected
+  ok   missing model identity rejected
+  ok   mismatched model identity rejected
+  ok   unsupported evidence schema version rejected
+  ok   expired record rejected
+  ok   future timestamp rejected
+  ok   bad timestamp rejected
+  ok   corrupt record (null) rejected
+  ok   corrupt record (string) rejected
+  ok   corrupt scores rejected
+  ok   NaN score rejected
+  ok   safe stored verdict rejected
+  ok   valid stored evidence passes validation
+  ok   unsupported evidence schema rejected
+  ok   stored evidence wrong provider rejected
+  ok   stored evidence wrong model rejected
+  ok   stored evidence wrong version rejected
+  ok   stored evidence corrupt score rejected
+v026 cache: real background memory rejects incompatible providers and rescans
+  ok   old Owen record is not reused for NudeNet
+  ok   incompatible record triggered a fresh scan
+  ok   matching NudeNet record is reused
+  ok   matching record avoided provider scan
+  ok   old model version record is rescanned
+  ok   old model version triggered provider scan
+
+V026 cache/provider change: 37 passed, 0 failed
+v026 lifecycle: status metadata and approved provider
+  ok   first request returns safe
+  ok   status reports configured provider
+  ok   status shows runtime-allowlisted provider
+  ok   status shows model version
+  ok   status shows evidence schema
+  ok   status ready after first load
+  ok   runtime allowlist lists only NudeNet
+v026 lifecycle: one provider instance per runtime lifecycle
+  ok   provider loaded once so far
+  ok   repeated request 2 returns safe
+  ok   repeated request 3 returns safe
+  ok   provider not reloaded across repeated requests
+v026 lifecycle: message data cannot select a provider
+  ok   setProvider message is ignored
+  ok   initProvider message is ignored
+  ok   classifyBytes ignores provider fields in message
+  ok   provider identity unchanged after injection attempts
+  ok   requests still reached the configured provider
+v026 lifecycle: disposal during pending work is stale, never safe
+  ok   pending request resolves with error
+  ok   pending request error is stale-provider
+  ok   provider disposed once on close
+  ok   second close does not dispose again
+v026 lifecycle: reinitialization after disposal
+  ok   next request reopens offscreen
+  ok   reinitialized provider returns safe
+  ok   new provider instance is ready
+v026 lifecycle: failed initialization and recovery
+  ok   init failure is an error, not safe
+  ok   status reports unavailable after init failure
+  ok   recovery after init failure returns safe
+v026 lifecycle: invalid provider results never safe
+  ok   malformed rejected
+  ok   invalid evidence rejected
+  ok   missing evidence rejected
+  ok   evidence/verdict mismatch rejected
+  ok   provider throw rejected
+  ok   recovery after invalid result returns safe
+v026 lifecycle: queue saturation and duplicate requests
+  ok   saturation returns busy
+  ok   no saturated answer claims safe by busy
+  ok   all saturated requests answered
+  ok   duplicate requests both resolve safe
+  ok   duplicate requests both reached provider
+
+V026 provider lifecycle: 37 passed, 0 failed
+v026 security: provider selection and module loading
+  ok   only NudeNet is runtime-allowlisted
+  ok   factory contains one static module import
+  ok   factory has no network APIs
+  ok   factory has no telemetry or analytics markers
+  ok   offscreen imports factory statically
+  ok   offscreen passes only AI_CONFIG to factory
+  ok   offscreen never reads provider id from a message
+  ok   offscreen has no dynamic import
+  ok   offscreen has no network APIs
+  ok   model adapter only fetches its local model file
+  ok   background keeps configured provider only
+  ok   manifest permissions unchanged set
+  ok   manifest has no externally_connectable
+  ok   manifest web_accessible_resources unchanged
+  ok   extension/provider_factory.js has no remote URL
+  ok   extension/offscreen.js has no remote URL
+  ok   extension/model_nudenet.js has no remote URL
+  ok   extension/evidence.js has no remote URL
+  ok   extension/policy.js has no remote URL
+  ok   extension/queue.js has no remote URL
+v026 security: message trust boundary and data minimization
+  ok   offscreen listener registered
+  ok   content-script sender is rejected
+  ok   web-origin sender is rejected
+  ok   external message cannot initialize provider
+  ok   message provider fields do not change identity
+  ok   provider error never safe
+  ok   error response contains no page URL
+  ok   response contains no raw image bytes
+  ok   status has no image scores or evidence payload
+  ok   status reports no page URL
+  ok   offscreen errors contain no page URL
+  ok   diagnostic export has no provider scores
+
+V026 security: 32 passed, 0 failed
+v027 timeout: fast and normal inference
+  ok   fast request returns safe
+  ok   normal delayed request returns safe
+  ok   delayed request under deadline returns safe
+v027 timeout: deadline boundary (with timer jitter margin)
+  ok   result before the deadline is accepted
+  ok   result after the deadline is rejected
+  ok   deadline rejects near the configured timeout
+  ok   timed-out response has no verdict
+  ok   provider works after boundary timeout settles
+v027 timeout: late result after timeout is ignored and not cached
+  ok   late request returns timeout error
+  ok   timeout returns at the deadline, not when the late result arrives
+  ok   timed-out request never returns safe
+  ok   request during stalled inference is refused
+  ok   stalled refusal does not start another inference
+  ok   no concurrent provider inference
+  ok   requests still reached the provider once
+  ok   late result wrote no cache entry
+  ok   recovery after late result returns safe
+  ok   late result retired the old provider and reloaded
+v027 timeout: never-resolving inference is bounded
+  ok   never-resolving request returns timeout error
+  ok   never-resolving request is bounded by deadline
+  ok   never-resolving request never safe
+  ok   further work is refused while hung call is pending
+  ok   refusal is immediate
+  ok   hung call did not start extra inference
+  ok   queue drains after refused work
+  ok   offscreen restart recovers from hung inference
+v027 timeout: disposal during inference
+  ok   pending request after disposal is an error
+  ok   pending disposal error is stale-provider or inference-timeout
+  ok   pending disposal never returns a verdict
+  ok   provider disposed once on close
+  ok   reinitialization after disposal returns safe
+v027 timeout: queue saturation preserves limits
+  ok   saturation returns busy
+  ok   all saturated requests answered
+  ok   busy is never a verdict
+  ok   queue empty after saturation
+v027 timeout: repeated timeouts and recovery
+  ok   repeated timeout 1 returns inference-timeout
+  ok   recovery after repeated timeout 1 returns safe
+  ok   repeated timeout 2 returns inference-timeout
+  ok   recovery after repeated timeout 2 returns safe
+v027 timeout: error recovery and no stale cache
+  ok   provider error is ai-failed, not safe
+  ok   recovery after provider error returns safe
+  ok   safe results may be cached but timed-out URLs are absent
+
+V027 timeout/recovery: 42 passed, 0 failed
+v027 privacy: timeout errors are generic and leak no page or image data
+  ok   URL timeout returns inference-timeout
+  ok   URL timeout has no verdict
+  ok   timeout response does not contain the page URL or token
+  ok   timeout response contains only generic error field
+  ok   timeout does not write cache or media memory
+  ok   URL timeout adds no extra network request
+  ok   URL timeout runs only one provider call
+  ok   stalled refusal returns generic inference-timeout/provider-stalled
+  ok   stalled refusal does not leak page URL or token
+  ok   stalled refusal does not leak image/evidence fields
+  ok   timed-out URL is not present in cached verdicts
+v027 privacy: bytes path timeout leaks no image bytes or scores
+  ok   bytes timeout returns inference-timeout
+  ok   bytes timeout has no verdict or evidence
+  ok   bytes timeout does not echo bytes or base64
+  ok   bytes timeout makes no background network request
+v027 privacy: status has no scores, evidence or URLs after timeout
+  ok   offscreen status excludes score/evidence/url fields
+  ok   offscreen status has no page URL or bytes
+  ok   engine status excludes score/evidence/url fields
+  ok   engine status has no page URL or token
+v027 privacy: timeout code has no network, storage or telemetry surface
+  ok   offscreen.js has no fetch/XHR/WebSocket/sendBeacon
+  ok   offscreen.js has no console logging or telemetry markers
+  ok   offscreen.js has no remote URLs
+  ok   provider_factory.js has no fetch/XHR/WebSocket/sendBeacon
+  ok   provider_factory.js has no console logging or telemetry markers
+  ok   provider_factory.js has no remote URLs
+  ok   offscreen.js contains no page URL or image data in timeout strings
+  ok   timeout responses use only generic error codes
+
+V027 timeout privacy: 27 passed, 0 failed
+V028 page text tests: 41 passed, 0 failed
+
+--- test_catalog ---
+PASS catalog schema
+PASS catalog baseline hash matches frozen release
+PASS catalog baseline size
+PASS catalog baseline is unresolved or blocked
+PASS catalog has two primary candidates
+PASS owen-xs catalog fields complete
+PASS owen-xs licence sections complete
+PASS owen-xs source revision is pinned 40-hex
+PASS owen-xs artefact revision is pinned 40-hex
+PASS owen-xs hash is 64-hex
+PASS owen-xs source URL pins the artefact revision
+PASS owen-xs status is LICENSING REVIEW REQUIRED
+PASS owen-xs commercial text says NOT CLEARED
+PASS owen-xs training data rights unresolved
+PASS owen-xs attribution list is not empty
+PASS owen-xs recommendation is not a production approval
+PASS owen-xs weights licence name present
+PASS owen-xs runtime dependency present
+PASS marqo-384 catalog fields complete
+PASS marqo-384 licence sections complete
+PASS marqo-384 source revision is pinned 40-hex
+PASS marqo-384 artefact revision is pinned 40-hex
+PASS marqo-384 hash is 64-hex
+PASS marqo-384 source URL pins the artefact revision
+PASS marqo-384 status is LICENSING REVIEW REQUIRED
+PASS marqo-384 commercial text says NOT CLEARED
+PASS marqo-384 training data rights unresolved
+PASS marqo-384 attribution list is not empty
+PASS marqo-384 recommendation is not a production approval
+PASS marqo-384 weights licence name present
+PASS marqo-384 runtime dependency present
+PASS owen-xs catalog hash matches inspected file
+PASS owen-xs catalog size matches inspected file
+PASS marqo-384 catalog hash matches inspected file
+PASS marqo-384 catalog size matches inspected file
+
+--- test_metadata ---
+PASS metadata report schema
+PASS metadata report is aggregate-only
+PASS metadata report checks all PASS
+PASS baseline model hash unchanged
+PASS baseline opset 17
+PASS baseline input name images
+PASS baseline output name output0
+PASS baseline probe output shape
+PASS baseline metadata says AGPL-3.0
+PASS owen input name image
+PASS owen input type float32
+PASS owen input spatial shape 3x224x224
+PASS owen output name probabilities
+PASS owen output width 3
+PASS owen opset 18
+PASS owen zeros output sums to 1
+PASS owen zeros has NSFL NSFW SFW keys
+PASS owen seeded_uniform output sums to 1
+PASS owen seeded_uniform has NSFL NSFW SFW keys
+PASS marqo input name input
+PASS marqo input fixed shape
+PASS marqo output name logits
+PASS marqo output shape [1, 2]
+PASS marqo opset 17
+PASS marqo zeros probabilities sum to 1
+PASS marqo zeros has nsfw safe keys
+PASS marqo seeded_uniform probabilities sum to 1
+PASS marqo seeded_uniform has nsfw safe keys
+
+--- test_input_validation ---
+PASS owen-xs accepts valid zeros
+PASS owen-xs accepts valid mid-range tensor
+PASS owen-xs rejects wrong batch
+PASS owen-xs rejects wrong channels
+PASS owen-xs rejects wrong size
+PASS owen-xs rejects float64
+PASS owen-xs rejects list input
+PASS owen-xs rejects NaN
+PASS owen-xs rejects Infinity
+PASS owen-xs rejects out-of-range high
+PASS owen-xs rejects out-of-range low
+PASS marqo-384 accepts valid zeros
+PASS marqo-384 accepts valid mid-range tensor
+PASS marqo-384 rejects wrong batch
+PASS marqo-384 rejects wrong channels
+PASS marqo-384 rejects wrong size
+PASS marqo-384 rejects float64
+PASS marqo-384 rejects list input
+PASS marqo-384 rejects NaN
+PASS marqo-384 rejects Infinity
+PASS marqo-384 rejects out-of-range high
+PASS marqo-384 rejects out-of-range low
+PASS unknown model id rejected
+
+--- test_output_validation ---
+PASS owen risk score is NSFW probability
+PASS owen combined score adds NSFL
+PASS owen labels order
+PASS marqo equal logits give 0.5 risk
+PASS marqo softmax applied outside graph
+PASS marqo labels order
+PASS owen rejects invalid output 1
+PASS owen rejects invalid output 2
+PASS owen rejects invalid output 3
+PASS owen rejects invalid output 4
+PASS marqo rejects invalid output 1
+PASS marqo rejects invalid output 2
+PASS marqo rejects invalid output 3
+PASS marqo rejects invalid output 4
+PASS validate_probabilities rejects negative
+PASS validate_probabilities rejects bad sum
+PASS validate_probabilities rejects empty
+PASS softmax uniform is 0.5
+PASS softmax is stable on large logits
+PASS softmax rejects NaN
+PASS softmax rejects empty
+
+--- test_deterministic_helpers ---
+PASS owen-xs preprocessing is deterministic
+PASS owen-xs preprocessing shape
+PASS owen-xs preprocessing dtype float32
+PASS owen-xs preprocessing range
+PASS owen-xs PIL and array inputs agree
+PASS marqo-384 preprocessing is deterministic
+PASS marqo-384 preprocessing shape
+PASS marqo-384 preprocessing dtype float32
+PASS marqo-384 preprocessing range
+PASS marqo-384 PIL and array inputs agree
+PASS owen white is 255
+PASS owen black is 0
+PASS owen channel order is RGB
+PASS marqo white maps to +1
+PASS marqo black maps to -1
+PASS marqo channel order is RGB
+PASS aggregate stats deterministic
+PASS aggregate median correct
+PASS aggregate min/max/mean correct
+PASS aggregate ignores invalid values
+PASS aggregate missing key returns None
+PASS opset reader parses ai.onnx 18
+
+--- test_model_loading_errors ---
+PASS missing model raises ModelLoadError
+PASS empty model raises ModelLoadError
+PASS garbage model raises ModelLoadError
+PASS inspect rejects unknown model id
+
+--- test_no_network ---
+PASS no remote-network tokens in models.py
+PASS no Python network imports in models.py
+PASS no remote-network tokens in inspect_models.py
+PASS no Python network imports in inspect_models.py
+PASS no remote-network tokens in edge_feasibility.py
+PASS no Python network imports in edge_feasibility.py
+PASS no remote-network tokens in probe.js
+PASS probe.js fetches only a chrome-extension local URL
+PASS network downloader is isolated and explicit
+PASS baseline inference works with sockets blocked
+PASS preprocessing works with sockets blocked
+PASS browser launcher maps all DNS to localhost
+PASS browser launcher disables background networking
+
+--- test_report_redaction ---
+PASS redaction accepts aggregate report
+PASS redaction rejects file key
+PASS redaction rejects path key
+PASS redaction rejects nested thumbnail key
+PASS redaction rejects data_url key
+PASS redaction rejects jpg name in text
+PASS redaction rejects data URL in text
+PASS redaction rejects Windows path
+PASS report is aggregate-only: metadata_report.json
+PASS report is aggregate-only: edge_feasibility_report.json
+
+--- test_isolation_and_frozen ---
+PASS production manifest still 0.14.1
+PASS production permissions unchanged
+PASS research manifest name says NOT PRODUCTION
+PASS research manifest has no permissions
+PASS research is not the production extension
+PASS no research probe inside extension
+PASS frozen model hash unchanged
+PASS frozen v0.14.1 ZIP hash unchanged
+PASS frozen ZIP has 30 files - 30
+PASS frozen ZIP has no research files
+PASS no v0.15 or v0.16 ZIP exists
+PASS sensitivity thresholds unchanged
+PASS production engine still detector-based
+PASS no model weights or images tracked under tools/model_research
+PASS extension and dist have no uncommitted changes
+
+--- test_edge_report ---
+PASS edge report exists
+PASS edge report schema
+PASS edge report is aggregate-only
+PASS edge report browser is Microsoft Edge
+PASS edge report research extension is isolated and not shipped
+PASS edge report production_files_changed false
+PASS edge report runtime is WASM
+PASS owen-xs edge report present
+PASS owen-xs edge load/inference status recorded
+PASS owen-xs has 3 benchmark runs
+PASS owen-xs timing summary has cold_ms
+PASS owen-xs timing summary has warm_median_ms
+PASS owen-xs timing summary has warm_max_ms
+PASS owen-xs timing summary has wide_ms
+PASS owen-xs timing summary has tall_ms
+PASS owen-xs timing summary has peak_memory_mb
+PASS owen-xs run 1 output valid
+PASS owen-xs run 2 output valid
+PASS owen-xs run 3 output valid
+PASS owen-xs stability 100 scans
+PASS owen-xs stability has no errors
+PASS owen-xs stability has no verdict flips
+PASS owen-xs edge report hash matches catalog
+PASS owen-xs edge report revision pinned
+PASS owen-xs edge report keeps review status
+PASS marqo-384 edge report present
+PASS marqo-384 edge load/inference status recorded
+PASS marqo-384 has 3 benchmark runs
+PASS marqo-384 timing summary has cold_ms
+PASS marqo-384 timing summary has warm_median_ms
+PASS marqo-384 timing summary has warm_max_ms
+PASS marqo-384 timing summary has wide_ms
+PASS marqo-384 timing summary has tall_ms
+PASS marqo-384 timing summary has peak_memory_mb
+PASS marqo-384 run 1 output valid
+PASS marqo-384 run 2 output valid
+PASS marqo-384 run 3 output valid
+PASS marqo-384 stability 100 scans
+PASS marqo-384 stability has no errors
+PASS marqo-384 stability has no verdict flips
+PASS marqo-384 edge report hash matches catalog
+PASS marqo-384 edge report revision pinned
+PASS marqo-384 edge report keeps review status
+PASS edge report includes baseline reference
+PASS fixture provenance items 120
+PASS fixture folder deleted
+PASS owen-xs fixture block present
+PASS owen-xs precision NOT MEASURED
+PASS owen-xs recall NOT MEASURED
+PASS owen-xs TP/FN/FNR NOT MEASURED
+PASS owen-xs fixture runs 3
+PASS owen-xs fixture threshold table has 4 rows
+PASS owen fixture combined table has 4 rows
+PASS owen-xs fixture stability fraction is present
+PASS marqo-384 fixture block present
+PASS marqo-384 precision NOT MEASURED
+PASS marqo-384 recall NOT MEASURED
+PASS marqo-384 TP/FN/FNR NOT MEASURED
+PASS marqo-384 fixture runs 3
+PASS marqo-384 fixture threshold table has 4 rows
+PASS marqo-384 fixture stability fraction is present
+
+RESULT: PASS
+PASS build.py dev exits 0 - wrote model-free development copy: ..\..\..\..\..\AppData\Local\Temp\pornguard-nomodel-build-ku6e1vlp\out (39 files in extension/)
+no model weights, no ONNX Runtime, no release ZIP
+PASS model-free extension folder exists
+PASS no models in the model-free copy
+PASS no vendor in the model-free copy
+PASS no engine.js in the model-free copy
+PASS no model_nudenet.js in the model-free copy
+PASS no offscreen.js in the model-free copy
+PASS no offscreen.html in the model-free copy
+PASS no .onnx file in the output
+PASS no .wasm file in the output
+PASS no .mjs file in the output
+PASS no .bin file in the output
+PASS no model weight file in the output
+PASS no forbidden AI runtime file in the output
+PASS no vendor directory in the output
+PASS no release ZIP is made
+PASS manifest.json is present
+PASS background.js is present
+PASS content.js is present
+PASS popup.html is present
+PASS popup.js is present
+PASS options.html is present
+PASS options.js is present
+PASS settings.js is present
+PASS shorts_settings.js is present
+PASS activity.js is present
+PASS ai_status.js is present
+PASS policy.js is present
+PASS rules.js is present
+PASS domains.js is present
+PASS keywords.js is present
+PASS ai_config.js is present
+PASS psl_data.js is present
+PASS blocklist.txt is present
+PASS categories.json is present
+PASS rules/adult.json is present
+PASS manifest name names the model-free dev build - PornGuard AI - Model-Free Dev
+PASS manifest description says AI image detection is off - Development build: blocks sites and URL keywords. AI image detection is off.
+PASS manifest has no offscreen permission
+PASS manifest keeps the needed permissions - ['storage', 'declarativeNetRequest', 'alarms']
+PASS manifest keeps the same version field - 0.14.1
+PASS model-free CSP has no wasm-unsafe-eval - script-src 'self'; object-src 'self'
+PASS config provider is none
+PASS config marks MODEL_FREE true
+PASS config has no model file
+PASS third-party notices are present
+PASS third-party notices name the model-free build
+PASS third-party notices state NudeNet is unresolved
+PASS model-free onboarding says development build
+PASS model-free onboarding says AI image detection is unavailable
+PASS model-free onboarding does not claim pictures are checked
+PASS README says the mode is not equal to full AI protection
+PASS README says pictures are never marked safe
+PASS production manifest version is still 0.14.1
+PASS production permissions are unchanged
+PASS frozen model hash is unchanged
+PASS frozen v0.14.1 ZIP hash is unchanged
+PASS no v0.15 or v0.16 ZIP exists
+PASS historical package pornguard-ai-0.12.0.zip is present
+PASS historical package pornguard-ai-0.13.0.zip is present
+PASS historical package pornguard-ai-0.14.0.zip is present
+PASS historical package pornguard-ai-0.14.1.zip is present
+PASS v0.14.1 tag is still an annotated tag - tag
+
+RESULT: PASS (63 PASS, 0 FAIL)
+PASS check refuses missing manifest.json
+PASS zip refuses missing manifest.json
+PASS check refuses missing background.js
+PASS zip refuses missing background.js
+PASS check refuses missing content.js
+PASS zip refuses missing content.js
+PASS check refuses missing content.css
+PASS zip refuses missing content.css
+PASS check refuses missing popup.html
+PASS zip refuses missing popup.html
+PASS check refuses missing popup.js
+PASS zip refuses missing popup.js
+PASS check refuses missing options.html
+PASS zip refuses missing options.html
+PASS check refuses missing options.js
+PASS zip refuses missing options.js
+PASS check refuses missing blocked.html
+PASS zip refuses missing blocked.html
+PASS check refuses missing blocked.js
+PASS zip refuses missing blocked.js
+PASS check refuses missing onboarding.html
+PASS zip refuses missing onboarding.html
+PASS check refuses missing onboarding.js
+PASS zip refuses missing onboarding.js
+PASS check refuses missing settings.js
+PASS zip refuses missing settings.js
+PASS check refuses missing shorts_settings.js
+PASS zip refuses missing shorts_settings.js
+PASS check refuses missing activity.js
+PASS zip refuses missing activity.js
+PASS check refuses missing ai_status.js
+PASS zip refuses missing ai_status.js
+PASS check refuses missing rules.js
+PASS zip refuses missing rules.js
+PASS check refuses missing policy.js
+PASS zip refuses missing policy.js
+PASS check refuses missing domains.js
+PASS zip refuses missing domains.js
+PASS check refuses missing psl_data.js
+PASS zip refuses missing psl_data.js
+PASS check refuses missing keywords.js
+PASS zip refuses missing keywords.js
+PASS check refuses missing ai_config.js
+PASS zip refuses missing ai_config.js
+PASS check refuses missing model_nudenet.js
+PASS zip refuses missing model_nudenet.js
+PASS check refuses missing categories.json
+PASS zip refuses missing categories.json
+PASS check refuses missing blocklist.txt
+PASS zip refuses missing blocklist.txt
+PASS check refuses missing blocklist-meta.json
+PASS zip refuses missing blocklist-meta.json
+PASS check refuses missing rules/adult.json
+PASS zip refuses missing rules/adult.json
+PASS check refuses missing offscreen.html
+PASS zip refuses missing offscreen.html
+PASS check refuses missing offscreen.js
+PASS zip refuses missing offscreen.js
+PASS check refuses missing engine.js
+PASS zip refuses missing engine.js
+PASS check refuses missing icons/icon16.png
+PASS zip refuses missing icons/icon16.png
+PASS complete temporary tree passes check
+
+RESULT: PASS (63 PASS, 0 FAIL)
+PASS required package includes provider_factory.js
+PASS required package includes evidence.js
+PASS required package includes queue.js
+PASS required package includes policy.js
+PASS required package includes engine.js
+PASS required package includes model_nudenet.js
+PASS required package includes offscreen.js
+PASS provider_factory.js is not removed from model-free build
+PASS model_nudenet.js stays excluded from model-free build
+PASS offscreen.js stays excluded from model-free build
+  note   content.js has a URL; check that it is data, not code
+  note   options.js has a URL; check that it is data, not code
+  note   settings.js has a URL; check that it is data, not code
+  note   rules.js has a URL; check that it is data, not code
+blocked sites: 150 curated + 501245 in the big ruleset (502 rules)
+package size: 35.7 MB
+model size:   11.6 MB
+version:      0.14.1
+
+FAIL
+  - missing file: evidence.js
+  - missing file: evidence.js
+PASS build check fails when evidence.js is missing
+  note   content.js has a URL; check that it is data, not code
+  note   options.js has a URL; check that it is data, not code
+  note   settings.js has a URL; check that it is data, not code
+  note   rules.js has a URL; check that it is data, not code
+blocked sites: 150 curated + 501245 in the big ruleset (502 rules)
+package size: 35.7 MB
+model size:   11.6 MB
+version:      0.14.1
+
+FAIL
+  - missing file: queue.js
+  - missing file: queue.js
+PASS build check fails when queue.js is missing
+  note   content.js has a URL; check that it is data, not code
+  note   options.js has a URL; check that it is data, not code
+  note   settings.js has a URL; check that it is data, not code
+  note   rules.js has a URL; check that it is data, not code
+blocked sites: 150 curated + 501245 in the big ruleset (502 rules)
+package size: 35.7 MB
+model size:   11.6 MB
+version:      0.14.1
+
+FAIL
+  - missing file: provider_factory.js
+PASS build check fails when provider_factory.js is missing
+  note   content.js has a URL; check that it is data, not code
+  note   options.js has a URL; check that it is data, not code
+  note   settings.js has a URL; check that it is data, not code
+  note   rules.js has a URL; check that it is data, not code
+blocked sites: 150 curated + 501245 in the big ruleset (502 rules)
+package size: 35.7 MB
+model size:   11.6 MB
+version:      0.14.1
+
+FAIL
+  - missing file: model_nudenet.js
+PASS build check fails when model_nudenet.js is missing
+PASS extension/ does not contain v025-test-provider
+PASS extension/ does not contain v026-edge-test-provider
+PASS extension/ does not contain createNudenetSyntheticProvider
+PASS extension/ does not contain createOwenSyntheticProvider
+PASS extension/ does not contain createNanoSyntheticProvider
+PASS extension/ does not contain createHypotheticalSyntheticProvider
+PASS extension/ does not contain owen-xs
+PASS extension/ does not contain notsosafety-vision-nano
+PASS extension/ does not contain synthetic-grid-v1
+PASS offscreen.js passes no loaders option
+PASS offscreen.js has no test-provider override
+PASS offscreen.js calls factory with config only
+PASS factory approves only nudenet-320n
+PASS factory uses one static provider import
+PASS factory has only one static provider import - ['"./model_nudenet.js"']
+PASS ai_config still selects only NudeNet
+PASS no new high-risk permissions - alarms,declarativeNetRequest,offscreen,storage
+PASS manifest has no host_permissions expansion
+PASS only the frozen model weight is present - nudenet-320n.onnx
+PASS v026_adapters.mjs lives in tools/
+PASS v026_provider_conformance.mjs lives in tools/
+
+V026 build boundary: 35 passed, 0 failed
+{
+  "date": "2026-12-19 11:43:34",
+  "browser": "Microsoft Edge 159.0.4402.55",
+  "extension_name": "PornGuard AI - Content Blocker",
+  "extension_version": "0.14.1",
+  "states": {
+    "enabled_operational": {
+      "popup": {
+        "text": "AI ready. 501395 sites on the list. 66 rules active. 0 flagged items remembered.",
+        "dot": "dot ok",
+        "enabled": true
+      },
+      "options": {
+        "text": "AI ready \u00b7 0 flagged items remembered",
+        "dot": "dot ok",
+        "ruleBannerHidden": true,
+        "ruleText": ""
+      }
+    },
+    "disabled": {
+      "popup": {
+        "text": "Protection is off. No sites are blocked and pictures are not checked.",
+        "dot": "dot",
+        "enabled": false
+      },
+      "options": {
+        "text": "Protection is off. No sites are blocked and pictures are not checked.",
+        "dot": "dot",
+        "ruleBannerHidden": true,
+        "ruleText": ""
+      }
+    },
+    "rules_failed": {
+      "popup": {
+        "text": "Site blocking is off. The AI still checks pictures.",
+        "dot": "dot bad",
+        "enabled": true
+      },
+      "options": {
+        "text": "Site blocking is off. The AI still checks pictures.",
+        "dot": "dot bad",
+        "ruleBannerHidden": false,
+        "ruleText": "PornGuard AI could not set its site rules, so no website is blocked. Browser error: test rule failure"
+      }
+    },
+    "partial_rules": {
+      "popup": {
+        "text": "The AI is ready. Sites are blocked, but the block page cannot show.",
+        "dot": "dot warn",
+        "enabled": true
+      },
+      "options": {
+        "text": "The AI is ready. Sites are blocked, but the block page cannot show.",
+        "dot": "dot warn",
+        "ruleBannerHidden": false,
+        "ruleText": "The browser refused the block page link. Websites are blocked with no block page. Browser error: The browser refused the block page link."
+      }
+    },
+    "ai_unavailable": {
+      "popup": {
+        "text": "The AI cannot run here. Site blocking still works.",
+        "dot": "dot bad",
+        "enabled": true
+      },
+      "options": {
+        "text": "The AI cannot run here. Site blocking still works.",
+        "dot": "dot bad",
+        "ruleBannerHidden": true,
+        "ruleText": ""
+      }
+    },
+    "rules_failed_ai_unavailable": {
+      "popup": {
+        "text": "Protection is not working. Site blocking is off and the AI cannot run.",
+        "dot": "dot bad",
+        "enabled": true
+      },
+      "options": {
+        "text": "Protection is not working. Site blocking is off and the AI cannot run.",
+        "dot": "dot bad",
+        "ruleBannerHidden": false,
+        "ruleText": "PornGuard AI could not set its site rules, so no website is blocked. Browser error: test rule failure"
+      }
+    },
+    "disabled_ai_unavailable": {
+      "popup": {
+        "text": "Protection is off. No sites are blocked and pictures are not checked.",
+        "dot": "dot",
+        "enabled": false
+      },
+      "options": {
+        "text": "Protection is off. No sites are blocked and pictures are not checked.",
+        "dot": "dot",
+        "ruleBannerHidden": true,
+        "ruleText": ""
+      }
+    }
+  },
+  "extension_id": "ioaajbfhooplijemjlnaelkmnipjcmdf",
+  "no_model_extension_id": "jbfacnfldfkaednompgaelglbfejopbi",
+  "checks": [
+    {
+      "name": "operational popup is green and says AI ready",
+      "ok": true,
+      "detail": "{\"text\": \"AI ready. 501395 sites on the list. 66 rules active. 0 flagged items remembered.\", \"dot\": \"dot ok\", \"enabled\": true}"
+    },
+    {
+      "name": "operational options is green and says AI ready",
+      "ok": true,
+      "detail": "{\"text\": \"AI ready \\u00b7 0 flagged items remembered\", \"dot\": \"dot ok\", \"ruleBannerHidden\": true, \"ruleText\": \"\"}"
+    },
+    {
+      "name": "operational options has no rule banner",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "disabled popup says off and is not green",
+      "ok": true,
+      "detail": "{\"text\": \"Protection is off. No sites are blocked and pictures are not checked.\", \"dot\": \"dot\", \"enabled\": false}"
+    },
+    {
+      "name": "disabled options says off and is not green",
+      "ok": true,
+      "detail": "{\"text\": \"Protection is off. No sites are blocked and pictures are not checked.\", \"dot\": \"dot\", \"ruleBannerHidden\": true, \"ruleText\": \"\"}"
+    },
+    {
+      "name": "failed rules popup is red and does not say AI ready",
+      "ok": true,
+      "detail": "{\"text\": \"Site blocking is off. The AI still checks pictures.\", \"dot\": \"dot bad\", \"enabled\": true}"
+    },
+    {
+      "name": "failed rules options top status is red and names site blocking",
+      "ok": true,
+      "detail": "{\"text\": \"Site blocking is off. The AI still checks pictures.\", \"dot\": \"dot bad\", \"ruleBannerHidden\": false, \"ruleText\": \"PornGuard AI could not set its site rules, so no website is blocked. Browser error: test rule failure\"}"
+    },
+    {
+      "name": "failed rules options keeps the rule banner",
+      "ok": true,
+      "detail": "{\"text\": \"Site blocking is off. The AI still checks pictures.\", \"dot\": \"dot bad\", \"ruleBannerHidden\": false, \"ruleText\": \"PornGuard AI could not set its site rules, so no website is blocked. Browser error: test rule failure\"}"
+    },
+    {
+      "name": "partial rules popup is amber and names the missing block page",
+      "ok": true,
+      "detail": "{\"text\": \"The AI is ready. Sites are blocked, but the block page cannot show.\", \"dot\": \"dot warn\", \"enabled\": true}"
+    },
+    {
+      "name": "partial rules options top status is amber and names the missing block page",
+      "ok": true,
+      "detail": "{\"text\": \"The AI is ready. Sites are blocked, but the block page cannot show.\", \"dot\": \"dot warn\", \"ruleBannerHidden\": false, \"ruleText\": \"The browser refused the block page link. Websites are blocked with no block page. Browser error: The browser refused the block page link.\"}"
+    },
+    {
+      "name": "partial rules options keeps the rule banner",
+      "ok": true,
+      "detail": "{\"text\": \"The AI is ready. Sites are blocked, but the block page cannot show.\", \"dot\": \"dot warn\", \"ruleBannerHidden\": false, \"ruleText\": \"The browser refused the block page link. Websites are blocked with no block page. Browser error: The browser refused the block page link.\"}"
+    },
+    {
+      "name": "unavailable AI popup is red and says site blocking still works",
+      "ok": true,
+      "detail": "{\"text\": \"The AI cannot run here. Site blocking still works.\", \"dot\": \"dot bad\", \"enabled\": true}"
+    },
+    {
+      "name": "unavailable AI options is red and says site blocking still works",
+      "ok": true,
+      "detail": "{\"text\": \"The AI cannot run here. Site blocking still works.\", \"dot\": \"dot bad\", \"ruleBannerHidden\": true, \"ruleText\": \"\"}"
+    },
+    {
+      "name": "unavailable AI options has no rule banner",
+      "ok": true,
+      "detail": "{\"text\": \"The AI cannot run here. Site blocking still works.\", \"dot\": \"dot bad\", \"ruleBannerHidden\": true, \"ruleText\": \"\"}"
+    },
+    {
+      "name": "failed rules and unavailable AI popup says protection is not working",
+      "ok": true,
+      "detail": "{\"text\": \"Protection is not working. Site blocking is off and the AI cannot run.\", \"dot\": \"dot bad\", \"enabled\": true}"
+    },
+    {
+      "name": "failed rules and unavailable AI options says protection is not working",
+      "ok": true,
+      "detail": "{\"text\": \"Protection is not working. Site blocking is off and the AI cannot run.\", \"dot\": \"dot bad\", \"ruleBannerHidden\": false, \"ruleText\": \"PornGuard AI could not set its site rules, so no website is blocked. Browser error: test rule failure\"}"
+    },
+    {
+      "name": "disabled popup with unavailable AI says off",
+      "ok": true,
+      "detail": "{\"text\": \"Protection is off. No sites are blocked and pictures are not checked.\", \"dot\": \"dot\", \"enabled\": false}"
+    },
+    {
+      "name": "disabled options with unavailable AI says off",
+      "ok": true,
+      "detail": "{\"text\": \"Protection is off. No sites are blocked and pictures are not checked.\", \"dot\": \"dot\", \"ruleBannerHidden\": true, \"ruleText\": \"\"}"
+    }
+  ]
+}
+
+18 passed, 0 failed
+PASS video unavailable sends one frame
+PASS video unavailable shows AI warning
+PASS video unavailable adds no mark
+PASS model-free warning visible on load
+PASS model-free warning hidden when disabled
+PASS model-free warning returns after enable
+PASS normalized allowlist hides warning
+PASS removing allowlist restores warning
+PASS model-free lifecycle sends no scan
+PASS content www.co.uk allowlist does not allow bad.co.uk
+PASS content www.co.uk allowlist allows www.co.uk
+PASS none mode shows warning and no scan
+PASS model mode hides warning and scans
+PASS return to none shows warning
+PASS invalid verdict is not marked or counted as safe
+PASS in-flight explicit result after disable adds no mark
+
+16 passed, 0 failed
+  ok   fresh install loads redirect rules
+  ok   fresh install enables the adult ruleset and safe search rule
+  ok   fresh install popup is operational
+  ok   closed offscreen page reports not ready and not unavailable
+  ok   popup reopens the AI after the offscreen page closes
+  ok   browser restart restores rules and ruleset
+  ok   browser restart keeps saved settings
+  ok   browser restart keeps valid memory and drops corrupted memory
+  ok   browser restart counts only the valid remembered record
+  ok   browser restart removes the corrupted record from disk
+  ok   popup recovers the AI after a browser restart
+  ok   extension reload restores rules
+  ok   extension reload restores the AI
+  ok   extension reload keeps valid memory
+  ok   helper can disable the extension
+  ok   disabled extension has no active targets
+  ok   re-enabled extension restores rules
+  ok   re-enabled extension restores the AI
+  ok   missing model still blocks with site rules
+  ok   missing model popup is red and says site blocking still works
+  ok   restored model and reload make the popup operational
+  ok   restored model classifies a synthetic picture
+{
+  "date": "2026-12-19 11:44:13",
+  "browser": "Microsoft Edge 159.0.4402.55",
+  "extension_name": "PornGuard AI - Content Blocker",
+  "extension_version": "0.14.1",
+  "checks": [
+    {
+      "name": "fresh install loads redirect rules",
+      "ok": true,
+      "detail": "{\"ruleCount\": 66, \"ruleError\": \"\", \"ruleMode\": \"redirect\"}"
+    },
+    {
+      "name": "fresh install enables the adult ruleset and safe search rule",
+      "ok": true,
+      "detail": "{\"rulesets\": [\"adult\"], \"searchMatches\": 1, \"controlMatches\": 0}"
+    },
+    {
+      "name": "fresh install popup is operational",
+      "ok": true,
+      "detail": "{\"text\": \"AI ready. 501395 sites on the list. 66 rules active. 0 flagged items remembered.\", \"dot\": \"dot ok\", \"enabled\": true}"
+    },
+    {
+      "name": "closed offscreen page reports not ready and not unavailable",
+      "ok": true,
+      "detail": "{\"ready\": false, \"loading\": false, \"unavailable\": null, \"queue\": 0, \"modelFree\": false, \"provider\": \"nudenet-320n\", \"remembered\": 0}"
+    },
+    {
+      "name": "popup reopens the AI after the offscreen page closes",
+      "ok": true,
+      "detail": "{\"text\": \"AI ready. 501395 sites on the list. 66 rules active. 0 flagged items remembered.\", \"dot\": \"dot ok\", \"enabled\": true}"
+    },
+    {
+      "name": "browser restart restores rules and ruleset",
+      "ok": true,
+      "detail": "{\"state\": {\"ruleCount\": 66, \"ruleError\": \"\", \"ruleMode\": \"redirect\"}, \"dnr\": {\"rulesets\": [\"adult\"], \"searchMatches\": 1, \"controlMatches\": 0}}"
+    },
+    {
+      "name": "browser restart keeps saved settings",
+      "ok": true,
+      "detail": "{\"customMessage\": \"restart check\", \"sensitivity\": \"high\"}"
+    },
+    {
+      "name": "browser restart keeps valid memory and drops corrupted memory",
+      "ok": true,
+      "detail": "{\"https://example.test/lifecycle-valid.jpg\": {\"verdict\": \"explicit\", \"score\": 0.91, \"explicit_score\": 0.91, \"suggestive_score\": 0.12, \"sensitivity\": \"medium\", \"reasons\": [], \"memory\": true, \"provider\": \"nudenet-320n\", \"model\": \"nudenet-320n\", \"modelVersion\": \"v0.14.1\", \"evidenceSchema\": 1}}"
+    },
+    {
+      "name": "browser restart counts only the valid remembered record",
+      "ok": true,
+      "detail": "{\"ready\": false, \"loading\": false, \"unavailable\": null, \"queue\": 0, \"modelFree\": false, \"provider\": \"nudenet-320n\", \"remembered\": 1}"
+    },
+    {
+      "name": "browser restart removes the corrupted record from disk",
+      "ok": true,
+      "detail": "[\"https://example.test/lifecycle-valid.jpg\"]"
+    },
+    {
+      "name": "popup recovers the AI after a browser restart",
+      "ok": true,
+      "detail": "{\"text\": \"AI ready. 501395 sites on the list. 66 rules active. 1 flagged items remembered.\", \"dot\": \"dot ok\", \"enabled\": true}"
+    },
+    {
+      "name": "extension reload restores rules",
+      "ok": true,
+      "detail": "{\"state\": {\"ruleCount\": 66, \"ruleError\": \"\", \"ruleMode\": \"redirect\"}, \"dnr\": {\"rulesets\": [\"adult\"], \"searchMatches\": 1, \"controlMatches\": 0}}"
+    },
+    {
+      "name": "extension reload restores the AI",
+      "ok": true,
+      "detail": "{\"text\": \"AI ready. 501395 sites on the list. 66 rules active. 1 flagged items remembered.\", \"dot\": \"dot ok\", \"enabled\": true}"
+    },
+    {
+      "name": "extension reload keeps valid memory",
+      "ok": true,
+      "detail": "{\"ready\": true, \"loading\": false, \"unavailable\": null, \"modelFree\": false, \"provider\": \"nudenet-320n\", \"providerAllowlisted\": true, \"model\": \"nudenet-320n\", \"modelVersion\": \"v0.14.1\", \"evidenceSchema\": \"pornguard-evidence/1\", \"queue\": 0, \"labels\": 18, \"threads\": 1, \"runtime\": {\"executionProvider\": \"wasm\", \"initialization\": {\"startedAt\": 1797660869709, \"ms\": 235, \"outcome\": \"success\", \"error\": \"\"}, \"inferenceCompleted\": 0, \"inferenceFailed\": 0, \"avgInferenceMs\": null, \"maxInferenceMs\": null, \"timeouts\": 0, \"queueFailures\": 0}, \"remembered\": 1}"
+    },
+    {
+      "name": "helper can disable the extension",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "disabled extension has no active targets",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "re-enabled extension restores rules",
+      "ok": true,
+      "detail": "{\"state\": {\"ruleCount\": 66, \"ruleError\": \"\", \"ruleMode\": \"redirect\"}, \"dnr\": {\"rulesets\": [\"adult\"], \"searchMatches\": 1, \"controlMatches\": 0}}"
+    },
+    {
+      "name": "re-enabled extension restores the AI",
+      "ok": true,
+      "detail": "{\"text\": \"AI ready. 501395 sites on the list. 66 rules active. 1 flagged items remembered.\", \"dot\": \"dot ok\", \"enabled\": true}"
+    },
+    {
+      "name": "missing model still blocks with site rules",
+      "ok": true,
+      "detail": "{\"rulesets\": [\"adult\"], \"searchMatches\": 1, \"controlMatches\": 0}"
+    },
+    {
+      "name": "missing model popup is red and says site blocking still works",
+      "ok": true,
+      "detail": "{\"text\": \"The AI cannot run here. Site blocking still works.\", \"dot\": \"dot bad\", \"enabled\": true}"
+    },
+    {
+      "name": "restored model and reload make the popup operational",
+      "ok": true,
+      "detail": "{\"text\": \"AI ready. 501395 sites on the list. 66 rules active. 0 flagged items remembered.\", \"dot\": \"dot ok\", \"enabled\": true}"
+    },
+    {
+      "name": "restored model classifies a synthetic picture",
+      "ok": true,
+      "detail": "{\"verdict\": \"safe\", \"score\": 0, \"explicit_score\": 0, \"suggestive_score\": 0, \"sensitivity\": \"medium\", \"reasons\": [], \"provider\": \"nudenet-320n\", \"model\": \"nudenet-320n\", \"modelVersion\": \"v0.14.1\", \"evidence\": {\"schema\": \"pornguard-evidence/1\", \"provider\": \"nudenet-320n\", \"model\": \"nudenet-320n\", \"modelVersion\": \"v0.14.1\", \"status\": \"ok\", \"type\": \"detection\", \"category\": \"safe\", \"explicitScore\": 0, \"suggestiveScore\": 0, \"score\": 0, \"classes\": [], \"regions\": [], \"inputDims\": [64, 64], \"provenance\": {\"adapter\": \"extension/engine.js\", \"scoring\": \"nudenet-class-sets/1\"}, \"error\": null}, \"ms\": 179.2}"
+    }
+  ],
+  "helper_id": "mkcbgmojnfenedgncjmadkgbjdjddhmk",
+  "summary": {
+    "passed": 22,
+    "failed": 0
+  }
+}
+
+22 passed, 0 failed
+browser: Microsoft Edge 159.0.4402.55
+extension: 0.14.1  id: bkloppagkhcgfijnpdpmannadidlledn
+  ok   worker started
+  ok   dynamic rules in redirect mode
+  ok   no rule error reported
+  ok   ruleset enabled
+  ok   listed domains match
+  ok   control domains clear
+  ok   safe search rule matches a search page
+  ok   blocked page shows
+  ok   control page opens
+  ok   ruleset off removes big matches
+  ok   curated list still blocks
+  ok   ruleset on restores matches
+  ok   queue answers busy
+  ok   queue never invents a verdict
+  ok   selftest passed
+  ok   missing model is not safe
+  ok   rules work without the model
+
+report: tools\browser_smoke_report.json
+OK: every browser check passed
+PASS model-free build is made
+PASS popup says AI image detection is unavailable
+PASS popup status dot is red
+PASS options page says AI image detection is unavailable
+PASS engine status is model-free
+PASS warmUp returns unavailable
+PASS classify returns unavailable and no verdict
+PASS rules load in redirect mode
+PASS curated adult domain is blocked
+PASS keyword URL is blocked
+PASS control domain is not blocked
+PASS no offscreen AI page is created
+PASS disabled popup says protection is off
+PASS enabled again says AI image detection is unavailable
+PASS DNR allow rules keep only registrable public-suffix entries
+PASS DNR allows www.co.uk but not unrelated co.uk sites
+PASS DNR allows www.com.au but not unrelated com.au sites
+PASS DNR allows www.co.jp but not unrelated co.jp sites
+PASS DNR keyword rule is case-insensitive
+PASS DNR keyword rule does not decode percent encoding
+
+20 passed, 0 failed
+v026 edge pipeline: initialization and metadata
+  ok   warmUp succeeds through real messaging
+  ok   status ready
+  ok   status reports configured provider
+  ok   status reports allowlisted provider metadata
+v026 edge pipeline: successful inference and repeated requests
+  ok   safe data URL response
+  ok   explicit data URL response
+  ok   suggestive data URL response
+  ok   normalized evidence reached the response
+  ok   provider created once for the runtime instance
+  ok   repeated requests reuse one provider instance
+  ok   URL fetch path reaches provider
+v026 edge pipeline: invalid provider responses never safe
+  ok   malformed is rejected (never safe/explicit/suggestive)
+  ok   noevidence is rejected (never safe/explicit/suggestive)
+  ok   badverdict is rejected (never safe/explicit/suggestive)
+  ok   badevidence is rejected (never safe/explicit/suggestive)
+  ok   invaliddims is rejected (never safe/explicit/suggestive)
+  ok   unknown is rejected (never safe/explicit/suggestive)
+  ok   throw is rejected (never safe/explicit/suggestive)
+  ok   timeout is rejected (never safe/explicit/suggestive)
+v026 edge pipeline: queue saturation
+  ok   saturation returns busy
+  ok   all saturated requests answered with safe/busy/error
+  ok   busy is never a verdict
+v026 edge pipeline: offscreen disposal during pending work
+  ok   pending work never returns an old-provider result as safe
+v026 edge pipeline: offscreen recovery after disposal
+  ok   offscreen reopens and provider becomes ready
+  ok   request after disposal succeeds
+v026 edge pipeline: AI unavailable and recovery
+  ok   failed initialization returns error, not safe
+  ok   recovery after unavailable returns safe
+v026 edge pipeline: real content request and content response handling
+  ok   content explicit image is marked
+  ok   content suggestive image is marked
+  ok   content safe image stays unmarked
+  ok   content error result (malformed) is never safe-marked
+  ok   local fixture requests came from the page and background
+
+32 passed, 0 failed
+  ok   injected test provider becomes ready
+  ok   fast inference returns safe before timeout tests
+v027 edge timeout: hung inference returns explicit timeout error
+  ok   hung request returns inference-timeout
+  ok   timeout fires near the production deadline
+  ok   timed-out response is never safe/explicit/suggestive
+  ok   work during stalled inference is refused immediately
+  ok   stalled refusal is fast
+v027 edge timeout: close/reopen recovers from hung work
+  ok   offscreen closes after hung work
+  ok   offscreen reopen after hung work returns safe
+v027 edge timeout: late result after timeout is ignored
+  ok   late URL request returns inference-timeout
+  ok   late request times out near the deadline
+  ok   late result wrote no cache entry
+  ok   request after late result returns safe
+  ok   late result retired the provider and reloaded a fresh instance
+
+14 passed, 0 failed
+  ok   bundled model SHA-256 matches frozen hash
+  ok   ONNX model input metadata is correct
+  ok   ONNX model output metadata is correct
+  ok   ONNX model labels metadata has 18 classes and AGPL-3.0 note
+v027 real nudenet: extension and model initialization
+  ok   warmUp loads the real provider and model
+  ok   status ready after real model load
+  ok   status reports configured provider metadata
+  ok   status reports provider is runtime-allowlisted
+  ok   status reports model-free false and 18 labels
+v027 real nudenet: harmless fixture inference (100 requests)
+  ok   100 inference requests completed
+  ok   all 100 requests returned a verdict
+  ok   no malformed or invalid provider result
+  ok   no inference errors
+  ok   all results carry valid normalized evidence
+  ok   every valid result agrees with the shared policy boundary
+  ok   repeated runs on each fixture are stable
+  ok   valid response evidence identifies provider/model/version/schema
+v027 real nudenet: URL fetch path and invalid input
+  ok   background URL fetch path reaches the real provider
+  ok   undecodable image returns an error, never safe
+v027 real nudenet: content script request and response
+  ok   content script scanned all local fixture images
+  ok   content image marks agree with the shared-policy verdict
+  ok   local fixture requests came from the content page
+v027 real nudenet: offscreen disposal, reinit and worker recovery
+  ok   offscreen closes and disposes the provider
+  ok   status after close is not ready and not safe-marked
+  ok   next request reinitializes the real provider
+  ok   provider becomes ready again after reinitialization
+  ok   background worker and offscreen recover after extension reload
+v027 real nudenet: initialization failure (model file absent)
+  ok   missing model initialization returns an error, never safe
+  ok   status reports unavailable after failed initialization
+  ok   failed initialization does not claim safe or model-free
+
+30 passed, 0 failed
+Tool availability:
+  bun: C:\Users\atnkh\AppData\Local\Programs\@codebufffreebuff-desktop\resources\bun\bun.EXE
+  python: C:\Users\atnkh\AppData\Local\Programs\Python\Python312\python.EXE
+  edge: not on PATH (browser tests may skip)
+
+=== Bun unit tests ===
+C:\Users\atnkh\AppData\Local\Programs\@codebufffreebuff-desktop\resources\bun\bun.EXE test
+PASS (exit 0)
+
+=== Bun tools/v020_backup_restore.mjs ===
+C:\Users\atnkh\AppData\Local\Programs\@codebufffreebuff-desktop\resources\bun\bun.EXE tools/v020_backup_restore.mjs
+PASS (exit 0)
+
+=== Bun tools/v020_diagnostic_privacy.mjs ===
+C:\Users\atnkh\AppData\Local\Programs\@codebufffreebuff-desktop\resources\bun\bun.EXE tools/v020_diagnostic_privacy.mjs
+PASS (exit 0)
+
+=== Bun tools/domains_keywords_test.mjs ===
+C:\Users\atnkh\AppData\Local\Programs\@codebufffreebuff-desktop\resources\bun\bun.EXE tools/domains_keywords_test.mjs
+PASS (exit 0)
+
+=== Bun tools/rules_test.mjs ===
+C:\Users\atnkh\AppData\Local\Programs\@codebufffreebuff-desktop\resources\bun\bun.EXE tools/rules_test.mjs
+PASS (exit 0)
+
+=== Bun tools/custom_keywords_test.mjs ===
+C:\Users\atnkh\AppData\Local\Programs\@codebufffreebuff-desktop\resources\bun\bun.EXE tools/custom_keywords_test.mjs
+PASS (exit 0)
+
+=== Bun tools/backup_custom_keywords_test.mjs ===
+C:\Users\atnkh\AppData\Local\Programs\@codebufffreebuff-desktop\resources\bun\bun.EXE tools/backup_custom_keywords_test.mjs
+PASS (exit 0)
+
+=== Bun tools/keyword_consistency_test.mjs ===
+C:\Users\atnkh\AppData\Local\Programs\@codebufffreebuff-desktop\resources\bun\bun.EXE tools/keyword_consistency_test.mjs
+PASS (exit 0)
+
+=== Bun tools/content_test.mjs ===
+C:\Users\atnkh\AppData\Local\Programs\@codebufffreebuff-desktop\resources\bun\bun.EXE tools/content_test.mjs
+PASS (exit 0)
+
+=== Bun tools/diagnostics_build_type_test.mjs ===
+C:\Users\atnkh\AppData\Local\Programs\@codebufffreebuff-desktop\resources\bun\bun.EXE tools/diagnostics_build_type_test.mjs
+PASS (exit 0)
+
+=== Bun tools/shorts_settings_test.mjs ===
+C:\Users\atnkh\AppData\Local\Programs\@codebufffreebuff-desktop\resources\bun\bun.EXE tools/shorts_settings_test.mjs
+PASS (exit 0)
+
+=== Bun tools/activity_ai_status_test.mjs ===
+C:\Users\atnkh\AppData\Local\Programs\@codebufffreebuff-desktop\resources\bun\bun.EXE tools/activity_ai_status_test.mjs
+PASS (exit 0)
+
+=== Bun tools/model_free_bg_test.mjs ===
+C:\Users\atnkh\AppData\Local\Programs\@codebufffreebuff-desktop\resources\bun\bun.EXE tools/model_free_bg_test.mjs
+PASS (exit 0)
+
+=== Bun tools/policy_test.mjs ===
+C:\Users\atnkh\AppData\Local\Programs\@codebufffreebuff-desktop\resources\bun\bun.EXE tools/policy_test.mjs
+PASS (exit 0)
+
+=== Bun tools/v022_mock_provider_test.mjs ===
+C:\Users\atnkh\AppData\Local\Programs\@codebufffreebuff-desktop\resources\bun\bun.EXE tools/v022_mock_provider_test.mjs
+PASS (exit 0)
+
+=== Bun tools/v024_golden_parity_test.mjs ===
+C:\Users\atnkh\AppData\Local\Programs\@codebufffreebuff-desktop\resources\bun\bun.EXE tools/v024_golden_parity_test.mjs
+PASS (exit 0)
+
+=== Bun tools/v024_evidence_test.mjs ===
+C:\Users\atnkh\AppData\Local\Programs\@codebufffreebuff-desktop\resources\bun\bun.EXE tools/v024_evidence_test.mjs
+PASS (exit 0)
+
+=== Bun tools/v025_evidence_schema_test.mjs ===
+C:\Users\atnkh\AppData\Local\Programs\@codebufffreebuff-desktop\resources\bun\bun.EXE tools/v025_evidence_schema_test.mjs
+PASS (exit 0)
+
+=== Bun tools/v025_golden_parity_test.mjs ===
+C:\Users\atnkh\AppData\Local\Programs\@codebufffreebuff-desktop\resources\bun\bun.EXE tools/v025_golden_parity_test.mjs
+PASS (exit 0)
+
+=== Bun tools/v025_provider_conformance_test.mjs ===
+C:\Users\atnkh\AppData\Local\Programs\@codebufffreebuff-desktop\resources\bun\bun.EXE tools/v025_provider_conformance_test.mjs
+PASS (exit 0)
+
+=== Bun tools/v025_multi_model_adapter_test.mjs ===
+C:\Users\atnkh\AppData\Local\Programs\@codebufffreebuff-desktop\resources\bun\bun.EXE tools/v025_multi_model_adapter_test.mjs
+PASS (exit 0)
+
+=== Bun tools/v025_pipeline_test.mjs ===
+C:\Users\atnkh\AppData\Local\Programs\@codebufffreebuff-desktop\resources\bun\bun.EXE tools/v025_pipeline_test.mjs
+PASS (exit 0)
+
+=== Bun tools/v025_cache_test.mjs ===
+C:\Users\atnkh\AppData\Local\Programs\@codebufffreebuff-desktop\resources\bun\bun.EXE tools/v025_cache_test.mjs
+PASS (exit 0)
+
+=== Bun tools/v025_security_test.mjs ===
+C:\Users\atnkh\AppData\Local\Programs\@codebufffreebuff-desktop\resources\bun\bun.EXE tools/v025_security_test.mjs
+PASS (exit 0)
+
+=== Bun tools/v026_provider_factory_test.mjs ===
+C:\Users\atnkh\AppData\Local\Programs\@codebufffreebuff-desktop\resources\bun\bun.EXE tools/v026_provider_factory_test.mjs
+PASS (exit 0)
+
+=== Bun tools/v026_provider_conformance_test.mjs ===
+C:\Users\atnkh\AppData\Local\Programs\@codebufffreebuff-desktop\resources\bun\bun.EXE tools/v026_provider_conformance_test.mjs
+PASS (exit 0)
+
+=== Bun tools/v026_adapter_gate_test.mjs ===
+C:\Users\atnkh\AppData\Local\Programs\@codebufffreebuff-desktop\resources\bun\bun.EXE tools/v026_adapter_gate_test.mjs
+PASS (exit 0)
+
+=== Bun tools/v026_cache_provider_change_test.mjs ===
+C:\Users\atnkh\AppData\Local\Programs\@codebufffreebuff-desktop\resources\bun\bun.EXE tools/v026_cache_provider_change_test.mjs
+PASS (exit 0)
+
+=== Bun tools/v026_provider_lifecycle_test.mjs ===
+C:\Users\atnkh\AppData\Local\Programs\@codebufffreebuff-desktop\resources\bun\bun.EXE tools/v026_provider_lifecycle_test.mjs
+PASS (exit 0)
+
+=== Bun tools/v026_security_test.mjs ===
+C:\Users\atnkh\AppData\Local\Programs\@codebufffreebuff-desktop\resources\bun\bun.EXE tools/v026_security_test.mjs
+PASS (exit 0)
+
+=== Bun tools/v027_timeout_recovery_test.mjs ===
+C:\Users\atnkh\AppData\Local\Programs\@codebufffreebuff-desktop\resources\bun\bun.EXE tools/v027_timeout_recovery_test.mjs
+PASS (exit 0)
+
+=== Bun tools/v027_privacy_test.mjs ===
+C:\Users\atnkh\AppData\Local\Programs\@codebufffreebuff-desktop\resources\bun\bun.EXE tools/v027_privacy_test.mjs
+PASS (exit 0)
+
+=== Bun tools/v028_page_text_test.mjs ===
+C:\Users\atnkh\AppData\Local\Programs\@codebufffreebuff-desktop\resources\bun\bun.EXE tools/v028_page_text_test.mjs
+PASS (exit 0)
+
+=== Python research tests ===
+C:\Users\atnkh\AppData\Local\Programs\Python\Python312\python.EXE tools/model_research/tests.py
+PASS (exit 0)
+
+=== Model-free build tests ===
+C:\Users\atnkh\AppData\Local\Programs\Python\Python312\python.EXE tools/model_free_build_test.py
+PASS (exit 0)
+
+=== Build required files tests ===
+C:\Users\atnkh\AppData\Local\Programs\Python\Python312\python.EXE tools/build_required_files_test.py
+PASS (exit 0)
+
+=== V026 build boundary tests ===
+C:\Users\atnkh\AppData\Local\Programs\Python\Python312\python.EXE tools/v026_build_boundary_test.py
+PASS (exit 0)
+
+=== Browser tools/browser_status_test.py ===
+C:\Users\atnkh\AppData\Local\Programs\Python\Python312\python.EXE tools/browser_status_test.py
+PASS (exit 0)
+
+=== Browser tools/browser_content_test.py ===
+C:\Users\atnkh\AppData\Local\Programs\Python\Python312\python.EXE tools/browser_content_test.py
+PASS (exit 0)
+
+=== Browser tools/browser_lifecycle_test.py ===
+C:\Users\atnkh\AppData\Local\Programs\Python\Python312\python.EXE tools/browser_lifecycle_test.py
+PASS (exit 0)
+
+=== Browser tools/browser_smoke.py ===
+C:\Users\atnkh\AppData\Local\Programs\Python\Python312\python.EXE tools/browser_smoke.py
+PASS (exit 0)
+
+=== Browser tools/browser_model_free_test.py ===
+C:\Users\atnkh\AppData\Local\Programs\Python\Python312\python.EXE tools/browser_model_free_test.py
+PASS (exit 0)
+
+=== Browser tools/browser_provider_pipeline_test.py ===
+C:\Users\atnkh\AppData\Local\Programs\Python\Python312\python.EXE tools/browser_provider_pipeline_test.py
+PASS (exit 0)
+
+=== Browser tools/browser_timeout_recovery_test.py ===
+C:\Users\atnkh\AppData\Local\Programs\Python\Python312\python.EXE tools/browser_timeout_recovery_test.py
+PASS (exit 0)
+
+=== Browser tools/browser_real_nudenet_pipeline_test.py ===
+C:\Users\atnkh\AppData\Local\Programs\Python\Python312\python.EXE tools/browser_real_nudenet_pipeline_test.py
+PASS (exit 0)
+
+=== Browser tools/browser_page_text_test.py ===127.0.0.1 - - [19/Dec/2026 11:46:10] "GET /tools/_page_text_fixture.html HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 11:46:10] code 404, message File not found
+127.0.0.1 - - [19/Dec/2026 11:46:10] "GET /favicon.ico HTTP/1.1" 404 -
+PASS extraction returns text :: 147
+PASS heading present :: Visible Heading Hello world. This is a harmless synthetic page for research. Caf
+PASS paragraph present
+PASS unicode present
+PASS hidden excluded (display:none)
+PASS hidden excluded (visibility:hidden)
+PASS aria-hidden excluded
+PASS input value excluded
+PASS textarea excluded
+PASS contenteditable excluded
+PASS script excluded
+PASS style excluded
+PASS noscript excluded
+PASS duplicate collapsed :: 1
+
+14 passed, 0 failed
+  ok   an invalid redirect URL makes Edge refuse the redirect rules
+  ok   the fallback writes plain block rules
+  ok   no refused redirect rule stays in the dynamic rules
+  ok   a curated adult domain matches a plain block action
+  ok   the plain block rule blocks a real navigation without a block page
+  ok   popup shows partial protection in amber with the missing block page
+  ok   options shows the refused block page banner and the browser error
+  ok   clearing the custom URL restores redirect mode with no error
+  ok   popup is green and operational again
+{
+  "date": "2026-12-19 11:46:11",
+  "browser": "Microsoft Edge 159.0.4402.55",
+  "extension_name": "PornGuard AI - Content Blocker",
+  "extension_version": "0.14.1",
+  "checks": [
+    {
+      "name": "an invalid redirect URL makes Edge refuse the redirect rules",
+      "ok": true,
+      "detail": "{\"ruleCount\": 66, \"ruleError\": \"Rule with id 4 does not provide a valid URL for action.redirect.url key.\", \"ruleMode\": \"block\"}"
+    },
+    {
+      "name": "the fallback writes plain block rules",
+      "ok": true,
+      "detail": "{\"ruleCount\": 66, \"ruleError\": \"Rule with id 4 does not provide a valid URL for action.redirect.url key.\", \"ruleMode\": \"block\"}"
+    },
+    {
+      "name": "no refused redirect rule stays in the dynamic rules",
+      "ok": true,
+      "detail": "{\"total\": 66, \"types\": [\"block\", \"redirect\"], \"has_bad_redirect\": false}"
+    },
+    {
+      "name": "a curated adult domain matches a plain block action",
+      "ok": true,
+      "detail": "{\"matched\": [{\"ruleId\": 4, \"rulesetId\": \"_dynamic\"}], \"action_type\": \"block\", \"rule_id\": 4}"
+    },
+    {
+      "name": "the plain block rule blocks a real navigation without a block page",
+      "ok": true,
+      "detail": "{\"landed\": \"https://pornhub.com/\", \"errorText\": \"net::ERR_BLOCKED_BY_CLIENT\", \"frameId\": \"48DF34DAD0EBC0DEAC0D6B1E33DECD73\"}"
+    },
+    {
+      "name": "popup shows partial protection in amber with the missing block page",
+      "ok": true,
+      "detail": "{\"text\": \"The AI is ready. Sites are blocked, but the block page cannot show.\", \"dot\": \"dot warn\", \"enabled\": true}"
+    },
+    {
+      "name": "options shows the refused block page banner and the browser error",
+      "ok": true,
+      "detail": "{\"text\": \"The AI is ready. Sites are blocked, but the block page cannot show.\", \"dot\": \"dot warn\", \"ruleBannerHidden\": false, \"ruleText\": \"The browser refused the block page link. Websites are blocked with no block page. Browser error: Rule with id 4 does not provide a valid URL for action.redirect.url key.\"}"
+    },
+    {
+      "name": "clearing the custom URL restores redirect mode with no error",
+      "ok": true,
+      "detail": "{\"ruleCount\": 66, \"ruleError\": \"\", \"ruleMode\": \"redirect\"}"
+    },
+    {
+      "name": "popup is green and operational again",
+      "ok": true,
+      "detail": "{\"text\": \"AI ready. 501395 sites on the list. 66 rules active. 0 flagged items remembered.\", \"dot\": \"dot ok\", \"enabled\": true}"
+    }
+  ],
+  "extension_id": "icfoopbdajampppddapmafnljlhnflif",
+  "fallback_state": {
+    "ruleCount": 66,
+    "ruleError": "Rule with id 4 does not provide a valid URL for action.redirect.url key.",
+    "ruleMode": "block"
+  },
+  "dynamic_actions": {
+    "total": 66,
+    "types": [
+      "block",
+      "redirect"
+    ],
+    "has_bad_redirect": false
+  },
+  "matched_curated": {
+    "matched": [
+      {
+        "ruleId": 4,
+        "rulesetId": "_dynamic"
+      }
+    ],
+    "action_type": "block",
+    "rule_id": 4
+  },
+  "blocked_navigation": {
+    "landed": "https://pornhub.com/",
+    "errorText": "net::ERR_BLOCKED_BY_CLIENT",
+    "frameId": "48DF34DAD0EBC0DEAC0D6B1E33DECD73"
+  },
+  "ui": {
+    "popup": {
+      "text": "The AI is ready. Sites are blocked, but the block page cannot show.",
+      "dot": "dot warn",
+      "enabled": true
+    },
+    "options": {
+      "text": "The AI is ready. Sites are blocked, but the block page cannot show.",
+      "dot": "dot warn",
+      "ruleBannerHidden": false,
+      "ruleText": "The browser refused the block page link. Websites are blocked with no block page. Browser error: Rule with id 4 does not provide a valid URL for action.redirect.url key."
+    }
+  },
+  "restored_state": {
+    "ruleCount": 66,
+    "ruleError": "",
+    "ruleMode": "redirect"
+  },
+  "summary": {
+    "passed": 9,
+    "failed": 0
+  }
+}
+
+9 passed, 0 failed
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 54824)
+Exception occurred during processing of request from ('127.0.0.1', 65293)
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+----------------------------------------
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 54320)
+Traceback (most recent call last):
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+----------------------------------------
+PASS dashboard: keyword appears in saved list
+PASS dashboard: keyword persisted to settings
+PASS rules: URL keyword DNR rule is applied before navigation
+PASS URL scope: matching URL redirects to blocked page
+PASS visible text: matching card gets hidden class
+PASS visible text: unrelated card not hidden
+PASS visible text: input field not hidden
+PASS visible text: dynamically inserted matching text gets hidden
+PASS title scope: overlay shows on title match
+PASS dashboard: edit updates list
+PASS rules: edit replaces the old URL rule with the new one
+PASS edit: old value no longer triggers redirect
+PASS disable: matching stops
+PASS enable: matching resumes
+PASS dashboard: delete removes rule
+PASS restart prep: keyword saved
+PASS restart: keyword persists
+PASS 40-token cap: rules apply without error
+PASS 40-token cap: 45th keyword still blocks via content script
+PASS URL scope: non-ASCII keyword blocks via content script
+PASS visible text: hidden text excluded (no crash, hidden div not marked)
+PASS URL scope: any_word case-insensitive blocks
+
+22 passed, 0 failed
+
+TOTAL: 22 passed, 0 failed
+report: tools\browser_keyword_acceptance_report.json
+PASS dashboard: Shorts & Reels section shows all three platforms
+PASS dashboard: verification is labelled PARTIAL / NOT TESTED, not full
+PASS dashboard: master switch and platform switches start on
+PASS youtube: Shorts shelf entry point is hidden
+PASS youtube: Shorts card containing a /shorts/ link is hidden
+PASS youtube: Shorts navigation entry point is hidden
+PASS youtube: dynamically added Shorts card is hidden
+PASS youtube: ordinary video card, normal navigation and page text are preserved
+PASS youtube: nested link inside a hidden shelf is not processed again
+PASS youtube: hidden element carries the youtube platform marker
+PASS youtube: repeated sweeps do not add duplicate class changes
+PASS youtube spa: Shorts card is hidden on the home route
+PASS youtube spa: navigating to /shorts/ hides the short player
+PASS youtube spa: short route shows a notice and keeps normal controls
+PASS youtube spa: navigating to a normal watch page removes the short marks
+PASS youtube spa: notice is removed on a normal page
+PASS youtube spa: ordinary video on the watch route is not hidden
+PASS instagram: Reel card is hidden
+PASS instagram: Reels navigation entry point is hidden
+PASS instagram: dynamically added Reel card is hidden
+PASS instagram: ordinary post, ordinary video and home navigation are preserved
+PASS instagram: hidden element carries the instagram platform marker
+PASS instagram: /reels/ route hides the Reel player video
+PASS instagram: /reels/ route shows a notice and keeps the page navigation
+PASS facebook: Reel card is hidden
+PASS facebook: Reels navigation entry point is hidden
+PASS facebook: dynamically added Reel card is hidden
+PASS facebook: ordinary post, ordinary video and home navigation are preserved
+PASS facebook: hidden element carries the facebook platform marker
+PASS facebook: /reel/ route hides the Reel player video
+PASS facebook: /reel/ route shows a notice
+PASS changed structure: unknown layout is not hidden or broken
+PASS changed structure: ordinary video and link remain available
+PASS switch: disabling Instagram Reels saves only its own preference
+PASS switch: Instagram off clears hidden Reel cards
+PASS switch: Instagram off shows the Reels entry point again
+PASS isolation: YouTube remains protected while Instagram is off
+PASS isolation: Facebook remains protected while Instagram is off
+PASS switch: turning YouTube off cleans the hidden Shorts card on an open page
+PASS switch: turned-off YouTube content is visible again
+PASS isolation: Facebook stays protected when YouTube is off
+PASS switch: turning YouTube back on re-hides Shorts on the open page
+PASS master: turning the master switch off saves shorts=false
+PASS master: saved platform choices are kept when master is off
+PASS master: dashboard explains that all platform protections are off
+PASS master: YouTube Shorts are visible while master is off
+PASS master: Instagram Reel card is visible while master is off
+PASS master: turning master off cleans an open page
+PASS master: turning master on restores YouTube active and Instagram still off in storage
+PASS global: disabling protection removes Shorts hiding on an open page
+PASS global: enabling protection restores Shorts hiding
+PASS persistence: settings before restart include master on, Instagram off
+PASS persistence: Shorts/Reels settings survive browser restart
+PASS persistence: YouTube protection still applies after restart
+PASS persistence: Instagram remains off after restart
+PASS persistence: Facebook protection still applies after restart
+
+TOTAL: 56 passed, 0 failed
+Platform verification: YouTube PARTIAL, Instagram PARTIAL, Facebook PARTIAL (synthetic Edge fixtures; live page structures not tested)
+report: tools\browser_shorts_acceptance_report.json
+PASS dashboard has all seven sections in order
+PASS each sidebar button shows only its section
+PASS placeholder text removed: Some sections are still being migrated
+PASS placeholder text removed: No changes in this phase
+PASS placeholder text removed: Diagnostics are available on the legacy settings page
+PASS placeholder text removed: General settings are on the legacy settings page
+PASS accuracy is explicitly NOT MEASURED
+PASS overview shows model-free build and Unavailable runtime
+PASS overview protection state matches model-free limitation
+PASS overview shows keyword count
+PASS AI section separates build type: model-free
+PASS AI section runtime state: Unavailable
+PASS AI section explains model-not-bundled
+PASS capability rows list six capabilities
+PASS model-free website filtering available
+PASS model-free URL keyword blocking available
+PASS model-free page title/text matching available
+PASS model-free Image scanning unavailable
+PASS model-free Video poster scanning unavailable
+PASS model-free Video frame sampling unavailable
+PASS model-free provider is None
+PASS runtime table has no invented latency
+PASS accuracy marked NOT MEASURED
+PASS warm-up in model-free build stays Unavailable
+PASS settings section loads saved values
+PASS adult site is blocked while protection is on
+PASS protection master switch saves enabled=false
+PASS protection off clears network rules in engine
+PASS protection master switch off stops website blocking in engine
+PASS protection master switch saves enabled=true
+PASS protection on restores network rules in engine
+PASS protection master switch on restores website blocking
+PASS blockAdult switch saves false
+PASS blockAdult off stops adult-site rule in engine
+PASS blockAdult on restores adult-site blocking
+PASS switch setSafeSearch saves safeSearch=false
+PASS switch setSafeSearch saves safeSearch=true again
+PASS switch setQuotes saves quotes=false
+PASS switch setQuotes saves quotes=true again
+PASS switch setReveal saves revealSuggestive=false
+PASS switch setReveal saves revealSuggestive=true again
+PASS sensitivity and block style selects save
+PASS model-free page reports media as not scanned
+PASS not scanned is never counted as clean image
+PASS not scanned is not counted as failed inference
+PASS activity table shows Items not scanned at least 2
+PASS activity table shows zero scanned images in model-free
+PASS activity table includes labels and definitions
+PASS activity unit says scan attempts, not unique media
+PASS average latency has no data yet
+PASS diagnostic preview generated
+PASS diagnostic buildType is model-free
+PASS diagnostic runtimeState is unavailable
+PASS diagnostic capabilities encode model-free limits
+PASS diagnostic activity counts not scanned
+PASS diagnostic accuracy NOT MEASURED
+PASS diagnostic contains no sentinel: PRIVATE_SITE_SENTINEL.test
+PASS diagnostic contains no sentinel: PRIVATE_KEYWORD_SENTINEL
+PASS diagnostic contains no sentinel: PRIVATE_MESSAGE_SENTINEL
+PASS diagnostic contains no sentinel: https://PRIVATE_REDIRECT_SENTINEL.test/x
+PASS stored activity has no private strings
+PASS stored activity contains counters and timestamps only
+PASS activity counters survive browser restart
+PASS dashboard after restart still shows not scanned
+PASS activity reset clears counters
+PASS activity reset refreshes dashboard
+PASS activity reset status shown
+PASS model-backed package reports build type model-backed
+PASS model-backed runtime becomes Ready
+PASS engine reports ready and wasm provider
+PASS model initialization succeeded with measured time
+PASS runtime table shows wasm provider
+PASS runtime table shows initialization success
+PASS all capabilities available when model ready and rules work
+PASS accuracy still NOT MEASURED
+PASS model-backed image scan returns a verdict and is counted
+PASS safe image is not flagged
+PASS latency recorded for valid scan
+PASS activity table shows scanned image count
+PASS activity table shows measured average latency
+PASS successful scan rate is shown as rate, not accuracy
+PASS failed inference is counted separately
+PASS failed inference still leaves scanned count only for valid images
+PASS successful scan rate drops below 100 after failure
+PASS same-origin video frame captured, scanned and counted separately
+PASS video frames are not added to image totals
+PASS cross-origin video capture is counted as unavailable
+PASS unavailable capture never counted as scanned or clean
+PASS activity dashboard shows unavailable captures at least 1
+PASS activity dashboard shows failed inference at least 1
+PASS activity dashboard shows video frames scanned
+PASS model-backed diagnostic generated
+PASS diagnostic buildType model-backed
+PASS diagnostic capabilities include image scanning
+PASS diagnostic runtime reports wasm and init success
+PASS diagnostic runtime reports inference latency measurements
+PASS diagnostic runtime reports failures/timeouts/queue
+PASS diagnostic activity counts scanned images/frames/failures/captures
+PASS model-backed activity reset clears all counters
+PASS engine runtime still Ready after activity reset
+TOTAL: 100 passed, 0 failed
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 64300)
+Traceback (most recent call last):
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+----------------------------------------
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+Exception occurred during processing of request from ('127.0.0.1', 65211)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+----------------------------------------
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 64493)
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 56951)
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 61476)
+Traceback (most recent call last):
+----------------------------------------
+----------------------------------------
+----------------------------------------
+----------------------------------------
+----------------------------------------
+----------------------------------------
+----------------------------------------
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 60257)
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 56261)
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 64915)
+Exception occurred during processing of request from ('127.0.0.1', 57418)
+----------------------------------------
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+Exception occurred during processing of request from ('127.0.0.1', 53331)
+Exception occurred during processing of request from ('127.0.0.1', 54792)
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 63424)
+Traceback (most recent call last):
+Exception occurred during processing of request from ('127.0.0.1', 62228)
+Traceback (most recent call last):
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 54817)
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 60764)
+Traceback (most recent call last):
+Exception occurred during processing of request from ('127.0.0.1', 60816)
+Exception occurred during processing of request from ('127.0.0.1', 62579)
+Traceback (most recent call last):
+Exception occurred during processing of request from ('127.0.0.1', 59239)
+Traceback (most recent call last):
+Exception occurred during processing of request from ('127.0.0.1', 56474)
+Traceback (most recent call last):
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+Exception occurred during processing of request from ('127.0.0.1', 55564)
+Traceback (most recent call last):
+----------------------------------------
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+Traceback (most recent call last):
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+Exception occurred during processing of request from ('127.0.0.1', 61478)
+----------------------------------------
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+Traceback (most recent call last):
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+----------------------------------------
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+Exception occurred during processing of request from ('127.0.0.1', 59809)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+Traceback (most recent call last):
+Exception occurred during processing of request from ('127.0.0.1', 60825)
+Traceback (most recent call last):
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+Traceback (most recent call last):
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+Traceback (most recent call last):
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+Traceback (most recent call last):
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+Exception occurred during processing of request from ('127.0.0.1', 54377)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+Traceback (most recent call last):
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+Traceback (most recent call last):
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+Traceback (most recent call last):
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+----------------------------------------
+----------------------------------------
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+----------------------------------------
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+----------------------------------------
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+----------------------------------------
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+----------------------------------------
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+----------------------------------------
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+----------------------------------------
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+----------------------------------------
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+----------------------------------------
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+----------------------------------------
+----------------------------------------
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+----------------------------------------
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+----------------------------------------
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+----------------------------------------
+----------------------------------------
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+----------------------------------------
+----------------------------------------
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+----------------------------------------
+----------------------------------------
+----------------------------------------
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+----------------------------------------
+----------------------------------------
+PASS baseline: extension loaded, rules in redirect mode, no rule error
+PASS compatibility: manifest minimum_chrome_version is 116
+PASS compatibility: baseline rules stay inside the 5,000 dynamic rule limit of Chrome 116
+PASS baseline: existing adult list still blocks pornhub.com
+PASS baseline: unrelated clean host still has no match
+PASS baseline: adult URL keyword rule still matches
+PASS dashboard: Website Blocking section opens
+PASS dashboard: trusted exception bypass explanation is visible
+PASS dashboard: keyword section still saves a keyword
+PASS normalization: uppercase and trailing dot are stored as enforce-sub.test
+PASS dashboard: blocked website appears in table after add
+PASS saved: entry has id, enabled, scope and createdAt
+PASS applied: dynamic block rule for enforce-sub.test (host + subdomains) exists
+PASS request: enforce-sub.test root is blocked
+PASS request: www.enforce-sub.test subdomain is blocked
+PASS request: unrelated similarly named notenforce-sub.test is not blocked
+PASS rule: similarly named enforce-sub.test.evil.test does not match the site rule
+PASS dashboard: exact-host entry saves includeSubdomains=false
+PASS applied: exact-host dynamic block rule has no subdomain prefix
+PASS request: exact-host enforce-exact.test root is blocked
+PASS request: sub.enforce-exact.test is NOT blocked by an exact-host rule
+PASS rule: testMatchOutcome matches root but not subdomain for exact-host rule
+PASS normalization: leading www, uppercase and trailing dot are stored as upper-test.test
+PASS applied: dynamic block rule for upper-test.test exists
+PASS request: uppercase URL host upper-test.test is blocked
+PASS validation: invalid and public-suffix inputs show 'Invalid domain'
+PASS validation: invalid and public-suffix inputs do not change stored blocklist
+PASS validation: public suffix co.uk is rejected by trusted exceptions without bypass prompt
+PASS dashboard: edit updates the saved hostname
+PASS dashboard: table shows edited-exact.test after edit and removes the old host
+PASS applied: old enforce-exact.test rule is removed after edit
+PASS applied: edited-exact.test rule is added after edit
+PASS request: old host enforce-exact.test is no longer blocked
+PASS request: edited host edited-exact.test is blocked
+PASS dashboard: scope button is present for exact-host entry
+PASS dashboard: scope button changes exact host to host + subdomains
+PASS applied: scope change adds subdomain-inclusive block rule for edited-exact.test
+PASS request: subdomain child.edited-exact.test is now blocked after scope change
+PASS dashboard: table scope text shows Host + subdomains
+PASS dashboard: disable checkbox saves enabled=false
+PASS applied: disabled enforce-sub.test rule is removed
+PASS request: disabled enforce-sub.test is no longer blocked
+PASS applied: re-enabled enforce-sub.test rule returns
+PASS request: re-enabled enforce-sub.test is blocked again
+PASS filter: search 'enforce' shows only matching hosts
+PASS filter: status Disabled shows no active entries
+PASS filter: status Active shows enforce-sub.test
+PASS filter: scope Exact host only hides subdomain-scope entries
+PASS trusted: bypass confirmation wording matches the required sentence
+PASS trusted: trusted exception saves enabled host with subdomains
+PASS applied: dynamic allow rule for allow-parent.test exists
+PASS rule: allow list rule has priority 300 and wins for allow-parent.test
+PASS request: allow-parent.test loads (exception allows request)
+PASS request: sub.allow-parent.test loads by subdomain-inclusive exception
+PASS conflict: adding a blocked host covered by an exact trusted entry asks for confirmation
+PASS applied: exact allow rule exists for exact-allow.test
+PASS applied: block rule also exists for exact-allow.test (not deleted)
+PASS request: exact-allow.test root loads (exact allowlist wins)
+PASS request: sub.exact-allow.test is blocked (exact allowlist does not cover subdomains)
+PASS conflict: same host in both lists is kept in both lists (not silently deleted)
+PASS conflict: adding a conflicting trusted exception shows bypass wording after conflict warning
+PASS applied: both allow and block rules exist for conflict-host.test
+PASS rule: allow rule (300) beats block rule (200) for conflict-host.test
+PASS request: conflict-host.test loads (exception wins)
+PASS conflict: narrower blocked subdomain under an allowed parent asks for confirmation
+PASS applied: block rule for bad.allow-parent.test exists
+PASS conflict: dashboard displays that allowlist overrides the blocked subdomain
+PASS request: narrower blocked subdomain bad.allow-parent.test loads (parent allowlist wins)
+PASS trusted: narrower trusted subdomain under a blocked parent is saved without a conflict warning
+PASS applied: allow rule exists for trusted good.block-parent.test
+PASS request: parent block-parent.test is blocked
+PASS request: other.block-parent.test is blocked
+PASS request: trusted good.block-parent.test loads
+PASS request: x.good.block-parent.test loads (trusted subdomain includes its subdomains)
+PASS trusted: disabling a trusted exception saves enabled=false
+PASS applied: disabled trusted subdomain allow rule is removed
+PASS rule: after disabling allowlist, block rule (200) is the effective match
+PASS request: good.block-parent.test is blocked again after its exception is disabled
+PASS trusted: re-enabling a trusted entry asks for bypass confirmation
+PASS applied: re-enabled trusted allow rule returns
+PASS request: good.block-parent.test loads again after its exception is re-enabled
+PASS trusted: edit updates the trusted hostname
+PASS applied: old allow-parent.test allow rule is removed
+PASS applied: new allow-parent2.test allow rule is present
+PASS trusted: delete removes the trusted entry
+PASS applied: deleted trusted allow rule is removed
+PASS request: deleted trusted host loads as a normal site
+PASS dashboard: delete removes the blocked website
+PASS applied: deleted upper-test.test block rule is removed
+PASS request: deleted upper-test.test is no longer blocked
+PASS content: custom keyword still hides matching text on a normal site (Phase 2A intact)
+PASS content: exact trusted exception bypasses keyword scanning on its own host
+PASS content: exact trusted exception does NOT bypass keyword scanning on a subdomain
+PASS content: deleted trusted exception no longer bypasses scanning on subdomains
+PASS rules: browser rejects an invalid DNR update
+PASS rules: failed DNR update leaves the previous dynamic rules unchanged
+PASS request: rules still block enforce-sub.test after the failed update
+PASS rules: failed rule update records ruleMode=failed and an error message
+PASS rules: failed applyRules keeps the previous working dynamic rule set
+PASS request: previous block still works while rule update is failed
+PASS rules: rule update recovers after the failure is cleared
+PASS applied: failtest.test block rule is applied after recovery
+PASS backup: export downloads a JSON backup with website entries
+PASS backup: exported entries include scope and enabled state
+PASS backup: malformed JSON is rejected and Apply is disabled
+PASS backup: bad schema and invalid entries are rejected and Apply is disabled
+PASS backup: failed imports preserve existing settings
+PASS import: bulk preview counts valid, duplicate and invalid lines
+PASS import: bulk apply is enabled when valid new hosts exist
+PASS import: valid new hosts are saved
+PASS import: invalid lines from bulk import are not saved
+PASS applied: imported bulk-valid.test block rule exists
+PASS dashboard: adding an existing host shows 'Already in list'
+PASS backup: valid exported backup previews and enables Apply
+PASS backup: restore through the settings page restores website entries
+PASS backup: restore re-applies the edited-exact.test block rule
+PASS request: restored edited-exact.test is blocked again
+PASS backup: bulk-valid.test not in the backup is removed by restore
+PASS persistence: multiple website entries exist before restart
+PASS persistence: blocked website entries survive browser restart unchanged
+PASS persistence: trusted exception entries survive browser restart unchanged----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 51040)
+----------------------------------------
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 63899)
+Exception occurred during processing of request from ('127.0.0.1', 63999)
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 64324)
+Exception occurred during processing of request from ('127.0.0.1', 55895)
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+Traceback (most recent call last):
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+----------------------------------------
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+----------------------------------------
+----------------------------------------
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+----------------------------------------
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 64271)
+Traceback (most recent call last):
+----------------------------------------
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+Exception occurred during processing of request from ('127.0.0.1', 57589)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+----------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\atnkh\AppData\Local\Programs\Python\Python312\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+----------------------------------------
+
+PASS persistence: rules re-apply after browser restart
+PASS request: block still enforced after browser restart
+PASS request: trusted exception still enforced after browser restart
+PASS persistence: dashboard shows website entries after browser restart
+PASS migration: legacy string arrays are converted to per-entry objects
+PASS migration: duplicate legacy strings collapse to one entry
+PASS migration: migrated entries are enabled, subdomain-inclusive, with id and createdAt
+PASS migration: migrated block entry gets a working DNR rule
+PASS migration: migrated allow entry gets a working allow rule
+PASS request: migrated legacy-block.test is blocked
+PASS request: migrated legacy-allow.test loads
+PASS migration: dashboard displays migrated entries
+PASS persistence: migrated entries survive a further browser restart as objects
+PASS persistence: migrated rule enforces after restart
+PASS request: migrated legacy-block.test still blocked after restart
+PASS limit: 200-entry stored list is applied as rules
+PASS limit: import over the 200-entry cap is refused with a message
+PASS limit: refused import preserves the existing 200 settings
+PASS limit: single add at the 200-entry cap is refused with a message
+PASS cleanup: test website entries are removed and their rules are gone
+
+TOTAL: 141 passed, 0 failed
+report: tools\browser_website_acceptance_report.json
+
+C:\Users\atnkh\AppData\Local\Programs\Python\Python312\python.EXE tools/browser_page_text_test.py
+PASS (exit 0)
+
+=== Browser tools/browser_fallback_test.py ===
+C:\Users\atnkh\AppData\Local\Programs\Python\Python312\python.EXE tools/browser_fallback_test.py
+PASS (exit 0)
+
+=== Browser tools/browser_keyword_acceptance_test.py ===
+C:\Users\atnkh\AppData\Local\Programs\Python\Python312\python.EXE tools/browser_keyword_acceptance_test.py
+PASS (exit 0)
+
+=== Browser tools/browser_shorts_acceptance_test.py ===
+C:\Users\atnkh\AppData\Local\Programs\Python\Python312\python.EXE tools/browser_shorts_acceptance_test.py
+PASS (exit 0)
+
+=== Browser tools/browser_ai_acceptance_test.py ===
+C:\Users\atnkh\AppData\Local\Programs\Python\Python312\python.EXE tools/browser_ai_acceptance_test.py
+PASS (exit 0)
+
+=== Browser tools/browser_website_acceptance_test.py ===
+C:\Users\atnkh\AppData\Local\Programs\Python\Python312\python.EXE tools/browser_website_acceptance_test.py
+PASS (exit 0)
+
+=== SUMMARY ===
+All required checks passed

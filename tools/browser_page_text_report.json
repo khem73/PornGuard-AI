@@ -1,0 +1,76 @@
+{
+  "results": [
+    {
+      "name": "extraction returns text",
+      "ok": true,
+      "detail": "147"
+    },
+    {
+      "name": "heading present",
+      "ok": true,
+      "detail": "Visible Heading Hello world. This is a harmless synthetic page for research. Caf"
+    },
+    {
+      "name": "paragraph present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "unicode present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hidden excluded (display:none)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hidden excluded (visibility:hidden)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "aria-hidden excluded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "input value excluded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "textarea excluded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "contenteditable excluded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "script excluded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "style excluded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "noscript excluded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "duplicate collapsed",
+      "ok": true,
+      "detail": "1"
+    }
+  ],
+  "passed": 14,
+  "failed": 0
+}

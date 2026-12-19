@@ -151,6 +151,23 @@ change is recommendation-only; credentials were not changed in this patch.
   supported by `MEMORY_LIMIT`/`MEMORY_MAX_AGE_MS` and `remember()` storing only
   flagged verdicts.
 
+## 6b. Credentialed fetch trace (detailed)
+
+| Field | Value |
+|---|---|
+| Initiating component | background.js `classifyUrl` (service worker) |
+| Destination origin | The page's own image/media URL origin (original media host) |
+| Credentials mode | `credentials: "include"` |
+| Headers | Standard fetch headers for the origin; no custom PornGuard headers |
+| Payload | None (GET image bytes) |
+| Cookies/auth | User's cookies for the image origin are sent (same as normal browsing) |
+| Redirect behaviour | Follows standard fetch redirect handling |
+| Information transmitted externally | Image request to origin only; bytes processed locally in offscreen WASM; no PornGuard endpoint |
+| Error handling | Failed fetch -> `{ error: "fetch-failed" }`, counted as failed inference, never clean |
+| Retention | Image bytes not persisted; only verdict metadata in mediaMemory (flagged URLs) |
+
+No browsing information or page content is transmitted to external services beyond the image origin.
+
 ## 7. Limits / not verified
 
 - Exact behaviour of storage deletion on uninstall is browser-defined and was

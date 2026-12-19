@@ -109,8 +109,6 @@ def launch(profile, ext_dir, headless, log_path, port=None):
         bs.edge_path(),
         f"--user-data-dir={profile}",
         f"--remote-debugging-port={port}",
-        f"--load-extension={ext_dir}",
-        f"--disable-extensions-except={ext_dir}",
         "--no-first-run", "--no-default-browser-check", "--disable-sync",
         "--disable-background-networking", "--disable-component-update",
         "--disable-features=Translate,MediaRouter,OptimizationHints",
@@ -123,7 +121,7 @@ def launch(profile, ext_dir, headless, log_path, port=None):
         args.insert(1, "--headless=new")
     out = open(log_path, "w", encoding="utf-8")
     proc = subprocess.Popen(args, stdout=out, stderr=subprocess.STDOUT)
-    return bs.Browser(proc, port)
+    return bs.Browser(proc, port, ext_dir=ext_dir)
 
 
 async def get_settings(browser, session):

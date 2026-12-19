@@ -1,0 +1,68 @@
+run 1: load=429 ms warm=35 errors=0 med=111.0 ms
+run 2: load=391 ms warm=35 errors=0 med=126.2 ms
+run 3: load=409 ms warm=35 errors=0 med=119.3 ms
+{
+  "initialization_success": 3,
+  "initialization_failures": 0,
+  "provider_load_ms": {
+    "count": 3,
+    "average_ms": 409.7,
+    "median_ms": 409,
+    "p95_ms": 429,
+    "max_ms": 429,
+    "min_ms": 391
+  },
+  "cold_to_ready_wall_ms": {
+    "count": 3,
+    "average_ms": 445.3,
+    "median_ms": 437.4,
+    "p95_ms": 461.6,
+    "max_ms": 461.6,
+    "min_ms": 437.0
+  },
+  "first_inference_provider": {
+    "count": 3,
+    "average_ms": 193.2,
+    "median_ms": 192.8,
+    "p95_ms": 195.1,
+    "max_ms": 195.1,
+    "min_ms": 191.7
+  },
+  "first_inference_wall": {
+    "count": 3,
+    "average_ms": 205.6,
+    "median_ms": 205.6,
+    "p95_ms": 208.6,
+    "max_ms": 208.6,
+    "min_ms": 202.7
+  },
+  "warm_valid_attempts": 105,
+  "warm_failed_attempts": 0,
+  "warm_provider_latency": {
+    "count": 105,
+    "average_ms": 118.0,
+    "median_ms": 118.9,
+    "p95_ms": 143.1,
+    "max_ms": 173.6,
+    "min_ms": 88.4
+  },
+  "warm_wall_latency": {
+    "count": 105,
+    "average_ms": 123.3,
+    "median_ms": 123.8,
+    "p95_ms": 151.4,
+    "max_ms": 178.6,
+    "min_ms": 92.2
+  },
+  "total_valid_attempts_incl_first": 108,
+  "all_outputs_stable": true,
+  "verdicts": {
+    "safe": 105
+  }
+}
+packaged model: C:\Users\atnkh\.config\freebuff-desktop\local-projects\2fd8040e-954e-490d-9e28-c12da5c22d97\guardian\dist\pornguard-ai-v031-dev\models\nudenet-320n.onnx
+model size: 12150158 bytes
+model SHA-256 before: c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f
+model hash matches expected packaged V031 model
+model SHA-256 after: c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f
+model hash unchanged after test

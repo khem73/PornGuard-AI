@@ -1,0 +1,444 @@
+{
+  "extension_name": "PornGuard AI - Content Blocker",
+  "tests": "v027_browser_real_nudenet_pipeline",
+  "checks": [
+    {
+      "name": "bundled model SHA-256 matches frozen hash",
+      "ok": true,
+      "detail": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f"
+    },
+    {
+      "name": "ONNX model input metadata is correct",
+      "ok": true,
+      "detail": "[[\"images\", \"tensor(float)\", [\"batch\", 3, \"height\", \"width\"]]]"
+    },
+    {
+      "name": "ONNX model output metadata is correct",
+      "ok": true,
+      "detail": "[[\"output0\", \"tensor(float)\", [\"batch\", 22, \"(floor(floor(floor(height/2 - 1/2)/2)/2) + 1)*(floor(floor(floor(width/2 - 1/2)/2)/2) + 1) + (floor(floor(floor(floor(height/2 - 1/2)/2)/2)/2) + 1)*(floor(floor(floor(floor(width/2 - 1/2)/2)/2)/2) + 1) + (floor(floor(floor(floor(floor(height/2 - 1/2)/2)/2)/2)/2) + 1)*(floor(floor(floor(floor(floor(width/2 - 1/2)/2)/2)/2)/2) + 1)\"]]]"
+    },
+    {
+      "name": "ONNX model labels metadata has 18 classes and AGPL-3.0 note",
+      "ok": true,
+      "detail": "{\"author\": \"Ultralytics\", \"version\": \"8.2.46\", \"license\": \"AGPL-3.0 License (https://ultralytics.com/license)\", \"imgsz\": \"[320, 320]\"}"
+    },
+    {
+      "name": "warmUp loads the real provider and model",
+      "ok": true,
+      "detail": "{\"ready\": true, \"ms\": 426}"
+    },
+    {
+      "name": "status ready after real model load",
+      "ok": true,
+      "detail": "{\"ready\": true, \"loading\": false, \"unavailable\": null, \"modelFree\": false, \"provider\": \"nudenet-320n\", \"providerAllowlisted\": true, \"model\": \"nudenet-320n\", \"modelVersion\": \"v0.14.1\", \"evidenceSchema\": \"pornguard-evidence/1\", \"queue\": 0, \"labels\": 18, \"threads\": 1, \"runtime\": {\"executionProvider\": \"wasm\", \"initialization\": {\"startedAt\": 1797660944375, \"ms\": 426, \"outcome\": \"success\", \"error\": \"\"},"
+    },
+    {
+      "name": "status reports configured provider metadata",
+      "ok": true,
+      "detail": "{\"ready\": true, \"loading\": false, \"unavailable\": null, \"modelFree\": false, \"provider\": \"nudenet-320n\", \"providerAllowlisted\": true, \"model\": \"nudenet-320n\", \"modelVersion\": \"v0.14.1\", \"evidenceSchema\": \"pornguard-evidence/1\", \"queue\": 0, \"labels\": 18, \"threads\": 1, \"runtime\": {\"executionProvider\": \"wasm\", \"initialization\": {\"startedAt\": 1797660944375, \"ms\": 426, \"outcome\": \"success\", \"error\": \"\"},"
+    },
+    {
+      "name": "status reports provider is runtime-allowlisted",
+      "ok": true,
+      "detail": "{\"ready\": true, \"loading\": false, \"unavailable\": null, \"modelFree\": false, \"provider\": \"nudenet-320n\", \"providerAllowlisted\": true, \"model\": \"nudenet-320n\", \"modelVersion\": \"v0.14.1\", \"evidenceSchema\": \"pornguard-evidence/1\", \"queue\": 0, \"labels\": 18, \"threads\": 1, \"runtime\": {\"executionProvider\": \"wasm\", \"initialization\": {\"startedAt\": 1797660944375, \"ms\": 426, \"outcome\": \"success\", \"error\": \"\"},"
+    },
+    {
+      "name": "status reports model-free false and 18 labels",
+      "ok": true,
+      "detail": "{\"ready\": true, \"loading\": false, \"unavailable\": null, \"modelFree\": false, \"provider\": \"nudenet-320n\", \"providerAllowlisted\": true, \"model\": \"nudenet-320n\", \"modelVersion\": \"v0.14.1\", \"evidenceSchema\": \"pornguard-evidence/1\", \"queue\": 0, \"labels\": 18, \"threads\": 1, \"runtime\": {\"executionProvider\": \"wasm\", \"initialization\": {\"startedAt\": 1797660944375, \"ms\": 426, \"outcome\": \"success\", \"error\": \"\"},"
+    },
+    {
+      "name": "100 inference requests completed",
+      "ok": true,
+      "detail": "100"
+    },
+    {
+      "name": "all 100 requests returned a verdict",
+      "ok": true,
+      "detail": "{\"successes\": 100, \"errors\": 0, \"malformed\": 0}"
+    },
+    {
+      "name": "no malformed or invalid provider result",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "no inference errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "all results carry valid normalized evidence",
+      "ok": true,
+      "detail": "100"
+    },
+    {
+      "name": "every valid result agrees with the shared policy boundary",
+      "ok": true,
+      "detail": "100"
+    },
+    {
+      "name": "repeated runs on each fixture are stable",
+      "ok": true,
+      "detail": "{\"0\": 1, \"1\": 1, \"2\": 1, \"3\": 1, \"4\": 1, \"5\": 1, \"6\": 1, \"7\": 1, \"8\": 1}"
+    },
+    {
+      "name": "valid response evidence identifies provider/model/version/schema",
+      "ok": true,
+      "detail": "{\"verdict\": \"safe\", \"score\": 0, \"explicit_score\": 0, \"suggestive_score\": 0, \"sensitivity\": \"medium\", \"provider\": \"nudenet-320n\", \"model\": \"nudenet-320n\", \"modelVersion\": \"v0.14.1\", \"evidence\": {\"schema\": \"pornguard-evidence/1\", \"provider\": \"nudenet-320n\", \"model\": \"nudenet-320n\", \"modelVersion\": \"v0.14.1\", \"status\": \"ok\", \"type\": \"detection\", \"category\": \"safe\", \"explicitScore\": 0, \"suggestiveScor"
+    },
+    {
+      "name": "background URL fetch path reaches the real provider",
+      "ok": true,
+      "detail": "{\"verdict\": \"safe\", \"score\": 0, \"explicit_score\": 0, \"suggestive_score\": 0, \"sensitivity\": \"medium\", \"reasons\": [], \"provider\": \"nudenet-320n\", \"model\": \"nudenet-320n\", \"modelVersion\": \"v0.14.1\", \"evidence\": {\"schema\": \"pornguard-evidence/1\", \"provider\": \"nudenet-320n\", \"model\": \"nudenet-320n\", \"mod"
+    },
+    {
+      "name": "undecodable image returns an error, never safe",
+      "ok": true,
+      "detail": "{\"error\": \"ai-failed\", \"reason\": \"The source image could not be decoded.\"}"
+    },
+    {
+      "name": "content script scanned all local fixture images",
+      "ok": true,
+      "detail": "{\"blocked\": 0, \"scanned\": 3}"
+    },
+    {
+      "name": "content image marks agree with the shared-policy verdict",
+      "ok": true,
+      "detail": "{\"state\": {\"real0\": {\"marked\": \"\", \"explicit\": false, \"suggestive\": false, \"hide\": false, \"retry\": \"\"}, \"real1\": {\"marked\": \"\", \"explicit\": false, \"suggestive\": false, \"hide\": false, \"retry\": \"\"}, \"real2\": {\"marked\": \"\", \"explicit\": false, \"suggestive\": false, \"hide\": false, \"retry\": \"\"}}, \"verdicts\": {\"real0\": \"safe\", \"real1\": \"safe\", \"real2\": \"safe\"}, \"ok\": true}"
+    },
+    {
+      "name": "local fixture requests came from the content page",
+      "ok": true,
+      "detail": "[('127.0.0.1:63542', '/img/real-1.jpg'), ('127.0.0.1:63542', '/img/real-2.jpg'), ('127.0.0.1:63542', '/img/real-0.jpg'), ('127.0.0.1:63542', '/img/real-1.jpg'), ('127.0.0.1:63542', '/img/real-2.jpg')]"
+    },
+    {
+      "name": "offscreen closes and disposes the provider",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "name": "status after close is not ready and not safe-marked",
+      "ok": true,
+      "detail": "{\"ready\": false, \"loading\": false, \"unavailable\": null, \"queue\": 0, \"modelFree\": false, \"provider\": \"nudenet-320n\", \"remembered\": 0}"
+    },
+    {
+      "name": "next request reinitializes the real provider",
+      "ok": true,
+      "detail": "{\"verdict\": \"safe\", \"score\": 0, \"explicit_score\": 0, \"suggestive_score\": 0, \"sensitivity\": \"medium\", \"reasons\": [], \"provider\": \"nudenet-320n\", \"model\": \"nudenet-320n\", \"modelVersion\": \"v0.14.1\", \"evidence\": {\"schema\": \"pornguard-evidence/1\", \"provider\": \"nudenet-320n\", \"model\": \"nudenet-320n\", \"mod"
+    },
+    {
+      "name": "provider becomes ready again after reinitialization",
+      "ok": true,
+      "detail": "{\"ready\": true, \"loading\": false, \"unavailable\": null, \"modelFree\": false, \"provider\": \"nudenet-320n\", \"providerAllowlisted\": true, \"model\": \"nudenet-320n\", \"modelVersion\": \"v0.14.1\", \"evidenceSchema\": \"pornguard-evidence/1\", \"queue\": 0, \"labels\": 18, \"threads\": 1, \"runtime\": {\"executionProvider\": \"wasm\", \"initialization\": {\"startedAt\": 1797660959510, \"ms\": 197, \"outcome\": \"success\", \"error\": \"\"},"
+    },
+    {
+      "name": "background worker and offscreen recover after extension reload",
+      "ok": true,
+      "detail": "{\"verdict\": \"safe\", \"error\": null, \"modelVersion\": \"v0.14.1\"}"
+    },
+    {
+      "name": "missing model initialization returns an error, never safe",
+      "ok": true,
+      "detail": "{\"error\": \"ai-failed\", \"reason\": \"Failed to fetch\"}"
+    },
+    {
+      "name": "status reports unavailable after failed initialization",
+      "ok": true,
+      "detail": "{\"ready\": false, \"loading\": false, \"unavailable\": \"Failed to fetch\", \"modelFree\": false, \"provider\": \"nudenet-320n\", \"providerAllowlisted\": true, \"model\": \"nudenet-320n\", \"modelVersion\": \"v0.14.1\", \"evidenceSchema\": \"pornguard-evidence/1\", \"queue\": 0, \"labels\": 18, \"threads\": 1, \"runtime\": {\"executi"
+    },
+    {
+      "name": "failed initialization does not claim safe or model-free",
+      "ok": true,
+      "detail": "{\"ready\": false, \"loading\": false, \"unavailable\": \"Failed to fetch\", \"modelFree\": false, \"provider\": \"nudenet-320n\", \"providerAllowlisted\": true, \"model\": \"nudenet-320n\", \"modelVersion\": \"v0.14.1\", \"evidenceSchema\": \"pornguard-evidence/1\", \"queue\": 0, \"labels\": 18, \"threads\": 1, \"runtime\": {\"executi"
+    }
+  ],
+  "extension_id": "fiiegafkoifcngldmofgehicmbgmlnik",
+  "warmup": {
+    "ready": true,
+    "ms": 426
+  },
+  "status": {
+    "ready": true,
+    "loading": false,
+    "unavailable": null,
+    "modelFree": false,
+    "provider": "nudenet-320n",
+    "providerAllowlisted": true,
+    "model": "nudenet-320n",
+    "modelVersion": "v0.14.1",
+    "evidenceSchema": "pornguard-evidence/1",
+    "queue": 0,
+    "labels": 18,
+    "threads": 1,
+    "runtime": {
+      "executionProvider": "wasm",
+      "initialization": {
+        "startedAt": 1797660944375,
+        "ms": 426,
+        "outcome": "success",
+        "error": ""
+      },
+      "inferenceCompleted": 0,
+      "inferenceFailed": 0,
+      "avgInferenceMs": null,
+      "maxInferenceMs": null,
+      "timeouts": 0,
+      "queueFailures": 0
+    },
+    "remembered": 0
+  },
+  "batch": {
+    "total": 100,
+    "successes": 100,
+    "errors": 0,
+    "malformed": 0,
+    "valid_evidence": 100,
+    "unknown": 0,
+    "unsupported": 0,
+    "policy_boundary_ok": 100,
+    "verdicts": {
+      "safe": 100
+    },
+    "repeated_runs_per_fixture": 9,
+    "fixture_signature_counts": {
+      "0": 1,
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1,
+      "6": 1,
+      "7": 1,
+      "8": 1
+    },
+    "all_repeated_runs_stable": true,
+    "sample_response": {
+      "verdict": "safe",
+      "score": 0,
+      "explicit_score": 0,
+      "suggestive_score": 0,
+      "sensitivity": "medium",
+      "provider": "nudenet-320n",
+      "model": "nudenet-320n",
+      "modelVersion": "v0.14.1",
+      "evidence": {
+        "schema": "pornguard-evidence/1",
+        "provider": "nudenet-320n",
+        "model": "nudenet-320n",
+        "modelVersion": "v0.14.1",
+        "status": "ok",
+        "type": "detection",
+        "category": "safe",
+        "explicitScore": 0,
+        "suggestiveScore": 0,
+        "score": 0,
+        "inputDims": [
+          640,
+          480
+        ],
+        "regions": 0,
+        "classes": 0
+      }
+    },
+    "wall_ms_median": 134.3,
+    "provider_ms_median": 128.8,
+    "provider_ms_max": 186.9,
+    "error_samples": [],
+    "malformed_samples": []
+  },
+  "url_result": {
+    "verdict": "safe",
+    "score": 0,
+    "explicit_score": 0,
+    "suggestive_score": 0,
+    "provider": "nudenet-320n",
+    "modelVersion": "v0.14.1"
+  },
+  "junk_result": {
+    "error": "ai-failed",
+    "reason": "The source image could not be decoded."
+  },
+  "content_stats": {
+    "blocked": 0,
+    "scanned": 3
+  },
+  "content": {
+    "state": {
+      "real0": {
+        "marked": "",
+        "explicit": false,
+        "suggestive": false,
+        "hide": false,
+        "retry": ""
+      },
+      "real1": {
+        "marked": "",
+        "explicit": false,
+        "suggestive": false,
+        "hide": false,
+        "retry": ""
+      },
+      "real2": {
+        "marked": "",
+        "explicit": false,
+        "suggestive": false,
+        "hide": false,
+        "retry": ""
+      }
+    },
+    "verdicts": {
+      "real0": "safe",
+      "real1": "safe",
+      "real2": "safe"
+    },
+    "ok": true
+  },
+  "status_closed": {
+    "ready": false,
+    "loading": false,
+    "unavailable": null,
+    "queue": 0,
+    "modelFree": false,
+    "provider": "nudenet-320n",
+    "remembered": 0
+  },
+  "after_close": {
+    "verdict": "safe",
+    "error": null,
+    "provider": "nudenet-320n",
+    "modelVersion": "v0.14.1"
+  },
+  "status_reopen": {
+    "ready": true,
+    "loading": false,
+    "unavailable": null,
+    "modelFree": false,
+    "provider": "nudenet-320n",
+    "providerAllowlisted": true,
+    "model": "nudenet-320n",
+    "modelVersion": "v0.14.1",
+    "evidenceSchema": "pornguard-evidence/1",
+    "queue": 0,
+    "labels": 18,
+    "threads": 1,
+    "runtime": {
+      "executionProvider": "wasm",
+      "initialization": {
+        "startedAt": 1797660959510,
+        "ms": 197,
+        "outcome": "success",
+        "error": ""
+      },
+      "inferenceCompleted": 1,
+      "inferenceFailed": 0,
+      "avgInferenceMs": 129,
+      "maxInferenceMs": 129,
+      "timeouts": 0,
+      "queueFailures": 0
+    },
+    "remembered": 0
+  },
+  "worker_restart": {
+    "ok": true,
+    "detail": "{\"verdict\": \"safe\", \"error\": null, \"modelVersion\": \"v0.14.1\"}"
+  },
+  "server_requests": [
+    [
+      "127.0.0.1:63542",
+      "/img/real-1.jpg"
+    ],
+    [
+      "127.0.0.1:63542",
+      "/page.html"
+    ],
+    [
+      "127.0.0.1:63542",
+      "/img/real-0.jpg"
+    ],
+    [
+      "127.0.0.1:63542",
+      "/img/real-1.jpg"
+    ],
+    [
+      "127.0.0.1:63542",
+      "/img/real-2.jpg"
+    ],
+    [
+      "127.0.0.1:63542",
+      "/favicon.ico"
+    ],
+    [
+      "127.0.0.1:63542",
+      "/img/real-0.jpg"
+    ],
+    [
+      "127.0.0.1:63542",
+      "/img/real-1.jpg"
+    ],
+    [
+      "127.0.0.1:63542",
+      "/img/real-2.jpg"
+    ],
+    [
+      "127.0.0.1:63542",
+      "/img/real-0.jpg"
+    ],
+    [
+      "127.0.0.1:63542",
+      "/img/real-1.jpg"
+    ],
+    [
+      "127.0.0.1:63542",
+      "/img/real-2.jpg"
+    ]
+  ],
+  "pipeline": {
+    "provider": "real model_nudenet.js (unchanged)",
+    "model_weights": "real bundled models/nudenet-320n.onnx (unchanged)",
+    "onnx_runtime": "real bundled ONNX Runtime Web 1.31.1 WASM",
+    "provider_factory": "real",
+    "offscreen_runtime": "real",
+    "background_listener": "real",
+    "shared_evidence_policy": "real",
+    "content_script": "real",
+    "fixtures": "harmless synthetic JPEG/PNG only",
+    "browser": "real Edge with temporary profile"
+  },
+  "init_failure": {
+    "error": "ai-failed",
+    "reason": "Failed to fetch"
+  },
+  "init_failure_status": {
+    "ready": false,
+    "loading": false,
+    "unavailable": "Failed to fetch",
+    "modelFree": false,
+    "provider": "nudenet-320n",
+    "providerAllowlisted": true,
+    "model": "nudenet-320n",
+    "modelVersion": "v0.14.1",
+    "evidenceSchema": "pornguard-evidence/1",
+    "queue": 0,
+    "labels": 18,
+    "threads": 1,
+    "runtime": {
+      "executionProvider": "wasm",
+      "initialization": {
+        "startedAt": 1797660965404,
+        "ms": 13,
+        "outcome": "failed",
+        "error": "Failed to fetch"
+      },
+      "inferenceCompleted": 0,
+      "inferenceFailed": 0,
+      "avgInferenceMs": null,
+      "maxInferenceMs": null,
+      "timeouts": 0,
+      "queueFailures": 0
+    },
+    "remembered": 0
+  },
+  "passed": 30,
+  "failed": 0
+}

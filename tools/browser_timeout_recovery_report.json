@@ -1,0 +1,177 @@
+{
+  "extension_name": "PornGuard AI - Content Blocker",
+  "tests": "v027_browser_timeout_recovery",
+  "checks": [
+    {
+      "name": "injected test provider becomes ready",
+      "ok": true,
+      "detail": "{\"ready\": true, \"ms\": 7}"
+    },
+    {
+      "name": "fast inference returns safe before timeout tests",
+      "ok": true,
+      "detail": "{\"verdict\": \"safe\", \"score\": 0, \"explicit_score\": 0, \"suggestive_score\": 0, \"sensitivity\": \"medium\", \"provider\": \"nudenet-320n\", \"model\": \"nudenet-320n\", \"modelVersion\": \"v0.14.1\", \"evidence\": {\"schema\": \"pornguard-evidence/1\", \"provider\": \"nudenet-320n\", \"model\": \"nudenet-320n\", \"modelVersion\": \"v0"
+    },
+    {
+      "name": "hung request returns inference-timeout",
+      "ok": true,
+      "detail": "{\"error\": \"inference-timeout\"}"
+    },
+    {
+      "name": "timeout fires near the production deadline",
+      "ok": true,
+      "detail": "10020 ms"
+    },
+    {
+      "name": "timed-out response is never safe/explicit/suggestive",
+      "ok": true,
+      "detail": "{\"error\": \"inference-timeout\"}"
+    },
+    {
+      "name": "work during stalled inference is refused immediately",
+      "ok": true,
+      "detail": "{\"error\": \"inference-timeout\", \"reason\": \"provider-stalled\"}"
+    },
+    {
+      "name": "stalled refusal is fast",
+      "ok": true,
+      "detail": "7 ms"
+    },
+    {
+      "name": "offscreen closes after hung work",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "name": "offscreen reopen after hung work returns safe",
+      "ok": true,
+      "detail": "{\"verdict\": \"safe\", \"score\": 0, \"explicit_score\": 0, \"suggestive_score\": 0, \"sensitivity\": \"medium\", \"provider\": \"nudenet-320n\", \"model\": \"nudenet-320n\", \"modelVersion\": \"v0.14.1\", \"evidence\": {\"schema\": \"pornguard-evidence/1\", \"provider\": \"nudenet-320n\", \"model\": \"nudenet-320n\", \"modelVersion\": \"v0"
+    },
+    {
+      "name": "late URL request returns inference-timeout",
+      "ok": true,
+      "detail": "{\"error\": \"inference-timeout\"}"
+    },
+    {
+      "name": "late request times out near the deadline",
+      "ok": true,
+      "detail": "10014 ms"
+    },
+    {
+      "name": "late result wrote no cache entry",
+      "ok": true,
+      "detail": "{\"verdicts\": {}}"
+    },
+    {
+      "name": "request after late result returns safe",
+      "ok": true,
+      "detail": "{\"verdict\": \"safe\", \"score\": 0, \"explicit_score\": 0, \"suggestive_score\": 0, \"sensitivity\": \"medium\", \"provider\": \"nudenet-320n\", \"model\": \"nudenet-320n\", \"modelVersion\": \"v0.14.1\", \"evidence\": {\"schema\": \"pornguard-evidence/1\", \"provider\": \"nudenet-320n\", \"model\": \"nudenet-320n\", \"modelVersion\": \"v0"
+    },
+    {
+      "name": "late result retired the provider and reloaded a fresh instance",
+      "ok": true,
+      "detail": "2"
+    }
+  ],
+  "hang": {
+    "elapsed_ms": 10019.5,
+    "response": {
+      "error": "inference-timeout"
+    }
+  },
+  "stalled": {
+    "elapsed_ms": 6.6,
+    "response": {
+      "error": "inference-timeout",
+      "reason": "provider-stalled"
+    }
+  },
+  "after_close": {
+    "verdict": "safe",
+    "score": 0,
+    "explicit_score": 0,
+    "suggestive_score": 0,
+    "sensitivity": "medium",
+    "provider": "nudenet-320n",
+    "model": "nudenet-320n",
+    "modelVersion": "v0.14.1",
+    "evidence": {
+      "schema": "pornguard-evidence/1",
+      "provider": "nudenet-320n",
+      "model": "nudenet-320n",
+      "modelVersion": "v0.14.1",
+      "status": "ok",
+      "type": "detection",
+      "category": "safe",
+      "explicitScore": 0,
+      "suggestiveScore": 0,
+      "score": 0,
+      "classes": [],
+      "regions": [],
+      "inputDims": [
+        64,
+        64
+      ],
+      "provenance": {
+        "adapter": "v026-edge-test-provider",
+        "instanceId": "1797668103349-193186930",
+        "initCount": 1
+      },
+      "error": null
+    }
+  },
+  "late": {
+    "elapsed_ms": 10014.1,
+    "response": {
+      "error": "inference-timeout"
+    }
+  },
+  "late_cached": {
+    "verdicts": {}
+  },
+  "after_late": {
+    "verdict": "safe",
+    "score": 0,
+    "explicit_score": 0,
+    "suggestive_score": 0,
+    "sensitivity": "medium",
+    "provider": "nudenet-320n",
+    "model": "nudenet-320n",
+    "modelVersion": "v0.14.1",
+    "evidence": {
+      "schema": "pornguard-evidence/1",
+      "provider": "nudenet-320n",
+      "model": "nudenet-320n",
+      "modelVersion": "v0.14.1",
+      "status": "ok",
+      "type": "detection",
+      "category": "safe",
+      "explicitScore": 0,
+      "suggestiveScore": 0,
+      "score": 0,
+      "classes": [],
+      "regions": [],
+      "inputDims": [
+        64,
+        64
+      ],
+      "provenance": {
+        "adapter": "v026-edge-test-provider",
+        "instanceId": "1797668103349-193186930",
+        "initCount": 2
+      },
+      "error": null
+    }
+  },
+  "pipeline": {
+    "provider": "deterministic test provider injected in temporary copy only",
+    "offscreen_timeout": "production INFERENCE_TIMEOUT_MS=10000",
+    "background_listener": "real",
+    "offscreen_runtime": "real",
+    "evidence_policy": "real",
+    "fixtures": "harmless synthetic PNG marker bytes",
+    "browser": "real Edge with temporary profile"
+  },
+  "passed": 14,
+  "failed": 0
+}

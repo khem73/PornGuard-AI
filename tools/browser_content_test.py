@@ -112,8 +112,6 @@ def new_browser_direct(root: str, ext_dir: str, headless: bool):
         bs.edge_path(),
         f"--user-data-dir={profile}",
         f"--remote-debugging-port={port}",
-        f"--load-extension={ext_dir}",
-        f"--disable-extensions-except={ext_dir}",
         "--no-first-run",
         "--no-default-browser-check",
         "--disable-sync",
@@ -132,7 +130,7 @@ def new_browser_direct(root: str, ext_dir: str, headless: bool):
         args.insert(1, "--headless=new")
     out = open(os.path.join(root, "edge.log"), "w", encoding="utf-8")
     process = subprocess.Popen(args, stdout=out, stderr=subprocess.STDOUT)
-    return bs.Browser(process, port)
+    return bs.Browser(process, port, ext_dir=ext_dir)
 
 
 def instrument_background(ext_dir: str) -> None:

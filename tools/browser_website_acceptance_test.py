@@ -141,8 +141,6 @@ def launch_browser(profile_dir, ext_dir, headless, log_path):
         bs.edge_path(),
         f"--user-data-dir={profile_dir}",
         f"--remote-debugging-port={port}",
-        f"--load-extension={ext_dir}",
-        f"--disable-extensions-except={ext_dir}",
         "--no-first-run",
         "--no-default-browser-check",
         "--disable-sync",
@@ -161,7 +159,7 @@ def launch_browser(profile_dir, ext_dir, headless, log_path):
         args.insert(1, "--headless=new")
     out = open(log_path, "w", encoding="utf-8")
     process = __import__("subprocess").Popen(args, stdout=out, stderr=__import__("subprocess").STDOUT)
-    return bs.Browser(process, port)
+    return bs.Browser(process, port, ext_dir=ext_dir)
 
 
 async def connect_browser(report, root, ext_dir, profile_dir, headless, log_name):

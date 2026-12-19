@@ -132,8 +132,6 @@ def launch_ai_browser(profile_dir, ext_dir, headless, log_path):
         bs.edge_path(),
         f"--user-data-dir={profile_dir}",
         f"--remote-debugging-port={port}",
-        f"--load-extension={ext_dir}",
-        f"--disable-extensions-except={ext_dir}",
         "--no-first-run",
         "--no-default-browser-check",
         "--disable-sync",
@@ -153,7 +151,7 @@ def launch_ai_browser(profile_dir, ext_dir, headless, log_path):
         args.insert(1, "--headless=new")
     out = open(log_path, "w", encoding="utf-8")
     proc = subprocess.Popen(args, stdout=out, stderr=subprocess.STDOUT)
-    return bs.Browser(proc, port)
+    return bs.Browser(proc, port, ext_dir=ext_dir)
 
 
 def add_flags(ext_dir):

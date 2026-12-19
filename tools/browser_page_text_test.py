@@ -103,12 +103,11 @@ async def main():
             f"--remote-debugging-port={debug_port}",
             "--headless=new",
             "--disable-gpu",
-            f"--load-extension={ext_copy}",
-            "about:blank",
+                "about:blank",
         ]
         proc = subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
-    browser = bs.Browser(proc, debug_port)
+    browser = bs.Browser(proc, debug_port, ext_dir=ext_copy)
     await browser.connect()
 
     # Find extension id

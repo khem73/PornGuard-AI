@@ -1,0 +1,218 @@
+{
+  "date": "2026-12-19 11:49:47",
+  "warmup": {
+    "ready": true,
+    "ms": 393
+  },
+  "status_before": {
+    "ready": true,
+    "loading": false,
+    "unavailable": null,
+    "modelFree": false,
+    "provider": "nudenet-320n",
+    "providerAllowlisted": true,
+    "model": "nudenet-320n",
+    "modelVersion": "v0.14.1",
+    "evidenceSchema": "pornguard-evidence/1",
+    "queue": 0,
+    "labels": 18,
+    "threads": 1,
+    "runtime": {
+      "executionProvider": "wasm",
+      "initialization": {
+        "startedAt": 1797661189845,
+        "ms": 393,
+        "outcome": "success",
+        "error": ""
+      },
+      "inferenceCompleted": 0,
+      "inferenceFailed": 0,
+      "avgInferenceMs": null,
+      "maxInferenceMs": null,
+      "timeouts": 0,
+      "queueFailures": 0
+    },
+    "remembered": 0
+  },
+  "corrupt_inference": {
+    "error": "ai-failed",
+    "reason": "The source image could not be decoded."
+  },
+  "valid_after_corrupt": {
+    "verdict": "safe",
+    "score": 0,
+    "explicit_score": 0,
+    "suggestive_score": 0,
+    "sensitivity": "medium",
+    "reasons": [],
+    "provider": "nudenet-320n",
+    "model": "nudenet-320n",
+    "modelVersion": "v0.14.1",
+    "evidence": {
+      "schema": "pornguard-evidence/1",
+      "provider": "nudenet-320n",
+      "model": "nudenet-320n",
+      "modelVersion": "v0.14.1",
+      "status": "ok",
+      "type": "detection",
+      "category": "safe",
+      "explicitScore": 0,
+      "suggestiveScore": 0,
+      "score": 0,
+      "classes": [],
+      "regions": [],
+      "inputDims": [
+        640,
+        480
+      ],
+      "provenance": {
+        "adapter": "extension/engine.js",
+        "scoring": "nudenet-class-sets/1"
+      },
+      "error": null
+    },
+    "ms": 170.3
+  },
+  "bounded_queue_12": {
+    "wallMs": 1248,
+    "summary": {
+      "valid": 9,
+      "busy": 3,
+      "timeout": 0,
+      "otherError": 0
+    },
+    "rows": [
+      {
+        "verdict": "safe"
+      },
+      {
+        "verdict": "safe"
+      },
+      {
+        "verdict": "safe"
+      },
+      {
+        "verdict": "safe"
+      },
+      {
+        "verdict": "safe"
+      },
+      {
+        "verdict": "safe"
+      },
+      {
+        "verdict": "safe"
+      },
+      {
+        "verdict": "safe"
+      },
+      {
+        "verdict": "safe"
+      },
+      {
+        "error": "busy"
+      },
+      {
+        "error": "busy"
+      },
+      {
+        "error": "busy"
+      }
+    ]
+  },
+  "lifecycle": {
+    "disable_write": true,
+    "result_while_disabled": {
+      "verdict": "safe",
+      "skipped": true
+    },
+    "enable_write": true,
+    "result_after_reenable": {
+      "verdict": "safe",
+      "score": 0,
+      "explicit_score": 0,
+      "suggestive_score": 0,
+      "sensitivity": "medium",
+      "reasons": [],
+      "provider": "nudenet-320n",
+      "model": "nudenet-320n",
+      "modelVersion": "v0.14.1",
+      "evidence": {
+        "schema": "pornguard-evidence/1",
+        "provider": "nudenet-320n",
+        "model": "nudenet-320n",
+        "modelVersion": "v0.14.1",
+        "status": "ok",
+        "type": "detection",
+        "category": "safe",
+        "explicitScore": 0,
+        "suggestiveScore": 0,
+        "score": 0,
+        "classes": [],
+        "regions": [],
+        "inputDims": [
+          640,
+          480
+        ],
+        "provenance": {
+          "adapter": "extension/engine.js",
+          "scoring": "nudenet-class-sets/1"
+        },
+        "error": null
+      },
+      "ms": 134.3
+    },
+    "status_after": {
+      "ready": true,
+      "loading": false,
+      "unavailable": null,
+      "modelFree": false,
+      "provider": "nudenet-320n",
+      "providerAllowlisted": true,
+      "model": "nudenet-320n",
+      "modelVersion": "v0.14.1",
+      "evidenceSchema": "pornguard-evidence/1",
+      "queue": 0,
+      "labels": 18,
+      "threads": 1,
+      "runtime": {
+        "executionProvider": "wasm",
+        "initialization": {
+          "startedAt": 1797661189845,
+          "ms": 393,
+          "outcome": "success",
+          "error": ""
+        },
+        "inferenceCompleted": 11,
+        "inferenceFailed": 1,
+        "avgInferenceMs": 140,
+        "maxInferenceMs": 171,
+        "timeouts": 0,
+        "queueFailures": 3
+      },
+      "remembered": 0
+    },
+    "activity": {
+      "activity": {
+        "failedInference": 4,
+        "imagesFlagged": 0,
+        "imagesScanned": 11,
+        "latencyCount": 11,
+        "latencyLastMs": 136,
+        "latencyMaxMs": 1236,
+        "latencyTotalMs": 6562,
+        "notScanned": 0,
+        "queueFailures": 3,
+        "since": 1797661190320,
+        "timeouts": 0,
+        "unavailableBuild": 0,
+        "unavailableCaptures": 0,
+        "unit": "scan-attempts",
+        "updatedAt": 1797661192336,
+        "version": 1,
+        "videoFramesFlagged": 0,
+        "videoFramesScanned": 0
+      }
+    }
+  }
+}

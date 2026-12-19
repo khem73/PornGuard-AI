@@ -50,8 +50,8 @@ SELFTEST = os.path.join(BASE, "tools", "browser_selftest.js")
 REPORT = os.path.join(BASE, "tools", "browser_smoke_report.json")
 
 EDGE_CANDIDATES = [
-    r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
-    r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+    r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+    r"C:\Program Files\Google\Chrome\Application\chrome.exe",
     "/usr/bin/microsoft-edge",
     "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
 ]
@@ -109,12 +109,14 @@ def prepare_copy(root: str, keep_model: bool) -> str:
 
 
 class Browser:
-    def __init__(self, process, port: int):
+    def __init__(self, process, port: int, ext_dir=None):
         self.process = process
         self.port = port
         self.ws = None
         self.next_id = 0
         self.session = {}
+        self.ext_dir = ext_dir
+        self.loaded_extension_ids = []
 
     async def connect(self, wait: float = 60.0) -> None:
         deadline = time.time() + wait
@@ -124,6 +126,18 @@ class Browser:
                 with urllib.request.urlopen(f"http://127.0.0.1:{self.port}/json/version", timeout=2) as res:
                     url = json.load(res)["webSocketDebuggerUrl"]
                 self.ws = await websockets.connect(url, max_size=64 * 1024 * 1024)
+                # Chrome 159 does not honour --load-extension; load unpacked via CDP.
+                dirs = self.ext_dir
+                if dirs is not None:
+                    if isinstance(dirs, str):
+                        dirs = [dirs]
+                    for d in dirs:
+                        try:
+                            res = await self.send("Extensions.loadUnpacked", {"path": d})
+                            self.loaded_extension_ids.append(res.get("id"))
+                        except Exception as exc:  # noqa: BLE001
+                            last = exc
+                await asyncio.sleep(3.0)
                 return
             except Exception as exc:  # noqa: BLE001
                 last = exc
@@ -207,8 +221,6 @@ def new_browser(root: str, ext_dir: str, model: bool, headless: bool) -> Browser
         edge_path(),
         f"--user-data-dir={profile}",
         f"--remote-debugging-port={port}",
-        f"--load-extension={ext_dir}",
-        f"--disable-extensions-except={ext_dir}",
         "--no-first-run",
         "--no-default-browser-check",
         "--disable-sync",
@@ -225,7 +237,7 @@ def new_browser(root: str, ext_dir: str, model: bool, headless: bool) -> Browser
         args.insert(1, "--headless=new")
     out = open(os.path.join(root, "edge.log"), "w", encoding="utf-8")
     process = subprocess.Popen(args, stdout=out, stderr=subprocess.STDOUT)
-    return Browser(process, port)
+    return Browser(process, port, ext_dir=ext_dir)
 
 
 def stop(browser: Browser) -> None:
