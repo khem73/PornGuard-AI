@@ -643,7 +643,13 @@
         stopVideo(video);
         return;
       }
-      if (!known) startVideoSamples(video, generation);
+      if (known) {
+        // A known bad poster needs no frame sampling; release the entry so a
+        // removed video does not stay in activeVideos forever.
+        stopVideo(video);
+        return;
+      }
+      startVideoSamples(video, generation);
     });
   }
 
