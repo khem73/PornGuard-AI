@@ -12,7 +12,7 @@ Nature: Documentation only. No model selection, download, execution or integrati
 
 The earlier AI recovery audit referred to "110 verification checks". That figure is wrong.
 
-The authoritative record is `guardian/tools/final_dev_build_verification.json`, produced by `guardian/tools/verify_final_dev_build.py`.
+The authoritative record is `tools/final_dev_build_verification.json`, produced by `tools/verify_final_dev_build.py`.
 
 - Total checks: 31
 - Passed: 31
@@ -38,7 +38,7 @@ One synthetic harmless image scan is not AI accuracy validation. It proves the i
 
 ## 2. Model-backed prototype evidence
 
-### 2.1 Exact evidence (from `guardian/tools/final_dev_build_verification.json`)
+### 2.1 Exact evidence (from `tools/final_dev_build_verification.json`)
 
 - Model: NudeNet 320n, file `models/nudenet-320n.onnx`.
 - Model SHA-256: `c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f`.
@@ -55,11 +55,11 @@ One synthetic harmless image scan is not AI accuracy validation. It proves the i
 
 ### 2.2 Git commit tie-in
 
-The verification JSON records `v030BranchHead` as `fff48b1f150af2448918786a7c60b6b13894555c` (branch `v030-final-product-acceptance`). The current AI recovery branch HEAD is `767c2386bf0d71233ec79587bb8fc82a97e3e0c6`. The verification was run against the v031 dev build; the exact commit of the source tree used is not recorded in the JSON. This gap should be closed in future verification runs by recording the source commit in the report.
+The verification JSON records `v030BranchHead` as `fff48b1f150af2448918786a7c60b6b13894555c` (branch `v030-final-product-acceptance`). The AI audit branch HEAD at the time of the original audit delivery was `767c2386bf0d71233ec79587bb8fc82a97e3e0c6`. The verification was run against the v031 dev build; the exact commit of the source tree used is not recorded in the JSON. This gap should be closed in future verification runs by recording the source commit in the report.
 
 ### 2.3 Edge version
 
-The Edge browser version used for the verification run is not recorded in `guardian/tools/final_dev_build_verification.json`. Future runs should record it.
+The Edge browser version used for the verification run is not recorded in `tools/final_dev_build_verification.json`. Future runs should record it.
 
 ## 3. Licence analysis — NudeNet route reassessed
 
