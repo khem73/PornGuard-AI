@@ -2,12 +2,18 @@
 
 No Node.js is needed. Everything is downloaded or copied into extension/.
 
-Commands (run from the guardian folder):
-    python build.py deps    download ONNX Runtime Web and copy the model
-    python build.py check   verify the package before you upload it
-    python build.py zip     make dist/guardian-<version>.zip for the stores
-    python build.py all     deps, check and zip
-    python build.py dev     make an unpacked model-free development copy
+Commands (run from the repository folder):
+    python build.py model-free-candidate  build a model-free review candidate
+    python build.py dev                   make an unpacked model-free dev copy
+    python build.py deps                  download model/runtime for owner testing
+    python build.py check                 validate local model-backed files only
+    python build.py private-ai-zip        make an owner-testing-only ZIP
+    python build.py zip                   public full-AI ZIP; BLOCKED until formal approval
+
+The unresolved NudeNet model is never authorised for public redistribution by
+this script's default configuration. A successful local integrity check is
+not a licence grant. The model-free candidate is not automatically cleared for
+store submission; review the remaining third-party data licences and release gates.
 """
 
 from __future__ import annotations
@@ -416,16 +422,16 @@ def cmd_model_free_candidate(args: argparse.Namespace) -> int:
         manifest = json.load(fh)
     manifest["name"] = "PornGuard AI - Model-Free Candidate"
     manifest["description"] = "Blocks listed sites and URL keywords. AI image and video detection are not included."
-    with open(manifest_path, "w", encoding="utf-8", newline="\\n") as fh:
+    with open(manifest_path, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(manifest, fh, indent=2)
-        fh.write("\\n")
+        fh.write("\n")
 
     onboarding_path = os.path.join(ext_out, "onboarding.html")
     with open(onboarding_path, encoding="utf-8") as fh:
         onboarding = fh.read()
     onboarding = onboarding.replace("Development build", "Model-free candidate")
     onboarding = onboarding.replace("This is a development build", "This is a model-free candidate")
-    with open(onboarding_path, "w", encoding="utf-8", newline="\\n") as fh:
+    with open(onboarding_path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(onboarding)
 
     # The PSL snapshot is still shipped as psl_data.js. Its licence must not be
@@ -466,7 +472,7 @@ Chrome/Edge and store reviews before any public distribution or submission.
 The extension source is under AGPL-3.0. See the packaged LICENSE and
 THIRD_PARTY_NOTICES.md. This candidate makes no accuracy or completeness claim.
 """
-    with open(os.path.join(out_dir, "MODEL_FREE_CANDIDATE_REVIEW.md"), "w", encoding="utf-8", newline="\\n") as fh:
+    with open(os.path.join(out_dir, "MODEL_FREE_CANDIDATE_REVIEW.md"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(candidate_readme)
 
     with open(os.path.join(ext_out, "ai_config.js"), encoding="utf-8") as fh:
