@@ -279,6 +279,11 @@ def model_redistribution_approval_errors() -> list[str]:
         errors.append("licensing_policy.json does not explicitly allow public redistribution")
     if model.get("sha256") != MODEL_SHA256:
         errors.append("licensing policy model hash does not match the frozen artifact hash")
+    policy_spdx = model.get("spdx")
+    if not isinstance(policy_spdx, str) or policy_spdx.strip().upper() in {"", "UNRESOLVED", "UNKNOWN", "NOASSERTION"}:
+        errors.append("licensing policy must name a specific SPDX licence")
+    if model.get("training_data_rights_status") != "cleared":
+        errors.append("licensing policy must explicitly clear or resolve training-data rights")
 
     try:
         with open(MODEL_APPROVAL_PATH, encoding="utf-8") as fh:
@@ -304,8 +309,13 @@ def model_redistribution_approval_errors() -> list[str]:
     ):
         if not isinstance(approval.get(key), str) or not approval[key].strip():
             errors.append(f"model approval field {key!r} is required")
-    if str(approval.get("license_spdx", "")).upper() in {"UNRESOLVED", "UNKNOWN", "NOASSERTION"}:
+    approval_spdx = approval.get("license_spdx")
+    if str(approval_spdx or "").upper() in {"UNRESOLVED", "UNKNOWN", "NOASSERTION"}:
         errors.append("model approval must identify a specific licence, not an unresolved value")
+    if isinstance(policy_spdx, str) and isinstance(approval_spdx, str) and policy_spdx.strip().upper() != approval_spdx.strip().upper():
+        errors.append("policy SPDX licence and artifact approval SPDX licence do not match")
+    if approval.get("training_data_rights_cleared") is not True:
+        errors.append("artifact approval must explicitly confirm training-data rights were reviewed and cleared")
     scope = approval.get("permission_scope")
     if not isinstance(scope, list) or "public_redistribution" not in scope:
         errors.append("model approval permission_scope must include public_redistribution")
