@@ -1,12 +1,9 @@
 @echo off
 cd /d "%~dp0"
-echo Downloading the AI files (first run only)...
-python build.py deps || goto :error
+echo Building the model-free public beta package...
+python build.py zip --profile public || goto :error
 echo.
-python build.py check || goto :error
-echo.
-python build.py zip || goto :error
-echo.
+echo Public beta ZIP created in dist\.
 pause
 exit /b 0
 

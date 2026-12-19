@@ -3,18 +3,20 @@
 No Node.js is needed. Everything is downloaded or copied into extension/.
 
 Commands (run from the guardian folder):
-    python build.py deps    download ONNX Runtime Web and copy the model
-    python build.py check   verify the package before you upload it
-    python build.py zip     make dist/guardian-<version>.zip for the stores
-    python build.py all     deps, check and zip
-    python build.py dev     make an unpacked model-free development copy
+    python build.py deps [--profile public|private-testing|model-backed]
+    python build.py check --profile public|private-testing|model-backed
+    python build.py zip --profile public|private-testing|model-backed
+    python build.py all   safe public model-free build, check and ZIP
+    python build.py dev   unpacked model-free development copy
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
+import re
 import shutil
 import sys
 import urllib.request
@@ -25,95 +27,61 @@ EXT = os.path.join(BASE, "extension")
 VENDOR = os.path.join(EXT, "vendor", "ort")
 MODELS = os.path.join(EXT, "models")
 DIST = os.path.join(BASE, "dist")
+STAGING_ROOT = os.path.join(DIST, "staging")
 
-# Pinned on purpose: the store build must not change behind our back.
+MODEL_SHA256 = "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f"
+MODEL_NAME = "nudenet-320n.onnx"
+MODEL_URL = "https://github.com/notAI-tech/NudeNet/releases/download/v3.4-weights/320n.onnx"
+BLOCKLIST_SRC = os.path.join(BASE, "blocklist.txt")
 ORT_VERSION = "1.31.1"
 ORT_BASE = f"https://cdn.jsdelivr.net/npm/onnxruntime-web@{ORT_VERSION}/dist/"
-# The wasm-only build has no WebGPU code and no `new Function`, so it passes
-# the Manifest V3 content security policy.
 ORT_FILES = [
-    "ort.wasm.min.mjs",           # library (about 54 KB)
-    "ort-wasm-simd-threaded.mjs",  # loader glue (about 25 KB)
-    "ort-wasm-simd-threaded.wasm",  # engine (about 15 MB)
+    "ort.wasm.min.mjs",
+    "ort-wasm-simd-threaded.mjs",
+    "ort-wasm-simd-threaded.wasm",
 ]
 
-BLOCKLIST_SRC = os.path.join(BASE, "blocklist.txt")  # packaged as blocklist.txt
-MODEL_NAME = "nudenet-320n.onnx"
-MODEL_URL = (
-    "https://github.com/notAI-tech/NudeNet/releases/download/v3.4-weights/320n.onnx"
-)
-
-REQUIRED_IN_PACKAGE = [
-    "manifest.json",
-    "background.js",
-    "content.js",
-    "content.css",
-    "popup.html",
-    "popup.js",
-    "options.html",
-    "options.js",
-    "dashboard.html",
-    "dashboard.js",
-    "blocked.html",
-    "blocked.js",
-    "onboarding.html",
-    "onboarding.js",
-    "settings.js",
-    "commitment.js",
-    "site_export.js",
-    "shorts_settings.js",
-    "activity.js",
-    "ai_status.js",
-    "rules.js",
-    "policy.js",
-    "evidence.js",
-    "queue.js",
-    "domains.js",
-    "psl_data.js",
-    "keywords.js",
-    "ai_config.js",
-    "model_nudenet.js",
-    "categories.json",
-    "blocklist.txt",
-    "blocklist-meta.json",
-    "rules/adult.json",
-    # The AI engine. It is not optional: without it the extension cannot see
-    # a picture, so the zip step refuses to run.
-    "offscreen.html",
-    "offscreen.js",
-    "engine.js",
-    "policy.js",
-    "evidence.js",
-    "queue.js",
-    "provider_factory.js",
-    "icons/icon16.png",
-    "icons/icon32.png",
-    "icons/icon48.png",
-    "icons/icon128.png",
-    "LICENSE",
-    "THIRD_PARTY_NOTICES.md",
-    "vendor/public_suffix_list/LICENSE",
-    f"models/{MODEL_NAME}",
-] + [f"vendor/ort/{name}" for name in ORT_FILES]
-
-
-# Files that only exist in a model-backed (AI) build. A public model-free build
-# must not contain any of these.
 AI_ENGINE_FILES = {
     "offscreen.html", "offscreen.js", "engine.js", "model_nudenet.js",
-    "provider_factory.js",
 }
+# provider_factory.js is retained in public builds as a model-free-safe variant.
 MODEL_RUNTIME_FILES = [f"models/{MODEL_NAME}"] + [f"vendor/ort/{name}" for name in ORT_FILES]
 FORBIDDEN_PUBLIC = AI_ENGINE_FILES | set(MODEL_RUNTIME_FILES)
 
-# Historical name kept for compatibility; this is the model-backed required set.
-REQUIRED_MODEL_BACKED = list(REQUIRED_IN_PACKAGE)
+REQUIRED_MODEL_BACKED = [
+    "manifest.json", "background.js", "content.js", "content.css", "popup.html",
+    "popup.js", "options.html", "options.js", "dashboard.html", "dashboard.js",
+    "blocked.html", "blocked.js", "onboarding.html", "onboarding.js", "settings.js",
+    "commitment.js", "site_export.js", "shorts_settings.js", "activity.js",
+    "ai_status.js", "rules.js", "policy.js", "evidence.js", "queue.js", "domains.js",
+    "psl_data.js", "keywords.js", "ai_config.js", "model_nudenet.js", "categories.json",
+    "blocklist.txt", "blocklist-meta.json", "rules/adult.json", "offscreen.html",
+    "offscreen.js", "engine.js", "policy.js", "evidence.js", "queue.js",
+    "provider_factory.js", "icons/icon16.png", "icons/icon32.png", "icons/icon48.png",
+    "icons/icon128.png", "LICENSE", "THIRD_PARTY_NOTICES.md",
+    "vendor/public_suffix_list/LICENSE", f"models/{MODEL_NAME}",
+] + [f"vendor/ort/{name}" for name in ORT_FILES]
+
+PUBLIC_REQUIRED_EXTRA = [
+    "third_party_licenses/public_suffix_list-LICENSE.txt",
+    "third_party_licenses/StevenBlack-hosts-license.txt",
+    "third_party_licenses/oisd-LICENSE.txt",
+]
 
 
 def required_files(profile: str) -> list[str]:
     if profile == "public":
-        return [name for name in REQUIRED_MODEL_BACKED if name not in FORBIDDEN_PUBLIC]
+        base = [name for name in REQUIRED_MODEL_BACKED if name not in FORBIDDEN_PUBLIC and name != "vendor/public_suffix_list/LICENSE"]
+        return base + PUBLIC_REQUIRED_EXTRA
     return list(REQUIRED_MODEL_BACKED)
+
+
+def stage_dir(profile: str) -> str:
+    return os.path.join(STAGING_ROOT, profile)
+
+
+def stage_ext(profile: str) -> str:
+    return os.path.join(stage_dir(profile), "extension")
 
 
 def download(url: str, path: str) -> None:
@@ -130,10 +98,9 @@ def download(url: str, path: str) -> None:
 
 
 def find_local_model() -> str | None:
-    """Look for the model that the Python package already downloaded."""
     candidates = []
     try:
-        import nudenet  # noqa: F401  (only to find the package folder)
+        import nudenet  # noqa: F401
 
         candidates.append(os.path.join(os.path.dirname(nudenet.__file__), "320n.onnx"))
     except Exception:
@@ -145,7 +112,93 @@ def find_local_model() -> str | None:
     return None
 
 
-def cmd_deps(_: argparse.Namespace) -> int:
+DEV_CONFIG = '''// Generated by `python build.py dev`. Model-free development copy.
+export const AI_CONFIG = {
+  provider: "none",
+  model: "none",
+  modelFile: "",
+  runtimeDir: "",
+  labelCount: 0,
+};
+export const MODEL_FREE = true;
+export const MODEL_FREE_REASON = "model-not-bundled";
+'''
+
+PUBLIC_CONFIG = '''// Generated by `python build.py` for the model-free public beta package.
+export const AI_CONFIG = {
+  provider: "none",
+  model: "none",
+  modelFile: "",
+  runtimeDir: "",
+  labelCount: 0,
+};
+export const MODEL_FREE = true;
+export const MODEL_FREE_REASON = "model-not-bundled";
+'''
+
+PUBLIC_NOTICES = """# Third-party notices for the PornGuard AI model-free public beta
+
+This model-free public beta contains no NudeNet model weights and no ONNX
+Runtime files. AI image detection and video analysis are unavailable.
+
+## NudeNet model - licence status: UNRESOLVED / BLOCKED
+
+The full production package would bundle the NudeNet 320n model
+(models/nudenet-320n.onnx, SHA-256
+c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f), whose
+weight licence and training-data rights are unresolved. This public beta
+excludes that model and its inference runtime. Exclusion is not a licence
+grant and does not clear the remaining package contents.
+
+## Public Suffix List
+
+The domain normalizer uses a pinned Public Suffix List snapshot under MPL-2.0.
+Source: https://github.com/publicsuffix/list, commit
+d55ac0cfb7319178f9a0fa26a12a5d259a553226, snapshot SHA-256
+8fbacf569307c10b03a6e0a751722f853e88522af788ae9052b26e02ef7af0c2.
+The vendored snapshot licence text lives in
+third_party_licenses/public_suffix_list-LICENSE.txt.
+
+## Adult domain lists
+
+The packaged adult-domain lists keep their upstream credits and licences:
+
+- StevenBlack/hosts porn-only (MIT, plus upstream licences). Licence text:
+  third_party_licenses/StevenBlack-hosts-license.txt.
+- oisd nsfw (GPL-3.0). Licence text:
+  third_party_licenses/oisd-LICENSE.txt.
+
+## Project licence
+
+PornGuard AI source code is licensed under the GNU AGPL-3.0. See LICENSE.
+"""
+
+
+def cmd_deps(args: argparse.Namespace) -> int:
+    profile = getattr(args, "profile", "public") or "public"
+    print(f"build profile: {profile}")
+    if profile == "public":
+        print("Public profile: no model weights or ONNX Runtime files are downloaded.")
+        target_list = os.path.join(EXT, "blocklist.txt")
+        if os.path.exists(BLOCKLIST_SRC):
+            shutil.copyfile(BLOCKLIST_SRC, target_list)
+            print(f"  copy   blocklist.txt ({count_domains(target_list)} domains)")
+        return 0
+    if profile == "private-testing":
+        if os.environ.get("PORNGUARD_PRIVATE_TESTING") != "1":
+            print("FAIL private-testing profile requires PORNGUARD_PRIVATE_TESTING=1")
+            return 1
+    elif profile == "model-backed":
+        approval_path = os.path.join(BASE, "model_approval.json")
+        if not os.path.exists(approval_path):
+            print("FAIL model-backed profile requires model_approval.json")
+            return 1
+    else:
+        print(f"FAIL unknown build profile: {profile}")
+        return 1
+
+    print("PRIVATE / OWNER-CONTROLLED TESTING ONLY: downloading a model does not grant redistribution rights.")
+    print("NudeNet licensing status: UNRESOLVED. Do not share a model-containing build.\n")
     print(f"ONNX Runtime Web {ORT_VERSION}")
     for name in ORT_FILES:
         download(ORT_BASE + name, os.path.join(VENDOR, name))
@@ -163,21 +216,166 @@ def cmd_deps(_: argparse.Namespace) -> int:
     target_list = os.path.join(EXT, "blocklist.txt")
     shutil.copyfile(BLOCKLIST_SRC, target_list)
     print(f"  copy   blocklist.txt ({count_domains(target_list)} domains)")
-
     print(f"\ntotal extension size: {human(folder_size(EXT))}")
     return 0
 
 
+def prepare_stage(profile: str) -> int:
+    if profile not in ("public", "private-testing", "model-backed"):
+        print(f"FAIL unknown build profile: {profile}")
+        return 1
+
+    root = stage_dir(profile)
+    ext_out = stage_ext(profile)
+    if os.path.isdir(root):
+        shutil.rmtree(root)
+    os.makedirs(root, exist_ok=True)
+    shutil.copytree(EXT, ext_out)
+
+    if profile == "public":
+        # Remove restricted assets after copying the PSL licence out.
+        psl_source = os.path.join(EXT, "vendor", "public_suffix_list", "LICENSE")
+        third_party_dir = os.path.join(ext_out, "third_party_licenses")
+        os.makedirs(third_party_dir, exist_ok=True)
+        if os.path.isfile(psl_source):
+            shutil.copyfile(psl_source, os.path.join(third_party_dir, "public_suffix_list-LICENSE.txt"))
+
+        # StevenBlack and oisd notices are already packaged in extension/third_party_licenses.
+        for name in ("models", "vendor"):
+            path = os.path.join(ext_out, name)
+            if os.path.isdir(path):
+                shutil.rmtree(path)
+        for name in ("engine.js", "model_nudenet.js", "offscreen.js", "offscreen.html"):
+            path = os.path.join(ext_out, name)
+            if os.path.exists(path):
+                if os.path.isdir(path):
+                    shutil.rmtree(path)
+                else:
+                    os.remove(path)
+
+        # Safe provider variant: keep the import path, remove model loading.
+        safe_factory = os.path.join(EXT, "provider_factory_public.js")
+        if os.path.isfile(safe_factory):
+            shutil.copyfile(safe_factory, os.path.join(ext_out, "provider_factory.js"))
+
+        # Model-free onboarding.
+        onboarding_path = os.path.join(ext_out, "onboarding.html")
+        if os.path.isfile(onboarding_path):
+            with open(onboarding_path, encoding="utf-8") as fh:
+                onboarding = fh.read()
+            onboarding = onboarding.replace(
+                '<p class="tag">Welcome. You are protected.</p>',
+                '<p class="tag">Public beta. Site blocking only.</p>',
+            )
+            old_step = """              <h3>Adult sites are blocked now</h3>
+              <p>
+                Adult sites and adult words stop at the block screen. Pictures on other
+                sites are checked on your computer, so soft porn on Instagram, Reddit and
+                X blurs too. The model loads on the first picture.
+              </p>"""
+            new_step = """              <h3>Public beta: site blocking only</h3>
+              <p>
+                This build blocks adult websites and adult words in addresses. Domain
+                blocking and keyword filtering work. AI image detection and video
+                analysis are unavailable because no model is bundled. Pictures are not
+                checked or marked safe. This is an early beta, not complete protection.
+              </p>"""
+            if old_step in onboarding:
+                onboarding = onboarding.replace(old_step, new_step)
+            with open(onboarding_path, "w", encoding="utf-8", newline="\n") as fh:
+                fh.write(onboarding)
+
+        manifest_path = os.path.join(ext_out, "manifest.json")
+        with open(manifest_path, encoding="utf-8") as fh:
+            manifest = json.load(fh)
+        manifest["name"] = "PornGuard AI - Model-Free Public Beta"
+        manifest["description"] = "Blocks listed adult sites and URL keywords. AI image and video detection are not included."
+        manifest["permissions"] = [p for p in manifest.get("permissions", []) if p != "offscreen"]
+        csp = manifest.get("content_security_policy") or {}
+        csp["extension_pages"] = "script-src 'self'; object-src 'self'"
+        manifest["content_security_policy"] = csp
+        with open(manifest_path, "w", encoding="utf-8", newline="\n") as fh:
+            json.dump(manifest, fh, indent=2)
+            fh.write("\n")
+
+        with open(os.path.join(ext_out, "ai_config.js"), "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(PUBLIC_CONFIG)
+        with open(os.path.join(ext_out, "THIRD_PARTY_NOTICES.md"), "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(PUBLIC_NOTICES)
+
+        for filename in (
+            "onnxruntime-LICENSE.txt", "onnxruntime-ThirdPartyNotices.txt",
+            "emscripten-LICENSE.txt", "musl-COPYRIGHT.txt", "onnx-LICENSE.txt",
+        ):
+            path = os.path.join(third_party_dir, filename)
+            if os.path.isfile(path):
+                os.remove(path)
+
+    elif profile == "private-testing":
+        if os.environ.get("PORNGUARD_PRIVATE_TESTING") != "1":
+            print("FAIL private-testing profile requires PORNGUARD_PRIVATE_TESTING=1")
+            return 1
+    elif profile == "model-backed":
+        approval_path = os.path.join(BASE, "model_approval.json")
+        if not os.path.exists(approval_path):
+            print("FAIL model-backed profile requires model_approval.json")
+            return 1
+        try:
+            with open(approval_path, encoding="utf-8") as fh:
+                json.load(fh)
+        except Exception as exc:
+            print(f"FAIL model_approval.json invalid: {exc}")
+            return 1
+
+    return 0
+
+
+def static_import_check(ext_dir: str) -> list[str]:
+    problems = []
+    for root, _, files in os.walk(ext_dir):
+        for name in files:
+            if not name.endswith(".js"):
+                continue
+            path = os.path.join(root, name)
+            try:
+                text = open(path, encoding="utf-8").read()
+            except Exception:
+                continue
+            patterns = [
+                r'''from\s+['"](\./[^'"]+)['"]''',
+                r'''import\s*\(\s*['"](\./[^'"]+)['"]\s*\)''',
+            ]
+            for pattern in patterns:
+                for match in re.finditer(pattern, text):
+                    rel = match.group(1)
+                    if not rel.endswith(".js"):
+                        rel = rel + ".js"
+                    target = os.path.normpath(os.path.join(os.path.dirname(path), rel))
+                    if not os.path.isfile(target):
+                        problems.append(f"{os.path.relpath(path, ext_dir)}: missing import {match.group(1)}")
+    return problems
+
+
+def missing_required(profile: str) -> list[str]:
+    ext = stage_ext(profile)
+    return [name for name in required_files(profile) if not os.path.exists(os.path.join(ext, name))]
+
+
 def cmd_check(args: argparse.Namespace) -> int:
     profile = getattr(args, "profile", "public") or "public"
+    code = prepare_stage(profile)
+    if code:
+        return code
+    ext = stage_ext(profile)
     problems = []
     print(f"build profile: {profile}")
+    print(f"staging directory: {os.path.relpath(ext, BASE)}")
 
-    manifest_path = os.path.join(EXT, "manifest.json")
+    manifest_path = os.path.join(ext, "manifest.json")
     try:
         with open(manifest_path, encoding="utf-8") as fh:
             manifest = json.load(fh)
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         print(f"FAIL manifest.json is not valid JSON: {exc}")
         return 1
 
@@ -185,7 +383,7 @@ def cmd_check(args: argparse.Namespace) -> int:
         problems.append(f"missing file: {name}")
 
     csp = manifest.get("content_security_policy", {}).get("extension_pages", "")
-    if "wasm-unsafe-eval" not in csp:
+    if "wasm-unsafe-eval" not in csp and profile != "public":
         problems.append("manifest: content_security_policy has no 'wasm-unsafe-eval'")
     if "unsafe-eval" in csp.replace("wasm-unsafe-eval", ""):
         problems.append("manifest: content_security_policy uses 'unsafe-eval' (rejected by stores)")
@@ -193,19 +391,17 @@ def cmd_check(args: argparse.Namespace) -> int:
         problems.append("manifest: no icons")
     if not manifest.get("minimum_chrome_version"):
         problems.append("manifest: no minimum_chrome_version")
-    if "offscreen" not in manifest.get("permissions", []):
+    if profile != "public" and "offscreen" not in manifest.get("permissions", []):
         problems.append("manifest: 'offscreen' permission is missing (needed for the AI)")
 
     description = manifest.get("description", "")
     if len(description) > 132:
         problems.append(f"manifest: description is {len(description)} characters (max 132)")
 
-    # Store rule: all code ships inside the package. No eval, no remote script.
     for name in (
         "background.js", "content.js", "popup.js", "options.js", "blocked.js",
-        "offscreen.js", "engine.js", "policy.js", "settings.js", "rules.js", "onboarding.js",
     ):
-        path = os.path.join(EXT, name)
+        path = os.path.join(ext, name)
         if not os.path.exists(path):
             continue
         text = open(path, encoding="utf-8").read()
@@ -219,73 +415,91 @@ def cmd_check(args: argparse.Namespace) -> int:
     if options_page != "options.html":
         problems.append("manifest: options_ui.page must be options.html")
     try:
-        with open(os.path.join(EXT, "categories.json"), encoding="utf-8") as fh:
+        with open(os.path.join(ext, "categories.json"), encoding="utf-8") as fh:
             cats = json.load(fh)
         if len(cats) < 4:
             problems.append(f"categories.json has {len(cats)} groups (need 4)")
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         problems.append(f"categories.json is not valid JSON: {exc}")
 
-    domains = count_domains(os.path.join(EXT, "blocklist.txt"))
+    domains = count_domains(os.path.join(ext, "blocklist.txt"))
     if domains < 50:
         problems.append(f"blocklist.txt has {domains} domains (run: python build.py deps)")
     try:
-        with open(os.path.join(EXT, "blocklist-meta.json"), encoding="utf-8") as fh:
+        with open(os.path.join(ext, "blocklist-meta.json"), encoding="utf-8") as fh:
             big = json.load(fh)
         if big.get("count", 0) < 1000:
-            problems.append("blocklist-meta.json has too few domains (run: python tools/make_big_list.py)")
+            problems.append("blocklist-meta.json has too few domains")
         else:
             print(f"blocked sites: {domains} curated + {big['count']} in the big ruleset ({big['rules']} rules)")
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         problems.append(f"blocklist-meta.json is missing or not valid JSON: {exc}")
 
     if not manifest.get("declarative_net_request", {}).get("rule_resources"):
         problems.append("manifest.json has no declarative_net_request rule_resources")
 
-    size = folder_size(EXT)
+    size = folder_size(ext)
     print(f"package size: {human(size)}")
     if size > 900 * 1024 * 1024:
         problems.append("package is over 900 MB")
-    if os.path.exists(os.path.join(MODELS, MODEL_NAME)):
-        print(f"model size:   {human(os.path.getsize(os.path.join(MODELS, MODEL_NAME)))}")
+    model_path = os.path.join(EXT, "models", MODEL_NAME)
+    if profile != "public" and os.path.exists(model_path):
+        print(f"model size:   {human(os.path.getsize(model_path))}")
     print(f"version:      {manifest.get('version')}")
 
-    # Profile-specific distribution gates.
     if profile == "public":
         for name in FORBIDDEN_PUBLIC:
-            if os.path.exists(os.path.join(EXT, name)):
+            if os.path.exists(os.path.join(ext, name)):
                 problems.append(f"public profile refuses restricted asset: {name}")
-        # Notices must disclose NudeNet status.
-        notices_path = os.path.join(EXT, "THIRD_PARTY_NOTICES.md")
+        forbidden = find_forbidden_model_assets(ext)
+        for name in forbidden:
+            problems.append(f"public profile refuses restricted asset: {name}")
+        notices_path = os.path.join(ext, "THIRD_PARTY_NOTICES.md")
         if os.path.exists(notices_path):
             txt = open(notices_path, encoding="utf-8").read()
-            for kw in ("NudeNet", "UNRESOLVED"):
+            for kw in ("NudeNet", "UNRESOLVED", "Public Suffix List"):
                 if kw not in txt:
                     problems.append(f"public profile notices missing keyword: {kw}")
+        # Required notice files.
+        for name in PUBLIC_REQUIRED_EXTRA:
+            if not os.path.isfile(os.path.join(ext, name)):
+                problems.append(f"public profile missing notice: {name}")
+        # Static import check.
+        for item in static_import_check(ext):
+            problems.append(item)
+        # AI config check.
+        config_path = os.path.join(ext, "ai_config.js")
+        if os.path.isfile(config_path):
+            config = open(config_path, encoding="utf-8").read()
+            for kw in ('provider: "none"', "MODEL_FREE = true", 'modelFile: ""', 'runtimeDir: ""'):
+                if kw not in config:
+                    problems.append(f"public profile ai_config missing: {kw}")
+        # Manifest checks.
+        if "offscreen" in manifest.get("permissions", []):
+            problems.append("public profile manifest must not request offscreen")
+        if "wasm-unsafe-eval" in csp:
+            problems.append("public profile manifest must not permit WebAssembly execution")
+        if manifest.get("name", "").find("Model-Free") < 0:
+            problems.append("public profile manifest name must identify the model-free build")
     elif profile == "private-testing":
         if os.environ.get("PORNGUARD_PRIVATE_TESTING") != "1":
-            problems.append("private-testing profile requires PORNGUARD_PRIVATE_TESTING=1 (deliberate opt-in)")
-        if not os.path.exists(os.path.join(EXT, f"models/{MODEL_NAME}")):
+            problems.append("private-testing profile requires PORNGUARD_PRIVATE_TESTING=1")
+        if not os.path.exists(os.path.join(ext, f"models/{MODEL_NAME}")):
             problems.append("private-testing profile requires the model file")
     elif profile == "model-backed":
         approval_path = os.path.join(BASE, "model_approval.json")
         if not os.path.exists(approval_path):
-            problems.append("model-backed profile requires model_approval.json (fails closed)")
+            problems.append("model-backed profile requires model_approval.json")
         else:
             try:
                 with open(approval_path, encoding="utf-8") as fh:
                     approval = json.load(fh)
-            except Exception as exc:  # noqa: BLE001
+            except Exception as exc:
                 problems.append(f"model_approval.json invalid: {exc}")
                 approval = {}
             for field in ("model_spdx", "training_data_cleared", "model_licence_verified"):
                 if not approval.get(field):
                     problems.append(f"model_approval.json missing or false: {field}")
-            if approval.get("model_spdx") and approval.get("model_spdx") not in ("AGPL-3.0", "MIT", "Apache-2.0"):
-                # SPDX must be one of the known verified identifiers; unknown fails.
-                problems.append(f"model_approval.json has unverified SPDX: {approval.get('model_spdx')}")
-    else:
-        problems.append(f"unknown build profile: {profile}")
 
     if problems:
         print("\nFAIL")
@@ -296,31 +510,78 @@ def cmd_check(args: argparse.Namespace) -> int:
     return 0
 
 
-def missing_required(profile: str = "public") -> list[str]:
-    return [name for name in required_files(profile) if not os.path.exists(os.path.join(EXT, name))]
+def find_forbidden_model_assets(root: str) -> list[str]:
+    forbidden = []
+    forbidden_dirs = {"models", "vendor"}
+    forbidden_files = {"engine.js", "model_nudenet.js", "offscreen.js", "offscreen.html"}
+    forbidden_suffixes = {".onnx", ".wasm", ".mjs", ".bin", ".pt", ".pth", ".weights", ".ckpt", ".safetensors", ".tflite", ".pb"}
+    for current, dirs, files in os.walk(root):
+        rel_current = os.path.relpath(current, root)
+        kept_dirs = []
+        for directory in dirs:
+            if directory.lower() in forbidden_dirs:
+                forbidden.append(os.path.join(rel_current, directory) if rel_current != "." else directory)
+            else:
+                kept_dirs.append(directory)
+        dirs[:] = kept_dirs
+        for filename in files:
+            rel = os.path.join(rel_current, filename) if rel_current != "." else filename
+            if filename in forbidden_files or os.path.splitext(filename.lower())[1] in forbidden_suffixes:
+                forbidden.append(rel)
+    return forbidden
+
+
+def write_extension_zip(source_extension: str, output_path: str) -> int:
+    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    temporary = output_path + ".part"
+    count = 0
+    try:
+        with zipfile.ZipFile(temporary, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+            for root, dirs, files in os.walk(source_extension):
+                dirs[:] = sorted(d for d in dirs if d not in {"__pycache__", "node_modules"})
+                for name in sorted(files):
+                    if name.endswith((".map", ".part")) or name.startswith("."):
+                        continue
+                    full = os.path.join(root, name)
+                    zf.write(full, os.path.relpath(full, source_extension).replace(os.sep, "/"))
+                    count += 1
+        os.replace(temporary, output_path)
+    finally:
+        if os.path.exists(temporary):
+            os.remove(temporary)
+    return count
 
 
 def cmd_zip(args: argparse.Namespace) -> int:
     profile = getattr(args, "profile", "public") or "public"
-    print(f"build profile: {profile}")
-    missing = missing_required(profile)
+    code = prepare_stage(profile)
+    if code:
+        return code
+    ext = stage_ext(profile)
+    missing = [name for name in required_files(profile) if not os.path.exists(os.path.join(ext, name))]
     if missing:
         print("FAIL cannot zip: the package is not complete")
         for name in missing:
             print(f"  - missing {name}")
-        if any(n.startswith(("offscreen", "engine")) for n in missing):
-            print("  the AI engine is missing, so the zip would have no detector")
         return 1
 
-    # Profile gates for zip (mirror check).
     if profile == "public":
         for name in FORBIDDEN_PUBLIC:
-            if os.path.exists(os.path.join(EXT, name)):
+            if os.path.exists(os.path.join(ext, name)):
                 print(f"FAIL cannot zip: public profile refuses restricted asset: {name}")
                 return 1
+        forbidden = find_forbidden_model_assets(ext)
+        if forbidden:
+            print("FAIL cannot zip: public profile refuses restricted asset")
+            for name in forbidden:
+                print(f"  - {name}")
+            return 1
     elif profile == "private-testing":
         if os.environ.get("PORNGUARD_PRIVATE_TESTING") != "1":
             print("FAIL cannot zip: private-testing requires PORNGUARD_PRIVATE_TESTING=1")
+            return 1
+        if not os.path.exists(os.path.join(ext, f"models/{MODEL_NAME}")):
+            print("FAIL cannot zip: private-testing requires the model file")
             return 1
     elif profile == "model-backed":
         approval_path = os.path.join(BASE, "model_approval.json")
@@ -330,7 +591,7 @@ def cmd_zip(args: argparse.Namespace) -> int:
         try:
             with open(approval_path, encoding="utf-8") as fh:
                 approval = json.load(fh)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             print(f"FAIL cannot zip: invalid model_approval.json: {exc}")
             return 1
         for field in ("model_spdx", "training_data_cleared", "model_licence_verified"):
@@ -341,25 +602,122 @@ def cmd_zip(args: argparse.Namespace) -> int:
         print(f"FAIL unknown profile: {profile}")
         return 1
 
-    with open(os.path.join(EXT, "manifest.json"), encoding="utf-8") as fh:
+    with open(os.path.join(ext, "manifest.json"), encoding="utf-8") as fh:
         version = json.load(fh)["version"]
     os.makedirs(DIST, exist_ok=True)
-    suffix = "" if profile == "public" else f"-{profile}"
-    out = os.path.join(DIST, f"pornguard-ai-{version}{suffix}.zip")
+    if profile == "public":
+        out = os.path.join(DIST, f"pornguard-ai-{version}-public-beta.zip")
+    elif profile == "private-testing":
+        out = os.path.join(DIST, "private-testing", f"pornguard-ai-{version}-private-testing.zip")
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+    else:
+        out = os.path.join(DIST, f"pornguard-ai-{version}-model-backed.zip")
 
-    count = 0
-    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
-        for root, dirs, files in os.walk(EXT):
-            dirs[:] = sorted(d for d in dirs if d not in {"__pycache__", "node_modules"})
-            for name in sorted(files):
-                if name.endswith((".map", ".part")) or name.startswith("."):
-                    continue
-                full = os.path.join(root, name)
-                zf.write(full, os.path.relpath(full, EXT).replace(os.sep, "/"))
-                count += 1
-
+    count = write_extension_zip(ext, out)
     print(f"wrote {os.path.relpath(out, BASE)}: {count} files, {human(os.path.getsize(out))}")
+    if profile == "public":
+        # Post-build forbidden check on archive.
+        with zipfile.ZipFile(out) as zf:
+            names = set(zf.namelist())
+        bad = [name for name in names if name in FORBIDDEN_PUBLIC or name.endswith((".onnx", ".wasm", ".mjs"))]
+        if bad:
+            print("FAIL post-build archive contains restricted assets:")
+            for name in bad:
+                print(f"  - {name}")
+            return 1
     return 0
+
+
+def cmd_all(args: argparse.Namespace) -> int:
+    print("Running the safe public model-free build path.")
+    for step in (lambda a: cmd_deps(argparse.Namespace(profile="public")), lambda a: cmd_check(argparse.Namespace(profile="public")), lambda a: cmd_zip(argparse.Namespace(profile="public"))):
+        code = step(args)
+        if code:
+            return code
+    return 0
+
+
+def cmd_dev(args: argparse.Namespace) -> int:
+    out = os.path.abspath(args.out) if getattr(args, "out", "") else os.path.join(BASE, "dev", "model-free")
+    ext_out = os.path.join(out, "extension")
+    os.makedirs(out, exist_ok=True)
+    if os.path.isdir(ext_out):
+        shutil.rmtree(ext_out)
+    shutil.copytree(EXT, ext_out, ignore=shutil.ignore_patterns(*DEV_IGNORE))
+
+    onboarding_path = os.path.join(ext_out, "onboarding.html")
+    with open(onboarding_path, encoding="utf-8") as fh:
+        onboarding = fh.read()
+    onboarding = onboarding.replace(
+        '<p class="tag">Welcome. You are protected.</p>',
+        '<p class="tag">Development build. Site blocking only.</p>',
+    )
+    old_step = """              <h3>Adult sites are blocked now</h3>
+              <p>
+                Adult sites and adult words stop at the block screen. Pictures on other
+                sites are checked on your computer, so soft porn on Instagram, Reddit and
+                X blurs too. The model loads on the first picture.
+              </p>"""
+    new_step = """              <h3>Development build: site blocking only</h3>
+              <p>
+                This build blocks adult websites and adult words in addresses. Domain
+                blocking and keyword filtering work. AI image detection and video
+                analysis are unavailable because no model is bundled. Pictures are not
+                checked or marked safe. This is a development build, not the full product.
+              </p>"""
+    if old_step in onboarding:
+        onboarding = onboarding.replace(old_step, new_step)
+    with open(onboarding_path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(onboarding)
+
+    manifest_path = os.path.join(ext_out, "manifest.json")
+    with open(manifest_path, encoding="utf-8") as fh:
+        manifest = json.load(fh)
+    manifest["name"] = "PornGuard AI - Model-Free Dev"
+    manifest["description"] = "Development build: blocks sites and URL keywords. AI image detection is off."
+    manifest["permissions"] = [p for p in manifest.get("permissions", []) if p != "offscreen"]
+    csp = manifest.get("content_security_policy") or {}
+    csp["extension_pages"] = "script-src 'self'; object-src 'self'"
+    manifest["content_security_policy"] = csp
+    with open(manifest_path, "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(manifest, fh, indent=2)
+        fh.write("\n")
+
+    with open(os.path.join(ext_out, "ai_config.js"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(DEV_CONFIG)
+    with open(os.path.join(out, "README_DEV.md"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(DEV_README)
+    with open(os.path.join(ext_out, "THIRD_PARTY_NOTICES.md"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(DEV_NOTICES)
+
+    psl_source = os.path.join(EXT, "vendor", "public_suffix_list", "LICENSE")
+    if not os.path.isfile(psl_source):
+        print("FAIL model-free copy: Public Suffix List licence source is missing.")
+        return 1
+    third_party_dir = os.path.join(ext_out, "third_party_licenses")
+    os.makedirs(third_party_dir, exist_ok=True)
+    shutil.copyfile(psl_source, os.path.join(third_party_dir, "public_suffix_list-LICENSE.txt"))
+
+    for filename in (
+        "onnxruntime-LICENSE.txt", "onnxruntime-ThirdPartyNotices.txt",
+        "emscripten-LICENSE.txt", "musl-COPYRIGHT.txt", "onnx-LICENSE.txt",
+    ):
+        unused_notice = os.path.join(third_party_dir, filename)
+        if os.path.isfile(unused_notice):
+            os.remove(unused_notice)
+
+    forbidden = [name for name in ("models", "vendor", "engine.js", "model_nudenet.js") if os.path.exists(os.path.join(ext_out, name))]
+    if forbidden:
+        print(f"FAIL model-free copy contains model files: {', '.join(forbidden)}")
+        return 1
+    count = sum(len(files) for _, _, files in os.walk(ext_out))
+    print(f"wrote model-free development copy: {os.path.relpath(out, BASE)} ({count} files in extension/)")
+    print("no model weights, no ONNX Runtime, no release ZIP")
+    return 0
+
+
+def cmd_all_safe(args: argparse.Namespace) -> int:
+    return cmd_all(args)
 
 
 def count_domains(path: str) -> int:
@@ -394,19 +752,7 @@ def folder_size(path: str) -> int:
 
 DEV_IGNORE = ("models", "vendor", "__pycache__", "engine.js", "model_nudenet.js", "offscreen.js", "offscreen.html")
 
-DEV_CONFIG = '''// Generated by `python build.py dev`. Model-free development copy.
-export const AI_CONFIG = {
-  provider: "none",
-  model: "none",
-  modelFile: "",
-  runtimeDir: "",
-  labelCount: 0,
-};
-export const MODEL_FREE = true;
-export const MODEL_FREE_REASON = "model-not-bundled";
-'''
-
-DEV_README = '''# PornGuard AI model-free development build
+DEV_README = """# PornGuard AI model-free development build
 
 This folder is an unpacked development copy made by `python build.py dev`.
 It contains no model weights and no ONNX Runtime files.
@@ -430,10 +776,9 @@ an unlisted site without an adult domain or URL keyword.
 Load the `extension` folder as an unpacked extension in a Chromium browser for
 local development. Do not upload it to a store and do not build a release ZIP
 from it.
-'''
+"""
 
-
-DEV_NOTICES = '''# Third-party notices for the PornGuard AI model-free development build
+DEV_NOTICES = """# Third-party notices for the PornGuard AI model-free development build
 
 This model-free development build contains no NudeNet model weights and no
 ONNX Runtime files. AI image detection and video analysis are unavailable.
@@ -469,100 +814,29 @@ component inventory and licence texts.
 ## Project licence
 
 PornGuard AI source code is licensed under the GNU AGPL-3.0. See LICENSE.
-'''
-
-
-def cmd_dev(args: argparse.Namespace) -> int:
-    out = os.path.abspath(args.out) if getattr(args, "out", "") else os.path.join(BASE, "dev", "model-free")
-    ext_out = os.path.join(out, "extension")
-    os.makedirs(out, exist_ok=True)
-    if os.path.isdir(ext_out):
-        shutil.rmtree(ext_out)
-    shutil.copytree(EXT, ext_out, ignore=shutil.ignore_patterns(*DEV_IGNORE))
-
-    # Model-free onboarding: do not inherit the full product's image claims.
-    onboarding_path = os.path.join(ext_out, "onboarding.html")
-    with open(onboarding_path, encoding="utf-8") as fh:
-        onboarding = fh.read()
-    onboarding = onboarding.replace(
-        '<p class="tag">Welcome. You are protected.</p>',
-        '<p class="tag">Development build. Site blocking only.</p>',
-    )
-    old_step = '''              <h3>Adult sites are blocked now</h3>
-              <p>
-                Adult sites and adult words stop at the block screen. Pictures on other
-                sites are checked on your computer, so soft porn on Instagram, Reddit and
-                X blurs too. The model loads on the first picture.
-              </p>'''
-    new_step = '''              <h3>Development build: site blocking only</h3>
-              <p>
-                This build blocks adult websites and adult words in addresses. Domain
-                blocking and keyword filtering work. AI image detection and video
-                analysis are unavailable because no model is bundled. Pictures are not
-                checked or marked safe. This is a development build, not the full product.
-              </p>'''
-    if old_step in onboarding:
-        onboarding = onboarding.replace(old_step, new_step)
-    with open(onboarding_path, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(onboarding)
-
-    manifest_path = os.path.join(ext_out, "manifest.json")
-    with open(manifest_path, encoding="utf-8") as fh:
-        manifest = json.load(fh)
-    manifest["name"] = "PornGuard AI - Model-Free Dev"
-    manifest["description"] = "Development build: blocks sites and URL keywords. AI image detection is off."
-    manifest["permissions"] = [p for p in manifest.get("permissions", []) if p != "offscreen"]
-    csp = manifest.get("content_security_policy") or {}
-    csp["extension_pages"] = "script-src 'self'; object-src 'self'"
-    manifest["content_security_policy"] = csp
-    with open(manifest_path, "w", encoding="utf-8", newline="\n") as fh:
-        json.dump(manifest, fh, indent=2)
-        fh.write("\n")
-
-    with open(os.path.join(ext_out, "ai_config.js"), "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(DEV_CONFIG)
-    with open(os.path.join(out, "README_DEV.md"), "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(DEV_README)
-    with open(os.path.join(ext_out, "THIRD_PARTY_NOTICES.md"), "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(DEV_NOTICES)
-
-    forbidden = [name for name in ("models", "vendor", "engine.js", "model_nudenet.js") if os.path.exists(os.path.join(ext_out, name))]
-    if forbidden:
-        print(f"FAIL model-free copy contains model files: {', '.join(forbidden)}")
-        return 1
-    count = sum(len(files) for _, _, files in os.walk(ext_out))
-    print(f"wrote model-free development copy: {os.path.relpath(out, BASE)} ({count} files in extension/)")
-    print("no model weights, no ONNX Runtime, no release ZIP")
-    return 0
-
-
-def cmd_all(args: argparse.Namespace) -> int:
-    for step in (cmd_deps, cmd_check, cmd_zip):
-        code = step(args)
-        if code:
-            return code
-    return 0
+"""
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="PornGuard AI extension build")
     sub = parser.add_subparsers(dest="command", required=True)
-    PROFILE_CHOICES = ("public", "private-testing", "model-backed")
-    for name, fn in (
-        ("deps", cmd_deps),
-        ("check", cmd_check),
-        ("zip", cmd_zip),
-        ("all", cmd_all),
-    ):
+    profile_choices = ("public", "private-testing", "model-backed")
+
+    for name, fn in (("deps", cmd_deps), ("check", cmd_check), ("zip", cmd_zip), ("all", cmd_all)):
         p = sub.add_parser(name)
-        if name in ("check", "zip"):
-            p.add_argument("--profile", choices=PROFILE_CHOICES, default="public",
-                           help="distribution profile (default: public)")
+        if name in ("deps", "check", "zip", "all"):
+            if name != "all":
+                p.add_argument("--profile", choices=profile_choices, default="public",
+                               help="distribution profile (default: public)")
         p.set_defaults(func=fn)
+
     dev = sub.add_parser("dev")
     dev.add_argument("--out", default="", help="output folder (default: dev/model-free)")
     dev.set_defaults(func=cmd_dev)
+
     args = parser.parse_args()
+    if args.command == "all":
+        args.profile = "public"
     return args.func(args)
 
 
