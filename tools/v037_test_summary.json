@@ -18,5 +18,10 @@
     "model_free_build_test": "63 PASS, 0 FAIL"
   },
   "website_acceptance": "BLOCKED (corporate proxy policy, 127.0.0.1:8888)",
-  "ci": "PENDING (push/PR to trigger)"
+  "ci": {
+    "push_run": "https://github.com/khem73/PornGuard-AI/actions/runs/50504160630",
+    "pull_request_run": "https://github.com/khem73/PornGuard-AI/actions/runs/50504146238",
+    "artifact": "https://api.github.com/repos/khem73/PornGuard-AI/actions/artifacts/17315977196/zip",
+    "result": "SUCCESS"
+  }
 }
