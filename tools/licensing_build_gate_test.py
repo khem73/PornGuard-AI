@@ -83,13 +83,17 @@ def main() -> int:
         with open(build.LICENSING_POLICY_PATH, "w", encoding="utf-8") as fh:
             json.dump(policy, fh)
 
+        licence_dir = os.path.join(temp, "extension", "third_party_licenses")
+        os.makedirs(licence_dir, exist_ok=True)
         evidence = {
-            "license.txt": "SYNTHETIC TEST LICENCE — NOT A REAL LICENCE",
+            "extension/third_party_licenses/license.txt": "SYNTHETIC TEST LICENCE — NOT A REAL LICENCE",
             "permission.txt": "SYNTHETIC TEST PERMISSION — NOT A RIGHTS-HOLDER GRANT",
             "legal-review.txt": "SYNTHETIC TEST REVIEW — NOT LEGAL ADVICE OR A LEGAL OPINION",
         }
         for name, text in evidence.items():
-            with open(os.path.join(temp, name), "w", encoding="utf-8") as fh:
+            path = os.path.join(temp, name)
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "w", encoding="utf-8") as fh:
                 fh.write(text)
 
         approval = {
@@ -104,11 +108,11 @@ def main() -> int:
             "reviewer": "Synthetic test reviewer",
             "review_date": "2099-01-01",
             "permission_scope": ["public_redistribution"],
-            "license_text_path": "license.txt",
+            "license_text_path": "extension/third_party_licenses/license.txt",
             "permission_evidence_path": "permission.txt",
             "legal_review_evidence_path": "legal-review.txt",
         }
-        approval["license_text_sha256"] = digest(os.path.join(temp, "license.txt"))
+        approval["license_text_sha256"] = digest(os.path.join(temp, "extension", "third_party_licenses", "license.txt"))
         approval["permission_evidence_sha256"] = digest(os.path.join(temp, "permission.txt"))
         approval["legal_review_evidence_sha256"] = digest(os.path.join(temp, "legal-review.txt"))
         with open(build.MODEL_APPROVAL_PATH, "w", encoding="utf-8") as fh:
