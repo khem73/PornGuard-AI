@@ -143,8 +143,8 @@ Video loaded with `crossOrigin = 'anonymous'` and server sent `Access-Control-Al
 - Chrome AI Ready screenshot captured; Edge AI Ready screenshot captured. Social-platform (CSS background) scanning not exercised in this environment (extension only scans backgrounds on social hosts).
 - Owner approval still required before any submission or model change.
 
-## 14. Final SHA
+## 14. Commit references
 
-`b8af42827086da5d324d1fa710276149a8e6d4e7`
-EOF
-echo written
+- Sprint 2 implementation commit (source fix + harness + reports): `81105a31234cd517dcefa39b90d87d88734e2b94`
+- Report-finalisation commit (SHA correction only): `38cec734d6ae7b9c94a64d1d701a6bf03e8b567b`
+- Starting commit: `5b85e940675995e37742e4ef9eae997d4d3a51e2`
