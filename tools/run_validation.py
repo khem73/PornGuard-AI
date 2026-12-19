@@ -88,6 +88,8 @@ def main():
         failures += 1
     if run("Build required files tests", [python, "tools/build_required_files_test.py"]) != 0:
         failures += 1
+    if run("Licensing build gate tests", [python, "tools/licensing_build_gate_test.py"]) != 0:
+        failures += 1
     if run("V026 build boundary tests", [python, "tools/v026_build_boundary_test.py"]) != 0:
         failures += 1
 
