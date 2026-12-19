@@ -1,0 +1,9 @@
+{
+  "browser": "edge",
+  "generated_at": "2026-12-20T00:28:40",
+  "images_scanned": 0,
+  "video_frames_scanned": 0,
+  "unavailable_captures": 0,
+  "not_scanned": 0,
+  "note": "background-image scanning only activates on social hosts (127.0.0.1 is not social); backgrounds counted as not tested here"
+}
