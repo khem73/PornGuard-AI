@@ -112,6 +112,7 @@ def main() -> int:
             "ai_status.js", "policy.js", "rules.js",
             "domains.js", "keywords.js", "ai_config.js", "psl_data.js",
             "blocklist.txt", "categories.json", "rules/adult.json",
+            "third_party_licenses/public_suffix_list-LICENSE.txt",
         ):
             check(f"{name} is present", os.path.isfile(os.path.join(ext_out, name)))
 
