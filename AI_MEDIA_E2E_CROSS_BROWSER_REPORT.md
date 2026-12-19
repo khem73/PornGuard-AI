@@ -145,6 +145,6 @@ Video loaded with `crossOrigin = 'anonymous'` and server sent `Access-Control-Al
 
 ## 14. Final SHA
 
-`d95ccb162e72c78de2c29ff756bf7ba921c54081`
+`b8af42827086da5d324d1fa710276149a8e6d4e7`
 EOF
 echo written
