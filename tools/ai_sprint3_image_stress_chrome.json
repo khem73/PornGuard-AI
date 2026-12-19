@@ -1,0 +1,16 @@
+{
+  "browser": "chrome",
+  "generated_at": "2026-12-20T00:22:48",
+  "images_on_page": 100,
+  "images_scanned": 25,
+  "images_flagged": 0,
+  "failed_inference": 25,
+  "latency_count": 25,
+  "latency_total_ms": 17912,
+  "latency_max_ms": 1512,
+  "avg_latency_ms": 716,
+  "queue_failures": 25,
+  "timeouts": 0,
+  "unavailable_captures": 0,
+  "not_scanned": 0
+}

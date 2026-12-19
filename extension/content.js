@@ -735,6 +735,9 @@
         markAiUnavailable();
         return;
       }
+      // Backpressure from the queue is not a failed inference; just try again
+      // on the next sample tick.
+      if (result && result.error === "busy") return;
       const verdict = validVerdict(result);
       if (!verdict) {
         noteFailure();
@@ -802,6 +805,13 @@
     request
       .then((result) => {
         if (generation !== scanGeneration || !settings.enabled) return;
+        // A busy queue is backpressure, not a failed inference. Retry on the
+        // next sweep without consuming a retry token or counting a failure.
+        if (result && result.error === "busy") {
+          lastUrl.delete(el);
+          scans = Math.max(0, scans - 1);
+          return;
+        }
         if (applyVerdict(el, result) === "retry") allowRetry(el);
       })
       .catch(() => {
@@ -843,6 +853,11 @@
       sharedClassify(url)
         .then((result) => {
           if (generation !== scanGeneration || !settings.enabled) return;
+          if (result && result.error === "busy") {
+            lastUrl.delete(el);
+            scans = Math.max(0, scans - 1);
+            return;
+          }
           if (applyVerdict(el, result) === "retry") allowRetry(el);
         })
         .catch(() => {
