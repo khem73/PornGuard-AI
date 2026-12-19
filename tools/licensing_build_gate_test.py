@@ -80,6 +80,8 @@ def main() -> int:
                 "license_status": "cleared",
                 "public_redistribution_allowed": True,
                 "sha256": build.MODEL_SHA256,
+                "spdx": "MIT",
+                "training_data_rights_status": "cleared",
             }
         }
         with open(build.LICENSING_POLICY_PATH, "w", encoding="utf-8") as fh:
@@ -103,6 +105,7 @@ def main() -> int:
             "artifact_sha256": build.MODEL_SHA256,
             "written_redistribution_permission": True,
             "qualified_legal_review": True,
+            "training_data_rights_cleared": True,
             "license_spdx": "MIT",
             "rights_holder": "Synthetic test rights holder",
             "grantor": "Synthetic test grantor",
