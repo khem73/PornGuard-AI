@@ -531,25 +531,131 @@ def find_forbidden_model_assets(root: str) -> list[str]:
     return forbidden
 
 
+FIXED_ZIP_TIME = (1980, 1, 1, 0, 0, 0)
+
+
+def _collect_zip_members(source_extension: str) -> list[tuple[str, str]]:
+    members = []
+    for root, dirs, files in os.walk(source_extension):
+        dirs[:] = sorted(d for d in dirs if d not in {"__pycache__", "node_modules"})
+        for name in files:
+            if name.endswith((".map", ".part")) or name.startswith("."):
+                continue
+            full = os.path.join(root, name)
+            arc = os.path.relpath(full, source_extension).replace(os.sep, "/")
+            if not arc or arc.startswith("/") or ".." in arc.split("/"):
+                continue
+            members.append((full, arc))
+    members.sort(key=lambda item: item[1])
+    return members
+
+
 def write_extension_zip(source_extension: str, output_path: str) -> int:
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     temporary = output_path + ".part"
-    count = 0
+    members = _collect_zip_members(source_extension)
     try:
-        with zipfile.ZipFile(temporary, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
-            for root, dirs, files in os.walk(source_extension):
-                dirs[:] = sorted(d for d in dirs if d not in {"__pycache__", "node_modules"})
-                for name in sorted(files):
-                    if name.endswith((".map", ".part")) or name.startswith("."):
-                        continue
-                    full = os.path.join(root, name)
-                    zf.write(full, os.path.relpath(full, source_extension).replace(os.sep, "/"))
-                    count += 1
+        with zipfile.ZipFile(temporary, "w", zipfile.ZIP_DEFLATED) as zf:
+            for full, arc in members:
+                with open(full, "rb") as fh:
+                    data = fh.read()
+                info = zipfile.ZipInfo(filename=arc, date_time=FIXED_ZIP_TIME)
+                info.compress_type = zipfile.ZIP_DEFLATED
+                info.external_attr = (0o100644 & 0xFFFF) << 16
+                info.create_system = 3
+                zf.writestr(info, data, compresslevel=9)
         os.replace(temporary, output_path)
     finally:
         if os.path.exists(temporary):
             os.remove(temporary)
-    return count
+    return len(members)
+
+
+def _git_value(args: list[str], default: str = "") -> str:
+    try:
+        import subprocess
+
+        result = subprocess.run(
+            ["git", "-C", BASE] + args,
+            capture_output=True, text=True, check=False,
+        )
+        if result.returncode == 0:
+            return result.stdout.strip()
+    except Exception:
+        pass
+    return default
+
+
+def _sha256_file(path: str) -> str:
+    digest = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _node_version() -> str:
+    import subprocess
+
+    for binary in ("node", "nodejs"):
+        found = shutil.which(binary)
+        if found:
+            try:
+                result = subprocess.run([found, "--version"], capture_output=True, text=True, check=False)
+                if result.returncode == 0:
+                    return result.stdout.strip()
+            except Exception:
+                pass
+    bun = os.environ.get("FREEBUFF_BUN")
+    if bun and os.path.exists(bun):
+        try:
+            result = subprocess.run([bun, "--version"], capture_output=True, text=True, check=False)
+            if result.returncode == 0:
+                return "node not installed; bun " + result.stdout.strip()
+        except Exception:
+            pass
+    return "not available"
+
+
+def write_build_manifest(profile: str, zip_path: str, count: int, members: list, ext_dir: str) -> str:
+    import datetime
+
+    version = None
+    try:
+        with open(os.path.join(ext_dir, "manifest.json"), encoding="utf-8") as fh:
+            version = json.load(fh).get("version")
+    except Exception:
+        version = "unknown"
+    base_name = os.path.basename(zip_path).replace(".zip", "")
+    manifest_path = os.path.join(os.path.dirname(zip_path), base_name + "-build-manifest.json")
+    member_info = []
+    with zipfile.ZipFile(zip_path) as zf:
+        for info in zf.infolist():
+            data = zf.read(info)
+            member_info.append({
+                "path": info.filename,
+                "size": info.file_size,
+                "sha256": hashlib.sha256(data).hexdigest(),
+            })
+    build_manifest = {
+        "source_commit": _git_value(["rev-parse", "HEAD"]),
+        "branch": _git_value(["rev-parse", "--abbrev-ref", "HEAD"]),
+        "extension_version": version,
+        "build_profile": profile,
+        "build_timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "archive_name": os.path.basename(zip_path),
+        "archive_sha256": _sha256_file(zip_path),
+        "archive_file_count": count,
+        "members": member_info,
+        "python_version": sys.version.split()[0],
+        "node_version": _node_version(),
+        "build_command": "python build.py zip --profile " + profile,
+        "test_result_summary": os.environ.get("PORNGUARD_TEST_SUMMARY", "not recorded"),
+    }
+    with open(manifest_path, "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(build_manifest, fh, indent=2)
+        fh.write("\n")
+    return manifest_path
 
 
 def cmd_zip(args: argparse.Namespace) -> int:
@@ -615,6 +721,18 @@ def cmd_zip(args: argparse.Namespace) -> int:
 
     count = write_extension_zip(ext, out)
     print(f"wrote {os.path.relpath(out, BASE)}: {count} files, {human(os.path.getsize(out))}")
+
+    # SHA-256 sidecar.
+    sha = _sha256_file(out)
+    sidecar = out + ".sha256"
+    with open(sidecar, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(f"{sha}  {os.path.basename(out)}\n")
+    print(f"wrote {os.path.relpath(sidecar, BASE)}: {sha}")
+
+    # Build manifest sidecar.
+    manifest_sidecar = write_build_manifest(profile, out, count, [], ext)
+    print(f"wrote {os.path.relpath(manifest_sidecar, BASE)}")
+
     if profile == "public":
         # Post-build forbidden check on archive.
         with zipfile.ZipFile(out) as zf:

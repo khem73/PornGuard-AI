@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-19 15:59:37",
+  "date": "2026-12-19 18:38:41",
   "browser": "",
   "extension_name": "PornGuard AI - Model-Free Dev",
-  "extension_id": "deegkldcemmebfakljlfholmpcpmjmhl",
+  "extension_id": "naaoonkiaabbjbkbpmlofohdnfagpgln",
   "checks": [
     {
       "name": "dashboard Long Sentence opens confirmation for protection off",
@@ -127,7 +127,7 @@
     {
       "name": "legacy import round-trip restores hostname and exact/subdomain scope",
       "ok": true,
-      "detail": "[{'createdAt': 1797676197897, 'enabled': True, 'hostname': 'exact-legacy.test', 'id': '201459bf-8df4-4632-a489-cc830f672674', 'includeSubdomains': False}, {'createdAt': 1797676197897, 'enabled': True, 'hostname': 'sub-legacy.test', 'id': 'c3330802-c8c8-4f8b-94de-b208217b6c48', 'includeSubdomains': T"
+      "detail": "[{'createdAt': 1797685741801, 'enabled': True, 'hostname': 'exact-legacy.test', 'id': '35227066-e4b7-40b0-83c6-e0ddbd044d31', 'includeSubdomains': False}, {'createdAt': 1797685741801, 'enabled': True, 'hostname': 'sub-legacy.test', 'id': '1fc31434-db7c-4678-9489-27c3ca510c09', 'includeSubdomains': T"
     }
   ],
   "passed": 25,

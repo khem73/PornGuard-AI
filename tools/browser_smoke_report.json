@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-19 15:59:01",
-  "browser": "Google Chrome 159.0.8154.113",
+  "date": "2026-12-19 18:48:22",
+  "browser": "Microsoft Edge 159.0.4402.55",
   "extension_version": "0.14.1",
   "checks": [
     {
@@ -74,8 +74,8 @@
   ],
   "os": "win32 Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
   "extension_name": "PornGuard AI - Content Blocker",
-  "extension_id": "adabcnfjajlmahllnnpojhhnphjdkjmg",
-  "worker_start_s": 4.21,
+  "extension_id": "limmamlmnhebgdadogkdnkmhpagdnbni",
+  "worker_start_s": 4.36,
   "worker_state": {
     "version": "0.14.1",
     "ruleMode": "redirect",
@@ -139,7 +139,7 @@
   },
   "redirect": {
     "from": "https://0-0.asia/",
-    "landed": "chrome-extension://adabcnfjajlmahllnnpojhhnphjdkjmg/blocked.html",
+    "landed": "chrome-extension://limmamlmnhebgdadogkdnkmhpagdnbni/blocked.html",
     "ok": true
   },
   "control_navigation": {
@@ -168,8 +168,8 @@
   },
   "queue": {
     "total": 20,
-    "busy": 12,
-    "verdicts": 8,
+    "busy": 11,
+    "verdicts": 9,
     "other": 0,
     "sample": {
       "verdict": "safe",
@@ -205,7 +205,7 @@
         },
         "error": null
       },
-      "ms": 185.5
+      "ms": 166.7
     }
   },
   "selftest": {
@@ -214,28 +214,28 @@
         "name": "cold run returns a verdict",
         "ok": true,
         "verdict": "safe",
-        "ms": 158.1,
+        "ms": 93.8,
         "labels": 0
       },
       {
         "name": "ten warm runs",
         "ok": true,
-        "first": 83.2,
-        "median": 77.9,
-        "max": 100.6,
-        "min": 71.1
+        "first": 112.8,
+        "median": 99.25,
+        "max": 126.9,
+        "min": 84.7
       },
       {
         "name": "wide picture returns a verdict",
         "ok": true,
         "verdict": "safe",
-        "ms": 135.5
+        "ms": 129.4
       },
       {
         "name": "tall picture returns a verdict",
         "ok": true,
         "verdict": "safe",
-        "ms": 72.4
+        "ms": 96.2
       },
       {
         "name": "junk bytes do not give a safe answer",
@@ -279,7 +279,7 @@
             },
             "error": null
           },
-          "ms": 79.8
+          "ms": 125
         }
       },
       {
@@ -293,10 +293,10 @@
     ],
     "ok": true,
     "timings": {
-      "cold_ms": 158.1,
-      "warm_median_ms": 77.9,
-      "warm_max_ms": 100.6,
-      "wide_ms": 135.5,
+      "cold_ms": 93.8,
+      "warm_median_ms": 99.25,
+      "warm_max_ms": 126.9,
+      "wide_ms": 129.4,
       "model_and_inference": "cold_ms is model load + decode + resize + inference"
     },
     "done": true
@@ -323,8 +323,8 @@
         "runtime": {
           "executionProvider": "wasm",
           "initialization": {
-            "startedAt": 1797676155721,
-            "ms": 10,
+            "startedAt": 1797686317410,
+            "ms": 12,
             "outcome": "failed",
             "error": "Failed to fetch"
           },
