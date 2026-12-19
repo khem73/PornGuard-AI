@@ -97,6 +97,25 @@ REQUIRED_IN_PACKAGE = [
 ] + [f"vendor/ort/{name}" for name in ORT_FILES]
 
 
+# Files that only exist in a model-backed (AI) build. A public model-free build
+# must not contain any of these.
+AI_ENGINE_FILES = {
+    "offscreen.html", "offscreen.js", "engine.js", "model_nudenet.js",
+    "provider_factory.js",
+}
+MODEL_RUNTIME_FILES = [f"models/{MODEL_NAME}"] + [f"vendor/ort/{name}" for name in ORT_FILES]
+FORBIDDEN_PUBLIC = AI_ENGINE_FILES | set(MODEL_RUNTIME_FILES)
+
+# Historical name kept for compatibility; this is the model-backed required set.
+REQUIRED_MODEL_BACKED = list(REQUIRED_IN_PACKAGE)
+
+
+def required_files(profile: str) -> list[str]:
+    if profile == "public":
+        return [name for name in REQUIRED_MODEL_BACKED if name not in FORBIDDEN_PUBLIC]
+    return list(REQUIRED_MODEL_BACKED)
+
+
 def download(url: str, path: str) -> None:
     os.makedirs(os.path.dirname(path), exist_ok=True)
     if os.path.exists(path) and os.path.getsize(path) > 1024:
@@ -149,8 +168,10 @@ def cmd_deps(_: argparse.Namespace) -> int:
     return 0
 
 
-def cmd_check(_: argparse.Namespace) -> int:
+def cmd_check(args: argparse.Namespace) -> int:
+    profile = getattr(args, "profile", "public") or "public"
     problems = []
+    print(f"build profile: {profile}")
 
     manifest_path = os.path.join(EXT, "manifest.json")
     try:
@@ -160,7 +181,7 @@ def cmd_check(_: argparse.Namespace) -> int:
         print(f"FAIL manifest.json is not valid JSON: {exc}")
         return 1
 
-    for name in missing_required():
+    for name in missing_required(profile):
         problems.append(f"missing file: {name}")
 
     csp = manifest.get("content_security_policy", {}).get("extension_pages", "")
@@ -229,6 +250,43 @@ def cmd_check(_: argparse.Namespace) -> int:
         print(f"model size:   {human(os.path.getsize(os.path.join(MODELS, MODEL_NAME)))}")
     print(f"version:      {manifest.get('version')}")
 
+    # Profile-specific distribution gates.
+    if profile == "public":
+        for name in FORBIDDEN_PUBLIC:
+            if os.path.exists(os.path.join(EXT, name)):
+                problems.append(f"public profile refuses restricted asset: {name}")
+        # Notices must disclose NudeNet status.
+        notices_path = os.path.join(EXT, "THIRD_PARTY_NOTICES.md")
+        if os.path.exists(notices_path):
+            txt = open(notices_path, encoding="utf-8").read()
+            for kw in ("NudeNet", "UNRESOLVED"):
+                if kw not in txt:
+                    problems.append(f"public profile notices missing keyword: {kw}")
+    elif profile == "private-testing":
+        if os.environ.get("PORNGUARD_PRIVATE_TESTING") != "1":
+            problems.append("private-testing profile requires PORNGUARD_PRIVATE_TESTING=1 (deliberate opt-in)")
+        if not os.path.exists(os.path.join(EXT, f"models/{MODEL_NAME}")):
+            problems.append("private-testing profile requires the model file")
+    elif profile == "model-backed":
+        approval_path = os.path.join(BASE, "model_approval.json")
+        if not os.path.exists(approval_path):
+            problems.append("model-backed profile requires model_approval.json (fails closed)")
+        else:
+            try:
+                with open(approval_path, encoding="utf-8") as fh:
+                    approval = json.load(fh)
+            except Exception as exc:  # noqa: BLE001
+                problems.append(f"model_approval.json invalid: {exc}")
+                approval = {}
+            for field in ("model_spdx", "training_data_cleared", "model_licence_verified"):
+                if not approval.get(field):
+                    problems.append(f"model_approval.json missing or false: {field}")
+            if approval.get("model_spdx") and approval.get("model_spdx") not in ("AGPL-3.0", "MIT", "Apache-2.0"):
+                # SPDX must be one of the known verified identifiers; unknown fails.
+                problems.append(f"model_approval.json has unverified SPDX: {approval.get('model_spdx')}")
+    else:
+        problems.append(f"unknown build profile: {profile}")
+
     if problems:
         print("\nFAIL")
         for item in problems:
@@ -238,12 +296,14 @@ def cmd_check(_: argparse.Namespace) -> int:
     return 0
 
 
-def missing_required() -> list[str]:
-    return [name for name in REQUIRED_IN_PACKAGE if not os.path.exists(os.path.join(EXT, name))]
+def missing_required(profile: str = "public") -> list[str]:
+    return [name for name in required_files(profile) if not os.path.exists(os.path.join(EXT, name))]
 
 
-def cmd_zip(_: argparse.Namespace) -> int:
-    missing = missing_required()
+def cmd_zip(args: argparse.Namespace) -> int:
+    profile = getattr(args, "profile", "public") or "public"
+    print(f"build profile: {profile}")
+    missing = missing_required(profile)
     if missing:
         print("FAIL cannot zip: the package is not complete")
         for name in missing:
@@ -252,10 +312,40 @@ def cmd_zip(_: argparse.Namespace) -> int:
             print("  the AI engine is missing, so the zip would have no detector")
         return 1
 
+    # Profile gates for zip (mirror check).
+    if profile == "public":
+        for name in FORBIDDEN_PUBLIC:
+            if os.path.exists(os.path.join(EXT, name)):
+                print(f"FAIL cannot zip: public profile refuses restricted asset: {name}")
+                return 1
+    elif profile == "private-testing":
+        if os.environ.get("PORNGUARD_PRIVATE_TESTING") != "1":
+            print("FAIL cannot zip: private-testing requires PORNGUARD_PRIVATE_TESTING=1")
+            return 1
+    elif profile == "model-backed":
+        approval_path = os.path.join(BASE, "model_approval.json")
+        if not os.path.exists(approval_path):
+            print("FAIL cannot zip: model-backed requires model_approval.json")
+            return 1
+        try:
+            with open(approval_path, encoding="utf-8") as fh:
+                approval = json.load(fh)
+        except Exception as exc:  # noqa: BLE001
+            print(f"FAIL cannot zip: invalid model_approval.json: {exc}")
+            return 1
+        for field in ("model_spdx", "training_data_cleared", "model_licence_verified"):
+            if not approval.get(field):
+                print(f"FAIL cannot zip: model_approval.json missing/false: {field}")
+                return 1
+    else:
+        print(f"FAIL unknown profile: {profile}")
+        return 1
+
     with open(os.path.join(EXT, "manifest.json"), encoding="utf-8") as fh:
         version = json.load(fh)["version"]
     os.makedirs(DIST, exist_ok=True)
-    out = os.path.join(DIST, f"pornguard-ai-{version}.zip")
+    suffix = "" if profile == "public" else f"-{profile}"
+    out = os.path.join(DIST, f"pornguard-ai-{version}{suffix}.zip")
 
     count = 0
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
@@ -457,13 +547,18 @@ def cmd_all(args: argparse.Namespace) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description="PornGuard AI extension build")
     sub = parser.add_subparsers(dest="command", required=True)
+    PROFILE_CHOICES = ("public", "private-testing", "model-backed")
     for name, fn in (
         ("deps", cmd_deps),
         ("check", cmd_check),
         ("zip", cmd_zip),
         ("all", cmd_all),
     ):
-        sub.add_parser(name).set_defaults(func=fn)
+        p = sub.add_parser(name)
+        if name in ("check", "zip"):
+            p.add_argument("--profile", choices=PROFILE_CHOICES, default="public",
+                           help="distribution profile (default: public)")
+        p.set_defaults(func=fn)
     dev = sub.add_parser("dev")
     dev.add_argument("--out", default="", help="output folder (default: dev/model-free)")
     dev.set_defaults(func=cmd_dev)

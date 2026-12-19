@@ -17,6 +17,7 @@ import { buildRules, categoryList, KEYWORDS } from "./rules.js";
 import { validateRemoteUpdate } from "./domains.js";
 import { AI_CONFIG, MODEL_FREE, MODEL_FREE_REASON } from "./ai_config.js";
 import { allowlistedProviderMetadata } from "./provider_factory.js";
+import { applySignedUpdate, verifySignedUpdate, TRUSTED_PUBLIC_KEY_JWK, loadState } from "./signed_update.js";
 import { emptyActivity, normalizeActivity, recordAttempt, recordEvent } from "./activity.js";
 
 const BLOCKLIST_FILE = "blocklist.txt";
@@ -40,6 +41,9 @@ const REMOTE_MIN_DOMAINS = 50; // a shorter answer is a broken download
 // mechanism exists. An HTTPS URL alone is not enough to trust a list.
 const REMOTE_UPDATES_ENABLED = false;
 const REMOTE_DISABLED_REASON = "disabled-pending-authentication";
+// Signed remote data updates: foundation implemented, production disabled.
+const SIGNED_UPDATES_ENABLED = false;
+const SIGNED_UPDATES_DISABLED_REASON = "disabled-pending-provisioning";
 
 function modelFreeResult() {
   return { error: "ai-unavailable", reason: MODEL_FREE_REASON, modelFree: true };
@@ -539,7 +543,11 @@ async function classifyUrl(url, kind = "image") {
 
   let blob;
   try {
-    const res = await fetch(url, { credentials: "include" });
+    // Credentials are omitted: the extension does not need the page's cookies
+    // to classify an image, and sending them would expose session data to the
+    // image host. Redirects are followed by the browser; no cookies are sent on
+    // any hop because credentials are "omit".
+    const res = await fetch(url, { credentials: "omit" });
     if (!res.ok) {
       const failed = { error: "fetch-failed" };
       await noteClassify(kind, failed, null);
@@ -723,6 +731,27 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       .then(() => applyRules())
       .then((count) => sendResponse({ count, ruleMode, ruleError }))
       .catch((err) => sendResponse({ error: String(err) }));
+    return true;
+  }
+  if (msg.type === "signedUpdateStatus") {
+    sendResponse({
+      enabled: SIGNED_UPDATES_ENABLED,
+      reason: SIGNED_UPDATES_ENABLED ? "ok" : SIGNED_UPDATES_DISABLED_REASON,
+      trustedKeyPresent: Boolean(TRUSTED_PUBLIC_KEY_JWK),
+    });
+    return false;
+  }
+  if (msg.type === "applySignedUpdate") {
+    if (!SIGNED_UPDATES_ENABLED) {
+      sendResponse({ applied: false, reason: SIGNED_UPDATES_DISABLED_REASON });
+      return false;
+    }
+    applySignedUpdate(msg.manifest)
+      .then((result) => {
+        if (result.applied) applyRules().catch(() => {});
+        sendResponse(result);
+      })
+      .catch((err) => sendResponse({ applied: false, reason: String(err && err.message ? err.message : err) }));
     return true;
   }
   if (msg.type === "refreshRules") {

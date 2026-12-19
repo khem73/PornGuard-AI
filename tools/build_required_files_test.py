@@ -34,12 +34,16 @@ REQUIRED = [
 
 
 def run(project: str, command: str) -> subprocess.CompletedProcess:
+    env = dict(os.environ)
+    env["PORNGUARD_PRIVATE_TESTING"] = "1"
+    args = [sys.executable, os.path.join(project, "build.py"), command, "--profile", "private-testing"]
     return subprocess.run(
-        [sys.executable, os.path.join(project, "build.py"), command],
+        args,
         cwd=project,
         capture_output=True,
         text=True,
         check=False,
+        env=env,
     )
 
 

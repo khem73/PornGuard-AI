@@ -2,7 +2,7 @@
 
 Date: 19 December 2026
 Branch: feature/v033-blocker-elimination
-HEAD: 48dce5475ca04f6ea1c42d32b0252bec44644a92
+HEAD: 73645f247ce3db0a96b7bab68f0bd727b3722bce (corrected in V034; original text reported parent 48dce54...)
 
 ## What was fixed
 
@@ -25,6 +25,6 @@ HEAD: 48dce5475ca04f6ea1c42d32b0252bec44644a92
 
 ## Commit
 
-48dce5475ca04f6ea1c42d32b0252bec44644a92
+73645f247ce3db0a96b7bab68f0bd727b3722bce
 EOF
 echo done
