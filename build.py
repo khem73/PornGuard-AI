@@ -314,8 +314,10 @@ def model_redistribution_approval_errors() -> list[str]:
         path_key: str,
         hash_key: str,
         description: str,
-        required_root: str = BASE,
+        required_root: str | None = None,
     ) -> None:
+        if required_root is None:
+            required_root = BASE
         rel_path = approval.get(path_key)
         expected_hash = approval.get(hash_key)
         if not isinstance(rel_path, str) or not rel_path.strip():
