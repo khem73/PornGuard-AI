@@ -1,0 +1,2168 @@
+{
+  "date": "2026-12-19 10:11:29",
+  "browser": "Edg/159.0.4402.55",
+  "extension_name": "PornGuard AI - Model-Free Dev",
+  "extension_version": "0.14.1",
+  "minimum_chrome_version": "116",
+  "evidence": {
+    "baseline": {
+      "manifestMinimum": "116",
+      "enabledRulesets": [
+        "adult"
+      ],
+      "availableStaticRules": 329498,
+      "dynamicRuleCount": 66,
+      "sessionRuleCount": 0,
+      "state": {
+        "blocklistSize": 501395,
+        "categoryCount": 0,
+        "ruleCount": 66,
+        "ruleError": "",
+        "ruleMode": "redirect"
+      },
+      "rules_before_websites": [
+        {
+          "action": {
+            "redirect": {
+              "transform": {
+                "queryTransform": {
+                  "addOrReplaceParams": [
+                    {
+                      "key": "safe",
+                      "value": "active"
+                    }
+                  ]
+                }
+              }
+            },
+            "type": "redirect"
+          },
+          "condition": {
+            "requestDomains": [
+              "google.com",
+              "google.co.uk",
+              "google.de",
+              "google.fr",
+              "google.co.in",
+              "google.ca",
+              "google.com.au",
+              "google.es",
+              "google.it",
+              "google.nl",
+              "google.com.br",
+              "google.co.jp",
+              "google.ru",
+              "google.pl",
+              "google.com.mx"
+            ],
+            "resourceTypes": [
+              "main_frame"
+            ],
+            "urlFilter": "/search"
+          },
+          "id": 1,
+          "priority": 260
+        },
+        {
+          "action": {
+            "redirect": {
+              "transform": {
+                "queryTransform": {
+                  "addOrReplaceParams": [
+                    {
+                      "key": "adlt",
+                      "value": "strict"
+                    }
+                  ]
+                }
+              }
+            },
+            "type": "redirect"
+          },
+          "condition": {
+            "requestDomains": [
+              "bing.com"
+            ],
+            "resourceTypes": [
+              "main_frame"
+            ],
+            "urlFilter": "/search"
+          },
+          "id": 2,
+          "priority": 260
+        },
+        {
+          "action": {
+            "redirect": {
+              "transform": {
+                "queryTransform": {
+                  "addOrReplaceParams": [
+                    {
+                      "key": "kp",
+                      "value": "1"
+                    }
+                  ]
+                }
+              }
+            },
+            "type": "redirect"
+          },
+          "condition": {
+            "requestDomains": [
+              "duckduckgo.com"
+            ],
+            "resourceTypes": [
+              "main_frame"
+            ],
+            "urlFilter": "?q="
+          },
+          "id": 3,
+          "priority": 260
+        },
+        {
+          "action": {
+            "redirect": {
+              "regexSubstitution": "chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=\\0"
+            },
+            "type": "redirect"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(pornhub\\.com|xvideos\\.com|xnxx\\.com|xhamster\\.com|xhamster\\.desi)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "main_frame"
+            ]
+          },
+          "id": 4,
+          "priority": 100
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(pornhub\\.com|xvideos\\.com|xnxx\\.com|xhamster\\.com|xhamster\\.desi)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "sub_frame",
+              "image",
+              "media",
+              "xmlhttprequest",
+              "script",
+              "stylesheet",
+              "font",
+              "object",
+              "ping",
+              "websocket",
+              "other",
+              "csp_report"
+            ]
+          },
+          "id": 5,
+          "priority": 100
+        },
+        {
+          "action": {
+            "redirect": {
+              "regexSubstitution": "chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=\\0"
+            },
+            "type": "redirect"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(redtube\\.com|youporn\\.com|spankbang\\.com|eporner\\.com|txxx\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "main_frame"
+            ]
+          },
+          "id": 6,
+          "priority": 100
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(redtube\\.com|youporn\\.com|spankbang\\.com|eporner\\.com|txxx\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "sub_frame",
+              "image",
+              "media",
+              "xmlhttprequest",
+              "script",
+              "stylesheet",
+              "font",
+              "object",
+              "ping",
+              "websocket",
+              "other",
+              "csp_report"
+            ]
+          },
+          "id": 7,
+          "priority": 100
+        },
+        {
+          "action": {
+            "redirect": {
+              "regexSubstitution": "chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=\\0"
+            },
+            "type": "redirect"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(hqporner\\.com|beeg\\.com|tnaflix\\.com|drtuber\\.com|tube8\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "main_frame"
+            ]
+          },
+          "id": 8,
+          "priority": 100
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(hqporner\\.com|beeg\\.com|tnaflix\\.com|drtuber\\.com|tube8\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "sub_frame",
+              "image",
+              "media",
+              "xmlhttprequest",
+              "script",
+              "stylesheet",
+              "font",
+              "object",
+              "ping",
+              "websocket",
+              "other",
+              "csp_report"
+            ]
+          },
+          "id": 9,
+          "priority": 100
+        },
+        {
+          "action": {
+            "redirect": {
+              "regexSubstitution": "chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=\\0"
+            },
+            "type": "redirect"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(porntrex\\.com|hclips\\.com|upornia\\.com|vjav\\.com|porn\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "main_frame"
+            ]
+          },
+          "id": 10,
+          "priority": 100
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(porntrex\\.com|hclips\\.com|upornia\\.com|vjav\\.com|porn\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "sub_frame",
+              "image",
+              "media",
+              "xmlhttprequest",
+              "script",
+              "stylesheet",
+              "font",
+              "object",
+              "ping",
+              "websocket",
+              "other",
+              "csp_report"
+            ]
+          },
+          "id": 11,
+          "priority": 100
+        },
+        {
+          "action": {
+            "redirect": {
+              "regexSubstitution": "chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=\\0"
+            },
+            "type": "redirect"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(pornone\\.com|porndig\\.com|pornhat\\.com|porn300\\.com|pornhd\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "main_frame"
+            ]
+          },
+          "id": 12,
+          "priority": 100
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(pornone\\.com|porndig\\.com|pornhat\\.com|porn300\\.com|pornhd\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "sub_frame",
+              "image",
+              "media",
+              "xmlhttprequest",
+              "script",
+              "stylesheet",
+              "font",
+              "object",
+              "ping",
+              "websocket",
+              "other",
+              "csp_report"
+            ]
+          },
+          "id": 13,
+          "priority": 100
+        },
+        {
+          "action": {
+            "redirect": {
+              "regexSubstitution": "chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=\\0"
+            },
+            "type": "redirect"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(pornid\\.com|pornoxo\\.com|pornrabbit\\.com|pornwhite\\.com|pornzog\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "main_frame"
+            ]
+          },
+          "id": 14,
+          "priority": 100
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(pornid\\.com|pornoxo\\.com|pornrabbit\\.com|pornwhite\\.com|pornzog\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "sub_frame",
+              "image",
+              "media",
+              "xmlhttprequest",
+              "script",
+              "stylesheet",
+              "font",
+              "object",
+              "ping",
+              "websocket",
+              "other",
+              "csp_report"
+            ]
+          },
+          "id": 15,
+          "priority": 100
+        },
+        {
+          "action": {
+            "redirect": {
+              "regexSubstitution": "chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=\\0"
+            },
+            "type": "redirect"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(pornktube\\.com|pornburst\\.xxx|porn300\\.net|yespornplease\\.com|hdsex\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "main_frame"
+            ]
+          },
+          "id": 16,
+          "priority": 100
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(pornktube\\.com|pornburst\\.xxx|porn300\\.net|yespornplease\\.com|hdsex\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "sub_frame",
+              "image",
+              "media",
+              "xmlhttprequest",
+              "script",
+              "stylesheet",
+              "font",
+              "object",
+              "ping",
+              "websocket",
+              "other",
+              "csp_report"
+            ]
+          },
+          "id": 17,
+          "priority": 100
+        },
+        {
+          "action": {
+            "redirect": {
+              "regexSubstitution": "chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=\\0"
+            },
+            "type": "redirect"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(sexvid\\.xxx|hotmovs\\.com|tubegalore\\.com|alotporn\\.com|shameless\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "main_frame"
+            ]
+          },
+          "id": 18,
+          "priority": 100
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(sexvid\\.xxx|hotmovs\\.com|tubegalore\\.com|alotporn\\.com|shameless\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "sub_frame",
+              "image",
+              "media",
+              "xmlhttprequest",
+              "script",
+              "stylesheet",
+              "font",
+              "object",
+              "ping",
+              "websocket",
+              "other",
+              "csp_report"
+            ]
+          },
+          "id": 19,
+          "priority": 100
+        },
+        {
+          "action": {
+            "redirect": {
+              "regexSubstitution": "chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=\\0"
+            },
+            "type": "redirect"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(sex\\.com|sexu\\.com|sexvid\\.io|ixxx\\.com|gotporn\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "main_frame"
+            ]
+          },
+          "id": 20,
+          "priority": 100
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(sex\\.com|sexu\\.com|sexvid\\.io|ixxx\\.com|gotporn\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "sub_frame",
+              "image",
+              "media",
+              "xmlhttprequest",
+              "script",
+              "stylesheet",
+              "font",
+              "object",
+              "ping",
+              "websocket",
+              "other",
+              "csp_report"
+            ]
+          },
+          "id": 21,
+          "priority": 100
+        },
+        {
+          "action": {
+            "redirect": {
+              "regexSubstitution": "chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=\\0"
+            },
+            "type": "redirect"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(letmejerk\\.com|nuvid\\.com|perfectgirls\\.net|hellporno\\.com|sunporno\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "main_frame"
+            ]
+          },
+          "id": 22,
+          "priority": 100
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(letmejerk\\.com|nuvid\\.com|perfectgirls\\.net|hellporno\\.com|sunporno\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "sub_frame",
+              "image",
+              "media",
+              "xmlhttprequest",
+              "script",
+              "stylesheet",
+              "font",
+              "object",
+              "ping",
+              "websocket",
+              "other",
+              "csp_report"
+            ]
+          },
+          "id": 23,
+          "priority": 100
+        },
+        {
+          "action": {
+            "redirect": {
+              "regexSubstitution": "chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=\\0"
+            },
+            "type": "redirect"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(empflix\\.com|definebabe\\.com|brazzers\\.com|realitykings\\.com|bangbros\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "main_frame"
+            ]
+          },
+          "id": 24,
+          "priority": 100
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(empflix\\.com|definebabe\\.com|brazzers\\.com|realitykings\\.com|bangbros\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "sub_frame",
+              "image",
+              "media",
+              "xmlhttprequest",
+              "script",
+              "stylesheet",
+              "font",
+              "object",
+              "ping",
+              "websocket",
+              "other",
+              "csp_report"
+            ]
+          },
+          "id": 25,
+          "priority": 100
+        },
+        {
+          "action": {
+            "redirect": {
+              "regexSubstitution": "chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=\\0"
+            },
+            "type": "redirect"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(naughtyamerica\\.com|mofos\\.com|digitalplayground\\.com|fakehub\\.com|teamskeet\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "main_frame"
+            ]
+          },
+          "id": 26,
+          "priority": 100
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(naughtyamerica\\.com|mofos\\.com|digitalplayground\\.com|fakehub\\.com|teamskeet\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "sub_frame",
+              "image",
+              "media",
+              "xmlhttprequest",
+              "script",
+              "stylesheet",
+              "font",
+              "object",
+              "ping",
+              "websocket",
+              "other",
+              "csp_report"
+            ]
+          },
+          "id": 27,
+          "priority": 100
+        },
+        {
+          "action": {
+            "redirect": {
+              "regexSubstitution": "chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=\\0"
+            },
+            "type": "redirect"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(blacked\\.com|vixen\\.com|tushy\\.com|julesjordan\\.com|evilangel\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "main_frame"
+            ]
+          },
+          "id": 28,
+          "priority": 100
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(blacked\\.com|vixen\\.com|tushy\\.com|julesjordan\\.com|evilangel\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "sub_frame",
+              "image",
+              "media",
+              "xmlhttprequest",
+              "script",
+              "stylesheet",
+              "font",
+              "object",
+              "ping",
+              "websocket",
+              "other",
+              "csp_report"
+            ]
+          },
+          "id": 29,
+          "priority": 100
+        },
+        {
+          "action": {
+            "redirect": {
+              "regexSubstitution": "chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=\\0"
+            },
+            "type": "redirect"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(kink\\.com|adulttime\\.com|chaturbate\\.com|stripchat\\.com|livejasmin\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "main_frame"
+            ]
+          },
+          "id": 30,
+          "priority": 100
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(kink\\.com|adulttime\\.com|chaturbate\\.com|stripchat\\.com|livejasmin\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "sub_frame",
+              "image",
+              "media",
+              "xmlhttprequest",
+              "script",
+              "stylesheet",
+              "font",
+              "object",
+              "ping",
+              "websocket",
+              "other",
+              "csp_report"
+            ]
+          },
+          "id": 31,
+          "priority": 100
+        },
+        {
+          "action": {
+            "redirect": {
+              "regexSubstitution": "chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=\\0"
+            },
+            "type": "redirect"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(bongacams\\.com|cam4\\.com|camsoda\\.com|myfreecams\\.com|flirt4free\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "main_frame"
+            ]
+          },
+          "id": 32,
+          "priority": 100
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(bongacams\\.com|cam4\\.com|camsoda\\.com|myfreecams\\.com|flirt4free\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "sub_frame",
+              "image",
+              "media",
+              "xmlhttprequest",
+              "script",
+              "stylesheet",
+              "font",
+              "object",
+              "ping",
+              "websocket",
+              "other",
+              "csp_report"
+            ]
+          },
+          "id": 33,
+          "priority": 100
+        },
+        {
+          "action": {
+            "redirect": {
+              "regexSubstitution": "chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=\\0"
+            },
+            "type": "redirect"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(streamate\\.com|jerkmate\\.com|onlyfans\\.com|fansly\\.com|manyvids\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "main_frame"
+            ]
+          },
+          "id": 34,
+          "priority": 100
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(streamate\\.com|jerkmate\\.com|onlyfans\\.com|fansly\\.com|manyvids\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "sub_frame",
+              "image",
+              "media",
+              "xmlhttprequest",
+              "script",
+              "stylesheet",
+              "font",
+              "object",
+              "ping",
+              "websocket",
+              "other",
+              "csp_report"
+            ]
+          },
+          "id": 35,
+          "priority": 100
+        },
+        {
+          "action": {
+            "redirect": {
+              "regexSubstitution": "chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=\\0"
+            },
+            "type": "redirect"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(clips4sale\\.com|loyalfans\\.com|justfor\\.fans|adultfriendfinder\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "main_frame"
+            ]
+          },
+          "id": 36,
+          "priority": 100
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(clips4sale\\.com|loyalfans\\.com|justfor\\.fans|adultfriendfinder\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "sub_frame",
+              "image",
+              "media",
+              "xmlhttprequest",
+              "script",
+              "stylesheet",
+              "font",
+              "object",
+              "ping",
+              "websocket",
+              "other",
+              "csp_report"
+            ]
+          },
+          "id": 37,
+          "priority": 100
+        },
+        {
+          "action": {
+            "redirect": {
+              "regexSubstitution": "chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=\\0"
+            },
+            "type": "redirect"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(ashleymadison\\.com|seeking\\.com|hanime\\.tv|hentaihaven\\.xxx|nhentai\\.net)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "main_frame"
+            ]
+          },
+          "id": 38,
+          "priority": 100
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(ashleymadison\\.com|seeking\\.com|hanime\\.tv|hentaihaven\\.xxx|nhentai\\.net)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "sub_frame",
+              "image",
+              "media",
+              "xmlhttprequest",
+              "script",
+              "stylesheet",
+              "font",
+              "object",
+              "ping",
+              "websocket",
+              "other",
+              "csp_report"
+            ]
+          },
+          "id": 39,
+          "priority": 100
+        },
+        {
+          "action": {
+            "redirect": {
+              "regexSubstitution": "chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=\\0"
+            },
+            "type": "redirect"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(e-hentai\\.org|exhentai\\.org|hentai2read\\.com|hentai\\.tv|rule34\\.xxx)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "main_frame"
+            ]
+          },
+          "id": 40,
+          "priority": 100
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(e-hentai\\.org|exhentai\\.org|hentai2read\\.com|hentai\\.tv|rule34\\.xxx)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "sub_frame",
+              "image",
+              "media",
+              "xmlhttprequest",
+              "script",
+              "stylesheet",
+              "font",
+              "object",
+              "ping",
+              "websocket",
+              "other",
+              "csp_report"
+            ]
+          },
+          "id": 41,
+          "priority": 100
+        },
+        {
+          "action": {
+            "redirect": {
+              "regexSubstitution": "chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=\\0"
+            },
+            "type": "redirect"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(rule34\\.paheal\\.net|gelbooru\\.com|danbooru\\.donmai\\.us|sankakucomplex\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "main_frame"
+            ]
+          },
+          "id": 42,
+          "priority": 100
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(rule34\\.paheal\\.net|gelbooru\\.com|danbooru\\.donmai\\.us|sankakucomplex\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "sub_frame",
+              "image",
+              "media",
+              "xmlhttprequest",
+              "script",
+              "stylesheet",
+              "font",
+              "object",
+              "ping",
+              "websocket",
+              "other",
+              "csp_report"
+            ]
+          },
+          "id": 43,
+          "priority": 100
+        },
+        {
+          "action": {
+            "redirect": {
+              "regexSubstitution": "chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=\\0"
+            },
+            "type": "redirect"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(e621\\.net|8muses\\.com|imagefap\\.com|erome\\.com|fapello\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "main_frame"
+            ]
+          },
+          "id": 44,
+          "priority": 100
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(e621\\.net|8muses\\.com|imagefap\\.com|erome\\.com|fapello\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "sub_frame",
+              "image",
+              "media",
+              "xmlhttprequest",
+              "script",
+              "stylesheet",
+              "font",
+              "object",
+              "ping",
+              "websocket",
+              "other",
+              "csp_report"
+            ]
+          },
+          "id": 45,
+          "priority": 100
+        },
+        {
+          "action": {
+            "redirect": {
+              "regexSubstitution": "chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=\\0"
+            },
+            "type": "redirect"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(thothub\\.tv|nudostar\\.com|nudostar\\.tv|motherless\\.com|heavy-r\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "main_frame"
+            ]
+          },
+          "id": 46,
+          "priority": 100
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(thothub\\.tv|nudostar\\.com|nudostar\\.tv|motherless\\.com|heavy-r\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "sub_frame",
+              "image",
+              "media",
+              "xmlhttprequest",
+              "script",
+              "stylesheet",
+              "font",
+              "object",
+              "ping",
+              "websocket",
+              "other",
+              "csp_report"
+            ]
+          },
+          "id": 47,
+          "priority": 100
+        },
+        {
+          "action": {
+            "redirect": {
+              "regexSubstitution": "chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=\\0"
+            },
+            "type": "redirect"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(thisvid\\.com|pornhub\\.org|spankbang\\.party|missav\\.com|supjav\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "main_frame"
+            ]
+          },
+          "id": 48,
+          "priority": 100
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(thisvid\\.com|pornhub\\.org|spankbang\\.party|missav\\.com|supjav\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "sub_frame",
+              "image",
+              "media",
+              "xmlhttprequest",
+              "script",
+              "stylesheet",
+              "font",
+              "object",
+              "ping",
+              "websocket",
+              "other",
+              "csp_report"
+            ]
+          },
+          "id": 49,
+          "priority": 100
+        },
+        {
+          "action": {
+            "redirect": {
+              "regexSubstitution": "chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=\\0"
+            },
+            "type": "redirect"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(javhd\\.com|javmix\\.tv|javgg\\.net|javwhores\\.com|sextb\\.net)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "main_frame"
+            ]
+          },
+          "id": 50,
+          "priority": 100
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(javhd\\.com|javmix\\.tv|javgg\\.net|javwhores\\.com|sextb\\.net)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "sub_frame",
+              "image",
+              "media",
+              "xmlhttprequest",
+              "script",
+              "stylesheet",
+              "font",
+              "object",
+              "ping",
+              "websocket",
+              "other",
+              "csp_report"
+            ]
+          },
+          "id": 51,
+          "priority": 100
+        },
+        {
+          "action": {
+            "redirect": {
+              "regexSubstitution": "chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=\\0"
+            },
+            "type": "redirect"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(netflav\\.com|javbus\\.com|av01\\.tv|redgifs\\.com|nudevista\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "main_frame"
+            ]
+          },
+          "id": 52,
+          "priority": 100
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(netflav\\.com|javbus\\.com|av01\\.tv|redgifs\\.com|nudevista\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "sub_frame",
+              "image",
+              "media",
+              "xmlhttprequest",
+              "script",
+              "stylesheet",
+              "font",
+              "object",
+              "ping",
+              "websocket",
+              "other",
+              "csp_report"
+            ]
+          },
+          "id": 53,
+          "priority": 100
+        },
+        {
+          "action": {
+            "redirect": {
+              "regexSubstitution": "chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=\\0"
+            },
+            "type": "redirect"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(pornmd\\.com|xxxbunker\\.com|alphaporno\\.com|cliphunter\\.com|fuq\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "main_frame"
+            ]
+          },
+          "id": 54,
+          "priority": 100
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(pornmd\\.com|xxxbunker\\.com|alphaporno\\.com|cliphunter\\.com|fuq\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "sub_frame",
+              "image",
+              "media",
+              "xmlhttprequest",
+              "script",
+              "stylesheet",
+              "font",
+              "object",
+              "ping",
+              "websocket",
+              "other",
+              "csp_report"
+            ]
+          },
+          "id": 55,
+          "priority": 100
+        },
+        {
+          "action": {
+            "redirect": {
+              "regexSubstitution": "chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=\\0"
+            },
+            "type": "redirect"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(3movs\\.com|avgle\\.com|cams\\.com|literotica\\.com|asstr\\.org)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "main_frame"
+            ]
+          },
+          "id": 56,
+          "priority": 100
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(3movs\\.com|avgle\\.com|cams\\.com|literotica\\.com|asstr\\.org)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "sub_frame",
+              "image",
+              "media",
+              "xmlhttprequest",
+              "script",
+              "stylesheet",
+              "font",
+              "object",
+              "ping",
+              "websocket",
+              "other",
+              "csp_report"
+            ]
+          },
+          "id": 57,
+          "priority": 100
+        },
+        {
+          "action": {
+            "redirect": {
+              "regexSubstitution": "chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=\\0"
+            },
+            "type": "redirect"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(nifty\\.org|adultdvdtalk\\.com|superchatlive\\.com|superchat\\.live|camster\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "main_frame"
+            ]
+          },
+          "id": 58,
+          "priority": 100
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(nifty\\.org|adultdvdtalk\\.com|superchatlive\\.com|superchat\\.live|camster\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "sub_frame",
+              "image",
+              "media",
+              "xmlhttprequest",
+              "script",
+              "stylesheet",
+              "font",
+              "object",
+              "ping",
+              "websocket",
+              "other",
+              "csp_report"
+            ]
+          },
+          "id": 59,
+          "priority": 100
+        },
+        {
+          "action": {
+            "redirect": {
+              "regexSubstitution": "chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=\\0"
+            },
+            "type": "redirect"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(imlive\\.com|xlovecam\\.com|camwhores\\.tv|recurbate\\.com|camhub\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "main_frame"
+            ]
+          },
+          "id": 60,
+          "priority": 100
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(imlive\\.com|xlovecam\\.com|camwhores\\.tv|recurbate\\.com|camhub\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "sub_frame",
+              "image",
+              "media",
+              "xmlhttprequest",
+              "script",
+              "stylesheet",
+              "font",
+              "object",
+              "ping",
+              "websocket",
+              "other",
+              "csp_report"
+            ]
+          },
+          "id": 61,
+          "priority": 100
+        },
+        {
+          "action": {
+            "redirect": {
+              "regexSubstitution": "chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=\\0"
+            },
+            "type": "redirect"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(naked\\.com|sexcamly\\.com|camdolls\\.com|babestation\\.tv|faphouse\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "main_frame"
+            ]
+          },
+          "id": 62,
+          "priority": 100
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(naked\\.com|sexcamly\\.com|camdolls\\.com|babestation\\.tv|faphouse\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "sub_frame",
+              "image",
+              "media",
+              "xmlhttprequest",
+              "script",
+              "stylesheet",
+              "font",
+              "object",
+              "ping",
+              "websocket",
+              "other",
+              "csp_report"
+            ]
+          },
+          "id": 63,
+          "priority": 100
+        },
+        {
+          "action": {
+            "redirect": {
+              "regexSubstitution": "chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=\\0"
+            },
+            "type": "redirect"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(sexlikereal\\.com|vrporn\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "main_frame"
+            ]
+          },
+          "id": 64,
+          "priority": 100
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "regexFilter": "^https?://([^/]+\\.)?(sexlikereal\\.com|vrporn\\.com)(:\\d+)?(?:/.*)?$",
+            "resourceTypes": [
+              "sub_frame",
+              "image",
+              "media",
+              "xmlhttprequest",
+              "script",
+              "stylesheet",
+              "font",
+              "object",
+              "ping",
+              "websocket",
+              "other",
+              "csp_report"
+            ]
+          },
+          "id": 65,
+          "priority": 100
+        },
+        {
+          "action": {
+            "redirect": {
+              "regexSubstitution": "chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=\\0"
+            },
+            "type": "redirect"
+          },
+          "condition": {
+            "regexFilter": "^https?://(.*[^a-z0-9])?(porn|porno|xxx|nude|nudes|naked|hentai|nsfw|milf|onlyfans|camgirl|sextape)([^a-z0-9]|$)",
+            "resourceTypes": [
+              "main_frame"
+            ]
+          },
+          "id": 66,
+          "priority": 90
+        }
+      ]
+    },
+    "dashboard_main": "evidence/phase2b/dashboard-websites.png",
+    "persistence_before_restart": {
+      "customBlock": [
+        {
+          "createdAt": 1797655291603,
+          "enabled": true,
+          "hostname": "enforce-sub.test",
+          "id": "3a68fdaa-2a1a-4bec-aa54-2338cdbaa995",
+          "includeSubdomains": true
+        },
+        {
+          "createdAt": 1797655292374,
+          "enabled": true,
+          "hostname": "edited-exact.test",
+          "id": "46da065a-e1f4-4a8d-90a7-3ce4029085c2",
+          "includeSubdomains": true
+        },
+        {
+          "createdAt": 1797655295973,
+          "enabled": true,
+          "hostname": "exact-allow.test",
+          "id": "c5a8f5c2-d538-419a-86d7-49aa4b1f89f7",
+          "includeSubdomains": true
+        },
+        {
+          "createdAt": 1797655296428,
+          "enabled": true,
+          "hostname": "conflict-host.test",
+          "id": "758b8e49-5adc-43f9-82af-de23084a3575",
+          "includeSubdomains": true
+        },
+        {
+          "createdAt": 1797655297065,
+          "enabled": true,
+          "hostname": "bad.allow-parent.test",
+          "id": "0e4889cb-ac71-4a2b-844d-4c0091fb7b47",
+          "includeSubdomains": true
+        },
+        {
+          "createdAt": 1797655297385,
+          "enabled": true,
+          "hostname": "block-parent.test",
+          "id": "30e60491-1fa9-45a0-bb76-a16e9954eae5",
+          "includeSubdomains": true
+        }
+      ],
+      "allowList": [
+        {
+          "createdAt": 1797655295948,
+          "enabled": true,
+          "hostname": "exact-allow.test",
+          "id": "798f989e-d0ac-49a2-ae30-a71b2fa69196",
+          "includeSubdomains": false
+        },
+        {
+          "createdAt": 1797655296648,
+          "enabled": true,
+          "hostname": "conflict-host.test",
+          "id": "0b3449ac-2e54-4b75-b323-7a7e92e472f9",
+          "includeSubdomains": true
+        },
+        {
+          "createdAt": 1797655297649,
+          "enabled": true,
+          "hostname": "good.block-parent.test",
+          "id": "cbe6cf44-5050-4eb8-810c-d3252e289550",
+          "includeSubdomains": true
+        },
+        {
+          "createdAt": 1797655301346,
+          "enabled": true,
+          "hostname": "allow-scan.test",
+          "id": "041de862-d68d-4e97-89d5-0b9db7d7352b",
+          "includeSubdomains": false
+        }
+      ]
+    },
+    "dashboard_after_restart": "evidence/phase2b/dashboard-after-restart.png",
+    "dynamic_rules_final_count": 66
+  },
+  "extension_id": "kjlegkipdeebcdgmclgmgdnhaggadmle",
+  "checks": [
+    {
+      "name": "baseline: extension loaded, rules in redirect mode, no rule error",
+      "ok": true,
+      "detail": "{'blocklistSize': 501395, 'categoryCount': 0, 'ruleCount': 66, 'ruleError': '', 'ruleMode': 'redirect'}"
+    },
+    {
+      "name": "compatibility: manifest minimum_chrome_version is 116",
+      "ok": true,
+      "detail": "116"
+    },
+    {
+      "name": "compatibility: baseline rules stay inside the 5,000 dynamic rule limit of Chrome 116",
+      "ok": true,
+      "detail": "66"
+    },
+    {
+      "name": "baseline: existing adult list still blocks pornhub.com",
+      "ok": true,
+      "detail": "{'matched': [{'ruleId': 4, 'rulesetId': '_dynamic', 'priority': 100, 'action': 'redirect', 'isDynamic': True}], 'top': {'ruleId': 4, 'rulesetId': '_dynamic', 'priority': 100, 'action': 'redirect', 'isDynamic': True}}"
+    },
+    {
+      "name": "baseline: unrelated clean host still has no match",
+      "ok": true,
+      "detail": "{'matched': [], 'top': None}"
+    },
+    {
+      "name": "baseline: adult URL keyword rule still matches",
+      "ok": true,
+      "detail": "{'matched': [{'ruleId': 66, 'rulesetId': '_dynamic', 'priority': 90, 'action': 'redirect', 'isDynamic': True}], 'top': {'ruleId': 66, 'rulesetId': '_dynamic', 'priority': 90, 'action': 'redirect', 'isDynamic': True}}"
+    },
+    {
+      "name": "dashboard: Website Blocking section opens",
+      "ok": true,
+      "detail": "['No blocked websites yet.']"
+    },
+    {
+      "name": "dashboard: trusted exception bypass explanation is visible",
+      "ok": true,
+      "detail": "Adding a website to Trusted Exceptions may bypass PornGuard website rules, keyword checks and supported image/video scanning for that website and its selected subdomains."
+    },
+    {
+      "name": "dashboard: keyword section still saves a keyword",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "name": "normalization: uppercase and trailing dot are stored as enforce-sub.test",
+      "ok": true,
+      "detail": "{'createdAt': 1797655291603, 'enabled': True, 'hostname': 'enforce-sub.test', 'id': '3a68fdaa-2a1a-4bec-aa54-2338cdbaa995', 'includeSubdomains': True}"
+    },
+    {
+      "name": "dashboard: blocked website appears in table after add",
+      "ok": true,
+      "detail": "['enforce-sub.test']"
+    },
+    {
+      "name": "saved: entry has id, enabled, scope and createdAt",
+      "ok": true,
+      "detail": "{'createdAt': 1797655291603, 'enabled': True, 'hostname': 'enforce-sub.test', 'id': '3a68fdaa-2a1a-4bec-aa54-2338cdbaa995', 'includeSubdomains': True}"
+    },
+    {
+      "name": "applied: dynamic block rule for enforce-sub.test (host + subdomains) exists",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "name": "request: enforce-sub.test root is blocked",
+      "ok": true,
+      "detail": "{'blocked': True, 'url': 'chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=http://enforce-sub.test:51876/'}"
+    },
+    {
+      "name": "request: www.enforce-sub.test subdomain is blocked",
+      "ok": true,
+      "detail": "{'blocked': True, 'url': 'chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=http://www.enforce-sub.test:51876/'}"
+    },
+    {
+      "name": "request: unrelated similarly named notenforce-sub.test is not blocked",
+      "ok": true,
+      "detail": "{'blocked': False, 'url': 'http://notenforce-sub.test:51876/'}"
+    },
+    {
+      "name": "rule: similarly named enforce-sub.test.evil.test does not match the site rule",
+      "ok": true,
+      "detail": "{'matched': [], 'top': None}"
+    },
+    {
+      "name": "dashboard: exact-host entry saves includeSubdomains=false",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "name": "applied: exact-host dynamic block rule has no subdomain prefix",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "name": "request: exact-host enforce-exact.test root is blocked",
+      "ok": true,
+      "detail": "{'blocked': True, 'url': 'chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=http://enforce-exact.test:51876/'}"
+    },
+    {
+      "name": "request: sub.enforce-exact.test is NOT blocked by an exact-host rule",
+      "ok": true,
+      "detail": "{'blocked': False, 'url': 'http://sub.enforce-exact.test:51876/'}"
+    },
+    {
+      "name": "rule: testMatchOutcome matches root but not subdomain for exact-host rule",
+      "ok": true,
+      "detail": "{'root': [{'ruleId': 6, 'rulesetId': '_dynamic', 'priority': 200, 'action': 'redirect', 'isDynamic': True}], 'sub': []}"
+    },
+    {
+      "name": "normalization: leading www, uppercase and trailing dot are stored as upper-test.test",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "name": "applied: dynamic block rule for upper-test.test exists",
+      "ok": true,
+      "detail": "rule missing"
+    },
+    {
+      "name": "request: uppercase URL host upper-test.test is blocked",
+      "ok": true,
+      "detail": "{'blocked': True, 'url': 'chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=http://upper-test.test:51876/'}"
+    },
+    {
+      "name": "validation: invalid and public-suffix inputs show 'Invalid domain'",
+      "ok": true,
+      "detail": "[{'input': 'not a domain', 'toast': 'Invalid domain'}, {'input': 'http://', 'toast': 'Invalid domain'}, {'input': '-bad.test', 'toast': 'Invalid domain'}, {'input': 'bad..test', 'toast': 'Invalid domain'}, {'input': 'co.uk', 'toast': 'Invalid domain'}, {'input': 'com', 'toast': 'Invalid domain'}, {'input': 'github.io', 'toast': 'Invalid domain'}]"
+    },
+    {
+      "name": "validation: invalid and public-suffix inputs do not change stored blocklist",
+      "ok": true,
+      "detail": "{'before': 3, 'after': 3}"
+    },
+    {
+      "name": "validation: public suffix co.uk is rejected by trusted exceptions without bypass prompt",
+      "ok": true,
+      "detail": "{'toast': 'Invalid domain', 'confirms': 0}"
+    },
+    {
+      "name": "dashboard: edit updates the saved hostname",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "name": "dashboard: table shows edited-exact.test after edit and removes the old host",
+      "ok": true,
+      "detail": "['enforce-sub.test', 'edited-exact.test', 'upper-test.test']"
+    },
+    {
+      "name": "applied: old enforce-exact.test rule is removed after edit",
+      "ok": true,
+      "detail": "old rule still present"
+    },
+    {
+      "name": "applied: edited-exact.test rule is added after edit",
+      "ok": true,
+      "detail": "new rule missing"
+    },
+    {
+      "name": "request: old host enforce-exact.test is no longer blocked",
+      "ok": true,
+      "detail": "{'blocked': False, 'url': 'http://enforce-exact.test:51876/'}"
+    },
+    {
+      "name": "request: edited host edited-exact.test is blocked",
+      "ok": true,
+      "detail": "{'blocked': True, 'url': 'chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=http://edited-exact.test:51876/'}"
+    },
+    {
+      "name": "dashboard: scope button is present for exact-host entry",
+      "ok": true,
+      "detail": "clicked"
+    },
+    {
+      "name": "dashboard: scope button changes exact host to host + subdomains",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "name": "applied: scope change adds subdomain-inclusive block rule for edited-exact.test",
+      "ok": true,
+      "detail": "subdomain rule missing"
+    },
+    {
+      "name": "request: subdomain child.edited-exact.test is now blocked after scope change",
+      "ok": true,
+      "detail": "{'blocked': True, 'url': 'chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=http://child.edited-exact.test:51876/'}"
+    },
+    {
+      "name": "dashboard: table scope text shows Host + subdomains",
+      "ok": true,
+      "detail": "Host + subdomains"
+    },
+    {
+      "name": "dashboard: disable checkbox saves enabled=false",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "name": "applied: disabled enforce-sub.test rule is removed",
+      "ok": true,
+      "detail": "rule still present"
+    },
+    {
+      "name": "request: disabled enforce-sub.test is no longer blocked",
+      "ok": true,
+      "detail": "{'blocked': False, 'url': 'http://enforce-sub.test:51876/'}"
+    },
+    {
+      "name": "applied: re-enabled enforce-sub.test rule returns",
+      "ok": true,
+      "detail": "rule missing"
+    },
+    {
+      "name": "request: re-enabled enforce-sub.test is blocked again",
+      "ok": true,
+      "detail": "{'blocked': True, 'url': 'chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=http://enforce-sub.test:51876/'}"
+    },
+    {
+      "name": "filter: search 'enforce' shows only matching hosts",
+      "ok": true,
+      "detail": "['enforce-sub.test']"
+    },
+    {
+      "name": "filter: status Disabled shows no active entries",
+      "ok": true,
+      "detail": "['No blocked websites yet.']"
+    },
+    {
+      "name": "filter: status Active shows enforce-sub.test",
+      "ok": true,
+      "detail": "['enforce-sub.test', 'edited-exact.test', 'upper-test.test']"
+    },
+    {
+      "name": "filter: scope Exact host only hides subdomain-scope entries",
+      "ok": true,
+      "detail": "['No blocked websites yet.']"
+    },
+    {
+      "name": "trusted: bypass confirmation wording matches the required sentence",
+      "ok": true,
+      "detail": "['Adding a website to Trusted Exceptions may bypass PornGuard website rules, keyword checks and supported image/video scanning for that website and its selected subdomains. Continue?']"
+    },
+    {
+      "name": "trusted: trusted exception saves enabled host with subdomains",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "name": "applied: dynamic allow rule for allow-parent.test exists",
+      "ok": true,
+      "detail": "allow rule missing"
+    },
+    {
+      "name": "rule: allow list rule has priority 300 and wins for allow-parent.test",
+      "ok": true,
+      "detail": "{'matched': [{'ruleId': 1, 'rulesetId': '_dynamic', 'priority': 300, 'action': 'allow', 'isDynamic': True}], 'top': {'ruleId': 1, 'rulesetId': '_dynamic', 'priority': 300, 'action': 'allow', 'isDynamic': True}}"
+    },
+    {
+      "name": "request: allow-parent.test loads (exception allows request)",
+      "ok": true,
+      "detail": "{'blocked': False, 'url': 'http://allow-parent.test:51876/'}"
+    },
+    {
+      "name": "request: sub.allow-parent.test loads by subdomain-inclusive exception",
+      "ok": true,
+      "detail": "{'blocked': False, 'url': 'http://sub.allow-parent.test:51876/'}"
+    },
+    {
+      "name": "conflict: adding a blocked host covered by an exact trusted entry asks for confirmation",
+      "ok": true,
+      "detail": "['This host is covered by Trusted Exceptions. Allowlist has precedence and the block rule will not apply there. Add anyway?']"
+    },
+    {
+      "name": "applied: exact allow rule exists for exact-allow.test",
+      "ok": true,
+      "detail": "allow rule missing"
+    },
+    {
+      "name": "applied: block rule also exists for exact-allow.test (not deleted)",
+      "ok": true,
+      "detail": "block rule missing"
+    },
+    {
+      "name": "request: exact-allow.test root loads (exact allowlist wins)",
+      "ok": true,
+      "detail": "{'blocked': False, 'url': 'http://exact-allow.test:51876/'}"
+    },
+    {
+      "name": "request: sub.exact-allow.test is blocked (exact allowlist does not cover subdomains)",
+      "ok": true,
+      "detail": "{'blocked': True, 'url': 'chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=http://sub.exact-allow.test:51876/'}"
+    },
+    {
+      "name": "conflict: same host in both lists is kept in both lists (not silently deleted)",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "name": "conflict: adding a conflicting trusted exception shows bypass wording after conflict warning",
+      "ok": true,
+      "detail": "['This host or its subdomains are in Blocked Websites. Allowlist has precedence and the block rule is overridden. Add anyway?', 'Adding a website to Trusted Exceptions may bypass PornGuard website rules, keyword checks and supported image/video scanning for that website and its selected subdomains. Continue?']"
+    },
+    {
+      "name": "applied: both allow and block rules exist for conflict-host.test",
+      "ok": true,
+      "detail": "one rule missing"
+    },
+    {
+      "name": "rule: allow rule (300) beats block rule (200) for conflict-host.test",
+      "ok": true,
+      "detail": "{'matched': [{'ruleId': 1, 'rulesetId': '_dynamic', 'priority': 300, 'action': 'allow', 'isDynamic': True}], 'top': {'ruleId': 1, 'rulesetId': '_dynamic', 'priority': 300, 'action': 'allow', 'isDynamic': True}}"
+    },
+    {
+      "name": "request: conflict-host.test loads (exception wins)",
+      "ok": true,
+      "detail": "{'blocked': False, 'url': 'http://conflict-host.test:51876/'}"
+    },
+    {
+      "name": "conflict: narrower blocked subdomain under an allowed parent asks for confirmation",
+      "ok": true,
+      "detail": "['This host is covered by Trusted Exceptions. Allowlist has precedence and the block rule will not apply there. Add anyway?']"
+    },
+    {
+      "name": "applied: block rule for bad.allow-parent.test exists",
+      "ok": true,
+      "detail": "rule missing"
+    },
+    {
+      "name": "conflict: dashboard displays that allowlist overrides the blocked subdomain",
+      "ok": true,
+      "detail": "Conflict: 3 blocked website(s) are overridden by Trusted Exceptions (exact-allow.test, conflict-host.test, bad.allow-parent.test). Allowlist has precedence; the block rule does not apply there."
+    },
+    {
+      "name": "request: narrower blocked subdomain bad.allow-parent.test loads (parent allowlist wins)",
+      "ok": true,
+      "detail": "{'blocked': False, 'url': 'http://bad.allow-parent.test:51876/'}"
+    },
+    {
+      "name": "trusted: narrower trusted subdomain under a blocked parent is saved without a conflict warning",
+      "ok": true,
+      "detail": "['Adding a website to Trusted Exceptions may bypass PornGuard website rules, keyword checks and supported image/video scanning for that website and its selected subdomains. Continue?']"
+    },
+    {
+      "name": "applied: allow rule exists for trusted good.block-parent.test",
+      "ok": true,
+      "detail": "allow rule missing"
+    },
+    {
+      "name": "request: parent block-parent.test is blocked",
+      "ok": true,
+      "detail": "{'blocked': True, 'url': 'chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=http://block-parent.test:51876/'}"
+    },
+    {
+      "name": "request: other.block-parent.test is blocked",
+      "ok": true,
+      "detail": "{'blocked': True, 'url': 'chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=http://other.block-parent.test:51876/'}"
+    },
+    {
+      "name": "request: trusted good.block-parent.test loads",
+      "ok": true,
+      "detail": "{'blocked': False, 'url': 'http://good.block-parent.test:51876/'}"
+    },
+    {
+      "name": "request: x.good.block-parent.test loads (trusted subdomain includes its subdomains)",
+      "ok": true,
+      "detail": "{'blocked': False, 'url': 'http://x.good.block-parent.test:51876/'}"
+    },
+    {
+      "name": "trusted: disabling a trusted exception saves enabled=false",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "name": "applied: disabled trusted subdomain allow rule is removed",
+      "ok": true,
+      "detail": "allow rule still present"
+    },
+    {
+      "name": "rule: after disabling allowlist, block rule (200) is the effective match",
+      "ok": true,
+      "detail": "{'matched': [{'ruleId': 8, 'rulesetId': '_dynamic', 'priority': 200, 'action': 'redirect', 'isDynamic': True}], 'top': {'ruleId': 8, 'rulesetId': '_dynamic', 'priority': 200, 'action': 'redirect', 'isDynamic': True}}"
+    },
+    {
+      "name": "request: good.block-parent.test is blocked again after its exception is disabled",
+      "ok": true,
+      "detail": "{'blocked': True, 'url': 'chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=http://good.block-parent.test:51876/'}"
+    },
+    {
+      "name": "trusted: re-enabling a trusted entry asks for bypass confirmation",
+      "ok": true,
+      "detail": "['Adding a website to Trusted Exceptions may bypass PornGuard website rules, keyword checks and supported image/video scanning for that website and its selected subdomains. Continue?', 'Adding a website to Trusted Exceptions may bypass PornGuard website rules, keyword checks and supported image/video scanning for that website and its selected subdomains. Enable?']"
+    },
+    {
+      "name": "applied: re-enabled trusted allow rule returns",
+      "ok": true,
+      "detail": "allow rule missing"
+    },
+    {
+      "name": "request: good.block-parent.test loads again after its exception is re-enabled",
+      "ok": true,
+      "detail": "{'blocked': False, 'url': 'http://good.block-parent.test:51876/'}"
+    },
+    {
+      "name": "trusted: edit updates the trusted hostname",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "name": "applied: old allow-parent.test allow rule is removed",
+      "ok": true,
+      "detail": "old allow rule still present"
+    },
+    {
+      "name": "applied: new allow-parent2.test allow rule is present",
+      "ok": true,
+      "detail": "new allow rule missing"
+    },
+    {
+      "name": "trusted: delete removes the trusted entry",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "name": "applied: deleted trusted allow rule is removed",
+      "ok": true,
+      "detail": "rule still present"
+    },
+    {
+      "name": "request: deleted trusted host loads as a normal site",
+      "ok": true,
+      "detail": "{'blocked': False, 'url': 'http://allow-parent2.test:51876/'}"
+    },
+    {
+      "name": "dashboard: delete removes the blocked website",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "name": "applied: deleted upper-test.test block rule is removed",
+      "ok": true,
+      "detail": "rule still present"
+    },
+    {
+      "name": "request: deleted upper-test.test is no longer blocked",
+      "ok": true,
+      "detail": "{'blocked': False, 'url': 'http://upper-test.test:51876/'}"
+    },
+    {
+      "name": "content: custom keyword still hides matching text on a normal site (Phase 2A intact)",
+      "ok": true,
+      "detail": "{'card1': True, 'card2': False}"
+    },
+    {
+      "name": "content: exact trusted exception bypasses keyword scanning on its own host",
+      "ok": true,
+      "detail": "False"
+    },
+    {
+      "name": "content: exact trusted exception does NOT bypass keyword scanning on a subdomain",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "name": "content: deleted trusted exception no longer bypasses scanning on subdomains",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "name": "rules: browser rejects an invalid DNR update",
+      "ok": true,
+      "detail": "{'rejected': True, 'message': 'Rule with id 999999 specifies an incorrect value for the \"regexFilter\" key.'}"
+    },
+    {
+      "name": "rules: failed DNR update leaves the previous dynamic rules unchanged",
+      "ok": true,
+      "detail": "{'before': 72, 'after': 72}"
+    },
+    {
+      "name": "request: rules still block enforce-sub.test after the failed update",
+      "ok": true,
+      "detail": "{'blocked': True, 'url': 'chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=http://enforce-sub.test:51876/'}"
+    },
+    {
+      "name": "rules: failed rule update records ruleMode=failed and an error message",
+      "ok": true,
+      "detail": "{'ruleCount': 0, 'ruleError': 'test forced rule update failure | test forced rule update failure', 'ruleMode': 'failed'}"
+    },
+    {
+      "name": "rules: failed applyRules keeps the previous working dynamic rule set",
+      "ok": true,
+      "detail": "{'before': 72, 'after_kept': 72}"
+    },
+    {
+      "name": "request: previous block still works while rule update is failed",
+      "ok": true,
+      "detail": "{'blocked': True, 'url': 'chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=http://enforce-sub.test:51876/'}"
+    },
+    {
+      "name": "rules: rule update recovers after the failure is cleared",
+      "ok": true,
+      "detail": "{'ruleCount': 72, 'ruleError': '', 'ruleMode': 'redirect'}"
+    },
+    {
+      "name": "applied: failtest.test block rule is applied after recovery",
+      "ok": true,
+      "detail": "rule missing"
+    },
+    {
+      "name": "backup: export downloads a JSON backup with website entries",
+      "ok": true,
+      "detail": "['enforce-sub.test', 'edited-exact.test', 'exact-allow.test', 'conflict-host.test', 'bad.allow-parent.test', 'block-parent.test']"
+    },
+    {
+      "name": "backup: exported entries include scope and enabled state",
+      "ok": true,
+      "detail": "[{'createdAt': 1797655291603, 'enabled': True, 'hostname': 'enforce-sub.test', 'id': '3a68fdaa-2a1a-4bec-aa54-2338cdbaa995', 'includeSubdomains': True}, {'createdAt': 1797655292374, 'enabled': True, 'hostname': 'edited-exact.test', 'id': '46da065a-e1f4-4a8d-90a7-3ce4029085c2', 'includeSubdomains': True}]"
+    },
+    {
+      "name": "backup: malformed JSON is rejected and Apply is disabled",
+      "ok": true,
+      "detail": "{'out': 'Invalid backup:\\nBackup must be a JSON object.', 'disabled': True}"
+    },
+    {
+      "name": "backup: bad schema and invalid entries are rejected and Apply is disabled",
+      "ok": true,
+      "detail": "{'out': 'Invalid backup:\\nUnsupported schema version: 99\\nUnknown fields: unknownField\\nInvalid domain in customBlock: bad host', 'disabled': True}"
+    },
+    {
+      "name": "backup: failed imports preserve existing settings",
+      "ok": true,
+      "detail": "{'before': 6, 'after': 6}"
+    },
+    {
+      "name": "import: bulk preview counts valid, duplicate and invalid lines",
+      "ok": true,
+      "detail": "Valid new: 2\nDuplicates: 1\nInvalid: 2"
+    },
+    {
+      "name": "import: bulk apply is enabled when valid new hosts exist",
+      "ok": true,
+      "detail": "False"
+    },
+    {
+      "name": "import: valid new hosts are saved",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "name": "import: invalid lines from bulk import are not saved",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "applied: imported bulk-valid.test block rule exists",
+      "ok": true,
+      "detail": "rule missing"
+    },
+    {
+      "name": "dashboard: adding an existing host shows 'Already in list'",
+      "ok": true,
+      "detail": "Already in list"
+    },
+    {
+      "name": "backup: valid exported backup previews and enables Apply",
+      "ok": true,
+      "detail": "{'out': 'Valid backup.\\nWill replace 18 settings.\\nCustom blocked: 6\\nAllowlisted: 4', 'disabled': False}"
+    },
+    {
+      "name": "backup: restore through the settings page restores website entries",
+      "ok": true,
+      "detail": "{'backup': ['bad.allow-parent.test', 'block-parent.test', 'conflict-host.test', 'edited-exact.test', 'enforce-sub.test', 'exact-allow.test'], 'restored': ['bad.allow-parent.test', 'block-parent.test', 'conflict-host.test', 'edited-exact.test', 'enforce-sub.test', 'exact-allow.test']}"
+    },
+    {
+      "name": "backup: restore re-applies the edited-exact.test block rule",
+      "ok": true,
+      "detail": "rule missing"
+    },
+    {
+      "name": "request: restored edited-exact.test is blocked again",
+      "ok": true,
+      "detail": "{'blocked': True, 'url': 'chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=http://edited-exact.test:51876/'}"
+    },
+    {
+      "name": "backup: bulk-valid.test not in the backup is removed by restore",
+      "ok": true,
+      "detail": "['bad.allow-parent.test', 'block-parent.test', 'conflict-host.test', 'edited-exact.test', 'enforce-sub.test', 'exact-allow.test']"
+    },
+    {
+      "name": "persistence: multiple website entries exist before restart",
+      "ok": true,
+      "detail": "{'blocked': 6, 'trusted': 4}"
+    },
+    {
+      "name": "persistence: blocked website entries survive browser restart unchanged",
+      "ok": true,
+      "detail": "{'before': 6, 'after': 6}"
+    },
+    {
+      "name": "persistence: trusted exception entries survive browser restart unchanged",
+      "ok": true,
+      "detail": "{'before': 4, 'after': 4}"
+    },
+    {
+      "name": "persistence: rules re-apply after browser restart",
+      "ok": true,
+      "detail": "rule missing after restart"
+    },
+    {
+      "name": "request: block still enforced after browser restart",
+      "ok": true,
+      "detail": "{'blocked': True, 'url': 'chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=http://block-parent.test:51876/'}"
+    },
+    {
+      "name": "request: trusted exception still enforced after browser restart",
+      "ok": true,
+      "detail": "{'blocked': False, 'url': 'http://good.block-parent.test:51876/'}"
+    },
+    {
+      "name": "persistence: dashboard shows website entries after browser restart",
+      "ok": true,
+      "detail": "['enforce-sub.test', 'edited-exact.test', 'exact-allow.test', 'conflict-host.test', 'bad.allow-parent.test', 'block-parent.test']"
+    },
+    {
+      "name": "migration: legacy string arrays are converted to per-entry objects",
+      "ok": true,
+      "detail": "{'customBlock': [{'createdAt': 1797655310828, 'enabled': True, 'hostname': 'legacy-block.test', 'id': '8c6ef1ad-e24c-4514-8dde-e7380b5c1a57', 'includeSubdomains': True}], 'allowList': [{'createdAt': 1797655310828, 'enabled': True, 'hostname': 'legacy-allow.test', 'id': '747f66d9-ed75-4dc1-9dc6-fd0002ea124e', 'includeSubdomains': True}]}"
+    },
+    {
+      "name": "migration: duplicate legacy strings collapse to one entry",
+      "ok": true,
+      "detail": "[{'createdAt': 1797655310828, 'enabled': True, 'hostname': 'legacy-block.test', 'id': '8c6ef1ad-e24c-4514-8dde-e7380b5c1a57', 'includeSubdomains': True}]"
+    },
+    {
+      "name": "migration: migrated entries are enabled, subdomain-inclusive, with id and createdAt",
+      "ok": true,
+      "detail": "{'block': [{'createdAt': 1797655310828, 'enabled': True, 'hostname': 'legacy-block.test', 'id': '8c6ef1ad-e24c-4514-8dde-e7380b5c1a57', 'includeSubdomains': True}], 'allow': [{'createdAt': 1797655310828, 'enabled': True, 'hostname': 'legacy-allow.test', 'id': '747f66d9-ed75-4dc1-9dc6-fd0002ea124e', 'includeSubdomains': True}]}"
+    },
+    {
+      "name": "migration: migrated block entry gets a working DNR rule",
+      "ok": true,
+      "detail": "rule missing"
+    },
+    {
+      "name": "migration: migrated allow entry gets a working allow rule",
+      "ok": true,
+      "detail": "allow rule missing"
+    },
+    {
+      "name": "request: migrated legacy-block.test is blocked",
+      "ok": true,
+      "detail": "{'blocked': True, 'url': 'chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=http://legacy-block.test:51876/'}"
+    },
+    {
+      "name": "request: migrated legacy-allow.test loads",
+      "ok": true,
+      "detail": "{'blocked': False, 'url': 'http://legacy-allow.test:51876/'}"
+    },
+    {
+      "name": "migration: dashboard displays migrated entries",
+      "ok": true,
+      "detail": "['legacy-block.test']"
+    },
+    {
+      "name": "persistence: migrated entries survive a further browser restart as objects",
+      "ok": true,
+      "detail": "{'customBlock': [{'createdAt': 1797655310828, 'enabled': True, 'hostname': 'legacy-block.test', 'id': '8c6ef1ad-e24c-4514-8dde-e7380b5c1a57', 'includeSubdomains': True}], 'allowList': [{'createdAt': 1797655310828, 'enabled': True, 'hostname': 'legacy-allow.test', 'id': '747f66d9-ed75-4dc1-9dc6-fd0002ea124e', 'includeSubdomains': True}]}"
+    },
+    {
+      "name": "persistence: migrated rule enforces after restart",
+      "ok": true,
+      "detail": "rule missing"
+    },
+    {
+      "name": "request: migrated legacy-block.test still blocked after restart",
+      "ok": true,
+      "detail": "{'blocked': True, 'url': 'chrome-extension://kjlegkipdeebcdgmclgmgdnhaggadmle/blocked.html?u=http://legacy-block.test:51876/'}"
+    },
+    {
+      "name": "limit: 200-entry stored list is applied as rules",
+      "ok": true,
+      "detail": "cap rule missing"
+    },
+    {
+      "name": "limit: import over the 200-entry cap is refused with a message",
+      "ok": true,
+      "detail": "Import exceeds 200-entry limit"
+    },
+    {
+      "name": "limit: refused import preserves the existing 200 settings",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "limit: single add at the 200-entry cap is refused with a message",
+      "ok": true,
+      "detail": "200-entry limit reached"
+    },
+    {
+      "name": "cleanup: test website entries are removed and their rules are gone",
+      "ok": true,
+      "detail": "66"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "date": "2026-12-19 10:09:52",
+  "browser": "Microsoft Edge 159.0.4402.55",
+  "extension_name": "PornGuard AI - Model-Free Dev",
+  "extension_id": "dloodnepcfmmlgfndkomhhjjimolplnp",
+  "rule_state_initial": {
+    "ruleCount": 66,
+    "ruleError": "",
+    "ruleMode": "redirect"
+  },
+  "checks": [
+    {
+      "name": "dashboard: keyword appears in saved list",
+      "ok": true,
+      "detail": "['applepie']"
+    },
+    {
+      "name": "dashboard: keyword persisted to settings",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "rules: URL keyword DNR rule is applied before navigation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "URL scope: matching URL redirects to blocked page",
+      "ok": true,
+      "detail": "chrome-extension://dloodnepcfmmlgfndkomhhjjimolplnp/blocked.html?u=http://127.0.0.1:61821/blank.html?applepie=1"
+    },
+    {
+      "name": "visible text: matching card gets hidden class",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "name": "visible text: unrelated card not hidden",
+      "ok": true,
+      "detail": "False"
+    },
+    {
+      "name": "visible text: input field not hidden",
+      "ok": true,
+      "detail": "False"
+    },
+    {
+      "name": "visible text: dynamically inserted matching text gets hidden",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "name": "title scope: overlay shows on title match",
+      "ok": true,
+      "detail": "PornGuard AI: this page matches a blocked keyword."
+    },
+    {
+      "name": "dashboard: edit updates list",
+      "ok": true,
+      "detail": "['orangutan', 'apple', 'zebra', 'applepie']"
+    },
+    {
+      "name": "rules: edit replaces the old URL rule with the new one",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "edit: old value no longer triggers redirect",
+      "ok": true,
+      "detail": "http://127.0.0.1:61821/blank.html?applepie=1"
+    },
+    {
+      "name": "disable: matching stops",
+      "ok": true,
+      "detail": "http://127.0.0.1:61821/blank.html?orangutan=1"
+    },
+    {
+      "name": "enable: matching resumes",
+      "ok": true,
+      "detail": "chrome-extension://dloodnepcfmmlgfndkomhhjjimolplnp/blocked.html?u=http://127.0.0.1:61821/blank.html?orangutan=1"
+    },
+    {
+      "name": "dashboard: delete removes rule",
+      "ok": true,
+      "detail": "['apple', 'zebra', 'applepie']"
+    },
+    {
+      "name": "restart prep: keyword saved",
+      "ok": true,
+      "detail": "['apple', 'zebra', 'applepie', 'persistkw']"
+    },
+    {
+      "name": "restart: keyword persists",
+      "ok": true,
+      "detail": "['apple', 'zebra', 'applepie', 'persistkw']"
+    },
+    {
+      "name": "40-token cap: rules apply without error",
+      "ok": true,
+      "detail": "{'rules_ready': True, 'state': {'ruleCount': 71, 'ruleError': '', 'ruleMode': 'redirect'}}"
+    },
+    {
+      "name": "40-token cap: 45th keyword still blocks via content script",
+      "ok": true,
+      "detail": "chrome-extension://dloodnepcfmmlgfndkomhhjjimolplnp/blocked.html"
+    },
+    {
+      "name": "URL scope: non-ASCII keyword blocks via content script",
+      "ok": true,
+      "detail": "chrome-extension://dloodnepcfmmlgfndkomhhjjimolplnp/blocked.html"
+    },
+    {
+      "name": "visible text: hidden text excluded (no crash, hidden div not marked)",
+      "ok": true,
+      "detail": "False"
+    },
+    {
+      "name": "URL scope: any_word case-insensitive blocks",
+      "ok": true,
+      "detail": "chrome-extension://dloodnepcfmmlgfndkomhhjjimolplnp/blocked.html"
+    }
+  ]
+}
