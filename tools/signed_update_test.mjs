@@ -3,10 +3,11 @@
 
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { pathToFileURL } from "node:url";
 
-const BASE = join(import.meta.dir, "..");
+const BASE = join(dirname(fileURLToPath(import.meta.url)), "..");
 const MOD = await import(pathToFileURL(join(BASE, "extension", "signed_update.js")).href);
 
 let pass = 0, fail = 0;

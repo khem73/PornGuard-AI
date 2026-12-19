@@ -82,32 +82,81 @@ def main() -> int:
     zip_sha = sha256_file(zip_path)
     print(f"ZIP SHA-256: {zip_sha}")
 
-    # Verify manifest sidecar matches this artifact.
-    manifest_path = os.path.abspath(args.manifest_path)
-    if os.path.isfile(manifest_path):
-        with open(manifest_path, encoding="utf-8") as fh:
-            build_manifest = json.load(fh)
-        recorded = build_manifest.get("archive_sha256")
-        check("build manifest archive_sha256 matches ZIP", recorded == zip_sha,
-              f"manifest={recorded} zip={zip_sha}")
-    else:
-        print(f"NOTE: build manifest not found at {manifest_path}")
-
-    # --- Archive integrity ---
+    # Open archive early so manifest member checks can use it.
     try:
         zf = zipfile.ZipFile(zip_path)
         check("ZIP opens successfully", True)
     except Exception as exc:
         check("ZIP opens successfully", False, str(exc))
         return 1
+    bad_crc_early = zf.testzip()
+    names = zf.namelist()
 
+    # Verify manifest sidecar matches this artifact. Missing manifest is a hard failure.
+    manifest_path = os.path.abspath(args.manifest_path)
+    build_manifest = None
+    check("build manifest sidecar exists", os.path.isfile(manifest_path), manifest_path)
+    if os.path.isfile(manifest_path):
+        try:
+            with open(manifest_path, encoding="utf-8") as fh:
+                build_manifest = json.load(fh)
+            check("build manifest parses as JSON", True)
+        except Exception as exc:
+            check("build manifest parses as JSON", False, str(exc))
+            build_manifest = None
+        if build_manifest is not None:
+            recorded = build_manifest.get("archive_sha256")
+            check("build manifest archive_sha256 matches ZIP", recorded == zip_sha,
+                  f"manifest={recorded} zip={zip_sha}")
+            check("build manifest source commit present", bool(build_manifest.get("source_commit")), str(build_manifest.get("source_commit")))
+            check("build manifest branch present", bool(build_manifest.get("branch")), str(build_manifest.get("branch")))
+            check("build manifest build profile present", bool(build_manifest.get("build_profile")), str(build_manifest.get("build_profile")))
+            check("build manifest extension version present", bool(build_manifest.get("extension_version")), str(build_manifest.get("extension_version")))
+            # member exact match
+            members = build_manifest.get("members") or build_manifest.get("files") or []
+            manifest_paths = [m.get("path") if isinstance(m, dict) else m for m in members]
+            fc = build_manifest.get("archive_file_count")
+            check("build manifest file count matches ZIP", fc == len(names),
+                  f"manifest={fc} zip={len(names)}")
+            check("build manifest member count matches ZIP", len(manifest_paths) == len(names),
+                  f"manifest={len(manifest_paths)} zip={len(names)}")
+            check("build manifest member paths match ZIP exactly",
+                  sorted(manifest_paths) == sorted(names),
+                  f"missing={set(names)-set(manifest_paths)} extra={set(manifest_paths)-set(names)}")
+            # per-member size and sha
+            by_path = {}
+            for m in members:
+                if isinstance(m, dict):
+                    by_path[m.get("path")] = m
+            member_ok = True
+            detail = ""
+            for info in zf.infolist() if False else []:
+                pass
+            for n in names:
+                m = by_path.get(n)
+                if not isinstance(m, dict):
+                    member_ok = False
+                    detail = f"missing entry for {n}"
+                    break
+                if m.get("size") is not None and m.get("size") != zf.getinfo(n).file_size:
+                    member_ok = False
+                    detail = f"size mismatch {n}"
+                    break
+                if m.get("sha256") is not None:
+                    actual = hashlib.sha256(zf.read(n)).hexdigest()
+                    if m.get("sha256") != actual:
+                        member_ok = False
+                        detail = f"hash mismatch {n}"
+                        break
+            check("build manifest per-member size and SHA-256 match ZIP", member_ok, detail)
+
+    # --- Archive integrity ---
     bad_crc = zf.testzip()
     check("all members pass CRC verification", bad_crc is None, str(bad_crc) if bad_crc else "")
 
-    names = zf.namelist()
     check("no duplicate member paths", len(names) == len(set(names)), f"{len(names)} vs {len(set(names))}")
 
-    # unsafe paths
+    # unsafe paths (inspect metadata before any extraction)
     unsafe = []
     for n in names:
         if n.startswith("/") or n.startswith("\\"):
@@ -116,10 +165,11 @@ def main() -> int:
             unsafe.append(n)
         if "\\" in n:
             unsafe.append(n)
-        if n.endswith("/"):
-            # directory entry; check not absolute etc already
+        if n == "" or n.endswith("/"):
+            # directory entry allowed only if safe; still record trailing slash? keep as is
             pass
     check("no absolute/.. /backslash paths", not unsafe, ", ".join(unsafe[:5]))
+    safe_to_extract = (len(unsafe) == 0)
 
     # case-insensitive collisions
     lower_names = [n.lower() for n in names]
@@ -171,7 +221,13 @@ def main() -> int:
         check("manifest name identifies model-free beta", "Model-Free" in manifest.get("name", ""), manifest.get("name", ""))
         check("manifest version is 0.14.1", manifest.get("version") == "0.14.1", manifest.get("version", ""))
         desc = manifest.get("description", "")
-        check("manifest description not misleading", "AI image" in desc and "not included" in desc.lower() if False else "AI image" in desc, desc)
+        desc_l = desc.lower()
+        check("manifest description states AI image detection unavailable",
+              "image" in desc_l and "not included" in desc_l, desc)
+        check("manifest description states AI video analysis unavailable",
+              "video" in desc_l and "not included" in desc_l, desc)
+        check("manifest does not claim model-free AI inference is active",
+              "inference" not in desc_l or "not" in desc_l, desc)
         # permission expansion check: only expected
         expected_perms = {"storage", "declarativeNetRequest", "alarms"}
         check("manifest permissions not expanded", set(perms) <= expected_perms, str(perms))
@@ -181,7 +237,15 @@ def main() -> int:
     # --- Module integrity: extract and resolve imports ---
     tmp = tempfile.mkdtemp(prefix="pornguard-artifact-")
     try:
+        if not safe_to_extract:
+            raise RuntimeError("unsafe paths present; extraction skipped")
         zf.extractall(tmp)
+        # verify resolved destinations stay inside tmp
+        for root, dirs, files in os.walk(tmp):
+            for fn in files + dirs:
+                full = os.path.join(root, fn)
+                if os.path.commonpath([os.path.abspath(full), os.path.abspath(tmp)]) != os.path.abspath(tmp):
+                    raise RuntimeError(f"extraction escaped temp dir: {full}")
         ext_dir = tmp
         # static relative imports
         import_errors = []

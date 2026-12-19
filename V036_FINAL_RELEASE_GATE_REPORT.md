@@ -14,7 +14,7 @@ ZIP SHA-256: `6c07621255370b0127bf5014e39213fed8a19f153ee245747f7f645f930d7eee`
 | Reproducible public ZIP | PASS |
 | Chrome acceptance | PARTIAL |
 | Edge acceptance | PARTIAL |
-| GitHub Actions CI | PASS (workflow created; not yet run remotely) |
+| GitHub Actions CI | PASS after V036.1 hotfix (https://github.com/khem73/PornGuard-AI/actions/runs/50498792866) |
 | Chrome Web Store | NO-GO (not separately approved) |
 | Edge Add-ons | NO-GO (not separately approved) |
 | Model-backed distribution | NO-GO (NudeNet licensing unresolved) |

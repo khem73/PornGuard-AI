@@ -16,6 +16,10 @@ import {
   keywordRegex,
 } from "../extension/rules.js";
 
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+
 let pass = 0;
 let fail = 0;
 
@@ -303,7 +307,7 @@ console.log("rules: the browser memory limit (Edge 159)");
   // A 150 domain list in one regex made updateDynamicRules fail in the browser:
   // "Rule with id 4 was skipped as the regexFilter value exceeded the 2KB
   // memory limit when compiled". Small groups are the fix, so pin the size.
-  const curated = (await Bun.file(new URL("../extension/blocklist.txt", import.meta.url)).text())
+  const curated = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "extension", "blocklist.txt"), "utf8")
     .split(/\r?\n/)
     .map((line) => line.trim())
     .filter((line) => line && !line.startsWith("#") && line.includes("."));

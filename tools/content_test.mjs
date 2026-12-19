@@ -7,7 +7,10 @@
 
 import { createEnv, loadContentScript, flush } from "./fake_dom.mjs";
 
-const code = await Bun.file(new URL("../extension/content.js", import.meta.url)).text();
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+const code = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "extension", "content.js"), "utf8");
 
 let pass = 0;
 let fail = 0;

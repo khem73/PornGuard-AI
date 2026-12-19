@@ -4,9 +4,12 @@ on:
   pull_request:
     branches:
       - release/v035-public-beta-package
+      - release/v036-beta-reliability-gate
+      - release/v0361-ci-hotfix
   push:
     branches:
       - release/v036-beta-reliability-gate
+      - release/v0361-ci-hotfix
   workflow_dispatch:
 
 permissions:
@@ -38,11 +41,11 @@ jobs:
       - name: Run ZIP-level artifact test
         run: python tools/public_beta_artifact_test.py
 
+      - name: Run artifact validator negative cases
+        run: python tools/public_beta_artifact_test_cases.py
+
       - name: Run model-free background tests
-        run: |
-          if [ -f tools/model_free_bg_test.mjs ]; then
-            node tools/model_free_bg_test.mjs
-          fi
+        run: node tools/model_free_bg_test.mjs
 
       - name: Run signed-update tests
         run: node tools/signed_update_test.mjs
