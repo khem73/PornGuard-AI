@@ -155,5 +155,29 @@ function makeManifest(overrides = {}) {
   check("previous domains preserved", store.remoteBlocklist && store.remoteBlocklist[0] === "keep.com");
 }
 
+// 16. Storage failure keeps the previous state and list untouched.
+{
+  const store = { signedUpdateState: { lastVersion: 3, lastHash: "abc" }, remoteBlocklist: ["keep.com"] };
+  globalThis.chrome = { storage: { local: { async get(k){ return { ...k, ...store }; }, async set(){ throw new Error("storage-write-failed"); } } } };
+  const m = await signManifest(makeManifest({ version: 4 }));
+  const r = await MOD.applySignedUpdate(m, { publicKeyJwk: publicJwk, state: { lastVersion: 3, lastHash: "abc" } });
+  check("storage failure fails apply", r.applied === false);
+  check("storage failure keeps previous version", store.signedUpdateState.lastVersion === 3);
+  check("storage failure keeps previous list", store.remoteBlocklist[0] === "keep.com");
+}
+
+// 17. Retry after a failed apply can succeed with a fresh manifest.
+{
+  const store = { signedUpdateState: { lastVersion: 3, lastHash: "abc" }, remoteBlocklist: ["keep.com"] };
+  globalThis.chrome = { storage: { local: { async get(k){ return { ...k, ...store }; }, async set(v){ Object.assign(store, v); } } } };
+  const bad = await signManifest(makeManifest({ version: 4 }));
+  bad.signature = btoa("bad");
+  await MOD.applySignedUpdate(bad, { publicKeyJwk: publicJwk, state: { lastVersion: 3, lastHash: "abc" } });
+  const good = await signManifest(makeManifest({ version: 4 }));
+  const r = await MOD.applySignedUpdate(good, { publicKeyJwk: publicJwk, state: { lastVersion: 3, lastHash: "abc" } });
+  check("retry after failure succeeds", r.applied === true, r.reason);
+  check("retry persists new state", store.signedUpdateState.lastVersion === 4);
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

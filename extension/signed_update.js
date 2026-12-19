@@ -169,17 +169,17 @@ export async function applySignedUpdate(manifest, options = {}) {
     return { applied: false, reason: verification.reason };
   }
 
-  // Atomic apply: build new list first, then commit.
+  // Atomic apply: build new list first, then commit both state and domains in
+  // one storage write. A failure in that write leaves the previous state and
+  // list untouched.
   const domains = verification.payload.domains;
   try {
-    // Persist atomically: write both list and status together.
     const newState = {
       lastVersion: manifest.version,
       lastHash: verification.hash,
       lastAppliedAt: Date.now(),
     };
-    await persistState(newState);
-    await persistDomains(domains);
+    await persistUpdate(newState, domains);
     return { applied: true, reason: "ok", count: domains.length, version: manifest.version };
   } catch (err) {
     // Preserve previous state on failure.
@@ -197,6 +197,7 @@ export async function loadState() {
 }
 
 export async function persistState(state) {
+  // Backwards-compatible single-state write. New code uses persistUpdate.
   if (typeof chrome !== "undefined" && chrome.storage && chrome.storage.local) {
     await chrome.storage.local.set({ signedUpdateState: state });
   }
@@ -205,6 +206,19 @@ export async function persistState(state) {
 export async function persistDomains(domains) {
   if (typeof chrome !== "undefined" && chrome.storage && chrome.storage.local) {
     await chrome.storage.local.set({ remoteBlocklist: domains, remoteStatus: { ok: true, reason: "signed-update", at: Date.now(), kept: domains.length } });
+  }
+}
+
+// Persist update state and the domain list in one storage operation. Chrome's
+// storage.local.set is the atomic unit available to extensions; splitting it
+// can advance the version without applying the new list.
+export async function persistUpdate(state, domains) {
+  if (typeof chrome !== "undefined" && chrome.storage && chrome.storage.local) {
+    await chrome.storage.local.set({
+      signedUpdateState: state,
+      remoteBlocklist: domains,
+      remoteStatus: { ok: true, reason: "signed-update", at: Date.now(), kept: domains.length },
+    });
   }
 }
 
