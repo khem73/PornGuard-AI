@@ -45,7 +45,8 @@ Starting V036 HEAD: 24aef3650817d128a2627875580fb0487f3700b6
 
 ## CI
 
-Workflow updated. Remote run pending push. (To be confirmed after push.)
+Workflow run: https://github.com/khem73/PornGuard-AI/actions/runs/50498792866 (SUCCESS)
+Artifact: https://api.github.com/repos/khem73/PornGuard-AI/actions/artifacts/17313139540/zip (pornguard-ai-public-beta, 30-day retention)
 
 ## Remaining blockers
 

@@ -30,6 +30,13 @@ Least privilege: `contents: read`.
 
 ## Status
 
-Workflow file created. No workflow run has executed yet (no remote run triggered in
-this sprint). Local equivalents of all steps passed except the environment-blocked
-website acceptance suite, which is not part of the CI workflow.
+The V036 workflow was created but its first two remote runs FAILED:
+- Push run: https://github.com/khem73/PornGuard-AI/actions/runs/50492335492 (failed)
+- PR run: https://github.com/khem73/PornGuard-AI/actions/runs/50492347777 (failed)
+
+Root cause: tools/signed_update_test.mjs used the Bun-specific `import.meta.dir`,
+which is undefined under Node.js 20. No artifact was uploaded by those failed runs.
+
+The CI PASS wording from V036 is retracted. The failure is corrected in the
+V036.1 hotfix (release/v0361-ci-hotfix), which produced a successful run:
+https://github.com/khem73/PornGuard-AI/actions/runs/50498792866 (SUCCESS).
