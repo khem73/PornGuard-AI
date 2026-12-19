@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-19",
+  "browser": "Microsoft Edge 159.0.4402.55",
+  "os": "Windows 11",
+  "extension_version": "0.14.1",
+  "commit": "V034_HEAD_SHA",
+  "suites": {
+    "smoke": "17/17 PASS"
+  },
+  "note": "Only smoke re-run on Edge in V034; other suites not re-run."
+}

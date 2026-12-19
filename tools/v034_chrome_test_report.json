@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-19",
+  "browser": "Google Chrome 159.0.8154.113",
+  "os": "Windows 11",
+  "extension_version": "0.14.1",
+  "commit": "V034_HEAD_SHA",
+  "suites": {
+    "smoke": "17/17 PASS",
+    "status": "18/18 PASS",
+    "hardening": "25/25 PASS",
+    "keyword": "22/22 PASS",
+    "content": "16/16 PASS",
+    "model_free": "20/20 PASS",
+    "website": "4 failures (pre-existing)",
+    "lifecycle": "11 passed then reload unresolved"
+  }
+}
