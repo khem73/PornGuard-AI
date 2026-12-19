@@ -6,10 +6,11 @@
 // no duplicate inference; no extra network requests; no telemetry markers.
 
 import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { createPipelineHarness } from "./v025_pipeline_harness.mjs";
 
-const BASE = join(import.meta.dir, "..");
+const BASE = join(dirname(fileURLToPath(import.meta.url)), "..");
 let pass = 0;
 let fail = 0;
 function check(name, ok, extra = "") {
