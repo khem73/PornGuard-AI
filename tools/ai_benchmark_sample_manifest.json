@@ -1,0 +1,7 @@
+{
+  "name": "synthetic-runner-self-test",
+  "version": 1,
+  "predictions": [1, 0, 1, 0, 1],
+  "labels": [1, 0, 0, 0, 1],
+  "notes": "Harmless synthetic fixture to test the runner only. No accuracy claim."
+}
