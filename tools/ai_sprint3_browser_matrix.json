@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-12-20T00:35:00",
+  "edge": {
+    "browser_version": "Microsoft Edge 159.0.4402.55",
+    "extension_id": "ocmlflgmnipcnpccholplmodkhnceini",
+    "aiMode": "model",
+    "image_stress_scanned": 25,
+    "video_stress_frames": 11,
+    "others_continued_on_pause": true,
+    "others_continued_on_remove": true
+  },
+  "chrome": {
+    "browser_version": "Google Chrome 159.0.8154.113",
+    "extension_id": "adocpekjmknohfpdmdbdkdnpkmkceoph",
+    "aiMode": "model",
+    "image_stress_scanned": 25,
+    "video_stress_frames": 11,
+    "others_continued_on_pause": true,
+    "others_continued_on_remove": true
+  },
+  "model_sha256": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f",
+  "verify_final_dev_build": "30/31 (network rules load failed - environmental)"
+}

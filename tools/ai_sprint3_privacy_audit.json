@@ -1,0 +1,13 @@
+{
+  "generated_at": "2026-12-20T00:30:00",
+  "frames_uploaded": false,
+  "raw_frames_persisted": false,
+  "frame_data_in_logs": false,
+  "inference_local": true,
+  "remote_blocklist_enabled": false,
+  "telemetry_endpoint_found": false,
+  "clear_memory_verified_by_code_review": true,
+  "memory_limit_entries": 5000,
+  "memory_max_age_days": 30,
+  "findings": []
+}

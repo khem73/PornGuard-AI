@@ -1,0 +1,21 @@
+{
+  "generated_at": "2026-12-20T00:30:00",
+  "warm_inference_median_ms": 129.1,
+  "warm_inference_p95_ms": 146.4,
+  "warm_inference_max_ms": 156.9,
+  "image_stress_edge": {
+    "images_on_page": 100,
+    "images_scanned": 25,
+    "avg_latency_ms": 724,
+    "max_latency_ms": 1450,
+    "queue_failures": 25
+  },
+  "image_stress_chrome": {
+    "images_on_page": 100,
+    "images_scanned": 25,
+    "avg_latency_ms": 716,
+    "max_latency_ms": 1512,
+    "queue_failures": 25
+  },
+  "memory_note": "Process-tree RSS is whole-browser, not extension-specific. Offscreen performance.memory unavailable in worker context. Not measured per-extension."
+}

@@ -1,0 +1,7 @@
+{
+  "generated_at": "2026-12-20T00:35:00",
+  "suite": "tools/sprint3_detector_policy_test.mjs",
+  "passed": 163,
+  "failed": 0,
+  "coverage": ["engine.js", "policy.js", "evidence.js"]
+}
