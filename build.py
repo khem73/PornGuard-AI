@@ -59,6 +59,8 @@ REQUIRED_IN_PACKAGE = [
     "onboarding.html",
     "onboarding.js",
     "settings.js",
+    "commitment.js",
+    "site_export.js",
     "shorts_settings.js",
     "activity.js",
     "ai_status.js",
@@ -88,6 +90,9 @@ REQUIRED_IN_PACKAGE = [
     "icons/icon32.png",
     "icons/icon48.png",
     "icons/icon128.png",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "vendor/public_suffix_list/LICENSE",
     f"models/{MODEL_NAME}",
 ] + [f"vendor/ort/{name}" for name in ORT_FILES]
 
@@ -345,20 +350,35 @@ ONNX Runtime files. AI image detection and video analysis are unavailable.
 
 ## NudeNet model - licence status: UNRESOLVED / BLOCKED
 
-The full production package bundles the NudeNet 320n model, whose weight
-licence and training-data rights are unresolved. Public distribution of that
-package remains blocked pending written clarification and legal review.
-No model file is included in this model-free development build.
+The full production package bundles the NudeNet 320n model (models/nudenet-320n.onnx,
+SHA-256 c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f),
+whose weight licence and training-data rights are unresolved. Public distribution
+of that package remains blocked pending written rights-holder clarification and
+qualified legal review. No model file is included in this model-free development
+build, so this build is not subject to the NudeNet redistribution block on its
+own; however, any feature that depends on the model is unavailable.
 
 ## Public Suffix List
 
-The domain normalizer uses a pinned Public Suffix List snapshot under
-MPL-2.0. See the full package notice for the snapshot hash and licence text.
+The domain normalizer uses a pinned Public Suffix List snapshot under MPL-2.0.
+Source: https://github.com/publicsuffix/list, commit d55ac0cfb7319178f9a0fa26a12a5d259a553226,
+snapshot SHA-256 8fbacf569307c10b03a6e0a751722f853e88522af788ae9052b26e02ef7af0c2.
+The vendored snapshot and its MPL-2.0 licence text live in vendor/public_suffix_list/.
 
 ## Adult domain lists
 
-The packaged adult-domain lists keep their upstream credits and licences.
-See the full package notice and the list headers for details.
+The packaged adult-domain lists keep their upstream credits and licences:
+
+- StevenBlack/hosts porn-only (MIT, plus upstream licences). Licence text:
+  third_party_licenses/StevenBlack-hosts-license.txt.
+- oisd nsfw (GPL-3.0). Licence text: third_party_licenses/oisd-LICENSE.txt.
+
+See the full package notice (extension/THIRD_PARTY_NOTICES.md) for the full
+component inventory and licence texts.
+
+## Project licence
+
+PornGuard AI source code is licensed under the GNU AGPL-3.0. See LICENSE.
 '''
 
 

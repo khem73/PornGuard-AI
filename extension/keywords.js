@@ -143,12 +143,73 @@ export function normalizeCustomKeywordText(value) {
   return normalizeText(value);
 }
 
+export const MAX_KEYWORD_LENGTH = 120;
+export const MAX_KEYWORD_ENTRIES = 200;
+export const KEYWORD_SCOPES = ["url", "title", "visible_text"];
+
 export function validCustomKeywordText(value) {
   if (typeof value !== "string") return false;
   const trimmed = value.trim();
   if (!trimmed) return false;
-  if (trimmed.length > 120) return false;
+  if (trimmed.length > MAX_KEYWORD_LENGTH) return false;
   return normalizeText(trimmed).length > 0;
+}
+
+// Shared add/edit validation for the dashboard and settings data layer.
+export function validateCustomKeywordText(value, options = {}) {
+  const raw = typeof value === "string" ? value : "";
+  const trimmed = raw.trim();
+  if (!trimmed) return { ok: false, text: "", error: "Enter a keyword." };
+  if (raw.length > MAX_KEYWORD_LENGTH || trimmed.length > MAX_KEYWORD_LENGTH) {
+    return { ok: false, text: "", error: `Keyword must be ${MAX_KEYWORD_LENGTH} characters or fewer. Text was not truncated.` };
+  }
+  if (!normalizeText(trimmed)) return { ok: false, text: "", error: "Keyword must contain letters or numbers." };
+  const ignoreId = options.ignoreId || null;
+  const normalized = normalizeText(trimmed);
+  const existing = Array.isArray(options.existing) ? options.existing : [];
+  const duplicate = existing.some((entry) => {
+    if (!entry || typeof entry !== "object") return false;
+    if (ignoreId && entry.id === ignoreId) return false;
+    return normalizeText(String(entry.text || "")) === normalized;
+  });
+  if (duplicate) return { ok: false, text: "", error: "This keyword already exists." };
+  return { ok: true, text: trimmed, error: "" };
+}
+
+// Full-list validator used by the shared settings layer and backup restore.
+export function validateCustomKeywordsList(list) {
+  const errors = [];
+  if (!Array.isArray(list)) return { ok: false, errors: ["customKeywords must be an array."] };
+  if (list.length > MAX_KEYWORD_ENTRIES) {
+    errors.push(`customKeywords exceeds the ${MAX_KEYWORD_ENTRIES}-entry limit.`);
+  }
+  const seenText = new Map();
+  const seenIds = new Set();
+  list.forEach((entry, index) => {
+    if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
+      errors.push(`Invalid keyword entry at position ${index + 1}.`);
+      return;
+    }
+    if (typeof entry.id !== "string" || !entry.id) errors.push(`Keyword entry at position ${index + 1} needs an id.`);
+    else if (seenIds.has(entry.id)) errors.push(`Duplicate keyword id: ${entry.id}`);
+    else seenIds.add(entry.id);
+    const checked = validateCustomKeywordText(entry.text, { existing: [] });
+    if (!checked.ok) errors.push(`Keyword at position ${index + 1}: ${checked.error}`);
+    else {
+      const key = normalizeText(checked.text);
+      if (seenText.has(key)) errors.push(`Duplicate keyword text: ${checked.text} (positions ${seenText.get(key)} and ${index + 1}).`);
+      else seenText.set(key, index + 1);
+    }
+    if (typeof entry.enabled !== "boolean") errors.push(`Keyword at position ${index + 1}: enabled must be boolean.`);
+    const scopes = Array.isArray(entry.scopes) ? entry.scopes : [];
+    if (!scopes.length || scopes.some((scope) => !KEYWORD_SCOPES.includes(scope))) {
+      errors.push(`Keyword at position ${index + 1}: select at least one valid scope.`);
+    }
+    if (entry.matchMode !== "exact_phrase" && entry.matchMode !== "any_word") {
+      errors.push(`Keyword at position ${index + 1}: invalid match mode.`);
+    }
+  });
+  return { ok: errors.length === 0, errors };
 }
 
 export function matchCustomKeyword(value, entry) {

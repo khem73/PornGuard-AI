@@ -5,6 +5,7 @@
 
 import { normalizeDomain, domainMatches, websiteEntryHostname, websiteEntryEnabled, websiteEntryIncludesSubdomains } from "./domains.js";
 import { SHORTS_PLATFORM_DEFAULTS, normalizeShortsPlatforms } from "./shorts_settings.js";
+import { validateCustomKeywordsList } from "./keywords.js";
 
 export const DEFAULTS = {
   // Content protection (AI)
@@ -100,6 +101,10 @@ export async function getSettings() {
 }
 
 export async function saveSettings(patch) {
+  if (patch && Object.prototype.hasOwnProperty.call(patch, "customKeywords")) {
+    const checked = validateCustomKeywordsList(patch.customKeywords);
+    if (!checked.ok) throw new Error(checked.errors[0] || "Invalid custom keyword list.");
+  }
   const next = { ...(await getSettings()), ...patch };
   await chrome.storage.local.set({ settings: next });
   return next;

@@ -5,6 +5,7 @@
 
 import { DEFAULTS } from "./settings.js";
 import { normalizeDomain, isPublicSuffix } from "./domains.js";
+import { MAX_KEYWORD_LENGTH, MAX_KEYWORD_ENTRIES, normalizeText } from "./keywords.js";
 
 export const BACKUP_SCHEMA_VERSION = 2;
 export const SUPPORTED_BACKUP_VERSIONS = [1, 2];
@@ -60,13 +61,18 @@ export function validateBackup(obj) {
       if (!Array.isArray(val)) { errors.push(`${key} must be an array.`); continue; }
       const cleaned = [];
       const seen = new Set();
+      const seenText = new Set();
       for (const item of val) {
         if (!item || typeof item !== "object" || Array.isArray(item)) {
           errors.push(`Invalid keyword entry in ${key}.`);
           continue;
         }
-        const text = typeof item.text === "string" ? item.text.trim() : "";
-        if (!text || text.length > 120) { errors.push(`Invalid keyword text in ${key}: ${item.text}`); continue; }
+        const rawText = typeof item.text === "string" ? item.text : "";
+        const text = rawText.trim();
+        if (!text || rawText.length > MAX_KEYWORD_LENGTH || text.length > MAX_KEYWORD_LENGTH) { errors.push(`Invalid keyword text in ${key}: ${item.text}`); continue; }
+        const normalized = normalizeText(text);
+        if (seenText.has(normalized)) { errors.push(`Duplicate keyword in ${key}: ${text}`); continue; }
+        seenText.add(normalized);
         if (typeof item.enabled !== "boolean") { errors.push(`Invalid enabled value in ${key}.`); continue; }
         const scopes = Array.isArray(item.scopes) ? item.scopes.filter((s) => ["url", "title", "visible_text"].includes(s)) : [];
         if (!scopes.length) { errors.push(`Missing scope in ${key}.`); continue; }
@@ -76,7 +82,7 @@ export function validateBackup(obj) {
         seen.add(id);
         cleaned.push({ id, text, enabled: item.enabled, scopes, matchMode });
       }
-      if (cleaned.length > 200) { errors.push(`${key} exceeds the 200-entry limit.`); continue; }
+      if (val.length > MAX_KEYWORD_ENTRIES || cleaned.length > MAX_KEYWORD_ENTRIES) { errors.push(`${key} exceeds the ${MAX_KEYWORD_ENTRIES}-entry limit.`); continue; }
       next[key] = cleaned;
       continue;
     }

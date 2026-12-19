@@ -53,6 +53,7 @@
       <button id="openOptions">Open legacy settings</button>
     </nav>
     <main>
+      <div id="accessNotice" class="card hidden" role="alert" style="border-color:#b45309;background:#3b2f13"></div>
       <section id="section-overview">
         <h2>Overview</h2>
         <div class="card">
@@ -133,7 +134,7 @@
         <h2>Keyword Blocking</h2>
         <div class="card">
           <div class="row">
-            <input id="kwText" placeholder="Enter keyword or phrase" />
+            <input id="kwText" placeholder="Enter keyword or phrase (max 120 characters)" />
             <select id="kwMode">
               <option value="exact_phrase">Exact phrase</option>
               <option value="any_word">Any word</option>
@@ -143,7 +144,7 @@
             <label><input type="checkbox" value="visible_text" class="kwScope" checked /> Visible text</label>
             <button id="kwAdd" class="primary">Add</button>
           </div>
-          <p class="muted" id="kwStatus"></p>
+          <p class="muted" id="kwStatus" aria-live="polite">Maximum 120 characters per keyword and 200 keywords. Text is never silently truncated.</p>
           <table>
             <thead><tr><th>Text</th><th>Mode</th><th>Scopes</th><th>Enabled</th><th>Actions</th></tr></thead>
             <tbody id="kwTable"></tbody>
@@ -181,7 +182,7 @@
             <button id="aiRefresh">Refresh status</button>
           </div>
           <p class="muted" id="aiStatusMsg"></p>
-          <p class="muted">Build type describes the package (model-backed or model-free). Runtime state describes the live engine. Model files in a package do not prove inference is working. All analysis is local; images, frames, page text and matched text are not uploaded or retained for statistics.</p>
+          <p class="muted">Build type describes the package (model-backed or model-free). Runtime state describes the live engine. Model files in a package do not prove inference is working. AI inference is local; images, frames, page text and matched text are not uploaded to a PornGuard server and are not retained for statistics. To classify a web image, the extension fetches that image from its original media host, which may send the browser's existing credentials or cookies to that host. It does not claim zero network communication.</p>
         </div>
         <div class="card">
           <h3>Capabilities</h3>
@@ -216,6 +217,10 @@
           </div>
           <p class="muted" id="activityStatus"></p>
           <p class="muted">Counters store numbers only. No webpage text, image data, video frames, URLs or matched text are kept for statistics. Failed scans and unavailable captures are never counted as clean results.</p>
+        </div>
+        <div class="card" id="mediaMemoryCard">
+          <h3>Media memory retention</h3>
+          <p class="muted" id="mediaMemoryDisclosure">To re-blur flagged media immediately, PornGuard AI keeps a local <code>mediaMemory</code> record. It stores only flagged media URLs and their verdict metadata (for example model, sensitivity, score and timestamp), with a maximum of 5,000 entries kept for up to 30 days. It is stored in this browser profile only and is not sent anywhere by PornGuard AI. Activity counters and diagnostic exports do not include media-memory URLs. Clear it at any time from the toolbar popup with <strong>Clear media memory</strong> (message <code>forgetMemory</code>), which deletes all retained media-memory entries immediately.</p>
         </div>
         <div class="card">
           <h3>Diagnostics</h3>
@@ -253,12 +258,24 @@
             </select>
           </div>
           <p class="muted" id="settingsStatus"></p>
-          <p class="muted" style="margin-top:12px">Settings locking, custom block message, redirect URL, import/backup and other legacy controls remain on the legacy settings page until their replacements pass acceptance. <button id="goOptions2">Open legacy settings</button></p>
+          <p class="muted" style="margin-top:12px">Timer lock blocks protected settings changes on this dashboard and the legacy page until the timer ends. Long Sentence asks for the confirmation sentence before a change that weakens protection. Ordinary viewing, navigation and read-only dashboard sections remain available. Media memory retention is disclosed on the Activity &amp; Diagnostics page and cleared from the toolbar popup. <button id="goOptions2">Open legacy settings</button></p>
         </div>
       </section>
     </main>
   </div>
   <div class="toast" id="toast"></div>
+  <div class="modal" id="sentenceModal" hidden style="position:fixed;inset:0;background:rgba(0,0,0,0.65);display:flex;align-items:center;justify-content:center;padding:20px;z-index:20">
+    <div class="card" style="max-width:440px;width:100%;margin:0">
+      <h3 id="sentenceHeading">Confirm protection change</h3>
+      <p class="muted" id="sentenceReason">Type the sentence to confirm this change that weakens protection.</p>
+      <p><code id="sentenceText"></code></p>
+      <input id="sentenceInput" type="text" autocomplete="off" placeholder="Type the sentence" style="width:100%;margin-bottom:10px" />
+      <div class="row" style="justify-content:flex-end;margin-bottom:0">
+        <button id="sentenceCancel" type="button">Cancel</button>
+        <button id="sentenceOk" type="button" class="primary">Confirm</button>
+      </div>
+    </div>
+  </div>
   <script type="module" src="dashboard.js"></script>
 </body>
 </html>

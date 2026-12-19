@@ -14,7 +14,8 @@ import {
 } from "./settings.js";
 import { normalizeDomain, isPublicSuffix } from "./domains.js";
 import { BACKUP_SCHEMA_VERSION, approvedKeys, validateBackup } from "./backup.js";
-import { parseBulkText } from "./bulk_import.js";
+import { authorizeMutation, confirmationMatches } from "./commitment.js";
+import { serializeSiteList, parseSiteListText } from "./site_export.js";
 import { buildDiagnostic as buildDiagnosticReport } from "./diagnostics.js";
 
 const $ = (id) => document.getElementById(id);
@@ -52,7 +53,7 @@ function askSentence() {
 function closeModal(ok) {
   $("modal").hidden = true;
   if (sentenceResolve) {
-    sentenceResolve(Boolean(ok) && $("sentenceInput").value.trim() === CONFIRM_SENTENCE);
+    sentenceResolve(Boolean(ok) && confirmationMatches($("sentenceInput").value));
     sentenceResolve = null;
   }
 }
@@ -72,17 +73,26 @@ $("sentenceInput").addEventListener("keydown", (event) => {
 
 // ------------------------------------------------------------------- guard
 
-// Returns true when the change may go through.
-async function allowChange(isOff) {
-  if (!isOff) return true;
-  if (isLocked(settings)) {
-    toast(`Locked for ${lockMinutesLeft(settings)} more minute(s). You cannot turn this off now.`);
-    return false;
-  }
-  if (settings.longSentence) {
+// Shared commitment policy for every protected legacy write. Returns true
+// only when the timer lock and, for protection-weakening changes, the Long
+// Sentence confirmation allow the write.
+async function authorizePatch(patch) {
+  let current = await getSettings();
+  settings = current;
+  let decision = authorizeMutation(current, patch);
+  if (!decision.allowed && decision.code === "long-sentence") {
     const ok = await askSentence();
-    if (!ok) toast("Protection stays on.");
-    return ok;
+    if (!ok) {
+      toast("Change refused: the confirmation sentence was not accepted. No change was saved.");
+      return false;
+    }
+    current = await getSettings();
+    settings = current;
+    decision = authorizeMutation(current, patch, { confirmationText: CONFIRM_SENTENCE });
+  }
+  if (!decision.allowed) {
+    toast(decision.message);
+    return false;
   }
   return true;
 }
@@ -91,14 +101,21 @@ function bindSwitch(id, key, isProtected = true) {
   const input = $(id);
   input.addEventListener("change", async () => {
     const wanted = input.checked;
-    if (isProtected && !wanted) {
-      const ok = await allowChange(true);
-      if (!ok) {
-        input.checked = true;
-        return;
-      }
+    const patch = { [key]: wanted };
+    if (isProtected && !(await authorizePatch(patch))) {
+      const latest = await getSettings();
+      settings = latest;
+      input.checked = Boolean(latest[key]);
+      render();
+      return;
     }
-    settings = await saveSettings({ [key]: wanted });
+    try {
+      settings = await saveSettings(patch);
+    } catch (err) {
+      toast(err.message || "Settings could not be saved.");
+      input.checked = Boolean((await getSettings())[key]);
+      return;
+    }
     render();
     showEngine();
   });
@@ -136,7 +153,7 @@ function render() {
   const banner = $("lockBanner");
   banner.hidden = !locked;
   if (locked) {
-    $("lockText").textContent = `Protected features are locked for ${lockMinutesLeft(settings)} more minute(s). Other settings can still change.`;
+    $("lockText").textContent = `Protected settings are locked for ${lockMinutesLeft(settings)} more minute(s). Protected changes are refused until the timer ends.`;
     $("timerBadge").hidden = false;
     $("timerBadge").textContent = `${lockMinutesLeft(settings)} min left`;
     $("timerState").hidden = false;
@@ -202,6 +219,7 @@ function renderList() {
     trash.textContent = "🗑";
     trash.addEventListener("click", async () => {
       const next = (settings[key] || []).filter((d) => entryHostname(d) !== domain);
+      if (!(await authorizePatch({ [key]: next }))) return;
       settings = await saveSettings({ [key]: next });
       render();
     });
@@ -216,30 +234,42 @@ bindSwitch("fEnabled", "enabled");
 bindSwitch("fAdult", "blockAdult");
 bindSwitch("fShorts", "shorts");
 bindSwitch("fSafeSearch", "safeSearch");
-bindSwitch("fQuotes", "quotes", false);
+bindSwitch("fQuotes", "quotes", true);
 bindSwitch("fSentence", "longSentence", false);
-bindSwitch("fReveal", "revealSuggestive", false);
+bindSwitch("fReveal", "revealSuggestive", true);
 
 $("fSensitivity").addEventListener("change", async (event) => {
-  settings = await saveSettings({ sensitivity: event.target.value });
+  const patch = { sensitivity: event.target.value };
+  if (!(await authorizePatch(patch))) {
+    settings = await getSettings();
+    event.target.value = settings.sensitivity || "medium";
+    return;
+  }
+  settings = await saveSettings(patch);
 });
 
 $("fMode").addEventListener("change", async (event) => {
-  settings = await saveSettings({ mode: event.target.value });
+  const patch = { mode: event.target.value };
+  if (!(await authorizePatch(patch))) {
+    settings = await getSettings();
+    event.target.value = settings.mode || "blur";
+    return;
+  }
+  settings = await saveSettings(patch);
 });
 
 document.querySelectorAll("[data-category]").forEach((input) => {
   input.addEventListener("change", async () => {
     const name = input.dataset.category;
     const on = input.checked;
-    if (!on) {
-      const ok = await allowChange(true);
-      if (!ok) {
-        input.checked = true;
-        return;
-      }
+    const patch = { categories: { ...settings.categories, [name]: on } };
+    if (!(await authorizePatch(patch))) {
+      settings = await getSettings();
+      input.checked = Boolean(settings.categories && settings.categories[name]);
+      render();
+      return;
     }
-    settings = await saveSettings({ categories: { ...settings.categories, [name]: on } });
+    settings = await saveSettings(patch);
     render();
     showEngine();
   });
@@ -314,7 +344,16 @@ async function addToList() {
     toast("Public suffixes cannot be allowlisted.");
     return;
   }
-  settings = await saveSettings({ [key]: [...(settings[key] || []), domain] });
+  const entry = {
+    id: (crypto.randomUUID ? crypto.randomUUID() : `web-${Date.now()}-${Math.random().toString(36).slice(2)}`),
+    hostname: domain,
+    enabled: true,
+    includeSubdomains: true,
+    createdAt: Date.now(),
+  };
+  const patch = { [key]: [...(settings[key] || []), entry] };
+  if (!(await authorizePatch(patch))) return;
+  settings = await saveSettings(patch);
   $("listInput").value = "";
   toast(listTab === "block" ? `${domain} is blocked.` : `${domain} is allowed.`);
   render();
@@ -491,7 +530,29 @@ let bulkPending = null;
 
 function parseBulk(text, isAllow) {
   const key = isAllow ? "allowList" : "customBlock";
-  return parseBulkText(text, isAllow, settings?.[key] || []);
+  const current = settings?.[key] || [];
+  const existing = new Set(current.map((d) => cleanDomain(entryHostname(d))).filter(Boolean));
+  const parsed = parseSiteListText(text, { isAllow });
+  const valid = [];
+  const already = [];
+  for (const entry of parsed.entries) {
+    if (existing.has(entry.hostname)) already.push(entry);
+    else valid.push(entry);
+  }
+  const rawLines = String(text || "").split(/\r?\n/);
+  let publicSuffixRejects = 0;
+  for (const line of parsed.invalid) {
+    const host = cleanDomain(line.replace(/^[!=]+\s*/, ""));
+    if (isPublicSuffix(host)) publicSuffixRejects += 1;
+  }
+  return {
+    total: rawLines.length,
+    valid,
+    invalid: parsed.invalid,
+    duplicates: parsed.duplicates,
+    already,
+    publicSuffixRejects,
+  };
 }
 
 function renderBulkPreview(info) {
@@ -520,14 +581,36 @@ $("bulkApply").addEventListener("click", async () => {
   const key = isAllow ? "allowList" : "customBlock";
   const mode = $("bulkMode").value;
   const current = settings?.[key] || [];
-  const incoming = [...bulkPending.valid, ...bulkPending.already];
-  const next = mode === "replace" ? Array.from(new Set(incoming)) : Array.from(new Set([...current, ...incoming]));
+  const existingByHost = new Map(current.map((d) => [cleanDomain(entryHostname(d)), d]));
+  const toEntry = (parsed) => ({
+    id: (crypto.randomUUID ? crypto.randomUUID() : `web-${Date.now()}-${Math.random().toString(36).slice(2)}`),
+    hostname: parsed.hostname,
+    enabled: parsed.enabled !== false,
+    includeSubdomains: parsed.includeSubdomains !== false,
+    createdAt: Date.now(),
+  });
+  const validEntries = bulkPending.valid.map(toEntry);
+  const incoming = mode === "replace"
+    ? [
+        ...validEntries,
+        ...bulkPending.already.map((parsed) => existingByHost.get(parsed.hostname) || toEntry(parsed)),
+      ]
+    : [...current, ...validEntries];
+  const seen = new Set();
+  const next = incoming.filter((entry) => {
+    const host = cleanDomain(entryHostname(entry));
+    if (!host || seen.has(host)) return false;
+    seen.add(host);
+    return true;
+  });
   // Conservative cap: 200 entries.
   if (next.length > 200) {
     toast("Import exceeds the 200-entry limit.");
     return;
   }
-  settings = await saveSettings({ [key]: next });
+  const patch = { [key]: next };
+  if (!(await authorizePatch(patch))) return;
+  settings = await saveSettings(patch);
   const res = await chrome.runtime.sendMessage({ type: "refreshRules" }).catch((e) => ({ error: String(e) }));
   render();
   showEngine?.();
@@ -541,7 +624,7 @@ $("bulkExport").addEventListener("click", () => {
   const isAllow = listTab === "allow";
   const key = isAllow ? "allowList" : "customBlock";
   const entries = settings?.[key] || [];
-  const blob = new Blob([entries.join("\n") + (entries.length ? "\n" : "")], { type: "text/plain" });
+  const blob = new Blob([serializeSiteList(entries)], { type: "text/plain" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
@@ -624,6 +707,12 @@ $("backupPreview").addEventListener("click", async () => {
 $("backupApply").addEventListener("click", async () => {
   if (!backupPending) return;
   const previous = await getSettings();
+  if (!(await authorizePatch(backupPending))) {
+    $("backupOut").textContent = "Restore refused by the commitment policy. Existing settings were kept.";
+    backupPending = null;
+    $("backupApply").disabled = true;
+    return;
+  }
   let applied = false;
   try {
     settings = await saveSettings(backupPending);

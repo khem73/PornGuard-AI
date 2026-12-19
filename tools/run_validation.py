@@ -73,9 +73,9 @@ def main():
               "tools/v026_cache_provider_change_test.mjs",
               "tools/v026_provider_lifecycle_test.mjs",
               "tools/v026_security_test.mjs",
-              "tools/v027_timeout_recovery_test.mjs",
-              "tools/v027_privacy_test.mjs",
-              "tools/v028_page_text_test.mjs"]:
+                            "tools/v027_timeout_recovery_test.mjs", "tools/v027_privacy_test.mjs",
+              "tools/v028_page_text_test.mjs",
+              "tools/v031_hardening_unit_test.mjs"]:
         if run(f"Bun {f}", [bun, f]) != 0:
             failures += 1
 
@@ -100,8 +100,8 @@ def main():
               "tools/browser_page_text_test.py", "tools/browser_fallback_test.py",
               "tools/browser_keyword_acceptance_test.py",
               "tools/browser_shorts_acceptance_test.py",
-              "tools/browser_ai_acceptance_test.py",
-              "tools/browser_website_acceptance_test.py"]:
+                            "tools/browser_ai_acceptance_test.py", "tools/browser_website_acceptance_test.py",
+              "tools/browser_hardening_acceptance_test.py"]:
         code = run(f"Browser {f}", [python, f])
         if code != 0:
             failures += 1

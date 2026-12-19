@@ -1,5 +1,8 @@
-import { getSettings, saveSettings, isLocked, protectionState } from "./settings.js";
+import { getSettings, saveSettings, isLocked, protectionState, CONFIRM_SENTENCE, lockMinutesLeft } from "./settings.js";
+import { authorizeMutation, confirmationMatches } from "./commitment.js";
 import { normalizeDomain } from "./domains.js";
+import { validateCustomKeywordText, MAX_KEYWORD_LENGTH, MAX_KEYWORD_ENTRIES, KEYWORD_SCOPES } from "./keywords.js";
+import { serializeSiteList, parseSiteListText } from "./site_export.js";
 import { SHORTS_PLATFORMS, normalizeShortsPlatforms } from "./shorts_settings.js";
 import {
   ACTIVITY_DEFINITIONS,
@@ -56,6 +59,87 @@ function makeId() {
   return (crypto.randomUUID ? crypto.randomUUID() : `web-${Date.now()}-${Math.random().toString(36).slice(2)}`);
 }
 
+// ---------- Shared commitment authorization, refusal notice and sentence modal ----------
+
+const accessNotice = document.getElementById("accessNotice");
+
+function showRefusal(message, statusId = "") {
+  const text = String(message || "This change was refused by the commitment policy.");
+  if (accessNotice) {
+    accessNotice.textContent = `Change refused: ${text}`;
+    accessNotice.classList.remove("hidden");
+  }
+  if (statusId) {
+    const status = document.getElementById(statusId);
+    if (status) status.textContent = text;
+  }
+  showToast(`Refused: ${text}`);
+}
+
+function clearRefusal(statusId = "") {
+  if (accessNotice) {
+    accessNotice.textContent = "";
+    accessNotice.classList.add("hidden");
+  }
+  if (statusId) {
+    const status = document.getElementById(statusId);
+    if (status && /locked|confirm|refused|not saved|cannot|must|characters|exists|limited/i.test(status.textContent || "")) {
+      status.textContent = "";
+    }
+  }
+}
+
+let sentenceResolve = null;
+
+function askSentence(reason = "") {
+  const modal = document.getElementById("sentenceModal");
+  const input = document.getElementById("sentenceInput");
+  const text = document.getElementById("sentenceText");
+  const reasonEl = document.getElementById("sentenceReason");
+  if (!modal || !input) return Promise.resolve(false);
+  if (reasonEl && reason) reasonEl.textContent = reason;
+  if (text) text.textContent = CONFIRM_SENTENCE;
+  input.value = "";
+  modal.hidden = false;
+  input.focus();
+  return new Promise((resolve) => {
+    sentenceResolve = resolve;
+  });
+}
+
+function closeSentenceModal(ok) {
+  const modal = document.getElementById("sentenceModal");
+  const input = document.getElementById("sentenceInput");
+  if (modal) modal.hidden = true;
+  if (sentenceResolve) {
+    const accepted = Boolean(ok) && confirmationMatches(input ? input.value : "");
+    sentenceResolve(accepted);
+    sentenceResolve = null;
+  }
+}
+
+const sentenceCancel = document.getElementById("sentenceCancel");
+if (sentenceCancel) sentenceCancel.addEventListener("click", () => closeSentenceModal(false));
+const sentenceOk = document.getElementById("sentenceOk");
+if (sentenceOk) sentenceOk.addEventListener("click", () => {
+  if (!confirmationMatches(document.getElementById("sentenceInput")?.value || "")) {
+    showToast("The sentence does not match.");
+    return;
+  }
+  closeSentenceModal(true);
+});
+const sentenceInput = document.getElementById("sentenceInput");
+if (sentenceInput) sentenceInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    if (!confirmationMatches(sentenceInput.value)) {
+      showToast("The sentence does not match.");
+      return;
+    }
+    closeSentenceModal(true);
+  }
+  if (event.key === "Escape") closeSentenceModal(false);
+});
+
 function entryHostname(e) {
   return (e && typeof e === "object") ? (e.hostname || "") : String(e || "");
 }
@@ -66,9 +150,32 @@ function entrySub(e) {
   return e && typeof e === "object" ? e.includeSubdomains !== false : true;
 }
 
-async function persistSettings(patch) {
-  await saveSettings(patch);
+async function persistSettings(patch, options = {}) {
+  const statusId = options.statusId || "settingsStatus";
+  let current = await getSettings();
+  let decision = authorizeMutation(current, patch);
+  if (!decision.allowed && decision.code === "long-sentence") {
+    const accepted = await askSentence(decision.message);
+    if (!accepted) {
+      showRefusal("The confirmation sentence was not accepted. No change was saved.", statusId);
+      return false;
+    }
+    current = await getSettings();
+    decision = authorizeMutation(current, patch, { confirmationText: CONFIRM_SENTENCE });
+  }
+  if (!decision.allowed) {
+    showRefusal(decision.message, statusId);
+    return false;
+  }
+  try {
+    await saveSettings(patch);
+  } catch (err) {
+    showRefusal(err && err.message ? err.message : "Settings could not be saved. No change was saved.", statusId);
+    return false;
+  }
   try { await chrome.runtime.sendMessage({ type: "refreshRules" }); } catch (e) {}
+  clearRefusal(statusId);
+  return true;
 }
 
 // ---------- Keywords (existing) ----------
@@ -79,6 +186,11 @@ async function loadKeywords() {
   const settings = await getSettings();
   keywords = Array.isArray(settings.customKeywords) ? settings.customKeywords : [];
   renderKeywords();
+}
+
+function setKeywordStatus(text) {
+  const status = document.getElementById("kwStatus");
+  if (status) status.textContent = text;
 }
 
 function renderKeywords() {
@@ -108,9 +220,8 @@ function renderKeywords() {
     toggle.type = "checkbox";
     toggle.checked = entry.enabled !== false;
     toggle.addEventListener("change", async () => {
-      keywords[index].enabled = toggle.checked;
-      await persistKeywords();
-      showToast("Saved");
+      const next = keywords.map((item, i) => (i === index ? { ...item, enabled: toggle.checked } : { ...item }));
+      if (await persistKeywords(next)) showToast("Saved");
     });
     enabledTd.appendChild(toggle);
     const actionsTd = document.createElement("td");
@@ -119,20 +230,27 @@ function renderKeywords() {
     editBtn.addEventListener("click", async () => {
       const newText = prompt("Edit keyword", entry.text);
       if (newText === null) return;
-      const trimmed = newText.trim();
-      if (!trimmed) { showToast("Empty keyword"); return; }
-      keywords[index].text = trimmed;
-      await persistKeywords();
-      renderKeywords();
-      showToast("Updated");
+      const checked = validateCustomKeywordText(newText, { existing: keywords, ignoreId: entry.id });
+      if (!checked.ok) {
+        setKeywordStatus(checked.error);
+        showToast(checked.error);
+        return;
+      }
+      // Editing an existing entry is allowed at the 200-entry cap.
+      const next = keywords.map((item, i) => (i === index ? { ...item, text: checked.text } : { ...item }));
+      if (await persistKeywords(next)) {
+        setKeywordStatus(`Updated keyword. ${keywords.length} of ${MAX_KEYWORD_ENTRIES} entries used.`);
+        showToast("Updated");
+      }
     });
     const delBtn = document.createElement("button");
     delBtn.textContent = "Delete";
     delBtn.addEventListener("click", async () => {
-      keywords.splice(index, 1);
-      await persistKeywords();
-      renderKeywords();
-      showToast("Deleted");
+      const next = keywords.filter((_, i) => i !== index);
+      if (await persistKeywords(next)) {
+        setKeywordStatus(`Deleted keyword. ${keywords.length} of ${MAX_KEYWORD_ENTRIES} entries used.`);
+        showToast("Deleted");
+      }
     });
     actionsTd.appendChild(editBtn);
     actionsTd.appendChild(delBtn);
@@ -145,29 +263,53 @@ function renderKeywords() {
   });
 }
 
-async function persistKeywords() {
-  await persistSettings({ customKeywords: keywords });
+async function persistKeywords(nextList) {
+  const ok = await persistSettings({ customKeywords: nextList }, { statusId: "kwStatus" });
+  if (!ok) {
+    await loadKeywords();
+    return false;
+  }
+  keywords = nextList;
+  renderKeywords();
+  return true;
 }
 
 const kwAdd = document.getElementById("kwAdd");
 if (kwAdd) kwAdd.addEventListener("click", async () => {
-  const text = document.getElementById("kwText").value.trim();
-  if (!text) { showToast("Enter a keyword"); return; }
+  const input = document.getElementById("kwText");
+  const raw = input.value;
+  const checked = validateCustomKeywordText(raw, { existing: keywords });
+  if (!checked.ok) {
+    setKeywordStatus(checked.error);
+    showToast(checked.error);
+    return;
+  }
+  if (keywords.length >= MAX_KEYWORD_ENTRIES) {
+    const message = `Keyword list is limited to ${MAX_KEYWORD_ENTRIES} entries. Delete an entry before adding another.`;
+    setKeywordStatus(message);
+    showToast(message);
+    return;
+  }
   const mode = document.getElementById("kwMode").value;
-  const scopes = Array.from(document.querySelectorAll(".kwScope:checked")).map((c) => c.value);
-  if (!scopes.length) { showToast("Select at least one scope"); return; }
+  const scopes = Array.from(document.querySelectorAll(".kwScope:checked")).map((c) => c.value).filter((s) => KEYWORD_SCOPES.includes(s));
+  if (!scopes.length) {
+    setKeywordStatus("Select at least one scope.");
+    showToast("Select at least one scope");
+    return;
+  }
   const entry = {
     id: makeId(),
-    text,
+    text: checked.text,
     enabled: true,
     scopes,
-    matchMode: mode,
+    matchMode: mode === "any_word" ? "any_word" : "exact_phrase",
   };
-  keywords.push(entry);
-  document.getElementById("kwText").value = "";
-  await persistKeywords();
-  renderKeywords();
-  showToast("Added");
+  const next = [...keywords, entry];
+  if (await persistKeywords(next)) {
+    input.value = "";
+    setKeywordStatus(`Added keyword. ${keywords.length} of ${MAX_KEYWORD_ENTRIES} entries used. Maximum length ${MAX_KEYWORD_LENGTH} characters.`);
+    showToast("Added");
+  }
 });
 
 // ---------- Websites ----------
@@ -269,9 +411,9 @@ function renderWebsites() {
     toggle.addEventListener("change", async () => {
       const idx = blockedSites.findIndex((e) => e.id === entry.id);
       if (idx >= 0) blockedSites[idx].enabled = toggle.checked;
-      await persistWebsites();
+      const ok = await persistWebsites();
       renderWebsites();
-      showToast("Saved");
+      if (ok) showToast("Saved");
     });
     statusTd.appendChild(toggle);
     const actionsTd = document.createElement("td");
@@ -289,27 +431,27 @@ function renderWebsites() {
       }
       const idx = blockedSites.findIndex((e) => e.id === entry.id);
       if (idx >= 0) blockedSites[idx].hostname = host;
-      await persistWebsites();
+      const ok = await persistWebsites();
       renderWebsites();
-      showToast("Updated");
+      if (ok) showToast("Updated");
     });
     const subBtn = document.createElement("button");
     subBtn.textContent = entry.includeSubdomains ? "Exact" : "Subdomains";
     subBtn.addEventListener("click", async () => {
       const idx = blockedSites.findIndex((e) => e.id === entry.id);
       if (idx >= 0) blockedSites[idx].includeSubdomains = !blockedSites[idx].includeSubdomains;
-      await persistWebsites();
+      const ok = await persistWebsites();
       renderWebsites();
-      showToast("Updated");
+      if (ok) showToast("Updated");
     });
     const delBtn = document.createElement("button");
     delBtn.textContent = "Delete";
     delBtn.addEventListener("click", async () => {
       if (!confirm("Delete this blocked website?")) return;
       blockedSites = blockedSites.filter((e) => e.id !== entry.id);
-      await persistWebsites();
+      const ok = await persistWebsites();
       renderWebsites();
-      showToast("Deleted");
+      if (ok) showToast("Deleted");
     });
     actionsTd.appendChild(editBtn);
     actionsTd.appendChild(subBtn);
@@ -360,9 +502,9 @@ function renderTrusted() {
         }
         trustedSites[idx].enabled = toggle.checked;
       }
-      await persistTrusted();
+      const ok = await persistTrusted();
       renderTrusted();
-      showToast("Saved");
+      if (ok) showToast("Saved");
     });
     statusTd.appendChild(toggle);
     const actionsTd = document.createElement("td");
@@ -380,27 +522,27 @@ function renderTrusted() {
         if (!ok) return;
       }
       if (idx >= 0) trustedSites[idx].hostname = host;
-      await persistTrusted();
+      const ok = await persistTrusted();
       renderTrusted();
-      showToast("Updated");
+      if (ok) showToast("Updated");
     });
     const subBtn = document.createElement("button");
     subBtn.textContent = entry.includeSubdomains ? "Exact" : "Subdomains";
     subBtn.addEventListener("click", async () => {
       const idx = trustedSites.findIndex((e) => e.id === entry.id);
       if (idx >= 0) trustedSites[idx].includeSubdomains = !trustedSites[idx].includeSubdomains;
-      await persistTrusted();
+      const ok = await persistTrusted();
       renderTrusted();
-      showToast("Updated");
+      if (ok) showToast("Updated");
     });
     const delBtn = document.createElement("button");
     delBtn.textContent = "Delete";
     delBtn.addEventListener("click", async () => {
       if (!confirm("Delete this trusted exception?")) return;
       trustedSites = trustedSites.filter((e) => e.id !== entry.id);
-      await persistTrusted();
+      const ok = await persistTrusted();
       renderTrusted();
-      showToast("Deleted");
+      if (ok) showToast("Deleted");
     });
     actionsTd.appendChild(editBtn);
     actionsTd.appendChild(subBtn);
@@ -415,11 +557,15 @@ function renderTrusted() {
 }
 
 async function persistWebsites() {
-  await persistSettings({ customBlock: blockedSites });
+  const ok = await persistSettings({ customBlock: blockedSites }, { statusId: "wbStatus" });
+  if (!ok) await loadWebsites();
+  return ok;
 }
 
 async function persistTrusted() {
-  await persistSettings({ allowList: trustedSites });
+  const ok = await persistSettings({ allowList: trustedSites }, { statusId: "weStatus" });
+  if (!ok) await loadWebsites();
+  return ok;
 }
 
 const wbAdd = document.getElementById("wbAdd");
@@ -440,9 +586,9 @@ if (wbAdd) wbAdd.addEventListener("click", async () => {
     createdAt: Date.now(),
   });
   document.getElementById("wbHost").value = "";
-  await persistWebsites();
+  const ok = await persistWebsites();
   renderWebsites();
-  showToast("Added");
+  if (ok) showToast("Added");
 });
 
 const weAdd = document.getElementById("weAdd");
@@ -466,9 +612,9 @@ if (weAdd) weAdd.addEventListener("click", async () => {
     createdAt: Date.now(),
   });
   document.getElementById("weHost").value = "";
-  await persistTrusted();
+  const savedOk = await persistTrusted();
   renderTrusted();
-  showToast("Added");
+  if (savedOk) showToast("Added");
 });
 
 // search/filter listeners
@@ -493,8 +639,8 @@ if (wbImportFile) wbImportFile.addEventListener("change", async () => {
 
 const wbExportBtn = document.getElementById("wbExportBtn");
 if (wbExportBtn) wbExportBtn.addEventListener("click", () => {
-  const entries = blockedSites.map((e) => e.hostname);
-  const blob = new Blob([entries.join("\n") + (entries.length ? "\n" : "")], { type: "text/plain" });
+  // Preserve exact-host vs subdomain scope and legacy plain-host compatibility.
+  const blob = new Blob([serializeSiteList(blockedSites)], { type: "text/plain" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
@@ -505,24 +651,26 @@ if (wbExportBtn) wbExportBtn.addEventListener("click", () => {
 
 const wbBulkPreview = document.getElementById("wbBulkPreview");
 if (wbBulkPreview) wbBulkPreview.addEventListener("click", () => {
-  const lines = document.getElementById("wbBulk").value.split(/\r?\n/);
-  let valid = 0, invalid = 0, dup = 0;
+  const parsed = parseSiteListText(document.getElementById("wbBulk").value);
+  let valid = 0, invalid = parsed.invalid.length, dup = parsed.duplicates.length;
   const seen = new Set(blockedSites.map((e) => e.hostname));
-  const newHosts = [];
-  for (const raw of lines) {
-    const line = raw.trim();
-    if (!line || line.startsWith("#")) continue;
-    const host = normalizeDomain(line);
-    if (!host) { invalid++; continue; }
-    if (seen.has(host)) { dup++; continue; }
-    seen.add(host);
-    newHosts.push(host);
+  const newEntries = [];
+  for (const entry of parsed.entries) {
+    if (seen.has(entry.hostname)) { dup++; continue; }
+    seen.add(entry.hostname);
+    newEntries.push({
+      id: makeId(),
+      hostname: entry.hostname,
+      enabled: entry.enabled,
+      includeSubdomains: entry.includeSubdomains,
+      createdAt: Date.now(),
+    });
     valid++;
   }
-  bulkPending = newHosts;
+  bulkPending = newEntries;
   document.getElementById("wbBulkOut").textContent =
     `Valid new: ${valid}\nDuplicates: ${dup}\nInvalid: ${invalid}`;
-  document.getElementById("wbBulkApply").disabled = newHosts.length === 0;
+  document.getElementById("wbBulkApply").disabled = newEntries.length === 0;
 });
 
 const wbBulkApply = document.getElementById("wbBulkApply");
@@ -532,14 +680,12 @@ if (wbBulkApply) wbBulkApply.addEventListener("click", async () => {
     showToast("Import exceeds 200-entry limit");
     return;
   }
-  for (const host of bulkPending) {
-    blockedSites.push({ id: makeId(), hostname: host, enabled: true, includeSubdomains: true, createdAt: Date.now() });
-  }
+  blockedSites.push(...bulkPending);
   bulkPending = null;
   document.getElementById("wbBulkApply").disabled = true;
-  await persistWebsites();
+  const ok = await persistWebsites();
   renderWebsites();
-  showToast("Imported");
+  if (ok) showToast("Imported");
 });
 
 // ---------- Shorts & Reels ----------
@@ -576,9 +722,13 @@ function renderShorts() {
       const current = await getSettings();
       const next = normalizeShortsPlatforms(current.shortsPlatforms);
       next[platform.id] = cb.checked;
-      shortsSettings = await saveSettings({ shortsPlatforms: next });
-      renderShorts();
-      showToast("Saved");
+      const ok = await persistSettings({ shortsPlatforms: next }, { statusId: "shortsStatus" });
+      if (!ok) await loadShorts();
+      else {
+        shortsSettings = await getSettings();
+        renderShorts();
+        showToast("Saved");
+      }
     });
     prefTd.appendChild(cb);
     const verify = document.createElement("td");
@@ -601,7 +751,12 @@ const shortsMaster = document.getElementById("shortsMaster");
 if (shortsMaster) shortsMaster.addEventListener("change", async () => {
   const current = await getSettings();
   // Turning the master off keeps shortsPlatforms unchanged.
-  shortsSettings = await saveSettings({ shorts: shortsMaster.checked });
+  const ok = await persistSettings({ shorts: shortsMaster.checked }, { statusId: "shortsStatus" });
+  if (!ok) {
+    await loadShorts();
+    return;
+  }
+  shortsSettings = await getSettings();
   if (!shortsSettings.shortsPlatforms) shortsSettings.shortsPlatforms = normalizeShortsPlatforms(current.shortsPlatforms);
   renderShorts();
   showToast("Saved");
@@ -964,13 +1119,17 @@ function renderSettings() {
   const notice = document.getElementById("settingsNotice");
   if (notice) {
     notice.textContent = locked
-      ? "Settings are locked by the Long Sentence commitment. Legacy settings controls require the confirmation sentence to change locked options."
-      : "Changes are saved immediately and apply to the live engine.";
+      ? `Settings are locked for ${lockMinutesLeft(s)} more minute(s). Protected changes are refused until the timer ends.`
+      : (s.longSentence
+        ? "Long Sentence is on. Changes that weaken protection ask for the confirmation sentence; new protection changes save immediately."
+        : "Changes are saved immediately and apply to the live engine.");
   }
   const set = (id, value) => {
     const el = document.getElementById(id);
     if (!el) return;
     el.checked = Boolean(value);
+    // Keep controls usable while unlocked so a weakening change can ask for
+    // the Long Sentence confirmation. Timer-lock state is rechecked on save.
     el.disabled = locked;
   };
   set("setEnabled", s.enabled !== false);
@@ -1006,21 +1165,10 @@ function saveGeneral(patch) {
 }
 
 async function doSaveGeneral(patch) {
-  const current = await getSettings();
-  if (isLocked(current)) {
-    generalSettings = current;
-    renderSettings();
-    const status = document.getElementById("settingsStatus");
-    if (status) status.textContent = "Settings are locked. No change was saved.";
-    return;
-  }
-  generalSettings = await saveSettings(patch);
-  try {
-    await chrome.runtime.sendMessage({ type: "refreshRules" });
-  } catch (err) {
-    // rule refresh happens on the next worker alarm if this fails
-  }
+  const ok = await persistSettings(patch, { statusId: "settingsStatus" });
+  generalSettings = await getSettings();
   renderSettings();
+  if (!ok) return;
   const status = document.getElementById("settingsStatus");
   if (status) status.textContent = "Saved.";
   showToast("Saved");
