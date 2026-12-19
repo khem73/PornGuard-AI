@@ -296,7 +296,12 @@ def model_redistribution_approval_errors() -> list[str]:
         if approval.get(key) != value:
             errors.append(f"model approval field {key!r} must equal {value!r}")
 
-    for key in ("license_spdx", "rights_holder", "grantor", "evidence_reference", "reviewer", "review_date"):
+    for key in (
+        "license_spdx", "rights_holder", "grantor", "evidence_reference",
+        "reviewer", "review_date", "license_text_path",
+        "permission_evidence_path", "permission_evidence_sha256",
+        "legal_review_evidence_path", "legal_review_evidence_sha256",
+    ):
         if not isinstance(approval.get(key), str) or not approval[key].strip():
             errors.append(f"model approval field {key!r} is required")
     if str(approval.get("license_spdx", "")).upper() in {"UNRESOLVED", "UNKNOWN", "NOASSERTION"}:
@@ -304,13 +309,30 @@ def model_redistribution_approval_errors() -> list[str]:
     scope = approval.get("permission_scope")
     if not isinstance(scope, list) or "public_redistribution" not in scope:
         errors.append("model approval permission_scope must include public_redistribution")
-    licence_text = approval.get("license_text_path")
-    if not isinstance(licence_text, str) or not licence_text.strip():
-        errors.append("model approval license_text_path is required")
-    else:
-        candidate = os.path.abspath(os.path.join(BASE, licence_text))
-        if not candidate.startswith(os.path.abspath(BASE) + os.sep) or not os.path.isfile(candidate):
-            errors.append("the approved upstream licence text must exist inside the repository")
+
+    def checked_evidence(path_key: str, hash_key: str, description: str) -> None:
+        rel_path = approval.get(path_key)
+        expected_hash = approval.get(hash_key)
+        if not isinstance(rel_path, str) or not rel_path.strip():
+            errors.append(f"{description} evidence path is required")
+            return
+        candidate = os.path.abspath(os.path.join(BASE, rel_path))
+        base_abs = os.path.abspath(BASE)
+        try:
+            inside = os.path.commonpath([base_abs, candidate]) == base_abs and candidate != base_abs
+        except ValueError:
+            inside = False
+        if not inside or not os.path.isfile(candidate):
+            errors.append(f"{description} evidence file must exist inside the repository")
+            return
+        if not isinstance(expected_hash, str) or not expected_hash.strip():
+            errors.append(f"{description} evidence SHA-256 is required")
+        elif sha256_file(candidate) != expected_hash.lower():
+            errors.append(f"{description} evidence SHA-256 does not match the file")
+
+    checked_evidence("license_text_path", "license_text_sha256", "Upstream licence text")
+    checked_evidence("permission_evidence_path", "permission_evidence_sha256", "Written redistribution permission")
+    checked_evidence("legal_review_evidence_path", "legal_review_evidence_sha256", "Qualified legal review")
     return errors
 
 
