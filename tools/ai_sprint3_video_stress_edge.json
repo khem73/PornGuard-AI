@@ -1,0 +1,14 @@
+{
+  "browser": "edge",
+  "generated_at": "2026-12-20T00:24:44",
+  "videos_on_page": 3,
+  "video_frames_scanned": 11,
+  "video_frames_flagged": 0,
+  "failed_inference": 1,
+  "unavailable_captures": 0,
+  "timeouts": 0,
+  "queue_failures": 0,
+  "latency_count": 11,
+  "others_continued_on_pause": true,
+  "others_continued_on_remove": true
+}
