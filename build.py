@@ -706,6 +706,28 @@ def cmd_dev(args: argparse.Namespace) -> int:
     with open(os.path.join(ext_out, "THIRD_PARTY_NOTICES.md"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(DEV_NOTICES)
 
+    # psl_data.js is retained in model-free builds, so its MPL-2.0 licence
+    # must be copied out of the excluded vendor/ tree into the package.
+    psl_source = os.path.join(EXT, "vendor", "public_suffix_list", "LICENSE")
+    if not os.path.isfile(psl_source):
+        print("FAIL model-free copy: Public Suffix List licence source is missing.")
+        return 1
+    third_party_dir = os.path.join(ext_out, "third_party_licenses")
+    os.makedirs(third_party_dir, exist_ok=True)
+    shutil.copyfile(psl_source, os.path.join(third_party_dir, "public_suffix_list-LICENSE.txt"))
+
+    # Avoid carrying notices for runtime libraries that this profile excludes.
+    for filename in (
+        "onnxruntime-LICENSE.txt",
+        "onnxruntime-ThirdPartyNotices.txt",
+        "emscripten-LICENSE.txt",
+        "musl-COPYRIGHT.txt",
+        "onnx-LICENSE.txt",
+    ):
+        unused_notice = os.path.join(third_party_dir, filename)
+        if os.path.isfile(unused_notice):
+            os.remove(unused_notice)
+
     forbidden = [name for name in ("models", "vendor", "engine.js", "model_nudenet.js") if os.path.exists(os.path.join(ext_out, name))]
     if forbidden:
         print(f"FAIL model-free copy contains model files: {', '.join(forbidden)}")
