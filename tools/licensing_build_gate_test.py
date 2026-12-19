@@ -128,6 +128,24 @@ def main() -> int:
             build.model_redistribution_approval_errors() == [],
         )
 
+        approval["license_spdx"] = "Apache-2.0"
+        with open(build.MODEL_APPROVAL_PATH, "w", encoding="utf-8") as fh:
+            json.dump(approval, fh)
+        check(
+            "approval with SPDX mismatch is rejected",
+            any("SPDX licence" in item for item in build.model_redistribution_approval_errors()),
+        )
+
+        approval["license_spdx"] = "MIT"
+        approval["training_data_rights_cleared"] = False
+        with open(build.MODEL_APPROVAL_PATH, "w", encoding="utf-8") as fh:
+            json.dump(approval, fh)
+        check(
+            "approval with unresolved training-data rights is rejected",
+            any("training-data rights" in item for item in build.model_redistribution_approval_errors()),
+        )
+
+        approval["training_data_rights_cleared"] = True
         approval["artifact_sha256"] = "0" * 64
         with open(build.MODEL_APPROVAL_PATH, "w", encoding="utf-8") as fh:
             json.dump(approval, fh)
