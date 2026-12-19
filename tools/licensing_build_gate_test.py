@@ -15,6 +15,7 @@ import json
 import os
 import shutil
 import tempfile
+import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUILD_PATH = os.path.join(ROOT, "build.py")
@@ -149,6 +150,33 @@ def main() -> int:
             fh.write("// fake runtime marker")
         found = build.find_forbidden_model_assets(os.path.join(temp, "staging"))
         check("nested model-specific runtime files are detected", any("engine.js" in x for x in found))
+
+        # Exercise the real model-free candidate builder against the checked-out
+        # extension tree. This proves packaging excludes the model/runtime while
+        # retaining the data notices needed by the candidate.
+        candidate_dir = os.path.join(temp, "candidate")
+        candidate_zip = os.path.join(temp, "candidate.zip")
+        result = build.cmd_model_free_candidate(
+            type("Args", (), {"out": candidate_dir, "zip_out": candidate_zip})()
+        )
+        check("model-free candidate builder completes", result == 0 and os.path.isfile(candidate_zip))
+        if os.path.isfile(candidate_zip):
+            with zipfile.ZipFile(candidate_zip) as archive:
+                names = set(archive.namelist())
+            check("candidate ZIP has no ONNX weights", not any(n.lower().endswith(".onnx") for n in names))
+            check("candidate ZIP has no WASM or vendor runtime", not any(
+                n.lower().endswith((".wasm", ".mjs")) or "/vendor/" in ("/" + n.lower())
+                for n in names
+            ))
+            check("candidate ZIP retains project and third-party notices", all(
+                name in names for name in (
+                    "LICENSE",
+                    "THIRD_PARTY_NOTICES.md",
+                    "third_party_licenses/StevenBlack-hosts-license.txt",
+                    "third_party_licenses/oisd-LICENSE.txt",
+                    "third_party_licenses/public_suffix_list-LICENSE.txt",
+                )
+            ))
     finally:
         build.LICENSING_POLICY_PATH = original_policy
         build.MODEL_APPROVAL_PATH = original_approval
