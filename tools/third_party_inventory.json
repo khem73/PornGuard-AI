@@ -1,0 +1,21 @@
+{
+  "project": "PornGuard AI",
+  "version": "V031",
+  "branch": "feature/v031-acceptance-hardening",
+  "commit": "afc621c6122d9d89a9f8eead7230f062ade69a62",
+  "generated": "2026-12-19",
+  "components": [
+    {"name": "PornGuard AI source code", "version": "V031", "license": "AGPL-3.0", "spdx": "AGPL-3.0", "source": "repository", "commit": "afc621c6122d9d89a9f8eead7230f062ade69a62", "modified": false, "distributed": true, "path": "whole package", "notice": "LICENSE"},
+    {"name": "NudeNet 320n model", "version": "v3.4-weights (320n.onnx)", "license": "UNRESOLVED", "spdx": "UNRESOLVED", "source": "https://github.com/notAI-tech/NudeNet", "commit": "release v3.4-weights", "modified": false, "distributed": true, "path": "models/nudenet-320n.onnx", "sha256": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f", "size_bytes": 12150158, "notice": "none - blocked pending clarification", "status": "BLOCKED for public redistribution"},
+    {"name": "ONNX Runtime Web", "version": "1.31.1", "license": "MIT", "spdx": "MIT", "source": "https://github.com/microsoft/onnxruntime", "commit": "onnxruntime-web@1.31.1", "modified": false, "distributed": true, "path": "vendor/ort/*", "notice": "third_party_licenses/onnxruntime-LICENSE.txt"},
+    {"name": "Emscripten (bundled in ORT WASM)", "version": "bundled", "license": "MIT/NCSA-style", "spdx": "MIT", "source": "https://github.com/emscripten-core/emscripten", "modified": false, "distributed": true, "path": "vendor/ort/*.wasm", "notice": "third_party_licenses/emscripten-LICENSE.txt"},
+    {"name": "musl libc (bundled in ORT WASM)", "version": "bundled", "license": "MIT", "spdx": "MIT", "source": "https://musl.libc.org", "modified": false, "distributed": true, "path": "vendor/ort/*.wasm", "notice": "third_party_licenses/musl-COPYRIGHT.txt"},
+    {"name": "ONNX (format only)", "version": "n/a", "license": "Apache-2.0", "spdx": "Apache-2.0", "source": "https://github.com/onnx/onnx", "modified": false, "distributed": false, "path": "not shipped (format only)", "notice": "third_party_licenses/onnx-LICENSE.txt"},
+    {"name": "Public Suffix List", "version": "commit d55ac0cfb7319178f9a0fa26a12a5d259a553226", "license": "MPL-2.0", "spdx": "MPL-2.0", "source": "https://github.com/publicsuffix/list", "commit": "d55ac0cfb7319178f9a0fa26a12a5d259a553226", "modified": true, "distributed": true, "path": "psl_data.js", "snapshot_sha256": "8fbacf569307c10b03a6e0a751722f853e88522af788ae9052b26e02ef7af0c2", "notice": "vendor/public_suffix_list/LICENSE"},
+    {"name": "StevenBlack/hosts porn-only", "version": "merged", "license": "MIT (+ upstream licences)", "spdx": "MIT", "source": "https://github.com/StevenBlack/hosts", "modified": true, "distributed": true, "path": "rules/adult.json", "notice": "third_party_licenses/StevenBlack-hosts-license.txt"},
+    {"name": "oisd nsfw", "version": "merged", "license": "GPL-3.0", "spdx": "GPL-3.0", "source": "https://nsfw.oisd.nl/domainswild", "modified": true, "distributed": true, "path": "rules/adult.json", "notice": "third_party_licenses/oisd-LICENSE.txt"},
+    {"name": "Curated block list", "version": "project", "license": "AGPL-3.0", "spdx": "AGPL-3.0", "source": "project", "modified": false, "distributed": true, "path": "blocklist.txt", "notice": "LICENSE"},
+    {"name": "Icons", "version": "project", "license": "AGPL-3.0", "spdx": "AGPL-3.0", "source": "project (assets/logo.png)", "modified": false, "distributed": true, "path": "icons/*", "notice": "LICENSE"},
+    {"name": "Fonts", "version": "system", "license": "not shipped", "spdx": "N/A", "source": "browser/system fonts", "modified": false, "distributed": false, "path": "none", "notice": "n/a"}
+  ]
+}
