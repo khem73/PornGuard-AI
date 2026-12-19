@@ -1,0 +1,535 @@
+{
+  "generatedAt": "2026-12-19T10:58:33",
+  "edge": "",
+  "browser": "Microsoft Edge (real browser)",
+  "checks": [
+    {
+      "name": "dashboard has all seven sections in order",
+      "passed": true,
+      "detail": "['overview', 'websites', 'keywords', 'shorts', 'ai', 'activity', 'settings']"
+    },
+    {
+      "name": "each sidebar button shows only its section",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "placeholder text removed: Some sections are still being migrated",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "placeholder text removed: No changes in this phase",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "placeholder text removed: Diagnostics are available on the legacy settings page",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "placeholder text removed: General settings are on the legacy settings page",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "accuracy is explicitly NOT MEASURED",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "overview shows model-free build and Unavailable runtime",
+      "passed": true,
+      "detail": "Model-free build \u00b7 Runtime: Unavailable"
+    },
+    {
+      "name": "overview protection state matches model-free limitation",
+      "passed": true,
+      "detail": "AI image detection is unavailable in this build. Site and keyword filtering still work, but pictures and videos are not checked."
+    },
+    {
+      "name": "overview shows keyword count",
+      "passed": true,
+      "detail": "Custom keywords: 0."
+    },
+    {
+      "name": "AI section separates build type: model-free",
+      "passed": true,
+      "detail": "Build type: model-free"
+    },
+    {
+      "name": "AI section runtime state: Unavailable",
+      "passed": true,
+      "detail": "Runtime state: Unavailable"
+    },
+    {
+      "name": "AI section explains model-not-bundled",
+      "passed": true,
+      "detail": "This model-free build does not include the AI model. Website and keyword filtering still work; pictures and videos are not checked."
+    },
+    {
+      "name": "capability rows list six capabilities",
+      "passed": true,
+      "detail": "['Website filtering Available Connected to the live engine.', 'URL keyword blocking Available Connected to the live engine.', 'Page-title and visible-text matching Available Connected to the live engine.', 'Image scanning Unavailable This model-free build does not include the AI model. Website and k"
+    },
+    {
+      "name": "model-free website filtering available",
+      "passed": true,
+      "detail": "Website filtering Available Connected to the live engine."
+    },
+    {
+      "name": "model-free URL keyword blocking available",
+      "passed": true,
+      "detail": "URL keyword blocking Available Connected to the live engine."
+    },
+    {
+      "name": "model-free page title/text matching available",
+      "passed": true,
+      "detail": "Page-title and visible-text matching Available Connected to the live engine."
+    },
+    {
+      "name": "model-free Image scanning unavailable",
+      "passed": true,
+      "detail": "Image scanning Unavailable This model-free build does not include the AI model. Website and keyword filtering still work; pictures and videos are not checked."
+    },
+    {
+      "name": "model-free Video poster scanning unavailable",
+      "passed": true,
+      "detail": "Video poster scanning Unavailable This model-free build does not include the AI model. Website and keyword filtering still work; pictures and videos are not checked."
+    },
+    {
+      "name": "model-free Video frame sampling unavailable",
+      "passed": true,
+      "detail": "Video frame sampling Unavailable This model-free build does not include the AI model. Website and keyword filtering still work; pictures and videos are not checked."
+    },
+    {
+      "name": "model-free provider is None",
+      "passed": true,
+      "detail": "Model initialization outcome Not available (model-free build) | Model initialization time No data | ONNX execution provider None (model-free build) | Completed inferences No data | Average inference latency No data yet | Maximum inference latency No data yet | Failed inferences (runtime) No data | T"
+    },
+    {
+      "name": "runtime table has no invented latency",
+      "passed": true,
+      "detail": "Model initialization outcome Not available (model-free build) | Model initialization time No data | ONNX execution provider None (model-free build) | Completed inferences No data | Average inference latency No data yet | Maximum inference latency No data yet | Failed inferences (runtime) No data | T"
+    },
+    {
+      "name": "accuracy marked NOT MEASURED",
+      "passed": true,
+      "detail": "Accuracy: NOT MEASURED. No suitably licensed and documented labelled evaluation is used, so no precision, recall or accuracy percentage is invented."
+    },
+    {
+      "name": "warm-up in model-free build stays Unavailable",
+      "passed": true,
+      "detail": "Runtime state: Unavailable / This model-free build does not bundle the AI model. Website and keyword filtering remain available."
+    },
+    {
+      "name": "settings section loads saved values",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "adult site is blocked while protection is on",
+      "passed": true,
+      "detail": "chrome-extension://dgejdfacmgefkkiliedhhpdbmldeahge/blocked.html?u=http://hqporner.com:56015/"
+    },
+    {
+      "name": "protection master switch saves enabled=false",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "protection off clears network rules in engine",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "protection master switch off stops website blocking in engine",
+      "passed": true,
+      "detail": "http://hqporner.com:56015/"
+    },
+    {
+      "name": "protection master switch saves enabled=true",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "protection on restores network rules in engine",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "protection master switch on restores website blocking",
+      "passed": true,
+      "detail": "chrome-extension://dgejdfacmgefkkiliedhhpdbmldeahge/blocked.html?u=http://hqporner.com:56015/"
+    },
+    {
+      "name": "blockAdult switch saves false",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "blockAdult off stops adult-site rule in engine",
+      "passed": true,
+      "detail": "http://hqporner.com:56015/"
+    },
+    {
+      "name": "blockAdult on restores adult-site blocking",
+      "passed": true,
+      "detail": "chrome-extension://dgejdfacmgefkkiliedhhpdbmldeahge/blocked.html?u=http://hqporner.com:56015/"
+    },
+    {
+      "name": "switch setSafeSearch saves safeSearch=false",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "switch setSafeSearch saves safeSearch=true again",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "switch setQuotes saves quotes=false",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "switch setQuotes saves quotes=true again",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "switch setReveal saves revealSuggestive=false",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "switch setReveal saves revealSuggestive=true again",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sensitivity and block style selects save",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "model-free page reports media as not scanned",
+      "passed": true,
+      "detail": "{'failedInference': 0, 'imagesFlagged': 0, 'imagesScanned': 0, 'latencyCount': 0, 'latencyLastMs': 0, 'latencyMaxMs': 0, 'latencyTotalMs': 0, 'notScanned': 2, 'queueFailures': 0, 'since': 1797658124457, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'updated"
+    },
+    {
+      "name": "not scanned is never counted as clean image",
+      "passed": true,
+      "detail": "{'failedInference': 0, 'imagesFlagged': 0, 'imagesScanned': 0, 'latencyCount': 0, 'latencyLastMs': 0, 'latencyMaxMs': 0, 'latencyTotalMs': 0, 'notScanned': 2, 'queueFailures': 0, 'since': 1797658124457, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'updated"
+    },
+    {
+      "name": "not scanned is not counted as failed inference",
+      "passed": true,
+      "detail": "{'failedInference': 0, 'imagesFlagged': 0, 'imagesScanned': 0, 'latencyCount': 0, 'latencyLastMs': 0, 'latencyMaxMs': 0, 'latencyTotalMs': 0, 'notScanned': 2, 'queueFailures': 0, 'since': 1797658124457, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'updated"
+    },
+    {
+      "name": "activity table shows Items not scanned at least 2",
+      "passed": true,
+      "detail": "Items not scanned 2 Media elements seen on a page that were not sent to the model because AI image detection was unavailable or turned off. Counted once per element per page load."
+    },
+    {
+      "name": "activity table shows zero scanned images in model-free",
+      "passed": true,
+      "detail": "Successfully scanned images 0 Image classification requests that returned a valid local verdict. One count per request; a shared URL is requested once per page load. Poster images count as images."
+    },
+    {
+      "name": "activity table includes labels and definitions",
+      "passed": true,
+      "detail": "10"
+    },
+    {
+      "name": "activity unit says scan attempts, not unique media",
+      "passed": true,
+      "detail": "All totals are scan attempts, not unique media items. Failed scans and unavailable captures are never counted as clean results. Unit: scan attempts."
+    },
+    {
+      "name": "average latency has no data yet",
+      "passed": true,
+      "detail": "Average inference latency No data Mean latency in milliseconds for attempts that returned a valid verdict. No latency is recorded for failed or skipped attempts."
+    },
+    {
+      "name": "diagnostic preview generated",
+      "passed": true,
+      "detail": "{\n  \"generatedAt\": \"2026-12-19T05:28:44.977Z\",\n  \"extensionVersion\": \"0.14.1\",\n "
+    },
+    {
+      "name": "diagnostic buildType is model-free",
+      "passed": true,
+      "detail": "model-free"
+    },
+    {
+      "name": "diagnostic runtimeState is unavailable",
+      "passed": true,
+      "detail": "unavailable"
+    },
+    {
+      "name": "diagnostic capabilities encode model-free limits",
+      "passed": true,
+      "detail": "{'websiteFiltering': True, 'urlKeywordBlocking': True, 'pageTextMatching': True, 'imageScanning': False, 'videoPosterScanning': False, 'videoFrameSampling': False}"
+    },
+    {
+      "name": "diagnostic activity counts not scanned",
+      "passed": true,
+      "detail": "{'unit': 'scan-attempts', 'since': 1797658124457, 'updatedAt': 1797658124457, 'imagesScanned': 0, 'imagesFlagged': 0, 'videoFramesScanned': 0, 'videoFramesFlagged': 0, 'failedInference': 0, 'unavailableCaptures': 0, 'notScanned': 2, 'unavailableBuild': 0, 'queueFailures': 0, 'timeouts': 0, 'averageL"
+    },
+    {
+      "name": "diagnostic accuracy NOT MEASURED",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "diagnostic contains no sentinel: PRIVATE_SITE_SENTINEL.test",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "diagnostic contains no sentinel: PRIVATE_KEYWORD_SENTINEL",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "diagnostic contains no sentinel: PRIVATE_MESSAGE_SENTINEL",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "diagnostic contains no sentinel: https://PRIVATE_REDIRECT_SENTINEL.test/x",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "stored activity has no private strings",
+      "passed": true,
+      "detail": "{'failedInference': 0, 'imagesFlagged': 0, 'imagesScanned': 0, 'latencyCount': 0, 'latencyLastMs': 0"
+    },
+    {
+      "name": "stored activity contains counters and timestamps only",
+      "passed": true,
+      "detail": "['failedInference', 'imagesFlagged', 'imagesScanned', 'latencyCount', 'latencyLastMs', 'latencyMaxMs', 'latencyTotalMs', 'notScanned', 'queueFailures', 'since', 'timeouts', 'unavailableBuild', 'unavailableCaptures', 'unit', 'updatedAt', 'version', 'videoFramesFlagged', 'videoFramesScanned']"
+    },
+    {
+      "name": "activity counters survive browser restart",
+      "passed": true,
+      "detail": "{'failedInference': 0, 'imagesFlagged': 0, 'imagesScanned': 0, 'latencyCount': 0, 'latencyLastMs': 0, 'latencyMaxMs': 0, 'latencyTotalMs': 0, 'notScanned': 2, 'queueFailures': 0, 'since': 1797658124457, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'updated"
+    },
+    {
+      "name": "dashboard after restart still shows not scanned",
+      "passed": true,
+      "detail": "['Successfully scanned images 0 Image classification requests that returned a valid local verdict. One count per request; a shared URL is requested once per page load. Poster images count as images.', 'Flagged images 0 Successful image scans whose verdict was explicit or suggestive.']"
+    },
+    {
+      "name": "activity reset clears counters",
+      "passed": true,
+      "detail": "{'failedInference': 0, 'imagesFlagged': 0, 'imagesScanned': 0, 'latencyCount': 0, 'latencyLastMs': 0, 'latencyMaxMs': 0,"
+    },
+    {
+      "name": "activity reset refreshes dashboard",
+      "passed": true,
+      "detail": "['Successfully scanned images 0 Image classification requests that returned a valid local verdict. One count per request; a shared URL is requested once per page load. Poster images count as images.', 'Flagged images 0 Successful image scans whose verdict was explicit or suggestive.', 'Successfully "
+    },
+    {
+      "name": "activity reset status shown",
+      "passed": true,
+      "detail": "Activity was reset. Counters since 19/12/2026, 10:58:47 am."
+    },
+    {
+      "name": "model-backed package reports build type model-backed",
+      "passed": true,
+      "detail": "Build type: model-backed"
+    },
+    {
+      "name": "model-backed runtime becomes Ready",
+      "passed": true,
+      "detail": "Runtime state: Ready"
+    },
+    {
+      "name": "engine reports ready and wasm provider",
+      "passed": true,
+      "detail": "{'ready': True, 'loading': False, 'unavailable': None, 'modelFree': False, 'provider': 'nudenet-320n', 'providerAllowlisted': True, 'model': 'nudenet-320n', 'modelVersion': 'v0.14.1', 'evidenceSchema': 'pornguard-evidence/1', 'queue': 0, 'labels': 18"
+    },
+    {
+      "name": "model initialization succeeded with measured time",
+      "passed": true,
+      "detail": "{'startedAt': 1797658129892, 'ms': 383, 'outcome': 'success', 'error': ''}"
+    },
+    {
+      "name": "runtime table shows wasm provider",
+      "passed": true,
+      "detail": "Model initialization outcome success | Model initialization time 383 ms | ONNX execution provider wasm | Completed inferences 0 | Average inference latency No data yet | Maximum inference latency No data yet | Failed inferences (runtime) 0 | Timeouts 0 | Queue failures (busy) 0 | Successful scan rat"
+    },
+    {
+      "name": "runtime table shows initialization success",
+      "passed": true,
+      "detail": "Model initialization outcome success | Model initialization time 383 ms | ONNX execution provider wasm | Completed inferences 0 | Average inference latency No data yet | Maximum inference latency No data yet | Failed inferences (runtime) 0 | Timeouts 0 | Queue failures (busy) 0 | Successful scan rat"
+    },
+    {
+      "name": "all capabilities available when model ready and rules work",
+      "passed": true,
+      "detail": "['Website filtering Available Connected to the live engine.', 'URL keyword blocking Available Connected to the live engine.', 'Page-title and visible-text matching Available Connected to the live engine.', 'Image scanning Available Connected to the live engine.', 'Video poster scanning Available Con"
+    },
+    {
+      "name": "accuracy still NOT MEASURED",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "model-backed image scan returns a verdict and is counted",
+      "passed": true,
+      "detail": "{'failedInference': 0, 'imagesFlagged': 0, 'imagesScanned': 1, 'latencyCount': 1, 'latencyLastMs': 297, 'latencyMaxMs': 297, 'latencyTotalMs': 297, 'notScanned': 0, 'queueFailures': 0, 'since': 1797658132319, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'u"
+    },
+    {
+      "name": "safe image is not flagged",
+      "passed": true,
+      "detail": "{'failedInference': 0, 'imagesFlagged': 0, 'imagesScanned': 1, 'latencyCount': 1, 'latencyLastMs': 297, 'latencyMaxMs': 297, 'latencyTotalMs': 297, 'notScanned': 0, 'queueFailures': 0, 'since': 1797658132319, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'u"
+    },
+    {
+      "name": "latency recorded for valid scan",
+      "passed": true,
+      "detail": "{'failedInference': 0, 'imagesFlagged': 0, 'imagesScanned': 1, 'latencyCount': 1, 'latencyLastMs': 297, 'latencyMaxMs': 297, 'latencyTotalMs': 297, 'notScanned': 0, 'queueFailures': 0, 'since': 1797658132319, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'u"
+    },
+    {
+      "name": "activity table shows scanned image count",
+      "passed": true,
+      "detail": "Successfully scanned images 1 Image classification requests that returned a valid local verdict. One count per request; a shared URL is requested once per page load. Poster images count as images."
+    },
+    {
+      "name": "activity table shows measured average latency",
+      "passed": true,
+      "detail": "Average inference latency 297 ms Mean latency in milliseconds for attempts that returned a valid verdict. No latency is recorded for failed or skipped attempts."
+    },
+    {
+      "name": "successful scan rate is shown as rate, not accuracy",
+      "passed": true,
+      "detail": "Successful scan rate 100% Successful valid scans divided by (valid scans + failed inference attempts). This is not an accuracy measure."
+    },
+    {
+      "name": "failed inference is counted separately",
+      "passed": true,
+      "detail": "{'failedInference': 1, 'imagesFlagged': 0, 'imagesScanned': 2, 'latencyCount': 2, 'latencyLastMs': 155, 'latencyMaxMs': 297, 'latencyTotalMs': 452, 'notScanned': 0, 'queueFailures': 0, 'since': 1797658132319, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'u"
+    },
+    {
+      "name": "failed inference still leaves scanned count only for valid images",
+      "passed": true,
+      "detail": "1 -> 2"
+    },
+    {
+      "name": "successful scan rate drops below 100 after failure",
+      "passed": true,
+      "detail": "66.7"
+    },
+    {
+      "name": "same-origin video frame captured, scanned and counted separately",
+      "passed": true,
+      "detail": "{'failedInference': 1, 'imagesFlagged': 0, 'imagesScanned': 2, 'latencyCount': 3, 'latencyLastMs': 136, 'latencyMaxMs': 297, 'latencyTotalMs': 588, 'notScanned': 0, 'queueFailures': 0, 'since': 1797658132319, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'u"
+    },
+    {
+      "name": "video frames are not added to image totals",
+      "passed": true,
+      "detail": "images 2 -> 2"
+    },
+    {
+      "name": "cross-origin video capture is counted as unavailable",
+      "passed": true,
+      "detail": "{'failedInference': 1, 'imagesFlagged': 0, 'imagesScanned': 2, 'latencyCount': 3, 'latencyLastMs': 136, 'latencyMaxMs': 297, 'latencyTotalMs': 588, 'notScanned': 0, 'queueFailures': 0, 'since': 179765"
+    },
+    {
+      "name": "unavailable capture never counted as scanned or clean",
+      "passed": true,
+      "detail": "1 -> 1"
+    },
+    {
+      "name": "activity dashboard shows unavailable captures at least 1",
+      "passed": true,
+      "detail": "Successfully scanned images 2 Image classification requests that returned a valid local verdict. One count per request; a shared URL is requested once per page load. Poster images count as images. | Flagged images 0 Successful image scans whose verdict was explicit or suggestive. | Successfully capt"
+    },
+    {
+      "name": "activity dashboard shows failed inference at least 1",
+      "passed": true,
+      "detail": "Successfully scanned images 2 Image classification requests that returned a valid local verdict. One count per request; a shared URL is requested once per page load. Poster images count as images. | Flagged images 0 Successful image scans whose verdict was explicit or suggestive. | Successfully capt"
+    },
+    {
+      "name": "activity dashboard shows video frames scanned",
+      "passed": true,
+      "detail": "Successfully scanned images 2 Image classification requests that returned a valid local verdict. One count per request; a shared URL is requested once per page load. Poster images count as images. | Flagged images 0 Successful image scans whose verdict was explicit or suggestive. | Successfully capt"
+    },
+    {
+      "name": "model-backed diagnostic generated",
+      "passed": true,
+      "detail": "{\n  \"generatedAt\": \"2026-12-19T05:28:59.060Z\",\n  \"extensionVersion\": \"0.14.1\",\n "
+    },
+    {
+      "name": "diagnostic buildType model-backed",
+      "passed": true,
+      "detail": "model-backed"
+    },
+    {
+      "name": "diagnostic capabilities include image scanning",
+      "passed": true,
+      "detail": "{'websiteFiltering': True, 'urlKeywordBlocking': True, 'pageTextMatching': True, 'imageScanning': True, 'videoPosterScanning': True, 'videoFrameSampling': True}"
+    },
+    {
+      "name": "diagnostic runtime reports wasm and init success",
+      "passed": true,
+      "detail": "{'executionProvider': 'wasm', 'initializationOutcome': 'success', 'initializationMs': 383, 'inferenceCompleted': 3, 'inferenceFailed': 1, 'averageInferenceMs': 192, 'maxInferenceMs': 295.1000000089407, 'timeouts': 0, 'queueFailures': 0}"
+    },
+    {
+      "name": "diagnostic runtime reports inference latency measurements",
+      "passed": true,
+      "detail": "{'executionProvider': 'wasm', 'initializationOutcome': 'success', 'initializationMs': 383, 'inferenceCompleted': 3, 'inferenceFailed': 1, 'averageInferenceMs': 192, 'maxInferenceMs': 295.1000000089407, 'timeouts': 0, 'queueFailures': 0}"
+    },
+    {
+      "name": "diagnostic runtime reports failures/timeouts/queue",
+      "passed": true,
+      "detail": "{'executionProvider': 'wasm', 'initializationOutcome': 'success', 'initializationMs': 383, 'inferenceCompleted': 3, 'inferenceFailed': 1, 'averageInferenceMs': 192, 'maxInferenceMs': 295.1000000089407, 'timeouts': 0, 'queueFailures': 0}"
+    },
+    {
+      "name": "diagnostic activity counts scanned images/frames/failures/captures",
+      "passed": true,
+      "detail": "{'unit': 'scan-attempts', 'since': 1797658132319, 'updatedAt': 1797658138793, 'imagesScanned': 2, 'imagesFlagged': 0, 'videoFramesScanned': 1, 'videoFramesFlagged': 0, 'failedInference': 1, 'unavailableCaptures': 1, 'notScanned': 0, 'unavailableBuild': 0, 'queueFailures': 0, 'timeouts': 0, 'averageL"
+    },
+    {
+      "name": "model-backed activity reset clears all counters",
+      "passed": true,
+      "detail": "{'failedInference': 0, 'imagesFlagged': 0, 'imagesScanned': 0, 'latencyCount': 0, 'latencyLastMs': 0, 'latencyMaxMs': 0, 'latencyTotalMs': 0, 'notScan"
+    },
+    {
+      "name": "engine runtime still Ready after activity reset",
+      "passed": true,
+      "detail": "Runtime state: Ready"
+    }
+  ],
+  "extension_id": "njlhdajdnkbiphmkodlaeeoldbhhgnoe",
+  "evidence": {
+    "overview_model_free": "evidence/phase2d/overview-model-free.png",
+    "ai_model_free": "evidence/phase2d/ai-model-free.png",
+    "settings": "evidence/phase2d/settings.png",
+    "activity_model_free": "evidence/phase2d/activity-model-free.png",
+    "ai_model_backed_ready": "evidence/phase2d/ai-model-backed-ready.png",
+    "activity_model_backed": "evidence/phase2d/activity-model-backed.png",
+    "diagnostic_model_backed": "evidence/phase2d/diagnostic-model-backed.png"
+  },
+  "engine_runtime": {
+    "executionProvider": "wasm",
+    "initialization": {
+      "startedAt": 1797658129892,
+      "ms": 383,
+      "outcome": "success",
+      "error": ""
+    },
+    "inferenceCompleted": 0,
+    "inferenceFailed": 0,
+    "avgInferenceMs": null,
+    "maxInferenceMs": null,
+    "timeouts": 0,
+    "queueFailures": 0
+  },
+  "passed": 100,
+  "failed": 0,
+  "total": 100
+}

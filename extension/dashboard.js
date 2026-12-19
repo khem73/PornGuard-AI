@@ -997,7 +997,15 @@ async function loadSettingsSection() {
   if (status) status.textContent = "";
 }
 
-async function saveGeneral(patch) {
+let generalSaveChain = Promise.resolve();
+
+function saveGeneral(patch) {
+  // Serialize writes so two quick changes cannot overwrite each other.
+  generalSaveChain = generalSaveChain.then(() => doSaveGeneral(patch)).catch(() => {});
+  return generalSaveChain;
+}
+
+async function doSaveGeneral(patch) {
   const current = await getSettings();
   if (isLocked(current)) {
     generalSettings = current;
