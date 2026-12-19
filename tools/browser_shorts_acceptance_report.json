@@ -1,0 +1,353 @@
+{
+  "date": "2026-12-19 10:36:39",
+  "browser": "Edg/159.0.4402.55",
+  "extension_name": "PornGuard AI - Model-Free Dev",
+  "evidence": {
+    "dashboard_shorts": "evidence/phase2c/shorts-dashboard.png",
+    "dashboard_master": "evidence/phase2c/shorts-dashboard-master.png"
+  },
+  "extension_id": "cibmjhoddmokanmkjdlgpmpphmjmpdmf",
+  "platform_verification": {
+    "youtube": "PARTIAL",
+    "instagram": "PARTIAL",
+    "facebook": "PARTIAL"
+  },
+  "checks": [
+    {
+      "category": "shorts",
+      "name": "dashboard: Shorts & Reels section shows all three platforms",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "category": "shorts",
+      "name": "dashboard: verification is labelled PARTIAL / NOT TESTED, not full",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "category": "shorts",
+      "name": "dashboard: master switch and platform switches start on",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "category": "shorts",
+      "name": "youtube: Shorts shelf entry point is hidden",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "category": "shorts",
+      "name": "youtube: Shorts card containing a /shorts/ link is hidden",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "category": "shorts",
+      "name": "youtube: Shorts navigation entry point is hidden",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "category": "shorts",
+      "name": "youtube: dynamically added Shorts card is hidden",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "category": "shorts",
+      "name": "youtube: ordinary video card, normal navigation and page text are preserved",
+      "ok": true,
+      "detail": "{'normal': False, 'nav': False, 'ordinary': False}"
+    },
+    {
+      "category": "shorts",
+      "name": "youtube: nested link inside a hidden shelf is not processed again",
+      "ok": true,
+      "detail": "False"
+    },
+    {
+      "category": "shorts",
+      "name": "youtube: hidden element carries the youtube platform marker",
+      "ok": true,
+      "detail": "youtube"
+    },
+    {
+      "category": "shorts",
+      "name": "youtube: repeated sweeps do not add duplicate class changes",
+      "ok": true,
+      "detail": "{'before': 1, 'after': 1}"
+    },
+    {
+      "category": "shorts",
+      "name": "youtube spa: Shorts card is hidden on the home route",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "category": "shorts",
+      "name": "youtube spa: navigating to /shorts/ hides the short player",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "category": "shorts",
+      "name": "youtube spa: short route shows a notice and keeps normal controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "category": "shorts",
+      "name": "youtube spa: navigating to a normal watch page removes the short marks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "category": "shorts",
+      "name": "youtube spa: notice is removed on a normal page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "category": "shorts",
+      "name": "youtube spa: ordinary video on the watch route is not hidden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "category": "shorts",
+      "name": "instagram: Reel card is hidden",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "category": "shorts",
+      "name": "instagram: Reels navigation entry point is hidden",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "category": "shorts",
+      "name": "instagram: dynamically added Reel card is hidden",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "category": "shorts",
+      "name": "instagram: ordinary post, ordinary video and home navigation are preserved",
+      "ok": true,
+      "detail": "{'post': False, 'video': False, 'nav': False}"
+    },
+    {
+      "category": "shorts",
+      "name": "instagram: hidden element carries the instagram platform marker",
+      "ok": true,
+      "detail": "instagram"
+    },
+    {
+      "category": "shorts",
+      "name": "instagram: /reels/ route hides the Reel player video",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "category": "shorts",
+      "name": "instagram: /reels/ route shows a notice and keeps the page navigation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "category": "shorts",
+      "name": "facebook: Reel card is hidden",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "category": "shorts",
+      "name": "facebook: Reels navigation entry point is hidden",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "category": "shorts",
+      "name": "facebook: dynamically added Reel card is hidden",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "category": "shorts",
+      "name": "facebook: ordinary post, ordinary video and home navigation are preserved",
+      "ok": true,
+      "detail": "{'post': False, 'video': False, 'nav': False}"
+    },
+    {
+      "category": "shorts",
+      "name": "facebook: hidden element carries the facebook platform marker",
+      "ok": true,
+      "detail": "facebook"
+    },
+    {
+      "category": "shorts",
+      "name": "facebook: /reel/ route hides the Reel player video",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "category": "shorts",
+      "name": "facebook: /reel/ route shows a notice",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "category": "shorts",
+      "name": "changed structure: unknown layout is not hidden or broken",
+      "ok": true,
+      "detail": "False"
+    },
+    {
+      "category": "shorts",
+      "name": "changed structure: ordinary video and link remain available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "category": "shorts",
+      "name": "switch: disabling Instagram Reels saves only its own preference",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "category": "shorts",
+      "name": "switch: Instagram off clears hidden Reel cards",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "category": "shorts",
+      "name": "switch: Instagram off shows the Reels entry point again",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "category": "shorts",
+      "name": "isolation: YouTube remains protected while Instagram is off",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "category": "shorts",
+      "name": "isolation: Facebook remains protected while Instagram is off",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "category": "shorts",
+      "name": "switch: turning YouTube off cleans the hidden Shorts card on an open page",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "category": "shorts",
+      "name": "switch: turned-off YouTube content is visible again",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "category": "shorts",
+      "name": "isolation: Facebook stays protected when YouTube is off",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "category": "shorts",
+      "name": "switch: turning YouTube back on re-hides Shorts on the open page",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "category": "shorts",
+      "name": "master: turning the master switch off saves shorts=false",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "category": "shorts",
+      "name": "master: saved platform choices are kept when master is off",
+      "ok": true,
+      "detail": "{'facebook': True, 'instagram': False, 'youtube': True}"
+    },
+    {
+      "category": "shorts",
+      "name": "master: dashboard explains that all platform protections are off",
+      "ok": true,
+      "detail": "Master switch is off: all platform protections are off. Saved choices: YouTube Shorts on, Instagram Reels off, Facebook Reels on."
+    },
+    {
+      "category": "shorts",
+      "name": "master: YouTube Shorts are visible while master is off",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "category": "shorts",
+      "name": "master: Instagram Reel card is visible while master is off",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "category": "shorts",
+      "name": "master: turning master off cleans an open page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "category": "shorts",
+      "name": "master: turning master on restores YouTube active and Instagram still off in storage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "category": "shorts",
+      "name": "global: disabling protection removes Shorts hiding on an open page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "category": "shorts",
+      "name": "global: enabling protection restores Shorts hiding",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "category": "shorts",
+      "name": "persistence: settings before restart include master on, Instagram off",
+      "ok": true,
+      "detail": "{'shorts': True, 'platforms': {'facebook': True, 'instagram': False, 'youtube': True}}"
+    },
+    {
+      "category": "shorts",
+      "name": "persistence: Shorts/Reels settings survive browser restart",
+      "ok": true,
+      "detail": "{'shorts': True, 'platforms': {'facebook': True, 'instagram': False, 'youtube': True}}"
+    },
+    {
+      "category": "shorts",
+      "name": "persistence: YouTube protection still applies after restart",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "category": "shorts",
+      "name": "persistence: Instagram remains off after restart",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "category": "shorts",
+      "name": "persistence: Facebook protection still applies after restart",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
