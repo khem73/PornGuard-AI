@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "project": "PornGuard AI",
+  "reviewed_on": "2026-12-19",
+  "policy_owner": "repository maintainers",
+  "model": {
+    "name": "NudeNet 320n ONNX",
+    "file": "models/nudenet-320n.onnx",
+    "upstream_repository": "https://github.com/notAI-tech/NudeNet",
+    "upstream_release": "v3.4-weights",
+    "upstream_file": "320n.onnx",
+    "sha256": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f",
+    "size_bytes": 12150158,
+    "license_status": "unresolved",
+    "spdx": "NOASSERTION",
+    "public_redistribution_allowed": false,
+    "training_data_rights_status": "unresolved",
+    "required_evidence": [
+      "Authoritative written permission or licence clarification covering this exact model artifact and public redistribution",
+      "Complete applicable upstream licence text and attribution",
+      "Qualified legal review covering the exact artifact, model lineage and redistribution scope",
+      "SHA-256 verification of the exact model file covered by the permission"
+    ],
+    "handling": "The model may be used only in owner-controlled testing subject to applicable terms. Do not publicly redistribute a package containing this artifact while unresolved."
+  },
+  "profiles": {
+    "private_ai_testing": {
+      "includes_nudenet": true,
+      "purpose": "owner-controlled testing only",
+      "redistribution": "not cleared"
+    },
+    "public_model_free_candidate": {
+      "includes_nudenet": false,
+      "includes_onnx_runtime": false,
+      "purpose": "review candidate for domain and URL-keyword filtering",
+      "redistribution": "not automatically cleared; review remaining source/data licences and release gates"
+    },
+    "public_full_ai": {
+      "includes_nudenet": true,
+      "enabled_only_when_model_license_status_is": "cleared",
+      "redistribution": "blocked"
+    }
+  },
+  "notes": [
+    "The AGPL-3.0 project source licence does not by itself establish the licence or redistribution rights of NudeNet model weights.",
+    "A PyPI project metadata label or third-party mirror licence is not sufficient evidence for this exact model file.",
+    "Changing this policy requires source evidence, a reviewed approval record and a matching model SHA-256."
+  ]
+}
