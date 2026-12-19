@@ -4,7 +4,7 @@
 `38cec734d6ae7b9c94a64d1d701a6bf03e8b567b` (branch `feature/ai-media-e2e-cross-browser`)
 
 ## Final SHA
-cb6c4cdd045569da5fc64c7e4a89e73b5da404fe
+986e6ce74d9431d651283abfcdc6a6203a487e93
 
 ## Branch
 `feature/ai-product-hardening-overnight`
