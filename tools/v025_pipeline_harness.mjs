@@ -14,6 +14,9 @@ const EXT = join(BASE, "extension");
 
 const COPY_FILES = [
   "background.js",
+  "activity.js",
+  "ai_status.js",
+  "shorts_settings.js",
   "policy.js",
   "evidence.js",
   "settings.js",

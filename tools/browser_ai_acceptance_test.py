@@ -704,6 +704,18 @@ async def run_model_backed(report, root, headless, checks):
         rec("diagnostic activity counts scanned images/frames/failures/captures", act_summary.get("imagesScanned", 0) >= 2 and act_summary.get("videoFramesScanned", 0) >= 1 and act_summary.get("failedInference", 0) >= 1 and act_summary.get("unavailableCaptures", 0) >= 1, str(act_summary))
         evidence["diagnostic_model_backed"] = await shot(browser, dsess, "diagnostic-model-backed.png")
 
+        # Capture final runtime and activity totals before reset for the report.
+        try:
+            final_engine_json = await browser.evaluate(
+                "chrome.runtime.sendMessage({ type: 'engineStatus' }).then(s => JSON.stringify(s))",
+                dsess,
+            )
+            final_engine = json.loads(final_engine_json) if isinstance(final_engine_json, str) else (final_engine_json or {})
+            report["engine_runtime"] = final_engine.get("runtime")
+            report["activity_before_reset"] = await storage_get(browser, dsess, "activity")
+        except Exception as exc:  # noqa: BLE001
+            report["final_measurement_error"] = repr(exc)
+
         # reset activity leaves engine ready
         await browser.evaluate("document.getElementById('activityReset').click()", dsess, await_promise=False)
         reset = await wait_activity(browser, dsess, lambda a: all(a.get(k, 0) == 0 for k in ["imagesScanned", "videoFramesScanned", "failedInference", "unavailableCaptures", "notScanned"]), timeout=8.0)

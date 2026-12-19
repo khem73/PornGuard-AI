@@ -144,7 +144,7 @@ def instrument_background(ext_dir: str) -> None:
       sendResponse({ error: "invalid-request" });
       return false;
     }
-    classifyUrl(msg.url).then(sendResponse);
+    classifyUrl(msg.url, msg.mediaKind === "video_frame" ? "video_frame" : "image").then(sendResponse);
     return true;
   }
   if (msg.type === "classifyData") {
@@ -156,7 +156,7 @@ def instrument_background(ext_dir: str) -> None:
       sendResponse({ error: "invalid-request" });
       return false;
     }
-    classifyDataUrl(msg.dataUrl).then(sendResponse);
+    classifyDataUrl(msg.dataUrl, msg.mediaKind === "video_frame" ? "video_frame" : "image").then(sendResponse);
     return true;
   }"""
     new = """  if (msg.type === "classify" || msg.type === "classifyData") {
@@ -174,8 +174,9 @@ def instrument_background(ext_dir: str) -> None:
         sendResponse(next && Object.hasOwn(next, "response") ? next.response : next);
         return;
       }
-      if (msg.type === "classify") classifyUrl(msg.url).then(sendResponse);
-      else classifyDataUrl(msg.dataUrl).then(sendResponse);
+      const kind = msg.mediaKind === "video_frame" ? "video_frame" : "image";
+      if (msg.type === "classify") classifyUrl(msg.url, kind).then(sendResponse);
+      else classifyDataUrl(msg.dataUrl, kind).then(sendResponse);
     })().catch((err) => sendResponse({ error: "test-harness", reason: String(err) }));
     return true;
   }"""

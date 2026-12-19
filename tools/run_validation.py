@@ -52,6 +52,11 @@ def main():
         failures += 1
     for f in ["tools/v020_backup_restore.mjs", "tools/v020_diagnostic_privacy.mjs",
               "tools/domains_keywords_test.mjs", "tools/rules_test.mjs",
+              "tools/custom_keywords_test.mjs", "tools/backup_custom_keywords_test.mjs",
+              "tools/keyword_consistency_test.mjs", "tools/content_test.mjs",
+              "tools/diagnostics_build_type_test.mjs", "tools/shorts_settings_test.mjs",
+              "tools/activity_ai_status_test.mjs", "tools/model_free_bg_test.mjs",
+              "tools/policy_test.mjs",
               "tools/v022_mock_provider_test.mjs",
               "tools/v024_golden_parity_test.mjs",
               "tools/v024_evidence_test.mjs",
@@ -92,7 +97,11 @@ def main():
               "tools/browser_model_free_test.py", "tools/browser_provider_pipeline_test.py",
               "tools/browser_timeout_recovery_test.py",
               "tools/browser_real_nudenet_pipeline_test.py",
-              "tools/browser_page_text_test.py"]:
+              "tools/browser_page_text_test.py", "tools/browser_fallback_test.py",
+              "tools/browser_keyword_acceptance_test.py",
+              "tools/browser_shorts_acceptance_test.py",
+              "tools/browser_ai_acceptance_test.py",
+              "tools/browser_website_acceptance_test.py"]:
         code = run(f"Browser {f}", [python, f])
         if code != 0:
             failures += 1

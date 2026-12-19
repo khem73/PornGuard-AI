@@ -108,7 +108,8 @@ def main() -> int:
 
         for name in (
             "manifest.json", "background.js", "content.js", "popup.html", "popup.js",
-            "options.html", "options.js", "settings.js", "policy.js", "rules.js",
+            "options.html", "options.js", "settings.js", "shorts_settings.js", "activity.js",
+            "ai_status.js", "policy.js", "rules.js",
             "domains.js", "keywords.js", "ai_config.js", "psl_data.js",
             "blocklist.txt", "categories.json", "rules/adult.json",
         ):

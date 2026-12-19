@@ -1,0 +1,244 @@
+{
+  "generatedAt": "2026-12-19T11:15:50",
+  "buildFolder": "dist/pornguard-ai-v031-dev",
+  "buildZip": "dist/pornguard-ai-v031-dev.zip",
+  "buildZipSha256": "",
+  "runtimeFiles": {
+    "vendor/ort/ort.wasm.min.mjs": {
+      "present": true,
+      "bytes": 53725,
+      "sha256": "c21d9c326d453a4a61398270c804d5979e118540597cb0c07f7b3d64e6098234"
+    },
+    "vendor/ort/ort-wasm-simd-threaded.mjs": {
+      "present": true,
+      "bytes": 24738,
+      "sha256": "30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3"
+    },
+    "vendor/ort/ort-wasm-simd-threaded.wasm": {
+      "present": true,
+      "bytes": 14848852,
+      "sha256": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d"
+    }
+  },
+  "zipSha256": "bfda1a0114235250e1dda532a357287b87f77986c8632e956ae183f66a9d52cd",
+  "zipBytes": 17117048,
+  "v030BranchHead": "fff48b1f150af2448918786a7c60b6b13894555c",
+  "extensionId": "bhajaljiflonplgcipbibglpbafmkahm",
+  "engineStatus": {
+    "ready": true,
+    "provider": "nudenet-320n",
+    "runtime": {
+      "executionProvider": "wasm",
+      "initialization": {
+        "startedAt": 1797659152469,
+        "ms": 386,
+        "outcome": "success",
+        "error": ""
+      },
+      "inferenceCompleted": 0,
+      "inferenceFailed": 0,
+      "avgInferenceMs": null,
+      "maxInferenceMs": null,
+      "timeouts": 0,
+      "queueFailures": 0
+    }
+  },
+  "aiScreenshot": "evidence/phase2e/final-build-ai-ready.png",
+  "activityAfterScan": {
+    "failedInference": 0,
+    "imagesFlagged": 0,
+    "imagesScanned": 1,
+    "latencyCount": 1,
+    "latencyLastMs": 285,
+    "latencyMaxMs": 285,
+    "latencyTotalMs": 285,
+    "notScanned": 0,
+    "queueFailures": 0,
+    "since": 1797659154106,
+    "timeouts": 0,
+    "unavailableBuild": 0,
+    "unavailableCaptures": 0,
+    "unit": "scan-attempts",
+    "updatedAt": 1797659154106,
+    "version": 1,
+    "videoFramesFlagged": 0,
+    "videoFramesScanned": 0
+  },
+  "engineStatusAfterScan": {
+    "executionProvider": "wasm",
+    "initialization": {
+      "startedAt": 1797659152469,
+      "ms": 386,
+      "outcome": "success",
+      "error": ""
+    },
+    "inferenceCompleted": 1,
+    "inferenceFailed": 0,
+    "avgInferenceMs": 282,
+    "maxInferenceMs": 282,
+    "timeouts": 0,
+    "queueFailures": 0
+  },
+  "activityScreenshot": "evidence/phase2e/final-build-activity.png",
+  "checks": [
+    {
+      "name": "development build folder exists",
+      "passed": true,
+      "detail": "C:\\Users\\atnkh\\.config\\freebuff-desktop\\local-projects\\2fd8040e-954e-490d-9e28-c12da5c22d97\\guardian\\dist\\pornguard-ai-v031-dev"
+    },
+    {
+      "name": "development build zip exists",
+      "passed": true,
+      "detail": "C:\\Users\\atnkh\\.config\\freebuff-desktop\\local-projects\\2fd8040e-954e-490d-9e28-c12da5c22d97\\guardian\\dist\\pornguard-ai-v031-dev.zip"
+    },
+    {
+      "name": "manifest name is PornGuard AI - Content Blocker",
+      "passed": true,
+      "detail": "PornGuard AI - Content Blocker"
+    },
+    {
+      "name": "manifest version unchanged 0.14.1",
+      "passed": true,
+      "detail": "0.14.1"
+    },
+    {
+      "name": "manifest keeps production permissions",
+      "passed": true,
+      "detail": "['storage', 'declarativeNetRequest', 'alarms', 'offscreen']"
+    },
+    {
+      "name": "bundled NudeNet model present with frozen SHA-256",
+      "passed": true,
+      "detail": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f"
+    },
+    {
+      "name": "bundled runtime file present: vendor/ort/ort.wasm.min.mjs",
+      "passed": true,
+      "detail": "53725"
+    },
+    {
+      "name": "bundled runtime file present: vendor/ort/ort-wasm-simd-threaded.mjs",
+      "passed": true,
+      "detail": "24738"
+    },
+    {
+      "name": "bundled runtime file present: vendor/ort/ort-wasm-simd-threaded.wasm",
+      "passed": true,
+      "detail": "14848852"
+    },
+    {
+      "name": "build file present: dashboard.html",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "build file present: dashboard.js",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "build file present: activity.js",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "build file present: ai_status.js",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "build file present: shorts_settings.js",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "build file present: offscreen.js",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "build file present: background.js",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "build file present: content.js",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "build zip SHA-256 recorded in sha256 file",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "V030 ZIP still present with exact hash",
+      "passed": true,
+      "detail": "6eafd57f5120b90a3667d17faf595081be34898a201e488e975aeab837cfefda"
+    },
+    {
+      "name": "V030 branch still at fff48b1f150af2448918786a7c60b6b13894555c",
+      "passed": true,
+      "detail": "fff48b1f150af2448918786a7c60b6b13894555c"
+    },
+    {
+      "name": "source model unchanged and identical to build copy",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "real built folder loads in Edge with production manifest name",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "network rules load from built folder",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "built dashboard shows all seven sections",
+      "passed": true,
+      "detail": "['overview', 'websites', 'keywords', 'shorts', 'ai', 'activity', 'settings']"
+    },
+    {
+      "name": "built package reports build type model-backed",
+      "passed": true,
+      "detail": "Build type: model-backed"
+    },
+    {
+      "name": "built package model reaches Ready runtime state",
+      "passed": true,
+      "detail": "Runtime state: Ready"
+    },
+    {
+      "name": "built package engine uses wasm and succeeded init",
+      "passed": true,
+      "detail": "{'executionProvider': 'wasm', 'initialization': {'startedAt': 1797659152469, 'ms': 386, 'outcome': 'success', 'error': ''}, 'inferenceCompleted': 0, 'inferenceFailed': 0, 'avgInferenceMs': None, 'maxI"
+    },
+    {
+      "name": "all six capabilities available in built package",
+      "passed": true,
+      "detail": "['Website filtering Available Connected to the live engine.', 'URL keyword blocking Available Connected to the live engine.', 'Page-title and visible-text matching Available Connected to the live engine.', 'Image scanning Available Connected to the live engine.', 'Video poster scanning Available Con"
+    },
+    {
+      "name": "built package scans a harmless local image and counts it",
+      "passed": true,
+      "detail": "{'failedInference': 0, 'imagesFlagged': 0, 'imagesScanned': 1, 'latencyCount': 1, 'latencyLastMs': 285, 'latencyMaxMs': 285, 'latencyTotalMs': 285, 'notScanned': 0, 'queueFailures': 0, 'since': 1797659154106, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'u"
+    },
+    {
+      "name": "safe test image not flagged",
+      "passed": true,
+      "detail": "{'failedInference': 0, 'imagesFlagged': 0, 'imagesScanned': 1, 'latencyCount': 1, 'latencyLastMs': 285, 'latencyMaxMs': 285, 'latencyTotalMs': 285, 'notScanned': 0, 'queueFailures': 0, 'since': 1797659154106, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'u"
+    },
+    {
+      "name": "valid scan latency recorded",
+      "passed": true,
+      "detail": "{'failedInference': 0, 'imagesFlagged': 0, 'imagesScanned': 1, 'latencyCount': 1, 'latencyLastMs': 285, 'latencyMaxMs': 285, 'latencyTotalMs': 285, 'notScanned': 0, 'queueFailures': 0, 'since': 1797659154106, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'u"
+    }
+  ],
+  "passed": 31,
+  "failed": 0,
+  "total": 31,
+  "status": "PASS"
+}

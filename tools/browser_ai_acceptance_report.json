@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T10:58:33",
+  "generatedAt": "2026-12-19T11:15:15",
   "edge": "",
   "browser": "Microsoft Edge (real browser)",
   "checks": [
@@ -131,7 +131,7 @@
     {
       "name": "adult site is blocked while protection is on",
       "passed": true,
-      "detail": "chrome-extension://dgejdfacmgefkkiliedhhpdbmldeahge/blocked.html?u=http://hqporner.com:56015/"
+      "detail": "chrome-extension://mhhallpckafdmbmcbnkkoofpipaiocln/blocked.html?u=http://hqporner.com:60126/"
     },
     {
       "name": "protection master switch saves enabled=false",
@@ -146,7 +146,7 @@
     {
       "name": "protection master switch off stops website blocking in engine",
       "passed": true,
-      "detail": "http://hqporner.com:56015/"
+      "detail": "http://hqporner.com:60126/"
     },
     {
       "name": "protection master switch saves enabled=true",
@@ -161,7 +161,7 @@
     {
       "name": "protection master switch on restores website blocking",
       "passed": true,
-      "detail": "chrome-extension://dgejdfacmgefkkiliedhhpdbmldeahge/blocked.html?u=http://hqporner.com:56015/"
+      "detail": "chrome-extension://mhhallpckafdmbmcbnkkoofpipaiocln/blocked.html?u=http://hqporner.com:60126/"
     },
     {
       "name": "blockAdult switch saves false",
@@ -171,12 +171,12 @@
     {
       "name": "blockAdult off stops adult-site rule in engine",
       "passed": true,
-      "detail": "http://hqporner.com:56015/"
+      "detail": "http://hqporner.com:60126/"
     },
     {
       "name": "blockAdult on restores adult-site blocking",
       "passed": true,
-      "detail": "chrome-extension://dgejdfacmgefkkiliedhhpdbmldeahge/blocked.html?u=http://hqporner.com:56015/"
+      "detail": "chrome-extension://mhhallpckafdmbmcbnkkoofpipaiocln/blocked.html?u=http://hqporner.com:60126/"
     },
     {
       "name": "switch setSafeSearch saves safeSearch=false",
@@ -216,17 +216,17 @@
     {
       "name": "model-free page reports media as not scanned",
       "passed": true,
-      "detail": "{'failedInference': 0, 'imagesFlagged': 0, 'imagesScanned': 0, 'latencyCount': 0, 'latencyLastMs': 0, 'latencyMaxMs': 0, 'latencyTotalMs': 0, 'notScanned': 2, 'queueFailures': 0, 'since': 1797658124457, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'updated"
+      "detail": "{'failedInference': 0, 'imagesFlagged': 0, 'imagesScanned': 0, 'latencyCount': 0, 'latencyLastMs': 0, 'latencyMaxMs': 0, 'latencyTotalMs': 0, 'notScanned': 2, 'queueFailures': 0, 'since': 1797659126136, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'updated"
     },
     {
       "name": "not scanned is never counted as clean image",
       "passed": true,
-      "detail": "{'failedInference': 0, 'imagesFlagged': 0, 'imagesScanned': 0, 'latencyCount': 0, 'latencyLastMs': 0, 'latencyMaxMs': 0, 'latencyTotalMs': 0, 'notScanned': 2, 'queueFailures': 0, 'since': 1797658124457, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'updated"
+      "detail": "{'failedInference': 0, 'imagesFlagged': 0, 'imagesScanned': 0, 'latencyCount': 0, 'latencyLastMs': 0, 'latencyMaxMs': 0, 'latencyTotalMs': 0, 'notScanned': 2, 'queueFailures': 0, 'since': 1797659126136, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'updated"
     },
     {
       "name": "not scanned is not counted as failed inference",
       "passed": true,
-      "detail": "{'failedInference': 0, 'imagesFlagged': 0, 'imagesScanned': 0, 'latencyCount': 0, 'latencyLastMs': 0, 'latencyMaxMs': 0, 'latencyTotalMs': 0, 'notScanned': 2, 'queueFailures': 0, 'since': 1797658124457, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'updated"
+      "detail": "{'failedInference': 0, 'imagesFlagged': 0, 'imagesScanned': 0, 'latencyCount': 0, 'latencyLastMs': 0, 'latencyMaxMs': 0, 'latencyTotalMs': 0, 'notScanned': 2, 'queueFailures': 0, 'since': 1797659126136, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'updated"
     },
     {
       "name": "activity table shows Items not scanned at least 2",
@@ -256,7 +256,7 @@
     {
       "name": "diagnostic preview generated",
       "passed": true,
-      "detail": "{\n  \"generatedAt\": \"2026-12-19T05:28:44.977Z\",\n  \"extensionVersion\": \"0.14.1\",\n "
+      "detail": "{\n  \"generatedAt\": \"2026-12-19T05:45:26.677Z\",\n  \"extensionVersion\": \"0.14.1\",\n "
     },
     {
       "name": "diagnostic buildType is model-free",
@@ -276,7 +276,7 @@
     {
       "name": "diagnostic activity counts not scanned",
       "passed": true,
-      "detail": "{'unit': 'scan-attempts', 'since': 1797658124457, 'updatedAt': 1797658124457, 'imagesScanned': 0, 'imagesFlagged': 0, 'videoFramesScanned': 0, 'videoFramesFlagged': 0, 'failedInference': 0, 'unavailableCaptures': 0, 'notScanned': 2, 'unavailableBuild': 0, 'queueFailures': 0, 'timeouts': 0, 'averageL"
+      "detail": "{'unit': 'scan-attempts', 'since': 1797659126136, 'updatedAt': 1797659126136, 'imagesScanned': 0, 'imagesFlagged': 0, 'videoFramesScanned': 0, 'videoFramesFlagged': 0, 'failedInference': 0, 'unavailableCaptures': 0, 'notScanned': 2, 'unavailableBuild': 0, 'queueFailures': 0, 'timeouts': 0, 'averageL"
     },
     {
       "name": "diagnostic accuracy NOT MEASURED",
@@ -316,7 +316,7 @@
     {
       "name": "activity counters survive browser restart",
       "passed": true,
-      "detail": "{'failedInference': 0, 'imagesFlagged': 0, 'imagesScanned': 0, 'latencyCount': 0, 'latencyLastMs': 0, 'latencyMaxMs': 0, 'latencyTotalMs': 0, 'notScanned': 2, 'queueFailures': 0, 'since': 1797658124457, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'updated"
+      "detail": "{'failedInference': 0, 'imagesFlagged': 0, 'imagesScanned': 0, 'latencyCount': 0, 'latencyLastMs': 0, 'latencyMaxMs': 0, 'latencyTotalMs': 0, 'notScanned': 2, 'queueFailures': 0, 'since': 1797659126136, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'updated"
     },
     {
       "name": "dashboard after restart still shows not scanned",
@@ -336,7 +336,7 @@
     {
       "name": "activity reset status shown",
       "passed": true,
-      "detail": "Activity was reset. Counters since 19/12/2026, 10:58:47 am."
+      "detail": "Activity was reset. Counters since 19/12/2026, 11:15:28 am."
     },
     {
       "name": "model-backed package reports build type model-backed",
@@ -356,17 +356,17 @@
     {
       "name": "model initialization succeeded with measured time",
       "passed": true,
-      "detail": "{'startedAt': 1797658129892, 'ms': 383, 'outcome': 'success', 'error': ''}"
+      "detail": "{'startedAt': 1797659131537, 'ms': 359, 'outcome': 'success', 'error': ''}"
     },
     {
       "name": "runtime table shows wasm provider",
       "passed": true,
-      "detail": "Model initialization outcome success | Model initialization time 383 ms | ONNX execution provider wasm | Completed inferences 0 | Average inference latency No data yet | Maximum inference latency No data yet | Failed inferences (runtime) 0 | Timeouts 0 | Queue failures (busy) 0 | Successful scan rat"
+      "detail": "Model initialization outcome success | Model initialization time 359 ms | ONNX execution provider wasm | Completed inferences 0 | Average inference latency No data yet | Maximum inference latency No data yet | Failed inferences (runtime) 0 | Timeouts 0 | Queue failures (busy) 0 | Successful scan rat"
     },
     {
       "name": "runtime table shows initialization success",
       "passed": true,
-      "detail": "Model initialization outcome success | Model initialization time 383 ms | ONNX execution provider wasm | Completed inferences 0 | Average inference latency No data yet | Maximum inference latency No data yet | Failed inferences (runtime) 0 | Timeouts 0 | Queue failures (busy) 0 | Successful scan rat"
+      "detail": "Model initialization outcome success | Model initialization time 359 ms | ONNX execution provider wasm | Completed inferences 0 | Average inference latency No data yet | Maximum inference latency No data yet | Failed inferences (runtime) 0 | Timeouts 0 | Queue failures (busy) 0 | Successful scan rat"
     },
     {
       "name": "all capabilities available when model ready and rules work",
@@ -381,17 +381,17 @@
     {
       "name": "model-backed image scan returns a verdict and is counted",
       "passed": true,
-      "detail": "{'failedInference': 0, 'imagesFlagged': 0, 'imagesScanned': 1, 'latencyCount': 1, 'latencyLastMs': 297, 'latencyMaxMs': 297, 'latencyTotalMs': 297, 'notScanned': 0, 'queueFailures': 0, 'since': 1797658132319, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'u"
+      "detail": "{'failedInference': 0, 'imagesFlagged': 0, 'imagesScanned': 1, 'latencyCount': 1, 'latencyLastMs': 289, 'latencyMaxMs': 289, 'latencyTotalMs': 289, 'notScanned': 0, 'queueFailures': 0, 'since': 1797659133942, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'u"
     },
     {
       "name": "safe image is not flagged",
       "passed": true,
-      "detail": "{'failedInference': 0, 'imagesFlagged': 0, 'imagesScanned': 1, 'latencyCount': 1, 'latencyLastMs': 297, 'latencyMaxMs': 297, 'latencyTotalMs': 297, 'notScanned': 0, 'queueFailures': 0, 'since': 1797658132319, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'u"
+      "detail": "{'failedInference': 0, 'imagesFlagged': 0, 'imagesScanned': 1, 'latencyCount': 1, 'latencyLastMs': 289, 'latencyMaxMs': 289, 'latencyTotalMs': 289, 'notScanned': 0, 'queueFailures': 0, 'since': 1797659133942, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'u"
     },
     {
       "name": "latency recorded for valid scan",
       "passed": true,
-      "detail": "{'failedInference': 0, 'imagesFlagged': 0, 'imagesScanned': 1, 'latencyCount': 1, 'latencyLastMs': 297, 'latencyMaxMs': 297, 'latencyTotalMs': 297, 'notScanned': 0, 'queueFailures': 0, 'since': 1797658132319, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'u"
+      "detail": "{'failedInference': 0, 'imagesFlagged': 0, 'imagesScanned': 1, 'latencyCount': 1, 'latencyLastMs': 289, 'latencyMaxMs': 289, 'latencyTotalMs': 289, 'notScanned': 0, 'queueFailures': 0, 'since': 1797659133942, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'u"
     },
     {
       "name": "activity table shows scanned image count",
@@ -401,7 +401,7 @@
     {
       "name": "activity table shows measured average latency",
       "passed": true,
-      "detail": "Average inference latency 297 ms Mean latency in milliseconds for attempts that returned a valid verdict. No latency is recorded for failed or skipped attempts."
+      "detail": "Average inference latency 289 ms Mean latency in milliseconds for attempts that returned a valid verdict. No latency is recorded for failed or skipped attempts."
     },
     {
       "name": "successful scan rate is shown as rate, not accuracy",
@@ -411,7 +411,7 @@
     {
       "name": "failed inference is counted separately",
       "passed": true,
-      "detail": "{'failedInference': 1, 'imagesFlagged': 0, 'imagesScanned': 2, 'latencyCount': 2, 'latencyLastMs': 155, 'latencyMaxMs': 297, 'latencyTotalMs': 452, 'notScanned': 0, 'queueFailures': 0, 'since': 1797658132319, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'u"
+      "detail": "{'failedInference': 1, 'imagesFlagged': 0, 'imagesScanned': 2, 'latencyCount': 2, 'latencyLastMs': 122, 'latencyMaxMs': 289, 'latencyTotalMs': 411, 'notScanned': 0, 'queueFailures': 0, 'since': 1797659133942, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'u"
     },
     {
       "name": "failed inference still leaves scanned count only for valid images",
@@ -426,7 +426,7 @@
     {
       "name": "same-origin video frame captured, scanned and counted separately",
       "passed": true,
-      "detail": "{'failedInference': 1, 'imagesFlagged': 0, 'imagesScanned': 2, 'latencyCount': 3, 'latencyLastMs': 136, 'latencyMaxMs': 297, 'latencyTotalMs': 588, 'notScanned': 0, 'queueFailures': 0, 'since': 1797658132319, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'u"
+      "detail": "{'failedInference': 1, 'imagesFlagged': 0, 'imagesScanned': 2, 'latencyCount': 3, 'latencyLastMs': 142, 'latencyMaxMs': 289, 'latencyTotalMs': 553, 'notScanned': 0, 'queueFailures': 0, 'since': 1797659133942, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'u"
     },
     {
       "name": "video frames are not added to image totals",
@@ -436,7 +436,7 @@
     {
       "name": "cross-origin video capture is counted as unavailable",
       "passed": true,
-      "detail": "{'failedInference': 1, 'imagesFlagged': 0, 'imagesScanned': 2, 'latencyCount': 3, 'latencyLastMs': 136, 'latencyMaxMs': 297, 'latencyTotalMs': 588, 'notScanned': 0, 'queueFailures': 0, 'since': 179765"
+      "detail": "{'failedInference': 1, 'imagesFlagged': 0, 'imagesScanned': 2, 'latencyCount': 3, 'latencyLastMs': 142, 'latencyMaxMs': 289, 'latencyTotalMs': 553, 'notScanned': 0, 'queueFailures': 0, 'since': 179765"
     },
     {
       "name": "unavailable capture never counted as scanned or clean",
@@ -461,7 +461,7 @@
     {
       "name": "model-backed diagnostic generated",
       "passed": true,
-      "detail": "{\n  \"generatedAt\": \"2026-12-19T05:28:59.060Z\",\n  \"extensionVersion\": \"0.14.1\",\n "
+      "detail": "{\n  \"generatedAt\": \"2026-12-19T05:45:40.801Z\",\n  \"extensionVersion\": \"0.14.1\",\n "
     },
     {
       "name": "diagnostic buildType model-backed",
@@ -476,22 +476,22 @@
     {
       "name": "diagnostic runtime reports wasm and init success",
       "passed": true,
-      "detail": "{'executionProvider': 'wasm', 'initializationOutcome': 'success', 'initializationMs': 383, 'inferenceCompleted': 3, 'inferenceFailed': 1, 'averageInferenceMs': 192, 'maxInferenceMs': 295.1000000089407, 'timeouts': 0, 'queueFailures': 0}"
+      "detail": "{'executionProvider': 'wasm', 'initializationOutcome': 'success', 'initializationMs': 359, 'inferenceCompleted': 3, 'inferenceFailed': 1, 'averageInferenceMs': 182, 'maxInferenceMs': 285, 'timeouts': 0, 'queueFailures': 0}"
     },
     {
       "name": "diagnostic runtime reports inference latency measurements",
       "passed": true,
-      "detail": "{'executionProvider': 'wasm', 'initializationOutcome': 'success', 'initializationMs': 383, 'inferenceCompleted': 3, 'inferenceFailed': 1, 'averageInferenceMs': 192, 'maxInferenceMs': 295.1000000089407, 'timeouts': 0, 'queueFailures': 0}"
+      "detail": "{'executionProvider': 'wasm', 'initializationOutcome': 'success', 'initializationMs': 359, 'inferenceCompleted': 3, 'inferenceFailed': 1, 'averageInferenceMs': 182, 'maxInferenceMs': 285, 'timeouts': 0, 'queueFailures': 0}"
     },
     {
       "name": "diagnostic runtime reports failures/timeouts/queue",
       "passed": true,
-      "detail": "{'executionProvider': 'wasm', 'initializationOutcome': 'success', 'initializationMs': 383, 'inferenceCompleted': 3, 'inferenceFailed': 1, 'averageInferenceMs': 192, 'maxInferenceMs': 295.1000000089407, 'timeouts': 0, 'queueFailures': 0}"
+      "detail": "{'executionProvider': 'wasm', 'initializationOutcome': 'success', 'initializationMs': 359, 'inferenceCompleted': 3, 'inferenceFailed': 1, 'averageInferenceMs': 182, 'maxInferenceMs': 285, 'timeouts': 0, 'queueFailures': 0}"
     },
     {
       "name": "diagnostic activity counts scanned images/frames/failures/captures",
       "passed": true,
-      "detail": "{'unit': 'scan-attempts', 'since': 1797658132319, 'updatedAt': 1797658138793, 'imagesScanned': 2, 'imagesFlagged': 0, 'videoFramesScanned': 1, 'videoFramesFlagged': 0, 'failedInference': 1, 'unavailableCaptures': 1, 'notScanned': 0, 'unavailableBuild': 0, 'queueFailures': 0, 'timeouts': 0, 'averageL"
+      "detail": "{'unit': 'scan-attempts', 'since': 1797659133942, 'updatedAt': 1797659140505, 'imagesScanned': 2, 'imagesFlagged': 0, 'videoFramesScanned': 1, 'videoFramesFlagged': 0, 'failedInference': 1, 'unavailableCaptures': 1, 'notScanned': 0, 'unavailableBuild': 0, 'queueFailures': 0, 'timeouts': 0, 'averageL"
     },
     {
       "name": "model-backed activity reset clears all counters",
@@ -504,7 +504,7 @@
       "detail": "Runtime state: Ready"
     }
   ],
-  "extension_id": "njlhdajdnkbiphmkodlaeeoldbhhgnoe",
+  "extension_id": "fkonkkkdocnkmganiglbbjfgojeojedd",
   "evidence": {
     "overview_model_free": "evidence/phase2d/overview-model-free.png",
     "ai_model_free": "evidence/phase2d/ai-model-free.png",
@@ -517,17 +517,37 @@
   "engine_runtime": {
     "executionProvider": "wasm",
     "initialization": {
-      "startedAt": 1797658129892,
-      "ms": 383,
+      "startedAt": 1797659131537,
+      "ms": 359,
       "outcome": "success",
       "error": ""
     },
-    "inferenceCompleted": 0,
-    "inferenceFailed": 0,
-    "avgInferenceMs": null,
-    "maxInferenceMs": null,
+    "inferenceCompleted": 3,
+    "inferenceFailed": 1,
+    "avgInferenceMs": 182,
+    "maxInferenceMs": 285,
     "timeouts": 0,
     "queueFailures": 0
+  },
+  "activity_before_reset": {
+    "failedInference": 1,
+    "imagesFlagged": 0,
+    "imagesScanned": 2,
+    "latencyCount": 3,
+    "latencyLastMs": 142,
+    "latencyMaxMs": 289,
+    "latencyTotalMs": 553,
+    "notScanned": 0,
+    "queueFailures": 0,
+    "since": 1797659133942,
+    "timeouts": 0,
+    "unavailableBuild": 0,
+    "unavailableCaptures": 1,
+    "unit": "scan-attempts",
+    "updatedAt": 1797659140505,
+    "version": 1,
+    "videoFramesFlagged": 0,
+    "videoFramesScanned": 1
   },
   "passed": 100,
   "failed": 0,

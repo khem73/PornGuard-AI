@@ -338,6 +338,30 @@ from it.
 '''
 
 
+DEV_NOTICES = '''# Third-party notices for the PornGuard AI model-free development build
+
+This model-free development build contains no NudeNet model weights and no
+ONNX Runtime files. AI image detection and video analysis are unavailable.
+
+## NudeNet model - licence status: UNRESOLVED / BLOCKED
+
+The full production package bundles the NudeNet 320n model, whose weight
+licence and training-data rights are unresolved. Public distribution of that
+package remains blocked pending written clarification and legal review.
+No model file is included in this model-free development build.
+
+## Public Suffix List
+
+The domain normalizer uses a pinned Public Suffix List snapshot under
+MPL-2.0. See the full package notice for the snapshot hash and licence text.
+
+## Adult domain lists
+
+The packaged adult-domain lists keep their upstream credits and licences.
+See the full package notice and the list headers for details.
+'''
+
+
 def cmd_dev(args: argparse.Namespace) -> int:
     out = os.path.abspath(args.out) if getattr(args, "out", "") else os.path.join(BASE, "dev", "model-free")
     ext_out = os.path.join(out, "extension")
@@ -389,6 +413,8 @@ def cmd_dev(args: argparse.Namespace) -> int:
         fh.write(DEV_CONFIG)
     with open(os.path.join(out, "README_DEV.md"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(DEV_README)
+    with open(os.path.join(ext_out, "THIRD_PARTY_NOTICES.md"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(DEV_NOTICES)
 
     forbidden = [name for name in ("models", "vendor", "engine.js", "model_nudenet.js") if os.path.exists(os.path.join(ext_out, name))]
     if forbidden:

@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-19 10:03:32",
+  "date": "2026-12-19 11:14:37",
   "browser": "Edg/159.0.4402.55",
   "extension_name": "PornGuard AI - Model-Free Dev",
   "extension_version": "0.14.1",
@@ -122,7 +122,7 @@
         {
           "action": {
             "redirect": {
-              "regexSubstitution": "chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=\\0"
+              "regexSubstitution": "chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=\\0"
             },
             "type": "redirect"
           },
@@ -162,7 +162,7 @@
         {
           "action": {
             "redirect": {
-              "regexSubstitution": "chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=\\0"
+              "regexSubstitution": "chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=\\0"
             },
             "type": "redirect"
           },
@@ -202,7 +202,7 @@
         {
           "action": {
             "redirect": {
-              "regexSubstitution": "chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=\\0"
+              "regexSubstitution": "chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=\\0"
             },
             "type": "redirect"
           },
@@ -242,7 +242,7 @@
         {
           "action": {
             "redirect": {
-              "regexSubstitution": "chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=\\0"
+              "regexSubstitution": "chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=\\0"
             },
             "type": "redirect"
           },
@@ -282,7 +282,7 @@
         {
           "action": {
             "redirect": {
-              "regexSubstitution": "chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=\\0"
+              "regexSubstitution": "chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=\\0"
             },
             "type": "redirect"
           },
@@ -322,7 +322,7 @@
         {
           "action": {
             "redirect": {
-              "regexSubstitution": "chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=\\0"
+              "regexSubstitution": "chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=\\0"
             },
             "type": "redirect"
           },
@@ -362,7 +362,7 @@
         {
           "action": {
             "redirect": {
-              "regexSubstitution": "chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=\\0"
+              "regexSubstitution": "chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=\\0"
             },
             "type": "redirect"
           },
@@ -402,7 +402,7 @@
         {
           "action": {
             "redirect": {
-              "regexSubstitution": "chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=\\0"
+              "regexSubstitution": "chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=\\0"
             },
             "type": "redirect"
           },
@@ -442,7 +442,7 @@
         {
           "action": {
             "redirect": {
-              "regexSubstitution": "chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=\\0"
+              "regexSubstitution": "chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=\\0"
             },
             "type": "redirect"
           },
@@ -482,7 +482,7 @@
         {
           "action": {
             "redirect": {
-              "regexSubstitution": "chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=\\0"
+              "regexSubstitution": "chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=\\0"
             },
             "type": "redirect"
           },
@@ -522,7 +522,7 @@
         {
           "action": {
             "redirect": {
-              "regexSubstitution": "chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=\\0"
+              "regexSubstitution": "chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=\\0"
             },
             "type": "redirect"
           },
@@ -562,7 +562,7 @@
         {
           "action": {
             "redirect": {
-              "regexSubstitution": "chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=\\0"
+              "regexSubstitution": "chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=\\0"
             },
             "type": "redirect"
           },
@@ -602,7 +602,7 @@
         {
           "action": {
             "redirect": {
-              "regexSubstitution": "chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=\\0"
+              "regexSubstitution": "chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=\\0"
             },
             "type": "redirect"
           },
@@ -642,7 +642,7 @@
         {
           "action": {
             "redirect": {
-              "regexSubstitution": "chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=\\0"
+              "regexSubstitution": "chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=\\0"
             },
             "type": "redirect"
           },
@@ -682,7 +682,7 @@
         {
           "action": {
             "redirect": {
-              "regexSubstitution": "chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=\\0"
+              "regexSubstitution": "chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=\\0"
             },
             "type": "redirect"
           },
@@ -722,7 +722,7 @@
         {
           "action": {
             "redirect": {
-              "regexSubstitution": "chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=\\0"
+              "regexSubstitution": "chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=\\0"
             },
             "type": "redirect"
           },
@@ -762,7 +762,7 @@
         {
           "action": {
             "redirect": {
-              "regexSubstitution": "chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=\\0"
+              "regexSubstitution": "chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=\\0"
             },
             "type": "redirect"
           },
@@ -802,7 +802,7 @@
         {
           "action": {
             "redirect": {
-              "regexSubstitution": "chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=\\0"
+              "regexSubstitution": "chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=\\0"
             },
             "type": "redirect"
           },
@@ -842,7 +842,7 @@
         {
           "action": {
             "redirect": {
-              "regexSubstitution": "chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=\\0"
+              "regexSubstitution": "chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=\\0"
             },
             "type": "redirect"
           },
@@ -882,7 +882,7 @@
         {
           "action": {
             "redirect": {
-              "regexSubstitution": "chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=\\0"
+              "regexSubstitution": "chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=\\0"
             },
             "type": "redirect"
           },
@@ -922,7 +922,7 @@
         {
           "action": {
             "redirect": {
-              "regexSubstitution": "chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=\\0"
+              "regexSubstitution": "chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=\\0"
             },
             "type": "redirect"
           },
@@ -962,7 +962,7 @@
         {
           "action": {
             "redirect": {
-              "regexSubstitution": "chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=\\0"
+              "regexSubstitution": "chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=\\0"
             },
             "type": "redirect"
           },
@@ -1002,7 +1002,7 @@
         {
           "action": {
             "redirect": {
-              "regexSubstitution": "chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=\\0"
+              "regexSubstitution": "chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=\\0"
             },
             "type": "redirect"
           },
@@ -1042,7 +1042,7 @@
         {
           "action": {
             "redirect": {
-              "regexSubstitution": "chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=\\0"
+              "regexSubstitution": "chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=\\0"
             },
             "type": "redirect"
           },
@@ -1082,7 +1082,7 @@
         {
           "action": {
             "redirect": {
-              "regexSubstitution": "chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=\\0"
+              "regexSubstitution": "chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=\\0"
             },
             "type": "redirect"
           },
@@ -1122,7 +1122,7 @@
         {
           "action": {
             "redirect": {
-              "regexSubstitution": "chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=\\0"
+              "regexSubstitution": "chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=\\0"
             },
             "type": "redirect"
           },
@@ -1162,7 +1162,7 @@
         {
           "action": {
             "redirect": {
-              "regexSubstitution": "chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=\\0"
+              "regexSubstitution": "chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=\\0"
             },
             "type": "redirect"
           },
@@ -1202,7 +1202,7 @@
         {
           "action": {
             "redirect": {
-              "regexSubstitution": "chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=\\0"
+              "regexSubstitution": "chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=\\0"
             },
             "type": "redirect"
           },
@@ -1242,7 +1242,7 @@
         {
           "action": {
             "redirect": {
-              "regexSubstitution": "chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=\\0"
+              "regexSubstitution": "chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=\\0"
             },
             "type": "redirect"
           },
@@ -1282,7 +1282,7 @@
         {
           "action": {
             "redirect": {
-              "regexSubstitution": "chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=\\0"
+              "regexSubstitution": "chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=\\0"
             },
             "type": "redirect"
           },
@@ -1322,7 +1322,7 @@
         {
           "action": {
             "redirect": {
-              "regexSubstitution": "chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=\\0"
+              "regexSubstitution": "chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=\\0"
             },
             "type": "redirect"
           },
@@ -1362,7 +1362,7 @@
         {
           "action": {
             "redirect": {
-              "regexSubstitution": "chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=\\0"
+              "regexSubstitution": "chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=\\0"
             },
             "type": "redirect"
           },
@@ -1381,75 +1381,75 @@
     "persistence_before_restart": {
       "customBlock": [
         {
-          "createdAt": 1797654814862,
+          "createdAt": 1797659080053,
           "enabled": true,
           "hostname": "enforce-sub.test",
-          "id": "e5d1be7d-6de3-4a31-80f3-0635ea5ec0e3",
+          "id": "d553a5f6-9dfa-4566-b83a-a6d272cfff63",
           "includeSubdomains": true
         },
         {
-          "createdAt": 1797654815468,
+          "createdAt": 1797659080825,
           "enabled": true,
           "hostname": "edited-exact.test",
-          "id": "88dcebe6-4fdd-4c9c-a9b5-8f7680560b4d",
+          "id": "a1ec4c64-de41-475c-a3d5-219c5ac6e95e",
           "includeSubdomains": true
         },
         {
-          "createdAt": 1797654819211,
+          "createdAt": 1797659084366,
           "enabled": true,
           "hostname": "exact-allow.test",
-          "id": "6690e0a1-b125-4568-852b-d456da6f7639",
+          "id": "b32e877c-1593-4495-9ac9-ceea38fb561c",
           "includeSubdomains": true
         },
         {
-          "createdAt": 1797654819663,
+          "createdAt": 1797659084881,
           "enabled": true,
           "hostname": "conflict-host.test",
-          "id": "53b8f457-4818-42e2-b1ad-0f0bc0dfde4e",
+          "id": "7737a74c-38c9-4758-8846-13f79084686c",
           "includeSubdomains": true
         },
         {
-          "createdAt": 1797654820036,
+          "createdAt": 1797659085263,
           "enabled": true,
           "hostname": "bad.allow-parent.test",
-          "id": "a8631d27-3421-45c0-9ce5-c875aeb7b41f",
+          "id": "501db520-308a-443e-94ac-2efe25535b71",
           "includeSubdomains": true
         },
         {
-          "createdAt": 1797654820431,
+          "createdAt": 1797659085682,
           "enabled": true,
           "hostname": "block-parent.test",
-          "id": "f7998b6f-09db-4ada-b526-ff1be80c3640",
+          "id": "1c8018ab-edcf-48a4-9c7a-cf3dd843dd11",
           "includeSubdomains": true
         }
       ],
       "allowList": [
         {
-          "createdAt": 1797654819192,
+          "createdAt": 1797659084139,
           "enabled": true,
           "hostname": "exact-allow.test",
-          "id": "e4d7f824-e17f-441f-8431-ae2aea50a7b2",
+          "id": "610b01d2-d8df-4a22-a853-d7f5c2531086",
           "includeSubdomains": false
         },
         {
-          "createdAt": 1797654819667,
+          "createdAt": 1797659084889,
           "enabled": true,
           "hostname": "conflict-host.test",
-          "id": "c7c53774-b7c3-4f1d-ba5c-2e01b95cecdc",
+          "id": "ea54b10b-8295-4188-a42f-2f9c503aa7d9",
           "includeSubdomains": true
         },
         {
-          "createdAt": 1797654820704,
+          "createdAt": 1797659085952,
           "enabled": true,
           "hostname": "good.block-parent.test",
-          "id": "9d3c8228-772b-4d1d-9307-636e9d2c39dd",
+          "id": "f9c7d48b-44b2-4292-aac2-377d229f27a3",
           "includeSubdomains": true
         },
         {
-          "createdAt": 1797654824293,
+          "createdAt": 1797659089531,
           "enabled": true,
           "hostname": "allow-scan.test",
-          "id": "81072f48-af7f-43f7-b945-c521dd3df001",
+          "id": "a500ac78-74cf-42d0-8970-809437ec6273",
           "includeSubdomains": false
         }
       ]
@@ -1457,7 +1457,7 @@
     "dashboard_after_restart": "evidence/phase2b/dashboard-after-restart.png",
     "dynamic_rules_final_count": 66
   },
-  "extension_id": "bhojhhlmiafigbddclegopnfjeadlodc",
+  "extension_id": "egmifpaeiabpiepbcjafjeigknadeehm",
   "checks": [
     {
       "name": "baseline: extension loaded, rules in redirect mode, no rule error",
@@ -1507,7 +1507,7 @@
     {
       "name": "normalization: uppercase and trailing dot are stored as enforce-sub.test",
       "ok": true,
-      "detail": "{'createdAt': 1797654814862, 'enabled': True, 'hostname': 'enforce-sub.test', 'id': 'e5d1be7d-6de3-4a31-80f3-0635ea5ec0e3', 'includeSubdomains': True}"
+      "detail": "{'createdAt': 1797659080053, 'enabled': True, 'hostname': 'enforce-sub.test', 'id': 'd553a5f6-9dfa-4566-b83a-a6d272cfff63', 'includeSubdomains': True}"
     },
     {
       "name": "dashboard: blocked website appears in table after add",
@@ -1517,7 +1517,7 @@
     {
       "name": "saved: entry has id, enabled, scope and createdAt",
       "ok": true,
-      "detail": "{'createdAt': 1797654814862, 'enabled': True, 'hostname': 'enforce-sub.test', 'id': 'e5d1be7d-6de3-4a31-80f3-0635ea5ec0e3', 'includeSubdomains': True}"
+      "detail": "{'createdAt': 1797659080053, 'enabled': True, 'hostname': 'enforce-sub.test', 'id': 'd553a5f6-9dfa-4566-b83a-a6d272cfff63', 'includeSubdomains': True}"
     },
     {
       "name": "applied: dynamic block rule for enforce-sub.test (host + subdomains) exists",
@@ -1527,17 +1527,17 @@
     {
       "name": "request: enforce-sub.test root is blocked",
       "ok": true,
-      "detail": "{'blocked': True, 'url': 'chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=http://enforce-sub.test:51723/'}"
+      "detail": "{'blocked': True, 'url': 'chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=http://enforce-sub.test:49769/'}"
     },
     {
       "name": "request: www.enforce-sub.test subdomain is blocked",
       "ok": true,
-      "detail": "{'blocked': True, 'url': 'chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=http://www.enforce-sub.test:51723/'}"
+      "detail": "{'blocked': True, 'url': 'chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=http://www.enforce-sub.test:49769/'}"
     },
     {
       "name": "request: unrelated similarly named notenforce-sub.test is not blocked",
       "ok": true,
-      "detail": "{'blocked': False, 'url': 'http://notenforce-sub.test:51723/'}"
+      "detail": "{'blocked': False, 'url': 'http://notenforce-sub.test:49769/'}"
     },
     {
       "name": "rule: similarly named enforce-sub.test.evil.test does not match the site rule",
@@ -1557,12 +1557,12 @@
     {
       "name": "request: exact-host enforce-exact.test root is blocked",
       "ok": true,
-      "detail": "{'blocked': True, 'url': 'chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=http://enforce-exact.test:51723/'}"
+      "detail": "{'blocked': True, 'url': 'chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=http://enforce-exact.test:49769/'}"
     },
     {
       "name": "request: sub.enforce-exact.test is NOT blocked by an exact-host rule",
       "ok": true,
-      "detail": "{'blocked': False, 'url': 'http://sub.enforce-exact.test:51723/'}"
+      "detail": "{'blocked': False, 'url': 'http://sub.enforce-exact.test:49769/'}"
     },
     {
       "name": "rule: testMatchOutcome matches root but not subdomain for exact-host rule",
@@ -1582,7 +1582,7 @@
     {
       "name": "request: uppercase URL host upper-test.test is blocked",
       "ok": true,
-      "detail": "{'blocked': True, 'url': 'chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=http://upper-test.test:51723/'}"
+      "detail": "{'blocked': True, 'url': 'chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=http://upper-test.test:49769/'}"
     },
     {
       "name": "validation: invalid and public-suffix inputs show 'Invalid domain'",
@@ -1622,12 +1622,12 @@
     {
       "name": "request: old host enforce-exact.test is no longer blocked",
       "ok": true,
-      "detail": "{'blocked': False, 'url': 'http://enforce-exact.test:51723/'}"
+      "detail": "{'blocked': False, 'url': 'http://enforce-exact.test:49769/'}"
     },
     {
       "name": "request: edited host edited-exact.test is blocked",
       "ok": true,
-      "detail": "{'blocked': True, 'url': 'chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=http://edited-exact.test:51723/'}"
+      "detail": "{'blocked': True, 'url': 'chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=http://edited-exact.test:49769/'}"
     },
     {
       "name": "dashboard: scope button is present for exact-host entry",
@@ -1647,7 +1647,7 @@
     {
       "name": "request: subdomain child.edited-exact.test is now blocked after scope change",
       "ok": true,
-      "detail": "{'blocked': True, 'url': 'chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=http://child.edited-exact.test:51723/'}"
+      "detail": "{'blocked': True, 'url': 'chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=http://child.edited-exact.test:49769/'}"
     },
     {
       "name": "dashboard: table scope text shows Host + subdomains",
@@ -1667,7 +1667,7 @@
     {
       "name": "request: disabled enforce-sub.test is no longer blocked",
       "ok": true,
-      "detail": "{'blocked': False, 'url': 'http://enforce-sub.test:51723/'}"
+      "detail": "{'blocked': False, 'url': 'http://enforce-sub.test:49769/'}"
     },
     {
       "name": "applied: re-enabled enforce-sub.test rule returns",
@@ -1677,7 +1677,7 @@
     {
       "name": "request: re-enabled enforce-sub.test is blocked again",
       "ok": true,
-      "detail": "{'blocked': True, 'url': 'chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=http://enforce-sub.test:51723/'}"
+      "detail": "{'blocked': True, 'url': 'chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=http://enforce-sub.test:49769/'}"
     },
     {
       "name": "filter: search 'enforce' shows only matching hosts",
@@ -1722,12 +1722,12 @@
     {
       "name": "request: allow-parent.test loads (exception allows request)",
       "ok": true,
-      "detail": "{'blocked': False, 'url': 'http://allow-parent.test:51723/'}"
+      "detail": "{'blocked': False, 'url': 'http://allow-parent.test:49769/'}"
     },
     {
       "name": "request: sub.allow-parent.test loads by subdomain-inclusive exception",
       "ok": true,
-      "detail": "{'blocked': False, 'url': 'http://sub.allow-parent.test:51723/'}"
+      "detail": "{'blocked': False, 'url': 'http://sub.allow-parent.test:49769/'}"
     },
     {
       "name": "conflict: adding a blocked host covered by an exact trusted entry asks for confirmation",
@@ -1747,12 +1747,12 @@
     {
       "name": "request: exact-allow.test root loads (exact allowlist wins)",
       "ok": true,
-      "detail": "{'blocked': False, 'url': 'http://exact-allow.test:51723/'}"
+      "detail": "{'blocked': False, 'url': 'http://exact-allow.test:49769/'}"
     },
     {
       "name": "request: sub.exact-allow.test is blocked (exact allowlist does not cover subdomains)",
       "ok": true,
-      "detail": "{'blocked': True, 'url': 'chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=http://sub.exact-allow.test:51723/'}"
+      "detail": "{'blocked': True, 'url': 'chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=http://sub.exact-allow.test:49769/'}"
     },
     {
       "name": "conflict: same host in both lists is kept in both lists (not silently deleted)",
@@ -1777,7 +1777,7 @@
     {
       "name": "request: conflict-host.test loads (exception wins)",
       "ok": true,
-      "detail": "{'blocked': False, 'url': 'http://conflict-host.test:51723/'}"
+      "detail": "{'blocked': False, 'url': 'http://conflict-host.test:49769/'}"
     },
     {
       "name": "conflict: narrower blocked subdomain under an allowed parent asks for confirmation",
@@ -1797,7 +1797,7 @@
     {
       "name": "request: narrower blocked subdomain bad.allow-parent.test loads (parent allowlist wins)",
       "ok": true,
-      "detail": "{'blocked': False, 'url': 'http://bad.allow-parent.test:51723/'}"
+      "detail": "{'blocked': False, 'url': 'http://bad.allow-parent.test:49769/'}"
     },
     {
       "name": "trusted: narrower trusted subdomain under a blocked parent is saved without a conflict warning",
@@ -1812,22 +1812,22 @@
     {
       "name": "request: parent block-parent.test is blocked",
       "ok": true,
-      "detail": "{'blocked': True, 'url': 'chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=http://block-parent.test:51723/'}"
+      "detail": "{'blocked': True, 'url': 'chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=http://block-parent.test:49769/'}"
     },
     {
       "name": "request: other.block-parent.test is blocked",
       "ok": true,
-      "detail": "{'blocked': True, 'url': 'chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=http://other.block-parent.test:51723/'}"
+      "detail": "{'blocked': True, 'url': 'chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=http://other.block-parent.test:49769/'}"
     },
     {
       "name": "request: trusted good.block-parent.test loads",
       "ok": true,
-      "detail": "{'blocked': False, 'url': 'http://good.block-parent.test:51723/'}"
+      "detail": "{'blocked': False, 'url': 'http://good.block-parent.test:49769/'}"
     },
     {
       "name": "request: x.good.block-parent.test loads (trusted subdomain includes its subdomains)",
       "ok": true,
-      "detail": "{'blocked': False, 'url': 'http://x.good.block-parent.test:51723/'}"
+      "detail": "{'blocked': False, 'url': 'http://x.good.block-parent.test:49769/'}"
     },
     {
       "name": "trusted: disabling a trusted exception saves enabled=false",
@@ -1847,7 +1847,7 @@
     {
       "name": "request: good.block-parent.test is blocked again after its exception is disabled",
       "ok": true,
-      "detail": "{'blocked': True, 'url': 'chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=http://good.block-parent.test:51723/'}"
+      "detail": "{'blocked': True, 'url': 'chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=http://good.block-parent.test:49769/'}"
     },
     {
       "name": "trusted: re-enabling a trusted entry asks for bypass confirmation",
@@ -1862,7 +1862,7 @@
     {
       "name": "request: good.block-parent.test loads again after its exception is re-enabled",
       "ok": true,
-      "detail": "{'blocked': False, 'url': 'http://good.block-parent.test:51723/'}"
+      "detail": "{'blocked': False, 'url': 'http://good.block-parent.test:49769/'}"
     },
     {
       "name": "trusted: edit updates the trusted hostname",
@@ -1892,7 +1892,7 @@
     {
       "name": "request: deleted trusted host loads as a normal site",
       "ok": true,
-      "detail": "{'blocked': False, 'url': 'http://allow-parent2.test:51723/'}"
+      "detail": "{'blocked': False, 'url': 'http://allow-parent2.test:49769/'}"
     },
     {
       "name": "dashboard: delete removes the blocked website",
@@ -1907,7 +1907,7 @@
     {
       "name": "request: deleted upper-test.test is no longer blocked",
       "ok": true,
-      "detail": "{'blocked': False, 'url': 'http://upper-test.test:51723/'}"
+      "detail": "{'blocked': False, 'url': 'http://upper-test.test:49769/'}"
     },
     {
       "name": "content: custom keyword still hides matching text on a normal site (Phase 2A intact)",
@@ -1942,7 +1942,7 @@
     {
       "name": "request: rules still block enforce-sub.test after the failed update",
       "ok": true,
-      "detail": "{'blocked': True, 'url': 'chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=http://enforce-sub.test:51723/'}"
+      "detail": "{'blocked': True, 'url': 'chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=http://enforce-sub.test:49769/'}"
     },
     {
       "name": "rules: failed rule update records ruleMode=failed and an error message",
@@ -1957,7 +1957,7 @@
     {
       "name": "request: previous block still works while rule update is failed",
       "ok": true,
-      "detail": "{'blocked': True, 'url': 'chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=http://enforce-sub.test:51723/'}"
+      "detail": "{'blocked': True, 'url': 'chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=http://enforce-sub.test:49769/'}"
     },
     {
       "name": "rules: rule update recovers after the failure is cleared",
@@ -1977,7 +1977,7 @@
     {
       "name": "backup: exported entries include scope and enabled state",
       "ok": true,
-      "detail": "[{'createdAt': 1797654814862, 'enabled': True, 'hostname': 'enforce-sub.test', 'id': 'e5d1be7d-6de3-4a31-80f3-0635ea5ec0e3', 'includeSubdomains': True}, {'createdAt': 1797654815468, 'enabled': True, 'hostname': 'edited-exact.test', 'id': '88dcebe6-4fdd-4c9c-a9b5-8f7680560b4d', 'includeSubdomains': True}]"
+      "detail": "[{'createdAt': 1797659080053, 'enabled': True, 'hostname': 'enforce-sub.test', 'id': 'd553a5f6-9dfa-4566-b83a-a6d272cfff63', 'includeSubdomains': True}, {'createdAt': 1797659080825, 'enabled': True, 'hostname': 'edited-exact.test', 'id': 'a1ec4c64-de41-475c-a3d5-219c5ac6e95e', 'includeSubdomains': True}]"
     },
     {
       "name": "backup: malformed JSON is rejected and Apply is disabled",
@@ -2027,7 +2027,7 @@
     {
       "name": "backup: valid exported backup previews and enables Apply",
       "ok": true,
-      "detail": "{'out': 'Valid backup.\\nWill replace 18 settings.\\nCustom blocked: 6\\nAllowlisted: 4', 'disabled': False}"
+      "detail": "{'out': 'Valid backup.\\nWill replace 19 settings.\\nCustom blocked: 6\\nAllowlisted: 4', 'disabled': False}"
     },
     {
       "name": "backup: restore through the settings page restores website entries",
@@ -2042,7 +2042,7 @@
     {
       "name": "request: restored edited-exact.test is blocked again",
       "ok": true,
-      "detail": "{'blocked': True, 'url': 'chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=http://edited-exact.test:51723/'}"
+      "detail": "{'blocked': True, 'url': 'chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=http://edited-exact.test:49769/'}"
     },
     {
       "name": "backup: bulk-valid.test not in the backup is removed by restore",
@@ -2072,12 +2072,12 @@
     {
       "name": "request: block still enforced after browser restart",
       "ok": true,
-      "detail": "{'blocked': True, 'url': 'chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=http://block-parent.test:51723/'}"
+      "detail": "{'blocked': True, 'url': 'chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=http://block-parent.test:49769/'}"
     },
     {
       "name": "request: trusted exception still enforced after browser restart",
       "ok": true,
-      "detail": "{'blocked': False, 'url': 'http://good.block-parent.test:51723/'}"
+      "detail": "{'blocked': False, 'url': 'http://good.block-parent.test:49769/'}"
     },
     {
       "name": "persistence: dashboard shows website entries after browser restart",
@@ -2087,17 +2087,17 @@
     {
       "name": "migration: legacy string arrays are converted to per-entry objects",
       "ok": true,
-      "detail": "{'customBlock': [{'createdAt': 1797654833390, 'enabled': True, 'hostname': 'legacy-block.test', 'id': 'aece1430-f3f0-46d8-8074-6aee25824349', 'includeSubdomains': True}], 'allowList': [{'createdAt': 1797654833390, 'enabled': True, 'hostname': 'legacy-allow.test', 'id': 'b55b5a13-b413-4f56-a898-cd53992acd05', 'includeSubdomains': True}]}"
+      "detail": "{'customBlock': [{'createdAt': 1797659098378, 'enabled': True, 'hostname': 'legacy-block.test', 'id': '2149006c-b872-4aba-a5bf-f7eab983fd10', 'includeSubdomains': True}], 'allowList': [{'createdAt': 1797659098378, 'enabled': True, 'hostname': 'legacy-allow.test', 'id': '57f2806c-ffbf-430d-9a25-46a7ccea6ede', 'includeSubdomains': True}]}"
     },
     {
       "name": "migration: duplicate legacy strings collapse to one entry",
       "ok": true,
-      "detail": "[{'createdAt': 1797654833390, 'enabled': True, 'hostname': 'legacy-block.test', 'id': 'aece1430-f3f0-46d8-8074-6aee25824349', 'includeSubdomains': True}]"
+      "detail": "[{'createdAt': 1797659098378, 'enabled': True, 'hostname': 'legacy-block.test', 'id': '2149006c-b872-4aba-a5bf-f7eab983fd10', 'includeSubdomains': True}]"
     },
     {
       "name": "migration: migrated entries are enabled, subdomain-inclusive, with id and createdAt",
       "ok": true,
-      "detail": "{'block': [{'createdAt': 1797654833390, 'enabled': True, 'hostname': 'legacy-block.test', 'id': 'aece1430-f3f0-46d8-8074-6aee25824349', 'includeSubdomains': True}], 'allow': [{'createdAt': 1797654833390, 'enabled': True, 'hostname': 'legacy-allow.test', 'id': 'b55b5a13-b413-4f56-a898-cd53992acd05', 'includeSubdomains': True}]}"
+      "detail": "{'block': [{'createdAt': 1797659098378, 'enabled': True, 'hostname': 'legacy-block.test', 'id': '2149006c-b872-4aba-a5bf-f7eab983fd10', 'includeSubdomains': True}], 'allow': [{'createdAt': 1797659098378, 'enabled': True, 'hostname': 'legacy-allow.test', 'id': '57f2806c-ffbf-430d-9a25-46a7ccea6ede', 'includeSubdomains': True}]}"
     },
     {
       "name": "migration: migrated block entry gets a working DNR rule",
@@ -2112,12 +2112,12 @@
     {
       "name": "request: migrated legacy-block.test is blocked",
       "ok": true,
-      "detail": "{'blocked': True, 'url': 'chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=http://legacy-block.test:51723/'}"
+      "detail": "{'blocked': True, 'url': 'chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=http://legacy-block.test:49769/'}"
     },
     {
       "name": "request: migrated legacy-allow.test loads",
       "ok": true,
-      "detail": "{'blocked': False, 'url': 'http://legacy-allow.test:51723/'}"
+      "detail": "{'blocked': False, 'url': 'http://legacy-allow.test:49769/'}"
     },
     {
       "name": "migration: dashboard displays migrated entries",
@@ -2127,7 +2127,7 @@
     {
       "name": "persistence: migrated entries survive a further browser restart as objects",
       "ok": true,
-      "detail": "{'customBlock': [{'createdAt': 1797654833390, 'enabled': True, 'hostname': 'legacy-block.test', 'id': 'aece1430-f3f0-46d8-8074-6aee25824349', 'includeSubdomains': True}], 'allowList': [{'createdAt': 1797654833390, 'enabled': True, 'hostname': 'legacy-allow.test', 'id': 'b55b5a13-b413-4f56-a898-cd53992acd05', 'includeSubdomains': True}]}"
+      "detail": "{'customBlock': [{'createdAt': 1797659098378, 'enabled': True, 'hostname': 'legacy-block.test', 'id': '2149006c-b872-4aba-a5bf-f7eab983fd10', 'includeSubdomains': True}], 'allowList': [{'createdAt': 1797659098378, 'enabled': True, 'hostname': 'legacy-allow.test', 'id': '57f2806c-ffbf-430d-9a25-46a7ccea6ede', 'includeSubdomains': True}]}"
     },
     {
       "name": "persistence: migrated rule enforces after restart",
@@ -2137,7 +2137,7 @@
     {
       "name": "request: migrated legacy-block.test still blocked after restart",
       "ok": true,
-      "detail": "{'blocked': True, 'url': 'chrome-extension://bhojhhlmiafigbddclegopnfjeadlodc/blocked.html?u=http://legacy-block.test:51723/'}"
+      "detail": "{'blocked': True, 'url': 'chrome-extension://egmifpaeiabpiepbcjafjeigknadeehm/blocked.html?u=http://legacy-block.test:49769/'}"
     },
     {
       "name": "limit: 200-entry stored list is applied as rules",

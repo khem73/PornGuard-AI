@@ -64,7 +64,7 @@ function runtimeMetrics() {
     inferenceCompleted,
     inferenceFailed,
     avgInferenceMs: inferenceCompleted ? Math.round(inferenceTotalMs / inferenceCompleted) : null,
-    maxInferenceMs: inferenceCompleted ? inferenceMaxMs : null,
+    maxInferenceMs: inferenceCompleted ? Math.round(inferenceMaxMs) : null,
     timeouts: timeoutCount,
     queueFailures,
   };

@@ -1,0 +1,24 @@
+{
+  "folder": "dist/pornguard-ai-v031-dev",
+  "zip": "dist/pornguard-ai-v031-dev.zip",
+  "zipBytes": 17117048,
+  "zipSha256": "bfda1a0114235250e1dda532a357287b87f77986c8632e956ae183f66a9d52cd",
+  "files": 47,
+  "folderBytes": 37436625,
+  "keyFiles": {
+    "manifest.json": "a13ad899426fb28f200ebe483caef26142a9e2350f0dbc9d8f2bcfd5616e1bfa",
+    "background.js": "7bc5be5d9c56a6ed0f2d84049310825da95e7d65714da24e1e67c7c7754d0075",
+    "content.js": "936c7ce069f4b07a85d22e42dfaaa08e6c952969f8b218dfa8311e4f23840539",
+    "dashboard.html": "82485dcbb0dd339081b8bd30b4f92b5808563385d81f4d0b1dca27cbd405e3b9",
+    "dashboard.js": "1ef0e39d66877516d33177f36dbc05cb7a01b336659403f49b8b5bfdc3ff465c",
+    "offscreen.js": "7d64f4b2026ea8e4896b978e06017d92af749d023f0a98d2b4740c0021fe1d20",
+    "activity.js": "0deb220df13a5ec67acac08a13f499a6f37273969764358fe91d79810f44f163",
+    "ai_status.js": "b1dbe9654f7221d4a0c521fa677e7399ee22a5c6b9b6479cab2b560c98b7b018",
+    "shorts_settings.js": "8cef7ad438f0e6910e2783fdd48ef098b653ad40a10d19ca341d0c8228657ff9",
+    "diagnostics.js": "f30ceda535ff3f2edca906a81340e6a8032e78722afd583ae8ff7388dfac38fb",
+    "models/nudenet-320n.onnx": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f",
+    "vendor/ort/ort.wasm.min.mjs": "c21d9c326d453a4a61398270c804d5979e118540597cb0c07f7b3d64e6098234",
+    "vendor/ort/ort-wasm-simd-threaded.mjs": "30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3",
+    "vendor/ort/ort-wasm-simd-threaded.wasm": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d"
+  }
+}

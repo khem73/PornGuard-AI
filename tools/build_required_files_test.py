@@ -25,7 +25,8 @@ BUILD = os.path.join(BASE, "build.py")
 REQUIRED = [
     "manifest.json", "background.js", "content.js", "content.css", "popup.html",
     "popup.js", "options.html", "options.js", "blocked.html", "blocked.js",
-    "onboarding.html", "onboarding.js", "settings.js", "rules.js", "policy.js",
+    "onboarding.html", "onboarding.js", "settings.js", "shorts_settings.js", "activity.js",
+    "ai_status.js", "rules.js", "policy.js",
     "domains.js", "psl_data.js", "keywords.js", "ai_config.js", "model_nudenet.js",
     "categories.json", "blocklist.txt", "blocklist-meta.json", "rules/adult.json",
     "offscreen.html", "offscreen.js", "engine.js", "icons/icon16.png",

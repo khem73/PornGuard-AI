@@ -239,7 +239,7 @@ console.log("policy: remembered records");
     { explicit_score: 0.4, suggestive_score: 0.1, verdict: "explicit", ts: 1 },
     "low"
   );
-  check("a valid record is scored for the chosen sensitivity", low.verdict === "safe");
+  check("a stored explicit verdict below the low threshold is rejected for rescan", low.error === "invalid-record" && low.verdict === undefined);
 
   const invalidRecords = [
     ["null", null],
