@@ -1,5 +1,6 @@
 import { getSettings, saveSettings } from "./settings.js";
 import { normalizeDomain } from "./domains.js";
+import { SHORTS_PLATFORMS, normalizeShortsPlatforms } from "./shorts_settings.js";
 
 const sections = document.querySelectorAll("nav button[data-section]");
 const panels = document.querySelectorAll("main section");
@@ -14,6 +15,7 @@ function showSection(name) {
 sections.forEach((b) => b.addEventListener("click", () => {
   showSection(b.dataset.section);
   if (b.dataset.section === "websites" && !window.__wbLoaded) { window.__wbLoaded = true; loadWebsites(); }
+  if (b.dataset.section === "shorts") loadShorts();
 }));
 
 const openOpts = document.getElementById("openOptions");
@@ -521,6 +523,71 @@ if (wbBulkApply) wbBulkApply.addEventListener("click", async () => {
   await persistWebsites();
   renderWebsites();
   showToast("Imported");
+});
+
+// ---------- Shorts & Reels ----------
+
+let shortsSettings = null;
+
+async function loadShorts() {
+  shortsSettings = await getSettings();
+  renderShorts();
+}
+
+function renderShorts() {
+  const tbody = document.getElementById("shortsTable");
+  if (!tbody || !shortsSettings) return;
+  const master = shortsSettings.shorts !== false;
+  const prefs = normalizeShortsPlatforms(shortsSettings.shortsPlatforms);
+  document.getElementById("shortsMaster").checked = master;
+  tbody.innerHTML = "";
+  for (const platform of SHORTS_PLATFORMS) {
+    const tr = document.createElement("tr");
+    const name = document.createElement("td");
+    name.textContent = platform.label;
+    const hosts = document.createElement("td");
+    hosts.textContent = platform.hostText;
+    const activeTd = document.createElement("td");
+    activeTd.textContent = master ? (prefs[platform.id] ? "Active" : "Off") : "Off (master switch off)";
+    const prefTd = document.createElement("td");
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.className = "shortsPlatform";
+    cb.dataset.platform = platform.id;
+    cb.checked = prefs[platform.id] !== false;
+    cb.addEventListener("change", async () => {
+      const current = await getSettings();
+      const next = normalizeShortsPlatforms(current.shortsPlatforms);
+      next[platform.id] = cb.checked;
+      shortsSettings = await saveSettings({ shortsPlatforms: next });
+      renderShorts();
+      showToast("Saved");
+    });
+    prefTd.appendChild(cb);
+    const verify = document.createElement("td");
+    verify.className = "muted";
+    verify.textContent = `${platform.verification.toUpperCase()}: ${platform.verificationText}`;
+    tr.appendChild(name);
+    tr.appendChild(hosts);
+    tr.appendChild(activeTd);
+    tr.appendChild(prefTd);
+    tr.appendChild(verify);
+    tbody.appendChild(tr);
+  }
+  const activeList = SHORTS_PLATFORMS.filter((p) => master && prefs[p.id] !== false).map((p) => p.label);
+  document.getElementById("shortsStatus").textContent = master
+    ? `Master switch is on. Active platforms: ${activeList.length ? activeList.join(", ") : "none"}.`
+    : `Master switch is off: all platform protections are off. Saved choices: ${SHORTS_PLATFORMS.map((p) => `${p.label} ${prefs[p.id] ? "on" : "off"}`).join(", ")}.`;
+}
+
+const shortsMaster = document.getElementById("shortsMaster");
+if (shortsMaster) shortsMaster.addEventListener("change", async () => {
+  const current = await getSettings();
+  // Turning the master off keeps shortsPlatforms unchanged.
+  shortsSettings = await saveSettings({ shorts: shortsMaster.checked });
+  if (!shortsSettings.shortsPlatforms) shortsSettings.shortsPlatforms = normalizeShortsPlatforms(current.shortsPlatforms);
+  renderShorts();
+  showToast("Saved");
 });
 
 loadKeywords();

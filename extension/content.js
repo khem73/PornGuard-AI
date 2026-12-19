@@ -10,6 +10,7 @@
     revealSuggestive: true,
     blockAdult: true,
     shorts: true,
+    shortsPlatforms: { youtube: true, instagram: true, facebook: true },
     allowList: [],
     customKeywords: [],
   };
@@ -117,17 +118,54 @@
     "tiktok.com",
   ];
 
-  // Shorts and Reels feeds. A link is hidden with the card around it.
-  const SHORTS_SELECTORS = [
-    "ytd-reel-shelf-renderer",
-    "ytd-shorts",
-    "ytm-reel-shelf-renderer",
-    'a[href^="/shorts/"]',
-    'a[href^="/reel/"]',
-    'a[href^="/reels/"]',
-    '[aria-label="Reels"]',
-    '[aria-label="Shorts"]',
-  ];
+  // Shorts and Reels: one separate detector per platform. Keep the host lists
+  // and route shapes in step with extension/shorts_settings.js.
+  const SHORTS_PLATFORMS = {
+    youtube: {
+      id: "youtube",
+      hosts: ["youtube.com"],
+      entrySelectors: [
+        "ytd-reel-shelf-renderer",
+        "ytm-reel-shelf-renderer",
+        'a[href^="/shorts/"]',
+        'a[href="/shorts"]',
+        '[aria-label="Shorts"]',
+      ],
+      cardSelectors:
+        "ytd-rich-item-renderer, ytd-video-renderer, ytd-grid-video-renderer, ytd-playlist-video-renderer, ytd-compact-video-renderer",
+      routePattern: /^\/shorts(\/|$)/,
+      playerSelectors: ["ytd-shorts", "ytd-reel-video-renderer", "#shorts-container", "main video"],
+      notice: "PornGuard AI: YouTube Shorts are hidden. Open a normal video or page.",
+    },
+    instagram: {
+      id: "instagram",
+      hosts: ["instagram.com"],
+      entrySelectors: [
+        'a[href^="/reel/"]',
+        'a[href^="/reels/"]',
+        'a[href="/reels"]',
+        '[aria-label="Reels"]',
+      ],
+      cardSelectors: "article, div[role='listitem']",
+      routePattern: /^\/reels?(\/|$)/,
+      playerSelectors: ["main video", "article video", "[role='main'] video"],
+      notice: "PornGuard AI: Instagram Reels are hidden. Open a normal post or page.",
+    },
+    facebook: {
+      id: "facebook",
+      hosts: ["facebook.com"],
+      entrySelectors: [
+        'a[href*="/reel/"]',
+        'a[href*="/reels/"]',
+        "[aria-label=\"Reels\"]",
+        "[aria-label=\"Reel\"]",
+      ],
+      cardSelectors: "div[role='article'], article",
+      routePattern: /^\/(reels?|watch\/reel)(\/|$)/,
+      playerSelectors: ["main video", "[role='main'] video", "div[role='article'] video"],
+      notice: "PornGuard AI: Facebook Reels are hidden. Open a normal post or page.",
+    },
+  };
   const VIDEO_SAMPLE_MS = 2500;
   const MAX_VIDEO_SAMPLES = 20;
 
@@ -159,7 +197,12 @@
   async function loadSettings() {
     try {
       const stored = await chrome.storage.local.get(["settings", "aiMode"]);
-      settings = { ...DEFAULTS, ...(stored.settings || {}) };
+      const savedSettings = stored.settings || {};
+      settings = {
+        ...DEFAULTS,
+        ...savedSettings,
+        shortsPlatforms: { ...DEFAULTS.shortsPlatforms, ...(savedSettings.shortsPlatforms || {}) },
+      };
       // The worker writes this when it loads the rules. A model-free build
       // says so at once, so the first page does not send a scan per picture.
       if (stored.aiMode === "none") aiUnavailable = true;
@@ -385,22 +428,120 @@
     return SOCIAL_HOSTS.some((d) => host === d || host.endsWith("." + d));
   }
 
-  function applyShorts() {
-    if (!settings.shorts) return;
-    for (const selector of SHORTS_SELECTORS) {
-      document.querySelectorAll(selector).forEach((el) => {
-        const card =
-          el.closest(
-            "ytd-rich-item-renderer, ytd-item-section-renderer, article, li, div[role='listitem']"
-          ) || el;
-        card.classList.add("guardian-shorts-hidden");
-      });
+  function platformForHost() {
+    const host = normalizeHostText(location.hostname);
+    if (!host) return null;
+    for (const id of Object.keys(SHORTS_PLATFORMS)) {
+      const platform = SHORTS_PLATFORMS[id];
+      if (platform.hosts.some((h) => host === h || host.endsWith("." + h))) return platform;
     }
-    if (/^\/(shorts|reels?)\//.test(location.pathname)) {
-      document.querySelectorAll("main video, article video").forEach((video) => {
-        video.classList.add("guardian-shorts-hidden");
+    return null;
+  }
+
+  let shortsHref = "";
+  let shortsNotice = null;
+
+  function showShortsNotice(text, platformId) {
+    if (!shortsNotice) {
+      shortsNotice = document.createElement("div");
+      shortsNotice.className = "guardian-shorts-notice";
+      (document.body || document.documentElement).appendChild(shortsNotice);
+    }
+    shortsNotice.textContent = text;
+    shortsNotice.dataset.platform = platformId;
+  }
+
+  function hideShortsNotice() {
+    if (shortsNotice) {
+      shortsNotice.remove();
+      shortsNotice = null;
+    }
+  }
+
+  function clearShorts(platformId) {
+    document.querySelectorAll("[data-guardian-shorts]").forEach((el) => {
+      if (!platformId || el.dataset.guardianShorts === platformId) {
+        el.classList.remove("guardian-shorts-hidden");
+        delete el.dataset.guardianShorts;
+      }
+    });
+    if (!platformId || (shortsNotice && shortsNotice.dataset.platform === platformId)) hideShortsNotice();
+  }
+
+  function hideForPlatform(el, platform) {
+    if (!el || el === document.body || el === document.documentElement) return false;
+    if (el.dataset.guardianShorts === platform.id) return false;
+    if (el.closest && el.closest(".guardian-shorts-hidden")) return false;
+    el.classList.add("guardian-shorts-hidden");
+    el.dataset.guardianShorts = platform.id;
+    return true;
+  }
+
+  function applyPlatformShorts(platform) {
+    let changed = 0;
+    for (const selector of platform.entrySelectors) {
+      let list = [];
+      try {
+        list = document.querySelectorAll(selector);
+      } catch (err) {
+        continue;
+      }
+      list.forEach((el) => {
+        if (el.closest && el.closest(".guardian-shorts-hidden")) return;
+        let target = el;
+        if (el.matches && el.matches("a, [aria-label]")) {
+          const card = el.closest ? el.closest(platform.cardSelectors) : null;
+          if (card) target = card;
+        }
+        if (hideForPlatform(target, platform)) changed += 1;
       });
-      showChip("PornGuard AI: short videos are off. Open a normal page.");
+      if (changed > 400) break; // keep work bounded on very large pages
+    }
+    if (platform.routePattern.test(location.pathname || "")) {
+      for (const selector of platform.playerSelectors) {
+        let list = [];
+        try {
+          list = document.querySelectorAll(selector);
+        } catch (err) {
+          continue;
+        }
+        list.forEach((el) => {
+          if (hideForPlatform(el, platform)) changed += 1;
+        });
+      }
+      showShortsNotice(platform.notice, platform.id);
+    } else if (shortsNotice && shortsNotice.dataset.platform === platform.id) {
+      hideShortsNotice();
+    }
+    return changed;
+  }
+
+  function shortsActive(platform) {
+    if (!settings.enabled) return false;
+    if (siteAllowed()) return false;
+    if (settings.shorts !== true) return false;
+    const prefs = settings.shortsPlatforms || DEFAULTS.shortsPlatforms;
+    return prefs[platform.id] !== false;
+  }
+
+  function applyShorts() {
+    const platform = platformForHost();
+    if (!platform) {
+      hideShortsNotice();
+      return;
+    }
+    if (!shortsActive(platform)) {
+      clearShorts(platform.id);
+      shortsHref = location.href;
+      return;
+    }
+    // Single-page navigation: remove stale marks before applying the new route.
+    if (shortsHref && shortsHref !== location.href) clearShorts(platform.id);
+    shortsHref = location.href;
+    try {
+      applyPlatformShorts(platform);
+    } catch (err) {
+      // A defect in one platform must not stop keywords, media or other platforms.
     }
   }
 
@@ -669,7 +810,7 @@
       clearAll();
       return;
     }
-    if (settings.shorts) applyShorts();
+    applyShorts();
     if (aiUnavailable) updateChip();
     scheduleKeywordScan();
     if (settings.blockAdult && !aiUnavailable) {
@@ -826,6 +967,7 @@
   function clearAll() {
     scanGeneration += 1;
     stopAllVideos();
+    clearShorts();
     document.querySelectorAll("[data-guardian]").forEach((el) => {
       el.classList.remove("guardian-explicit", "guardian-suggestive", "guardian-hide");
       el.removeAttribute("data-guardian");
@@ -852,6 +994,8 @@
       const observer = new MutationObserver(scheduleSweep);
       observer.observe(document.documentElement, { childList: true, subtree: true });
       window.addEventListener("scroll", scheduleSweep, { passive: true });
+      window.addEventListener("popstate", scheduleSweep);
+      window.addEventListener("hashchange", scheduleSweep);
     });
   }
 
@@ -861,7 +1005,14 @@
     const hasAiMode = Boolean(changes.aiMode);
     if (!hasSettings && !hasAiMode) return;
     const wasEnabled = settings.enabled;
-    if (hasSettings) settings = { ...DEFAULTS, ...(changes.settings.newValue || {}) };
+    if (hasSettings) {
+      const nextSettings = changes.settings.newValue || {};
+      settings = {
+        ...DEFAULTS,
+        ...nextSettings,
+        shortsPlatforms: { ...DEFAULTS.shortsPlatforms, ...(nextSettings.shortsPlatforms || {}) },
+      };
+    }
     if (hasAiMode) {
       if (changes.aiMode.newValue === "none") {
         aiUnavailable = true;

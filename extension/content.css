@@ -38,6 +38,20 @@ video.guardian-hide,
   display: none !important;
 }
 
+.guardian-shorts-notice {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 2147483646;
+  max-width: 360px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(17, 24, 39, 0.94);
+  color: #f9fafb;
+  font: 500 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
 #guardian-chip {
   position: fixed;
   right: 16px;

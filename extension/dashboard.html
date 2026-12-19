@@ -140,7 +140,18 @@
 
       <section id="section-shorts" class="hidden">
         <h2>Shorts &amp; Reels</h2>
-        <div class="card"><p class="muted">Independent Shorts/Reels switches are planned. Use legacy settings for the global switch.</p></div>
+        <div class="card">
+          <p class="muted">Hide short-form feeds and entry points on each platform. Normal videos, posts and messages are kept. The master switch disables all platform protections but saves the platform choices. The legacy Shorts switch controls the same master setting.</p>
+          <div class="row">
+            <label><input type="checkbox" id="shortsMaster" /> Shorts &amp; Reels protection (master switch)</label>
+          </div>
+          <p class="muted" id="shortsStatus"></p>
+          <table>
+            <thead><tr><th>Platform</th><th>Hostnames</th><th>Protection</th><th>Saved choice</th><th>Implementation and verification</th></tr></thead>
+            <tbody id="shortsTable"></tbody>
+          </table>
+          <p class="muted" style="margin-top:12px">Verification status is shown exactly as tested. Synthetic browser fixtures pass in Edge. Live service page structures are not verified here because normal access is limited or requires login.</p>
+        </div>
       </section>
 
       <section id="section-ai" class="hidden">

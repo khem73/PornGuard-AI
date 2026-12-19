@@ -4,6 +4,7 @@
 // `revealSuggestive`. A user who updates keeps their choice.
 
 import { normalizeDomain, domainMatches, websiteEntryHostname, websiteEntryEnabled, websiteEntryIncludesSubdomains } from "./domains.js";
+import { SHORTS_PLATFORM_DEFAULTS, normalizeShortsPlatforms } from "./shorts_settings.js";
 
 export const DEFAULTS = {
   // Content protection (AI)
@@ -14,7 +15,8 @@ export const DEFAULTS = {
 
   // Feature cards
   blockAdult: true, // adult websites + the AI that finds new ones
-  shorts: true, // Shorts / Reels feeds
+  shorts: true, // Shorts / Reels master switch
+  shortsPlatforms: { ...SHORTS_PLATFORM_DEFAULTS }, // saved per-platform choices
   safeSearch: true,
   quotes: true,
   customMessage: "",
@@ -76,6 +78,7 @@ export async function getSettings() {
     ...DEFAULTS,
     ...saved,
     categories: { ...DEFAULTS.categories, ...(saved.categories || {}) },
+    shortsPlatforms: normalizeShortsPlatforms(saved.shortsPlatforms),
   };
   // Migrate legacy string-array website lists to per-entry objects once.
   let migrated = false;

@@ -36,6 +36,26 @@ export function validateBackup(obj) {
     if (incoming[key] === undefined) { next[key] = DEFAULTS[key]; continue; }
     const val = incoming[key];
     const def = DEFAULTS[key];
+    if (key === "shortsPlatforms") {
+      if (!val || typeof val !== "object" || Array.isArray(val)) {
+        errors.push(`${key} must be an object.`);
+        continue;
+      }
+      const known = Object.keys(def);
+      const unknown = Object.keys(val).filter((id) => !known.includes(id));
+      if (unknown.length) errors.push(`Unknown Shorts/Reels platform: ${unknown.join(", ")}`);
+      const clean = { ...def };
+      for (const id of known) {
+        if (val[id] === undefined) continue;
+        if (typeof val[id] !== "boolean") {
+          errors.push(`${key}.${id} must be boolean.`);
+          continue;
+        }
+        clean[id] = val[id];
+      }
+      next[key] = clean;
+      continue;
+    }
     if (key === "customKeywords") {
       if (!Array.isArray(val)) { errors.push(`${key} must be an array.`); continue; }
       const cleaned = [];
