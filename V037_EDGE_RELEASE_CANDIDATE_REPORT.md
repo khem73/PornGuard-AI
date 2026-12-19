@@ -38,9 +38,9 @@ V036.1 starting HEAD: 73924847f0f81373a3c4941302e8a1949f559571
 
 ## CI
 
-Push run: https://github.com/khem73/PornGuard-AI/actions/runs/50504160630 (SUCCESS)
-Pull request run: https://github.com/khem73/PornGuard-AI/actions/runs/50504146238 (SUCCESS)
-Artifact: https://api.github.com/repos/khem73/PornGuard-AI/actions/artifacts/17315977196/zip (pornguard-ai-public-beta, 30-day retention)
+Push run: https://github.com/khem73/PornGuard-AI/actions/runs/50504375646 (event push, SUCCESS, HEAD 4cec0dfa76bf4af6f4188e229d2c3e5cebc84c9e)
+Pull request run: https://github.com/khem73/PornGuard-AI/actions/runs/50504380102 (event pull_request, SUCCESS, same HEAD)
+Artifact: https://api.github.com/repos/khem73/PornGuard-AI/actions/artifacts/17316008591/zip (pornguard-ai-public-beta, 30-day retention)
 
 ## V035 historical hash (preserved)
 

@@ -9,7 +9,7 @@
 | Edge regression | PASS (suites green on V036 identical code; candidate has no code change) |
 | Website acceptance | BLOCKED (corporate proxy policy, 127.0.0.1:8888) |
 | Edge lifecycle | PASS |
-| CI | PASS (push run https://github.com/khem73/PornGuard-AI/actions/runs/50504160630; PR run https://github.com/khem73/PornGuard-AI/actions/runs/50504146238) |
+| CI | PASS (push run https://github.com/khem73/PornGuard-AI/actions/runs/50504375646, event push, HEAD 4cec0dfa76bf4af6f4188e229d2c3e5cebc84c9e; PR run https://github.com/khem73/PornGuard-AI/actions/runs/50504380102, event pull_request, same HEAD) |
 | Permissions/privacy | CLEAR |
 | Third-party rights | CLEAR (with conditions: StevenBlack upstream commit pinning; oisd licence text match) |
 | Microsoft policy compatibility | UNCERTAIN (content-filtering extension naming adult content; clarification route documented) |
