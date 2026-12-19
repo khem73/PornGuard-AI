@@ -756,6 +756,7 @@ chrome.runtime.onInstalled.addListener((details) => {
   if (details && details.reason === "install") openWelcome();
 });
 
+
 function openWelcome() {
   chrome.tabs.create({ url: chrome.runtime.getURL("onboarding.html") }).catch(() => {});
 }
