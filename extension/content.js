@@ -191,6 +191,10 @@
   const MAX_POSTERS = 400;
   const videoTimers = new WeakMap();
   const activeVideos = new Set();
+  // Activity-only bookkeeping: elements already reported to the worker so a
+  // repeated sweep never counts the same item twice on this page load.
+  let notScannedSeen = new WeakSet();
+  let captureUnavailableVideos = new WeakSet();
 
   // ------------------------------------------------------------- settings
 
@@ -362,7 +366,7 @@
     const generation = scanGeneration;
     let request;
     request = chrome.runtime
-      .sendMessage({ type: "classify", url })
+      .sendMessage({ type: "classify", url, mediaKind: "image" })
       .then((result) => {
         if (generation === scanGeneration && settings.enabled) cacheResult(url, result);
         return result;
@@ -377,6 +381,31 @@
   function noteFailure() {
     failures += 1;
     if (failures === 3 && settings.enabled && !siteAllowed() && !aiUnavailable) showChip(AI_DOWN);
+  }
+
+  // Send one activity event to the worker. Only an event name and a count are
+  // sent; no URL, page text or image data is included.
+  function sendActivityEvent(event, count) {
+    try {
+      chrome.runtime.sendMessage({ type: "activityEvent", event, count }).catch(() => {});
+    } catch (err) {
+      // activity reporting must never disturb page protection
+    }
+  }
+
+  // Count media elements that are visible near the viewport but cannot be
+  // scanned because AI image detection is unavailable or turned off. One count
+  // per element per page load. These are never reported as clean.
+  function reportNotScanned() {
+    let count = 0;
+    document.querySelectorAll("img, video").forEach((el) => {
+      if (notScannedSeen.has(el)) return;
+      if (!nearViewport(el)) return;
+      if (!mediaUrl(el)) return;
+      notScannedSeen.add(el);
+      count += 1;
+    });
+    if (count > 0) sendActivityEvent("notScanned", count);
   }
 
   // Drop the "done" mark so the next sweep asks again, and give the scan
@@ -673,11 +702,17 @@
       }
       samples += 1;
       const frame = captureFrame(video);
-      if (!frame) return;
+      if (!frame) {
+        if (!captureUnavailableVideos.has(video)) {
+          captureUnavailableVideos.add(video);
+          sendActivityEvent("captureUnavailable", 1);
+        }
+        return;
+      }
       if (samples >= MAX_VIDEO_SAMPLES) stopVideo(video);
       let result = null;
       try {
-        result = await chrome.runtime.sendMessage({ type: "classifyData", dataUrl: frame });
+        result = await chrome.runtime.sendMessage({ type: "classifyData", dataUrl: frame, mediaKind: "video_frame" });
       } catch (err) {
         if (generation === scanGeneration && settings.enabled) noteFailure();
         return;
@@ -734,6 +769,7 @@
     const generation = scanGeneration;
 
     if (el.tagName === "VIDEO") {
+      captureUnavailableVideos.delete(el);
       if (el.poster) scanPoster(el, generation);
       stopVideo(el); // a new source starts new samples
       watchVideo(el);
@@ -747,7 +783,7 @@
     }
 
     const request = url.startsWith("data:")
-      ? chrome.runtime.sendMessage({ type: "classifyData", dataUrl: url })
+      ? chrome.runtime.sendMessage({ type: "classifyData", dataUrl: url, mediaKind: "image" })
       : sharedClassify(url);
 
     request
@@ -816,6 +852,8 @@
     if (settings.blockAdult && !aiUnavailable) {
       document.querySelectorAll("img, video").forEach(scanMedia);
       if (onSocialSite()) scanBackgrounds();
+    } else {
+      reportNotScanned();
     }
   }
 
@@ -974,6 +1012,8 @@
     });
     hideChip();
     lastUrl = new WeakMap();
+    notScannedSeen = new WeakSet();
+    captureUnavailableVideos = new WeakSet();
     seenPosters.clear();
     verdictCache.clear();
     pending.clear();

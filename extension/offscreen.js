@@ -35,6 +35,41 @@ let providerGeneration = 0;
 let stalledProvider = null;
 let requestSerial = 0;
 
+// Runtime performance counters. They describe this offscreen page only and
+// are never persisted; the page is recreated after five quiet minutes.
+let initStartedAt = null;
+let initMs = null;
+let initOutcome = "not-started";
+let initError = "";
+let inferenceCompleted = 0;
+let inferenceFailed = 0;
+let inferenceTotalMs = 0;
+let inferenceMaxMs = 0;
+let timeoutCount = 0;
+let queueFailures = 0;
+
+function shortError(err) {
+  return String(err && err.message ? err.message : err).slice(0, 120);
+}
+
+function runtimeMetrics() {
+  return {
+    executionProvider: "wasm",
+    initialization: {
+      startedAt: initStartedAt,
+      ms: initMs,
+      outcome: initOutcome,
+      error: initError,
+    },
+    inferenceCompleted,
+    inferenceFailed,
+    avgInferenceMs: inferenceCompleted ? Math.round(inferenceTotalMs / inferenceCompleted) : null,
+    maxInferenceMs: inferenceCompleted ? inferenceMaxMs : null,
+    timeouts: timeoutCount,
+    queueFailures,
+  };
+}
+
 const queue = createQueue(MAX_QUEUE);
 
 // --------------------------------------------------------------- provider
@@ -59,19 +94,37 @@ async function getProvider() {
     providerLoading = (async () => {
       // Production call: only the config from ai_config.js. No loaders or
       // provider id from any message or setting reaches the factory.
-      const created = await createRuntimeProvider({ config: AI_CONFIG });
-      await created.load();
-      if (startedGeneration !== providerGeneration) {
-        // Disposed or replaced while loading: release and fail closed.
-        try {
-          await created.dispose();
-        } catch (err) {
-          // ignore release errors
+      initStartedAt = Date.now();
+      initMs = null;
+      initOutcome = "pending";
+      initError = "";
+      const initStarted = performance.now();
+      try {
+        const created = await createRuntimeProvider({ config: AI_CONFIG });
+        await created.load();
+        initMs = Math.round(performance.now() - initStarted);
+        initOutcome = "success";
+        if (startedGeneration !== providerGeneration) {
+          // Disposed or replaced while loading: release and fail closed.
+          try {
+            await created.dispose();
+          } catch (err) {
+            // ignore release errors
+          }
+          initOutcome = "failed";
+          initError = "provider-stale";
+          throw new Error("provider-stale");
         }
-        throw new Error("provider-stale");
+        provider = created;
+        return created;
+      } catch (err) {
+        if (initOutcome === "pending") {
+          initMs = Math.round(performance.now() - initStarted);
+          initOutcome = "failed";
+          initError = shortError(err);
+        }
+        throw err;
       }
-      provider = created;
-      return created;
     })();
   }
   try {
@@ -123,10 +176,23 @@ function classifyWithDeadline(active, payload, startedGeneration) {
   const token = ++requestSerial;
   return new Promise((resolve, reject) => {
     let done = false;
+    const callStarted = performance.now();
+    const recordSettled = (ok) => {
+      if (!ok) {
+        inferenceFailed += 1;
+        return;
+      }
+      const ms = Math.max(0, performance.now() - callStarted);
+      inferenceCompleted += 1;
+      inferenceTotalMs += ms;
+      inferenceMaxMs = Math.max(inferenceMaxMs, ms);
+    };
     const timer = setTimeout(() => {
       if (done) return;
       done = true;
       requestSerial += 1;
+      timeoutCount += 1;
+      inferenceFailed += 1;
       if (provider === active && startedGeneration === providerGeneration) {
         stalledProvider = active;
       }
@@ -146,9 +212,11 @@ function classifyWithDeadline(active, payload, startedGeneration) {
           done = true;
           clearTimeout(timer);
           if (token !== requestSerial || startedGeneration !== providerGeneration) {
+            recordSettled(false);
             resolve({ error: "stale-provider" });
             return;
           }
+          recordSettled(!(result && result.error));
           resolve(result);
         },
         (err) => {
@@ -159,6 +227,7 @@ function classifyWithDeadline(active, payload, startedGeneration) {
           }
           done = true;
           clearTimeout(timer);
+          recordSettled(false);
           reject(err);
         }
       );
@@ -267,7 +336,10 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       const invalid = checkProviderResult(result);
       return invalid || result;
     })
-      .then(sendResponse)
+      .then((result) => {
+        if (result && result.error === "busy") queueFailures += 1;
+        sendResponse(result);
+      })
       .catch((err) => {
         const reason = String(err && err.message ? err.message : err);
         const missing = /HTTP 404/.test(reason);
@@ -309,6 +381,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       queue: queue.getLength(),
       labels: MODEL_FREE ? 0 : AI_CONFIG.labelCount,
       threads: 1,
+      runtime: MODEL_FREE ? null : runtimeMetrics(),
     });
     return false;
   }

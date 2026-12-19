@@ -277,23 +277,34 @@ console.log("content.js: model-free build never pretends a picture is safe");
     /image and video checks are unavailable/i.test(chip?.textContent || ""),
     chip?.textContent
   );
-  const before = env.messages.length;
+  const scanMessages = () => env.messages.filter((m) => m.type === "classify" || m.type === "classifyData");
+  const before = scanMessages().length;
   for (let i = 0; i < 3; i += 1) {
     env.runInterval();
     await flush(30);
   }
   check(
     "model-free stops scanning after the unavailable answer",
-    env.messages.length === before,
-    `${env.messages.length} vs ${before}`
+    scanMessages().length === before,
+    `${scanMessages().length} vs ${before}`
   );
+  const notScannedEvents = env.messages.filter((m) => m.type === "activityEvent" && m.event === "notScanned");
+  check(
+    "unscanned pictures are reported once per element as not scanned",
+    notScannedEvents.reduce((sum, m) => sum + (m.count || 0), 0) === 3,
+    JSON.stringify(notScannedEvents)
+  );
+  check("activity events contain no URL or image data", notScannedEvents.every((m) => Object.keys(m).sort().join(",") === "count,event,type"));
 }
 
 console.log("content.js: a known model-free mode sends no scan requests");
 {
   const media = [1, 2].map((i) => ({ tag: "IMG", url: `https://example.com/n${i}.jpg` }));
   const env = await start({ media, storage: { aiMode: "none" } }, async () => ({ verdict: "safe" }));
-  check("no picture request is sent", env.messages.length === 0, String(env.messages.length));
+  const pictureRequests = env.messages.filter((m) => m.type === "classify" || m.type === "classifyData");
+  check("no picture request is sent", pictureRequests.length === 0, JSON.stringify(env.messages));
+  const notScannedEvents = env.messages.filter((m) => m.type === "activityEvent" && m.event === "notScanned");
+  check("two unscanned pictures are reported as not scanned", notScannedEvents.reduce((sum, m) => sum + (m.count || 0), 0) === 2, JSON.stringify(env.messages));
   check("no picture is marked", marked(env).length === 0);
   const chip = env.chip();
   check(

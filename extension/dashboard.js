@@ -1,6 +1,15 @@
-import { getSettings, saveSettings } from "./settings.js";
+import { getSettings, saveSettings, isLocked, protectionState } from "./settings.js";
 import { normalizeDomain } from "./domains.js";
 import { SHORTS_PLATFORMS, normalizeShortsPlatforms } from "./shorts_settings.js";
+import {
+  ACTIVITY_DEFINITIONS,
+  ACTIVITY_UNIT_NOTE,
+  averageLatencyMs,
+  normalizeActivity,
+  successfulScanRate,
+} from "./activity.js";
+import { describeAiStatus } from "./ai_status.js";
+import { buildDiagnostic } from "./diagnostics.js";
 
 const sections = document.querySelectorAll("nav button[data-section]");
 const panels = document.querySelectorAll("main section");
@@ -16,6 +25,10 @@ sections.forEach((b) => b.addEventListener("click", () => {
   showSection(b.dataset.section);
   if (b.dataset.section === "websites" && !window.__wbLoaded) { window.__wbLoaded = true; loadWebsites(); }
   if (b.dataset.section === "shorts") loadShorts();
+  if (b.dataset.section === "overview") loadOverview();
+  if (b.dataset.section === "ai") loadAi();
+  if (b.dataset.section === "activity") loadActivity();
+  if (b.dataset.section === "settings") loadSettingsSection();
 }));
 
 const openOpts = document.getElementById("openOptions");
@@ -24,6 +37,10 @@ if (openOpts) openOpts.addEventListener("click", () => {
 });
 const goOpts1 = document.getElementById("goOptions1");
 if (goOpts1) goOpts1.addEventListener("click", () => {
+  chrome.tabs.create({ url: chrome.runtime.getURL("options.html") });
+});
+const goOpts2 = document.getElementById("goOptions2");
+if (goOpts2) goOpts2.addEventListener("click", () => {
   chrome.tabs.create({ url: chrome.runtime.getURL("options.html") });
 });
 
@@ -590,5 +607,442 @@ if (shortsMaster) shortsMaster.addEventListener("change", async () => {
   showToast("Saved");
 });
 
+// ---------- Phase 2D: AI Protection, Activity, Settings, Overview ----------
+
+const REASON_TEXT = {
+  "protection-off": "Protection is off, so all protections are paused.",
+  "model-not-bundled": "This model-free build does not include the AI model. Website and keyword filtering still work; pictures and videos are not checked.",
+  "model-loading": "The local model is loading. This can take a few seconds.",
+  "model-not-started": "The local model has not been started yet. Use Start / warm up local model.",
+  "engine-unavailable": "The local AI engine could not be reached. Website and keyword filtering may still work.",
+  "block-page-unavailable": "The AI is ready, but the browser refused the custom block page; sites are blocked without it.",
+  "site-rules-limited": "The AI is ready, but some website rules could not be applied.",
+  "model-ready": "The local AI model is ready.",
+  "unsupported-provider": "The configured AI provider is not supported by this build.",
+  "invalid-config": "The AI runtime configuration is invalid.",
+};
+
+function reasonText(code) {
+  const c = String(code || "");
+  if (!c) return "";
+  if (REASON_TEXT[c]) return REASON_TEXT[c];
+  return `Engine detail: ${c.slice(0, 120)}`;
+}
+
+function setTableRows(tbody, rows) {
+  if (!tbody) return;
+  tbody.innerHTML = "";
+  rows.forEach((row) => {
+    const tr = document.createElement("tr");
+    const th = document.createElement("th");
+    th.textContent = row[0];
+    const td = document.createElement("td");
+    if (row[2] === "muted") td.className = "muted";
+    td.textContent = row[1];
+    tr.appendChild(th);
+    tr.appendChild(td);
+    tbody.appendChild(tr);
+  });
+}
+
+async function readSnapshot() {
+  const settings = await getSettings();
+  let engine = null;
+  try {
+    engine = await chrome.runtime.sendMessage({ type: "engineStatus" });
+  } catch (err) {
+    engine = null;
+  }
+  let rule = { ruleMode: "off", ruleError: "" };
+  try {
+    const reply = await chrome.runtime.sendMessage({ type: "ruleStatus" });
+    if (reply && typeof reply === "object") rule = reply;
+  } catch (err) {
+    try {
+      rule = await chrome.storage.local.get({ ruleMode: "off", ruleError: "" });
+    } catch (err2) {
+      rule = { ruleMode: "off", ruleError: "" };
+    }
+  }
+  let storedActivity = null;
+  try {
+    const stored = await chrome.storage.local.get("activity");
+    storedActivity = normalizeActivity(stored.activity);
+  } catch (err) {
+    storedActivity = normalizeActivity(null);
+  }
+  const status = describeAiStatus({
+    settings,
+    engine,
+    ruleMode: rule.ruleMode || "off",
+    ruleError: rule.ruleError || "",
+  });
+  return { settings, engine, rule, status, activity: storedActivity };
+}
+
+// ---------- Overview ----------
+
+async function loadOverview() {
+  let snap = null;
+  try {
+    snap = await readSnapshot();
+  } catch (err) {
+    const el = document.getElementById("ovStatusText");
+    if (el) el.textContent = "Could not read extension status.";
+    return;
+  }
+  const { settings, engine, rule, status, activity: act } = snap;
+  const prot = protectionState({
+    enabled: settings.enabled,
+    engine,
+    ruleMode: rule.ruleMode,
+    ruleError: rule.ruleError,
+  });
+  document.getElementById("ovStatusText").textContent = settings.enabled ? prot.text : "Protection is off.";
+  document.getElementById("ovAiText").textContent = `${status.buildType === "model-backed" ? "Model-backed" : "Model-free"} build · Runtime: ${status.runtimeLabel}`;
+  document.getElementById("ovSitesText").textContent = `Rule mode: ${rule.ruleMode || "off"}. Custom blocked websites: ${(settings.customBlock || []).length}. Trusted exceptions: ${(settings.allowList || []).length}.`;
+  document.getElementById("ovKeywordsText").textContent = `Custom keywords: ${(settings.customKeywords || []).length}.`;
+  const prefs = normalizeShortsPlatforms(settings.shortsPlatforms);
+  const active = SHORTS_PLATFORMS.filter((p) => settings.shorts === true && prefs[p.id] !== false).map((p) => p.label);
+  document.getElementById("ovShortsText").textContent = settings.shorts === true
+    ? `Master switch on. Active platforms: ${active.length ? active.join(", ") : "none"}.`
+    : "Master switch off. Saved platform choices are kept.";
+  document.getElementById("ovActivityText").textContent = `Images scanned: ${act.imagesScanned} (${act.imagesFlagged} flagged). Video frames scanned: ${act.videoFramesScanned} (${act.videoFramesFlagged} flagged). Failed inference: ${act.failedInference}. Not scanned: ${act.notScanned}.`;
+}
+
+const ovRefresh = document.getElementById("ovRefresh");
+if (ovRefresh) ovRefresh.addEventListener("click", () => loadOverview());
+
+// ---------- AI Protection ----------
+
+let aiSnapshot = null;
+let aiWarming = false;
+
+function renderAi() {
+  if (!aiSnapshot) return;
+  const { engine, status } = aiSnapshot;
+  const buildEl = document.getElementById("aiBuildType");
+  const stateEl = document.getElementById("aiRuntimeState");
+  if (buildEl) buildEl.textContent = `Build type: ${status.buildType}`;
+  if (stateEl) stateEl.textContent = `Runtime state: ${status.runtimeLabel}`;
+  const reasonEl = document.getElementById("aiRuntimeReason");
+  if (reasonEl) reasonEl.textContent = reasonText(status.reason);
+
+  const capBody = document.getElementById("aiCapabilities");
+  if (capBody) {
+    capBody.innerHTML = "";
+    Object.values(status.capabilities).forEach((cap) => {
+      const tr = document.createElement("tr");
+      const name = document.createElement("td");
+      name.textContent = cap.label;
+      const avail = document.createElement("td");
+      avail.textContent = cap.available ? "Available" : "Unavailable";
+      const note = document.createElement("td");
+      note.className = "muted";
+      note.textContent = cap.available ? "Connected to the live engine." : reasonText(cap.reason);
+      tr.append(name, avail, note);
+      capBody.appendChild(tr);
+    });
+  }
+
+  const runtime = engine && engine.runtime && typeof engine.runtime === "object" ? engine.runtime : null;
+  const init = runtime && runtime.initialization ? runtime.initialization : null;
+  const runtimeRows = [
+    ["Model initialization outcome", init ? String(init.outcome || "not-started") : status.modelFree ? "Not available (model-free build)" : "Not started"],
+    ["Model initialization time", init && Number.isFinite(init.ms) ? `${init.ms} ms` : "No data"],
+    ["ONNX execution provider", runtime ? String(runtime.executionProvider || "unknown") : status.modelFree ? "None (model-free build)" : "Not started"],
+    ["Completed inferences", runtime ? String(Number(runtime.inferenceCompleted || 0)) : "No data"],
+    ["Average inference latency", runtime && runtime.avgInferenceMs !== null && runtime.avgInferenceMs !== undefined ? `${runtime.avgInferenceMs} ms` : "No data yet"],
+    ["Maximum inference latency", runtime && runtime.maxInferenceMs !== null && runtime.maxInferenceMs !== undefined ? `${runtime.maxInferenceMs} ms` : "No data yet"],
+    ["Failed inferences (runtime)", runtime ? String(Number(runtime.inferenceFailed || 0)) : "No data"],
+    ["Timeouts", runtime ? String(Number(runtime.timeouts || 0)) : "No data"],
+    ["Queue failures (busy)", runtime ? String(Number(runtime.queueFailures || 0)) : "No data"],
+  ];
+  
+  // Successful scan rate comes from persisted activity, not the short-lived runtime.
+  const rate = successfulScanRate(aiSnapshot.activity);
+  const average = averageLatencyMs(aiSnapshot.activity);
+  runtimeRows.push(["Successful scan rate (activity)", rate === null ? "No data yet" : `${rate}% of completed attempts`]);
+  runtimeRows.push(["Average scan latency (activity)", average === null ? "No data yet" : `${average} ms`]);
+  setTableRows(document.getElementById("aiRuntimeTable"), runtimeRows);
+}
+
+async function loadAi(autoWarm = true) {
+  let snap = null;
+  try {
+    snap = await readSnapshot();
+  } catch (err) {
+    const msg = document.getElementById("aiStatusMsg");
+    if (msg) msg.textContent = "Could not read AI engine status.";
+    return;
+  }
+  aiSnapshot = snap;
+  renderAi();
+  if (
+    autoWarm &&
+    !aiWarming &&
+    snap.settings.enabled &&
+    snap.status.buildType === "model-backed" &&
+    snap.engine &&
+    !snap.engine.unavailable &&
+    !snap.engine.error &&
+    snap.status.runtimeState === "initializing"
+  ) {
+    warmAi();
+  }
+}
+
+async function warmAi() {
+  if (aiWarming) return;
+  aiWarming = true;
+  const msg = document.getElementById("aiStatusMsg");
+  if (msg) msg.textContent = "Loading the local AI model...";
+  let outcome = "";
+  try {
+    const reply = await chrome.runtime.sendMessage({ type: "warmUp" });
+    if (reply && reply.ready) outcome = `Local model ready (${reply.ms} ms).`;
+    else if (reply && reply.modelFree) outcome = "This model-free build does not bundle the AI model. Website and keyword filtering remain available.";
+    else if (reply && reply.error) outcome = `Model could not start: ${reasonText(reply.reason || reply.error)}`;
+    else outcome = "Model warm-up request completed.";
+  } catch (err) {
+    outcome = "Model warm-up request failed. Refresh status to try again.";
+  }
+  let tries = 0;
+  while (tries < 20) {
+    tries += 1;
+    await new Promise((resolve) => setTimeout(resolve, 700));
+    try {
+      aiSnapshot = await readSnapshot();
+      renderAi();
+    } catch (err) {
+      // keep waiting for a later poll
+    }
+    if (aiSnapshot && aiSnapshot.status.runtimeState !== "initializing") break;
+  }
+  aiWarming = false;
+  if (msg) msg.textContent = "";
+  await loadAi(false);
+  if (msg) msg.textContent = outcome;
+  // The outcome line replaces the transient reason text once warming ends.
+  const reasonEl = document.getElementById("aiRuntimeReason");
+  if (reasonEl && outcome) reasonEl.textContent = `${reasonText(aiSnapshot && aiSnapshot.status ? aiSnapshot.status.reason : "")} ${outcome}`.trim();
+}
+
+const aiWarmBtn = document.getElementById("aiWarmUp");
+if (aiWarmBtn) aiWarmBtn.addEventListener("click", () => warmAi());
+const aiRefresh = document.getElementById("aiRefresh");
+if (aiRefresh) aiRefresh.addEventListener("click", () => loadAi(false));
+
+// ---------- Activity & Diagnostics ----------
+
+let activityState = null;
+
+function renderActivity() {
+  const act = normalizeActivity(activityState);
+  const unitNote = document.getElementById("activityUnit");
+  if (unitNote) unitNote.textContent = `${ACTIVITY_UNIT_NOTE} Unit: scan attempts.`;
+  const tbody = document.getElementById("activityTable");
+  if (!tbody) return;
+  tbody.innerHTML = "";
+  const rows = ACTIVITY_DEFINITIONS.map((def) => ({
+    label: def.label,
+    value: String(Number(act[def.key] || 0)),
+    definition: def.definition,
+  }));
+  const average = averageLatencyMs(act);
+  const rate = successfulScanRate(act);
+  rows.push({
+    label: "Average inference latency",
+    value: average === null ? "No data" : `${average} ms`,
+    definition: "Mean latency in milliseconds for attempts that returned a valid verdict. No latency is recorded for failed or skipped attempts.",
+  });
+  rows.push({
+    label: "Successful scan rate",
+    value: rate === null ? "No data" : `${rate}%`,
+    definition: "Successful valid scans divided by (valid scans + failed inference attempts). This is not an accuracy measure.",
+  });
+  rows.forEach((row) => {
+    const tr = document.createElement("tr");
+    const label = document.createElement("td");
+    label.textContent = row.label;
+    const value = document.createElement("td");
+    value.textContent = row.value;
+    const def = document.createElement("td");
+    def.className = "muted";
+    def.textContent = row.definition;
+    tr.append(label, value, def);
+    tbody.appendChild(tr);
+  });
+  const status = document.getElementById("activityStatus");
+  if (status) status.textContent = `Counters since ${new Date(act.since).toLocaleString()}. Updated ${new Date(act.updatedAt).toLocaleString()}.`;
+}
+
+async function loadActivity() {
+  try {
+    const stored = await chrome.storage.local.get("activity");
+    activityState = normalizeActivity(stored.activity);
+  } catch (err) {
+    activityState = normalizeActivity(null);
+  }
+  renderActivity();
+}
+
+const activityRefresh = document.getElementById("activityRefresh");
+if (activityRefresh) activityRefresh.addEventListener("click", async () => {
+  await loadActivity();
+  showToast("Activity refreshed");
+});
+const activityReset = document.getElementById("activityReset");
+if (activityReset) activityReset.addEventListener("click", async () => {
+  try {
+    const reply = await chrome.runtime.sendMessage({ type: "resetActivity" });
+    if (reply && reply.ok) showToast("Activity reset");
+    else showToast("Could not reset activity");
+  } catch (err) {
+    showToast("Could not reset activity");
+  }
+  await loadActivity();
+  const status = document.getElementById("activityStatus");
+  if (status) status.textContent = `Activity was reset. Counters since ${new Date(activityState.since).toLocaleString()}.`;
+});
+
+let lastDiagnosticJson = "";
+
+async function generateDiagnostic() {
+  const snap = await readSnapshot();
+  const report = buildDiagnostic({
+    settings: snap.settings,
+    engine: snap.engine,
+    aiAvailable: snap.status.capabilities.imageScanning.available,
+    extensionVersion: chrome.runtime.getManifest().version,
+    ruleMode: snap.rule.ruleMode || "off",
+    ruleError: snap.rule.ruleError || "",
+    activity: snap.activity,
+  });
+  lastDiagnosticJson = JSON.stringify(report, null, 2);
+  const preview = document.getElementById("diagnosticPreview");
+  if (preview) preview.textContent = lastDiagnosticJson;
+  const status = document.getElementById("diagnosticStatus");
+  if (status) status.textContent = "Diagnostic preview generated. It contains no private page data.";
+  return report;
+}
+
+const diagnosticBuild = document.getElementById("diagnosticBuild");
+if (diagnosticBuild) diagnosticBuild.addEventListener("click", async () => {
+  try {
+    await generateDiagnostic();
+  } catch (err) {
+    const status = document.getElementById("diagnosticStatus");
+    if (status) status.textContent = "Could not generate diagnostic.";
+  }
+});
+const diagnosticDownload = document.getElementById("diagnosticDownload");
+if (diagnosticDownload) diagnosticDownload.addEventListener("click", async () => {
+  try {
+    if (!lastDiagnosticJson) await generateDiagnostic();
+    const blob = new Blob([lastDiagnosticJson], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "pornguard-diagnostic.json";
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("Diagnostic downloaded");
+  } catch (err) {
+    showToast("Could not download diagnostic");
+  }
+});
+
+// ---------- General Settings ----------
+
+let generalSettings = null;
+
+function renderSettings() {
+  if (!generalSettings) return;
+  const s = generalSettings;
+  const locked = isLocked(s);
+  const notice = document.getElementById("settingsNotice");
+  if (notice) {
+    notice.textContent = locked
+      ? "Settings are locked by the Long Sentence commitment. Legacy settings controls require the confirmation sentence to change locked options."
+      : "Changes are saved immediately and apply to the live engine.";
+  }
+  const set = (id, value) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.checked = Boolean(value);
+    el.disabled = locked;
+  };
+  set("setEnabled", s.enabled !== false);
+  set("setBlockAdult", s.blockAdult !== false);
+  set("setSafeSearch", s.safeSearch !== false);
+  set("setQuotes", s.quotes !== false);
+  set("setReveal", s.revealSuggestive !== false);
+  const sens = document.getElementById("setSensitivity");
+  if (sens) {
+    sens.value = s.sensitivity || "medium";
+    sens.disabled = locked;
+  }
+  const mode = document.getElementById("setMode");
+  if (mode) {
+    mode.value = s.mode || "blur";
+    mode.disabled = locked;
+  }
+}
+
+async function loadSettingsSection() {
+  generalSettings = await getSettings();
+  renderSettings();
+  const status = document.getElementById("settingsStatus");
+  if (status) status.textContent = "";
+}
+
+async function saveGeneral(patch) {
+  const current = await getSettings();
+  if (isLocked(current)) {
+    generalSettings = current;
+    renderSettings();
+    const status = document.getElementById("settingsStatus");
+    if (status) status.textContent = "Settings are locked. No change was saved.";
+    return;
+  }
+  generalSettings = await saveSettings(patch);
+  try {
+    await chrome.runtime.sendMessage({ type: "refreshRules" });
+  } catch (err) {
+    // rule refresh happens on the next worker alarm if this fails
+  }
+  renderSettings();
+  const status = document.getElementById("settingsStatus");
+  if (status) status.textContent = "Saved.";
+  showToast("Saved");
+}
+
+function bindGeneralSwitch(id, key) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.addEventListener("change", () => {
+    if (!generalSettings) {
+      loadSettingsSection().then(() => saveGeneral({ [key]: el.checked }));
+      return;
+    }
+    saveGeneral({ [key]: el.checked });
+  });
+}
+
+bindGeneralSwitch("setEnabled", "enabled");
+bindGeneralSwitch("setBlockAdult", "blockAdult");
+bindGeneralSwitch("setSafeSearch", "safeSearch");
+bindGeneralSwitch("setQuotes", "quotes");
+bindGeneralSwitch("setReveal", "revealSuggestive");
+
+const setSensitivity = document.getElementById("setSensitivity");
+if (setSensitivity) setSensitivity.addEventListener("change", () => saveGeneral({ sensitivity: setSensitivity.value }));
+const setMode = document.getElementById("setMode");
+if (setMode) setMode.addEventListener("change", () => saveGeneral({ mode: setMode.value }));
+
+// initial state
+showSection("overview");
 loadKeywords();
+loadOverview();
 // load websites lazily when the section is opened

@@ -17,6 +17,7 @@ import { buildRules, categoryList, KEYWORDS } from "./rules.js";
 import { validateRemoteUpdate } from "./domains.js";
 import { AI_CONFIG, MODEL_FREE, MODEL_FREE_REASON } from "./ai_config.js";
 import { allowlistedProviderMetadata } from "./provider_factory.js";
+import { emptyActivity, normalizeActivity, recordAttempt, recordEvent } from "./activity.js";
 
 const BLOCKLIST_FILE = "blocklist.txt";
 const BIG_META_FILE = "blocklist-meta.json";
@@ -110,6 +111,55 @@ let memoryLoading = null;
 let saveTimer = null;
 let creating = null;
 let rulesTimer = null;
+
+// ---------------------------------------------------------------- activity
+
+let activityCache = null;
+let activityChain = Promise.resolve();
+
+async function loadActivity() {
+  if (activityCache) return activityCache;
+  try {
+    const stored = await chrome.storage.local.get("activity");
+    activityCache = normalizeActivity(stored.activity);
+  } catch (err) {
+    activityCache = emptyActivity();
+  }
+  return activityCache;
+}
+
+function mutateActivity(mutator) {
+  activityChain = activityChain
+    .then(async () => {
+      const current = await loadActivity();
+      mutator(current);
+      current.updatedAt = Date.now();
+      await chrome.storage.local.set({ activity: current });
+    })
+    .catch(() => {});
+  return activityChain;
+}
+
+function activityErrorCode(result) {
+  if (!result || typeof result !== "object" || Array.isArray(result)) return "invalid-result";
+  if (!result.error) {
+    return ["safe", "explicit", "suggestive"].includes(result.verdict) ? "" : "invalid-verdict";
+  }
+  const reason = result.reason || "";
+  if (result.modelFree === true || reason === "model-not-bundled") return "model-not-bundled";
+  if (result.error === "busy") return "busy";
+  if (result.error === "inference-timeout" || reason === "provider-stalled") return "inference-timeout";
+  return String(result.error);
+}
+
+async function noteClassify(kind, result, latencyMs) {
+  const verdict =
+    result && !result.error && ["safe", "explicit", "suggestive"].includes(result.verdict)
+      ? result.verdict
+      : null;
+  const errorCode = activityErrorCode(result);
+  await mutateActivity((a) => recordAttempt(a, { kind, verdict, errorCode, latencyMs }));
+}
 
 // Chrome sends extension messages as JSON, so a Uint8Array arrives as a plain
 // object and the offscreen page cannot decode it. Base64 is the safe way to
@@ -469,10 +519,14 @@ async function engineStatus() {
 
 // ---------------------------------------------------------------- classify
 
-async function classifyUrl(url) {
+async function classifyUrl(url, kind = "image") {
   const settings = await getSettings();
   if (!settings.enabled || !settings.blockAdult) return { verdict: "safe", skipped: true };
-  if (MODEL_FREE || AI_CONFIG.provider === "none") return modelFreeResult();
+  if (MODEL_FREE || AI_CONFIG.provider === "none") {
+    const free = modelFreeResult();
+    await noteClassify(kind, free, null);
+    return free;
+  }
 
   await loadMemory();
   const known = memory.get(url);
@@ -486,53 +540,88 @@ async function classifyUrl(url) {
   let blob;
   try {
     const res = await fetch(url, { credentials: "include" });
-    if (!res.ok) return { error: "fetch-failed" };
+    if (!res.ok) {
+      const failed = { error: "fetch-failed" };
+      await noteClassify(kind, failed, null);
+      return failed;
+    }
     blob = await res.blob();
   } catch (err) {
-    return { error: "fetch-failed" };
+    const failed = { error: "fetch-failed" };
+    await noteClassify(kind, failed, null);
+    return failed;
   }
-  if (!blob.size) return { error: "empty" };
-  if (blob.size > MAX_IMAGE_BYTES) return { error: "too-large" };
+  if (!blob.size) {
+    const failed = { error: "empty" };
+    await noteClassify(kind, failed, null);
+    return failed;
+  }
+  if (blob.size > MAX_IMAGE_BYTES) {
+    const failed = { error: "too-large" };
+    await noteClassify(kind, failed, null);
+    return failed;
+  }
 
   let result;
+  let latencyMs = null;
   try {
     const bytes = new Uint8Array(await blob.arrayBuffer());
+    const started = performance.now();
     result = await askOffscreen({
       type: "classifyBytes",
       bytes64: toBase64(bytes),
       mime: blob.type || "image/jpeg",
       sensitivity: settings.sensitivity,
     });
+    latencyMs = performance.now() - started;
   } catch (err) {
-    return { error: "ai-unavailable" };
+    const failed = { error: "ai-unavailable" };
+    await noteClassify(kind, failed, null);
+    return failed;
   }
 
   const invalid = validateProviderResult(result, settings.sensitivity);
-  if (invalid) return invalid;
+  if (invalid) {
+    await noteClassify(kind, invalid, latencyMs);
+    return invalid;
+  }
+  await noteClassify(kind, result, latencyMs);
   remember(url, result);
   if (result.labels) delete result.labels; // the page needs the verdict only
   return result;
 }
 
-async function classifyDataUrl(dataUrl) {
+async function classifyDataUrl(dataUrl, kind = "image") {
   const settings = await getSettings();
   if (!settings.enabled || !settings.blockAdult) return { verdict: "safe", skipped: true };
-  if (MODEL_FREE || AI_CONFIG.provider === "none") return modelFreeResult();
+  if (MODEL_FREE || AI_CONFIG.provider === "none") {
+    const free = modelFreeResult();
+    await noteClassify(kind, free, null);
+    return free;
+  }
   try {
     const blob = await (await fetch(dataUrl)).blob();
     const bytes = new Uint8Array(await blob.arrayBuffer());
+    const started = performance.now();
     const result = await askOffscreen({
       type: "classifyBytes",
       bytes64: toBase64(bytes),
       mime: blob.type || "image/jpeg",
       sensitivity: settings.sensitivity,
     });
+    const latencyMs = performance.now() - started;
     const invalid = validateProviderResult(result, settings.sensitivity);
-    if (invalid) return invalid;
+    if (invalid) {
+      await noteClassify(kind, invalid, latencyMs);
+      return invalid;
+    }
+    await noteClassify(kind, result, latencyMs);
     if (result.labels) delete result.labels;
     return result;
   } catch (err) {
-    return { error: "ai-unavailable" };
+    const failed = { error: "ai-unavailable" };
+    await noteClassify(kind, failed, null);
+    return failed;
   }
 }
 
@@ -555,7 +644,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       sendResponse({ error: "invalid-request" });
       return false;
     }
-    classifyUrl(msg.url).then(sendResponse);
+    classifyUrl(msg.url, msg.mediaKind === "video_frame" ? "video_frame" : "image").then(sendResponse);
     return true;
   }
   if (msg.type === "classifyData") {
@@ -567,7 +656,29 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       sendResponse({ error: "invalid-request" });
       return false;
     }
-    classifyDataUrl(msg.dataUrl).then(sendResponse);
+    classifyDataUrl(msg.dataUrl, msg.mediaKind === "video_frame" ? "video_frame" : "image").then(sendResponse);
+    return true;
+  }
+  if (msg.type === "activityEvent") {
+    const event = msg.event === "captureUnavailable" ? "captureUnavailable" : msg.event === "notScanned" ? "notScanned" : "";
+    if (!event) {
+      sendResponse({ error: "invalid-event" });
+      return false;
+    }
+    const count = Number.isInteger(msg.count) ? Math.min(1000, Math.max(1, msg.count)) : 1;
+    mutateActivity((a) => recordEvent(a, event, count))
+      .then(() => sendResponse({ ok: true }))
+      .catch(() => sendResponse({ ok: false }));
+    return true;
+  }
+  if (msg.type === "resetActivity") {
+    activityChain = activityChain
+      .then(async () => {
+        activityCache = emptyActivity();
+        await chrome.storage.local.set({ activity: activityCache, stats: { scanned: 0, blocked: 0 } });
+      })
+      .catch(() => {});
+    activityChain.then(() => sendResponse({ ok: true, activity: activityCache })).catch(() => sendResponse({ ok: false }));
     return true;
   }
   if (msg.type === "rememberMedia") {
