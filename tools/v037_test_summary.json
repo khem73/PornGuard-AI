@@ -1,0 +1,22 @@
+{
+  "branch": "release/v037-edge-production-candidate",
+  "source_commit": "73924847f0f81373a3c4941302e8a1949f559571",
+  "zip_sha256": "6c07621255370b0127bf5014e39213fed8a19f153ee245747f7f645f930d7eee",
+  "build_reproducible": true,
+  "build1_sha256": "6c07621255370b0127bf5014e39213fed8a19f153ee245747f7f645f930d7eee",
+  "build2_sha256": "6c07621255370b0127bf5014e39213fed8a19f153ee245747f7f645f930d7eee",
+  "edge_version": "Microsoft Edge 159.0.4402.55",
+  "windows_version": "Windows 11",
+  "tests": {
+    "public_beta_artifact_test": "39 PASS, 0 FAIL",
+    "public_beta_artifact_test_cases": "16 PASS, 0 FAIL (15 rejected + 1 accepted)",
+    "model_free_bg_test": "33 PASS, 0 FAIL",
+    "signed_update_test": "24 PASS, 0 FAIL",
+    "content_test": "136 PASS, 0 FAIL",
+    "rules_test": "83 PASS, 0 FAIL",
+    "build_required_files_test": "63 PASS, 0 FAIL",
+    "model_free_build_test": "63 PASS, 0 FAIL"
+  },
+  "website_acceptance": "BLOCKED (corporate proxy policy, 127.0.0.1:8888)",
+  "ci": "PENDING (push/PR to trigger)"
+}

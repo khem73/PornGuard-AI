@@ -6,10 +6,12 @@ on:
       - release/v035-public-beta-package
       - release/v036-beta-reliability-gate
       - release/v0361-ci-hotfix
+      - release/v037-edge-production-candidate
   push:
     branches:
       - release/v036-beta-reliability-gate
       - release/v0361-ci-hotfix
+      - release/v037-edge-production-candidate
   workflow_dispatch:
 
 permissions:
