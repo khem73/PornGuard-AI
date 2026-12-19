@@ -1,0 +1,71 @@
+name: Public Beta CI
+
+on:
+  pull_request:
+    branches:
+      - release/v035-public-beta-package
+  push:
+    branches:
+      - release/v036-beta-reliability-gate
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  public-beta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run public profile build
+        run: python build.py zip --profile public
+
+      - name: Run ZIP-level artifact test
+        run: python tools/public_beta_artifact_test.py
+
+      - name: Run model-free background tests
+        run: |
+          if [ -f tools/model_free_bg_test.mjs ]; then
+            node tools/model_free_bg_test.mjs
+          fi
+
+      - name: Run signed-update tests
+        run: node tools/signed_update_test.mjs
+
+      - name: Run required-file tests
+        run: python tools/build_required_files_test.py
+
+      - name: Run model-free build tests
+        run: python tools/model_free_build_test.py
+
+      - name: Verify SHA-256
+        run: |
+          cd dist
+          sha256sum -c pornguard-ai-0.14.1-public-beta.zip.sha256
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: pornguard-ai-public-beta
+          path: |
+            dist/pornguard-ai-0.14.1-public-beta.zip
+            dist/pornguard-ai-0.14.1-public-beta.zip.sha256
+            dist/pornguard-ai-0.14.1-public-beta-build-manifest.json
+            tools/v036_*.json
+            V036_*.md
+          retention-days: 30

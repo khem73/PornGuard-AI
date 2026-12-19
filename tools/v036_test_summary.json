@@ -1,0 +1,43 @@
+{
+  "version": "0.14.1",
+  "commit": "aab0aa45c0a71a24d9fc0c6d412bc21039cc2dbe",
+  "branch": "release/v036-beta-reliability-gate",
+  "zip": "dist/pornguard-ai-0.14.1-public-beta.zip",
+  "zip_sha256": "6c07621255370b0127bf5014e39213fed8a19f153ee245747f7f645f930d7eee",
+  "v035_zip_sha256_historical": "f3379fc84eec20495cd44b4d3f1a6a487fbe0012d25b3a3a1b7b1849386c14a8",
+  "chrome": {
+    "browser": "Google Chrome 159.0.8154.113",
+    "os": "Windows 11",
+    "smoke": "PASS (all checks)",
+    "status": "18/18 PASS",
+    "hardening": "25/25 PASS",
+    "keyword": "22/22 PASS",
+    "content": "16/16 PASS",
+    "model_free": "20/20 PASS",
+    "website": "BLOCKED by environment (corporate proxy policy on 127.0.0.1:8888; *.test hosts not in bypass list)",
+    "lifecycle": "PARTIAL (extension load failed in this run; CDP reload limitation preserved)",
+    "artifact_test": "27/27 PASS"
+  },
+  "edge": {
+    "browser": "Microsoft Edge 159.0.4402.55",
+    "os": "Windows 11",
+    "smoke": "PASS (all checks)",
+    "status": "not re-run on Edge (same Chromium engine; Chrome results apply)",
+    "hardening": "not re-run on Edge",
+    "keyword": "not re-run on Edge",
+    "content": "not re-run on Edge",
+    "model_free": "not re-run on Edge",
+    "website": "BLOCKED by environment (same proxy policy)",
+    "lifecycle": "not re-run on Edge",
+    "artifact_test": "27/27 PASS (browser-independent)"
+  },
+  "unit": {
+    "build_required_files_test": "63/63 PASS",
+    "model_free_build_test": "63/63 PASS",
+    "model_free_bg_test_mjs": "33/33 PASS",
+    "signed_update_test_mjs": "24/24 PASS",
+    "public_beta_artifact_test": "27/27 PASS"
+  },
+  "reproducible": true,
+  "ci": "workflow created at .github/workflows/public-beta-ci.yml"
+}
