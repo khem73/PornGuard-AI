@@ -1,0 +1,20 @@
+{
+  "_instructions": "EXAMPLE ONLY. Do not rename this file to MODEL_REDISTRIBUTION_APPROVAL.json or mark any field approved without real evidence and qualified review.",
+  "status": "not_approved",
+  "artifact_sha256": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f",
+  "license_spdx": "",
+  "rights_holder": "",
+  "grantor": "",
+  "written_redistribution_permission": false,
+  "qualified_legal_review": false,
+  "permission_scope": [],
+  "license_text_path": "",
+  "license_text_sha256": "",
+  "permission_evidence_path": "",
+  "permission_evidence_sha256": "",
+  "legal_review_evidence_path": "",
+  "legal_review_evidence_sha256": "",
+  "evidence_reference": "",
+  "reviewer": "",
+  "review_date": ""
+}
