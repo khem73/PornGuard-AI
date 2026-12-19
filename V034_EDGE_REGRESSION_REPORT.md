@@ -1,7 +1,7 @@
 # PornGuard AI V034 — Edge Regression Report
 
 Branch: feature/v034-release-gate-closure
-V034 HEAD: V034_HEAD_SHA
+V034 HEAD: 682965678fbe88ca1e35139dd5e4c6fc272ccdfc
 Browser: Microsoft Edge 159.0.4402.55
 Extension version: 0.14.1
 

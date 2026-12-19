@@ -1,7 +1,7 @@
 {
   "date": "2026-12-19",
   "browser": "Google Chrome 159.0.8154.113",
-  "commit": "V034_HEAD_SHA",
+  "commit": "682965678fbe88ca1e35139dd5e4c6fc272ccdfc",
   "checks_passed_before_reload": 11,
   "reload_scenario": "FAIL - service worker did not restart within 120s",
   "root_cause": "Chrome 159 does not restart SW for CDP-loaded unpacked extension after chrome.runtime.reload()",

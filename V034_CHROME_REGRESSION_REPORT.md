@@ -1,7 +1,7 @@
 # PornGuard AI V034 — Chrome Regression Report
 
 Branch: feature/v034-release-gate-closure
-V034 HEAD: V034_HEAD_SHA
+V034 HEAD: 682965678fbe88ca1e35139dd5e4c6fc272ccdfc
 Browser: Google Chrome 159.0.8154.113
 Extension version: 0.14.1
 

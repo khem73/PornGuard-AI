@@ -3,7 +3,7 @@
   "browser": "Google Chrome 159.0.8154.113",
   "os": "Windows 11",
   "extension_version": "0.14.1",
-  "commit": "V034_HEAD_SHA",
+  "commit": "682965678fbe88ca1e35139dd5e4c6fc272ccdfc",
   "suites": {
     "smoke": "17/17 PASS",
     "status": "18/18 PASS",

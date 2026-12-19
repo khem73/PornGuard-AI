@@ -1,7 +1,7 @@
 # PornGuard AI V034 — Build and Distribution Security Report
 
 Branch: feature/v034-release-gate-closure
-V034 HEAD: V034_HEAD_SHA
+V034 HEAD: 682965678fbe88ca1e35139dd5e4c6fc272ccdfc
 Parent: 73645f247ce3db0a96b7bab68f0bd727b3722bce
 
 ## Summary
