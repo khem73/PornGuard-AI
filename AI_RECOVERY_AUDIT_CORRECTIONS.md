@@ -2,7 +2,8 @@
 
 Date: 2026-12-19
 Branch: `ai-recovery-feasibility-audit`
-HEAD: `767c2386bf0d71233ec79587bb8fc82a97e3e0c6`
+Parent commit (audit delivery): `767c2386bf0d71233ec79587bb8fc82a97e3e0c6`
+This corrections document was added in the commit recorded in the commit history (see final message).
 Nature: Documentation only. No model selection, download, execution or integration is authorised.
 
 ## 1. Corrections to previous statements
@@ -37,7 +38,7 @@ One synthetic harmless image scan is not AI accuracy validation. It proves the i
 
 ## 2. Model-backed prototype evidence
 
-### 2.1 Exact evidence (from `tools/final_dev_build_verification.json`)
+### 2.1 Exact evidence (from `guardian/tools/final_dev_build_verification.json`)
 
 - Model: NudeNet 320n, file `models/nudenet-320n.onnx`.
 - Model SHA-256: `c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f`.
@@ -58,7 +59,7 @@ The verification JSON records `v030BranchHead` as `fff48b1f150af2448918786a7c60b
 
 ### 2.3 Edge version
 
-The Edge browser version used for the verification run is not recorded in `final_dev_build_verification.json`. Future runs should record it.
+The Edge browser version used for the verification run is not recorded in `guardian/tools/final_dev_build_verification.json`. Future runs should record it.
 
 ## 3. Licence analysis — NudeNet route reassessed
 
@@ -192,6 +193,8 @@ No path is GO today. All three remain open.
 4. Whether to fund qualified adult testers and licensed benchmark data.
 5. Whether to invest in path C (own model) as a long-term option.
 6. Confirmation that no explicit benchmark data will be handled by the owner (minor).
+7. Whether to accept the architecture change from region-based blur to whole-element blur if a classifier is chosen.
+8. Whether the model-free build remains as a permanent fallback or is phased out after an AI-backed candidate passes all gates.
 
 ## Restrictions honoured
 
