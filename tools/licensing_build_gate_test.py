@@ -55,6 +55,7 @@ def main() -> int:
     # The committed policy must deny public redistribution by default.
     original_policy = build.LICENSING_POLICY_PATH
     original_approval = build.MODEL_APPROVAL_PATH
+    original_ext = build.EXT
     with open(original_policy, encoding="utf-8") as fh:
         committed_policy = json.load(fh)
     check(
@@ -70,6 +71,7 @@ def main() -> int:
     temp = tempfile.mkdtemp(prefix="pornguard-licence-gate-")
     try:
         build.BASE = temp
+        build.EXT = os.path.join(temp, "extension")
         build.LICENSING_POLICY_PATH = os.path.join(temp, "licensing_policy.json")
         build.MODEL_APPROVAL_PATH = os.path.join(temp, "MODEL_REDISTRIBUTION_APPROVAL.json")
 
@@ -158,6 +160,7 @@ def main() -> int:
         # Exercise the real model-free candidate builder against the checked-out
         # extension tree. This proves packaging excludes the model/runtime while
         # retaining the data notices needed by the candidate.
+        build.EXT = original_ext
         candidate_dir = os.path.join(temp, "candidate")
         candidate_zip = os.path.join(temp, "candidate.zip")
         result = build.cmd_model_free_candidate(
@@ -184,6 +187,7 @@ def main() -> int:
     finally:
         build.LICENSING_POLICY_PATH = original_policy
         build.MODEL_APPROVAL_PATH = original_approval
+        build.EXT = original_ext
         build.BASE = ROOT
         shutil.rmtree(temp, ignore_errors=True)
 
