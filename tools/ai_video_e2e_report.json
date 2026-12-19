@@ -1,0 +1,82 @@
+{
+  "generated_at": "2026-12-20T00:02:47",
+  "model_sha256": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f",
+  "scenarios": {
+    "same_origin": {
+      "edge": {
+        "frames_scanned": 3,
+        "frames_flagged": 0,
+        "latency_count": 3,
+        "passed_3_frames": true
+      },
+      "chrome": {
+        "frames_scanned": 3,
+        "frames_flagged": 0,
+        "latency_count": 3,
+        "passed_3_frames": true
+      }
+    },
+    "cross_origin_no_cors": {
+      "edge": {
+        "unavailable_captures": 1,
+        "video_frames_scanned_delta": 0,
+        "failed_inference_delta": 0,
+        "passed_no_count": true
+      },
+      "chrome": {
+        "unavailable_captures": 1,
+        "video_frames_scanned_delta": 0,
+        "failed_inference_delta": 0,
+        "passed_no_count": true
+      }
+    },
+    "cross_origin_cors": {
+      "edge": {
+        "frames_scanned": 5,
+        "passed_inference": true
+      },
+      "chrome": {
+        "frames_scanned": 5,
+        "passed_inference": true
+      }
+    },
+    "lifecycle": {
+      "edge": {
+        "pause": {
+          "frames_before": 3,
+          "frames_after": 3,
+          "stopped": true
+        },
+        "resume": {
+          "frames_after_resume": 5,
+          "resumed": true
+        },
+        "remove": {
+          "before": 5,
+          "after": 5,
+          "stopped": true
+        }
+      },
+      "chrome": {
+        "pause": {
+          "frames_before": 3,
+          "frames_after": 3,
+          "stopped": true
+        },
+        "resume": {
+          "frames_after_resume": 5,
+          "resumed": true
+        },
+        "remove": {
+          "before": 5,
+          "after": 5,
+          "stopped": true
+        }
+      }
+    }
+  },
+  "minimum_acceptance_3_frames_same_origin": {
+    "edge": true,
+    "chrome": true
+  }
+}

@@ -680,7 +680,11 @@
 
   function startVideoSamples(video, generation) {
     let samples = 0;
+    let inFlight = false;
     const timer = setInterval(async () => {
+      // Guard against overlapping async ticks: if a previous inference is
+      // still running, skip this tick instead of starting a second one.
+      if (inFlight) return;
       if (
         generation !== scanGeneration ||
         !settings.enabled ||
@@ -691,7 +695,7 @@
         stopVideo(video);
         return;
       }
-      if (video.dataset.guardian || video.ended) {
+      if (video.dataset.guardian || video.ended || !document.contains(video)) {
         stopVideo(video);
         return;
       }
@@ -710,12 +714,15 @@
         return;
       }
       if (samples >= MAX_VIDEO_SAMPLES) stopVideo(video);
+      inFlight = true;
       let result = null;
       try {
         result = await chrome.runtime.sendMessage({ type: "classifyData", dataUrl: frame, mediaKind: "video_frame" });
       } catch (err) {
         if (generation === scanGeneration && settings.enabled) noteFailure();
         return;
+      } finally {
+        inFlight = false;
       }
       if (generation !== scanGeneration || !settings.enabled || siteAllowed()) return;
       if (isUnavailableResult(result)) {

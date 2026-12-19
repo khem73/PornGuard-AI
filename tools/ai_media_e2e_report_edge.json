@@ -1,0 +1,52 @@
+{
+  "browser": "edge",
+  "generated_at": "2026-12-20T00:02:47",
+  "model_sha256": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f",
+  "extension_id": "ocmlflgmnipcnpccholplmodkhnceini",
+  "browser_version": "Microsoft Edge 159.0.4402.55",
+  "aiMode": "model",
+  "same_origin_video": {
+    "frames_scanned": 3,
+    "frames_flagged": 0,
+    "latency_count": 3,
+    "passed_3_frames": true
+  },
+  "lifecycle_pause": {
+    "frames_before": 3,
+    "frames_after": 3,
+    "stopped": true
+  },
+  "lifecycle_resume": {
+    "frames_after_resume": 5,
+    "resumed": true
+  },
+  "lifecycle_remove": {
+    "before": 5,
+    "after": 5,
+    "stopped": true
+  },
+  "cross_origin_no_cors": {
+    "unavailable_captures": 1,
+    "video_frames_scanned_delta": 0,
+    "failed_inference_delta": 0,
+    "passed_no_count": true
+  },
+  "cross_origin_cors": {
+    "frames_scanned": 5,
+    "passed_inference": true
+  },
+  "image_e2e": {
+    "images_scanned": 15,
+    "images_flagged": 0,
+    "failed_inference": 0,
+    "latency_count": 20
+  },
+  "image_dynamic": {
+    "images_scanned_before": 15,
+    "images_scanned_after": 16
+  },
+  "disable_reenable": {
+    "disabled_chip_visible": false
+  },
+  "memory_process_tree_rss_mb": "psutil unavailable: No module named 'psutil'"
+}

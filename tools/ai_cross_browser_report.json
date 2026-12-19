@@ -1,0 +1,35 @@
+{
+  "generated_at": "2026-12-20T00:02:47",
+  "model_sha256": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f",
+  "edge": {
+    "browser_version": "Microsoft Edge 159.0.4402.55",
+    "extension_id": "ocmlflgmnipcnpccholplmodkhnceini",
+    "aiMode": "model",
+    "fresh_verification_checks": 31,
+    "fresh_verification_total": 31,
+    "fresh_verification_status": "PASS"
+  },
+  "chrome": {
+    "browser_version": "Google Chrome 159.0.8154.113",
+    "extension_id": "adocpekjmknohfpdmdbdkdnpkmkceoph",
+    "aiMode": "model"
+  },
+  "results": {
+    "same_origin_video_3_frames": {
+      "edge": true,
+      "chrome": true
+    },
+    "cross_origin_no_cors_no_count": {
+      "edge": true,
+      "chrome": true
+    },
+    "cross_origin_cors_inference": {
+      "edge": true,
+      "chrome": true
+    },
+    "image_e2e_scans": {
+      "edge": 15,
+      "chrome": 15
+    }
+  }
+}

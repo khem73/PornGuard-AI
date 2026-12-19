@@ -1,0 +1,36 @@
+{
+  "generated_at": "2026-12-20T00:02:47",
+  "model_sha256": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f",
+  "image_e2e": {
+    "edge": {
+      "images_scanned": 15,
+      "images_flagged": 0,
+      "failed_inference": 0,
+      "latency_count": 20
+    },
+    "chrome": {
+      "images_scanned": 15,
+      "images_flagged": 0,
+      "failed_inference": 0,
+      "latency_count": 20
+    }
+  },
+  "image_dynamic": {
+    "edge": {
+      "images_scanned_before": 15,
+      "images_scanned_after": 16
+    },
+    "chrome": {
+      "images_scanned_before": 15,
+      "images_scanned_after": 16
+    }
+  },
+  "disable_reenable": {
+    "edge": {
+      "disabled_chip_visible": false
+    },
+    "chrome": {
+      "disabled_chip_visible": false
+    }
+  }
+}

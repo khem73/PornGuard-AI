@@ -5,7 +5,7 @@
     {
       "name": "injected test provider becomes ready",
       "ok": true,
-      "detail": "{\"ready\": true, \"ms\": 7}"
+      "detail": "{\"ready\": true, \"ms\": 6}"
     },
     {
       "name": "fast inference returns safe before timeout tests",
@@ -20,7 +20,7 @@
     {
       "name": "timeout fires near the production deadline",
       "ok": true,
-      "detail": "10020 ms"
+      "detail": "10007 ms"
     },
     {
       "name": "timed-out response is never safe/explicit/suggestive",
@@ -35,7 +35,7 @@
     {
       "name": "stalled refusal is fast",
       "ok": true,
-      "detail": "7 ms"
+      "detail": "5 ms"
     },
     {
       "name": "offscreen closes after hung work",
@@ -55,7 +55,7 @@
     {
       "name": "late request times out near the deadline",
       "ok": true,
-      "detail": "10014 ms"
+      "detail": "10021 ms"
     },
     {
       "name": "late result wrote no cache entry",
@@ -74,13 +74,13 @@
     }
   ],
   "hang": {
-    "elapsed_ms": 10019.5,
+    "elapsed_ms": 10007.3,
     "response": {
       "error": "inference-timeout"
     }
   },
   "stalled": {
-    "elapsed_ms": 6.6,
+    "elapsed_ms": 4.6,
     "response": {
       "error": "inference-timeout",
       "reason": "provider-stalled"
@@ -114,14 +114,14 @@
       ],
       "provenance": {
         "adapter": "v026-edge-test-provider",
-        "instanceId": "1797668103349-193186930",
+        "instanceId": "1797705314028-834048239",
         "initCount": 1
       },
       "error": null
     }
   },
   "late": {
-    "elapsed_ms": 10014.1,
+    "elapsed_ms": 10020.7,
     "response": {
       "error": "inference-timeout"
     }
@@ -157,7 +157,7 @@
       ],
       "provenance": {
         "adapter": "v026-edge-test-provider",
-        "instanceId": "1797668103349-193186930",
+        "instanceId": "1797705314028-834048239",
         "initCount": 2
       },
       "error": null

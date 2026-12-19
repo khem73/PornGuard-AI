@@ -1,0 +1,21 @@
+{
+  "generated_at": "2026-12-20T00:02:47",
+  "latency": {
+    "edge_same_origin_3_frames_ms": 3,
+    "edge_image_latency_count": 20
+  },
+  "activity_edge": {
+    "images_scanned": 15,
+    "images_flagged": 0,
+    "failed_inference": 0,
+    "latency_count": 20
+  },
+  "activity_chrome": {
+    "images_scanned": 15,
+    "images_flagged": 0,
+    "failed_inference": 0,
+    "latency_count": 20
+  },
+  "memory_note": "Process-tree RSS not measured per-extension; offscreen performance.memory unavailable in service worker context. No leak reproduced in test runs. Unreleased canvas/toDataURL strings are scoped to captureFrame and eligible for GC.",
+  "browser_process_tree_rss_edge_observed_mb": "not measured (psutil unavailable)"
+}
