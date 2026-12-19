@@ -33,11 +33,13 @@ The public full-AI build is blocked unless all of the following are present and 
 2. An authoritative written grant or clarification explicitly covers public redistribution of that artifact.
 3. The exact upstream licence text and required copyright/attribution notices are included.
 4. The grantor/rightsholder and permission scope are recorded.
-5. Qualified legal review is recorded with the underlying evidence.
-6. The evidence files are committed to the repository and their SHA-256 values match the approval record.
-7. `licensing_policy.json` is updated to `license_status: "cleared"` and `public_redistribution_allowed: true` only after the prior steps are complete.
+5. Qualified legal review explicitly addresses both the model licence and the provenance/training-data rights.
+6. The training-data rights status is explicitly recorded as cleared, with an affirmative approval field.
+7. The policy SPDX identifier matches the approval record exactly.
+8. The evidence files are committed to the repository and their SHA-256 values match the approval record; the applicable upstream licence text must be under `extension/` so it is included in the public ZIP.
+9. `licensing_policy.json` is updated to `license_status: "cleared"`, `training_data_rights_status: "cleared"` and `public_redistribution_allowed: true` only after the prior steps are complete.
 
-The build script checks the approval structure, evidence-file presence and hashes, and exact model hash. These checks prevent accidental packaging; they cannot determine whether a letter is authentic or replace legal judgement.
+The build script checks the approval structure, matching SPDX identifiers, explicit training-data-rights clearance, evidence-file presence and hashes, and exact model hash. These checks prevent accidental packaging; they cannot determine whether a letter is authentic, whether the reviewer is qualified, or replace legal judgement.
 
 ## Build commands
 
