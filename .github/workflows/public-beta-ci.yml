@@ -7,11 +7,13 @@ on:
       - release/v036-beta-reliability-gate
       - release/v0361-ci-hotfix
       - release/v037-edge-production-candidate
+      - release/v037.1-final-submission-clearance
   push:
     branches:
       - release/v036-beta-reliability-gate
       - release/v0361-ci-hotfix
       - release/v037-edge-production-candidate
+      - release/v037.1-final-submission-clearance
   workflow_dispatch:
 
 permissions:
