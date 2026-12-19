@@ -50,6 +50,7 @@ SELFTEST = os.path.join(BASE, "tools", "browser_selftest.js")
 REPORT = os.path.join(BASE, "tools", "browser_smoke_report.json")
 
 EDGE_CANDIDATES = [
+    r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",
     "/usr/bin/microsoft-edge",

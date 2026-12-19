@@ -81,7 +81,7 @@ Scope: The on-device AI pipeline in `guardian/extension/` (model-backed build pr
 - `tools/browser_selftest.js`, `browser_timeout_recovery_test.py`, `browser_page_text_test.py`: real Edge integration tests.
 - `tools/v026_provider_factory_test.mjs`: provider factory checks.
 - `tools/model_free_build_test.py`: verifies model-free build excludes model/runtime.
-- `tools/verify_final_dev_build.py`: full dev build verification (110 checks).
+- `tools/verify_final_dev_build.py`: full dev build verification (31 checks; the earlier "110 checks" figure was incorrect).
 
 ## 10. Known limitations
 

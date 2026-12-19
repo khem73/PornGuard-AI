@@ -108,7 +108,7 @@ def launch_real_build(profile_dir, log_path):
     args.insert(1, "--headless=new")
     out = open(log_path, "w", encoding="utf-8")
     proc = subprocess.Popen(args, stdout=out, stderr=subprocess.STDOUT)
-    return bs.Browser(proc, port)
+    return bs.Browser(proc, port, ext_dir=BUILD_DIR)
 
 
 async def shot(browser, session, name):

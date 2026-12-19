@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T11:15:50",
+  "generatedAt": "2026-12-19T23:16:34",
   "buildFolder": "dist/pornguard-ai-v031-dev",
   "buildZip": "dist/pornguard-ai-v031-dev.zip",
   "buildZipSha256": "",
@@ -20,8 +20,8 @@
       "sha256": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d"
     }
   },
-  "zipSha256": "bfda1a0114235250e1dda532a357287b87f77986c8632e956ae183f66a9d52cd",
-  "zipBytes": 17117048,
+  "zipSha256": "9e0f034a640e58f97906ec66c7c3e33979fd1bb35594d13626ce2745af9f34c2",
+  "zipBytes": 17202995,
   "v030BranchHead": "fff48b1f150af2448918786a7c60b6b13894555c",
   "extensionId": "bhajaljiflonplgcipbibglpbafmkahm",
   "engineStatus": {
@@ -30,8 +30,8 @@
     "runtime": {
       "executionProvider": "wasm",
       "initialization": {
-        "startedAt": 1797659152469,
-        "ms": 386,
+        "startedAt": 1797702401152,
+        "ms": 411,
         "outcome": "success",
         "error": ""
       },
@@ -49,17 +49,17 @@
     "imagesFlagged": 0,
     "imagesScanned": 1,
     "latencyCount": 1,
-    "latencyLastMs": 285,
-    "latencyMaxMs": 285,
-    "latencyTotalMs": 285,
+    "latencyLastMs": 200,
+    "latencyMaxMs": 200,
+    "latencyTotalMs": 200,
     "notScanned": 0,
     "queueFailures": 0,
-    "since": 1797659154106,
+    "since": 1797702402755,
     "timeouts": 0,
     "unavailableBuild": 0,
     "unavailableCaptures": 0,
     "unit": "scan-attempts",
-    "updatedAt": 1797659154106,
+    "updatedAt": 1797702402755,
     "version": 1,
     "videoFramesFlagged": 0,
     "videoFramesScanned": 0
@@ -67,15 +67,15 @@
   "engineStatusAfterScan": {
     "executionProvider": "wasm",
     "initialization": {
-      "startedAt": 1797659152469,
-      "ms": 386,
+      "startedAt": 1797702401152,
+      "ms": 411,
       "outcome": "success",
       "error": ""
     },
     "inferenceCompleted": 1,
     "inferenceFailed": 0,
-    "avgInferenceMs": 282,
-    "maxInferenceMs": 282,
+    "avgInferenceMs": 195,
+    "maxInferenceMs": 195,
     "timeouts": 0,
     "queueFailures": 0
   },
@@ -214,7 +214,7 @@
     {
       "name": "built package engine uses wasm and succeeded init",
       "passed": true,
-      "detail": "{'executionProvider': 'wasm', 'initialization': {'startedAt': 1797659152469, 'ms': 386, 'outcome': 'success', 'error': ''}, 'inferenceCompleted': 0, 'inferenceFailed': 0, 'avgInferenceMs': None, 'maxI"
+      "detail": "{'executionProvider': 'wasm', 'initialization': {'startedAt': 1797702401152, 'ms': 411, 'outcome': 'success', 'error': ''}, 'inferenceCompleted': 0, 'inferenceFailed': 0, 'avgInferenceMs': None, 'maxI"
     },
     {
       "name": "all six capabilities available in built package",
@@ -224,17 +224,17 @@
     {
       "name": "built package scans a harmless local image and counts it",
       "passed": true,
-      "detail": "{'failedInference': 0, 'imagesFlagged': 0, 'imagesScanned': 1, 'latencyCount': 1, 'latencyLastMs': 285, 'latencyMaxMs': 285, 'latencyTotalMs': 285, 'notScanned': 0, 'queueFailures': 0, 'since': 1797659154106, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'u"
+      "detail": "{'failedInference': 0, 'imagesFlagged': 0, 'imagesScanned': 1, 'latencyCount': 1, 'latencyLastMs': 200, 'latencyMaxMs': 200, 'latencyTotalMs': 200, 'notScanned': 0, 'queueFailures': 0, 'since': 1797702402755, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'u"
     },
     {
       "name": "safe test image not flagged",
       "passed": true,
-      "detail": "{'failedInference': 0, 'imagesFlagged': 0, 'imagesScanned': 1, 'latencyCount': 1, 'latencyLastMs': 285, 'latencyMaxMs': 285, 'latencyTotalMs': 285, 'notScanned': 0, 'queueFailures': 0, 'since': 1797659154106, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'u"
+      "detail": "{'failedInference': 0, 'imagesFlagged': 0, 'imagesScanned': 1, 'latencyCount': 1, 'latencyLastMs': 200, 'latencyMaxMs': 200, 'latencyTotalMs': 200, 'notScanned': 0, 'queueFailures': 0, 'since': 1797702402755, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'u"
     },
     {
       "name": "valid scan latency recorded",
       "passed": true,
-      "detail": "{'failedInference': 0, 'imagesFlagged': 0, 'imagesScanned': 1, 'latencyCount': 1, 'latencyLastMs': 285, 'latencyMaxMs': 285, 'latencyTotalMs': 285, 'notScanned': 0, 'queueFailures': 0, 'since': 1797659154106, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'u"
+      "detail": "{'failedInference': 0, 'imagesFlagged': 0, 'imagesScanned': 1, 'latencyCount': 1, 'latencyLastMs': 200, 'latencyMaxMs': 200, 'latencyTotalMs': 200, 'notScanned': 0, 'queueFailures': 0, 'since': 1797702402755, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'u"
     }
   ],
   "passed": 31,
