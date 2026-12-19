@@ -310,27 +310,33 @@ def model_redistribution_approval_errors() -> list[str]:
     if not isinstance(scope, list) or "public_redistribution" not in scope:
         errors.append("model approval permission_scope must include public_redistribution")
 
-    def checked_evidence(path_key: str, hash_key: str, description: str) -> None:
+    def checked_evidence(
+        path_key: str,
+        hash_key: str,
+        description: str,
+        required_root: str = BASE,
+    ) -> None:
         rel_path = approval.get(path_key)
         expected_hash = approval.get(hash_key)
         if not isinstance(rel_path, str) or not rel_path.strip():
             errors.append(f"{description} evidence path is required")
             return
-        candidate = os.path.abspath(os.path.join(BASE, rel_path))
-        base_abs = os.path.abspath(BASE)
+        candidate = os.path.realpath(os.path.join(BASE, rel_path))
+        root_abs = os.path.realpath(required_root)
         try:
-            inside = os.path.commonpath([base_abs, candidate]) == base_abs and candidate != base_abs
+            inside = os.path.commonpath([root_abs, candidate]) == root_abs and candidate != root_abs
         except ValueError:
             inside = False
         if not inside or not os.path.isfile(candidate):
-            errors.append(f"{description} evidence file must exist inside the repository")
+            errors.append(f"{description} evidence file must exist inside {required_root}")
             return
         if not isinstance(expected_hash, str) or not expected_hash.strip():
             errors.append(f"{description} evidence SHA-256 is required")
         elif sha256_file(candidate) != expected_hash.lower():
             errors.append(f"{description} evidence SHA-256 does not match the file")
 
-    checked_evidence("license_text_path", "license_text_sha256", "Upstream licence text")
+    # The upstream licence text must ship with the public extension package.
+    checked_evidence("license_text_path", "license_text_sha256", "Upstream licence text", EXT)
     checked_evidence("permission_evidence_path", "permission_evidence_sha256", "Written redistribution permission")
     checked_evidence("legal_review_evidence_path", "legal_review_evidence_sha256", "Qualified legal review")
     return errors
