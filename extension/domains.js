@@ -182,6 +182,23 @@ export function mergeDomainLists(...lists) {
   return out;
 }
 
+// True when host matches one user website entry (object or legacy string),
+// respecting its enabled state and exact-host vs subdomain scope.
+export function websiteEntryMatches(entry, host) {
+  if (!websiteEntryEnabled(entry)) return false;
+  const h = normalizeDomain(host);
+  const a = websiteEntryHostname(entry);
+  if (!h || !a) return false;
+  if (websiteEntryIncludesSubdomains(entry)) {
+    return h === a || h.endsWith(`.${a}`);
+  }
+  return h === a;
+}
+
+function listMatchesHost(list, host) {
+  return (Array.isArray(list) ? list : []).some((entry) => websiteEntryMatches(entry, host));
+}
+
 // Decide the state of one URL or host. The possible states are "allowed",
 // "blocked" or "unknown"; there is no "safe" state.
 export function classifyHost(
@@ -192,10 +209,10 @@ export function classifyHost(
   if (!cleanHost) {
     return { state: "unknown", reason: "invalid-host", matched: "" };
   }
-  if (hostInList(cleanHost, allowList)) {
+  if (listMatchesHost(allowList, cleanHost)) {
     return { state: "allowed", reason: "allow-list", matched: cleanHost };
   }
-  if (hostInList(cleanHost, customBlock)) {
+  if (listMatchesHost(customBlock, cleanHost)) {
     return { state: "blocked", reason: "custom-block", matched: cleanHost };
   }
   if (hostInList(cleanHost, adultDomains)) {

@@ -88,7 +88,10 @@ export async function getSettings() {
     migrated = true;
   }
   if (migrated) {
-    saveSettings({ customBlock: merged.customBlock, allowList: merged.allowList }).catch(() => {});
+    // Write the migrated lists straight to storage. Calling saveSettings here
+    // would call getSettings again and start a second migration of the same
+    // stored strings before the first write finished.
+    chrome.storage.local.set({ settings: merged }).catch(() => {});
   }
   return merged;
 }

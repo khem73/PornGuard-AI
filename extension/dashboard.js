@@ -157,6 +157,31 @@ let blockedSites = [];
 let trustedSites = [];
 let bulkPending = null;
 
+function hostCoveredByTrusted(host, trusted) {
+  const h = String(host || "");
+  return (trusted || []).some((t) => {
+    if (!t || t.enabled === false) return false;
+    if (t.hostname === h) return true;
+    return t.includeSubdomains !== false && h.endsWith(`.${t.hostname}`);
+  });
+}
+
+function blockedHostsCoveredBy(host, includeSubdomains, blocked) {
+  return (blocked || []).filter((b) => {
+    if (!b || b.hostname === host) return true;
+    return includeSubdomains && b.hostname.endsWith(`.${host}`);
+  });
+}
+
+function updateTrustStatus() {
+  const statusEl = document.getElementById("weStatus");
+  if (!statusEl) return;
+  const covered = blockedSites.filter((b) => b.enabled !== false && hostCoveredByTrusted(b.hostname, trustedSites));
+  statusEl.textContent = covered.length
+    ? `Conflict: ${covered.length} blocked website(s) are overridden by Trusted Exceptions (${covered.slice(0, 3).map((b) => b.hostname).join(", ")}${covered.length > 3 ? ", ..." : ""}). Allowlist has precedence; the block rule does not apply there.`
+    : "";
+}
+
 async function loadWebsites() {
   const settings = await getSettings();
   blockedSites = Array.isArray(settings.customBlock) ? settings.customBlock.map(normalizeEntry).filter(Boolean) : [];
@@ -239,9 +264,8 @@ function renderWebsites() {
       const host = normalizeDomain(newHost);
       if (!host) { showToast("Invalid domain"); return; }
       // conflict check
-      const conflict = trustedSites.find((e) => e.hostname === host);
-      if (conflict) {
-        const ok = confirm(`This host also exists in Trusted Exceptions. Allowlist has precedence. Save anyway?`);
+      if (hostCoveredByTrusted(host, trustedSites)) {
+        const ok = confirm(`This host is covered by Trusted Exceptions. Allowlist has precedence and the block rule will not apply there. Save anyway?`);
         if (!ok) return;
       }
       const idx = blockedSites.findIndex((e) => e.id === entry.id);
@@ -277,6 +301,7 @@ function renderWebsites() {
     tr.appendChild(actionsTd);
     tbody.appendChild(tr);
   });
+  updateTrustStatus();
 }
 
 function renderTrusted() {
@@ -329,12 +354,12 @@ function renderTrusted() {
       if (newHost === null) return;
       const host = normalizeDomain(newHost);
       if (!host) { showToast("Invalid domain"); return; }
-      const conflict = blockedSites.find((e) => e.hostname === host);
-      if (conflict) {
-        const ok = confirm("This host also exists in Blocked Websites. Allowlist has precedence and the block rule is overridden. Save anyway?");
+      const idx = trustedSites.findIndex((e) => e.id === entry.id);
+      const keepsSubdomains = idx >= 0 ? trustedSites[idx].includeSubdomains !== false : entry.includeSubdomains !== false;
+      if (blockedHostsCoveredBy(host, keepsSubdomains, blockedSites).length) {
+        const ok = confirm("This host or its subdomains are in Blocked Websites. Allowlist has precedence and the block rule is overridden. Save anyway?");
         if (!ok) return;
       }
-      const idx = trustedSites.findIndex((e) => e.id === entry.id);
       if (idx >= 0) trustedSites[idx].hostname = host;
       await persistTrusted();
       renderTrusted();
@@ -367,14 +392,7 @@ function renderTrusted() {
     tr.appendChild(actionsTd);
     tbody.appendChild(tr);
   });
-  // show conflicts
-  const conflicts = trustedSites.filter((t) => blockedSites.some((b) => b.hostname === t.hostname));
-  const statusEl = document.getElementById("weStatus");
-  if (statusEl) {
-    statusEl.textContent = conflicts.length
-      ? `Conflict: ${conflicts.length} host(s) exist in both lists. Allowlist has precedence; block rule is overridden.`
-      : "";
-  }
+  updateTrustStatus();
 }
 
 async function persistWebsites() {
@@ -391,9 +409,8 @@ if (wbAdd) wbAdd.addEventListener("click", async () => {
   if (!host) { showToast("Invalid domain"); return; }
   if (blockedSites.some((e) => e.hostname === host)) { showToast("Already in list"); return; }
   if (blockedSites.length >= 200) { showToast("200-entry limit reached"); return; }
-  const conflict = trustedSites.find((e) => e.hostname === host);
-  if (conflict) {
-    const ok = confirm("This host also exists in Trusted Exceptions. Allowlist has precedence. Add anyway?");
+  if (hostCoveredByTrusted(host, trustedSites)) {
+    const ok = confirm("This host is covered by Trusted Exceptions. Allowlist has precedence and the block rule will not apply there. Add anyway?");
     if (!ok) return;
   }
   blockedSites.push({
@@ -415,9 +432,9 @@ if (weAdd) weAdd.addEventListener("click", async () => {
   if (!host) { showToast("Invalid domain"); return; }
   if (trustedSites.some((e) => e.hostname === host)) { showToast("Already in list"); return; }
   if (trustedSites.length >= 200) { showToast("200-entry limit reached"); return; }
-  const conflict = blockedSites.find((e) => e.hostname === host);
-  if (conflict) {
-    const ok = confirm("This host also exists in Blocked Websites. Allowlist has precedence and the block rule is overridden. Add anyway?");
+  const includeSub = document.getElementById("weSub").checked;
+  if (blockedHostsCoveredBy(host, includeSub, blockedSites).length) {
+    const ok = confirm("This host or its subdomains are in Blocked Websites. Allowlist has precedence and the block rule is overridden. Add anyway?");
     if (!ok) return;
   }
   const ok = confirm("Adding a website to Trusted Exceptions may bypass PornGuard website rules, keyword checks and supported image/video scanning for that website and its selected subdomains. Continue?");
@@ -426,7 +443,7 @@ if (weAdd) weAdd.addEventListener("click", async () => {
     id: makeId(),
     hostname: host,
     enabled: true,
-    includeSubdomains: document.getElementById("weSub").checked,
+    includeSubdomains: includeSub,
     createdAt: Date.now(),
   });
   document.getElementById("weHost").value = "";

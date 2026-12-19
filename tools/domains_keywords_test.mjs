@@ -164,6 +164,30 @@ console.log("domains: state of one host is allowed, blocked or unknown");
   );
 }
 
+console.log("domains: classifyHost honors per-entry scope and enabled state");
+{
+  const exactAllow = [{ id: "a1", hostname: "exact.example", enabled: true, includeSubdomains: false }];
+  check("exact allow entry allows the host", classifyHost("exact.example", { allowList: exactAllow }).state === "allowed");
+  check("exact allow entry does not allow a subdomain", classifyHost("sub.exact.example", { allowList: exactAllow }).state === "unknown");
+  const subBlock = [{ id: "b1", hostname: "block.example", enabled: true, includeSubdomains: true }];
+  check("subdomain block entry blocks the host", classifyHost("block.example", { customBlock: subBlock }).state === "blocked");
+  check("subdomain block entry blocks a subdomain", classifyHost("sub.block.example", { customBlock: subBlock }).state === "blocked");
+  const exactBlock = [{ id: "b2", hostname: "only.example", enabled: true, includeSubdomains: false }];
+  check("exact block entry blocks the host", classifyHost("only.example", { customBlock: exactBlock }).state === "blocked");
+  check("exact block entry does not block a subdomain", classifyHost("sub.only.example", { customBlock: exactBlock }).state === "unknown");
+  const offAllow = [{ id: "a2", hostname: "off.example", enabled: false, includeSubdomains: true }];
+  check("disabled allow entry does not allow", classifyHost("off.example", { allowList: offAllow }).state === "unknown");
+  const offBlock = [{ id: "b3", hostname: "offblock.example", enabled: false, includeSubdomains: true }];
+  check("disabled block entry does not block", classifyHost("offblock.example", { customBlock: offBlock }).state === "unknown");
+  check(
+    "object allow entry beats object block entry",
+    classifyHost("both.example", {
+      allowList: [{ id: "a3", hostname: "both.example", enabled: true, includeSubdomains: true }],
+      customBlock: [{ id: "b4", hostname: "both.example", enabled: true, includeSubdomains: true }],
+    }).state === "allowed"
+  );
+}
+
 console.log("domains: remote update validation");
 {
   const valid = Array.from({ length: 100 }, (_, i) => `site${i}.example`);
