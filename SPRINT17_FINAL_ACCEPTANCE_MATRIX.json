@@ -1,0 +1,15 @@
+{
+  "sprint": 17,
+  "status": "implemented",
+  "startingSha": "ad6225a976bc53a4212e66ed57885b3eb0505a87",
+  "items": [
+    { "id": "threat-model", "status": "done" },
+    { "id": "security-tests", "status": "done" },
+    { "id": "privacy-network-audit", "status": "done" },
+    { "id": "dependency-audit", "status": "done" },
+    { "id": "agpl-ownership", "status": "done" },
+    { "id": "release-build", "status": "done" },
+    { "id": "reproducible-build", "status": "done" },
+    { "id": "no-disputed-weights", "status": "done" }
+  ]
+}
