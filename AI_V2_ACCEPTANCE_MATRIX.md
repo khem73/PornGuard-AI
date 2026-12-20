@@ -16,3 +16,5 @@ Every task labelled PASS / FAIL / BLOCKED / NOT RUN / NOT APPLICABLE. Every PASS
 | G8 | Reproducible public AI package | NOT RUN | licensing blocked |
 
 A public AI release is NO-GO if any mandatory gate remains unresolved. Current: multiple gates unresolved → NO-GO.
+
+Sprint 9 update: Harness V2 implemented (`tools/model_qualification_harness_v2.mjs`) with 40/40 regression tests; experimental classification contract v2 with 24/24 tests; NotSoSafety Nano selected as PRIMARY RESEARCH CANDIDATE; Celarvel as SECONDARY; no weights downloaded or bundled; production and V0.15.0 unchanged.
