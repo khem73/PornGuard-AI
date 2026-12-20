@@ -645,6 +645,7 @@ async function classifyDataUrl(dataUrl, kind = "image") {
       return invalid;
     }
     await noteClassify(kind, result, latencyMs);
+    if (result && typeof result === "object") result.ms = Math.round(latencyMs);
     if (result.labels) delete result.labels;
     return result;
   } catch (err) {

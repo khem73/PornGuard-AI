@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PornGuard AI live demo (NotSoSafety)</title>
+    <link rel="stylesheet" href="./demo.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="logo">🛡️</div>
+        <h1>PornGuard AI live demo</h1>
+        <p>
+          This page uses the real extension message path:
+          demo page → background service worker → offscreen document → provider factory →
+          NotSoSafety Nano → evidence validation → moderation policy.
+        </p>
+        <p class="note">Development only. No model weights are committed. No sensitive images are used.</p>
+      </header>
+
+      <nav class="tabs" aria-label="Demo sections">
+        <button data-tab="model" class="active">Model</button>
+        <button data-tab="inference">Inference</button>
+        <button data-tab="policy">Policy</button>
+        <button data-tab="rules">Website rules</button>
+        <button data-tab="product">Product UI</button>
+        <button data-tab="privacy">Privacy</button>
+      </nav>
+
+      <section class="tab active" id="tab-model">
+        <div class="card">
+          <h2>Model identity</h2>
+          <p class="sub">Values are read from the extension manifest and capability metadata.</p>
+          <table id="identity-table"></table>
+        </div>
+
+        <div class="card">
+          <h2>Artifact verification</h2>
+          <p class="sub">The model is fetched from the extension package and checked locally.</p>
+          <div class="row">
+            <button id="verify-artifact" class="primary">Verify artifact</button>
+            <span id="verify-status" class="status idle">Not checked</span>
+          </div>
+          <table id="verify-table"></table>
+        </div>
+
+        <div class="card">
+          <h2>Runtime status</h2>
+          <p class="sub">Status comes from the background service worker and offscreen document.</p>
+          <div class="row">
+            <button id="init-model" class="primary">Initialize model</button>
+            <button id="refresh-status">Refresh status</button>
+            <span id="init-status" class="status idle">Not initialized</span>
+          </div>
+          <table id="runtime-table"></table>
+          <div id="runtime-metrics" class="metrics"></div>
+        </div>
+      </section>
+
+      <section class="tab" id="tab-inference">
+        <div class="card">
+          <h2>Interactive image inference</h2>
+          <p class="sub">
+            Harmless generated fixtures only. Inference runs through the production pipeline.
+            No upload field is provided.
+          </p>
+          <div class="fixtures" id="fixtures"></div>
+          <div class="row">
+            <button id="run-all" class="primary">Run all fixtures</button>
+            <button id="clear-results">Clear results</button>
+          </div>
+          <div id="inference-results" class="results"></div>
+        </div>
+      </section>
+
+      <section class="tab" id="tab-policy">
+        <div class="card">
+          <h2>Policy scenarios (SIMULATED)</h2>
+          <p class="sub">
+            These use injected evidence objects. They are not model predictions.
+          </p>
+          <div class="scenario-list" id="scenarios"></div>
+          <div id="policy-results" class="results"></div>
+        </div>
+      </section>
+
+      <section class="tab" id="tab-rules">
+        <div class="card">
+          <h2>Website protection</h2>
+          <p class="sub">
+            Real rule matching from <code>rules.js</code>. Test-only rules are clearly labeled.
+          </p>
+          <div class="row">
+            <input type="text" id="rule-url" placeholder="https://example.test/" />
+            <button id="test-url" class="primary">Test URL</button>
+          </div>
+          <div class="samples" id="rule-samples"></div>
+          <div id="rule-status" class="verdict">Loading rules…</div>
+          <table id="rule-table" hidden>
+            <thead><tr><th>Rule</th><th>Priority</th><th>Action</th></tr></thead>
+            <tbody id="rule-body"></tbody>
+          </table>
+          <div id="engine-active" class="verdict"></div>
+        </div>
+      </section>
+
+      <section class="tab" id="tab-product">
+        <div class="card">
+          <h2>Real extension pages</h2>
+          <p class="sub">Open the actual extension UI. These are not mock screenshots.</p>
+          <div class="links">
+            <a id="link-popup" href="#" target="_blank">Popup</a>
+            <a id="link-options" href="#" target="_blank">Settings / options</a>
+            <a id="link-blocked" href="#" target="_blank">Block screen</a>
+            <a id="link-dashboard" href="#" target="_blank">Dashboard</a>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Settings summary</h2>
+          <table id="settings-table"></table>
+        </div>
+      </section>
+
+      <section class="tab" id="tab-privacy">
+        <div class="card">
+          <h2>Privacy and technical transparency</h2>
+          <table id="privacy-table"></table>
+          <div id="network-result" class="verdict"></div>
+          <div id="limitations" class="verdict"></div>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="./demo.js"></script>
+  </body>
+</html>
