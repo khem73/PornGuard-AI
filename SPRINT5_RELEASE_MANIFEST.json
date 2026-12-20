@@ -1,0 +1,17 @@
+{
+  "project": "PornGuard AI",
+  "releaseCandidate": "0.15.0-beta",
+  "branch": "release/v040-public-launch-candidate",
+  "startingHead": "95b0c9842cfb9b02ecbf7a4b4e023179f4d4ed43",
+  "modelSha256": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f",
+  "verifiedBuildFolder": "dist/pornguard-ai-v031-dev",
+  "verifiedBuildZip": "dist/pornguard-ai-v031-dev.zip",
+  "verifiedBuildZipSha256": "0bf40c6afba769f7900eee7ca7691a9b16ae227e2e06f6e7c464513db0d6a13d",
+  "buildVerification": "tools/final_dev_build_verification.json (31/31 PASS)",
+  "modelBackedPackagePublished": false,
+  "modelRightsGate": "blocked",
+  "modelFreeFallbackOnly": true,
+  "chromeVerified": false,
+  "imageE2ECompleted": false,
+  "videoE2ECompleted": false
+}

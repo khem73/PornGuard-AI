@@ -153,6 +153,7 @@ async def main_async(report, checks, headless=True):
         rec(f"build file present: {name}", os.path.isfile(os.path.join(BUILD_DIR, name)))
     zip_sha = sha256_file(BUILD_ZIP) if os.path.isfile(BUILD_ZIP) else ""
     report["zipSha256"] = zip_sha
+    report["buildZipSha256"] = zip_sha
     report["zipBytes"] = os.path.getsize(BUILD_ZIP) if os.path.isfile(BUILD_ZIP) else 0
     rec("build zip SHA-256 recorded in sha256 file", os.path.isfile(BUILD_ZIP + ".sha256.txt") or os.path.isfile(os.path.join(DIST, "pornguard-ai-v031-dev.sha256.txt")))
     # V030 release unchanged

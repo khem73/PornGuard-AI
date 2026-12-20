@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-20T09:13:25",
+  "generatedAt": "2026-12-20T09:35:41",
   "buildFolder": "dist/pornguard-ai-v031-dev",
   "buildZip": "dist/pornguard-ai-v031-dev.zip",
-  "buildZipSha256": "",
+  "buildZipSha256": "0bf40c6afba769f7900eee7ca7691a9b16ae227e2e06f6e7c464513db0d6a13d",
   "runtimeFiles": {
     "vendor/ort/ort.wasm.min.mjs": {
       "present": true,
@@ -30,8 +30,8 @@
     "runtime": {
       "executionProvider": "wasm",
       "initialization": {
-        "startedAt": 1797738211896,
-        "ms": 426,
+        "startedAt": 1797739547958,
+        "ms": 406,
         "outcome": "success",
         "error": ""
       },
@@ -49,17 +49,17 @@
     "imagesFlagged": 0,
     "imagesScanned": 1,
     "latencyCount": 1,
-    "latencyLastMs": 173,
-    "latencyMaxMs": 173,
-    "latencyTotalMs": 173,
+    "latencyLastMs": 159,
+    "latencyMaxMs": 159,
+    "latencyTotalMs": 159,
     "notScanned": 0,
     "queueFailures": 0,
-    "since": 1797738213469,
+    "since": 1797739549478,
     "timeouts": 0,
     "unavailableBuild": 0,
     "unavailableCaptures": 0,
     "unit": "scan-attempts",
-    "updatedAt": 1797738213469,
+    "updatedAt": 1797739549478,
     "version": 1,
     "videoFramesFlagged": 0,
     "videoFramesScanned": 0
@@ -67,15 +67,15 @@
   "engineStatusAfterScan": {
     "executionProvider": "wasm",
     "initialization": {
-      "startedAt": 1797738211896,
-      "ms": 426,
+      "startedAt": 1797739547958,
+      "ms": 406,
       "outcome": "success",
       "error": ""
     },
     "inferenceCompleted": 1,
     "inferenceFailed": 0,
-    "avgInferenceMs": 172,
-    "maxInferenceMs": 172,
+    "avgInferenceMs": 158,
+    "maxInferenceMs": 158,
     "timeouts": 0,
     "queueFailures": 0
   },
@@ -214,7 +214,7 @@
     {
       "name": "built package engine uses wasm and succeeded init",
       "passed": true,
-      "detail": "{'executionProvider': 'wasm', 'initialization': {'startedAt': 1797738211896, 'ms': 426, 'outcome': 'success', 'error': ''}, 'inferenceCompleted': 0, 'inferenceFailed': 0, 'avgInferenceMs': None, 'maxI"
+      "detail": "{'executionProvider': 'wasm', 'initialization': {'startedAt': 1797739547958, 'ms': 406, 'outcome': 'success', 'error': ''}, 'inferenceCompleted': 0, 'inferenceFailed': 0, 'avgInferenceMs': None, 'maxI"
     },
     {
       "name": "all six capabilities available in built package",
@@ -224,17 +224,17 @@
     {
       "name": "built package scans a harmless local image and counts it",
       "passed": true,
-      "detail": "{'failedInference': 0, 'imagesFlagged': 0, 'imagesScanned': 1, 'latencyCount': 1, 'latencyLastMs': 173, 'latencyMaxMs': 173, 'latencyTotalMs': 173, 'notScanned': 0, 'queueFailures': 0, 'since': 1797738213469, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'u"
+      "detail": "{'failedInference': 0, 'imagesFlagged': 0, 'imagesScanned': 1, 'latencyCount': 1, 'latencyLastMs': 159, 'latencyMaxMs': 159, 'latencyTotalMs': 159, 'notScanned': 0, 'queueFailures': 0, 'since': 1797739549478, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'u"
     },
     {
       "name": "safe test image not flagged",
       "passed": true,
-      "detail": "{'failedInference': 0, 'imagesFlagged': 0, 'imagesScanned': 1, 'latencyCount': 1, 'latencyLastMs': 173, 'latencyMaxMs': 173, 'latencyTotalMs': 173, 'notScanned': 0, 'queueFailures': 0, 'since': 1797738213469, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'u"
+      "detail": "{'failedInference': 0, 'imagesFlagged': 0, 'imagesScanned': 1, 'latencyCount': 1, 'latencyLastMs': 159, 'latencyMaxMs': 159, 'latencyTotalMs': 159, 'notScanned': 0, 'queueFailures': 0, 'since': 1797739549478, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'u"
     },
     {
       "name": "valid scan latency recorded",
       "passed": true,
-      "detail": "{'failedInference': 0, 'imagesFlagged': 0, 'imagesScanned': 1, 'latencyCount': 1, 'latencyLastMs': 173, 'latencyMaxMs': 173, 'latencyTotalMs': 173, 'notScanned': 0, 'queueFailures': 0, 'since': 1797738213469, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'u"
+      "detail": "{'failedInference': 0, 'imagesFlagged': 0, 'imagesScanned': 1, 'latencyCount': 1, 'latencyLastMs': 159, 'latencyMaxMs': 159, 'latencyTotalMs': 159, 'notScanned': 0, 'queueFailures': 0, 'since': 1797739549478, 'timeouts': 0, 'unavailableBuild': 0, 'unavailableCaptures': 0, 'unit': 'scan-attempts', 'u"
     }
   ],
   "passed": 31,

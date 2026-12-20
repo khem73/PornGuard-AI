@@ -52,6 +52,8 @@ export function createEnv(options = {}) {
       classList: null,
       listeners: {},
       children: [],
+      _attached: false,
+      _parent: null,
       pause() {
         this.paused = true;
       },
@@ -70,12 +72,21 @@ export function createEnv(options = {}) {
       addEventListener(type, fn) {
         (this.listeners[type] ||= []).push(fn);
       },
+      remove() {
+        this._attached = false;
+        if (this._parent) {
+          this._parent.children = this._parent.children.filter((c) => c !== this);
+          this._parent = null;
+        }
+      },
       removeEventListener() {},
       closest() {
         return null;
       },
       appendChild(child) {
         this.children.push(child);
+        if (child) child._attached = true;
+        child._parent = this;
         return child;
       },
       getBoundingClientRect() {
@@ -103,8 +114,13 @@ export function createEnv(options = {}) {
   }
 
   const elements = media.map((item) => makeElement(item));
+  elements.forEach((el) => {
+    el._attached = true;
+  });
   const body = makeElement({ tag: "BODY" });
+  body._attached = true;
   const documentElement = makeElement({ tag: "HTML" });
+  documentElement._attached = true;
 
   const document = {
     readyState: "complete",
@@ -115,7 +131,11 @@ export function createEnv(options = {}) {
     createElement(tag) {
       return makeElement({ tag: String(tag).toUpperCase() });
     },
-    contains() { return true; },
+    contains(el) {
+      if (!el) return false;
+      if (el === document || el === body || el === documentElement) return true;
+      return el._attached === true;
+    },
     querySelectorAll(selector) {
       const text = String(selector);
       if (text === "img, video") return elements;

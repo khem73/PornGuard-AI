@@ -1,0 +1,15 @@
+{
+  "generatedAt": "2026-12-20",
+  "branch": "release/v040-public-launch-candidate",
+  "tests": [
+    { "name": "content_test.mjs", "passed": 136, "failed": 0 },
+    { "name": "activity_ai_status_test.mjs", "passed": 73, "failed": 0 },
+    { "name": "policy_test.mjs", "passed": 127, "failed": 0 },
+    { "name": "social_dom_test.mjs", "passed": 2, "failed": 0 },
+    { "name": "final_dev_build_verification", "passed": 31, "failed": 0 },
+    { "name": "image_e2e_100_edge", "passed": 0, "failed": 0, "status": "not-run" },
+    { "name": "image_e2e_100_chrome", "passed": 0, "failed": 0, "status": "not-run" },
+    { "name": "video_mixed_media_e2e", "passed": 0, "failed": 0, "status": "not-run" },
+    { "name": "chrome_separate_verification", "passed": 0, "failed": 0, "status": "not-run" }
+  ]
+}
