@@ -1,10 +1,10 @@
 {
   "folder": "dist/pornguard-ai-v031-dev",
   "zip": "dist/pornguard-ai-v031-dev.zip",
-  "zipBytes": 17203328,
-  "zipSha256": "adb3f89b3fb7604f0cc0cbc85165a4cea85ccc603f94b7aed89f315ce8142eb5",
+  "zipBytes": 17203433,
+  "zipSha256": "0bf40c6afba769f7900eee7ca7691a9b16ae227e2e06f6e7c464513db0d6a13d",
   "files": 60,
-  "folderBytes": 37929244,
+  "folderBytes": 37929532,
   "keyFiles": {
     "manifest.json": "a13ad899426fb28f200ebe483caef26142a9e2350f0dbc9d8f2bcfd5616e1bfa",
     "background.js": "bf75384d0f6a6e1bef515932629ee09aa456cb51c2a1b85477f158eb20ba77d5",
@@ -12,7 +12,7 @@
     "dashboard.html": "889bc54b3519ef9f58076d90dfdad79be101d2562ab5eec135f2fa73b1bf3217",
     "dashboard.js": "710c6cff7a0a5e3ed73c2cad93369cbbc0919e8e232b3e8b7930d533fc6a8cf4",
     "offscreen.js": "7d64f4b2026ea8e4896b978e06017d92af749d023f0a98d2b4740c0021fe1d20",
-    "activity.js": "0deb220df13a5ec67acac08a13f499a6f37273969764358fe91d79810f44f163",
+    "activity.js": "f82d8042e50ace31647fbf212ad53e07f895809922e059e0a20e0736b36a624a",
     "ai_status.js": "b1dbe9654f7221d4a0c521fa677e7399ee22a5c6b9b6479cab2b560c98b7b018",
     "shorts_settings.js": "8cef7ad438f0e6910e2783fdd48ef098b653ad40a10d19ca341d0c8228657ff9",
     "diagnostics.js": "f30ceda535ff3f2edca906a81340e6a8032e78722afd583ae8ff7388dfac38fb",

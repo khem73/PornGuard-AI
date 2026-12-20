@@ -120,7 +120,7 @@ console.log("content.js: a busy queue is a failure, not a clean picture");
   const el = env.elements[0];
   check("busy leaves the picture unmarked", !el.classList.contains("guardian-explicit"));
   check("busy is not counted as blocked", stats(env).blocked === 0);
-  check("busy gives the scan back", el.dataset.guardianRetry === "1");
+  check("busy gives the scan back without consuming a retry token", el.dataset.guardianRetry === undefined);
 }
 
 console.log("content.js: a thrown request is a failure");

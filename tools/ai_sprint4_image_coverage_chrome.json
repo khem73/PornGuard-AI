@@ -1,0 +1,9 @@
+{
+  "browser": "Google Chrome 159.0.8154.113",
+  "status": "not_run_in_this_session",
+  "discovered": null,
+  "eligible": null,
+  "inferred": null,
+  "permanent_drops": null,
+  "note": "Full 100-image scrolling harness pending; no fabricated result."
+}

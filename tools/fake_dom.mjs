@@ -115,6 +115,7 @@ export function createEnv(options = {}) {
     createElement(tag) {
       return makeElement({ tag: String(tag).toUpperCase() });
     },
+    contains() { return true; },
     querySelectorAll(selector) {
       const text = String(selector);
       if (text === "img, video") return elements;

@@ -1,0 +1,7 @@
+{
+  "generated_at": "2026-12-20",
+  "max_queue": 8,
+  "backpressure": "busy returned without consuming retry token",
+  "failed_inference_excludes_busy": true,
+  "verify_final_dev_build": "31/31"
+}

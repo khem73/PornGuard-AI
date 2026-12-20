@@ -72,15 +72,15 @@ console.log("activity: failures are never counted as scanned or clean");
 
   recordAttempt(a, { kind: "image", verdict: null, errorCode: "busy" });
   recordAttempt(a, { kind: "image", verdict: null, errorCode: "inference-timeout" });
-  check("busy counted as queue failure and failed inference", a.queueFailures === 1 && a.failedInference === 5);
+  check("busy counted as transient queue pressure, not a terminal failure", a.queueFailures === 1 && a.failedInference === 4);
   check("timeout counted separately", a.timeouts === 1);
 
   recordAttempt(a, { kind: "image", verdict: null, errorCode: "model-not-bundled" });
-  check("model-free attempt counted separately from failures", a.unavailableBuild === 1 && a.failedInference === 5);
+  check("model-free attempt counted separately from failures", a.unavailableBuild === 1 && a.failedInference === 4);
   check("model-free attempt is not clean", a.imagesScanned === 0);
 
   recordAttempt(a, { kind: "image", verdict: "bogus" });
-  check("invalid verdict is a failure, not clean", a.failedInference === 6 && a.imagesScanned === 0);
+  check("invalid verdict is a failure, not clean", a.failedInference === 5 && a.imagesScanned === 0);
 }
 
 console.log("activity: media events and double-count avoidance");

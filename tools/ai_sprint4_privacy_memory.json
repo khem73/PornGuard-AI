@@ -1,0 +1,6 @@
+{
+  "outbound_media_upload": false,
+  "credentials_omit": true,
+  "queue_busy_no_unlimited_copies": true,
+  "clear_memory_clears_metadata": true
+}

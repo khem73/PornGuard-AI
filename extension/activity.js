@@ -92,8 +92,15 @@ export function recordAttempt(activity, { kind = "image", verdict = null, errorC
     activity.unavailableBuild += 1;
     return activity;
   }
+  // A busy queue is transient backpressure, not a terminal inference failure.
+  // It is counted under queueFailures and retried by the caller; it must not
+  // be added to failedInference or to the success-rate denominator as a
+  // failure of the model.
+  if (code === "busy") {
+    activity.queueFailures += 1;
+    return activity;
+  }
   activity.failedInference += 1;
-  if (code === "busy") activity.queueFailures += 1;
   if (code === "inference-timeout") activity.timeouts += 1;
   return activity;
 }
