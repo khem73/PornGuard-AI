@@ -6,7 +6,7 @@ release/v040-public-launch-candidate
 
 ## HEAD
 
-To be updated after final commit.
+see final commit SHA reported in handover notes
 
 ## Commits
 
