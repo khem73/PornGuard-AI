@@ -10,25 +10,49 @@
 // C = explicit adult
 // D = uncertain / insufficient evidence
 
-export const MODERATION_POLICY_VERSION = "pornguard-moderation-policy/1";
+import { EVIDENCE_STATUSES } from "./evidence.js";
+
+export const MODERATION_POLICY_VERSION = "pornguard-moderation-policy/2";
 
 export const MODERATION_DECISIONS = Object.freeze(["allow", "blur", "block", "uncertain"]);
 export const MODERATION_CATEGORIES = Object.freeze(["ordinary", "suggestive", "explicit", "uncertain"]);
 
+// Moderation profiles. Thresholds here are demonstration defaults only and are
+// not validated production thresholds. Provider-specific thresholds must be
+// supplied by the caller when available.
 export const MODERATION_PROFILES = Object.freeze({
   balanced: Object.freeze({
     explicitThreshold: 0.5,
     suggestiveThreshold: 0.5,
     lowConfidenceThreshold: 0.25,
+    defaultSuggestiveAction: "blur",
+    defaultUncertainAction: "uncertain",
   }),
   strong: Object.freeze({
-    explicitThreshold: 0.35,
-    suggestiveThreshold: 0.35,
-    lowConfidenceThreshold: 0.2,
+    explicitThreshold: 0.5,
+    suggestiveThreshold: 0.5,
+    lowConfidenceThreshold: 0.25,
+    defaultSuggestiveAction: "block",
+    defaultUncertainAction: "uncertain",
+  }),
+  custom: Object.freeze({
+    explicitThreshold: 0.5,
+    suggestiveThreshold: 0.5,
+    lowConfidenceThreshold: 0.25,
+    defaultSuggestiveAction: "blur",
+    defaultUncertainAction: "uncertain",
   }),
 });
 
 export const SUGGESTIVE_ACTIONS = Object.freeze(["allow", "blur", "block"]);
+export const UNCERTAIN_ACTIONS = Object.freeze(["uncertain", "blur"]);
+export const MODERATION_PROFILES_NAMES = Object.freeze(["balanced", "strong", "custom"]);
+
+export const MODERATION_SETTINGS_DEFAULTS = Object.freeze({
+  moderationProfile: "balanced",
+  moderationSuggestiveAction: "blur",
+  moderationUncertainAction: "uncertain",
+});
 
 function isScore(value) {
   return typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 1;
@@ -49,12 +73,68 @@ function evidenceStatus(evidence) {
   return evidence.status;
 }
 
+const KNOWN_STATUSES = new Set(["ok", "unknown", "unsupported", "error"]);
+
+export function normalizeModerationSettings(input) {
+  const source = isPlainRecord(input) ? input : {};
+  let profile = typeof source.profile === "string" ? source.profile : source.moderationProfile;
+  if (!MODERATION_PROFILES_NAMES.includes(profile)) profile = "balanced";
+  const profileDefaults = profileFor(profile);
+
+  let suggestiveAction = source.suggestiveAction !== undefined ? source.suggestiveAction : source.moderationSuggestiveAction;
+  if (!SUGGESTIVE_ACTIONS.includes(suggestiveAction)) suggestiveAction = profileDefaults.defaultSuggestiveAction;
+
+  let uncertainAction = source.uncertainAction !== undefined ? source.uncertainAction : source.moderationUncertainAction;
+  if (!UNCERTAIN_ACTIONS.includes(uncertainAction)) uncertainAction = profileDefaults.defaultUncertainAction;
+
+  // Thresholds: accept finite 0..1 overrides, else profile default.
+  let explicitThreshold = source.explicitThreshold;
+  if (!isScore(explicitThreshold)) explicitThreshold = profileDefaults.explicitThreshold;
+  let suggestiveThreshold = source.suggestiveThreshold;
+  if (!isScore(suggestiveThreshold)) suggestiveThreshold = profileDefaults.suggestiveThreshold;
+  let lowConfidenceThreshold = source.lowConfidenceThreshold;
+  if (!isScore(lowConfidenceThreshold)) lowConfidenceThreshold = profileDefaults.lowConfidenceThreshold;
+
+  return {
+    profile,
+    moderationProfile: profile,
+    suggestiveAction,
+    moderationSuggestiveAction: suggestiveAction,
+    uncertainAction,
+    moderationUncertainAction: uncertainAction,
+    explicitThreshold,
+    suggestiveThreshold,
+    lowConfidenceThreshold,
+  };
+}
+
+export function validateModerationSettings(input) {
+  if (!isPlainRecord(input)) return { ok: false, errors: ["invalid-settings"] };
+  const errors = [];
+  if (input.profile !== undefined && input.moderationProfile !== undefined) {
+    // both allowed
+  }
+  const profile = input.profile !== undefined ? input.profile : input.moderationProfile;
+  if (profile !== undefined && !MODERATION_PROFILES_NAMES.includes(profile)) errors.push("invalid-profile");
+  const sa = input.suggestiveAction !== undefined ? input.suggestiveAction : input.moderationSuggestiveAction;
+  if (sa !== undefined && !SUGGESTIVE_ACTIONS.includes(sa)) errors.push("invalid-suggestive-action");
+  const ua = input.uncertainAction !== undefined ? input.uncertainAction : input.moderationUncertainAction;
+  if (ua !== undefined && !UNCERTAIN_ACTIONS.includes(ua)) errors.push("invalid-uncertain-action");
+  for (const key of ["explicitThreshold", "suggestiveThreshold", "lowConfidenceThreshold"]) {
+    if (input[key] !== undefined && !isScore(input[key])) errors.push(`invalid-${key}`);
+  }
+  return { ok: errors.length === 0, errors };
+}
+
 // Interpret normalized evidence without inventing labels. Clothing, skin or
 // ordinary affection remain ordinary unless the provider evidence itself is
 // explicit or suggestive.
 export function interpretEvidence(evidence) {
   const status = evidenceStatus(evidence);
   if (status !== "ok") {
+    return { category: "uncertain", reason: "insufficient-evidence", score: null };
+  }
+  if (!isPlainRecord(evidence)) {
     return { category: "uncertain", reason: "insufficient-evidence", score: null };
   }
   const category = evidence.category;
@@ -65,43 +145,79 @@ export function interpretEvidence(evidence) {
     return { category: "suggestive", reason: "provider-suggestive", score: evidence.suggestiveScore };
   }
   if (category === "safe") {
-    return { category: "ordinary", reason: "provider-ordinary", score: Math.max(evidence.explicitScore || 0, evidence.suggestiveScore || 0) };
+    const e = isScore(evidence.explicitScore) ? evidence.explicitScore : 0;
+    const s = isScore(evidence.suggestiveScore) ? evidence.suggestiveScore : 0;
+    return { category: "ordinary", reason: "provider-ordinary", score: Math.max(e, s) };
   }
   return { category: "uncertain", reason: "unknown-category", score: null };
 }
 
-export function moderate(evidence, options = {}) {
-  const settings = isPlainRecord(options) ? options : {};
-  const profileName = typeof settings.profile === "string" ? settings.profile : "balanced";
-  const profile = profileFor(profileName);
-  const explicitThreshold = isScore(settings.explicitThreshold) ? settings.explicitThreshold : profile.explicitThreshold;
-  const suggestiveThreshold = isScore(settings.suggestiveThreshold) ? settings.suggestiveThreshold : profile.suggestiveThreshold;
-  const lowConfidenceThreshold = isScore(settings.lowConfidenceThreshold) ? settings.lowConfidenceThreshold : profile.lowConfidenceThreshold;
-  const suggestiveAction = SUGGESTIVE_ACTIONS.includes(settings.suggestiveAction) ? settings.suggestiveAction : "blur";
-  const uncertainAction = settings.uncertainAction === "blur" ? "blur" : "uncertain";
+function buildResult(base, decision, category, reasonCode, evidence, provenance) {
+  return {
+    decision,
+    category,
+    reasonCode,
+    moderationPolicyVersion: MODERATION_POLICY_VERSION,
+    provider: isPlainRecord(evidence) ? evidence.provider : null,
+    model: isPlainRecord(evidence) ? evidence.model : null,
+    modelVersion: isPlainRecord(evidence) ? evidence.modelVersion : null,
+    provenance: isPlainRecord(provenance) ? provenance : {},
+    ...base,
+  };
+}
 
+export function moderate(evidence, options = {}) {
+  const settings = normalizeModerationSettings(options);
   const provenance = isPlainRecord(evidence) && isPlainRecord(evidence.provenance) ? evidence.provenance : {};
 
-  const invalid = !isPlainRecord(evidence) || evidenceStatus(evidence) !== "ok" && evidenceStatus(evidence) !== "unknown" && evidenceStatus(evidence) !== "unsupported" && evidenceStatus(evidence) !== "error";
-  if (invalid) {
+  // Invalid evidence object.
+  if (!isPlainRecord(evidence)) {
     return {
       decision: "uncertain",
       category: "uncertain",
       reasonCode: "invalid-evidence",
       moderationPolicyVersion: MODERATION_POLICY_VERSION,
-      provider: isPlainRecord(evidence) ? evidence.provider : null,
-      model: isPlainRecord(evidence) ? evidence.model : null,
-      modelVersion: isPlainRecord(evidence) ? evidence.modelVersion : null,
-      provenance,
+      provider: null,
+      model: null,
+      modelVersion: null,
+      provenance: {},
     };
   }
 
   const status = evidenceStatus(evidence);
-  if (status !== "ok") {
+  if (!KNOWN_STATUSES.has(status)) {
     return {
-      decision: uncertainAction === "blur" ? "blur" : "uncertain",
+      decision: "uncertain",
+      category: "uncertain",
+      reasonCode: "invalid-evidence",
+      moderationPolicyVersion: MODERATION_POLICY_VERSION,
+      provider: evidence.provider,
+      model: evidence.model,
+      modelVersion: evidence.modelVersion,
+      provenance,
+    };
+  }
+
+  if (status !== "ok") {
+    const decision = settings.uncertainAction === "blur" ? "blur" : "uncertain";
+    return {
+      decision,
       category: "uncertain",
       reasonCode: status === "error" ? "model-error" : "insufficient-evidence",
+      moderationPolicyVersion: MODERATION_POLICY_VERSION,
+      provider: evidence.provider,
+      model: evidence.model,
+      modelVersion: evidence.modelVersion,
+      provenance,
+    };
+  }
+
+  // ok status: validate scores present.
+  if (!isScore(evidence.explicitScore) || !isScore(evidence.suggestiveScore)) {
+    return {
+      decision: "uncertain",
+      category: "uncertain",
+      reasonCode: "invalid-score",
       moderationPolicyVersion: MODERATION_POLICY_VERSION,
       provider: evidence.provider,
       model: evidence.model,
@@ -127,19 +243,7 @@ export function moderate(evidence, options = {}) {
 
   if (interpreted.category === "explicit") {
     const score = interpreted.score;
-    if (!isScore(score) || score < explicitThreshold) {
-      return {
-        decision: "uncertain",
-        category: "uncertain",
-        reasonCode: "low-confidence-explicit",
-        moderationPolicyVersion: MODERATION_POLICY_VERSION,
-        provider: evidence.provider,
-        model: evidence.model,
-        modelVersion: evidence.modelVersion,
-        provenance,
-      };
-    }
-    if (score < lowConfidenceThreshold) {
+    if (!isScore(score) || score < settings.explicitThreshold || score < settings.lowConfidenceThreshold) {
       return {
         decision: "uncertain",
         category: "uncertain",
@@ -165,7 +269,7 @@ export function moderate(evidence, options = {}) {
 
   if (interpreted.category === "suggestive") {
     const score = interpreted.score;
-    if (!isScore(score) || score < suggestiveThreshold) {
+    if (!isScore(score) || score < settings.suggestiveThreshold) {
       return {
         decision: "allow",
         category: "ordinary",
@@ -177,10 +281,11 @@ export function moderate(evidence, options = {}) {
         provenance,
       };
     }
+    const action = settings.suggestiveAction;
     return {
-      decision: suggestiveAction,
+      decision: action,
       category: "suggestive",
-      reasonCode: suggestiveAction === "block" ? "suggestive-blocked" : suggestiveAction === "blur" ? "suggestive-blurred" : "suggestive-allowed",
+      reasonCode: action === "block" ? "suggestive-blocked" : action === "blur" ? "suggestive-blurred" : "suggestive-allowed",
       moderationPolicyVersion: MODERATION_POLICY_VERSION,
       provider: evidence.provider,
       model: evidence.model,

@@ -33,6 +33,17 @@ video.guardian-hide,
   cursor: pointer !important;
 }
 
+img.guardian-uncertain,
+video.guardian-uncertain {
+  outline: 2px dashed #f59e0b !important;
+  filter: blur(6px) !important;
+}
+
+[data-guardian="uncertain"] {
+  outline: 2px dashed #f59e0b !important;
+  filter: blur(6px) !important;
+}
+
 /* Shorts / Reels: the card keeps no space, so the feed skips it. */
 .guardian-shorts-hidden {
   display: none !important;

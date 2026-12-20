@@ -79,7 +79,7 @@ function memoryExpectation() {
 // Production boundary: a fresh answer must carry valid normalized evidence
 // for the configured provider, and the flat verdict fields returned to the
 // page must agree with that evidence. Invalid evidence is never safe.
-function validateProviderResult(result, sensitivity) {
+function validateProviderResult(result, sensitivity, settings = {}) {
   if (!result || typeof result !== "object" || Array.isArray(result)) {
     return { error: "ai-unavailable" };
   }
@@ -97,7 +97,15 @@ function validateProviderResult(result, sensitivity) {
   if (meta && result.evidence.modelVersion !== meta.modelVersion) {
     return { error: "invalid-evidence", reason: "model-version-mismatch" };
   }
-  const checked = verdictFromEvidence(result.evidence, sensitivity);
+  const moderationOptions = {
+    moderationProfile: settings.moderationProfile,
+    moderationSuggestiveAction: settings.moderationSuggestiveAction,
+    moderationUncertainAction: settings.moderationUncertainAction,
+    moderationExplicitThreshold: settings.moderationExplicitThreshold,
+    moderationSuggestiveThreshold: settings.moderationSuggestiveThreshold,
+    moderationLowConfidenceThreshold: settings.moderationLowConfidenceThreshold,
+  };
+  const checked = verdictFromEvidence(result.evidence, sensitivity, moderationOptions);
   if (checked.error) return checked;
   if (result.verdict !== checked.verdict) return { error: "invalid-verdict" };
   if (!isScore(result.explicit_score) || !isScore(result.suggestive_score)) {
@@ -430,7 +438,9 @@ function remember(url, result) {
   const explicit = result.explicit_score;
   const suggestive = result.suggestive_score;
   if (!isScore(explicit) || !isScore(suggestive)) return false;
-  const decision = verdictFromEvidence(result.evidence, result.sensitivity || "medium");
+  const decision = verdictFromEvidence(result.evidence, result.sensitivity || "medium", {
+    moderationProfile: (result && result.moderationProfile) || undefined,
+  });
   if (decision.error || decision.verdict !== result.verdict) return false;
   if (result.verdict === "safe") {
     if (memory.delete(url)) scheduleSave();
@@ -589,7 +599,7 @@ async function classifyUrl(url, kind = "image") {
     return failed;
   }
 
-  const invalid = validateProviderResult(result, settings.sensitivity);
+  const invalid = validateProviderResult(result, settings.sensitivity, settings);
   if (invalid) {
     await noteClassify(kind, invalid, latencyMs);
     return invalid;
@@ -619,7 +629,7 @@ async function classifyDataUrl(dataUrl, kind = "image") {
       sensitivity: settings.sensitivity,
     });
     const latencyMs = performance.now() - started;
-    const invalid = validateProviderResult(result, settings.sensitivity);
+    const invalid = validateProviderResult(result, settings.sensitivity, settings);
     if (invalid) {
       await noteClassify(kind, invalid, latencyMs);
       return invalid;

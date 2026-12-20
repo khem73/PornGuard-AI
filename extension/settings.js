@@ -23,6 +23,14 @@ export const DEFAULTS = {
   customMessage: "",
   redirectUrl: "",
 
+  // Context-aware moderation (Sprint 15)
+  moderationProfile: "balanced",
+  moderationSuggestiveAction: "blur",
+  moderationUncertainAction: "uncertain",
+  moderationExplicitThreshold: null,
+  moderationSuggestiveThreshold: null,
+  moderationLowConfidenceThreshold: null,
+
   // Commitment
   longSentence: false,
   lockUntil: 0,
@@ -104,6 +112,25 @@ export async function saveSettings(patch) {
   if (patch && Object.prototype.hasOwnProperty.call(patch, "customKeywords")) {
     const checked = validateCustomKeywordsList(patch.customKeywords);
     if (!checked.ok) throw new Error(checked.errors[0] || "Invalid custom keyword list.");
+  }
+  // Validate moderation settings. Invalid values must not silently become
+  // permissive or excessively restrictive: reject the whole save.
+  if (patch && (patch.moderationProfile !== undefined || patch.moderationSuggestiveAction !== undefined || patch.moderationUncertainAction !== undefined || patch.moderationExplicitThreshold !== undefined || patch.moderationSuggestiveThreshold !== undefined || patch.moderationLowConfidenceThreshold !== undefined)) {
+    const mod = {
+      profile: patch.moderationProfile,
+      moderationProfile: patch.moderationProfile,
+      suggestiveAction: patch.moderationSuggestiveAction,
+      moderationSuggestiveAction: patch.moderationSuggestiveAction,
+      uncertainAction: patch.moderationUncertainAction,
+      moderationUncertainAction: patch.moderationUncertainAction,
+      explicitThreshold: patch.moderationExplicitThreshold,
+      suggestiveThreshold: patch.moderationSuggestiveThreshold,
+      lowConfidenceThreshold: patch.moderationLowConfidenceThreshold,
+    };
+    // dynamic import to avoid circular; moderation_policy has no browser deps
+    const { validateModerationSettings } = await import("./moderation_policy.js");
+    const checked = validateModerationSettings(mod);
+    if (!checked.ok) throw new Error(checked.errors[0] || "Invalid moderation settings.");
   }
   const next = { ...(await getSettings()), ...patch };
   await chrome.storage.local.set({ settings: next });

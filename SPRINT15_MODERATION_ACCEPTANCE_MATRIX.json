@@ -1,0 +1,14 @@
+{
+  "sprint": 15,
+  "status": "implemented",
+  "startingSha": "f777aa24197a56f9b31db592962e944c85189dd7",
+  "items": [
+    { "id": "policy-connected", "description": "moderation_policy connected to pipeline via verdictFromEvidence", "status": "done" },
+    { "id": "settings-persist", "description": "moderation settings in settings.js with validation", "status": "done" },
+    { "id": "browser-actions", "description": "allow/blur/block/uncertain applied in content.js", "status": "done" },
+    { "id": "temporal-integration", "description": "temporal aggregation helper improved", "status": "done" },
+    { "id": "false-positive-tests", "description": "false-positive regression suite added", "status": "done" },
+    { "id": "invalid-evidence", "description": "invalid/missing evidence stays uncertain", "status": "done" },
+    { "id": "model-free-unchanged", "description": "model-free build tests pass", "status": "done" }
+  ]
+}

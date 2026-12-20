@@ -4,6 +4,7 @@
 //
 // Sensitivity -> [explicit threshold, suggestive threshold].
 import { validateEvidence } from "./evidence.js";
+import { moderate, MODERATION_POLICY_VERSION as MPV } from "./moderation_policy.js";
 import {
   NOTSOSAFETY_PROVIDER_ID,
   notsosafetyVerdict,
@@ -49,9 +50,11 @@ export function verdictFromScores(explicitScore, suggestiveScore, sensitivity = 
 }
 
 // Normalized evidence -> shared verdict. Unknown, unsupported and error
-// evidence stay errors and never become a safe picture. A verdict that does
-// not agree with the evidence category is rejected as inconsistent.
-export function verdictFromEvidence(evidence, sensitivity = "medium") {
+// evidence stay errors and never become a safe picture. The context-aware
+// moderation policy is the authoritative decision layer for the experimental
+// AI pipeline; its decision is mapped to the legacy verdict vocabulary:
+// allow -> safe, blur -> suggestive, block -> explicit, uncertain -> uncertain.
+export function verdictFromEvidence(evidence, sensitivity = "medium", moderationOptions = {}) {
   const invalid = validateEvidence(evidence);
   if (invalid) return { error: "invalid-evidence", reason: invalid };
   if (evidence.status === "error") {
@@ -60,27 +63,56 @@ export function verdictFromEvidence(evidence, sensitivity = "medium") {
   if (evidence.status === "unknown") return { error: "unknown-evidence" };
   if (evidence.status === "unsupported") return { error: "unsupported-evidence" };
 
-  let decision;
+  // Provider-specific thresholds for NotSoSafety (kept separate from generic).
+  const opts = { ...(moderationOptions || {}) };
   if (evidence.provider === NOTSOSAFETY_PROVIDER_ID) {
     const photoScore = notsosafetyPhotoScoreFromEvidence(evidence);
-    decision = notsosafetyVerdict(evidence.explicitScore, evidence.suggestiveScore, photoScore, sensitivity);
+    const legacy = notsosafetyVerdict(evidence.explicitScore, evidence.suggestiveScore, photoScore, sensitivity);
+    if (legacy.error) return { error: "invalid-evidence" };
+    if (legacy.verdict !== evidence.category) return { error: "inconsistent-evidence" };
+    if (!Object.hasOwn(opts, "explicitThreshold") && typeof evidence.provenance?.explicitThreshold === "number") {
+      opts.explicitThreshold = evidence.provenance.explicitThreshold;
+    }
+    if (!Object.hasOwn(opts, "suggestiveThreshold")) {
+      opts.suggestiveThreshold = 0.9313977360725403;
+    }
   } else {
-    decision = verdictFromScores(evidence.explicitScore, evidence.suggestiveScore, sensitivity);
+    // Non-NotSoSafety providers use sensitivity thresholds as the evidence base.
+    const [et, st] = (typeof SENSITIVITY?.[sensitivity] !== "undefined") ? SENSITIVITY[sensitivity] : SENSITIVITY.medium;
+    if (!Object.hasOwn(opts, "explicitThreshold")) opts.explicitThreshold = et;
+    if (!Object.hasOwn(opts, "suggestiveThreshold")) opts.suggestiveThreshold = st;
   }
-  if (decision.error) return { error: "invalid-evidence" };
-  if (decision.verdict !== evidence.category) return { error: "inconsistent-evidence" };
+
+  if (!Object.hasOwn(opts, "profile")) opts.profile = moderationOptions.moderationProfile || "balanced";
+  if (!Object.hasOwn(opts, "suggestiveAction")) opts.suggestiveAction = moderationOptions.moderationSuggestiveAction || moderationOptions.suggestiveAction || undefined;
+  if (!Object.hasOwn(opts, "uncertainAction")) opts.uncertainAction = moderationOptions.moderationUncertainAction || moderationOptions.uncertainAction || undefined;
+
+  const mod = moderate(evidence, opts);
+
+  // Map moderation decision to legacy verdict.
+  const decisionToVerdict = { allow: "safe", blur: "suggestive", block: "explicit", uncertain: "uncertain" };
+  const verdict = decisionToVerdict[mod.decision] || "uncertain";
+
+  // Consistency: explicit evidence must not be downgraded to safe by policy.
+  if (evidence.category === "explicit" && verdict === "safe") {
+    return { error: "inconsistent-evidence" };
+  }
 
   return {
-    verdict: decision.verdict,
-    score: decision.score,
+    verdict,
+    score: isScore(evidence.explicitScore) ? round4(Math.max(evidence.explicitScore, evidence.suggestiveScore)) : 0,
     explicit_score: evidence.explicitScore,
     suggestive_score: evidence.suggestiveScore,
     sensitivity,
-    reasons: [],
+    reasons: [mod.reasonCode],
     provider: evidence.provider,
     model: evidence.model,
     modelVersion: evidence.modelVersion,
     evidenceSchema: evidence.schema,
+    moderationDecision: mod.decision,
+    moderationReasonCode: mod.reasonCode,
+    moderationPolicyVersion: mod.moderationPolicyVersion,
+    moderationCategory: mod.category,
   };
 }
 

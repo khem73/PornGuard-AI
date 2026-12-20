@@ -331,11 +331,11 @@
     return Boolean(result && (result.modelFree === true || result.reason === "model-not-bundled"));
   }
 
-  // Only these three strings are real verdicts. Anything else is uncertain.
+  // Real verdicts. "uncertain" is a distinct state, not a safe picture.
   function validVerdict(result) {
     if (!result || typeof result !== "object" || result.error || isUnavailableResult(result)) return "";
     const verdict = result.verdict;
-    if (verdict === "explicit" || verdict === "suggestive" || verdict === "safe") return verdict;
+    if (verdict === "explicit" || verdict === "suggestive" || verdict === "safe" || verdict === "uncertain") return verdict;
     return "";
   }
 
@@ -395,6 +395,10 @@
       }
       blocked += 1;
       bumpStats(true);
+      updateChip();
+    } else if (verdict === "uncertain") {
+      el.classList.add("guardian-uncertain");
+      el.setAttribute("data-guardian", "uncertain");
       updateChip();
     } else {
       bumpStats(false);
