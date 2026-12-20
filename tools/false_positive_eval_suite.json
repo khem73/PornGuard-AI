@@ -1,0 +1,13 @@
+{
+  "version": "pornguard-fp-eval/1",
+  "description": "Non-sensitive ordinary-content evaluation suite. Synthetic/authorized material only. No sensitive media stored.",
+  "cases": [
+    { "id": "everyday-clothing-1", "category": "everyday-clothing", "expected": "allow", "mediaRef": "synthetic://ordinary/everyday-clothing-1" },
+    { "id": "fashion-1", "category": "fashion", "expected": "allow", "mediaRef": "synthetic://ordinary/fashion-1" },
+    { "id": "sports-fitness-1", "category": "sports-fitness", "expected": "allow", "mediaRef": "synthetic://ordinary/sports-fitness-1" },
+    { "id": "swimwear-1", "category": "swimwear", "expected": "allow", "mediaRef": "synthetic://ordinary/swimwear-1" },
+    { "id": "ordinary-affection-1", "category": "ordinary-affection", "expected": "allow", "mediaRef": "synthetic://ordinary/affection-1" },
+    { "id": "educational-artistic-1", "category": "educational-artistic", "expected": "allow", "mediaRef": "synthetic://ordinary/educational-1" },
+    { "id": "low-light-1", "category": "photographic-conditions", "expected": "allow", "mediaRef": "synthetic://ordinary/low-light-1" }
+  ]
+}

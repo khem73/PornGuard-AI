@@ -74,14 +74,9 @@ export function aggregateFrameDecisions(frames, options = {}) {
   let reasonCode = "temporal-insufficient-evidence";
 
   const validFrames = counts.allow + counts.blur + counts.block;
-  // Block only when a clear majority of *distinct* frames are block, and at
-  // least two frames agree, so one low-quality frame cannot flag a whole video.
-  if (total >= 1 && counts.block >= 2 && counts.block / total >= 0.5 && counts.block >= counts.blur + counts.allow) {
-    decision = "block";
-    category = "explicit";
-    reasonCode = "temporal-explicit-majority";
-  } else if (counts.block > 0 && counts.block / total >= 0.67) {
-    // Strong majority of block frames even with few frames.
+  // Block only when at least two independent frames agree on block and form a
+  // clear majority. A single frame can never block a whole video.
+  if (total >= 2 && counts.block >= 2 && counts.block / total >= 0.5 && counts.block >= counts.blur + counts.allow) {
     decision = "block";
     category = "explicit";
     reasonCode = "temporal-explicit-majority";

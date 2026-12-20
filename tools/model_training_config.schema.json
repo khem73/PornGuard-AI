@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Model Training Configuration",
+  "type": "object",
+  "required": ["modelName", "version", "datasetProvenanceManifest", "splits"],
+  "properties": {
+    "modelName": { "type": "string" },
+    "version": { "type": "string" },
+    "datasetProvenanceManifest": { "type": "string" },
+    "splits": {
+      "type": "object",
+      "properties": {
+        "train": { "type": "number" },
+        "val": { "type": "number" },
+        "test": { "type": "number" }
+      }
+    },
+    "quantization": { "type": "string" },
+    "exportFormat": { "type": "string" }
+  }
+}

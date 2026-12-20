@@ -1,0 +1,157 @@
+// Model capability contract for PornGuard AI.
+//
+// Every model declares its identity, preprocessing, outputs, calibration,
+// runtime, hardware, limitations and licence state. Two models are never
+// assumed to produce equivalent probabilities.
+
+export const MODEL_CAPABILITY_SCHEMA = "pornguard-model-capability/1";
+
+export const CLASSIFICATION_TYPES = Object.freeze(["binary", "multiclass", "multilabel", "detection"]);
+export const CALIBRATION_STATUSES = Object.freeze(["uncalibrated", "author-reported", "validated"]);
+export const DISTRIBUTION_STATES = Object.freeze(["private-dev", "conditional", "blocked", "approved"]);
+
+function isPlainRecord(v) {
+  return Boolean(v) && typeof v === "object" && !Array.isArray(v);
+}
+
+function isNonEmptyString(v) {
+  return typeof v === "string" && v.length > 0;
+}
+
+function isPositiveInt(v) {
+  return Number.isInteger(v) && v > 0;
+}
+
+// Validate a capability declaration. Returns { ok, errors }.
+export function validateModelCapability(cap) {
+  const errors = [];
+  if (!isPlainRecord(cap)) return { ok: false, errors: ["invalid-capability"] };
+  if (cap.schema !== MODEL_CAPABILITY_SCHEMA) errors.push("invalid-schema");
+  if (!isNonEmptyString(cap.modelId)) errors.push("missing-model-id");
+  if (!isNonEmptyString(cap.revision)) errors.push("missing-revision");
+  if (!isNonEmptyString(cap.architecture)) errors.push("missing-architecture");
+
+  const input = cap.input;
+  if (!isPlainRecord(input)) errors.push("missing-input");
+  else {
+    if (!Array.isArray(input.shape) || input.shape.length === 0) errors.push("invalid-input-shape");
+    if (!isNonEmptyString(input.preprocessing)) errors.push("missing-preprocessing");
+  }
+
+  if (!Array.isArray(cap.outputLabels) || cap.outputLabels.length === 0) errors.push("missing-output-labels");
+  if (!CLASSIFICATION_TYPES.includes(cap.classificationType)) errors.push("invalid-classification-type");
+  if (!isPlainRecord(cap.capabilities)) errors.push("missing-capabilities");
+  else {
+    if (typeof cap.capabilities.image !== "boolean") errors.push("invalid-image-capability");
+    if (typeof cap.capabilities.video !== "boolean") errors.push("invalid-video-capability");
+  }
+  if (!isPlainRecord(cap.scoreSemantics)) errors.push("missing-score-semantics");
+  if (!CALIBRATION_STATUSES.includes(cap.calibrationStatus)) errors.push("invalid-calibration-status");
+  if (!isPlainRecord(cap.runtime)) errors.push("missing-runtime");
+  if (!isPositiveInt(cap.modelSizeBytes)) errors.push("invalid-model-size");
+  if (!Array.isArray(cap.hardwareBackends) || cap.hardwareBackends.length === 0) errors.push("missing-hardware-backends");
+  if (!Array.isArray(cap.knownLimitations)) errors.push("missing-known-limitations");
+  if (!isPlainRecord(cap.licence)) errors.push("missing-licence");
+  else if (!DISTRIBUTION_STATES.includes(cap.licence.distributionState)) errors.push("invalid-distribution-state");
+
+  return { ok: errors.length === 0, errors };
+}
+
+// Never map a missing label to zero. Returns null when the label is absent.
+export function scoreForLabel(capability, scores, label) {
+  if (!isPlainRecord(scores)) return null;
+  if (!Array.isArray(capability?.outputLabels) || !capability.outputLabels.includes(label)) return null;
+  const value = scores[label];
+  if (typeof value !== "number" || !Number.isFinite(value) || value < 0 || value > 1) return null;
+  return value;
+}
+
+// Build a capability declaration with defaults for required fields.
+// Candidate capability declarations (metadata only; no weights).
+export const MODEL_CANDIDATES = Object.freeze({
+  "notsosafety-nano": makeModelCapability({
+    modelId: "notsosafety-nano",
+    revision: "2b91a4a71e722fd2029d9a6d06f63022a8750fe5",
+    architecture: "vision-nano-multilabel",
+    input: { shape: [1, 3, 256, 256], preprocessing: "resize-256-center-crop-normalize" },
+    outputLabels: ["vision/sexual/explicit", "vision/violence/gore", "vision/sexual/suggestive", "vision/medium/photo"],
+    classificationType: "multilabel",
+    capabilities: { image: true, video: false },
+    scoreSemantics: { type: "sigmoid-multilabel", calibrated: false },
+    calibrationStatus: "uncalibrated",
+    runtime: { backend: "onnx-web", onnxOpset: 13 },
+    modelSizeBytes: 10200625,
+    hardwareBackends: ["wasm", "webgpu"],
+    knownLimitations: ["no-region-output", "private-dev-only"],
+    licence: { name: "NotSoSafety", commercialUse: "unknown", redistribution: "conditional", distributionState: "conditional" },
+  }),
+  "siglip2-imageshield-90m": makeModelCapability({
+    modelId: "siglip2-imageshield-90m",
+    revision: "unknown",
+    architecture: "siglip2-90m",
+    input: { shape: [1, 3, 224, 224], preprocessing: "unknown" },
+    outputLabels: ["nsfw"],
+    classificationType: "binary",
+    capabilities: { image: true, video: false },
+    scoreSemantics: { type: "probability", calibrated: false },
+    calibrationStatus: "author-reported",
+    runtime: { backend: "onnx-web", onnxOpset: null },
+    modelSizeBytes: 90000000,
+    hardwareBackends: ["wasm"],
+    knownLimitations: ["weights-not-downloaded", "licence-unverified"],
+    licence: { name: "unknown", commercialUse: "unknown", redistribution: "unknown", distributionState: "blocked" },
+  }),
+  "owen-image-safety-xs": makeModelCapability({
+    modelId: "owen-image-safety-xs",
+    revision: "research-xs",
+    architecture: "owen-xs",
+    input: { shape: [1, 3, 224, 224], preprocessing: "unknown" },
+    outputLabels: ["safe", "nsfw"],
+    classificationType: "binary",
+    capabilities: { image: true, video: false },
+    scoreSemantics: { type: "probability", calibrated: false },
+    calibrationStatus: "uncalibrated",
+    runtime: { backend: "onnx-web", onnxOpset: null },
+    modelSizeBytes: 1,
+    hardwareBackends: ["wasm"],
+    knownLimitations: ["dataset-provenance-unresolved"],
+    licence: { name: "unknown", commercialUse: "unknown", redistribution: "unknown", distributionState: "blocked" },
+  }),
+  "nudenet-320n": makeModelCapability({
+    modelId: "nudenet-320n",
+    revision: "unknown",
+    architecture: "nudenet-320n",
+    input: { shape: [1, 3, 320, 320], preprocessing: "resize-320" },
+    outputLabels: ["EXPOSED_GENITALIA", "EXPOSED_BREAST"],
+    classificationType: "detection",
+    capabilities: { image: true, video: false },
+    scoreSemantics: { type: "detection-confidence", calibrated: false },
+    calibrationStatus: "uncalibrated",
+    runtime: { backend: "onnx-web", onnxOpset: null },
+    modelSizeBytes: 1,
+    hardwareBackends: ["wasm"],
+    knownLimitations: ["agpl-licence", "blocked-public"],
+    licence: { name: "AGPL-3.0", commercialUse: "restricted", redistribution: "conditional", distributionState: "blocked" },
+  }),
+});
+
+export function makeModelCapability(partial = {}) {
+  const src = isPlainRecord(partial) ? partial : {};
+  return {
+    schema: MODEL_CAPABILITY_SCHEMA,
+    modelId: src.modelId || "unknown",
+    revision: src.revision || "unknown",
+    architecture: src.architecture || "unknown",
+    input: src.input || { shape: [1, 3, 224, 224], preprocessing: "unknown" },
+    outputLabels: Array.isArray(src.outputLabels) ? src.outputLabels.slice() : [],
+    classificationType: src.classificationType || "multiclass",
+    capabilities: src.capabilities || { image: true, video: false },
+    scoreSemantics: src.scoreSemantics || { type: "probability", calibrated: false },
+    calibrationStatus: src.calibrationStatus || "uncalibrated",
+    runtime: src.runtime || { backend: "wasm", onnxOpset: null },
+    modelSizeBytes: src.modelSizeBytes || 1,
+    hardwareBackends: Array.isArray(src.hardwareBackends) ? src.hardwareBackends.slice() : ["wasm"],
+    knownLimitations: Array.isArray(src.knownLimitations) ? src.knownLimitations.slice() : [],
+    licence: src.licence || { name: "unknown", distributionState: "blocked" },
+  };
+}

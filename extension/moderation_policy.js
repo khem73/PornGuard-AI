@@ -138,16 +138,40 @@ export function interpretEvidence(evidence) {
     return { category: "uncertain", reason: "insufficient-evidence", score: null };
   }
   const category = evidence.category;
-  if (category === "explicit" && isScore(evidence.explicitScore)) {
+  const eScore = isScore(evidence.explicitScore) ? evidence.explicitScore : null;
+  const sScore = isScore(evidence.suggestiveScore) ? evidence.suggestiveScore : null;
+
+  // Contradictory category/score combinations must not become ordinary allow.
+  if (category === "safe") {
+    if (eScore !== null && eScore >= 0.5) {
+      return { category: "uncertain", reason: "contradictory-category-score", score: eScore };
+    }
+    if (sScore !== null && sScore >= 0.5) {
+      return { category: "uncertain", reason: "contradictory-category-score", score: sScore };
+    }
+    const e = eScore !== null ? eScore : 0;
+    const s = sScore !== null ? sScore : 0;
+    return { category: "ordinary", reason: "provider-ordinary", score: Math.max(e, s) };
+  }
+  if (category === "explicit") {
+    if (!isScore(evidence.explicitScore)) {
+      return { category: "uncertain", reason: "missing-explicit-score", score: null };
+    }
+    // If suggestive score exceeds explicit score, evidence is contradictory.
+    if (sScore !== null && sScore > eScore) {
+      return { category: "uncertain", reason: "contradictory-category-score", score: eScore };
+    }
     return { category: "explicit", reason: "provider-explicit", score: evidence.explicitScore };
   }
-  if (category === "suggestive" && isScore(evidence.suggestiveScore)) {
+  if (category === "suggestive") {
+    if (!isScore(evidence.suggestiveScore)) {
+      return { category: "uncertain", reason: "missing-suggestive-score", score: null };
+    }
+    // If explicit score exceeds suggestive score, evidence is contradictory.
+    if (eScore !== null && eScore > sScore) {
+      return { category: "uncertain", reason: "contradictory-category-score", score: sScore };
+    }
     return { category: "suggestive", reason: "provider-suggestive", score: evidence.suggestiveScore };
-  }
-  if (category === "safe") {
-    const e = isScore(evidence.explicitScore) ? evidence.explicitScore : 0;
-    const s = isScore(evidence.suggestiveScore) ? evidence.suggestiveScore : 0;
-    return { category: "ordinary", reason: "provider-ordinary", score: Math.max(e, s) };
   }
   return { category: "uncertain", reason: "unknown-category", score: null };
 }
