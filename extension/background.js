@@ -107,7 +107,10 @@ function validateProviderResult(result, sensitivity, settings = {}) {
   };
   const checked = verdictFromEvidence(result.evidence, sensitivity, moderationOptions);
   if (checked.error) return checked;
-  if (result.verdict !== checked.verdict) return { error: "invalid-verdict" };
+  // The provider's own verdict must agree with the evidence category. The
+  // moderation layer may refine it (e.g. to "uncertain"), which is carried
+  // separately and is authoritative for the browser action.
+  if (result.verdict !== result.evidence.category) return { error: "invalid-verdict" };
   if (!isScore(result.explicit_score) || !isScore(result.suggestive_score)) {
     return { error: "invalid-score" };
   }
@@ -117,6 +120,12 @@ function validateProviderResult(result, sensitivity, settings = {}) {
   ) {
     return { error: "invalid-score" };
   }
+  // Apply the authoritative moderation decision to the result.
+  result.verdict = checked.verdict;
+  result.moderationDecision = checked.moderationDecision;
+  result.moderationReasonCode = checked.moderationReasonCode;
+  result.moderationPolicyVersion = checked.moderationPolicyVersion;
+  result.moderationCategory = checked.moderationCategory;
   return null;
 }
 let memoryLoading = null;

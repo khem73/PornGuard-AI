@@ -77,7 +77,7 @@ function shortError(err) {
 
 function runtimeMetrics() {
   return {
-    executionProvider: webgpuAvailable() ? "webgpu" : "wasm",
+    executionProvider: webgpuAvailable() ? "webgpu (unverified)" : "wasm",
     initialization: {
       startedAt: initStartedAt,
       ms: initMs,
