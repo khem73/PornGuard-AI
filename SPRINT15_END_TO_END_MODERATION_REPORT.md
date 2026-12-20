@@ -4,7 +4,7 @@
 `f777aa24197a56f9b31db592962e944c85189dd7` (branch `feature/sprint14-context-aware-moderation`)
 
 ## Final SHA
-`e84710bdf5fad8887f4fd02c70b98324d5b9fec4`
+`73a0ef6cb66d180e7895eba29dc5aa19eede3d1d`
 
 ## Summary
 Connected `moderation_policy.js` and `temporal_moderation.js` to the actual extension pipeline. The policy is now the authoritative decision layer for the experimental AI pipeline. Added moderation settings to the settings architecture with validation and persistence. Added uncertain visual state in content script and CSS. Integrated settings into background verdict validation. Added false-positive regression and edge-case tests.
