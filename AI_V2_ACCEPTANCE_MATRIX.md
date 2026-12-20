@@ -6,9 +6,9 @@ Every task labelled PASS / FAIL / BLOCKED / NOT RUN / NOT APPLICABLE. Every PASS
 
 | Gate | Requirement | Status | Evidence |
 |---|---|---|---|
-| G1 | Cross-browser AI reliability | PASS | `AI_V2_RELIABILITY_ACCEPTANCE_REPORT.md` |
+| G1 | Cross-browser AI reliability | PARTIAL | `SPRINT7_EDGE_RELIABILITY_RECONCILIATION.md` (Edge aggregate criterion 22 FAIL, reconciled as harness infrastructure) |
 | G2 | Owen XS metadata independently verified | BLOCKED | `OWEN_XS_METADATA_VERIFICATION.md` (no artifact) |
-| G3 | Owen experimental provider integration validated | PARTIAL (mocked) | `OWEN_XS_PROVIDER_INTEGRATION_REPORT.md` (54/54 mocked) |
+| G3 | Owen experimental provider integration validated | PASS (mocked, real provider exercised) | `SPRINT7_OWEN_PROVIDER_CONFORMANCE_REPORT.md` (24/24) |
 | G4 | Model-independent architecture demonstrated | PASS | `AI_V2_MODEL_INDEPENDENT_ARCHITECTURE_REPORT.md` |
 | G5 | Independent accuracy evaluation completed | NOT RUN | `AI_V2_MODEL_EVALUATION_PLAN.md` |
 | G6 | Model and training-data rights established | BLOCKED | `AI_V2_MODEL_RIGHTS_AND_PROVENANCE_REPORT.md` |

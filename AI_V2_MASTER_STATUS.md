@@ -21,9 +21,9 @@ Public AI release: **NO-GO**. Licensing and rights gates remain blocked. Technic
 
 | Gate | Status |
 |---|---|
-| G1 Cross-browser AI reliability | PASS |
+| G1 Cross-browser AI reliability | PARTIAL |
 | G2 Owen XS metadata independently verified | NOT MET (no artifact) |
-| G3 Owen experimental provider integration | PARTIALLY MET (mocked) |
+| G3 Owen experimental provider integration | MET (mocked, real provider exercised) |
 | G4 Model-independent architecture | PASS |
 | G5 Independent accuracy evaluation | NOT MET |
 | G6 Model and training-data rights | NOT MET (blocked) |
