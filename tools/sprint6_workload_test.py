@@ -521,17 +521,39 @@ async def start_session(report, args, run_index, mode, webm_path, servers):
     }
 
 
-async def stop_browser_cleanly(browser):
-    """Stop the whole launched browser process tree and release its profile."""
-    # Kill the tree while the parent PID is still valid, so child processes
-    # cannot keep the profile lock. Fall back to terminating only if needed.
+def kill_profile_processes(profile_root):
+    """Stop only msedge/chrome processes whose command line uses this temp profile."""
+    script = (
+        "$ErrorActionPreference='SilentlyContinue';"
+        "$t=Get-CimInstance Win32_Process -Filter \"Name='msedge.exe' OR Name='chrome.exe'\" | "
+        "Where-Object { $_.CommandLine -and $_.CommandLine.Contains($env:PG_PROFILE_ROOT) };",
+        "foreach($p in $t){ Stop-Process -Id $p.ProcessId -Force; Write-Output $p.ProcessId }"
+    )
+    env = dict(os.environ)
+    env["PG_PROFILE_ROOT"] = profile_root
     try:
-        subprocess.run(
-            ["taskkill", "/F", "/T", "/PID", str(browser.process.pid)],
-            capture_output=True, check=False,
+        res = subprocess.run(
+            ["powershell.exe", "-NoProfile", "-Command", " ".join(script)],
+            capture_output=True, text=True, env=env, timeout=30, check=False,
         )
-    except Exception:
-        pass
+        stopped = [x.strip() for x in (res.stdout or "").splitlines() if x.strip()]
+        if stopped:
+            log(f"profile cleanup stopped PIDs: {','.join(stopped)}")
+    except Exception as exc:
+        log(f"profile cleanup error: {exc!r}")
+
+
+async def stop_browser_cleanly(browser, profile_root=""):
+    """Stop the whole launched browser process tree and release its profile."""
+    pid = browser.process.pid
+    try:
+        res = subprocess.run(
+            ["taskkill", "/F", "/T", "/PID", str(pid)],
+            capture_output=True, text=True, check=False,
+        )
+        log(f"taskkill pid={pid} rc={res.returncode} out={(res.stdout or '').strip()[:120]} err={(res.stderr or '').strip()[:120]}")
+    except Exception as exc:
+        log(f"taskkill pid={pid} error: {exc!r}")
     try:
         browser.process.wait(timeout=10)
     except Exception:
@@ -540,14 +562,16 @@ async def stop_browser_cleanly(browser):
             browser.process.wait(timeout=5)
         except Exception:
             pass
-    await asyncio.sleep(1.0)
+    if profile_root:
+        kill_profile_processes(profile_root)
+    await asyncio.sleep(1.2)
 
 
 async def shutdown_session(ctx, servers=None):
     browser = ctx.get("browser")
     if browser is not None:
         try:
-            await stop_browser_cleanly(browser)
+            await stop_browser_cleanly(browser, ctx.get("profile_root", ""))
         except Exception:
             pass
     for srv in servers or []:
@@ -868,8 +892,9 @@ async def _recovery_done(browser, dash, expected):
 async def run_restart_phase(ctx, report):
     browser = ctx["browser"]
     base_url = report.get("base_url", "")
-    await stop_browser_cleanly(browser)
+    await stop_browser_cleanly(browser, ctx["profile_root"])
     browser2 = bs.new_browser(ctx["profile_root"], ctx["extract"], False, True)
+    log("restart browser launched")
     await browser2.connect()
     diag = await browser2.send("Browser.getVersion")
     ext_id, _worker_target, worker = await browser2.find_extension(EXT_NAME, timeout=60.0)
