@@ -15,7 +15,7 @@ import { MODEL_FREE_REASON } from "./ai_config.js";
 const NOTSOSAFETY_ENTRY = Object.freeze({
   id: "notsosafety-nano-experimental",
   model: "notsosafety-nano",
-  modelVersion: "v5.1",
+  modelVersion: "v0.10-preview",
   evidenceSchema: EVIDENCE_SCHEMA,
   capabilities: Object.freeze({
     input: "image-bytes",

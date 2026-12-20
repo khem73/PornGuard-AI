@@ -78,7 +78,7 @@ function shortError(err) {
 
 function runtimeMetrics() {
   return {
-    executionProvider: webgpuAvailable() ? "webgpu (unverified)" : "wasm",
+    executionProvider: "wasm",
     initialization: {
       startedAt: initStartedAt,
       ms: initMs,
@@ -145,6 +145,11 @@ async function getProvider() {
           throw new Error("provider-stale");
         }
         provider = created;
+        try {
+          runtimeMetrics.executionProvider = (created && typeof created.executionProvider === "function") ? created.executionProvider() : "wasm";
+        } catch (e) {
+          runtimeMetrics.executionProvider = "wasm";
+        }
         return created;
       } catch (err) {
         if (initOutcome === "pending") {
@@ -304,10 +309,10 @@ export async function classifyImage(bytes, sensitivity = "medium", mime = "image
   const payload = { bytes, sensitivity, mime };
   const cascade = await runCascade({
     image: payload,
-    primary: async (img) => active.classify(img),
+    primary: async (img) => classifyWithDeadline(active, img, startedGeneration),
     secondary: null,
     thresholds: { explicitThreshold: 0.5, suggestiveThreshold: 0.5, ambiguityMargin: 0.1 },
-    primaryTimeoutMs: INFERENCE_TIMEOUT_MS,
+    primaryTimeoutMs: 0,
     secondaryTimeoutMs: INFERENCE_TIMEOUT_MS,
   });
   if (startedGeneration !== providerGeneration) throw new Error("provider-stale");
@@ -394,10 +399,10 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       };
       const cascade = await runCascade({
         image: payload,
-        primary: async (img) => active.classify(img),
+        primary: async (img) => classifyWithDeadline(active, img, startedGeneration),
         secondary: null,
         thresholds: { explicitThreshold: 0.5, suggestiveThreshold: 0.5, ambiguityMargin: 0.1 },
-        primaryTimeoutMs: INFERENCE_TIMEOUT_MS,
+        primaryTimeoutMs: 0,
         secondaryTimeoutMs: INFERENCE_TIMEOUT_MS,
       });
       if (startedGeneration !== providerGeneration) return { error: "stale-provider" };
@@ -472,7 +477,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       queue: queue.getLength(),
       labels: MODEL_FREE ? 0 : AI_CONFIG.labelCount,
       threads: (provider && typeof provider.threads === "function") ? provider.threads() : (MODEL_FREE ? 0 : threadCount()),
-      executionProvider: (provider && typeof provider.executionProvider === "function") ? provider.executionProvider() : (MODEL_FREE ? null : (webgpuAvailable() ? "webgpu" : "wasm")),
+      executionProvider: (provider && typeof provider.executionProvider === "function") ? provider.executionProvider() : (MODEL_FREE ? null : "wasm"),
       runtime: MODEL_FREE ? null : runtimeMetrics(),
     });
     return false;

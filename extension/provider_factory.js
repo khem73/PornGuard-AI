@@ -36,6 +36,19 @@ const RUNTIME_PROVIDER_ALLOWLIST = Object.freeze({
     }),
     load: () => import("./model_nudenet.js"),
   }),
+  "notsosafety-nano-experimental": Object.freeze({
+    id: "notsosafety-nano-experimental",
+    model: "notsosafety-nano",
+    modelVersion: "v0.10-preview",
+    evidenceSchema: EVIDENCE_SCHEMA,
+    capabilities: Object.freeze({
+      input: "image-bytes",
+      output: "multilabel",
+      regions: false,
+      wholeImage: true,
+    }),
+    load: () => import("./model_notsosafety.js"),
+  }),
 });
 
 export function listAllowlistedProviders() {

@@ -7,9 +7,9 @@
   "revisionTag": "v5.1",
   "versionString": "v5.1 (internal run s1-v5.1-nano)",
   "artifact": {
-    "path": "onnx/notsosafety-vision-nano.fp16.onnx",
-    "sha256": "f5e9e6a4cd312119396c9e0755edfcdef6d0a941b3506e8cbffc1981c4bcdeba",
-    "sizeBytes": 10200625,
+    "path": "onnx/notsosafety-vision-nano.fp32.onnx",
+    "sha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+    "sizeBytes": 19870256,
     "status": "VERIFIED",
     "source": "Hugging Face file page Xet pointer"
   },
