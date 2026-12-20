@@ -9,6 +9,7 @@ import { normalizeMultilabel } from "./classification_contract_v2.js";
 import { sha256Hex, loadModelBytes } from "./local_model_loader.js";
 import {
   NOTSOSAFETY_EXPECTED_SHA256,
+  NOTSOSAFETY_EXPECTED_SIZE,
   NOTSOSAFETY_REVISION,
   NOTSOSAFETY_VERSION,
   NOTSOSAFETY_LABELS,
@@ -65,15 +66,19 @@ export function createProvider() {
   let canvas = null;
   let ctx = null;
   let executionProvider = webgpuAvailable() ? "webgpu" : "wasm";
+  let webgpuAdapterAvailable = false;
+  let lastWebgpuError = null;
   const threads = threadCount();
 
   async function configureOrt() {
     try {
       ort.env.wasm.numThreads = threads;
       ort.env.wasm.proxy = false;
-      if (typeof chrome !== "undefined" && chrome.runtime && typeof chrome.runtime.getURL === "function") {
-        ort.env.wasm.wasmPaths = chrome.runtime.getURL(AI_CONFIG.runtimeDir || "vendor/ort/");
-      }
+      try {
+        if (typeof chrome !== "undefined" && chrome.runtime && typeof chrome.runtime.getURL === "function") {
+          ort.env.wasm.wasmPaths = chrome.runtime.getURL(AI_CONFIG.runtimeDir || "vendor/ort/");
+        }
+      } catch (e) {}
     } catch (e) {
       // ignore
     }
@@ -98,14 +103,32 @@ export function createProvider() {
         throw new Error("model-size-mismatch");
       }
 
-      const eps = webgpuAvailable() ? ["webgpu", "wasm"] : ["wasm"];
-      try {
-        session = await ort.InferenceSession.create(bytes, {
-          executionProviders: eps,
-          graphOptimizationLevel: "all",
-        });
-        executionProvider = webgpuAvailable() ? "webgpu" : "wasm";
-      } catch (err) {
+      let adapter = null;
+      if (webgpuAvailable()) {
+        try { adapter = await navigator.gpu.requestAdapter(); } catch (e) { adapter = null; }
+      }
+      webgpuAdapterAvailable = !!adapter;
+      try { globalThis.__ns_webgpu_adapter = !!adapter; } catch (e) {}
+      if (adapter) {
+        try {
+          const webgpuOrt = await import("./vendor/ort/ort.webgpu.min.mjs");
+          session = await webgpuOrt.InferenceSession.create(bytes, {
+            executionProviders: ["webgpu"],
+            graphOptimizationLevel: "all",
+          });
+          // Confirm by running a tiny inference? Creation validates graph.
+          executionProvider = "webgpu";
+        } catch (err) {
+          lastWebgpuError = String(err && err.message ? err.message : err);
+          try { globalThis.__ns_webgpu_error = lastWebgpuError; } catch (e) {}
+          try { console.error("WebGPU init failed:", err && err.message ? err.message : err); } catch (e) {}
+          session = await ort.InferenceSession.create(bytes, {
+            executionProviders: ["wasm"],
+            graphOptimizationLevel: "all",
+          });
+          executionProvider = "wasm";
+        }
+      } else {
         session = await ort.InferenceSession.create(bytes, {
           executionProviders: ["wasm"],
           graphOptimizationLevel: "all",
@@ -263,5 +286,7 @@ export function createProvider() {
     isLoading: () => Boolean(loading),
     executionProvider: () => executionProvider,
     threads: () => threads,
+    webgpuAdapterAvailable: () => webgpuAdapterAvailable,
+    lastWebgpuError: () => lastWebgpuError,
   };
 }

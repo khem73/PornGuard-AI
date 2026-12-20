@@ -77,7 +77,7 @@ function shortError(err) {
 
 function runtimeMetrics() {
   return {
-    executionProvider: webgpuAvailable() ? "webgpu" : "wasm",
+    executionProvider: (provider && typeof provider.executionProvider === "function") ? provider.executionProvider() : (webgpuAvailable() ? "webgpu" : "wasm"),
     initialization: {
       startedAt: initStartedAt,
       ms: initMs,
@@ -394,7 +394,14 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     const started = performance.now();
     enqueue(async () => {
       await getProvider();
-      return { ready: true, ms: Math.round(performance.now() - started) };
+      return {
+        ready: true,
+        ms: Math.round(performance.now() - started),
+        webgpuAvailable: webgpuAvailable(),
+        webgpuAdapterAvailable: (provider && typeof provider.webgpuAdapterAvailable === "function") ? provider.webgpuAdapterAvailable() : false,
+        lastWebgpuError: (provider && typeof provider.lastWebgpuError === "function") ? provider.lastWebgpuError() : null,
+        executionProvider: (provider && typeof provider.executionProvider === "function") ? provider.executionProvider() : null,
+      };
     })
       .then(sendResponse)
       .catch((err) => sendResponse({ error: "ai-unavailable", reason: String(err) }));
