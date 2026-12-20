@@ -170,6 +170,16 @@ export const ACTIVITY_DEFINITIONS = [
     label: "Model-unavailable attempts",
     definition: "Classification requests received while the build or engine reported the model unavailable (for example a model-free build). Never counted as scanned or clean, and kept separate from inference failures.",
   },
+  {
+    key: "queueFailures",
+    label: "Queue backpressure (busy)",
+    definition: "Classification requests refused because the local inference queue was full. Transient backpressure: the caller retries or defers the work. Never counted as a successful scan or as a model failure.",
+  },
+  {
+    key: "timeouts",
+    label: "Inference timeouts",
+    definition: "Requests that reached inference and exceeded the bounded deadline. Also counted as failed inference attempts. Never counted as clean.",
+  },
 ];
 
 export const ACTIVITY_UNIT_NOTE =

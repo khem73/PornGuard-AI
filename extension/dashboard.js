@@ -912,6 +912,9 @@ function renderAi() {
     ["Failed inferences (runtime)", runtime ? String(Number(runtime.inferenceFailed || 0)) : "No data"],
     ["Timeouts", runtime ? String(Number(runtime.timeouts || 0)) : "No data"],
     ["Queue failures (busy)", runtime ? String(Number(runtime.queueFailures || 0)) : "No data"],
+    ["Queued requests (current)", engine && Number.isFinite(Number(engine.queue)) ? String(Number(engine.queue)) : "No data"],
+    ["Average queue wait", runtime && runtime.queueWaitAvgMs !== null && runtime.queueWaitAvgMs !== undefined ? `${runtime.queueWaitAvgMs} ms` : "No data yet"],
+    ["Maximum queue wait", runtime && runtime.queueWaitMaxMs !== null && runtime.queueWaitMaxMs !== undefined ? `${runtime.queueWaitMaxMs} ms` : "No data yet"],
   ];
   
   // Successful scan rate comes from persisted activity, not the short-lived runtime.
@@ -1032,12 +1035,30 @@ function renderActivity() {
   if (status) status.textContent = `Counters since ${new Date(act.since).toLocaleString()}. Updated ${new Date(act.updatedAt).toLocaleString()}.`;
 }
 
+function renderPageWorkload(workload) {
+  const el = document.getElementById("pageWorkloadText");
+  if (!el) return;
+  if (!workload || typeof workload !== "object" || !workload.images) {
+    el.textContent = "No page workload data yet.";
+    return;
+  }
+  const i = workload.images || {};
+  const videos = Array.isArray(workload.videos) ? workload.videos : [];
+  const framesSent = videos.reduce((sum, v) => sum + Number(v.framesSent || 0), 0);
+  const framesDone = videos.reduce((sum, v) => sum + Number(v.framesCompleted || 0), 0);
+  const videoBusy = videos.reduce((sum, v) => sum + Number(v.busy || 0), 0);
+  const unusable = videos.reduce((sum, v) => sum + Number(v.unusableCaptures || 0), 0);
+  el.textContent = `Discovered images: ${Number(i.discovered || 0)}. Eligible images: ${Number(i.eligible || 0)}. Scheduled: ${Number(i.scheduled || 0)}. Completed: ${Number(i.completed || 0)}. Deduplicated: ${Number(i.deduped || 0)}. Deferred (busy): ${Number(i.busy || 0)}. Retries: ${Number(i.retries || 0)}. Terminal failures: ${Number(i.terminalFailures || 0)}. Removed before dispatch: ${Number(i.removedBeforeDispatch || 0)}. Removed during processing: ${Number(i.removedDuringProcessing || 0)}. Pending: ${Number(i.pending || 0)}. In flight: ${Number(i.inFlight || 0)}. Videos tracked: ${videos.length}. Video frames sent: ${framesSent}. Video frames completed: ${framesDone}. Video busy responses: ${videoBusy}. Unusable video captures: ${unusable}.`;
+}
+
 async function loadActivity() {
   try {
-    const stored = await chrome.storage.local.get("activity");
+    const stored = await chrome.storage.local.get(["activity", "pageWorkload"]);
     activityState = normalizeActivity(stored.activity);
+    renderPageWorkload(stored.pageWorkload);
   } catch (err) {
     activityState = normalizeActivity(null);
+    renderPageWorkload(null);
   }
   renderActivity();
 }

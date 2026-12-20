@@ -47,6 +47,12 @@ let inferenceTotalMs = 0;
 let inferenceMaxMs = 0;
 let timeoutCount = 0;
 let queueFailures = 0;
+let queueWaitCount = 0;
+let queueWaitTotalMs = 0;
+let queueWaitMaxMs = 0;
+// Bounded recent latency samples (ms) for percentile measurement. Not persisted.
+const latencySamples = [];
+const MAX_LATENCY_SAMPLES = 500;
 
 function shortError(err) {
   return String(err && err.message ? err.message : err).slice(0, 120);
@@ -67,6 +73,11 @@ function runtimeMetrics() {
     maxInferenceMs: inferenceCompleted ? Math.round(inferenceMaxMs) : null,
     timeouts: timeoutCount,
     queueFailures,
+    queueMax: MAX_QUEUE,
+    queueWaitCount,
+    queueWaitAvgMs: queueWaitCount ? Math.round(queueWaitTotalMs / queueWaitCount) : null,
+    queueWaitMaxMs: queueWaitCount ? Math.round(queueWaitMaxMs) : null,
+    latencySamplesMs: latencySamples.slice(),
   };
 }
 
@@ -186,6 +197,8 @@ function classifyWithDeadline(active, payload, startedGeneration) {
       inferenceCompleted += 1;
       inferenceTotalMs += ms;
       inferenceMaxMs = Math.max(inferenceMaxMs, ms);
+      latencySamples.push(Math.round(ms));
+      if (latencySamples.length > MAX_LATENCY_SAMPLES) latencySamples.shift();
     };
     const timer = setTimeout(() => {
       if (done) return;
@@ -316,7 +329,12 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       sendResponse({ error: "ai-unavailable", reason: unavailable });
       return false;
     }
+    const enqueuedAt = performance.now();
     enqueue(async () => {
+      const waitMs = Math.max(0, performance.now() - enqueuedAt);
+      queueWaitCount += 1;
+      queueWaitTotalMs += waitMs;
+      if (waitMs > queueWaitMaxMs) queueWaitMaxMs = waitMs;
       const startedGeneration = providerGeneration;
       if (stalledProvider) return { error: "inference-timeout", reason: "provider-stalled" };
       const active = await getProvider();

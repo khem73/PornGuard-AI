@@ -218,6 +218,11 @@
           <p class="muted" id="activityStatus"></p>
           <p class="muted">Counters store numbers only. No webpage text, image data, video frames, URLs or matched text are kept for statistics. Failed scans and unavailable captures are never counted as clean results.</p>
         </div>
+        <div class="card">
+          <h3>Latest page workload</h3>
+          <p class="muted" id="pageWorkloadText">No page workload data yet.</p>
+          <p class="muted">Counts come from the latest content-script scheduler on one page. Numbers only: no URLs, page text, images or frames are stored. Pending or deferred work is listed separately and is not a successful scan.</p>
+        </div>
         <div class="card" id="mediaMemoryCard">
           <h3>Media memory retention</h3>
           <p class="muted" id="mediaMemoryDisclosure">To re-blur flagged media immediately, PornGuard AI keeps a local <code>mediaMemory</code> record. It stores only flagged media URLs and their verdict metadata (for example model, sensitivity, score and timestamp), with a maximum of 5,000 entries kept for up to 30 days. It is stored in this browser profile only and is not sent anywhere by PornGuard AI. Activity counters and diagnostic exports do not include media-memory URLs. Clear it at any time from the toolbar popup with <strong>Clear media memory</strong> (message <code>forgetMemory</code>), which deletes all retained media-memory entries immediately.</p>

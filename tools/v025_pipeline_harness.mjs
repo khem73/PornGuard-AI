@@ -27,6 +27,7 @@ const COPY_FILES = [
   "ai_config.js",
   "queue.js",
   "provider_factory.js",
+  "signed_update.js",
   "offscreen.js",
   "offscreen.html",
   "blocklist.txt",

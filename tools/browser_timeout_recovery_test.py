@@ -29,7 +29,9 @@ import asyncio
 import base64
 import json
 import os
+import platform
 import shutil
+import subprocess
 import sys
 import tempfile
 import threading
@@ -50,6 +52,8 @@ import browser_provider_pipeline_test as bpp  # noqa: E402
 EXTENSION_NAME = "PornGuard AI - Content Blocker"
 TIMEOUT_MS = 10000
 LATE_MS = 12000
+CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
+EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 
 TEST_PROVIDER_SOURCE = bpp.TEST_PROVIDER_SOURCE.replace(
     '    if (scenario === "slow") await sleep(350);',
@@ -114,7 +118,15 @@ async def open_probe(browser, ext_id: str):
     return target_id, session
 
 
-async def run_checks(report: dict, root: str, headless: bool) -> None:
+async def run_checks(report: dict, root: str, headless: bool, browser_choice: str = "edge") -> None:
+    exe = CHROME if browser_choice == "chrome" else EDGE
+    bs.edge_path = lambda: exe
+    report["browser_name"] = "Google Chrome" if browser_choice == "chrome" else "Microsoft Edge"
+    report["browser_executable"] = exe
+    report["browser_executable_version_output"] = subprocess.run([exe, "--version"], capture_output=True, text=True, check=False).stdout.strip()
+    report["operating_system"] = f"{platform.system()} {platform.release()} ({platform.version()}) {platform.machine()}"
+    report["test_command"] = " ".join(sys.argv)
+    report["started"] = time.strftime("%Y-%m-%d %H:%M:%S %z")
     ext_dir = os.path.join(root, "extension")
     shutil.copytree(EXT, ext_dir, ignore=shutil.ignore_patterns("models", "vendor"))
     with open(os.path.join(ext_dir, "model_nudenet.js"), "w", encoding="utf-8") as fh:
@@ -154,7 +166,7 @@ async def run_checks(report: dict, root: str, headless: bool) -> None:
         safe = await send({"type": "classifyData", "dataUrl": data_url("safe")})
         check("fast inference returns safe before timeout tests", bool(safe and safe.get("verdict") == "safe"), json.dumps(safe)[:300])
 
-        print("v027 edge timeout: hung inference returns explicit timeout error", flush=True)
+        print("v027 timeout: hung inference returns explicit timeout error", flush=True)
         t0 = time.perf_counter()
         hung = await send({"type": "classifyData", "dataUrl": data_url("hang")})
         elapsed = (time.perf_counter() - t0) * 1000
@@ -170,7 +182,7 @@ async def run_checks(report: dict, root: str, headless: bool) -> None:
         check("work during stalled inference is refused immediately", bool(isinstance(stalled, dict) and stalled.get("error") == "inference-timeout" and stalled.get("reason") == "provider-stalled"), json.dumps(stalled)[:300])
         check("stalled refusal is fast", elapsed_stalled < 1500, f"{elapsed_stalled:.0f} ms")
 
-        print("v027 edge timeout: close/reopen recovers from hung work", flush=True)
+        print("v027 timeout: close/reopen recovers from hung work", flush=True)
         await send({"target": "offscreen", "type": "close"})
 
         async def offscreen_closed():
@@ -187,7 +199,7 @@ async def run_checks(report: dict, root: str, headless: bool) -> None:
         report["after_close"] = after_close
         check("offscreen reopen after hung work returns safe", bool(after_close and after_close.get("verdict") == "safe"), json.dumps(after_close)[:300])
 
-        print("v027 edge timeout: late result after timeout is ignored", flush=True)
+        print("v027 timeout: late result after timeout is ignored", flush=True)
         t2 = time.perf_counter()
         late = await send({"type": "classify", "url": base_url + "/img/late.png"})
         elapsed_late = (time.perf_counter() - t2) * 1000
@@ -213,7 +225,7 @@ async def run_checks(report: dict, root: str, headless: bool) -> None:
             "offscreen_runtime": "real",
             "evidence_policy": "real",
             "fixtures": "harmless synthetic PNG marker bytes",
-            "browser": "real Edge with temporary profile",
+            "browser": f"real {report.get('browser_name')} with temporary profile",
         }
         try:
             await browser.send("Target.closeTarget", {"targetId": probe_target})
@@ -236,17 +248,21 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default="")
     parser.add_argument("--out-dir", default="")
+    parser.add_argument("--browser", choices=["edge", "chrome"], default="edge")
     parser.add_argument("--headful", action="store_true")
     parser.add_argument("--keep", action="store_true")
     args = parser.parse_args()
     report = {"extension_name": EXTENSION_NAME, "tests": "v027_browser_timeout_recovery", "checks": []}
     root = args.out_dir or tempfile.mkdtemp(prefix="pornguard-v027-timeout-")
     try:
-        asyncio.run(run_checks(report, root, not args.headful))
+        asyncio.run(run_checks(report, root, not args.headful, args.browser))
     finally:
         failed_early = [c["name"] for c in report["checks"] if not c["ok"]]
         report["passed"] = len(report["checks"]) - len(failed_early)
         report["failed"] = len(failed_early)
+        report["skipped"] = 0
+        report["finished"] = time.strftime("%Y-%m-%d %H:%M:%S %z")
+        report["overall_result"] = "PASS" if not failed_early else "FAIL"
         out = args.out or os.path.join(BASE, "tools", "browser_timeout_recovery_report.json")
         with open(out, "w", encoding="utf-8") as fh:
             json.dump(report, fh, indent=2)

@@ -24,6 +24,12 @@
   const MAX_RETRY = 2; // a failed check is tried again, but not forever
   const MIN_SIZE = 96;
   const MAX_BACKGROUNDS = 60;
+  // Sprint 6 bounded per-page image scheduler. Four local in-flight image
+  // requests leave room in the shared offscreen queue (max 8) for video frames.
+  const MAX_IMAGE_IN_FLIGHT = 4;
+  // Backpressure retry limit per element. A busy queue is transient, but an
+  // element is not retried forever.
+  const MAX_BUSY_RETRIES = 8;
 
   // Content scripts cannot import ES modules. The options page normalizes
   // allow-list entries with domains.js (full Public Suffix List snapshot).
@@ -195,6 +201,58 @@
   // repeated sweep never counts the same item twice on this page load.
   let notScannedSeen = new WeakSet();
   let captureUnavailableVideos = new WeakSet();
+
+  // Sprint 6 scheduler state and privacy-safe page workload telemetry.
+  // Telemetry stores numbers only: no URLs, page text, images or frames.
+  const imageQueue = [];
+  let imageInFlight = 0;
+  let discoveredImages = new WeakSet();
+  let eligibleImages = new WeakSet();
+  let videoTelemetry = new WeakMap();
+  let nextVideoIndex = 0;
+  let workloadSaveTimer = null;
+  let workload = emptyWorkload();
+
+  function emptyWorkload() {
+    return {
+      startedAt: Date.now(),
+      updatedAt: Date.now(),
+      images: {
+        discovered: 0,
+        eligible: 0,
+        scheduled: 0,
+        deduped: 0,
+        completed: 0,
+        failed: 0,
+        terminalFailures: 0,
+        busy: 0,
+        retries: 0,
+        removedBeforeDispatch: 0,
+        removedDuringProcessing: 0,
+        pending: 0,
+        inFlight: 0,
+      },
+      videos: [],
+    };
+  }
+
+  function snapshotWorkload() {
+    workload.updatedAt = Date.now();
+    workload.images.pending = imageQueue.length;
+    workload.images.inFlight = imageInFlight;
+    return JSON.parse(JSON.stringify(workload));
+  }
+
+  function saveWorkload() {
+    if (workloadSaveTimer) return;
+    workloadSaveTimer = setTimeout(() => {
+      workloadSaveTimer = null;
+      try {
+        const saved = chrome.storage.local.set({ pageWorkload: snapshotWorkload() });
+        if (saved && typeof saved.catch === "function") saved.catch(() => {});
+      } catch (err) {}
+    }, 400);
+  }
 
   // ------------------------------------------------------------- settings
 
@@ -621,11 +679,19 @@
     return false;
   }
 
-  function stopVideo(video) {
+  function stopVideo(video, reason = "") {
     const timer = videoTimers.get(video);
     if (timer) clearInterval(timer);
     videoTimers.delete(video);
     activeVideos.delete(video);
+    const rec = videoTelemetry.get(video);
+    if (rec && reason) {
+      if (reason === "removed") rec.removed = true;
+      else if (reason === "source-changed") rec.sourceChanges = (rec.sourceChanges || 0) + 1;
+      else if (reason === "ended") rec.ended = true;
+      else if (reason === "flagged") rec.flagged = true;
+      saveWorkload();
+    }
   }
 
   function stopAllVideos() {
@@ -687,6 +753,26 @@
   function startVideoSamples(video, generation) {
     let samples = 0;
     let inFlight = false;
+    let wasPaused = false;
+    let rec = videoTelemetry.get(video);
+    if (!rec) {
+      rec = {
+        index: nextVideoIndex++,
+        framesSent: 0,
+        framesCompleted: 0,
+        busy: 0,
+        failures: 0,
+        unusableCaptures: 0,
+        pausedTicks: 0,
+        firstFrameAt: null,
+        lastFrameAt: null,
+        frameTimes: [],
+        removed: false,
+      };
+      videoTelemetry.set(video, rec);
+      workload.videos.push(rec);
+      if (workload.videos.length > 120) workload.videos.shift();
+    }
     const timer = setInterval(async () => {
       // Guard against overlapping async ticks: if a previous inference is
       // still running, skip this tick instead of starting a second one.
@@ -701,11 +787,25 @@
         stopVideo(video);
         return;
       }
-      if (video.dataset.guardian || video.ended || !document.contains(video)) {
-        stopVideo(video);
+      // A hidden tab does no new video sampling. The timer stays alive so the
+      // video can resume when the tab is visible again.
+      if (document.visibilityState === "hidden") return;
+      if (!document.contains(video)) {
+        stopVideo(video, "removed");
         return;
       }
-      if (video.paused || video.readyState < 2) return;
+      if (video.dataset.guardian || video.ended) {
+        stopVideo(video, video.dataset.guardian ? "flagged" : "ended");
+        return;
+      }
+      if (video.paused || video.readyState < 2) {
+        if (video.paused) {
+          wasPaused = true;
+          rec.pausedTicks += 1;
+          saveWorkload();
+        }
+        return;
+      }
       if (samples >= MAX_VIDEO_SAMPLES) {
         stopVideo(video);
         return;
@@ -713,19 +813,36 @@
       samples += 1;
       const frame = captureFrame(video);
       if (!frame) {
+        rec.unusableCaptures += 1;
         if (!captureUnavailableVideos.has(video)) {
           captureUnavailableVideos.add(video);
           sendActivityEvent("captureUnavailable", 1);
         }
+        saveWorkload();
         return;
       }
       if (samples >= MAX_VIDEO_SAMPLES) stopVideo(video);
+      if (wasPaused) {
+        rec.resumedAfterPause = true;
+        wasPaused = false;
+      }
+      rec.framesSent += 1;
+      const now = Date.now();
+      if (rec.firstFrameAt === null) rec.firstFrameAt = now;
+      rec.lastFrameAt = now;
+      rec.frameTimes.push(now);
+      if (rec.frameTimes.length > 40) rec.frameTimes.shift();
+      saveWorkload();
       inFlight = true;
       let result = null;
       try {
         result = await chrome.runtime.sendMessage({ type: "classifyData", dataUrl: frame, mediaKind: "video_frame" });
       } catch (err) {
-        if (generation === scanGeneration && settings.enabled) noteFailure();
+        if (generation === scanGeneration && settings.enabled) {
+          rec.failures += 1;
+          noteFailure();
+          saveWorkload();
+        }
         return;
       } finally {
         inFlight = false;
@@ -737,12 +854,20 @@
       }
       // Backpressure from the queue is not a failed inference; just try again
       // on the next sample tick.
-      if (result && result.error === "busy") return;
+      if (result && result.error === "busy") {
+        rec.busy += 1;
+        saveWorkload();
+        return;
+      }
       const verdict = validVerdict(result);
       if (!verdict) {
+        rec.failures += 1;
+        saveWorkload();
         noteFailure();
         return;
       }
+      rec.framesCompleted += 1;
+      saveWorkload();
       if (verdict === "explicit" || verdict === "suggestive") {
         applyVerdict(video, result);
         if (verdict === "explicit") {
@@ -753,7 +878,7 @@
               .catch(() => {});
           }
         }
-        stopVideo(video);
+        stopVideo(video, "flagged");
       }
     }, VIDEO_SAMPLE_MS);
     videoTimers.set(video, timer);
@@ -774,12 +899,28 @@
 
   function scanMedia(el) {
     if (!settings.enabled || !settings.blockAdult || scans >= MAX_SCANS) return;
+    if (el.tagName !== "VIDEO") {
+      if (!discoveredImages.has(el)) {
+        discoveredImages.add(el);
+        workload.images.discovered += 1;
+        saveWorkload();
+      }
+      if (!eligibleImages.has(el)) {
+        const box = el.getBoundingClientRect();
+        if (mediaUrl(el) && box.width >= MIN_SIZE && box.height >= MIN_SIZE) {
+          eligibleImages.add(el);
+          workload.images.eligible += 1;
+          saveWorkload();
+        }
+      }
+    }
     if (el.dataset.guardian || el.dataset.guardianRevealed) return;
     if (!nearViewport(el)) return;
 
     const url = mediaUrl(el);
     if (!url) return;
     if (lastUrl.get(el) === url) return; // already done, or sampling runs
+    const previousUrl = lastUrl.get(el);
     lastUrl.set(el, url);
     scans += 1;
     const generation = scanGeneration;
@@ -787,38 +928,126 @@
     if (el.tagName === "VIDEO") {
       captureUnavailableVideos.delete(el);
       if (el.poster) scanPoster(el, generation);
-      stopVideo(el); // a new source starts new samples
+      stopVideo(el, previousUrl ? "source-changed" : ""); // a new source starts new samples
       watchVideo(el);
       return;
     }
 
     const known = cachedFor(url);
     if (known) {
+      workload.images.deduped += 1;
+      workload.images.completed += 1;
+      saveWorkload();
       applyVerdict(el, known);
       return;
     }
+    scheduleImageJob(el, url, generation);
+  }
 
-    const request = url.startsWith("data:")
-      ? chrome.runtime.sendMessage({ type: "classifyData", dataUrl: url, mediaKind: "image" })
-      : sharedClassify(url);
+  // --------------------------------------------------- image scheduler
 
-    request
-      .then((result) => {
-        if (generation !== scanGeneration || !settings.enabled) return;
-        // A busy queue is backpressure, not a failed inference. Retry on the
-        // next sweep without consuming a retry token or counting a failure.
-        if (result && result.error === "busy") {
-          lastUrl.delete(el);
-          scans = Math.max(0, scans - 1);
-          return;
-        }
-        if (applyVerdict(el, result) === "retry") allowRetry(el);
-      })
-      .catch(() => {
-        if (generation !== scanGeneration || !settings.enabled) return;
-        noteFailure();
-        allowRetry(el);
-      });
+  function scheduleImageJob(el, url, generation) {
+    if (generation !== scanGeneration) return;
+    workload.images.scheduled += 1;
+    imageQueue.push({ el, url, generation });
+    saveWorkload();
+    drainImageQueue();
+  }
+
+  function handleImageResult(job, result) {
+    const { el, url, generation } = job;
+    if (generation !== scanGeneration || !settings.enabled) return;
+    if (!document.contains(el)) {
+      workload.images.removedDuringProcessing += 1;
+      saveWorkload();
+      return;
+    }
+    if (result && result.error === "busy") {
+      workload.images.busy += 1;
+      lastUrl.delete(el);
+      scans = Math.max(0, scans - 1);
+      const used = Number(el.dataset.guardianBusy || 0);
+      if (used >= MAX_BUSY_RETRIES) {
+        // Bounded retries exhausted. Leave the element unmarked (never safe).
+        lastUrl.set(el, url);
+        workload.images.terminalFailures += 1;
+        saveWorkload();
+        return;
+      }
+      el.dataset.guardianBusy = String(used + 1);
+      workload.images.retries += 1;
+      saveWorkload();
+      return;
+    }
+    if (result && !result.error && validVerdict(result)) {
+      workload.images.completed += 1;
+    }
+    const outcome = applyVerdict(el, result);
+    if (outcome === "retry") {
+      const before = Number(el.dataset.guardianRetry || 0);
+      allowRetry(el);
+      const after = Number(el.dataset.guardianRetry || 0);
+      if (after > before) {
+        workload.images.retries += 1;
+      } else {
+        workload.images.failed += 1;
+        workload.images.terminalFailures += 1;
+      }
+    }
+    saveWorkload();
+  }
+
+  function drainImageQueue() {
+    if (!settings.enabled || document.visibilityState === "hidden") return;
+    while (imageQueue.length > 0 && imageInFlight < MAX_IMAGE_IN_FLIGHT) {
+      const job = imageQueue.shift();
+      const { el, url, generation } = job;
+      if (generation !== scanGeneration) continue;
+      if (!document.contains(el)) {
+        workload.images.removedBeforeDispatch += 1;
+        lastUrl.delete(el);
+        scans = Math.max(0, scans - 1);
+        saveWorkload();
+        continue;
+      }
+      if (el.dataset.guardian || el.dataset.guardianRevealed) continue;
+      const known = cachedFor(url);
+      if (known) {
+        workload.images.deduped += 1;
+        workload.images.completed += 1;
+        applyVerdict(el, known);
+        saveWorkload();
+        continue;
+      }
+      const dedupe = pending.has(url);
+      if (dedupe) workload.images.deduped += 1;
+      imageInFlight += 1;
+      saveWorkload();
+      let request;
+      if (url.startsWith("data:")) {
+        request = chrome.runtime.sendMessage({ type: "classifyData", dataUrl: url, mediaKind: "image" });
+      } else {
+        request = sharedClassify(url);
+      }
+      Promise.resolve(request)
+        .then((result) => {
+          if (job.generation !== scanGeneration) return;
+          imageInFlight = Math.max(0, imageInFlight - 1);
+          handleImageResult(job, result);
+          drainImageQueue();
+        })
+        .catch(() => {
+          if (job.generation !== scanGeneration) return;
+          imageInFlight = Math.max(0, imageInFlight - 1);
+          if (settings.enabled) {
+            workload.images.failed += 1;
+            saveWorkload();
+            noteFailure();
+            allowRetry(el);
+          }
+          drainImageQueue();
+        });
+    }
   }
 
   // X and Reddit draw some video posters as a CSS background. There is no <img>
@@ -847,24 +1076,18 @@
       const generation = scanGeneration;
       const known = cachedFor(url);
       if (known) {
+        workload.images.deduped += 1;
         applyVerdict(el, known);
         continue;
       }
-      sharedClassify(url)
-        .then((result) => {
-          if (generation !== scanGeneration || !settings.enabled) return;
-          if (result && result.error === "busy") {
-            lastUrl.delete(el);
-            scans = Math.max(0, scans - 1);
-            return;
-          }
-          if (applyVerdict(el, result) === "retry") allowRetry(el);
-        })
-        .catch(() => {
-          if (generation !== scanGeneration || !settings.enabled) return;
-          noteFailure();
-          allowRetry(el);
-        });
+      scheduleImageJob(el, url, generation);
+    }
+  }
+
+  function handleVisibility() {
+    if (document.visibilityState === "visible") {
+      scheduleSweep();
+      drainImageQueue();
     }
   }
 
@@ -1042,12 +1265,20 @@
     lastUrl = new WeakMap();
     notScannedSeen = new WeakSet();
     captureUnavailableVideos = new WeakSet();
+    discoveredImages = new WeakSet();
+    eligibleImages = new WeakSet();
+    videoTelemetry = new WeakMap();
+    nextVideoIndex = 0;
+    imageQueue.length = 0;
+    imageInFlight = 0;
+    workload = emptyWorkload();
     seenPosters.clear();
     verdictCache.clear();
     pending.clear();
     scans = 0;
     failures = 0;
     blocked = 0;
+    saveWorkload();
   }
 
   // ----------------------------------------------------------------- init
@@ -1064,6 +1295,7 @@
       window.addEventListener("scroll", scheduleSweep, { passive: true });
       window.addEventListener("popstate", scheduleSweep);
       window.addEventListener("hashchange", scheduleSweep);
+      document.addEventListener("visibilitychange", handleVisibility);
     });
   }
 
