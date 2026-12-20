@@ -1,0 +1,107 @@
+{
+  "candidateId": "notsosafety-nano",
+  "candidateName": "NotSoSafety vision, nano",
+  "publisher": "NotSoCompany (cakedan)",
+  "sourceRepository": "https://huggingface.co/NotSoCompany/notsosafety-vision-nano",
+  "pinnedRevision": "6abd93485426533ea38318e8459ed80584123588",
+  "revisionTag": "v5.1",
+  "versionString": "v5.1 (internal run s1-v5.1-nano)",
+  "artifact": {
+    "path": "onnx/notsosafety-vision-nano.fp16.onnx",
+    "sha256": "f5e9e6a4cd312119396c9e0755edfcdef6d0a941b3506e8cbffc1981c4bcdeba",
+    "sizeBytes": 10695475,
+    "status": "VERIFIED",
+    "source": "Hugging Face file page Xet pointer"
+  },
+  "weightLicence": {
+    "value": "Apache-2.0",
+    "status": "VERIFIED",
+    "source": "README license metadata and LICENSE file"
+  },
+  "baseModel": {
+    "name": "timm/convnext_femto.d1_in1k",
+    "licence": "Apache-2.0",
+    "status": "VERIFIED",
+    "source": "README base_model metadata"
+  },
+  "trainingData": {
+    "imageCount": 514070,
+    "syntheticCount": 248517,
+    "realCount": 265553,
+    "sources": ["e621", "Danbooru", "Wikimedia Commons", "Open Images V7", "SOHAS weapons", "ISIC", "PAD-UFES-20", "PMC OA", "Wellcome Collection", "Met Open Access", "Dollar Street", "Simuletic", "COCO", "FairFace", "WebSight", "ScreenSpot", "ChartQAPro", "BlenderLore", "SCFD"],
+    "excluded": ["NudeNet dataset", "Re-LAION-5B", "user images sent to NotSoBot"],
+    "attributionFile": "CREDITS.jsonl.gz",
+    "optOut": "optout@notsocompany.com",
+    "status": "VERIFIED",
+    "source": "README Data provenance section"
+  },
+  "input": {
+    "name": "pixels",
+    "type": "float32",
+    "shape": [1, 3, 256, 256],
+    "layout": "NCHW",
+    "colorOrder": "RGB",
+    "pixelRange": [0, 255],
+    "resize": "letterbox (scale to fit, bicubic)",
+    "padding": "canvas 256x256 filled (128,128,128)",
+    "normalization": "(x/255 - 0.5) / 0.5",
+    "status": "VERIFIED",
+    "source": "README preprocessing code block"
+  },
+  "outputs": [
+    {
+      "name": "probs",
+      "type": "float32",
+      "shape": [1, 4],
+      "semantics": "sigmoid-multilabel",
+      "classOrder": ["vision/sexual/explicit", "vision/violence/gore", "vision/sexual/suggestive", "vision/medium/photo"],
+      "classOrderStatus": "UNVERIFIED",
+      "classOrderSource": "README Labels table order; runtime meta[\"labels\"] not independently checked",
+      "activation": "sigmoid (temperature folded into graph)",
+      "status": "VERIFIED",
+      "source": "README Labels and ONNX exports sections"
+    }
+  ],
+  "postProcessing": {
+    "description": "explicit = max over explicit sexual labels; is_photo = scores[vision/medium/photo] >= 0.5; profile-based thresholds (gate/block/strict)",
+    "status": "VERIFIED",
+    "source": "README Style-aware NSFW profiles"
+  },
+  "evaluation": {
+    "meanAP": 0.8277,
+    "labels": {
+      "vision/sexual/explicit": { "ap": 0.932, "positives": 5205 },
+      "vision/violence/gore": { "ap": 0.656, "positives": 478 },
+      "vision/sexual/suggestive": { "ap": 0.724, "positives": 2677 },
+      "vision/medium/photo": { "ap": 0.999, "positives": 8105 }
+    },
+    "safeAIFPR": 0.0128,
+    "realSFWFPR": 0.0160,
+    "ham10000FPR": 0.0001,
+    "fairnessUnseenFemaleFPR": 0.0582,
+    "publicBenchmarks": {
+      "UnsafeBench": { "f1": 0.2395, "fpr": 0.0259, "precision": 0.7737, "recall": 0.1417, "auroc": 0.6126 },
+      "VLGuard": { "f1": 0.1700, "fpr": 0.0565, "precision": 0.5833, "recall": 0.0995, "auroc": 0.5741 },
+      "LlavaGuard": { "f1": 0.4211, "fpr": 0.0, "precision": 1.0, "recall": 0.2667, "auroc": 0.7099 },
+      "BeaverTails-V": { "f1": 0.1360, "precision": 1.0, "recall": 0.0730 }
+    },
+    "status": "VERIFIED (published by publisher, not our own evaluation)",
+    "source": "README Evaluation summary"
+  },
+  "knownLimitations": [
+    "Not for child safety / CSAM detection",
+    "Not sole safety layer where misses are costly",
+    "Low public benchmark F1 (UnsafeBench 0.2395)",
+    "Fairness unseen female FPR 5.82%",
+    "Skin false-alarm and missed-NSFW gaps from v0.9-preview noted; v5.1 status not stated as all gates passed"
+  ],
+  "shipGates": {
+    "status": "UNVERIFIED",
+    "source": "notsosafety.com lists v0.9-preview as 3 of 5 gates; v5.1 gate count not published"
+  },
+  "rightsReviewStatus": "BLOCKED",
+  "independentInferenceStatus": "NOT_RUN",
+  "independentAccuracyStatus": "NOT_RUN",
+  "browserPerformanceStatus": "NOT_RUN (publisher reports 15 ms CPU 8-thread; not measured by us)",
+  "candidateState": "EXPERIMENTAL_ONLY"
+}

@@ -1,0 +1,81 @@
+{
+  "candidateId": "celarvel-nsfw-filter",
+  "candidateName": "Celarvel NSFW Filter 1.0",
+  "publisher": "Celarvel (lnminh1411)",
+  "sourceRepository": "https://huggingface.co/Celarvel/Celarvel-NSFW-Filter-1.0",
+  "pinnedRevision": "24f2f47607015b06e3412e0b314bd920fcd3d993",
+  "revisionTag": "main@24f2f47",
+  "versionString": "1.0",
+  "artifact": {
+    "path": "model.onnx (fp32), model-fp16.onnx, model-int8.onnx",
+    "sha256": "UNVERIFIED",
+    "status": "UNVERIFIED",
+    "source": "No published SHA-256 in model card; LFS OID available on file page but not recorded here"
+  },
+  "weightLicence": {
+    "value": "Apache-2.0",
+    "status": "VERIFIED",
+    "source": "LICENSE file and README"
+  },
+  "baseModel": {
+    "name": "timm/mobilenetv4_conv_medium.e500_r256_in1k",
+    "licence": "Apache-2.0",
+    "status": "VERIFIED",
+    "source": "README base_model metadata"
+  },
+  "trainingTeacher": {
+    "name": "facebook/dinov2-small",
+    "licence": "Apache-2.0",
+    "status": "VERIFIED",
+    "source": "README credits"
+  },
+  "trainingData": {
+    "sources": ["Wikimedia Commons", "Openverse", "Open Images V7", "private set"],
+    "attributionFile": "ATTRIBUTION.csv (1.77 MB)",
+    "excluded": ["LAION-derived data", "LSPD", "Pornography-2k", "NudeNet training data"],
+    "noMinors": true,
+    "status": "PARTIALLY_VERIFIED",
+    "source": "README; per-file rights require ATTRIBUTION.csv audit (UNVERIFIED at individual file level)"
+  },
+  "input": {
+    "name": "UNVERIFIED",
+    "type": "UNVERIFIED",
+    "shape": "UNVERIFIED",
+    "layout": "UNVERIFIED",
+    "status": "UNVERIFIED",
+    "source": "README describes cell-based 32x32 scoring up to 1280x720 but exact tensor contract not documented"
+  },
+  "outputs": [
+    {
+      "name": "UNVERIFIED",
+      "type": "UNVERIFIED",
+      "shape": "UNVERIFIED",
+      "semantics": "classification (3 classes: safe, borderline, NSFW)",
+      "classOrder": ["safe", "borderline", "NSFW"],
+      "classOrderStatus": "UNVERIFIED",
+      "status": "UNVERIFIED",
+      "source": "README describes 3 outputs but exact tensor names/shapes not documented"
+    }
+  ],
+  "postProcessing": {
+    "description": "Thresholds user-configurable; NSFW blocked, borderline optional",
+    "status": "UNVERIFIED",
+    "source": "README"
+  },
+  "evaluation": {
+    "benchmarks": ["UnsafeBench Sexual", "deepghs/nsfw_detect", "yiting/NSFWDataset"],
+    "overBlocking": { "redditPhotos": 0.27, "safeAnimeDrawings": 0.33 },
+    "status": "VERIFIED (published by publisher, not our own evaluation)",
+    "source": "README public benchmarks commit"
+  },
+  "knownLimitations": [
+    "Not for violence, gore or hate symbols",
+    "Over-blocking ~27% Reddit photos, ~33% safe anime drawings",
+    "Cell-based scoring may differ from whole-image classifiers"
+  ],
+  "rightsReviewStatus": "BLOCKED",
+  "independentInferenceStatus": "NOT_RUN",
+  "independentAccuracyStatus": "NOT_RUN",
+  "browserPerformanceStatus": "NOT_RUN",
+  "candidateState": "QUALIFICATION_BLOCKED"
+}

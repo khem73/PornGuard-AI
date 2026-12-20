@@ -18,3 +18,7 @@ Every task labelled PASS / FAIL / BLOCKED / NOT RUN / NOT APPLICABLE. Every PASS
 A public AI release is NO-GO if any mandatory gate remains unresolved. Current: multiple gates unresolved → NO-GO.
 
 Sprint 9 update: Harness V2 implemented (`tools/model_qualification_harness_v2.mjs`) with 40/40 regression tests; experimental classification contract v2 with 24/24 tests; NotSoSafety Nano selected as PRIMARY RESEARCH CANDIDATE; Celarvel as SECONDARY; no weights downloaded or bundled; production and V0.15.0 unchanged.
+
+Sprint 10A update: fail-closed contract and harness hardening; 25 regression assertions.
+
+Sprint 10B update: machine-readable manifests (`manifests/notsosafety-nano-v5.1.json`, `manifests/celarvel-nsfw-filter-1.0.json`); deterministic decision engine (`tools/candidate_decision_engine.mjs`); experimental adapter (`extension/candidate_adapter_experimental.js`); end-to-end integration test (33 assertions); decision engine tests (34 assertions). NotSoSafety state QUALIFICATION_BLOCKED; Celarvel state NOT_QUALIFIED. No production approval.
