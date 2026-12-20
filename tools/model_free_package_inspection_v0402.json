@@ -1,0 +1,140 @@
+{
+  "zip": "dist/pornguard-ai-0.15.0-model-free-public-beta.zip",
+  "zipSha256": "73a69cff197ae1db03fc3be795786b66b7875248835541e04acac724cadc5218",
+  "fileCount": 47,
+  "passed": 26,
+  "failed": 0,
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "zip exists",
+      "passed": true,
+      "detail": "pornguard-ai-0.15.0-model-free-public-beta.zip"
+    },
+    {
+      "name": "no model/runtime files",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no AI engine files",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no models or ort runtime dirs",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest name is model-free beta",
+      "passed": true,
+      "detail": "PornGuard AI - Model-Free Public Beta"
+    },
+    {
+      "name": "manifest version is 0.15.0",
+      "passed": true,
+      "detail": "0.15.0"
+    },
+    {
+      "name": "manifest description mentions site/URL only",
+      "passed": true,
+      "detail": "Blocks listed adult sites and URL keywords. AI image and video detection are not included."
+    },
+    {
+      "name": "no offscreen permission",
+      "passed": true,
+      "detail": "['storage', 'declarativeNetRequest', 'alarms']"
+    },
+    {
+      "name": "no wasm-unsafe-eval",
+      "passed": true,
+      "detail": "script-src 'self'; object-src 'self'"
+    },
+    {
+      "name": "ai_config provider none",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ai_config MODEL_FREE true",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no model download references",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "background guards model-free",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "file present: content.js",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "file present: rules.js",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "file present: keywords.js",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "file present: domains.js",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "file present: blocklist.txt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "file present: categories.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "file present: rules/adult.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "file present: popup.html",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "file present: options.html",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "file present: dashboard.html",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "file present: THIRD_PARTY_NOTICES.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "file present: LICENSE",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "notices mention NudeNet unresolved",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

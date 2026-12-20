@@ -1,0 +1,334 @@
+{
+  "states": {
+    "enabled": {
+      "popup": {
+        "text": "AI image detection is unavailable in this build. Site and keyword filtering still work, but pictures and videos are not checked.",
+        "dot": "dot bad",
+        "enabled": true
+      },
+      "options": {
+        "text": "AI image detection is unavailable in this build. Site and keyword filtering still work, but pictures and videos are not checked.",
+        "dot": "dot bad",
+        "ruleBannerHidden": true,
+        "ruleText": ""
+      }
+    },
+    "disabled": {
+      "popup": {
+        "text": "Protection is off. No sites are blocked and pictures are not checked.",
+        "dot": "dot",
+        "enabled": false
+      },
+      "options": {
+        "text": "Protection is off. No sites are blocked and pictures are not checked.",
+        "dot": "dot",
+        "ruleBannerHidden": true,
+        "ruleText": ""
+      }
+    },
+    "enabled_again": {
+      "popup": {
+        "text": "AI image detection is unavailable in this build. Site and keyword filtering still work, but pictures and videos are not checked.",
+        "dot": "dot bad",
+        "enabled": true
+      },
+      "options": {
+        "text": "AI image detection is unavailable in this build. Site and keyword filtering still work, but pictures and videos are not checked.",
+        "dot": "dot bad",
+        "ruleBannerHidden": true,
+        "ruleText": ""
+      }
+    }
+  },
+  "extracted": "C:\\Users\\atnkh\\AppData\\Local\\Temp\\pgzip-extract",
+  "zip": "pornguard-ai-0.15.0-model-free-public-beta.zip",
+  "manifest": {
+    "manifest_version": 3,
+    "name": "PornGuard AI - Model-Free Public Beta",
+    "version": "0.15.0",
+    "description": "Blocks listed adult sites and URL keywords. AI image and video detection are not included.",
+    "minimum_chrome_version": "116",
+    "icons": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "permissions": [
+      "storage",
+      "declarativeNetRequest",
+      "alarms"
+    ],
+    "declarative_net_request": {
+      "rule_resources": [
+        {
+          "id": "adult",
+          "enabled": true,
+          "path": "rules/adult.json"
+        }
+      ]
+    },
+    "host_permissions": [
+      "<all_urls>"
+    ],
+    "background": {
+      "service_worker": "background.js",
+      "type": "module"
+    },
+    "content_scripts": [
+      {
+        "matches": [
+          "<all_urls>"
+        ],
+        "js": [
+          "content.js"
+        ],
+        "css": [
+          "content.css"
+        ],
+        "run_at": "document_idle",
+        "all_frames": true
+      }
+    ],
+    "options_ui": {
+      "page": "options.html",
+      "open_in_tab": true
+    },
+    "web_accessible_resources": [
+      {
+        "resources": [
+          "blocked.html"
+        ],
+        "matches": [
+          "<all_urls>"
+        ]
+      }
+    ],
+    "action": {
+      "default_popup": "popup.html",
+      "default_title": "PornGuard AI",
+      "default_icon": {
+        "16": "icons/icon16.png",
+        "32": "icons/icon32.png",
+        "48": "icons/icon48.png",
+        "128": "icons/icon128.png"
+      }
+    },
+    "content_security_policy": {
+      "extension_pages": "script-src 'self'; object-src 'self'"
+    }
+  },
+  "extension_id": "kchccjbmlahjaojphgahmnbfipbopmig",
+  "engine_status": {
+    "ready": false,
+    "loading": false,
+    "unavailable": "model-not-bundled",
+    "modelFree": true,
+    "provider": "none",
+    "queue": 0,
+    "remembered": 0
+  },
+  "warm_up": {
+    "error": "ai-unavailable",
+    "reason": "model-not-bundled",
+    "modelFree": true
+  },
+  "classify": {
+    "error": "ai-unavailable",
+    "reason": "model-not-bundled",
+    "modelFree": true
+  },
+  "rules": {
+    "stored": {
+      "domainCounts": {
+        "packaged": 150,
+        "remote": 0,
+        "total": 150
+      },
+      "ruleCount": 66,
+      "ruleError": "",
+      "ruleMode": "redirect"
+    },
+    "adult": {
+      "matched": 1,
+      "rules": [
+        {
+          "ruleId": 4,
+          "rulesetId": "_dynamic"
+        }
+      ]
+    },
+    "keyword": {
+      "matched": 1,
+      "rules": [
+        {
+          "ruleId": 66,
+          "rulesetId": "_dynamic"
+        }
+      ]
+    },
+    "control": {
+      "matched": 0,
+      "rules": []
+    }
+  },
+  "keyword_cases": {
+    "uppercase": 1,
+    "percentEncoded": 0,
+    "trailingDotHost": 1
+  },
+  "offscreen_targets": [],
+  "suffix_allowlist": {
+    "allowDomains": [
+      "www.co.uk",
+      "www.com.au",
+      "www.co.jp"
+    ],
+    "wwwUk": {
+      "allow": 1,
+      "total": 1
+    },
+    "badUk": {
+      "allow": 0,
+      "total": 1
+    },
+    "wwwAu": {
+      "allow": 1,
+      "total": 1
+    },
+    "badAu": {
+      "allow": 0,
+      "total": 1
+    },
+    "wwwJp": {
+      "allow": 1,
+      "total": 1
+    },
+    "badJp": {
+      "allow": 0,
+      "total": 1
+    }
+  },
+  "restart_status": {
+    "ready": false,
+    "loading": false,
+    "unavailable": "model-not-bundled",
+    "modelFree": true,
+    "provider": "none",
+    "queue": 0,
+    "remembered": 0
+  },
+  "restart_rules": {
+    "ruleCount": 71,
+    "ruleMode": "redirect"
+  },
+  "build": {
+    "returncode": 0
+  },
+  "checks": [
+    {
+      "name": "model-free build is made",
+      "ok": true
+    },
+    {
+      "name": "popup says AI image detection is unavailable",
+      "ok": true
+    },
+    {
+      "name": "popup status dot is red",
+      "ok": true
+    },
+    {
+      "name": "options page says AI image detection is unavailable",
+      "ok": true
+    },
+    {
+      "name": "engine status is model-free",
+      "ok": true
+    },
+    {
+      "name": "warmUp returns unavailable",
+      "ok": true
+    },
+    {
+      "name": "classify returns unavailable and no verdict",
+      "ok": true
+    },
+    {
+      "name": "rules load in redirect mode",
+      "ok": true
+    },
+    {
+      "name": "curated adult domain is blocked",
+      "ok": true
+    },
+    {
+      "name": "keyword URL is blocked",
+      "ok": true
+    },
+    {
+      "name": "control domain is not blocked",
+      "ok": true
+    },
+    {
+      "name": "no offscreen AI page is created",
+      "ok": true
+    },
+    {
+      "name": "disabled popup says protection is off",
+      "ok": true
+    },
+    {
+      "name": "enabled again says AI image detection is unavailable",
+      "ok": true
+    },
+    {
+      "name": "DNR allow rules keep only registrable public-suffix entries",
+      "ok": true
+    },
+    {
+      "name": "DNR allows www.co.uk but not unrelated co.uk sites",
+      "ok": true
+    },
+    {
+      "name": "DNR allows www.com.au but not unrelated com.au sites",
+      "ok": true
+    },
+    {
+      "name": "DNR allows www.co.jp but not unrelated co.jp sites",
+      "ok": true
+    },
+    {
+      "name": "DNR keyword rule is case-insensitive",
+      "ok": true
+    },
+    {
+      "name": "DNR keyword rule does not decode percent encoding",
+      "ok": true
+    },
+    {
+      "name": "manifest name is model-free beta",
+      "ok": true
+    },
+    {
+      "name": "manifest version is 0.15.0",
+      "ok": true
+    },
+    {
+      "name": "manifest description says site/URL only",
+      "ok": true
+    },
+    {
+      "name": "browser restart keeps model-free status",
+      "ok": true
+    },
+    {
+      "name": "browser restart keeps rules",
+      "ok": true
+    }
+  ],
+  "summary": {
+    "passed": 25,
+    "failed": 0
+  }
+}

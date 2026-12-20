@@ -129,7 +129,7 @@ def main() -> int:
             manifest.get("permissions") == ["storage", "declarativeNetRequest", "alarms"],
             str(manifest.get("permissions")),
         )
-        check("manifest keeps the same version field", manifest.get("version") == "0.14.1", manifest.get("version", ""))
+        check("manifest keeps the same version field", manifest.get("version") == "0.15.0", manifest.get("version", ""))
         csp = manifest.get("content_security_policy", {}).get("extension_pages", "")
         check("model-free CSP has no wasm-unsafe-eval", "wasm-unsafe-eval" not in csp, csp)
 
@@ -157,7 +157,7 @@ def main() -> int:
 
         with open(os.path.join(EXT, "manifest.json"), encoding="utf-8") as fh:
             production = json.load(fh)
-        check("production manifest version is still 0.14.1", production.get("version") == "0.14.1")
+        check("production manifest version is now 0.15.0", production.get("version") == "0.15.0")
         check(
             "production permissions are unchanged",
             production.get("permissions") == ["storage", "declarativeNetRequest", "alarms", "offscreen"],
