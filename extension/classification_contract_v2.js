@@ -9,6 +9,36 @@ export const CONTRACT_VERSION = "classification-contract-v2-experimental";
 
 export const OUTPUT_KINDS = Object.freeze(["detection", "classification", "multilabel"]);
 
+function isValidApprovedMapping(am) {
+  return (
+    am !== null &&
+    typeof am === "object" &&
+    typeof am.version === "string" &&
+    am.version.length > 0 &&
+    typeof am.map === "function"
+  );
+}
+
+function validateReturnedMapping(result) {
+  if (!result || typeof result !== "object") return null;
+  const { category, explicitScore, suggestiveScore, score } = result;
+  if (typeof category !== "string" || category.length === 0) return null;
+  if (typeof explicitScore !== "number" || !Number.isFinite(explicitScore)) return null;
+  if (typeof suggestiveScore !== "number" || !Number.isFinite(suggestiveScore)) return null;
+  if (typeof score !== "number" || !Number.isFinite(score)) return null;
+  if (explicitScore < 0 || explicitScore > 1) return null;
+  if (suggestiveScore < 0 || suggestiveScore > 1) return null;
+  if (score < 0 || score > 1) return null;
+  return { category, explicitScore, suggestiveScore, score };
+}
+
+function labelsMatch(actual, expected) {
+  if (!Array.isArray(expected)) return true;
+  if (!Array.isArray(actual) || actual.length !== expected.length) return false;
+  for (let i = 0; i < expected.length; i += 1) if (actual[i] !== expected[i]) return false;
+  return true;
+}
+
 // Detection: regions with labels, boxes, confidence. Preserves original labels.
 export function normalizeDetection(raw, options = {}) {
   const provider = options.provider || "experimental-detection";
@@ -23,34 +53,81 @@ export function normalizeDetection(raw, options = {}) {
   if (!raw || !Array.isArray(raw.regions)) {
     return makeEvidence({ ...base, status: "error", error: "invalid-detection-output" });
   }
+
+  // Empty detection result is not automatically safe.
+  if (raw.regions.length === 0 && options.emptyResultIsNegative !== true) {
+    return makeEvidence({ ...base, status: "unknown", error: "empty-detection-result", classes: [] });
+  }
+
+  const am = isValidApprovedMapping(options.approvedMapping) ? options.approvedMapping : null;
+
   const regions = [];
   const classes = [];
   let unsupported = false;
   for (const r of raw.regions) {
-    if (!r || typeof r.label !== "string" || typeof r.score !== "number") {
+    if (!r || typeof r.label !== "string" || r.label.length === 0) {
       return makeEvidence({ ...base, status: "error", error: "invalid-detection-output" });
     }
-    if (!Number.isFinite(r.score) || r.score < 0 || r.score > 1) {
+    if (typeof r.score !== "number" || !Number.isFinite(r.score) || r.score < 0 || r.score > 1) {
       return makeEvidence({ ...base, status: "error", error: "invalid-score" });
     }
-    if (Array.isArray(r.box) && r.box.length === 4) {
-      for (const v of r.box) if (typeof v !== "number" || !Number.isFinite(v) || v < 0) {
-        return makeEvidence({ ...base, status: "error", error: "invalid-box" });
-      }
+    if (!Array.isArray(r.box) || r.box.length !== 4 || !r.box.every((v) => typeof v === "number" && Number.isFinite(v) && v >= 0)) {
+      return makeEvidence({ ...base, status: "error", error: "invalid-box" });
     }
-    regions.push({ label: r.label, score: r.score, box: Array.isArray(r.box) ? r.box.slice() : [0, 0, 0, 0] });
+    regions.push({ label: r.label, score: r.score, box: r.box.slice() });
     if (!classes.some((c) => c.label === r.label)) classes.push({ label: r.label, score: r.score });
     if (options.knownLabels && !options.knownLabels.has(r.label)) unsupported = true;
   }
-  const status = unsupported ? "unsupported" : "ok";
-  // Detection derives explicit/suggestive from region labels via caller; here keep raw scores only.
+
+  if (unsupported) {
+    return makeEvidence({ ...base, status: "unsupported", error: "unsupported-class", classes, regions });
+  }
+
+  // Without approved mapping, detection stays unknown.
+  if (!am) {
+    return makeEvidence({
+      ...base,
+      status: "unknown",
+      error: "policy-not-approved",
+      classes,
+      regions,
+      provenance: { ...base.provenance, probabilitiesPreserved: true },
+    });
+  }
+
+  // Approved mapping must supply real mapped scores.
+  let mapped;
+  try { mapped = am.map(raw); } catch (e) { mapped = null; }
+  const validated = validateReturnedMapping(mapped);
+  if (!validated) {
+    return makeEvidence({ ...base, status: "error", error: "invalid-approved-mapping-result", classes, regions });
+  }
+
+  // Empty negative with approved mapping: still requires explicit mapped values (already validated).
+  if (raw.regions.length === 0 && options.emptyResultIsNegative === true) {
+    return makeEvidence({
+      ...base,
+      status: "ok",
+      category: validated.category,
+      explicitScore: validated.explicitScore,
+      suggestiveScore: validated.suggestiveScore,
+      score: validated.score,
+      classes,
+      regions,
+      provenance: { ...base.provenance, approvedMappingVersion: am.version, mappingValidated: true },
+    });
+  }
+
   return makeEvidence({
     ...base,
-    status,
-    ...(status === "unsupported" ? { category: null, error: "unsupported-class" } : {}),
+    status: "ok",
+    category: validated.category,
+    explicitScore: validated.explicitScore,
+    suggestiveScore: validated.suggestiveScore,
+    score: validated.score,
     classes,
     regions,
-    ...(status === "ok" ? { category: raw.category || "safe", explicitScore: raw.explicitScore ?? 0, suggestiveScore: raw.suggestiveScore ?? 0, score: raw.score ?? 0 } : {}),
+    provenance: { ...base.provenance, approvedMappingVersion: am.version, mappingValidated: true },
   });
 }
 
@@ -73,10 +150,16 @@ export function normalizeMulticlass(raw, options = {}) {
     return makeEvidence({ ...base, status: "error", error: "invalid-probabilities" });
   }
   const labels = Array.isArray(raw.labels) && raw.labels.length === probs.length ? raw.labels : probs.map((_, i) => `class_${i}`);
+
+  // Class ordering must match pinned contract when provided.
+  if (!labelsMatch(labels, options.expectedLabels)) {
+    return makeEvidence({ ...base, status: "error", error: "class-order-mismatch", classes: labels.map((l, i) => ({ label: l, score: probs[i] })) });
+  }
+
   const classes = labels.map((label, i) => ({ label, score: probs[i] }));
 
-  if (options.approvedMapping !== true) {
-    // No approved policy mapping: preserve probabilities, status unknown.
+  const am = isValidApprovedMapping(options.approvedMapping) ? options.approvedMapping : null;
+  if (!am) {
     return makeEvidence({
       ...base,
       status: "unknown",
@@ -85,18 +168,23 @@ export function normalizeMulticlass(raw, options = {}) {
       provenance: { ...base.provenance, classOrder: [...labels], probabilitiesPreserved: true },
     });
   }
-  // Approved mapping path: caller supplies explicit/suggestive scores derived legitimately.
-  const explicitScore = typeof raw.explicitScore === "number" ? raw.explicitScore : 0;
-  const suggestiveScore = typeof raw.suggestiveScore === "number" ? raw.suggestiveScore : 0;
-  const category = raw.category || "safe";
+
+  let mapped;
+  try { mapped = am.map(raw); } catch (e) { mapped = null; }
+  const validated = validateReturnedMapping(mapped);
+  if (!validated) {
+    return makeEvidence({ ...base, status: "error", error: "invalid-approved-mapping-result", classes });
+  }
+
   return makeEvidence({
     ...base,
     status: "ok",
-    category,
-    explicitScore,
-    suggestiveScore,
-    score: raw.score ?? Math.max(explicitScore, suggestiveScore),
+    category: validated.category,
+    explicitScore: validated.explicitScore,
+    suggestiveScore: validated.suggestiveScore,
+    score: validated.score,
     classes,
+    provenance: { ...base.provenance, classOrder: [...labels], approvedMappingVersion: am.version, mappingValidated: true },
   });
 }
 
@@ -119,9 +207,15 @@ export function normalizeMultilabel(raw, options = {}) {
     return makeEvidence({ ...base, status: "error", error: "invalid-probabilities" });
   }
   const labels = Array.isArray(raw.labels) && raw.labels.length === scores.length ? raw.labels : scores.map((_, i) => `label_${i}`);
+
+  if (!labelsMatch(labels, options.expectedLabels)) {
+    return makeEvidence({ ...base, status: "error", error: "class-order-mismatch", classes: labels.map((l, i) => ({ label: l, score: scores[i] })) });
+  }
+
   const classes = labels.map((label, i) => ({ label, score: scores[i] }));
 
-  if (options.approvedMapping !== true) {
+  const am = isValidApprovedMapping(options.approvedMapping) ? options.approvedMapping : null;
+  if (!am) {
     return makeEvidence({
       ...base,
       status: "unknown",
@@ -130,14 +224,23 @@ export function normalizeMultilabel(raw, options = {}) {
       provenance: { ...base.provenance, labels: [...labels], probabilitiesPreserved: true },
     });
   }
+
+  let mapped;
+  try { mapped = am.map(raw); } catch (e) { mapped = null; }
+  const validated = validateReturnedMapping(mapped);
+  if (!validated) {
+    return makeEvidence({ ...base, status: "error", error: "invalid-approved-mapping-result", classes });
+  }
+
   return makeEvidence({
     ...base,
     status: "ok",
-    category: raw.category || "safe",
-    explicitScore: raw.explicitScore ?? 0,
-    suggestiveScore: raw.suggestiveScore ?? 0,
-    score: raw.score ?? 0,
+    category: validated.category,
+    explicitScore: validated.explicitScore,
+    suggestiveScore: validated.suggestiveScore,
+    score: validated.score,
     classes,
+    provenance: { ...base.provenance, labels: [...labels], approvedMappingVersion: am.version, mappingValidated: true },
   });
 }
 
@@ -167,4 +270,4 @@ export function normalizeUnknown(options = {}) {
   return makeEvidence({ ...base, status: "unknown", error: options.error || "insufficient-information" });
 }
 
-export { EVIDENCE_SCHEMA };
+export { EVIDENCE_SCHEMA, isValidApprovedMapping, validateReturnedMapping };

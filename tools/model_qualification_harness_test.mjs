@@ -28,7 +28,7 @@ const baseManifest = {
 }
 // Actually classOrder check is in qualify, not validateManifest. Adjust: validateManifest doesn't require classOrder. So m9 passes manifest. Let's not count as failure; replace.
 checks.pop();
-check("manifest allows missing classOrder at manifest level", validateManifest({ ...baseManifest, outputs: [{ name: "x", shape: [1, 3], elementType: "float32", semantics: "softmax-multiclass" }] }) === null);
+check("missing classOrder invalid for classification", validateManifest({ ...baseManifest, outputs: [{ name: "x", shape: [1, 3], elementType: "float32", semantics: "softmax-multiclass" }] }) !== null);
 
 // SHA mismatch stops before session.
 {
@@ -38,7 +38,7 @@ check("manifest allows missing classOrder at manifest level", validateManifest({
   let sessionCreated = false;
   const createSession = async () => { sessionCreated = true; return { inputNames: ["image"], outputNames: ["prob"], inputMetadata: { image: { dimensions: [1, 3, 4, 4] } }, outputMetadata: { prob: { dimensions: [1, 3] } }, run: async () => ({ prob: { data: [0.1, 0.2, 0.7], dims: [1, 3] } }) }; };
   const report = await qualify(m, bytes, null, { createSession, Tensor: function (t, d, s) { return { t, d, s }; } });
-  check("sha mismatch report not ok", report.ok === false);
+  check("sha mismatch report not ok", report.status === "FAIL");
   check("sha mismatch no session created", sessionCreated === false);
 }
 
@@ -50,7 +50,7 @@ check("manifest allows missing classOrder at manifest level", validateManifest({
   let sessionCreated = false;
   const createSession = async () => { sessionCreated = true; return { inputNames: ["image"], outputNames: ["prob"], inputMetadata: { image: { dimensions: [1, 3, 4, 4] } }, outputMetadata: { prob: { dimensions: [1, 3] } }, run: async () => ({ prob: { data: [0.1, 0.2, 0.7], dims: [1, 3] } }) }; };
   const report = await qualify(m, bytes, null, { createSession, Tensor: function (t, d, s) { return { t, d, s }; } });
-  check("sha match report ok", report.ok === true);
+  check("sha match report blocked (not pass)", report.status === "BLOCKED");
   check("sha match session created", sessionCreated === true);
 }
 
@@ -61,7 +61,7 @@ check("manifest allows missing classOrder at manifest level", validateManifest({
   const m = { ...baseManifest, sha256: hash, outputs: [{ name: "prob", shape: [1, 3], elementType: "float32", semantics: "softmax-multiclass" }] };
   const createSession = async () => ({ inputNames: ["image"], outputNames: ["prob"], inputMetadata: { image: { dimensions: [1, 3, 4, 4] } }, outputMetadata: { prob: { dimensions: [1, 3] } }, run: async () => ({ prob: { data: [0.1, 0.2, 0.7], dims: [1, 3] } }) });
   const report = await qualify(m, bytes, null, { createSession, Tensor: function (t, d, s) { return { t, d, s }; } });
-  check("missing class order fails", report.ok === false);
+  check("missing class order fails", report.status === "FAIL");
 }
 
 // Input name mismatch.
@@ -71,7 +71,7 @@ check("manifest allows missing classOrder at manifest level", validateManifest({
   const m = { ...baseManifest, sha256: hash };
   const createSession = async () => ({ inputNames: ["wrong"], outputNames: ["prob"], inputMetadata: { wrong: { dimensions: [1, 3, 4, 4] } }, outputMetadata: { prob: { dimensions: [1, 3] } }, run: async () => ({ prob: { data: [0.1, 0.2, 0.7], dims: [1, 3] } }) });
   const report = await qualify(m, bytes, null, { createSession, Tensor: function (t, d, s) { return { t, d, s }; } });
-  check("wrong input name fails", report.ok === false);
+  check("wrong input name fails", report.status === "FAIL");
 }
 
 // Input dims mismatch.
@@ -81,7 +81,7 @@ check("manifest allows missing classOrder at manifest level", validateManifest({
   const m = { ...baseManifest, sha256: hash };
   const createSession = async () => ({ inputNames: ["image"], outputNames: ["prob"], inputMetadata: { image: { dimensions: [1, 3, 8, 8] } }, outputMetadata: { prob: { dimensions: [1, 3] } }, run: async () => ({ prob: { data: [0.1, 0.2, 0.7], dims: [1, 3] } }) });
   const report = await qualify(m, bytes, null, { createSession, Tensor: function (t, d, s) { return { t, d, s }; } });
-  check("wrong input dims fails", report.ok === false);
+  check("wrong input dims fails", report.status === "FAIL");
 }
 
 // Output dims mismatch.
@@ -91,7 +91,7 @@ check("manifest allows missing classOrder at manifest level", validateManifest({
   const m = { ...baseManifest, sha256: hash };
   const createSession = async () => ({ inputNames: ["image"], outputNames: ["prob"], inputMetadata: { image: { dimensions: [1, 3, 4, 4] } }, outputMetadata: { prob: { dimensions: [1, 4] } }, run: async () => ({ prob: { data: [0.1, 0.2, 0.7, 0.0], dims: [1, 4] } }) });
   const report = await qualify(m, bytes, null, { createSession, Tensor: function (t, d, s) { return { t, d, s }; } });
-  check("wrong output dims fails", report.ok === false);
+  check("wrong output dims fails", report.status === "FAIL");
 }
 
 // Output semantics: softmax invalid sum.
@@ -101,7 +101,7 @@ check("manifest allows missing classOrder at manifest level", validateManifest({
   const m = { ...baseManifest, sha256: hash };
   const createSession = async () => ({ inputNames: ["image"], outputNames: ["prob"], inputMetadata: { image: { dimensions: [1, 3, 4, 4] } }, outputMetadata: { prob: { dimensions: [1, 3] } }, run: async () => ({ prob: { data: [0.1, 0.2, 0.9], dims: [1, 3] } }) });
   const report = await qualify(m, bytes, null, { createSession, Tensor: function (t, d, s) { return { t, d, s }; } });
-  check("softmax invalid sum fails", report.ok === false);
+  check("softmax invalid sum fails", report.status === "FAIL");
 }
 
 // Sigmoid multilabel: valid scores not summing to one.
@@ -111,7 +111,7 @@ check("manifest allows missing classOrder at manifest level", validateManifest({
   const m = { ...baseManifest, sha256: hash, outputs: [{ name: "prob", shape: [1, 4], elementType: "float32", semantics: "sigmoid-multilabel", classOrder: ["a", "b", "c", "d"] }] };
   const createSession = async () => ({ inputNames: ["image"], outputNames: ["prob"], inputMetadata: { image: { dimensions: [1, 3, 4, 4] } }, outputMetadata: { prob: { dimensions: [1, 4] } }, run: async () => ({ prob: { data: [0.9, 0.1, 0.5, 0.2], dims: [1, 4] } }) });
   const report = await qualify(m, bytes, null, { createSession, Tensor: function (t, d, s) { return { t, d, s }; } });
-  check("sigmoid multilabel valid (no sum req)", report.ok === true);
+  check("sigmoid multilabel compatible -> blocked", report.status === "BLOCKED");
 }
 
 // Sigmoid multilabel: invalid probability.
@@ -121,7 +121,7 @@ check("manifest allows missing classOrder at manifest level", validateManifest({
   const m = { ...baseManifest, sha256: hash, outputs: [{ name: "prob", shape: [1, 4], elementType: "float32", semantics: "sigmoid-multilabel", classOrder: ["a", "b", "c", "d"] }] };
   const createSession = async () => ({ inputNames: ["image"], outputNames: ["prob"], inputMetadata: { image: { dimensions: [1, 3, 4, 4] } }, outputMetadata: { prob: { dimensions: [1, 4] } }, run: async () => ({ prob: { data: [0.9, 1.5, 0.5, 0.2], dims: [1, 4] } }) });
   const report = await qualify(m, bytes, null, { createSession, Tensor: function (t, d, s) { return { t, d, s }; } });
-  check("sigmoid invalid prob fails", report.ok === false);
+  check("sigmoid invalid prob fails", report.status === "FAIL");
 }
 
 // Raw logits: no range assumption.
@@ -131,7 +131,7 @@ check("manifest allows missing classOrder at manifest level", validateManifest({
   const m = { ...baseManifest, sha256: hash, outputs: [{ name: "prob", shape: [1, 3], elementType: "float32", semantics: "raw-logits", classOrder: ["a", "b", "c"] }] };
   const createSession = async () => ({ inputNames: ["image"], outputNames: ["prob"], inputMetadata: { image: { dimensions: [1, 3, 4, 4] } }, outputMetadata: { prob: { dimensions: [1, 3] } }, run: async () => ({ prob: { data: [10.5, -3.2, 0.0], dims: [1, 3] } }) });
   const report = await qualify(m, bytes, null, { createSession, Tensor: function (t, d, s) { return { t, d, s }; } });
-  check("raw logits accepted", report.ok === true);
+  check("raw logits compatible -> blocked", report.status === "BLOCKED");
 }
 
 // Raw logits: non-finite fails.
@@ -141,7 +141,7 @@ check("manifest allows missing classOrder at manifest level", validateManifest({
   const m = { ...baseManifest, sha256: hash, outputs: [{ name: "prob", shape: [1, 3], elementType: "float32", semantics: "raw-logits", classOrder: ["a", "b", "c"] }] };
   const createSession = async () => ({ inputNames: ["image"], outputNames: ["prob"], inputMetadata: { image: { dimensions: [1, 3, 4, 4] } }, outputMetadata: { prob: { dimensions: [1, 3] } }, run: async () => ({ prob: { data: [10.5, NaN, 0.0], dims: [1, 3] } }) });
   const report = await qualify(m, bytes, null, { createSession, Tensor: function (t, d, s) { return { t, d, s }; } });
-  check("raw logits non-finite fails", report.ok === false);
+  check("raw logits non-finite fails", report.status === "FAIL");
 }
 
 // Unknown semantics.
@@ -151,7 +151,7 @@ check("manifest allows missing classOrder at manifest level", validateManifest({
   const m = { ...baseManifest, sha256: hash, outputs: [{ name: "prob", shape: [1, 3], elementType: "float32", semantics: "unknown" }] };
   const createSession = async () => ({ inputNames: ["image"], outputNames: ["prob"], inputMetadata: { image: { dimensions: [1, 3, 4, 4] } }, outputMetadata: { prob: { dimensions: [1, 3] } }, run: async () => ({ prob: { data: [0.1, 0.2, 0.7], dims: [1, 3] } }) });
   const report = await qualify(m, bytes, null, { createSession, Tensor: function (t, d, s) { return { t, d, s }; } });
-  check("unknown semantics accepted (no policy)", report.ok === true);
+  check("unknown semantics -> blocked", report.status === "BLOCKED");
 }
 
 // Object detection.
@@ -161,7 +161,7 @@ check("manifest allows missing classOrder at manifest level", validateManifest({
   const m = { ...baseManifest, sha256: hash, outputs: [{ name: "det", shape: [1, 5], elementType: "float32", semantics: "object-detection" }] };
   const createSession = async () => ({ inputNames: ["image"], outputNames: ["det"], inputMetadata: { image: { dimensions: [1, 3, 4, 4] } }, outputMetadata: { det: { dimensions: [1, 5] } }, run: async () => ({ det: { data: [0.9, 0, 0, 4, 4], dims: [1, 5] } }) });
   const report = await qualify(m, bytes, null, { createSession, Tensor: function (t, d, s) { return { t, d, s }; } });
-  check("object detection accepted", report.ok === true);
+  check("object detection compatible -> blocked", report.status === "BLOCKED");
 }
 
 // Init failure.
@@ -171,7 +171,7 @@ check("manifest allows missing classOrder at manifest level", validateManifest({
   const m = { ...baseManifest, sha256: hash };
   const createSession = async () => { throw new Error("init-boom"); };
   const report = await qualify(m, bytes, null, { createSession, Tensor: function (t, d, s) { return { t, d, s }; } });
-  check("init failure fails", report.ok === false);
+  check("init failure fails", report.status === "FAIL");
 }
 
 // Inference failure.
@@ -181,7 +181,7 @@ check("manifest allows missing classOrder at manifest level", validateManifest({
   const m = { ...baseManifest, sha256: hash };
   const createSession = async () => ({ inputNames: ["image"], outputNames: ["prob"], inputMetadata: { image: { dimensions: [1, 3, 4, 4] } }, outputMetadata: { prob: { dimensions: [1, 3] } }, run: async () => { throw new Error("infer-boom"); } });
   const report = await qualify(m, bytes, null, { createSession, Tensor: function (t, d, s) { return { t, d, s }; } });
-  check("inference failure fails", report.ok === false);
+  check("inference failure fails", report.status === "FAIL");
 }
 
 // Missing output tensor.
@@ -191,7 +191,7 @@ check("manifest allows missing classOrder at manifest level", validateManifest({
   const m = { ...baseManifest, sha256: hash };
   const createSession = async () => ({ inputNames: ["image"], outputNames: ["prob"], inputMetadata: { image: { dimensions: [1, 3, 4, 4] } }, outputMetadata: { prob: { dimensions: [1, 3] } }, run: async () => ({}) });
   const report = await qualify(m, bytes, null, { createSession, Tensor: function (t, d, s) { return { t, d, s }; } });
-  check("missing output tensor fails", report.ok === false);
+  check("missing output tensor fails", report.status === "FAIL");
 }
 
 // Dynamic dimension unresolved.
@@ -234,7 +234,7 @@ check("manifest allows missing classOrder at manifest level", validateManifest({
   ] };
   const createSession = async () => ({ inputNames: ["image"], outputNames: ["a", "b"], inputMetadata: { image: { dimensions: [1, 3, 4, 4] } }, outputMetadata: { a: { dimensions: [1, 3] }, b: { dimensions: [1, 2] } }, run: async () => ({ a: { data: [0.1, 0.2, 0.7], dims: [1, 3] }, b: { data: [1.0, 2.0], dims: [1, 2] } }) });
   const report = await qualify(m, bytes, null, { createSession, Tensor: function (t, d, s) { return { t, d, s }; } });
-  check("multiple outputs ok", report.ok === true);
+  check("multiple outputs compatible -> blocked", report.status === "BLOCKED");
 }
 
 // Unexpected output name (missing expected output).
@@ -244,7 +244,7 @@ check("manifest allows missing classOrder at manifest level", validateManifest({
   const m = { ...baseManifest, sha256: hash };
   const createSession = async () => ({ inputNames: ["image"], outputNames: ["other"], inputMetadata: { image: { dimensions: [1, 3, 4, 4] } }, outputMetadata: { other: { dimensions: [1, 3] } }, run: async () => ({ other: { data: [0.1, 0.2, 0.7], dims: [1, 3] } }) });
   const report = await qualify(m, bytes, null, { createSession, Tensor: function (t, d, s) { return { t, d, s }; } });
-  check("unexpected/missing output name fails", report.ok === false);
+  check("unexpected/missing output name fails", report.status === "FAIL");
 }
 
 // Non-finite softmax output fails.
@@ -254,7 +254,7 @@ check("manifest allows missing classOrder at manifest level", validateManifest({
   const m = { ...baseManifest, sha256: hash };
   const createSession = async () => ({ inputNames: ["image"], outputNames: ["prob"], inputMetadata: { image: { dimensions: [1, 3, 4, 4] } }, outputMetadata: { prob: { dimensions: [1, 3] } }, run: async () => ({ prob: { data: [0.1, NaN, 0.7], dims: [1, 3] } }) });
   const report = await qualify(m, bytes, null, { createSession, Tensor: function (t, d, s) { return { t, d, s }; } });
-  check("non-finite softmax output fails", report.ok === false);
+  check("non-finite softmax output fails", report.status === "FAIL");
 }
 
 // Out-of-range sigmoid output fails.
@@ -264,7 +264,7 @@ check("manifest allows missing classOrder at manifest level", validateManifest({
   const m = { ...baseManifest, sha256: hash, outputs: [{ name: "prob", shape: [1, 4], elementType: "float32", semantics: "sigmoid-multilabel", classOrder: ["a", "b", "c", "d"] }] };
   const createSession = async () => ({ inputNames: ["image"], outputNames: ["prob"], inputMetadata: { image: { dimensions: [1, 3, 4, 4] } }, outputMetadata: { prob: { dimensions: [1, 4] } }, run: async () => ({ prob: { data: [0.9, 1.5, 0.5, 0.2], dims: [1, 4] } }) });
   const report = await qualify(m, bytes, null, { createSession, Tensor: function (t, d, s) { return { t, d, s }; } });
-  check("out-of-range sigmoid output fails", report.ok === false);
+  check("out-of-range sigmoid output fails", report.status === "FAIL");
 }
 
 // Resolved dynamic dimension qualifies.
@@ -274,7 +274,7 @@ check("manifest allows missing classOrder at manifest level", validateManifest({
   const m = { ...baseManifest, sha256: hash, input: { ...baseManifest.input, shape: [1, 3, "H", "W"] } };
   const createSession = async () => ({ inputNames: ["image"], outputNames: ["prob"], inputMetadata: { image: { dimensions: [1, 3, 4, 4] } }, outputMetadata: { prob: { dimensions: [1, 3] } }, run: async () => ({ prob: { data: [0.1, 0.2, 0.7], dims: [1, 3] } }) });
   const report = await qualify(m, bytes, { input: [1, 3, 4, 4] }, { createSession, Tensor: function (t, d, s) { return { t, d, s }; } });
-  check("resolved dynamic dimension qualifies", report.ok === true);
+  check("resolved dynamic dimension compatible -> blocked", report.status === "BLOCKED");
 }
 
 // Unresolved dynamic dimension fails.
@@ -284,7 +284,7 @@ check("manifest allows missing classOrder at manifest level", validateManifest({
   const m = { ...baseManifest, sha256: hash, input: { ...baseManifest.input, shape: [1, 3, "H", "W"] } };
   const createSession = async () => ({ inputNames: ["image"], outputNames: ["prob"], inputMetadata: { image: { dimensions: [1, 3, 4, 4] } }, outputMetadata: { prob: { dimensions: [1, 3] } }, run: async () => ({ prob: { data: [0.1, 0.2, 0.7], dims: [1, 3] } }) });
   const report = await qualify(m, bytes, null, { createSession, Tensor: function (t, d, s) { return { t, d, s }; } });
-  check("unresolved dynamic dimension fails", report.ok === false);
+  check("unresolved dynamic dimension fails", report.status === "FAIL");
 }
 
 const failed = checks.filter((c) => !c.ok);
