@@ -1,6 +1,6 @@
 # NudeNet Exact Artifact License Audit
 
-## Artifact
+## Artifact identity
 
 - File: extension/models/nudenet-320n.onnx
 - SHA-256: c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f
@@ -17,24 +17,43 @@
 - license: AGPL-3.0 License (https://ultralytics.com/license)
 - task: detect
 - imgsz: [320, 320]
-- names: 18 classes (FEMALE_GENITALIA_COVERED, FACE_FEMALE, ...)
+- names: 18 classes
 
-## Findings
+## NudeNet repository licence
 
-1. The embedded model metadata explicitly states AGPL-3.0 and links to Ultralytics.
-2. The upstream repository LICENSE at v3 is GNU AGPL-3.0.
-3. PyPI metadata says MIT, but this conflicts with the repo and embedded metadata. The stricter AGPL is assumed.
-4. Ultralytics states trained YOLO models are AGPL-3.0 and commercial use requires an Enterprise License.
-5. The model is based on Ultralytics YOLOv8n (README model table).
+- GNU AGPL-3.0 (https://github.com/notAI-tech/NudeNet/blob/v3/LICENSE).
 
-## Evidence URLs
+## PyPI package metadata
 
-- Repo license: https://github.com/notAI-tech/NudeNet/blob/v3/LICENSE
-- Release: https://github.com/notAI-tech/NudeNet/releases/tag/v3.4-weights
-- PyPI: https://pypi.org/project/nudenet/3.4.2/
-- Ultralytics license: https://www.ultralytics.com/license
-- Third-party compliance example: https://github.com/techma-technology/nudenet_svc/blob/main/COMPLIANCE.md
+- License: MIT (https://pypi.org/project/nudenet/3.4.2/).
+- This conflicts with the repository and embedded metadata. The stricter AGPL is assumed.
 
-## Answer
+## Ultralytics published licensing position
 
-AGPL-3.0 is the only licence directly attached to the exact artifact via embedded metadata and upstream repo license. The PyPI MIT metadata does not override it. Commercial/ad-supported redistribution under AGPL requires full compliance with AGPL obligations. The model's export from YOLOv8 introduces Ultralytics' AGPL derivative-work claim.
+- Trained YOLO models are AGPL-3.0.
+- Commercial use requires an Enterprise Licence (https://www.ultralytics.com/license).
+- This is vendor evidence, not independent legal proof.
+
+## Exact legal status of the distributed model artifact
+
+- The artifact's embedded metadata and upstream repo license point to AGPL-3.0.
+- The PyPI MIT metadata does not override the repo or embedded metadata.
+- Ultralytics' position is important evidence but does not settle every question about this exact NudeNet artifact.
+- The exact legal status remains unresolved pending maintainer clarification.
+
+## Maintainer clarification status
+
+- Submitted as a comment on Issue #198: https://github.com/notAI-tech/NudeNet/issues/198#issuecomment-7880311381
+- Response: pending.
+
+## Unresolved questions
+
+- Whether the weights themselves are AGPL or MIT.
+- Whether commercial/ad-supported distribution is permitted.
+- Whether AGPL Section 13 applies to a locally running browser extension.
+- Training-data rights and provenance.
+- Required attribution and source obligations.
+
+## Conclusion
+
+AGPL-3.0 is the most directly attached licence, but it is not confirmed. Do not redistribute until clarification is received.

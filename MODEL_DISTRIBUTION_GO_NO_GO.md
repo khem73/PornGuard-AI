@@ -11,6 +11,14 @@
 5. Adverse CSAM finding adjacent to the NudeNet dataset.
 6. No authoritative digest from upstream release.
 
+## Model-free package validated (V040.1)
+
+- ZIP: dist/pornguard-ai-0.14.1-model-free-v040.1.zip
+- SHA-256: 4270d4f7cb24c3fa85bd745c98d4a89939e88faf654c5ccc7691c827b09fc78a
+- Inspection: 29/29 pass
+- Edge: 20/20 pass
+- Chrome: 20/20 pass
+
 ## Allowed now
 
 - Source code under AGPL-3.0.
@@ -25,4 +33,4 @@
 
 ## Next action
 
-Send the maintainer clarification draft after owner approval. If no clearance, proceed with BYOM or a separately reviewed alternative model.
+The maintainer clarification has already been submitted as a comment on Issue #198 (https://github.com/notAI-tech/NudeNet/issues/198#issuecomment-7880311381). The maintainer response is pending. If no clearance, proceed with BYOM or a separately reviewed alternative model.
