@@ -430,7 +430,7 @@ function remember(url, result) {
   const explicit = result.explicit_score;
   const suggestive = result.suggestive_score;
   if (!isScore(explicit) || !isScore(suggestive)) return false;
-  const decision = verdictFromScores(explicit, suggestive, result.sensitivity || "medium");
+  const decision = verdictFromEvidence(result.evidence, result.sensitivity || "medium");
   if (decision.error || decision.verdict !== result.verdict) return false;
   if (result.verdict === "safe") {
     if (memory.delete(url)) scheduleSave();
@@ -443,6 +443,7 @@ function remember(url, result) {
     modelVersion: evidence.modelVersion || null,
     explicit_score: explicit,
     suggestive_score: suggestive,
+    photo_score: typeof result.photo_score === "number" ? result.photo_score : null,
     verdict: result.verdict,
     ts: Date.now(),
   });

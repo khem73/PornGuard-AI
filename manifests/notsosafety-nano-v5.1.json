@@ -3,13 +3,13 @@
   "candidateName": "NotSoSafety vision, nano",
   "publisher": "NotSoCompany (cakedan)",
   "sourceRepository": "https://huggingface.co/NotSoCompany/notsosafety-vision-nano",
-  "pinnedRevision": "6abd93485426533ea38318e8459ed80584123588",
+  "pinnedRevision": "2b91a4a71e722fd2029d9a6d06f63022a8750fe5",
   "revisionTag": "v5.1",
   "versionString": "v5.1 (internal run s1-v5.1-nano)",
   "artifact": {
     "path": "onnx/notsosafety-vision-nano.fp16.onnx",
     "sha256": "f5e9e6a4cd312119396c9e0755edfcdef6d0a941b3506e8cbffc1981c4bcdeba",
-    "sizeBytes": 10695475,
+    "sizeBytes": 10200625,
     "status": "VERIFIED",
     "source": "Hugging Face file page Xet pointer"
   },
@@ -180,7 +180,7 @@
   "candidateState": "EXPERIMENTAL_ONLY",
   "metadataFile": {
     "path": "onnx/notsosafety-vision-nano.json",
-    "sha256": "UNVERIFIED",
+    "sha256": "737fba747f998547546dea94e04afecffd503bfafe9d2777a6447c181f5e2e0f",
     "status": "VERIFIED",
     "source": "Hugging Face raw (commit 6abd934)"
   },

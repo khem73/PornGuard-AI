@@ -22,11 +22,11 @@ function openDb() {
   });
 }
 
-export async function storeModelBytes(bytes, sha256) {
+export async function storeModelBytes(bytes, sha256, metadata = {}) {
   const db = await openDb();
   return new Promise((resolve, reject) => {
     const tx = db.transaction(STORE, "readwrite");
-    tx.objectStore(STORE).put({ bytes, sha256, storedAt: Date.now() }, KEY);
+    tx.objectStore(STORE).put({ bytes, sha256, storedAt: Date.now(), revision: metadata.revision || null, version: metadata.version || null, size: bytes.length }, KEY);
     tx.oncomplete = () => { db.close(); resolve(true); };
     tx.onerror = () => { db.close(); reject(tx.error); };
   });
@@ -43,14 +43,15 @@ export async function loadModelBytes() {
 }
 
 export async function verifyAndStore(file, expectedSha256) {
+  if (!expectedSha256) throw new Error("expected-hash-required");
   const buf = await file.arrayBuffer();
   const bytes = new Uint8Array(buf);
   const actual = await sha256Hex(bytes);
-  if (expectedSha256 && actual.toLowerCase() !== String(expectedSha256).toLowerCase()) {
+  if (actual.toLowerCase() !== String(expectedSha256).toLowerCase()) {
     throw new Error("model-sha-mismatch");
   }
-  await storeModelBytes(bytes, actual);
-  return { sha256: actual, size: bytes.length };
+  await storeModelBytes(bytes, actual, { revision: "2b91a4a71e722fd2029d9a6d06f63022a8750fe5", version: "v5.1" });
+  return { sha256: actual, size: bytes.length, revision: "2b91a4a71e722fd2029d9a6d06f63022a8750fe5", version: "v5.1" };
 }
 
 export async function clearModel() {

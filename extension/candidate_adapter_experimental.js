@@ -8,7 +8,7 @@ export const NOTSOSAFETY_LABELS = ["vision/sexual/explicit", "vision/violence/go
 
 export function validateNotSoSafetyManifest(manifest) {
   if (!manifest || manifest.candidateId !== "notsosafety-nano") return { ok: false, reason: "wrong-candidate" };
-  if (manifest.pinnedRevision !== "6abd93485426533ea38318e8459ed80584123588") return { ok: false, reason: "revision-mismatch" };
+  if (manifest.pinnedRevision !== "2b91a4a71e722fd2029d9a6d06f63022a8750fe5") return { ok: false, reason: "revision-mismatch" };
   const art = manifest.artifact || {};
   if (art.sha256 !== "f5e9e6a4cd312119396c9e0755edfcdef6d0a941b3506e8cbffc1981c4bcdeba") return { ok: false, reason: "artifact-hash-mismatch" };
   const inp = manifest.input || {};

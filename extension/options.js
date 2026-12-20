@@ -17,6 +17,8 @@ import { BACKUP_SCHEMA_VERSION, approvedKeys, validateBackup } from "./backup.js
 import { authorizeMutation, confirmationMatches } from "./commitment.js";
 import { serializeSiteList, parseSiteListText } from "./site_export.js";
 import { buildDiagnostic as buildDiagnosticReport } from "./diagnostics.js";
+import { verifyAndStore, loadModelBytes, clearModel } from "./local_model_loader.js";
+import { NOTSOSAFETY_EXPECTED_SHA256, NOTSOSAFETY_REVISION, NOTSOSAFETY_EXPECTED_SIZE } from "./notsosafety_manifest.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -731,3 +733,57 @@ $("backupApply").addEventListener("click", async () => {
   backupPending = null;
   $("backupApply").disabled = true;
 });
+
+// ---------------------------------------------------------------- AI model
+async function refreshModelStatus() {
+  const out = $("modelStatus");
+  if (!out) return;
+  try {
+    const rec = await loadModelBytes();
+    if (!rec || !rec.bytes) {
+      out.textContent = "Model not installed.";
+      return;
+    }
+    const size = rec.bytes instanceof Uint8Array ? rec.bytes.length : (rec.bytes.length || 0);
+    const sha = rec.sha256 || "unknown";
+    const verified = String(sha).toLowerCase() === NOTSOSAFETY_EXPECTED_SHA256;
+    out.textContent = `Installed: ${size} bytes\nSHA-256: ${sha}\nVerified: ${verified ? "yes" : "no"}\nExpected revision: ${NOTSOSAFETY_REVISION}\nExpected size: ${NOTSOSAFETY_EXPECTED_SIZE}`;
+  } catch (err) {
+    out.textContent = `Model status error: ${String(err && err.message ? err.message : err)}`;
+  }
+}
+
+const modelInstallBtn = $("modelInstallBtn");
+if (modelInstallBtn) {
+  modelInstallBtn.addEventListener("click", async () => {
+    const input = $("modelFileInput");
+    const file = input && input.files && input.files[0];
+    if (!file) {
+      toast("Select a model file first.");
+      return;
+    }
+    try {
+      const result = await verifyAndStore(file, NOTSOSAFETY_EXPECTED_SHA256);
+      toast("Model verified and stored.");
+      await refreshModelStatus();
+    } catch (err) {
+      toast(`Model verification failed: ${String(err && err.message ? err.message : err)}`);
+      await refreshModelStatus();
+    }
+  });
+}
+
+const modelClearBtn = $("modelClearBtn");
+if (modelClearBtn) {
+  modelClearBtn.addEventListener("click", async () => {
+    try {
+      await clearModel();
+      toast("Installed model cleared.");
+      await refreshModelStatus();
+    } catch (err) {
+      toast(`Clear failed: ${String(err && err.message ? err.message : err)}`);
+    }
+  });
+}
+
+refreshModelStatus().catch(() => {});

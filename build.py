@@ -245,7 +245,7 @@ def prepare_stage(profile: str) -> int:
             path = os.path.join(ext_out, name)
             if os.path.isdir(path):
                 shutil.rmtree(path)
-        for name in ("engine.js", "model_nudenet.js", "offscreen.js", "offscreen.html"):
+        for name in ("engine.js", "model_nudenet.js", "model_notsosafety.js", "model_owen_xs.js", "provider_factory_experimental.js", "offscreen.js", "offscreen.html"):
             path = os.path.join(ext_out, name)
             if os.path.exists(path):
                 if os.path.isdir(path):

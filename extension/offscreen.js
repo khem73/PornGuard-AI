@@ -16,6 +16,23 @@ import {
 } from "./provider_factory.js";
 
 const IDLE_CLOSE_MS = 5 * 60 * 1000;
+
+function threadCount() {
+  try {
+    if (globalThis.crossOriginIsolated && typeof navigator !== "undefined" && navigator.hardwareConcurrency) {
+      return Math.min(4, Math.max(1, navigator.hardwareConcurrency));
+    }
+  } catch (e) {}
+  return 1;
+}
+
+function webgpuAvailable() {
+  try {
+    return typeof navigator !== "undefined" && !!navigator.gpu;
+  } catch (e) {
+    return false;
+  }
+}
 const MAX_QUEUE = 8;
 // Bounded internal inference deadline. Measured warm NudeNet inference in
 // Edge is about 100-200 ms, so this gives a large safety margin while still
@@ -60,7 +77,7 @@ function shortError(err) {
 
 function runtimeMetrics() {
   return {
-    executionProvider: "wasm",
+    executionProvider: webgpuAvailable() ? "webgpu" : "wasm",
     initialization: {
       startedAt: initStartedAt,
       ms: initMs,
@@ -398,7 +415,8 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       evidenceSchema: meta ? meta.evidenceSchema : null,
       queue: queue.getLength(),
       labels: MODEL_FREE ? 0 : AI_CONFIG.labelCount,
-      threads: 1,
+      threads: (provider && typeof provider.threads === "function") ? provider.threads() : (MODEL_FREE ? 0 : threadCount()),
+      executionProvider: (provider && typeof provider.executionProvider === "function") ? provider.executionProvider() : (MODEL_FREE ? null : (webgpuAvailable() ? "webgpu" : "wasm")),
       runtime: MODEL_FREE ? null : runtimeMetrics(),
     });
     return false;

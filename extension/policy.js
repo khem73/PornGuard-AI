@@ -4,6 +4,11 @@
 //
 // Sensitivity -> [explicit threshold, suggestive threshold].
 import { validateEvidence } from "./evidence.js";
+import {
+  NOTSOSAFETY_PROVIDER_ID,
+  notsosafetyVerdict,
+  notsosafetyPhotoScoreFromEvidence,
+} from "./notsosafety_policy.js";
 
 export const SENSITIVITY = {
   low: [0.45, 0.75],
@@ -55,7 +60,13 @@ export function verdictFromEvidence(evidence, sensitivity = "medium") {
   if (evidence.status === "unknown") return { error: "unknown-evidence" };
   if (evidence.status === "unsupported") return { error: "unsupported-evidence" };
 
-  const decision = verdictFromScores(evidence.explicitScore, evidence.suggestiveScore, sensitivity);
+  let decision;
+  if (evidence.provider === NOTSOSAFETY_PROVIDER_ID) {
+    const photoScore = notsosafetyPhotoScoreFromEvidence(evidence);
+    decision = notsosafetyVerdict(evidence.explicitScore, evidence.suggestiveScore, photoScore, sensitivity);
+  } else {
+    decision = verdictFromScores(evidence.explicitScore, evidence.suggestiveScore, sensitivity);
+  }
   if (decision.error) return { error: "invalid-evidence" };
   if (decision.verdict !== evidence.category) return { error: "inconsistent-evidence" };
 
@@ -94,7 +105,15 @@ export function validateFreshResult(result, sensitivity = "medium") {
     if (fromEvidence.verdict !== result.verdict) return { error: "invalid-verdict" };
     return null;
   }
-  const checked = verdictFromScores(result.explicit_score, result.suggestive_score, sensitivity);
+  let checked;
+  if (result && result.evidence && result.evidence.provider === NOTSOSAFETY_PROVIDER_ID) {
+    const photoScore = typeof result.photo_score === "number"
+      ? result.photo_score
+      : notsosafetyPhotoScoreFromEvidence(result.evidence);
+    checked = notsosafetyVerdict(result.explicit_score, result.suggestive_score, photoScore, sensitivity);
+  } else {
+    checked = verdictFromScores(result.explicit_score, result.suggestive_score, sensitivity);
+  }
   if (checked.error) return checked;
   if (result.verdict !== "explicit" && result.verdict !== "suggestive" && result.verdict !== "safe") {
     return { error: "invalid-verdict" };
@@ -143,7 +162,13 @@ export function rememberedVerdict(entry, sensitivity = "medium", expected = null
     return { error: "invalid-record" };
   }
 
-  const decision = verdictFromScores(explicit, suggestive, sensitivity);
+  let decision;
+  if (entry.provider === NOTSOSAFETY_PROVIDER_ID) {
+    const photoScore = typeof entry.photo_score === "number" ? entry.photo_score : null;
+    decision = notsosafetyVerdict(explicit, suggestive, photoScore, sensitivity);
+  } else {
+    decision = verdictFromScores(explicit, suggestive, sensitivity);
+  }
   if (decision.error) return { error: "invalid-record" };
   // A stored verdict must still equal the decision for the current
   // thresholds. A mismatch means the record is stale for this policy, so
