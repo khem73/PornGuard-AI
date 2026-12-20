@@ -100,15 +100,19 @@ export function createProvider() {
     const blob = new Blob([bytes], { type: message.mime || "image/jpeg" });
     const bitmap = await createImageBitmap(blob);
     let prepared;
+    const preprocessStarted = performance.now();
     try {
       prepared = preprocess(bitmap);
     } finally {
       bitmap.close();
     }
+    const preprocessMs = performance.now() - preprocessStarted;
 
     const inputName = model.inputNames[0];
     const tensor = new ort.Tensor("float32", prepared.data, [1, 3, INPUT, INPUT]);
+    const inferenceStarted = performance.now();
     const outputs = await model.run({ [inputName]: tensor });
+    const inferenceMs = performance.now() - inferenceStarted;
     const result = outputs[model.outputNames[0]];
     const verdict = classifyTensor(
       result.data,
@@ -127,13 +131,19 @@ export function createProvider() {
     if (evidence.status !== "ok") {
       throw new Error(`evidence-${evidence.status}:${evidence.error || "no-verdict"}`);
     }
+    const totalMs = performance.now() - started;
     return {
       ...verdict,
       provider: evidence.provider,
       model: evidence.model,
       modelVersion: evidence.modelVersion,
       evidence,
-      ms: Math.round((performance.now() - started) * 10) / 10,
+      ms: Math.round(totalMs * 10) / 10,
+      timings: {
+        preprocessingMs: Math.round(preprocessMs * 10) / 10,
+        inferenceMs: Math.round(inferenceMs * 10) / 10,
+        totalMs: Math.round(totalMs * 10) / 10,
+      },
     };
   }
 
@@ -163,5 +173,13 @@ export function createProvider() {
     dispose,
     isReady: () => Boolean(session),
     isLoading: () => Boolean(loading),
+    executionProvider: () => "wasm",
+    configuredExecutionProvider: () => "wasm",
+    confirmedExecutionProvider: () => (session ? "wasm" : null),
+    runtimeInfo: () => ({
+      configured: "wasm",
+      confirmed: session ? "wasm" : null,
+      actual: session ? "wasm" : null,
+    }),
   };
 }

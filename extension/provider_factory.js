@@ -15,6 +15,7 @@
 
 import { AI_CONFIG, MODEL_FREE_REASON } from "./ai_config.js";
 import { EVIDENCE_SCHEMA } from "./evidence.js";
+import { validateModelCapability, MODEL_CANDIDATES } from "./model_capabilities.js";
 
 export const PROVIDER_CONTRACT = "pornguard-provider-contract/1";
 
@@ -111,6 +112,11 @@ export async function createProvider(options = {}) {
   const entry = loaders[config.provider];
   if (!entry || typeof entry !== "object" || typeof entry.load !== "function") {
     throw new Error("provider-loader-missing");
+  }
+  const capability = MODEL_CANDIDATES[config.provider];
+  if (capability) {
+    const capCheck = validateModelCapability(capability);
+    if (!capCheck.ok) throw new Error(`invalid-capability-declaration:${capCheck.errors.join(",")}`);
   }
   if (entry.id !== config.provider) throw new Error("invalid-config");
   if (entry.evidenceSchema !== EVIDENCE_SCHEMA) throw new Error("invalid-evidence-schema");

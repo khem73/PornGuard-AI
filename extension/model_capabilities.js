@@ -44,6 +44,14 @@ export function validateModelCapability(cap) {
   else {
     if (typeof cap.capabilities.image !== "boolean") errors.push("invalid-image-capability");
     if (typeof cap.capabilities.video !== "boolean") errors.push("invalid-video-capability");
+    for (const key of ["detection", "sceneContext", "contextUnderstanding", "temporal"]) {
+      if (Object.hasOwn(cap.capabilities, key) && typeof cap.capabilities[key] !== "boolean") {
+        errors.push(`invalid-${key}-capability`);
+      }
+    }
+  }
+  if (cap.rawOutputLabels !== undefined && (!Array.isArray(cap.rawOutputLabels) || cap.rawOutputLabels.length === 0)) {
+    errors.push("invalid-raw-output-labels");
   }
   if (!isPlainRecord(cap.scoreSemantics)) errors.push("missing-score-semantics");
   if (!CALIBRATION_STATUSES.includes(cap.calibrationStatus)) errors.push("invalid-calibration-status");
@@ -75,8 +83,10 @@ export const MODEL_CANDIDATES = Object.freeze({
     architecture: "vision-nano-multilabel",
     input: { shape: [1, 3, 256, 256], preprocessing: "resize-256-center-crop-normalize" },
     outputLabels: ["vision/sexual/explicit", "vision/violence/gore", "vision/sexual/suggestive", "vision/medium/photo"],
+    rawOutputLabels: ["vision/sexual/explicit", "vision/violence/gore", "vision/sexual/suggestive", "vision/medium/photo"],
+    normalizedPolicyCategories: ["explicit", "suggestive", "safe", "uncertain"],
     classificationType: "multilabel",
-    capabilities: { image: true, video: false },
+    capabilities: { image: true, video: false, detection: false, sceneContext: false, contextUnderstanding: false, temporal: false },
     scoreSemantics: { type: "sigmoid-multilabel", calibrated: false },
     calibrationStatus: "uncalibrated",
     runtime: { backend: "onnx-web", onnxOpset: 13 },
@@ -92,7 +102,7 @@ export const MODEL_CANDIDATES = Object.freeze({
     input: { shape: [1, 3, 224, 224], preprocessing: "unknown" },
     outputLabels: ["nsfw"],
     classificationType: "binary",
-    capabilities: { image: true, video: false },
+    capabilities: { image: true, video: false, detection: false, sceneContext: false, contextUnderstanding: false, temporal: false },
     scoreSemantics: { type: "probability", calibrated: false },
     calibrationStatus: "author-reported",
     runtime: { backend: "onnx-web", onnxOpset: null },
@@ -108,7 +118,7 @@ export const MODEL_CANDIDATES = Object.freeze({
     input: { shape: [1, 3, 224, 224], preprocessing: "unknown" },
     outputLabels: ["safe", "nsfw"],
     classificationType: "binary",
-    capabilities: { image: true, video: false },
+    capabilities: { image: true, video: false, detection: false, sceneContext: false, contextUnderstanding: false, temporal: false },
     scoreSemantics: { type: "probability", calibrated: false },
     calibrationStatus: "uncalibrated",
     runtime: { backend: "onnx-web", onnxOpset: null },
@@ -120,37 +130,101 @@ export const MODEL_CANDIDATES = Object.freeze({
   "nudenet-320n": makeModelCapability({
     modelId: "nudenet-320n",
     revision: "v0.14.1",
+    upstreamArtifactRevision: "v0.14.1",
+    extensionAdapterVersion: "pornguard-nudenet-adapter/1",
     architecture: "nudenet-320n",
-    input: { shape: [1, 3, 320, 320], preprocessing: "resize-320" },
-    outputLabels: ["EXPOSED_GENITALIA", "EXPOSED_BREAST"],
+    input: { shape: [1, 3, 320, 320], preprocessing: "resize-320-pad-black" },
+    outputLabels: [
+      "FEMALE_GENITALIA_COVERED",
+      "FACE_FEMALE",
+      "BUTTOCKS_EXPOSED",
+      "FEMALE_BREAST_EXPOSED",
+      "FEMALE_GENITALIA_EXPOSED",
+      "MALE_BREAST_EXPOSED",
+      "ANUS_EXPOSED",
+      "FEET_EXPOSED",
+      "BELLY_COVERED",
+      "FEET_COVERED",
+      "ARMPITS_COVERED",
+      "ARMPITS_EXPOSED",
+      "FACE_MALE",
+      "BELLY_EXPOSED",
+      "MALE_GENITALIA_EXPOSED",
+      "ANUS_COVERED",
+      "FEMALE_BREAST_COVERED",
+      "BUTTOCKS_COVERED",
+    ],
+    rawOutputLabels: [
+      "FEMALE_GENITALIA_COVERED",
+      "FACE_FEMALE",
+      "BUTTOCKS_EXPOSED",
+      "FEMALE_BREAST_EXPOSED",
+      "FEMALE_GENITALIA_EXPOSED",
+      "MALE_BREAST_EXPOSED",
+      "ANUS_EXPOSED",
+      "FEET_EXPOSED",
+      "BELLY_COVERED",
+      "FEET_COVERED",
+      "ARMPITS_COVERED",
+      "ARMPITS_EXPOSED",
+      "FACE_MALE",
+      "BELLY_EXPOSED",
+      "MALE_GENITALIA_EXPOSED",
+      "ANUS_COVERED",
+      "FEMALE_BREAST_COVERED",
+      "BUTTOCKS_COVERED",
+    ],
+    normalizedPolicyCategories: ["explicit", "suggestive", "safe", "uncertain"],
+    adapterUsedLabels: [
+      "FEMALE_GENITALIA_EXPOSED",
+      "MALE_GENITALIA_EXPOSED",
+      "ANUS_EXPOSED",
+      "FEMALE_BREAST_EXPOSED",
+      "BUTTOCKS_EXPOSED",
+      "FEMALE_GENITALIA_COVERED",
+      "FEMALE_BREAST_COVERED",
+      "BUTTOCKS_COVERED",
+      "BELLY_EXPOSED",
+    ],
     classificationType: "detection",
-    capabilities: { image: true, video: false },
+    capabilities: { image: true, video: false, detection: true, sceneContext: false, contextUnderstanding: false, temporal: false },
     scoreSemantics: { type: "detection-confidence", calibrated: false },
     calibrationStatus: "uncalibrated",
     runtime: { backend: "onnx-web", onnxOpset: null },
     modelSizeBytes: 12150158,
+    artifactSizeBytes: 12150158,
     artifactSha256: "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f",
     hardwareBackends: ["wasm"],
-    knownLimitations: ["agpl-licence", "blocked-public"],
+    knownLimitations: ["agpl-licence", "blocked-public", "no-scene-context", "image-only"],
     licence: { name: "AGPL-3.0", commercialUse: "restricted", redistribution: "conditional", distributionState: "blocked" },
   }),
 });
 
 export function makeModelCapability(partial = {}) {
   const src = isPlainRecord(partial) ? partial : {};
+  const rawLabels = Array.isArray(src.rawOutputLabels)
+    ? src.rawOutputLabels.slice()
+    : (Array.isArray(src.outputLabels) ? src.outputLabels.slice() : []);
   return {
     schema: MODEL_CAPABILITY_SCHEMA,
     modelId: src.modelId || "unknown",
     revision: src.revision || "unknown",
+    upstreamArtifactRevision: src.upstreamArtifactRevision || src.revision || "unknown",
+    extensionAdapterVersion: src.extensionAdapterVersion || "unknown",
     architecture: src.architecture || "unknown",
     input: src.input || { shape: [1, 3, 224, 224], preprocessing: "unknown" },
-    outputLabels: Array.isArray(src.outputLabels) ? src.outputLabels.slice() : [],
+    outputLabels: Array.isArray(src.outputLabels) ? src.outputLabels.slice() : rawLabels.slice(),
+    rawOutputLabels: rawLabels,
+    normalizedPolicyCategories: Array.isArray(src.normalizedPolicyCategories) ? src.normalizedPolicyCategories.slice() : ["explicit", "suggestive", "safe", "uncertain"],
+    adapterUsedLabels: Array.isArray(src.adapterUsedLabels) ? src.adapterUsedLabels.slice() : [],
     classificationType: src.classificationType || "multiclass",
-    capabilities: src.capabilities || { image: true, video: false },
+    capabilities: src.capabilities || { image: true, video: false, detection: false, sceneContext: false, contextUnderstanding: false, temporal: false },
     scoreSemantics: src.scoreSemantics || { type: "probability", calibrated: false },
     calibrationStatus: src.calibrationStatus || "uncalibrated",
     runtime: src.runtime || { backend: "wasm", onnxOpset: null },
     modelSizeBytes: src.modelSizeBytes || 1,
+    artifactSizeBytes: src.artifactSizeBytes || src.modelSizeBytes || 1,
+    artifactSha256: src.artifactSha256 || null,
     hardwareBackends: Array.isArray(src.hardwareBackends) ? src.hardwareBackends.slice() : ["wasm"],
     knownLimitations: Array.isArray(src.knownLimitations) ? src.knownLimitations.slice() : [],
     licence: src.licence || { name: "unknown", distributionState: "blocked" },

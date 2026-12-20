@@ -72,30 +72,9 @@ export function fusePredictions(predictions, options = {}) {
   const categories = normalized.map((p) => p.category);
   const uniqueCats = new Set(categories);
 
-  // If any uncertain and no clear agreement on a verdict, stay uncertain.
+  // Uncertainty and failed predictions never become agreement, even when
+  // another model returns a clear verdict.
   if (uniqueCats.has("uncertain")) {
-    // Allow agreement among non-uncertain only if all non-uncertain agree and
-    // there is at least one non-uncertain prediction.
-    const nonUncertain = normalized.filter((p) => p.category !== "uncertain");
-    if (nonUncertain.length > 0 && new Set(nonUncertain.map((p) => p.category)).size === 1) {
-      // Agreement among non-uncertain; use their scores.
-      const agreed = nonUncertain[0].category;
-      const chosen = nonUncertain.reduce((a, b) => {
-        const sa = a.confidence !== null ? a.confidence : 0;
-        const sb = b.confidence !== null ? b.confidence : 0;
-        return sb > sa ? b : a;
-      }, nonUncertain[0]);
-      return {
-        version: MODEL_CONSENSUS_VERSION,
-        category: agreed,
-        explicitScore: chosen.explicitScore,
-        suggestiveScore: chosen.suggestiveScore,
-        reasonCode: "model-agreement",
-        contributors,
-        disagreed: false,
-        supported: true,
-      };
-    }
     return {
       version: MODEL_CONSENSUS_VERSION,
       category: "uncertain",

@@ -30,6 +30,9 @@ check("present label returns score", scoreForLabel(cap, { explicit: 0.2 }, "expl
 check("invalid capability fails", !validateModelCapability({}).ok);
 check("candidates present", Object.keys(MODEL_CANDIDATES).length >= 3);
 check("notsosafety candidate valid", validateModelCapability(MODEL_CANDIDATES["notsosafety-nano"]).ok);
+check("nudenet has 18 raw labels", MODEL_CANDIDATES["nudenet-320n"].rawOutputLabels.length === 18);
+check("nudenet no scene context", MODEL_CANDIDATES["nudenet-320n"].capabilities.sceneContext === false);
+check("nudenet artifact sha preserved", MODEL_CANDIDATES["nudenet-320n"].artifactSha256 === "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f");
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

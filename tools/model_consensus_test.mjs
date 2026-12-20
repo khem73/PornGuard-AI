@@ -26,6 +26,12 @@ check("empty becomes uncertain", empty.category === "uncertain");
 const unsupported = fusePredictions([{ modelId: "a", category: "safe", supported: false }]);
 check("unsupported becomes uncertain", unsupported.category === "uncertain" && unsupported.supported === false);
 
+const mixed = fusePredictions([
+  { modelId: "a", category: "explicit", explicitScore: 0.9, suggestiveScore: 0.1 },
+  { modelId: "b", category: "uncertain", explicitScore: null, suggestiveScore: null },
+]);
+check("success plus uncertain stays uncertain", mixed.category === "uncertain");
+check("success plus uncertain is not agreement", mixed.reasonCode !== "model-agreement");
 check("ambiguous near threshold", isAmbiguousPrediction({ category: "explicit", explicitScore: 0.52, suggestiveScore: 0.1 }, { explicitThreshold: 0.5, ambiguityMargin: 0.1 }) === true);
 check("clear not ambiguous", isAmbiguousPrediction({ category: "explicit", explicitScore: 0.95, suggestiveScore: 0.1 }, { explicitThreshold: 0.5, ambiguityMargin: 0.1 }) === false);
 
