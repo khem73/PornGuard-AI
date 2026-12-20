@@ -1,7 +1,7 @@
 # Sprint 18 — Handover
 
 Starting SHA: c3f337b622309ff516c0bf6e67e90d2adcd398d7
-Final SHA: (to be set after commit)
+Final SHA: c13a3e740cf89a66f7d5743b3e524c29a3bf93d7
 
 ## Code changes
 - extension/moderation_policy.js: contradictory category/score -> uncertain.
