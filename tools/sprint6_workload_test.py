@@ -523,13 +523,8 @@ async def start_session(report, args, run_index, mode, webm_path, servers):
 
 async def stop_browser_cleanly(browser):
     """Stop the whole launched browser process tree and release its profile."""
-    try:
-        browser.process.terminate()
-        browser.process.wait(timeout=3)
-    except Exception:
-        pass
-    # The main process can exit before its renderer children. Kill the tree
-    # while the parent PID is still known so no child holds the profile lock.
+    # Kill the tree while the parent PID is still valid, so child processes
+    # cannot keep the profile lock. Fall back to terminating only if needed.
     try:
         subprocess.run(
             ["taskkill", "/F", "/T", "/PID", str(browser.process.pid)],
@@ -540,7 +535,11 @@ async def stop_browser_cleanly(browser):
     try:
         browser.process.wait(timeout=10)
     except Exception:
-        pass
+        try:
+            browser.process.terminate()
+            browser.process.wait(timeout=5)
+        except Exception:
+            pass
     await asyncio.sleep(1.0)
 
 

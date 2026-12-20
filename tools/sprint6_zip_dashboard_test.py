@@ -324,11 +324,6 @@ async def run(report, args, checks):
     finally:
         if browser is not None:
             try:
-                browser.process.terminate()
-                browser.process.wait(timeout=3)
-            except Exception:
-                pass
-            try:
                 subprocess.run(["taskkill", "/F", "/T", "/PID", str(browser.process.pid)], capture_output=True, check=False)
             except Exception:
                 pass
