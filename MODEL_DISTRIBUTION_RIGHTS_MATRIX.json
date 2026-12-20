@@ -1,0 +1,143 @@
+{
+  "auditDate": "2026-12-20",
+  "branch": "feature/licensing-clearance-strike",
+  "startingSha": "78021db9391a9b6186b968f19d2f49793ad784c6",
+  "status": "NO_PUBLIC_MODEL_CONTAINING_RELEASE_CLEARED",
+  "decisionLabels": [
+    "CLEAR",
+    "CONDITIONALLY CLEAR",
+    "BLOCKED",
+    "UNKNOWN"
+  ],
+  "routes": [
+    {
+      "id": "route-a",
+      "name": "NotSoSafety vision nano",
+      "source": "https://huggingface.co/NotSoCompany/notsosafety-vision-nano",
+      "pinnedRevision": "2b91a4a71e722fd2029d9a6d06f63022a8750fe5",
+      "modelCardVersion": "v0.10-preview",
+      "trainingRun": "s1-v5.1-nano",
+      "artifact": {
+        "path": "onnx/notsosafety-vision-nano.fp16.onnx",
+        "sizeBytes": 10200625,
+        "sha256": "f5e9e6a4cd312119396c9e0755edfcdef6d0a941b3506e8cbffc1981c4bcdeba",
+        "metadataPath": "onnx/notsosafety-vision-nano.json",
+        "metadataSha256": "737fba747f998547546dea94e04afecffd503bfafe9d2777a6447c181f5e2e0f"
+      },
+      "licence": "Apache-2.0",
+      "decisions": {
+        "privateDevelopment": "CLEAR",
+        "publicRedistribution": "CONDITIONALLY CLEAR",
+        "futureCommercialProduct": "CONDITIONALLY CLEAR"
+      },
+      "conditions": [
+        "Use only pinned revision 2b91a4a71e722fd2029d9a6d06f63022a8750fe5",
+        "Verify artifact SHA-256 and size before and after storage",
+        "Verify metadata SHA-256",
+        "Ship Apache-2.0 LICENSE",
+        "Ship publisher NOTICE",
+        "Ship or reference CREDITS.jsonl.gz with hash",
+        "Preserve copyright and base-model notices",
+        "Do not use publisher trademarks beyond origin description",
+        "Do not add restrictions conflicting with Apache-2.0",
+        "Do not claim training-data rights were independently verified"
+      ],
+      "blockers": [
+        "Training-data rights are published but not independently established",
+        "Commercial redistribution of the precise artifact is stated by publisher but not confirmed in writing",
+        "CREDITS.jsonl.gz content and licence terms were not audited",
+        "Artist opt-out handling is not documented"
+      ]
+    },
+    {
+      "id": "route-b",
+      "name": "NudeNet 320n",
+      "source": "https://github.com/notAI-tech/NudeNet",
+      "release": "v3.4-weights",
+      "artifact": {
+        "file": "320n.onnx",
+        "sizeBytes": 12150158,
+        "sha256": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f"
+      },
+      "licenceEvidence": "AGPL-3.0 repository and wheel licence files; ONNX metadata says AGPL-3.0; PyPI metadata says MIT",
+      "decisions": {
+        "privateDevelopment": "CONDITIONALLY CLEAR",
+        "publicRedistribution": "BLOCKED",
+        "futureCommercialProduct": "UNKNOWN"
+      },
+      "conditions": [
+        "Written NudeNet confirmation for the exact SHA-256",
+        "Written explanation of PyPI MIT metadata",
+        "Written Ultralytics position for the fine-tuned file",
+        "Training-data provenance statement",
+        "Qualified legal review"
+      ],
+      "blockers": [
+        "No formal weight-specific grant",
+        "PyPI MIT metadata conflicts with AGPL licence files",
+        "Ultralytics relationship not confirmed in writing",
+        "v3.4 training data not documented",
+        "C3P risk signal not linked or cleared",
+        "Advertising-supported use not clearly resolved"
+      ]
+    },
+    {
+      "id": "route-c",
+      "name": "Desert Ant Labs Moderator",
+      "source": "https://license.desertant.com/terms",
+      "termsDate": "2026-12-15",
+      "licence": "Desert Ant Labs Source-Available License v1.3 plus Terms of Service",
+      "decisions": {
+        "privateDevelopment": "CONDITIONALLY CLEAR",
+        "publicRedistribution": "CONDITIONALLY CLEAR",
+        "futureCommercialProduct": "CONDITIONALLY CLEAR"
+      },
+      "conditions": [
+        "Authorised adult reviews and accepts the terms",
+        "Create a free developer account and API key before production use",
+        "Ship attribution where users can find it",
+        "Keep SDK, model and NOTICE files as delivered",
+        "Handle License Checks and monthly renewal",
+        "Resolve Chrome and Edge Manifest V3 support",
+        "Resolve API-key protection in a public extension",
+        "Resolve offline behaviour",
+        "Do not integrate before owner review"
+      ],
+      "blockers": [
+        "License Check has no opt-out",
+        "API key must be present for production use",
+        "Monthly license expiry and renewal",
+        "Counting by application and browser or device",
+        "Paid usage above 100,000 monthly licenses",
+        "Offline or air-gapped use needs a custom agreement",
+        "Compiled kernels cannot run outside the SDK",
+        "Terms may change by publication"
+      ]
+    }
+  ],
+  "candidateDecisionTable": [
+    {
+      "candidate": "NotSoSafety vision nano",
+      "privateDevelopment": "CLEAR",
+      "publicRedistribution": "CONDITIONALLY CLEAR",
+      "futureCommercialProduct": "CONDITIONALLY CLEAR"
+    },
+    {
+      "candidate": "NudeNet 320n",
+      "privateDevelopment": "CONDITIONALLY CLEAR",
+      "publicRedistribution": "BLOCKED",
+      "futureCommercialProduct": "UNKNOWN"
+    },
+    {
+      "candidate": "Desert Ant Moderator",
+      "privateDevelopment": "CONDITIONALLY CLEAR",
+      "publicRedistribution": "CONDITIONALLY CLEAR",
+      "futureCommercialProduct": "CONDITIONALLY CLEAR"
+    }
+  ],
+  "recommendedRoute": "route-a",
+  "fallbackRoute": "route-c",
+  "lastResortRoute": "route-b",
+  "accuracyStatus": "BLOCKED_OR_NOT_RUN",
+  "noMessagesSent": true
+}
