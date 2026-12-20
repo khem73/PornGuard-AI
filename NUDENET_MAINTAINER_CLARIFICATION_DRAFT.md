@@ -1,12 +1,14 @@
 # NudeNet Maintainer Clarification Draft
 
-Status: Draft for owner approval. Not sent.
+Status: Submitted through Issue #198.
+Exact comment URL: https://github.com/notAI-tech/NudeNet/issues/198#issuecomment-7880311381
+Maintainer response: pending.
 
 ## Subject
 
 Clarification request: licence and redistribution rights for NudeNet v3.4 320n.onnx
 
-## Draft
+## Original draft (preserved as follow-up reference)
 
 Hello,
 
@@ -25,6 +27,8 @@ Thank you.
 
 ## Notes
 
-- Do not send without owner approval.
-- Do not claim permission was obtained.
+- The owner has already posted this clarification as a comment on Issue #198.
+- Do not post another duplicate comment.
+- Do not claim the maintainer granted permission.
 - Do not purchase a commercial licence.
+- Maintainer response is pending; silence is not permission.

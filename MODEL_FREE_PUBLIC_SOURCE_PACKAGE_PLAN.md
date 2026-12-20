@@ -1,5 +1,14 @@
 # Model-Free Public Source and Package Plan
 
+## Validated package (V040.1)
+
+- ZIP: dist/pornguard-ai-0.14.1-model-free-v040.1.zip
+- SHA-256: 4270d4f7cb24c3fa85bd745c98d4a89939e88faf654c5ccc7691c827b09fc78a
+- Files: 47
+- Inspection: 29/29 pass (tools/model_free_package_inspection.json)
+- Edge smoke test: 20/20 pass
+- Chrome smoke test: 20/20 pass
+
 ## Goal
 
 Publish the PornGuard AI source and a model-free package without bundling NudeNet weights. Preserve all existing development work.

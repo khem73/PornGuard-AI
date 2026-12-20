@@ -1,0 +1,204 @@
+{
+  "zip": "dist/pornguard-ai-0.14.1-model-free-v040.1.zip",
+  "zipSha256": "4270d4f7cb24c3fa85bd745c98d4a89939e88faf654c5ccc7691c827b09fc78a",
+  "fileCount": 47,
+  "files": [
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "activity.js",
+    "ai_config.js",
+    "ai_status.js",
+    "background.js",
+    "backup.js",
+    "blocked.html",
+    "blocked.js",
+    "blocklist-meta.json",
+    "blocklist.txt",
+    "bulk_import.js",
+    "categories.json",
+    "commitment.js",
+    "content.css",
+    "content.js",
+    "dashboard.html",
+    "dashboard.js",
+    "diagnostics.js",
+    "domains.js",
+    "evidence.js",
+    "icons/icon128.png",
+    "icons/icon16.png",
+    "icons/icon32.png",
+    "icons/icon48.png",
+    "keywords.js",
+    "manifest.json",
+    "onboarding.html",
+    "onboarding.js",
+    "options.html",
+    "options.js",
+    "policy.js",
+    "popup.html",
+    "popup.js",
+    "provider_factory.js",
+    "provider_factory_public.js",
+    "psl_data.js",
+    "queue.js",
+    "rules.js",
+    "rules/adult.json",
+    "settings.js",
+    "shorts_settings.js",
+    "signed_update.js",
+    "site_export.js",
+    "third_party_licenses/StevenBlack-hosts-license.txt",
+    "third_party_licenses/oisd-LICENSE.txt",
+    "third_party_licenses/public_suffix_list-LICENSE.txt"
+  ],
+  "passed": 29,
+  "failed": 0,
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "zip exists",
+      "passed": true,
+      "detail": "pornguard-ai-0.14.1-model-free-v040.1.zip"
+    },
+    {
+      "name": "zip sha256 recorded",
+      "passed": true,
+      "detail": "4270d4f7cb24c3fa85bd745c98d4a89939e88faf654c5ccc7691c827b09fc78a"
+    },
+    {
+      "name": "no model weight files",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no AI engine files",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no models or vendor directories",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest is valid JSON",
+      "passed": true,
+      "detail": "PornGuard AI - Model-Free Public Beta"
+    },
+    {
+      "name": "manifest name says model-free",
+      "passed": true,
+      "detail": "PornGuard AI - Model-Free Public Beta"
+    },
+    {
+      "name": "manifest has no offscreen permission",
+      "passed": true,
+      "detail": "['storage', 'declarativeNetRequest', 'alarms']"
+    },
+    {
+      "name": "manifest CSP has no wasm-unsafe-eval",
+      "passed": true,
+      "detail": "script-src 'self'; object-src 'self'"
+    },
+    {
+      "name": "ai_config provider none",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ai_config MODEL_FREE true",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ai_config modelFile empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ai_config runtimeDir empty",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no model download references",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "background guards model-free",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "background has no offscreen creation when model-free",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ai_status reports model-free",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dashboard explains model-free unavailability",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "non-AI file present: content.js",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "non-AI file present: rules.js",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "non-AI file present: keywords.js",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "non-AI file present: domains.js",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "non-AI file present: blocklist.txt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "non-AI file present: categories.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "non-AI file present: rules/adult.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "non-AI file present: popup.html",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "non-AI file present: options.html",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "non-AI file present: dashboard.html",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "notices mention NudeNet unresolved",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}
