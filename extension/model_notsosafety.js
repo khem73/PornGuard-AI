@@ -1,21 +1,22 @@
-// NotSoSafety vision Nano experimental provider.
-// Real ONNX inference using the verified v5.1 contract. Not production.
-// Labels and thresholds come from onnx/notsosafety-vision-nano.json.
+// NotSoSafety vision Nano provider (v0.10-preview).
+// Real ONNX inference. Labels and thresholds come from the official
+// onnx/notsosafety-vision-nano.json metadata.
 
 import * as ort from "./vendor/ort/ort.wasm.min.mjs";
 import { AI_CONFIG } from "./ai_config.js";
 import { EVIDENCE_SCHEMA, validateEvidence } from "./evidence.js";
 import { normalizeMultilabel } from "./classification_contract_v2.js";
-import { sha256Hex, loadModelBytes } from "./local_model_loader.js";
+import { sha256Hex } from "./local_model_loader.js";
 import {
   NOTSOSAFETY_EXPECTED_SHA256,
   NOTSOSAFETY_EXPECTED_SIZE,
   NOTSOSAFETY_REVISION,
   NOTSOSAFETY_VERSION,
   NOTSOSAFETY_LABELS,
+  NOTSOSAFETY_PROVIDER_ID,
 } from "./notsosafety_manifest.js";
 import {
-  NOTSOSAFETY_PROVIDER_ID,
+  NOTSOSAFETY_PROVIDER_ID as POLICY_PROVIDER_ID,
   NOTSOSAFETY_POLICY_MAPPING_VERSION,
   createApprovedMapping,
   notsosafetyPhotoScoreFromEvidence,
@@ -41,44 +42,18 @@ function readBytes(message) {
   throw new Error("no image bytes in the message");
 }
 
-function threadCount() {
-  try {
-    if (globalThis.crossOriginIsolated && typeof navigator !== "undefined" && navigator.hardwareConcurrency) {
-      return Math.min(4, Math.max(1, navigator.hardwareConcurrency));
-    }
-  } catch (e) {
-    // ignore
-  }
-  return 1;
-}
-
-function webgpuAvailable() {
-  try {
-    return typeof navigator !== "undefined" && !!navigator.gpu;
-  } catch (e) {
-    return false;
-  }
-}
-
 export function createProvider() {
   let session = null;
   let loading = null;
   let canvas = null;
   let ctx = null;
-  // Capability detection is not proof of execution. Keep the requested backend
-  // marked unverified until independent evidence exists.
-  let executionProvider = webgpuAvailable() ? "webgpu (unverified)" : "wasm";
-  const threads = threadCount();
+  const executionProvider = "wasm";
 
   async function configureOrt() {
-    try {
-      ort.env.wasm.numThreads = threads;
-      ort.env.wasm.proxy = false;
-      if (typeof chrome !== "undefined" && chrome.runtime && typeof chrome.runtime.getURL === "function") {
-        ort.env.wasm.wasmPaths = chrome.runtime.getURL(AI_CONFIG.runtimeDir || "vendor/ort/");
-      }
-    } catch (e) {
-      // ignore
+    ort.env.wasm.numThreads = 1;
+    ort.env.wasm.proxy = false;
+    if (typeof chrome !== "undefined" && chrome.runtime && typeof chrome.runtime.getURL === "function") {
+      ort.env.wasm.wasmPaths = chrome.runtime.getURL(AI_CONFIG.runtimeDir || "vendor/ort/");
     }
   }
 
@@ -86,44 +61,43 @@ export function createProvider() {
     if (session) return session;
     if (loading) return loading;
     loading = (async () => {
-      await configureOrt();
-      const rec = await loadModelBytes();
-      if (!rec || !rec.bytes) throw new Error("model-not-installed");
-      if (!rec.sha256 || String(rec.sha256).toLowerCase() !== NOTSOSAFETY_EXPECTED_SHA256) {
-        throw new Error("model-sha-mismatch");
-      }
-      const bytes = new Uint8Array(rec.bytes);
-      const actual = await sha256Hex(bytes);
-      if (actual.toLowerCase() !== NOTSOSAFETY_EXPECTED_SHA256) {
-        throw new Error("model-sha-mismatch");
-      }
-      if (bytes.length !== NOTSOSAFETY_EXPECTED_SIZE) {
-        throw new Error("model-size-mismatch");
-      }
-
-      const eps = webgpuAvailable() ? ["webgpu", "wasm"] : ["wasm"];
+      let created = null;
       try {
-        session = await ort.InferenceSession.create(bytes, {
-          executionProviders: eps,
-          graphOptimizationLevel: "all",
-        });
-        // ORT does not expose the selected backend in this version. Report the
-        // requested backend as unverified rather than claiming WebGPU ran.
-        executionProvider = webgpuAvailable() ? "webgpu (unverified)" : "wasm";
-      } catch (err) {
-        session = await ort.InferenceSession.create(bytes, {
+        await configureOrt();
+        const url = chrome.runtime.getURL(AI_CONFIG.modelFile);
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`model HTTP ${res.status}`);
+        const bytes = new Uint8Array(await res.arrayBuffer());
+        const actual = await sha256Hex(bytes);
+        if (actual.toLowerCase() !== String(NOTSOSAFETY_EXPECTED_SHA256).toLowerCase()) {
+          throw new Error("model-sha-mismatch");
+        }
+        if (bytes.length !== NOTSOSAFETY_EXPECTED_SIZE) {
+          throw new Error("model-size-mismatch");
+        }
+
+        created = await ort.InferenceSession.create(bytes, {
           executionProviders: ["wasm"],
           graphOptimizationLevel: "all",
         });
-        executionProvider = "wasm";
-      }
 
-      // Contract validation.
-      const inputName = session.inputNames && session.inputNames[0];
-      const outputName = session.outputNames && session.outputNames[0];
-      if (inputName !== "pixels") throw new Error("invalid-model-contract:input");
-      if (outputName !== "probs") throw new Error("invalid-model-contract:output");
-      return session;
+        const inputName = created.inputNames && created.inputNames[0];
+        const outputName = created.outputNames && created.outputNames[0];
+        if (inputName !== "pixels") throw new Error("invalid-model-contract:input");
+        if (outputName !== "probs") throw new Error("invalid-model-contract:output");
+        if (!Array.isArray(created.inputNames) || created.inputNames.length !== 1) throw new Error("invalid-model-contract:input-count");
+        if (!Array.isArray(created.outputNames) || created.outputNames.length !== 1) throw new Error("invalid-model-contract:output-count");
+
+        session = created;
+        created = null;
+        return session;
+      } catch (err) {
+        if (created && typeof created.release === "function") {
+          try { await created.release(); } catch (e) { /* ignore */ }
+        }
+        session = null;
+        throw err;
+      }
     })();
     try {
       return await loading;
@@ -186,7 +160,18 @@ export function createProvider() {
     const tensor = new ort.Tensor("float32", prepared.data, [1, 3, INPUT_SIZE, INPUT_SIZE]);
     const outputs = await model.run({ [inputName]: tensor });
     const result = outputs[model.outputNames[0]];
-    const scores = Array.from(result.data).slice(0, LABELS.length);
+    if (!result || !Array.isArray(result.dims) || result.dims.length !== 2 || result.dims[0] !== 1 || result.dims[1] !== LABELS.length) {
+      throw new Error("invalid-model-output-shape");
+    }
+    const scores = Array.from(result.data);
+    if (scores.length !== LABELS.length) throw new Error("invalid-model-output-count");
+
+    // Validate finiteness and range before creating evidence.
+    for (const s of scores) {
+      if (typeof s !== "number" || !Number.isFinite(s) || s < 0 || s > 1) {
+        throw new Error("invalid-model-output");
+      }
+    }
 
     const approvedMapping = createApprovedMapping(sensitivity);
     const evidence = normalizeMultilabel(
@@ -205,7 +190,6 @@ export function createProvider() {
       }
     );
 
-    // Add verified provenance details.
     const photoScore = scores[LABELS.indexOf("vision/medium/photo")];
     const explicitScore = scores[LABELS.indexOf("vision/sexual/explicit")];
     const suggestiveScore = scores[LABELS.indexOf("vision/sexual/suggestive")];
@@ -240,7 +224,7 @@ export function createProvider() {
       evidence,
       ms: Math.round((performance.now() - started) * 10) / 10,
       executionProvider,
-      threads,
+      threads: 1,
     };
   }
 
@@ -255,7 +239,7 @@ export function createProvider() {
 
   return {
     id: PROVIDER_ID,
-    displayName: "NotSoSafety Nano (experimental)",
+    displayName: "NotSoSafety Nano v0.10-preview",
     model: MODEL,
     modelVersion: MODEL_VERSION,
     evidenceSchema: EVIDENCE_SCHEMA,
@@ -267,6 +251,6 @@ export function createProvider() {
     isReady: () => Boolean(session),
     isLoading: () => Boolean(loading),
     executionProvider: () => executionProvider,
-    threads: () => threads,
+    threads: () => 1,
   };
 }

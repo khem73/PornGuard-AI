@@ -15,7 +15,7 @@
 
 import { AI_CONFIG, MODEL_FREE_REASON } from "./ai_config.js";
 import { EVIDENCE_SCHEMA } from "./evidence.js";
-import { validateModelCapability, MODEL_CANDIDATES } from "./model_capabilities.js";
+import { MODEL_CANDIDATES, validateModelCapability } from "./model_capabilities.js";
 
 export const PROVIDER_CONTRACT = "pornguard-provider-contract/1";
 
@@ -36,6 +36,20 @@ const RUNTIME_PROVIDER_ALLOWLIST = Object.freeze({
       wholeImage: false,
     }),
     load: () => import("./model_nudenet.js"),
+  }),
+  "notsosafety-nano-experimental": Object.freeze({
+    id: "notsosafety-nano-experimental",
+    capabilityId: "notsosafety-nano",
+    model: "notsosafety-nano",
+    modelVersion: "v0.10-preview",
+    evidenceSchema: EVIDENCE_SCHEMA,
+    capabilities: Object.freeze({
+      input: "image-bytes",
+      output: "multilabel",
+      regions: false,
+      wholeImage: true,
+    }),
+    load: () => import("./model_notsosafety.js"),
   }),
 });
 
@@ -121,6 +135,11 @@ export async function createProvider(options = {}) {
   if (entry.id !== config.provider) throw new Error("invalid-config");
   if (entry.evidenceSchema !== EVIDENCE_SCHEMA) throw new Error("invalid-evidence-schema");
   if (config.model && config.model !== entry.model) throw new Error("invalid-config");
+  if (entry.capabilityId) {
+    const capability = MODEL_CANDIDATES[entry.capabilityId];
+    const capabilityCheck = validateModelCapability(capability);
+    if (!capabilityCheck.ok) throw new Error("invalid-capability-declaration");
+  }
 
   const metadata = {
     id: entry.id,
