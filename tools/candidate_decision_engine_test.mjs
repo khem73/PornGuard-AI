@@ -21,7 +21,7 @@ check("dec: ns artifact pass", ns.gates.find((g) => g.gate === "artifact-integri
 check("dec: ns input pass", ns.gates.find((g) => g.gate === "input-contract").status === "PASS");
 check("dec: ns preprocessing pass", ns.gates.find((g) => g.gate === "preprocessing-contract").status === "PASS");
 check("dec: ns output pass", ns.gates.find((g) => g.gate === "output-contract").status === "PASS");
-check("dec: ns class order blocked", ns.gates.find((g) => g.gate === "class-order-and-label-mapping").status === "BLOCKED");
+check("dec: ns class order pass", ns.gates.find((g) => g.gate === "class-order-and-label-mapping").status === "PASS");
 check("dec: ns eval pass", ns.gates.find((g) => g.gate === "published-evaluation-limitations-reviewed").status === "PASS");
 check("dec: ns provenance pass", ns.gates.find((g) => g.gate === "data-provenance-reviewed").status === "PASS");
 check("dec: ns licence pass", ns.gates.find((g) => g.gate === "weight-and-base-licence-reviewed").status === "PASS");

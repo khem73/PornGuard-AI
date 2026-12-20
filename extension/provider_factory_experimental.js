@@ -12,6 +12,20 @@ import {
 import { EVIDENCE_SCHEMA } from "./evidence.js";
 import { MODEL_FREE_REASON } from "./ai_config.js";
 
+const NOTSOSAFETY_ENTRY = Object.freeze({
+  id: "notsosafety-nano-experimental",
+  model: "notsosafety-nano",
+  modelVersion: "v5.1",
+  evidenceSchema: EVIDENCE_SCHEMA,
+  capabilities: Object.freeze({
+    input: "image-bytes",
+    output: "multilabel",
+    regions: false,
+    wholeImage: true,
+  }),
+  load: () => import("./model_notsosafety.js"),
+});
+
 const OWEN_ENTRY = Object.freeze({
   id: "owen-image-safety-xs",
   model: "owen-image-safety-xs",
@@ -27,6 +41,7 @@ const OWEN_ENTRY = Object.freeze({
 });
 
 const EXPERIMENTAL_ALLOWLIST = Object.freeze({
+  "notsosafety-nano-experimental": NOTSOSAFETY_ENTRY,
   "owen-image-safety-xs": OWEN_ENTRY,
 });
 
@@ -79,11 +94,12 @@ export async function createProvider(options = {}) {
     (loaders && Object.hasOwn(loaders, effectiveConfig.provider) && EXPERIMENTAL_ALLOWLIST[effectiveConfig.provider] === undefined && effectiveConfig.provider === "owen-image-safety-xs");
 
   // Determine if the requested provider is the Owen experimental one.
-  const experimentalRequested = effectiveConfig.provider === "owen-image-safety-xs";
+  const experimentalRequested = effectiveConfig.provider === "owen-image-safety-xs" || effectiveConfig.provider === "notsosafety-nano-experimental";
 
   if (experimentalRequested) {
-    if (!isAllowlistedProvider("owen-image-safety-xs")) throw new Error("unsupported-provider");
-    const entry = (loaders && loaders["owen-image-safety-xs"]) || EXPERIMENTAL_ALLOWLIST["owen-image-safety-xs"];
+    const pid = effectiveConfig.provider;
+    if (!isAllowlistedProvider(pid)) throw new Error("unsupported-provider");
+    const entry = (loaders && loaders[pid]) || EXPERIMENTAL_ALLOWLIST[pid];
     const entryInvalid = validateEntry(entry);
     if (entryInvalid) throw new Error(entryInvalid === "provider-loader-missing" ? "provider-loader-missing" : entryInvalid);
     if (entry.id !== effectiveConfig.provider) throw new Error("invalid-config");
