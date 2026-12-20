@@ -26,7 +26,13 @@ async function withTimeout(promise, ms, label) {
   }
 }
 
+function unwrapEvidence(value) {
+  if (isPlainRecord(value) && isPlainRecord(value.evidence)) return value.evidence;
+  return value;
+}
+
 function evidenceToPrediction(evidence, modelId) {
+  evidence = unwrapEvidence(evidence);
   if (!isPlainRecord(evidence)) {
     return { modelId, category: "uncertain", explicitScore: null, suggestiveScore: null, confidence: null, supported: true };
   }

@@ -86,6 +86,7 @@ export function verdictFromEvidence(evidence, sensitivity = "medium", moderation
   if (!Object.hasOwn(opts, "profile")) opts.profile = moderationOptions.moderationProfile || "balanced";
   if (!Object.hasOwn(opts, "suggestiveAction")) opts.suggestiveAction = moderationOptions.moderationSuggestiveAction || moderationOptions.suggestiveAction || undefined;
   if (!Object.hasOwn(opts, "uncertainAction")) opts.uncertainAction = moderationOptions.moderationUncertainAction || moderationOptions.uncertainAction || undefined;
+  if (!Object.hasOwn(opts, "forceUncertain")) opts.forceUncertain = moderationOptions.forceUncertain === true || moderationOptions.moderationForceUncertain === true;
 
   const mod = moderate(evidence, opts);
 

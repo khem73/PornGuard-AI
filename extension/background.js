@@ -104,6 +104,7 @@ function validateProviderResult(result, sensitivity, settings = {}) {
     moderationExplicitThreshold: settings.moderationExplicitThreshold,
     moderationSuggestiveThreshold: settings.moderationSuggestiveThreshold,
     moderationLowConfidenceThreshold: settings.moderationLowConfidenceThreshold,
+    forceUncertain: result.forceUncertain === true,
   };
   const checked = verdictFromEvidence(result.evidence, sensitivity, moderationOptions);
   if (checked.error) return checked;

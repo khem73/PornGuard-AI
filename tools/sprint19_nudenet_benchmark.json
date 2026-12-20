@@ -1,0 +1,49 @@
+{
+  "candidateId": "nudenet-320n",
+  "modelId": "nudenet-320n",
+  "revision": "v0.14.1",
+  "runtime": {
+    "backend": "onnxruntime",
+    "device": "CPUExecutionProvider"
+  },
+  "artifactSha256": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f",
+  "artifactSizeBytes": 12150158,
+  "metrics": {
+    "coldInitMs": 98.481,
+    "firstInferenceMs": 14.524,
+    "singleImageLatencyMs": {
+      "mean": 15.966,
+      "median": 16.082,
+      "min": 11.683,
+      "max": 20.289,
+      "stdev": 2.581,
+      "p95": 19.506,
+      "p99": 20.133
+    },
+    "batchLatencyMs": 49.81,
+    "memoryMb": 109.23,
+    "peakMemoryMb": 92.39,
+    "errorRate": 0.0,
+    "invalidOutputFrequency": 0.0,
+    "repeatability": 0.8384
+  },
+  "status": "ok",
+  "blocker": null,
+  "mock": false,
+  "artifactAvailable": true,
+  "preprocessing": "random-normal-tensor",
+  "syntheticTensorBenchmark": true,
+  "imagePreprocessingBenchmark": "not-run",
+  "warmupRuns": 5,
+  "outputSpecs": [
+    {
+      "name": "output0",
+      "shape": [
+        "batch",
+        22,
+        "(floor(floor(floor(height/2 - 1/2)/2)/2) + 1)*(floor(floor(floor(width/2 - 1/2)/2)/2) + 1) + (floor(floor(floor(floor(height/2 - 1/2)/2)/2)/2) + 1)*(floor(floor(floor(floor(width/2 - 1/2)/2)/2)/2) + 1) + (floor(floor(floor(floor(floor(height/2 - 1/2)/2)/2)/2)/2) + 1)*(floor(floor(floor(floor(floor(width/2 - 1/2)/2)/2)/2)/2) + 1)"
+      ],
+      "type": "tensor(float)"
+    }
+  ]
+}

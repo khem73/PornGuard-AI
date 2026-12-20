@@ -105,6 +105,7 @@ export function normalizeModerationSettings(input) {
     explicitThreshold,
     suggestiveThreshold,
     lowConfidenceThreshold,
+    forceUncertain: source.forceUncertain === true,
   };
 }
 
@@ -242,6 +243,19 @@ export function moderate(evidence, options = {}) {
       decision: "uncertain",
       category: "uncertain",
       reasonCode: "invalid-score",
+      moderationPolicyVersion: MODERATION_POLICY_VERSION,
+      provider: evidence.provider,
+      model: evidence.model,
+      modelVersion: evidence.modelVersion,
+      provenance,
+    };
+  }
+
+  if (settings.forceUncertain === true) {
+    return {
+      decision: settings.uncertainAction === "blur" ? "blur" : "uncertain",
+      category: "uncertain",
+      reasonCode: "model-disagreement",
       moderationPolicyVersion: MODERATION_POLICY_VERSION,
       provider: evidence.provider,
       model: evidence.model,

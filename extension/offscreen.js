@@ -9,6 +9,7 @@
 import { AI_CONFIG, MODEL_FREE, MODEL_FREE_REASON } from "./ai_config.js";
 import { createQueue } from "./queue.js";
 import { validateEvidence } from "./evidence.js";
+import { runCascade } from "./ai_orchestrator.js";
 import {
   allowlistedProviderMetadata,
   createProvider as createRuntimeProvider,
@@ -300,9 +301,38 @@ function checkProviderResult(result) {
 export async function classifyImage(bytes, sensitivity = "medium", mime = "image/jpeg") {
   const startedGeneration = providerGeneration;
   const active = await getProvider();
-  const result = await classifyWithDeadline(active, { bytes, sensitivity, mime }, startedGeneration);
-  if (result && result.error) throw new Error(result.reason || result.error);
+  const payload = { bytes, sensitivity, mime };
+  const cascade = await runCascade({
+    image: payload,
+    primary: async (img) => active.classify(img),
+    secondary: null,
+    thresholds: { explicitThreshold: 0.5, suggestiveThreshold: 0.5, ambiguityMargin: 0.1 },
+    primaryTimeoutMs: INFERENCE_TIMEOUT_MS,
+    secondaryTimeoutMs: INFERENCE_TIMEOUT_MS,
+  });
   if (startedGeneration !== providerGeneration) throw new Error("provider-stale");
+  const primaryResult = cascade && cascade.primary;
+  const primaryEvidence = (primaryResult && primaryResult.evidence) ? primaryResult.evidence : primaryResult;
+  if (!primaryEvidence || (primaryEvidence.status && primaryEvidence.status !== "ok")) {
+    throw new Error((primaryEvidence && primaryEvidence.error) || "invalid-evidence");
+  }
+  const fused = cascade.fused;
+  const result = {
+    verdict: (primaryResult && primaryResult.verdict) ? primaryResult.verdict : (primaryEvidence.category === "ordinary" ? "safe" : primaryEvidence.category),
+    explicit_score: (primaryResult && typeof primaryResult.explicit_score === "number") ? primaryResult.explicit_score : (typeof primaryEvidence.explicitScore === "number" ? primaryEvidence.explicitScore : 0),
+    suggestive_score: (primaryResult && typeof primaryResult.suggestive_score === "number") ? primaryResult.suggestive_score : (typeof primaryEvidence.suggestiveScore === "number" ? primaryEvidence.suggestiveScore : 0),
+    sensitivity,
+    evidence: primaryEvidence,
+    forceUncertain: Boolean(fused && fused.reasonCode === "model-disagreement"),
+    orchestration: {
+      version: cascade.version,
+      stages: cascade.stages,
+      secondaryInvoked: cascade.secondaryInvoked,
+      fusedCategory: fused ? fused.category : null,
+      fusedReasonCode: fused ? fused.reasonCode : null,
+      contributors: fused ? fused.contributors : [],
+    },
+  };
   const invalid = checkProviderResult(result);
   if (invalid) throw new Error(invalid.reason || invalid.error);
   return result;
@@ -356,18 +386,44 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       if (stalledProvider) return { error: "inference-timeout", reason: "provider-stalled" };
       const active = await getProvider();
       if (startedGeneration !== providerGeneration) return { error: "stale-provider" };
-      const result = await classifyWithDeadline(
-        active,
-        {
-          bytes64: msg.bytes64,
-          bytes: msg.bytes,
-          mime: typeof msg.mime === "string" ? msg.mime : "image/jpeg",
-          sensitivity: typeof msg.sensitivity === "string" ? msg.sensitivity : "medium",
-        },
-        startedGeneration
-      );
-      if (result && result.error) return result;
+      const payload = {
+        bytes64: msg.bytes64,
+        bytes: msg.bytes,
+        mime: typeof msg.mime === "string" ? msg.mime : "image/jpeg",
+        sensitivity: typeof msg.sensitivity === "string" ? msg.sensitivity : "medium",
+      };
+      const cascade = await runCascade({
+        image: payload,
+        primary: async (img) => active.classify(img),
+        secondary: null,
+        thresholds: { explicitThreshold: 0.5, suggestiveThreshold: 0.5, ambiguityMargin: 0.1 },
+        primaryTimeoutMs: INFERENCE_TIMEOUT_MS,
+        secondaryTimeoutMs: INFERENCE_TIMEOUT_MS,
+      });
       if (startedGeneration !== providerGeneration) return { error: "stale-provider" };
+      const primaryResult = cascade && cascade.primary;
+      const primaryEvidence = (primaryResult && primaryResult.evidence) ? primaryResult.evidence : primaryResult;
+      if (!primaryEvidence || (primaryEvidence.status && primaryEvidence.status !== "ok")) {
+        return { error: "ai-failed", reason: (primaryEvidence && primaryEvidence.error) || "invalid-evidence" };
+      }
+      const fused = cascade.fused;
+      const forcedUncertain = Boolean(fused && fused.reasonCode === "model-disagreement");
+      const result = {
+        verdict: (primaryResult && primaryResult.verdict) ? primaryResult.verdict : (primaryEvidence.category === "ordinary" ? "safe" : primaryEvidence.category),
+        explicit_score: (primaryResult && typeof primaryResult.explicit_score === "number") ? primaryResult.explicit_score : (typeof primaryEvidence.explicitScore === "number" ? primaryEvidence.explicitScore : 0),
+        suggestive_score: (primaryResult && typeof primaryResult.suggestive_score === "number") ? primaryResult.suggestive_score : (typeof primaryEvidence.suggestiveScore === "number" ? primaryEvidence.suggestiveScore : 0),
+        sensitivity: payload.sensitivity,
+        evidence: primaryEvidence,
+        forceUncertain: forcedUncertain,
+        orchestration: {
+          version: cascade.version,
+          stages: cascade.stages,
+          secondaryInvoked: cascade.secondaryInvoked,
+          fusedCategory: fused ? fused.category : null,
+          fusedReasonCode: fused ? fused.reasonCode : null,
+          contributors: fused ? fused.contributors : [],
+        },
+      };
       const invalid = checkProviderResult(result);
       return invalid || result;
     })
