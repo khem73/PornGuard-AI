@@ -564,7 +564,7 @@ async def stop_browser_cleanly(browser, profile_root=""):
             pass
     if profile_root:
         kill_profile_processes(profile_root)
-    await asyncio.sleep(1.2)
+    await asyncio.sleep(2.0)
 
 
 async def shutdown_session(ctx, servers=None):
@@ -893,11 +893,25 @@ async def run_restart_phase(ctx, report):
     browser = ctx["browser"]
     base_url = report.get("base_url", "")
     await stop_browser_cleanly(browser, ctx["profile_root"])
-    browser2 = bs.new_browser(ctx["profile_root"], ctx["extract"], False, True)
-    log("restart browser launched")
-    await browser2.connect()
-    diag = await browser2.send("Browser.getVersion")
-    ext_id, _worker_target, worker = await browser2.find_extension(EXT_NAME, timeout=60.0)
+    browser2 = None
+    for attempt in (1, 2, 3):
+        browser2 = bs.new_browser(ctx["profile_root"], ctx["extract"], False, True)
+        log(f"restart browser launched attempt={attempt}")
+        try:
+            await browser2.connect()
+            diag = await browser2.send("Browser.getVersion")
+            ext_id, _worker_target, worker = await browser2.find_extension(EXT_NAME, timeout=45.0)
+            if attempt > 1:
+                report["restart_attempts_used"] = attempt
+            break
+        except Exception as exc:
+            log(f"restart attempt {attempt} failed: {exc!r}")
+            await stop_browser_cleanly(browser2, ctx["profile_root"])
+            await asyncio.sleep(2.0)
+            if attempt == 3:
+                raise
+    if browser2 is None:
+        raise RuntimeError("restart browser failed to start")
     dash_tid, dash = await open_target(browser2, f"chrome-extension://{ext_id}/dashboard.html")
     await wait_until(lambda: js(browser2, dash, "document.readyState==='complete' && document.querySelectorAll('nav button[data-section]').length>0"), timeout=20.0)
     ctx["browser"] = browser2
