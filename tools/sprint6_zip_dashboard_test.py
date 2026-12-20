@@ -324,22 +324,18 @@ async def run(report, args, checks):
     finally:
         if browser is not None:
             try:
-                await browser.send("Browser.close")
+                browser.process.terminate()
+                browser.process.wait(timeout=3)
             except Exception:
                 pass
             try:
-                browser.process.wait(timeout=15)
+                subprocess.run(["taskkill", "/F", "/T", "/PID", str(browser.process.pid)], capture_output=True, check=False)
             except Exception:
-                try:
-                    bs.stop(browser)
-                except Exception:
-                    pass
-            await asyncio.sleep(0.4)
-            if browser.process.poll() is None:
-                try:
-                    subprocess.run(["taskkill", "/F", "/T", "/PID", str(browser.process.pid)], capture_output=True, check=False)
-                except Exception:
-                    pass
+                pass
+            try:
+                browser.process.wait(timeout=10)
+            except Exception:
+                pass
         try:
             server.shutdown()
             server.server_close()
