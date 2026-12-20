@@ -295,6 +295,8 @@ class FixtureHandler(BaseHTTPRequestHandler):
 
 class QuietServer(ThreadingHTTPServer):
     daemon_threads = True
+    request_queue_size = 256
+    allow_reuse_address = True
 
     def handle_error(self, request, client_address):
         return
@@ -519,11 +521,33 @@ async def start_session(report, args, run_index, mode, webm_path, servers):
     }
 
 
+async def stop_browser_cleanly(browser):
+    """Close the browser and wait for child processes to release the profile."""
+    try:
+        await browser.send("Browser.close")
+    except Exception:
+        pass
+    try:
+        browser.process.wait(timeout=15)
+    except Exception:
+        try:
+            bs.stop(browser)
+        except Exception:
+            pass
+    await asyncio.sleep(0.6)
+    if browser.process.poll() is None:
+        try:
+            subprocess.run(["taskkill", "/F", "/T", "/PID", str(browser.process.pid)], capture_output=True, check=False)
+        except Exception:
+            pass
+        await asyncio.sleep(0.5)
+
+
 async def shutdown_session(ctx, servers=None):
     browser = ctx.get("browser")
     if browser is not None:
         try:
-            bs.stop(browser)
+            await stop_browser_cleanly(browser)
         except Exception:
             pass
     for srv in servers or []:
@@ -844,11 +868,7 @@ async def _recovery_done(browser, dash, expected):
 async def run_restart_phase(ctx, report):
     browser = ctx["browser"]
     base_url = report.get("base_url", "")
-    try:
-        bs.stop(browser)
-    except Exception:
-        pass
-    await asyncio.sleep(1.0)
+    await stop_browser_cleanly(browser)
     browser2 = bs.new_browser(ctx["profile_root"], ctx["extract"], False, True)
     await browser2.connect()
     diag = await browser2.send("Browser.getVersion")
