@@ -13,34 +13,17 @@ available under AGPL-3.0 to recipients.
 
 ## 2. Shipped components
 
-### 2.1 NudeNet 320n model — `models/nudenet-320n.onnx`
+### 2.1 NotSoSafety vision nano — `models/notsosafety-nano.onnx`
 
-- Component: NudeNet 320n object detector (sexual-content detector).
-- Exact file: `models/nudenet-320n.onnx`
-- Size: 12,150,158 bytes
-- SHA-256: `c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f`
-- Upstream repository: https://github.com/notAI-tech/NudeNet
-- Upstream release: `v3.4-weights`, file `320n.onnx`
-- Upstream PyPI: `nudenet` 3.4.2
-- Model metadata: `author: Ultralytics`, `license: AGPL-3.0 License`; README
-  states 320n is based on Ultralytics YOLOv8n.
-- Licence status: **UNRESOLVED / BLOCKED / NOT CLEARED FOR PUBLIC REDISTRIBUTION.**
-  - Repository licence file: AGPL-3.0.
-  - PyPI wheel `dist-info/LICENSE`: AGPL-3.0.
-  - ONNX model metadata: AGPL-3.0.
-  - Only PyPI project metadata and `setup.py` say MIT; a maintainer comment in
-    upstream issue #177 (2026-01-07) states YOLOv8 requires AGPL and that the
-    MIT label came from the older RetinaNet model.
-  - Clarification issues #198, #200 and #204 have no replies as of 2026-12-16.
-- Conclusion: the PyPI MIT metadata does not reliably cover this model file.
-  The repository and model metadata point to AGPL-3.0. The model may also be
-  subject to Ultralytics YOLOv8 terms.
-- Handling: extension source is published under AGPL-3.0, consistent with the
-  repository and model metadata. Written rights-holder clarification and
-  qualified legal review are required before any public distribution of a
-  package containing this model. This build is for the owner's personal testing
-  only; do not publicly redistribute it.
-- Modified: No (byte-identical to the upstream release file).
+- Component: NotSoSafety vision nano image classifier.
+- Exact file: `models/notsosafety-nano.onnx`
+- Size: 19870256 bytes
+- SHA-256: `286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675`
+- Upstream repository: https://huggingface.co/NotSoCompany/notsosafety-vision-nano
+- Immutable revision: `2b91a4a71e722fd2029d9a6d06f63022a8750fe5`
+- Licence: Apache-2.0
+- Notices: `third_party_licenses/notsosafety/LICENSE`, `NOTICE`, `CREDITS.jsonl.gz`
+- NudeNet is excluded from all distributable builds.
 
 ### 2.2 ONNX Runtime Web — `vendor/ort/*`
 

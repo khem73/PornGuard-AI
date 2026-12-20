@@ -29,9 +29,11 @@ MODELS = os.path.join(EXT, "models")
 DIST = os.path.join(BASE, "dist")
 STAGING_ROOT = os.path.join(DIST, "staging")
 
-MODEL_SHA256 = "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f"
-MODEL_NAME = "nudenet-320n.onnx"
-MODEL_URL = "https://github.com/notAI-tech/NudeNet/releases/download/v3.4-weights/320n.onnx"
+MODEL_NAME = "notsosafety-nano.onnx"
+MODEL_SHA256 = "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675"
+MODEL_SIZE = 19870256
+MODEL_REVISION = "2b91a4a71e722fd2029d9a6d06f63022a8750fe5"
+MODEL_URL = "https://huggingface.co/NotSoCompany/notsosafety-vision-nano/resolve/" + MODEL_REVISION + "/onnx/notsosafety-vision-nano.fp32.onnx"
 BLOCKLIST_SRC = os.path.join(BASE, "blocklist.txt")
 ORT_VERSION = "1.31.1"
 ORT_BASE = f"https://cdn.jsdelivr.net/npm/onnxruntime-web@{ORT_VERSION}/dist/"
@@ -42,7 +44,7 @@ ORT_FILES = [
 ]
 
 AI_ENGINE_FILES = {
-    "offscreen.html", "offscreen.js", "engine.js", "model_nudenet.js",
+    "offscreen.html", "offscreen.js", "engine.js", "model_notsosafety.js",
 }
 # provider_factory.js is retained in public builds as a model-free-safe variant.
 MODEL_RUNTIME_FILES = [f"models/{MODEL_NAME}"] + [f"vendor/ort/{name}" for name in ORT_FILES]
@@ -54,12 +56,16 @@ REQUIRED_MODEL_BACKED = [
     "blocked.html", "blocked.js", "onboarding.html", "onboarding.js", "settings.js",
     "commitment.js", "site_export.js", "shorts_settings.js", "activity.js",
     "ai_status.js", "rules.js", "policy.js", "evidence.js", "queue.js", "domains.js",
-    "psl_data.js", "keywords.js", "ai_config.js", "model_nudenet.js", "categories.json",
+    "psl_data.js", "keywords.js", "ai_config.js", "model_notsosafety.js", "categories.json",
     "blocklist.txt", "blocklist-meta.json", "rules/adult.json", "offscreen.html",
     "offscreen.js", "engine.js", "policy.js", "evidence.js", "queue.js",
     "provider_factory.js", "icons/icon16.png", "icons/icon32.png", "icons/icon48.png",
     "icons/icon128.png", "LICENSE", "THIRD_PARTY_NOTICES.md",
+    "model_provenance.json",
     "vendor/public_suffix_list/LICENSE", f"models/{MODEL_NAME}",
+    "third_party_licenses/notsosafety/LICENSE",
+    "third_party_licenses/notsosafety/NOTICE",
+    "third_party_licenses/notsosafety/CREDITS.jsonl.gz",
 ] + [f"vendor/ort/{name}" for name in ORT_FILES]
 
 PUBLIC_REQUIRED_EXTRA = [
@@ -98,17 +104,9 @@ def download(url: str, path: str) -> None:
 
 
 def find_local_model() -> str | None:
-    candidates = []
-    try:
-        import nudenet  # noqa: F401
-
-        candidates.append(os.path.join(os.path.dirname(nudenet.__file__), "320n.onnx"))
-    except Exception:
-        pass
-    candidates.append(os.path.join(os.path.expanduser("~"), ".nudenet", "320n.onnx"))
-    for path in candidates:
-        if os.path.exists(path) and os.path.getsize(path) > 1024:
-            return path
+    target = os.path.join(MODELS, MODEL_NAME)
+    if os.path.exists(target) and os.path.getsize(target) > 1024:
+        return target
     return None
 
 
@@ -197,21 +195,27 @@ def cmd_deps(args: argparse.Namespace) -> int:
         print(f"FAIL unknown build profile: {profile}")
         return 1
 
-    print("PRIVATE / OWNER-CONTROLLED TESTING ONLY: downloading a model does not grant redistribution rights.")
-    print("NudeNet licensing status: UNRESOLVED. Do not share a model-containing build.\n")
+    print("PRIVATE / OWNER-CONTROLLED TESTING ONLY: model-containing candidate for review.")
+    print("NotSoSafety is Apache-2.0; NudeNet is excluded from distributable builds.\n")
     print(f"ONNX Runtime Web {ORT_VERSION}")
     for name in ORT_FILES:
         download(ORT_BASE + name, os.path.join(VENDOR, name))
 
     target = os.path.join(MODELS, MODEL_NAME)
     local = find_local_model()
-    if local and not os.path.exists(target):
+    if local and local != target and not os.path.exists(target):
         os.makedirs(MODELS, exist_ok=True)
         shutil.copyfile(local, target)
         print(f"  copy   {local}")
         print(f"  wrote  {os.path.relpath(target, BASE)} ({human(os.path.getsize(target))})")
-    else:
+    elif not os.path.exists(target):
         download(MODEL_URL, target)
+    actual_sha = _sha256_file(target)
+    actual_size = os.path.getsize(target)
+    if actual_sha.lower() != MODEL_SHA256.lower():
+        raise SystemExit(f"FAIL model SHA-256 mismatch: {actual_sha} != {MODEL_SHA256}")
+    if actual_size != MODEL_SIZE:
+        raise SystemExit(f"FAIL model size mismatch: {actual_size} != {MODEL_SIZE}")
 
     target_list = os.path.join(EXT, "blocklist.txt")
     shutil.copyfile(BLOCKLIST_SRC, target_list)
@@ -824,7 +828,7 @@ def cmd_dev(args: argparse.Namespace) -> int:
         if os.path.isfile(unused_notice):
             os.remove(unused_notice)
 
-    forbidden = [name for name in ("models", "vendor", "engine.js", "model_nudenet.js") if os.path.exists(os.path.join(ext_out, name))]
+    forbidden = [name for name in ("models", "vendor", "engine.js", "model_nudenet.js", "model_notsosafety.js") if os.path.exists(os.path.join(ext_out, name))]
     if forbidden:
         print(f"FAIL model-free copy contains model files: {', '.join(forbidden)}")
         return 1
@@ -868,7 +872,7 @@ def folder_size(path: str) -> int:
     return total
 
 
-DEV_IGNORE = ("models", "vendor", "__pycache__", "engine.js", "model_nudenet.js", "offscreen.js", "offscreen.html")
+DEV_IGNORE = ("models", "vendor", "__pycache__", "engine.js", "model_nudenet.js", "model_notsosafety.js", "offscreen.js", "offscreen.html")
 
 DEV_README = """# PornGuard AI model-free development build
 

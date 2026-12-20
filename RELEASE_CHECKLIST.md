@@ -211,3 +211,10 @@ Microsoft Edge Add-ons:
 
 All boxes in phases 0 to 5 are ticked, and both stores show the extension as
 public with version 1.0.0. Phases 6 and 7 continue after that.
+
+## NotSoSafety closeout
+- [ ] Acquire model and notices with tools/acquire_notsosafety_model.py
+- [ ] Verify model SHA-256 and size
+- [ ] Build notsosafety candidate profile
+- [ ] Confirm no NudeNet model or loader in ZIP
+- [ ] Confirm AGPL licence and NotSoSafety notices in ZIP

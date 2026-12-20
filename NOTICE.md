@@ -5,18 +5,18 @@ This page lists the outside work that the package carries, and its licence.
 
 ## The AI model
 
-**NudeNet** — a detector for sexual content.
+**NotSoSafety vision nano** v0.10-preview.
 
-- Home page: https://github.com/notAI-tech/NudeNet
-- Licence: **AGPL-3.0**
-- Duty: the AGPL-3.0 licence of the extension meets this licence. That is why
-  the extension is AGPL-3.0 and not a closed licence.
-- In the frozen v0.14.1 package as `models/nudenet-320n.onnx`, run by ONNX Runtime Web
-  (MIT licence, https://github.com/microsoft/onnxruntime).
-- The NudeNet weight licence and training-data rights are UNRESOLVED /
-  BLOCKED / NOT CLEARED FOR PUBLIC REDISTRIBUTION. The repository, wheel and
-  model metadata do not agree, and no rights-holder clarification has been
-  received.
+- Publisher: NotSoCompany
+- Repository: https://huggingface.co/NotSoCompany/notsosafety-vision-nano
+- Immutable revision: 2b91a4a71e722fd2029d9a6d06f63022a8750fe5
+- Artifact: onnx/notsosafety-vision-nano.fp32.onnx
+- SHA-256: 286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675
+- Size: 19870256 bytes
+- Licence: Apache-2.0
+- Notices: extension/third_party_licenses/notsosafety/
+- Attribution archive: CREDITS.jsonl.gz
+- NudeNet is excluded from all distributable builds.
 
 ## The big block list
 

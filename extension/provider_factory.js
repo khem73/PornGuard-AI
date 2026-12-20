@@ -24,19 +24,6 @@ export const PROVIDER_CONTRACT = "pornguard-provider-contract/1";
 // technical gates + independent rights gate + mandatory conformance + browser
 // compatibility tests. Membership here never means legal clearance.
 const RUNTIME_PROVIDER_ALLOWLIST = Object.freeze({
-  "nudenet-320n": Object.freeze({
-    id: "nudenet-320n",
-    model: "nudenet-320n",
-    modelVersion: "v0.14.1",
-    evidenceSchema: EVIDENCE_SCHEMA,
-    capabilities: Object.freeze({
-      input: "image-bytes",
-      output: "detection",
-      regions: true,
-      wholeImage: false,
-    }),
-    load: () => import("./model_nudenet.js"),
-  }),
   "notsosafety-nano-experimental": Object.freeze({
     id: "notsosafety-nano-experimental",
     capabilityId: "notsosafety-nano",

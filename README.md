@@ -268,3 +268,9 @@ Turn the proxy off in Windows Settings when you stop `proxy.bat`.
 4. Add a DNS filter, so phones and other devices on the same Wi-Fi are covered.
 5. Train or fine-tune a model on social media images. NudeNet misses some
    suggestive poses and drawn content.
+
+## Model licensing
+
+The distributable AI model is NotSoSafety vision nano v0.10-preview, Apache-2.0,
+pinned to immutable revision 2b91a4a71e722fd2029d9a6d06f63022a8750fe5.
+NudeNet is excluded from all distributable builds. The project remains AGPL-3.0.

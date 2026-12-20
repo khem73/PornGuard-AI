@@ -1,0 +1,36 @@
+{
+  "publisher": "NotSoCompany",
+  "repository": "NotSoCompany/notsosafety-vision-nano",
+  "release": "v0.10-preview",
+  "revision": "2b91a4a71e722fd2029d9a6d06f63022a8750fe5",
+  "model": {
+    "id": "notsosafety-nano",
+    "version": "v0.10-preview",
+    "trainingRun": "s1-v5.1-nano",
+    "license": "Apache-2.0",
+    "artifactPath": "onnx/notsosafety-vision-nano.fp32.onnx",
+    "localPath": "extension/models/notsosafety-nano.onnx",
+    "sha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+    "size": 19870256
+  },
+  "notices": {
+    "license": {
+      "url": "https://huggingface.co/NotSoCompany/notsosafety-vision-nano/resolve/2b91a4a71e722fd2029d9a6d06f63022a8750fe5/LICENSE",
+      "path": "extension/third_party_licenses/notsosafety/LICENSE",
+      "sha256": "ae9a9240cf7e39f2e71c5127f4e7b74469b8bf6145aaadfcde8e006fa23ca56d",
+      "size": 11284
+    },
+    "notice": {
+      "url": "https://huggingface.co/NotSoCompany/notsosafety-vision-nano/resolve/2b91a4a71e722fd2029d9a6d06f63022a8750fe5/NOTICE",
+      "path": "extension/third_party_licenses/notsosafety/NOTICE",
+      "sha256": "16863a9c8d91ef60ff8313d72cd64af56695834a9e1b7e5265c0b45c754ac307",
+      "size": 602
+    },
+    "credits": {
+      "url": "https://huggingface.co/NotSoCompany/notsosafety-vision-nano/resolve/2b91a4a71e722fd2029d9a6d06f63022a8750fe5/CREDITS.jsonl.gz",
+      "path": "extension/third_party_licenses/notsosafety/CREDITS.jsonl.gz",
+      "sha256": "0bcfa6cd0e32cf296d7902d4d62450b60d7644369f375124665d0e66e3288cec",
+      "size": 2558118
+    }
+  }
+}
