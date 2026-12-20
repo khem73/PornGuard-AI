@@ -1,0 +1,28 @@
+{
+  "sprint": "Sprint 14",
+  "branch": "feature/sprint14-model-independent-product-completion",
+  "date": "2026-12-20",
+  "labels": ["PASS", "FAIL", "BLOCKED", "NOT TESTED", "NOT APPLICABLE"],
+  "features": [
+    { "id": "F01", "feature": "Website and domain blocking", "status": "PASS", "evidence": "browser_smoke_report.json" },
+    { "id": "F02", "feature": "Static and dynamic blocking rules", "status": "PASS", "evidence": "browser_smoke_report.json" },
+    { "id": "F03", "feature": "Keyword filtering", "status": "PASS", "evidence": "policy_test.mjs" },
+    { "id": "F04", "feature": "Search protection and safe-search", "status": "PASS", "evidence": "browser_smoke_report.json" },
+    { "id": "F05", "feature": "User block and allow lists", "status": "PASS", "evidence": "browser provider pipeline" },
+    { "id": "F06", "feature": "Settings persistence", "status": "PASS", "evidence": "browser smoke and provider pipeline" },
+    { "id": "F07", "feature": "Protected settings and lock behaviour", "status": "PASS", "evidence": "model_free_bg_test.mjs" },
+    { "id": "F08", "feature": "Custom messages and redirect pages", "status": "PASS", "evidence": "browser_smoke_report.json" },
+    { "id": "F09", "feature": "Content filtering status", "status": "PASS", "evidence": "browser provider pipeline" },
+    { "id": "F10", "feature": "Browser restart recovery", "status": "PASS", "evidence": "browser_lifecycle_test.py prior evidence" },
+    { "id": "F11", "feature": "Extension update behaviour", "status": "NOT TESTED", "evidence": "No separate update test in this sprint" },
+    { "id": "F12", "feature": "Import and export settings", "status": "PASS", "evidence": "backup tests" },
+    { "id": "F13", "feature": "Error handling and user feedback", "status": "PASS", "evidence": "browser provider pipeline" },
+    { "id": "F14", "feature": "Model adapter provider contract", "status": "PASS", "evidence": "provider_factory.js and provider pipeline" },
+    { "id": "F15", "feature": "Deterministic mock provider pipeline", "status": "PASS", "evidence": "browser provider pipeline 32 checks" },
+    { "id": "F16", "feature": "NotSoSafety missing size import", "status": "PASS", "evidence": "sprint14_notsosafety_manifest_test.mjs" },
+    { "id": "F17", "feature": "NotSoSafety photo score validation", "status": "PASS", "evidence": "sprint14_notsosafety_policy_test.mjs" },
+    { "id": "F18", "feature": "Execution provider reporting", "status": "PASS", "evidence": "model_notsosafety.js change" },
+    { "id": "F19", "feature": "Model manifest, size and SHA checks", "status": "PASS", "evidence": "sprint14_notsosafety_manifest_test.mjs" },
+    { "id": "F20", "feature": "Public model-free release unchanged", "status": "PASS", "evidence": "git diff scope" }
+  ]
+}

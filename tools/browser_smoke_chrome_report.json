@@ -1,0 +1,351 @@
+{
+  "date": "2026-12-20 20:19:46",
+  "browser": "Google Chrome 159.0.8154.113",
+  "extension_version": "0.14.1",
+  "checks": [
+    {
+      "name": "worker started",
+      "ok": true
+    },
+    {
+      "name": "dynamic rules in redirect mode",
+      "ok": true
+    },
+    {
+      "name": "no rule error reported",
+      "ok": true
+    },
+    {
+      "name": "ruleset enabled",
+      "ok": true
+    },
+    {
+      "name": "listed domains match",
+      "ok": true
+    },
+    {
+      "name": "control domains clear",
+      "ok": true
+    },
+    {
+      "name": "safe search rule matches a search page",
+      "ok": true
+    },
+    {
+      "name": "blocked page shows",
+      "ok": true
+    },
+    {
+      "name": "control page opens",
+      "ok": true
+    },
+    {
+      "name": "ruleset off removes big matches",
+      "ok": true
+    },
+    {
+      "name": "curated list still blocks",
+      "ok": true
+    },
+    {
+      "name": "ruleset on restores matches",
+      "ok": true
+    },
+    {
+      "name": "queue answers busy",
+      "ok": true
+    },
+    {
+      "name": "queue never invents a verdict",
+      "ok": true
+    },
+    {
+      "name": "selftest passed",
+      "ok": true
+    },
+    {
+      "name": "missing model is not safe",
+      "ok": true
+    },
+    {
+      "name": "rules work without the model",
+      "ok": true
+    }
+  ],
+  "os": "win32 Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "extension_name": "PornGuard AI - Content Blocker",
+  "extension_id": "hikpoojlkapbjobijbmldnpkpfpmnkbp",
+  "worker_start_s": 4.37,
+  "worker_state": {
+    "version": "0.14.1",
+    "ruleMode": "redirect",
+    "ruleCount": 66,
+    "blocklistSize": 501395,
+    "ruleError": "",
+    "permissions": [
+      "storage",
+      "declarativeNetRequest",
+      "alarms",
+      "offscreen",
+      "declarativeNetRequestFeedback"
+    ]
+  },
+  "dnr": {
+    "enabledRulesets": [
+      "adult"
+    ],
+    "availableStaticRules": 329498,
+    "dynamicRules": 66,
+    "dynamicRuleMode": "redirect",
+    "sessionRules": 0
+  },
+  "matches": {
+    "https://0-0.asia/": [
+      "adult:1"
+    ],
+    "https://08j7r04.garden/": [
+      "adult:2"
+    ],
+    "https://lilmisssophia12.blogspot.com/": [
+      "adult:251"
+    ],
+    "https://zpa769.sbs/": [
+      "adult:501"
+    ],
+    "https://zzbboo.com/": [
+      "adult:502"
+    ],
+    "https://zzzyny.com/": [
+      "adult:502"
+    ],
+    "https://www.08j7r04.garden/video/1": [
+      "adult:2"
+    ],
+    "https://www.google.com/": [],
+    "https://en.wikipedia.org/wiki/Pornography": [],
+    "https://github.com/": [],
+    "https://example.com/": [],
+    "https://www.bbc.co.uk/news": [],
+    "https://www.reddit.com/r/pornfree/": []
+  },
+  "listed_expected": 7,
+  "listed_matched": 7,
+  "control_expected_clear": 6,
+  "control_matched": 0,
+  "safe_search": {
+    "https://www.google.com/search?q=weather": [
+      "_dynamic:1"
+    ]
+  },
+  "redirect": {
+    "from": "https://0-0.asia/",
+    "landed": "chrome-extension://hikpoojlkapbjobijbmldnpkpfpmnkbp/blocked.html",
+    "ok": true
+  },
+  "control_navigation": {
+    "url": "https://example.com/",
+    "not_blocked": true
+  },
+  "ruleset_off": {
+    "enabled": [],
+    "matched": []
+  },
+  "fallback_curated": {
+    "https://pornhub.com/": [
+      "_dynamic:4"
+    ],
+    "https://www.xvideos.com/": [
+      "_dynamic:4"
+    ]
+  },
+  "ruleset_on_again": {
+    "enabled": [
+      "adult"
+    ],
+    "matched": [
+      "adult:1"
+    ]
+  },
+  "queue": {
+    "total": 20,
+    "busy": 12,
+    "verdicts": 8,
+    "other": 0,
+    "sample": {
+      "verdict": "safe",
+      "score": 0,
+      "explicit_score": 0,
+      "suggestive_score": 0,
+      "sensitivity": "medium",
+      "reasons": [],
+      "labels": [],
+      "provider": "nudenet-320n",
+      "model": "nudenet-320n",
+      "modelVersion": "v0.14.1",
+      "evidence": {
+        "schema": "pornguard-evidence/1",
+        "provider": "nudenet-320n",
+        "model": "nudenet-320n",
+        "modelVersion": "v0.14.1",
+        "status": "ok",
+        "type": "detection",
+        "category": "safe",
+        "explicitScore": 0,
+        "suggestiveScore": 0,
+        "score": 0,
+        "classes": [],
+        "regions": [],
+        "inputDims": [
+          640,
+          480
+        ],
+        "provenance": {
+          "adapter": "extension/engine.js",
+          "scoring": "nudenet-class-sets/1"
+        },
+        "error": null
+      },
+      "ms": 185.7
+    }
+  },
+  "selftest": {
+    "steps": [
+      {
+        "name": "cold run returns a verdict",
+        "ok": true,
+        "verdict": "safe",
+        "ms": 119.3,
+        "labels": 0
+      },
+      {
+        "name": "ten warm runs",
+        "ok": true,
+        "first": 101.2,
+        "median": 119.7,
+        "max": 147,
+        "min": 101
+      },
+      {
+        "name": "wide picture returns a verdict",
+        "ok": true,
+        "verdict": "safe",
+        "ms": 124.4
+      },
+      {
+        "name": "tall picture returns a verdict",
+        "ok": true,
+        "verdict": "safe",
+        "ms": 113.9
+      },
+      {
+        "name": "junk bytes do not give a safe answer",
+        "ok": true,
+        "threw": true,
+        "message": "The source image could not be decoded."
+      },
+      {
+        "name": "the message path gives a verdict",
+        "ok": true,
+        "answer": {
+          "verdict": "safe",
+          "score": 0,
+          "explicit_score": 0,
+          "suggestive_score": 0,
+          "sensitivity": "medium",
+          "reasons": [],
+          "provider": "nudenet-320n",
+          "model": "nudenet-320n",
+          "modelVersion": "v0.14.1",
+          "evidence": {
+            "schema": "pornguard-evidence/1",
+            "provider": "nudenet-320n",
+            "model": "nudenet-320n",
+            "modelVersion": "v0.14.1",
+            "status": "ok",
+            "type": "detection",
+            "category": "safe",
+            "explicitScore": 0,
+            "suggestiveScore": 0,
+            "score": 0,
+            "classes": [],
+            "regions": [],
+            "inputDims": [
+              320,
+              240
+            ],
+            "provenance": {
+              "adapter": "extension/engine.js",
+              "scoring": "nudenet-class-sets/1"
+            },
+            "error": null
+          },
+          "ms": 79.3
+        }
+      },
+      {
+        "name": "engine status says ready",
+        "ok": true,
+        "ready": true,
+        "labels": 18,
+        "threads": 1,
+        "queue": 0
+      }
+    ],
+    "ok": true,
+    "timings": {
+      "cold_ms": 119.3,
+      "warm_median_ms": 119.7,
+      "warm_max_ms": 147,
+      "wide_ms": 124.4,
+      "model_and_inference": "cold_ms is model load + decode + resize + inference"
+    },
+    "done": true
+  },
+  "no_model": {
+    "answer": {
+      "res": {
+        "error": "ai-failed",
+        "reason": "Failed to fetch"
+      },
+      "status": {
+        "ready": false,
+        "loading": false,
+        "unavailable": "Failed to fetch",
+        "modelFree": false,
+        "provider": "nudenet-320n",
+        "providerAllowlisted": true,
+        "model": "nudenet-320n",
+        "modelVersion": "v0.14.1",
+        "evidenceSchema": "pornguard-evidence/1",
+        "queue": 0,
+        "labels": 18,
+        "threads": 1,
+        "executionProvider": "webgpu",
+        "runtime": {
+          "executionProvider": "webgpu",
+          "initialization": {
+            "startedAt": 1797778202283,
+            "ms": 16,
+            "outcome": "failed",
+            "error": "Failed to fetch"
+          },
+          "inferenceCompleted": 0,
+          "inferenceFailed": 0,
+          "avgInferenceMs": null,
+          "maxInferenceMs": null,
+          "timeouts": 0,
+          "queueFailures": 0,
+          "queueMax": 8,
+          "queueWaitCount": 1,
+          "queueWaitAvgMs": 0,
+          "queueWaitMaxMs": 0,
+          "latencySamplesMs": []
+        }
+      }
+    },
+    "curated_rules": [
+      "_dynamic:4"
+    ],
+    "never_safe": true
+  }
+}

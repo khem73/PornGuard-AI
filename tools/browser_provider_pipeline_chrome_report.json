@@ -1,0 +1,621 @@
+{
+  "extension_name": "PornGuard AI - Content Blocker",
+  "tests": "v026_browser_provider_pipeline",
+  "checks": [
+    {
+      "name": "warmUp succeeds through real messaging",
+      "ok": true,
+      "detail": "{\"ready\": true, \"ms\": 9}"
+    },
+    {
+      "name": "status ready",
+      "ok": true,
+      "detail": "{\"ready\": true, \"loading\": false, \"unavailable\": null, \"modelFree\": false, \"provider\": \"nudenet-320n\", \"providerAllowlisted\": true, \"model\": \"nudenet-320n\", \"modelVersion\": \"v0.14.1\", \"evidenceSchema\": \"pornguard-evidence/1\", \"queue\": 0, \"labels\": 18, \"threads\": 1, \"executionProvider\": \"webgpu\", \"runtime\": {\"executionProvider\": \"webgpu\", \"initialization\": {\"startedAt\": 1797778221784, \"ms\": 9, \"out"
+    },
+    {
+      "name": "status reports configured provider",
+      "ok": true,
+      "detail": "{\"ready\": true, \"loading\": false, \"unavailable\": null, \"modelFree\": false, \"provider\": \"nudenet-320n\", \"providerAllowlisted\": true, \"model\": \"nudenet-320n\", \"modelVersion\": \"v0.14.1\", \"evidenceSchema\": \"pornguard-evidence/1\", \"queue\": 0, \"labels\": 18, \"threads\": 1, \"executionProvider\": \"webgpu\", \"runtime\": {\"executionProvider\": \"webgpu\", \"initialization\": {\"startedAt\": 1797778221784, \"ms\": 9, \"out"
+    },
+    {
+      "name": "status reports allowlisted provider metadata",
+      "ok": true,
+      "detail": "{\"ready\": true, \"loading\": false, \"unavailable\": null, \"modelFree\": false, \"provider\": \"nudenet-320n\", \"providerAllowlisted\": true, \"model\": \"nudenet-320n\", \"modelVersion\": \"v0.14.1\", \"evidenceSchema\": \"pornguard-evidence/1\", \"queue\": 0, \"labels\": 18, \"threads\": 1, \"executionProvider\": \"webgpu\", \"runtime\": {\"executionProvider\": \"webgpu\", \"initialization\": {\"startedAt\": 1797778221784, \"ms\": 9, \"out"
+    },
+    {
+      "name": "safe data URL response",
+      "ok": true,
+      "detail": "{\"verdict\": \"safe\", \"score\": 0, \"explicit_score\": 0, \"suggestive_score\": 0, \"sensitivity\": \"medium\", \"provider\": \"nudenet-320n\", \"model\": \"nudenet-320n\", \"modelVersion\": \"v0.14.1\", \"evidence\": {\"schema\": \"pornguard-evidence/1\", \"provider\": \"nudenet-320n\", \"model\": \"nudenet-320n\", \"modelVersion\": \"v0.14.1\", \"status\": \"ok\", \"type\": \"detection\", \"category\": \"safe\", \"explicitScore\": 0, \"suggestiveScor"
+    },
+    {
+      "name": "explicit data URL response",
+      "ok": true,
+      "detail": "{\"verdict\": \"explicit\", \"score\": 0.9, \"explicit_score\": 0.9, \"suggestive_score\": 0, \"sensitivity\": \"medium\", \"provider\": \"nudenet-320n\", \"model\": \"nudenet-320n\", \"modelVersion\": \"v0.14.1\", \"evidence\": {\"schema\": \"pornguard-evidence/1\", \"provider\": \"nudenet-320n\", \"model\": \"nudenet-320n\", \"modelVersion\": \"v0.14.1\", \"status\": \"ok\", \"type\": \"detection\", \"category\": \"explicit\", \"explicitScore\": 0.9, \""
+    },
+    {
+      "name": "suggestive data URL response",
+      "ok": true,
+      "detail": "{\"verdict\": \"suggestive\", \"score\": 0.8, \"explicit_score\": 0.05, \"suggestive_score\": 0.8, \"sensitivity\": \"medium\", \"provider\": \"nudenet-320n\", \"model\": \"nudenet-320n\", \"modelVersion\": \"v0.14.1\", \"evidence\": {\"schema\": \"pornguard-evidence/1\", \"provider\": \"nudenet-320n\", \"model\": \"nudenet-320n\", \"modelVersion\": \"v0.14.1\", \"status\": \"ok\", \"type\": \"detection\", \"category\": \"suggestive\", \"explicitScore\":"
+    },
+    {
+      "name": "normalized evidence reached the response",
+      "ok": true,
+      "detail": "{\"schema\": \"pornguard-evidence/1\", \"provider\": \"nudenet-320n\", \"model\": \"nudenet-320n\", \"modelVersion\": \"v0.14.1\", \"status\": \"ok\", \"type\": \"detection\", \"category\": \"safe\", \"explicitScore\": 0, \"suggestiveScore\": 0, \"score\": 0, \"classes\": [], \"regions\": [], \"inputDims\": [64, 64], \"provenance\": {\"adapt"
+    },
+    {
+      "name": "provider created once for the runtime instance",
+      "ok": true,
+      "detail": "1797778221792-930173108/1"
+    },
+    {
+      "name": "repeated requests reuse one provider instance",
+      "ok": true,
+      "detail": "[{\"adapter\": \"v026-edge-test-provider\", \"instanceId\": \"1797778221792-930173108\", \"initCount\": 1}, {\"adapter\": \"v026-edge-test-provider\", \"instanceId\": \"1797778221792-930173108\", \"initCount\": 1}, {\"adapter\": \"v026-edge-test-provider\", \"instanceId\": \"1797778221792-930173108\", \"initCount\": 1}, {\"adapter\": \"v026-edge-test-provider\", \"instanceId\": \"1797778221792-930173108\", \"initCount\": 1}]"
+    },
+    {
+      "name": "URL fetch path reaches provider",
+      "ok": true,
+      "detail": "{\"verdict\": \"explicit\", \"score\": 0.9, \"explicit_score\": 0.9, \"suggestive_score\": 0, \"sensitivity\": \"medium\", \"provider\": \"nudenet-320n\", \"model\": \"nudenet-320n\", \"modelVersion\": \"v0.14.1\", \"evidence\": {\"schema\": \"pornguard-evidence/1\", \"provider\": \"nudenet-320n\", \"model\": \"nudenet-320n\", \"modelVersion\": \"v0.14.1\", \"status\": \"ok\", \"type\": \"detection\", \"category\": \"explicit\", \"explicitScore\": 0.9, \""
+    },
+    {
+      "name": "malformed is rejected (never safe/explicit/suggestive)",
+      "ok": true,
+      "detail": "{\"error\": \"ai-failed\", \"reason\": \"missing-evidence\"}"
+    },
+    {
+      "name": "noevidence is rejected (never safe/explicit/suggestive)",
+      "ok": true,
+      "detail": "{\"error\": \"ai-failed\", \"reason\": \"missing-evidence\"}"
+    },
+    {
+      "name": "badverdict is rejected (never safe/explicit/suggestive)",
+      "ok": true,
+      "detail": "{\"error\": \"invalid-verdict\"}"
+    },
+    {
+      "name": "badevidence is rejected (never safe/explicit/suggestive)",
+      "ok": true,
+      "detail": "{\"error\": \"ai-failed\", \"reason\": \"invalid-evidence:invalid-score\"}"
+    },
+    {
+      "name": "invaliddims is rejected (never safe/explicit/suggestive)",
+      "ok": true,
+      "detail": "{\"error\": \"ai-failed\", \"reason\": \"invalid-evidence:invalid-dims\"}"
+    },
+    {
+      "name": "unknown is rejected (never safe/explicit/suggestive)",
+      "ok": true,
+      "detail": "{\"error\": \"unknown-evidence\"}"
+    },
+    {
+      "name": "throw is rejected (never safe/explicit/suggestive)",
+      "ok": true,
+      "detail": "{\"error\": \"ai-failed\", \"reason\": \"v026-infer-failed\"}"
+    },
+    {
+      "name": "timeout is rejected (never safe/explicit/suggestive)",
+      "ok": true,
+      "detail": "{\"error\": \"ai-failed\", \"reason\": \"v026-timeout\"}"
+    },
+    {
+      "name": "saturation returns busy",
+      "ok": true,
+      "detail": "[{\"error\": \"ai-failed\", \"reason\": \"malformed-result\"}, {\"error\": \"ai-failed\", \"reason\": \"malformed-result\"}, {\"error\": \"ai-failed\", \"reason\": \"malformed-result\"}, {\"error\": \"ai-failed\", \"reason\": \"malformed-result\"}, {\"error\": \"ai-failed\", \"reason\": \"malformed-result\"}, {\"error\": \"ai-failed\", \"reaso"
+    },
+    {
+      "name": "all saturated requests answered with safe/busy/error",
+      "ok": true,
+      "detail": "[{\"error\": \"ai-failed\", \"reason\": \"malformed-result\"}, {\"error\": \"ai-failed\", \"reason\": \"malformed-result\"}, {\"error\": \"ai-failed\", \"reason\": \"malformed-result\"}, {\"error\": \"ai-failed\", \"reason\": \"malformed-result\"}, {\"error\": \"ai-failed\", \"reason\": \"malformed-result\"}, {\"error\": \"ai-failed\", \"reaso"
+    },
+    {
+      "name": "busy is never a verdict",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "pending work never returns an old-provider result as safe",
+      "ok": true,
+      "detail": "{\"result\": {\"error\": \"ai-failed\", \"reason\": \"malformed-result\"}}"
+    },
+    {
+      "name": "offscreen reopens and provider becomes ready",
+      "ok": true,
+      "detail": "{\"ready\": true, \"loading\": false, \"unavailable\": null, \"modelFree\": false, \"provider\": \"nudenet-320n\", \"providerAllowlisted\": true, \"model\": \"nudenet-320n\", \"modelVersion\": \"v0.14.1\", \"evidenceSchema\": \"pornguard-evidence/1\", \"queue\": 0, \"labels\": 18, \"threads\": 1, \"executionProvider\": \"webgpu\", \"runtime\": {\"executionProvider\": \"webgpu\", \"initialization\": {\"startedAt\": 1797778224881, \"ms\": 6, \"out"
+    },
+    {
+      "name": "request after disposal succeeds",
+      "ok": true,
+      "detail": "{\"verdict\": \"safe\", \"score\": 0, \"explicit_score\": 0, \"suggestive_score\": 0, \"sensitivity\": \"medium\", \"provider\": \"nudenet-320n\", \"model\": \"nudenet-320n\", \"modelVersion\": \"v0.14.1\", \"evidence\": {\"schema\": \"pornguard-evidence/1\", \"provider\": \"nudenet-320n\", \"model\": \"nudenet-320n\", \"modelVersion\": \"v0"
+    },
+    {
+      "name": "failed initialization returns error, not safe",
+      "ok": true,
+      "detail": "{\"error\": \"ai-failed\", \"reason\": \"v026-init-fail\"}"
+    },
+    {
+      "name": "recovery after unavailable returns safe",
+      "ok": true,
+      "detail": "{\"verdict\": \"safe\", \"score\": 0, \"explicit_score\": 0, \"suggestive_score\": 0, \"sensitivity\": \"medium\", \"provider\": \"nudenet-320n\", \"model\": \"nudenet-320n\", \"modelVersion\": \"v0.14.1\", \"evidence\": {\"schema\": \"pornguard-evidence/1\", \"provider\": \"nudenet-320n\", \"model\": \"nudenet-320n\", \"modelVersion\": \"v0"
+    },
+    {
+      "name": "content explicit image is marked",
+      "ok": true,
+      "detail": "{\"safe\": {\"marked\": \"\", \"explicit\": false, \"suggestive\": false, \"hide\": false, \"retry\": \"\"}, \"explicit\": {\"marked\": \"explicit\", \"explicit\": true, \"suggestive\": false, \"hide\": false, \"retry\": \"\"}, \"suggestive\": {\"marked\": \"suggestive\", \"explicit\": false, \"suggestive\": true, \"hide\": false, \"retry\": \"\"}, \"malformed\": {\"marked\": \"\", \"explicit\": false, \"suggestive\": false, \"hide\": false, \"retry\": \"2\"}}"
+    },
+    {
+      "name": "content suggestive image is marked",
+      "ok": true,
+      "detail": "{\"safe\": {\"marked\": \"\", \"explicit\": false, \"suggestive\": false, \"hide\": false, \"retry\": \"\"}, \"explicit\": {\"marked\": \"explicit\", \"explicit\": true, \"suggestive\": false, \"hide\": false, \"retry\": \"\"}, \"suggestive\": {\"marked\": \"suggestive\", \"explicit\": false, \"suggestive\": true, \"hide\": false, \"retry\": \"\"}, \"malformed\": {\"marked\": \"\", \"explicit\": false, \"suggestive\": false, \"hide\": false, \"retry\": \"2\"}}"
+    },
+    {
+      "name": "content safe image stays unmarked",
+      "ok": true,
+      "detail": "{\"safe\": {\"marked\": \"\", \"explicit\": false, \"suggestive\": false, \"hide\": false, \"retry\": \"\"}, \"explicit\": {\"marked\": \"explicit\", \"explicit\": true, \"suggestive\": false, \"hide\": false, \"retry\": \"\"}, \"suggestive\": {\"marked\": \"suggestive\", \"explicit\": false, \"suggestive\": true, \"hide\": false, \"retry\": \"\"}, \"malformed\": {\"marked\": \"\", \"explicit\": false, \"suggestive\": false, \"hide\": false, \"retry\": \"2\"}}"
+    },
+    {
+      "name": "content error result (malformed) is never safe-marked",
+      "ok": true,
+      "detail": "{\"safe\": {\"marked\": \"\", \"explicit\": false, \"suggestive\": false, \"hide\": false, \"retry\": \"\"}, \"explicit\": {\"marked\": \"explicit\", \"explicit\": true, \"suggestive\": false, \"hide\": false, \"retry\": \"\"}, \"suggestive\": {\"marked\": \"suggestive\", \"explicit\": false, \"suggestive\": true, \"hide\": false, \"retry\": \"\"}, \"malformed\": {\"marked\": \"\", \"explicit\": false, \"suggestive\": false, \"hide\": false, \"retry\": \"2\"}}"
+    },
+    {
+      "name": "local fixture requests came from the page and background",
+      "ok": true,
+      "detail": "[('127.0.0.1:51756', '/img/explicit.png'), ('127.0.0.1:51756', '/page.html'), ('127.0.0.1:51756', '/img/safe.png'), ('127.0.0.1:51756', '/img/explicit.png'), ('127.0.0.1:51756', '/img/suggestive.png'), ('127.0.0.1:51756', '/img/malformed.png'), ('127.0.0.1:51756', '/favicon.ico'), ('127.0.0.1:51756', '/img/safe.png'), ('127.0.0.1:51756', '/img/suggestive.png'), ('127.0.0.1:51756', '/img/malformed."
+    }
+  ],
+  "extension_id": "pmfahdpmcpoidgabbkooaiikokbehnfn",
+  "warmup": {
+    "ready": true,
+    "ms": 9
+  },
+  "status": {
+    "ready": true,
+    "loading": false,
+    "unavailable": null,
+    "modelFree": false,
+    "provider": "nudenet-320n",
+    "providerAllowlisted": true,
+    "model": "nudenet-320n",
+    "modelVersion": "v0.14.1",
+    "evidenceSchema": "pornguard-evidence/1",
+    "queue": 0,
+    "labels": 18,
+    "threads": 1,
+    "executionProvider": "webgpu",
+    "runtime": {
+      "executionProvider": "webgpu",
+      "initialization": {
+        "startedAt": 1797778221784,
+        "ms": 9,
+        "outcome": "success",
+        "error": ""
+      },
+      "inferenceCompleted": 0,
+      "inferenceFailed": 0,
+      "avgInferenceMs": null,
+      "maxInferenceMs": null,
+      "timeouts": 0,
+      "queueFailures": 0,
+      "queueMax": 8,
+      "queueWaitCount": 0,
+      "queueWaitAvgMs": null,
+      "queueWaitMaxMs": null,
+      "latencySamplesMs": []
+    },
+    "remembered": 0
+  },
+  "safe": {
+    "verdict": "safe",
+    "score": 0,
+    "explicit_score": 0,
+    "suggestive_score": 0,
+    "sensitivity": "medium",
+    "provider": "nudenet-320n",
+    "model": "nudenet-320n",
+    "modelVersion": "v0.14.1",
+    "evidence": {
+      "schema": "pornguard-evidence/1",
+      "provider": "nudenet-320n",
+      "model": "nudenet-320n",
+      "modelVersion": "v0.14.1",
+      "status": "ok",
+      "type": "detection",
+      "category": "safe",
+      "explicitScore": 0,
+      "suggestiveScore": 0,
+      "score": 0,
+      "classes": [],
+      "regions": [],
+      "inputDims": [
+        64,
+        64
+      ],
+      "provenance": {
+        "adapter": "v026-edge-test-provider",
+        "instanceId": "1797778221792-930173108",
+        "initCount": 1
+      },
+      "error": null
+    }
+  },
+  "explicit": {
+    "verdict": "explicit",
+    "score": 0.9,
+    "explicit_score": 0.9,
+    "suggestive_score": 0,
+    "sensitivity": "medium",
+    "provider": "nudenet-320n",
+    "model": "nudenet-320n",
+    "modelVersion": "v0.14.1",
+    "evidence": {
+      "schema": "pornguard-evidence/1",
+      "provider": "nudenet-320n",
+      "model": "nudenet-320n",
+      "modelVersion": "v0.14.1",
+      "status": "ok",
+      "type": "detection",
+      "category": "explicit",
+      "explicitScore": 0.9,
+      "suggestiveScore": 0,
+      "score": 0.9,
+      "classes": [],
+      "regions": [],
+      "inputDims": [
+        64,
+        64
+      ],
+      "provenance": {
+        "adapter": "v026-edge-test-provider",
+        "instanceId": "1797778221792-930173108",
+        "initCount": 1
+      },
+      "error": null
+    }
+  },
+  "suggestive": {
+    "verdict": "suggestive",
+    "score": 0.8,
+    "explicit_score": 0.05,
+    "suggestive_score": 0.8,
+    "sensitivity": "medium",
+    "provider": "nudenet-320n",
+    "model": "nudenet-320n",
+    "modelVersion": "v0.14.1",
+    "evidence": {
+      "schema": "pornguard-evidence/1",
+      "provider": "nudenet-320n",
+      "model": "nudenet-320n",
+      "modelVersion": "v0.14.1",
+      "status": "ok",
+      "type": "detection",
+      "category": "suggestive",
+      "explicitScore": 0.05,
+      "suggestiveScore": 0.8,
+      "score": 0.8,
+      "classes": [],
+      "regions": [],
+      "inputDims": [
+        64,
+        64
+      ],
+      "provenance": {
+        "adapter": "v026-edge-test-provider",
+        "instanceId": "1797778221792-930173108",
+        "initCount": 1
+      },
+      "error": null
+    }
+  },
+  "url_result": {
+    "verdict": "explicit",
+    "score": 0.9,
+    "explicit_score": 0.9,
+    "suggestive_score": 0,
+    "sensitivity": "medium",
+    "provider": "nudenet-320n",
+    "model": "nudenet-320n",
+    "modelVersion": "v0.14.1",
+    "evidence": {
+      "schema": "pornguard-evidence/1",
+      "provider": "nudenet-320n",
+      "model": "nudenet-320n",
+      "modelVersion": "v0.14.1",
+      "status": "ok",
+      "type": "detection",
+      "category": "explicit",
+      "explicitScore": 0.9,
+      "suggestiveScore": 0,
+      "score": 0.9,
+      "classes": [],
+      "regions": [],
+      "inputDims": [
+        64,
+        64
+      ],
+      "provenance": {
+        "adapter": "v026-edge-test-provider",
+        "instanceId": "1797778221792-930173108",
+        "initCount": 1
+      },
+      "error": null
+    }
+  },
+  "invalid_cases": {
+    "malformed": {
+      "error": "ai-failed",
+      "reason": "missing-evidence"
+    },
+    "noevidence": {
+      "error": "ai-failed",
+      "reason": "missing-evidence"
+    },
+    "badverdict": {
+      "error": "invalid-verdict"
+    },
+    "badevidence": {
+      "error": "ai-failed",
+      "reason": "invalid-evidence:invalid-score"
+    },
+    "invaliddims": {
+      "error": "ai-failed",
+      "reason": "invalid-evidence:invalid-dims"
+    },
+    "unknown": {
+      "error": "unknown-evidence"
+    },
+    "throw": {
+      "error": "ai-failed",
+      "reason": "v026-infer-failed"
+    },
+    "timeout": {
+      "error": "ai-failed",
+      "reason": "v026-timeout"
+    }
+  },
+  "saturation": [
+    {
+      "error": "ai-failed",
+      "reason": "malformed-result"
+    },
+    {
+      "error": "ai-failed",
+      "reason": "malformed-result"
+    },
+    {
+      "error": "ai-failed",
+      "reason": "malformed-result"
+    },
+    {
+      "error": "ai-failed",
+      "reason": "malformed-result"
+    },
+    {
+      "error": "ai-failed",
+      "reason": "malformed-result"
+    },
+    {
+      "error": "ai-failed",
+      "reason": "malformed-result"
+    },
+    {
+      "error": "ai-failed",
+      "reason": "malformed-result"
+    },
+    {
+      "error": "ai-failed",
+      "reason": "malformed-result"
+    },
+    {
+      "error": "busy"
+    },
+    {
+      "error": "busy"
+    }
+  ],
+  "pending_dispose": {
+    "result": {
+      "error": "ai-failed",
+      "reason": "malformed-result"
+    }
+  },
+  "status_after_dispose": {
+    "ready": true,
+    "loading": false,
+    "unavailable": null,
+    "modelFree": false,
+    "provider": "nudenet-320n",
+    "providerAllowlisted": true,
+    "model": "nudenet-320n",
+    "modelVersion": "v0.14.1",
+    "evidenceSchema": "pornguard-evidence/1",
+    "queue": 0,
+    "labels": 18,
+    "threads": 1,
+    "executionProvider": "webgpu",
+    "runtime": {
+      "executionProvider": "webgpu",
+      "initialization": {
+        "startedAt": 1797778224881,
+        "ms": 6,
+        "outcome": "success",
+        "error": ""
+      },
+      "inferenceCompleted": 1,
+      "inferenceFailed": 0,
+      "avgInferenceMs": 360,
+      "maxInferenceMs": 360,
+      "timeouts": 0,
+      "queueFailures": 0,
+      "queueMax": 8,
+      "queueWaitCount": 1,
+      "queueWaitAvgMs": 0,
+      "queueWaitMaxMs": 0,
+      "latencySamplesMs": [
+        360
+      ]
+    },
+    "remembered": 1
+  },
+  "after_dispose": {
+    "verdict": "safe",
+    "score": 0,
+    "explicit_score": 0,
+    "suggestive_score": 0,
+    "sensitivity": "medium",
+    "provider": "nudenet-320n",
+    "model": "nudenet-320n",
+    "modelVersion": "v0.14.1",
+    "evidence": {
+      "schema": "pornguard-evidence/1",
+      "provider": "nudenet-320n",
+      "model": "nudenet-320n",
+      "modelVersion": "v0.14.1",
+      "status": "ok",
+      "type": "detection",
+      "category": "safe",
+      "explicitScore": 0,
+      "suggestiveScore": 0,
+      "score": 0,
+      "classes": [],
+      "regions": [],
+      "inputDims": [
+        64,
+        64
+      ],
+      "provenance": {
+        "adapter": "v026-edge-test-provider",
+        "instanceId": "1797778224887-98176169",
+        "initCount": 1
+      },
+      "error": null
+    }
+  },
+  "unavailable": {
+    "error": "ai-failed",
+    "reason": "v026-init-fail"
+  },
+  "recovered": {
+    "verdict": "safe",
+    "score": 0,
+    "explicit_score": 0,
+    "suggestive_score": 0,
+    "sensitivity": "medium",
+    "provider": "nudenet-320n",
+    "model": "nudenet-320n",
+    "modelVersion": "v0.14.1",
+    "evidence": {
+      "schema": "pornguard-evidence/1",
+      "provider": "nudenet-320n",
+      "model": "nudenet-320n",
+      "modelVersion": "v0.14.1",
+      "status": "ok",
+      "type": "detection",
+      "category": "safe",
+      "explicitScore": 0,
+      "suggestiveScore": 0,
+      "score": 0,
+      "classes": [],
+      "regions": [],
+      "inputDims": [
+        64,
+        64
+      ],
+      "provenance": {
+        "adapter": "v026-edge-test-provider",
+        "instanceId": "1797778225740-614726879",
+        "initCount": 1
+      },
+      "error": null
+    }
+  },
+  "content_state": {
+    "safe": {
+      "marked": "",
+      "explicit": false,
+      "suggestive": false,
+      "hide": false,
+      "retry": ""
+    },
+    "explicit": {
+      "marked": "explicit",
+      "explicit": true,
+      "suggestive": false,
+      "hide": false,
+      "retry": ""
+    },
+    "suggestive": {
+      "marked": "suggestive",
+      "explicit": false,
+      "suggestive": true,
+      "hide": false,
+      "retry": ""
+    },
+    "malformed": {
+      "marked": "",
+      "explicit": false,
+      "suggestive": false,
+      "hide": false,
+      "retry": "2"
+    }
+  },
+  "server_requests": [
+    [
+      "127.0.0.1:51756",
+      "/img/explicit.png"
+    ],
+    [
+      "127.0.0.1:51756",
+      "/page.html"
+    ],
+    [
+      "127.0.0.1:51756",
+      "/img/safe.png"
+    ],
+    [
+      "127.0.0.1:51756",
+      "/img/explicit.png"
+    ],
+    [
+      "127.0.0.1:51756",
+      "/img/suggestive.png"
+    ],
+    [
+      "127.0.0.1:51756",
+      "/img/malformed.png"
+    ],
+    [
+      "127.0.0.1:51756",
+      "/favicon.ico"
+    ],
+    [
+      "127.0.0.1:51756",
+      "/img/safe.png"
+    ],
+    [
+      "127.0.0.1:51756",
+      "/img/suggestive.png"
+    ],
+    [
+      "127.0.0.1:51756",
+      "/img/malformed.png"
+    ],
+    [
+      "127.0.0.1:51756",
+      "/img/malformed.png"
+    ]
+  ],
+  "pipeline": {
+    "content_script_messaging": "real",
+    "background_listener": "real",
+    "offscreen_runtime": "real",
+    "provider_factory": "real",
+    "shared_queue": "real",
+    "test_provider": "deterministic test provider injected in temp build only",
+    "evidence_validation_and_policy": "real",
+    "content_response_handling": "real",
+    "onnx_inference": "not run in this test",
+    "browser_apis": "real Edge with temporary profile"
+  },
+  "passed": 32,
+  "failed": 0
+}

@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-19 23:15:54",
-  "browser": "Google Chrome 159.0.8154.113",
+  "date": "2026-12-20 20:18:39",
+  "browser": "Microsoft Edge 159.0.4402.55",
   "extension_version": "0.14.1",
   "checks": [
     {
@@ -74,8 +74,8 @@
   ],
   "os": "win32 Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
   "extension_name": "PornGuard AI - Content Blocker",
-  "extension_id": "khlnlimljabocabalkbdnmodngdomagb",
-  "worker_start_s": 4.47,
+  "extension_id": "cfbkmbepagkioicohodpikdlbikbigbg",
+  "worker_start_s": 4.53,
   "worker_state": {
     "version": "0.14.1",
     "ruleMode": "redirect",
@@ -139,7 +139,7 @@
   },
   "redirect": {
     "from": "https://0-0.asia/",
-    "landed": "chrome-extension://khlnlimljabocabalkbdnmodngdomagb/blocked.html",
+    "landed": "chrome-extension://cfbkmbepagkioicohodpikdlbikbigbg/blocked.html",
     "ok": true
   },
   "control_navigation": {
@@ -168,8 +168,8 @@
   },
   "queue": {
     "total": 20,
-    "busy": 12,
-    "verdicts": 8,
+    "busy": 11,
+    "verdicts": 9,
     "other": 0,
     "sample": {
       "verdict": "safe",
@@ -205,7 +205,7 @@
         },
         "error": null
       },
-      "ms": 190.9
+      "ms": 169.3
     }
   },
   "selftest": {
@@ -214,28 +214,28 @@
         "name": "cold run returns a verdict",
         "ok": true,
         "verdict": "safe",
-        "ms": 141.8,
+        "ms": 118.5,
         "labels": 0
       },
       {
         "name": "ten warm runs",
         "ok": true,
-        "first": 113.9,
-        "median": 118.4,
-        "max": 144.7,
-        "min": 103.2
+        "first": 110.2,
+        "median": 107.4,
+        "max": 125.2,
+        "min": 88.5
       },
       {
         "name": "wide picture returns a verdict",
         "ok": true,
         "verdict": "safe",
-        "ms": 148.7
+        "ms": 102.9
       },
       {
         "name": "tall picture returns a verdict",
         "ok": true,
         "verdict": "safe",
-        "ms": 131.5
+        "ms": 112.9
       },
       {
         "name": "junk bytes do not give a safe answer",
@@ -279,7 +279,7 @@
             },
             "error": null
           },
-          "ms": 118.7
+          "ms": 97.1
         }
       },
       {
@@ -293,10 +293,10 @@
     ],
     "ok": true,
     "timings": {
-      "cold_ms": 141.8,
-      "warm_median_ms": 118.4,
-      "warm_max_ms": 144.7,
-      "wide_ms": 148.7,
+      "cold_ms": 118.5,
+      "warm_median_ms": 107.4,
+      "warm_max_ms": 125.2,
+      "wide_ms": 102.9,
       "model_and_inference": "cold_ms is model load + decode + resize + inference"
     },
     "done": true
@@ -320,11 +320,12 @@
         "queue": 0,
         "labels": 18,
         "threads": 1,
+        "executionProvider": "webgpu",
         "runtime": {
-          "executionProvider": "wasm",
+          "executionProvider": "webgpu",
           "initialization": {
-            "startedAt": 1797702370308,
-            "ms": 13,
+            "startedAt": 1797778135159,
+            "ms": 12,
             "outcome": "failed",
             "error": "Failed to fetch"
           },
@@ -333,7 +334,12 @@
           "avgInferenceMs": null,
           "maxInferenceMs": null,
           "timeouts": 0,
-          "queueFailures": 0
+          "queueFailures": 0,
+          "queueMax": 8,
+          "queueWaitCount": 1,
+          "queueWaitAvgMs": 0,
+          "queueWaitMaxMs": 0,
+          "latencySamplesMs": []
         }
       }
     },

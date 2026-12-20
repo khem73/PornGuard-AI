@@ -9,6 +9,7 @@ import { normalizeMultilabel } from "./classification_contract_v2.js";
 import { sha256Hex, loadModelBytes } from "./local_model_loader.js";
 import {
   NOTSOSAFETY_EXPECTED_SHA256,
+  NOTSOSAFETY_EXPECTED_SIZE,
   NOTSOSAFETY_REVISION,
   NOTSOSAFETY_VERSION,
   NOTSOSAFETY_LABELS,
@@ -64,7 +65,9 @@ export function createProvider() {
   let loading = null;
   let canvas = null;
   let ctx = null;
-  let executionProvider = webgpuAvailable() ? "webgpu" : "wasm";
+  // Capability detection is not proof of execution. Keep the requested backend
+  // marked unverified until independent evidence exists.
+  let executionProvider = webgpuAvailable() ? "webgpu (unverified)" : "wasm";
   const threads = threadCount();
 
   async function configureOrt() {
@@ -104,7 +107,9 @@ export function createProvider() {
           executionProviders: eps,
           graphOptimizationLevel: "all",
         });
-        executionProvider = webgpuAvailable() ? "webgpu" : "wasm";
+        // ORT does not expose the selected backend in this version. Report the
+        // requested backend as unverified rather than claiming WebGPU ran.
+        executionProvider = webgpuAvailable() ? "webgpu (unverified)" : "wasm";
       } catch (err) {
         session = await ort.InferenceSession.create(bytes, {
           executionProviders: ["wasm"],

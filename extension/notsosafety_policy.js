@@ -46,10 +46,13 @@ export function notsosafetyExplicitThreshold(profile, photoScore) {
 }
 
 export function notsosafetyVerdict(explicitScore, suggestiveScore, photoScore, sensitivity = "medium") {
-  if (!isScore(explicitScore) || !isScore(suggestiveScore)) {
+  // A missing or invalid photo score is invalid input. It must never be
+  // silently converted to zero, because zero changes the photo/drawn threshold
+  // branch and can hide a missing evidence field.
+  if (!isScore(explicitScore) || !isScore(suggestiveScore) || !isScore(photoScore)) {
     return { error: "invalid-score" };
   }
-  const photo = isScore(photoScore) ? photoScore : 0;
+  const photo = photoScore;
   const profile = NOTSOSAFETY_SENSITIVITY_TO_PROFILE[sensitivity] || "block";
   const threshold = notsosafetyExplicitThreshold(profile, photo);
   let verdict = "safe";
