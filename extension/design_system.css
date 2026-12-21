@@ -1,0 +1,14 @@
+/* PornGuard AI shared design tokens. */
+:root {
+  --pg-color-bg: #0b0620;
+  --pg-color-ink: #f8fafc;
+  --pg-color-soft: #cbd5e1;
+  --pg-color-dim: #a5b4fc;
+  --pg-color-line: rgba(139, 92, 246, 0.35);
+  --pg-radius: 10px;
+  --pg-space: 12px;
+  --pg-font: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body { font-family: var(--pg-font); }
+.pg-focus:focus-visible { outline: 2px solid var(--pg-color-dim); outline-offset: 2px; }
