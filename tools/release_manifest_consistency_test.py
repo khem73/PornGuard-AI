@@ -4,143 +4,278 @@
 import hashlib
 import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
-manifest_path = os.path.join(HERE, "final_release_manifest.json")
-with open(manifest_path, encoding="utf-8") as fh:
-    manifest = json.load(fh)
 
-expected_commit = manifest["sourceCommit"]
-expected_branch = manifest["sourceBranch"]
-expected_package_hashes = {p["sha256"] for p in manifest["packages"]}
-expected_model_hash = manifest["model"]["sha256"]
-expected_sboms = {os.path.basename(s["path"]) for s in manifest["sboms"]}
+def _read_json(path):
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
 
-errors = []
 
-# Source commit must agree with the generator.
-try:
-    gen_path = os.path.join(HERE, "generate_sbom.py")
-    gen_text = open(gen_path, encoding="utf-8").read()
-    import re
+def _read_text(path):
+    with open(path, encoding="utf-8") as fh:
+        return fh.read()
 
-    m = re.search(r'SOURCE_COMMIT\s*=\s*"([^"]+)"', gen_text)
-    if not m or m.group(1) != expected_commit:
-        errors.append(f"generate_sbom.py: source commit {m.group(1) if m else 'missing'} != {expected_commit}")
-except Exception as exc:
-    errors.append(f"generate_sbom.py: cannot read source commit: {exc}")
 
-# Security qualification result must identify the same source commit and branch.
-security_path = os.path.join(HERE, "security_qualification_result.json")
-security = json.load(open(security_path, encoding="utf-8"))
-if security.get("sourceCommit") != expected_commit:
-    errors.append("security_qualification_result.json: stale source commit")
-if security.get("branch") != expected_branch:
-    errors.append("security_qualification_result.json: stale branch")
+def validate_release_evidence(root=ROOT):
+    """Return a list of consistency errors for the release evidence tree."""
+    here = os.path.join(root, "tools")
+    errors = []
 
-# Release reports must cite the current source commit, package hashes, model hash,
-# browser totals, and SBOM file names.
-report_paths = [
-    "FINAL_PRODUCTION_QUALIFICATION_HARDENING_REPORT.md",
-    "MODEL_BACKED_PRODUCTION_QUALIFICATION_REPORT.md",
-]
-for rel in report_paths:
-    path = os.path.join(ROOT, rel)
-    if not os.path.isfile(path):
-        continue
-    text = open(path, encoding="utf-8").read()
-    if expected_commit not in text:
-        errors.append(f"{rel}: missing source commit {expected_commit}")
-    for package_hash in expected_package_hashes:
-        if package_hash not in text:
-            errors.append(f"{rel}: missing package hash {package_hash}")
-    if expected_model_hash not in text:
-        errors.append(f"{rel}: missing model hash {expected_model_hash}")
-    for total in ("27/27", "17/17"):
-        if total not in text:
-            errors.append(f"{rel}: missing browser total {total}")
-    for sbom in expected_sboms:
-        if sbom not in text:
-            errors.append(f"{rel}: missing SBOM reference {sbom}")
+    manifest_path = os.path.join(here, "final_release_manifest.json")
+    try:
+        manifest = _read_json(manifest_path)
+    except Exception as exc:
+        return [f"final_release_manifest.json: cannot read: {exc}"]
 
-# Exact-ZIP reports must use the current package hashes.
-for report_name in ("qual_modelbacked_edge.json", "qual_modelbacked_chrome.json", "qual_public_edge.json", "qual_public_chrome.json"):
-    path = os.path.join(HERE, report_name)
-    if not os.path.isfile(path):
-        continue
-    data = json.load(open(path, encoding="utf-8"))
-    if data.get("zip_sha256") not in expected_package_hashes:
-        errors.append(f"{report_name}: stale package hash")
+    expected_commit = manifest.get("sourceCommit")
+    expected_package_source_commit = manifest.get("packageSourceCommit", expected_commit)
+    if expected_package_source_commit != expected_commit:
+        errors.append("final_release_manifest.json: packageSourceCommit differs from sourceCommit")
 
-# SBOM hashes must match actual files; .json and .cdx.json copies identical.
-for s in manifest["sboms"]:
-    sbom_path = os.path.join(ROOT, s["path"])
-    if not os.path.isfile(sbom_path):
-        errors.append(f"missing SBOM file {s['path']}")
-        continue
-    actual = hashlib.sha256(open(sbom_path, "rb").read()).hexdigest()
-    if actual != s["sha256"]:
-        errors.append(f"{s['path']}: hash mismatch {actual} != {s['sha256']}")
-    # json/cdx copy parity
-    cdx_path = sbom_path.replace(".json", ".cdx.json")
-    if os.path.isfile(cdx_path):
-        if open(sbom_path, "rb").read() != open(cdx_path, "rb").read():
-            errors.append(f"{s['path']}: .json and .cdx.json copies differ")
-    # source commit in SBOM metadata
-    sbom = json.load(open(sbom_path, encoding="utf-8"))
-    meta_props = sbom.get("metadata", {}).get("properties", [])
-    sc_values = [p.get("value") for p in meta_props if p.get("name") == "sourceCommit"]
-    if expected_commit not in sc_values:
-        errors.append(f"{s['path']}: sourceCommit property missing or stale")
-    # project PURL source revision
-    project_purls = [c.get("purl") for c in sbom.get("components", []) if c.get("type") == "application"]
-    if not any(expected_commit in (p or "") for p in project_purls):
-        # also check top-level metadata component purl
-        meta_purl = sbom.get("metadata", {}).get("component", {}).get("purl", "")
-        if expected_commit not in meta_purl:
-            # development SBOM uses project purl in metadata component
-            pass
-    # For production SBOMs, metadata component purl must carry commit
-    meta_comp_purl = sbom.get("metadata", {}).get("component", {}).get("purl", "")
-    if meta_comp_purl and "pornguard-ai" in meta_comp_purl and expected_commit not in meta_comp_purl:
-        errors.append(f"{s['path']}: project PURL does not identify source revision")
+    expected_branch = manifest.get("sourceBranch")
+    integration_branch = manifest.get("packageIntegrationBranch", expected_branch)
+    evidence_branch = manifest.get("evidenceBranch")
+    expected_model_hash = manifest.get("model", {}).get("sha256")
+    expected_model_revision = manifest.get("model", {}).get("revision")
+    expected_package_hashes = {p["sha256"] for p in manifest.get("packages", [])}
+    expected_sboms = {os.path.basename(s["path"]) for s in manifest.get("sboms", [])}
 
-# OSV counts must agree with sbom_purl_validation.json
-validation = json.load(open(os.path.join(HERE, "sbom_purl_validation.json"), encoding="utf-8"))
-for entry in manifest["osvScans"]:
-    vkey = "public" if "public" in entry["path"] else "model-backed" if "model_backed" in entry["path"] else None
-    if vkey is None:
-        continue
-    v = validation.get(vkey, {})
-    if entry.get("packagesExtracted") != v.get("osvExtractedPackageCount"):
-        errors.append(f"{entry['path']}: packagesExtracted mismatch")
-    if entry.get("packagesMeaningfullyQueried") != v.get("osvMeaningfullyQueriedCount"):
-        errors.append(f"{entry['path']}: packagesMeaningfullyQueried mismatch")
+    # Source commit must agree with the generator.
+    try:
+        gen_path = os.path.join(here, "generate_sbom.py")
+        gen_text = _read_text(gen_path)
+        m = re.search(r'SOURCE_COMMIT\s*=\s*"([^"]+)"', gen_text)
+        if not m or m.group(1) != expected_commit:
+            errors.append(
+                f"generate_sbom.py: source commit {m.group(1) if m else 'missing'} != {expected_commit}"
+            )
+    except Exception as exc:
+        errors.append(f"generate_sbom.py: cannot read source commit: {exc}")
 
-# Security scan evidence must identify the exact source commit tested.
-if security.get("sourceCommit") != expected_commit:
-    errors.append("security_qualification_result.json: source commit not reconciled")
+    # Security qualification result must identify the package source commit and evidence branch.
+    security_path = os.path.join(here, "security_qualification_result.json")
+    try:
+        security = _read_json(security_path)
+    except Exception as exc:
+        errors.append(f"security_qualification_result.json: cannot read: {exc}")
+        security = {}
 
-# Package hashes and sizes remain consistent with dist files.
-for p in manifest["packages"]:
-    path = os.path.join(ROOT, p["name"])
-    if not os.path.isfile(path):
-        errors.append(f"missing package {p['name']}")
-        continue
-    actual_hash = hashlib.sha256(open(path, "rb").read()).hexdigest()
-    actual_size = os.path.getsize(path)
-    if actual_hash != p["sha256"]:
-        errors.append(f"{p['name']}: package hash mismatch")
-    if actual_size != p["size"]:
-        errors.append(f"{p['name']}: package size mismatch")
+    if security.get("sourceCommit") != expected_commit:
+        errors.append("security_qualification_result.json: stale source commit")
+    if security.get("packageSourceCommit") not in (None, expected_commit):
+        errors.append("security_qualification_result.json: stale package source commit")
+    if "securityScanCommit" not in security:
+        errors.append("security_qualification_result.json: missing securityScanCommit")
+    else:
+        scan_commit = security.get("securityScanCommit")
+        if not isinstance(scan_commit, str) or not re.fullmatch(r"[0-9a-f]{40}", scan_commit):
+            errors.append("security_qualification_result.json: malformed securityScanCommit")
+    if evidence_branch and security.get("branch") != evidence_branch:
+        errors.append("security_qualification_result.json: branch does not identify evidence branch")
+    if security.get("evidenceBranch") not in (None, evidence_branch):
+        errors.append("security_qualification_result.json: stale evidenceBranch")
+    if security.get("securityScanBranch") not in (None, security.get("branch")):
+        errors.append("security_qualification_result.json: securityScanBranch does not match scan branch")
+    if security.get("packageIntegrationBranch") not in (None, integration_branch):
+        errors.append("security_qualification_result.json: stale package integration branch")
 
-if errors:
-    print("CONSISTENCY FAILURES:")
-    for error in errors:
-        print(f" - {error}")
-    sys.exit(1)
+    # Bandit finding count and CycloneDX validation from the security result.
+    bandit_findings = None
+    cyclonedx_detail = ""
+    for scanner in security.get("scanners", []):
+        if scanner.get("name") == "bandit":
+            bandit_findings = scanner.get("findings")
+        if scanner.get("name") == "cyclonedx":
+            cyclonedx_detail = str(scanner.get("detail", "") or scanner.get("limitations", ""))
+    if not cyclonedx_detail:
+        for gate in security.get("gates", []):
+            if gate.get("name") == "cyclonedx-schema-validation":
+                cyclonedx_detail = str(gate.get("detail", ""))
+    if bandit_findings is None:
+        errors.append("security_qualification_result.json: missing Bandit scanner result")
+    if "all three sboms" not in cyclonedx_detail.lower():
+        errors.append("security_qualification_result.json: CycloneDX does not cover all three SBOMs")
 
-print("release manifest consistency: OK")
+    # Release reports must cite package metadata, provenance, and security metadata.
+    report_paths = [
+        "FINAL_PRODUCTION_QUALIFICATION_HARDENING_REPORT.md",
+        "MODEL_BACKED_PRODUCTION_QUALIFICATION_REPORT.md",
+    ]
+    osv_entries = manifest.get("osvScans", [])
+    public_osv = next((e for e in osv_entries if "public" in e.get("path", "")), {})
+    model_osv = next((e for e in osv_entries if "model_backed" in e.get("path", "")), {})
+    osv_phrase = (
+        f"public {public_osv.get('packagesExtracted')} extracted / "
+        f"{public_osv.get('packagesMeaningfullyQueried')} meaningfully queried; "
+        f"model-backed {model_osv.get('packagesExtracted')} extracted / "
+        f"{model_osv.get('packagesMeaningfullyQueried')} meaningfully queried"
+    )
+
+    scan_commit = security.get("securityScanCommit")
+    for rel in report_paths:
+        path = os.path.join(root, rel)
+        if not os.path.isfile(path):
+            errors.append(f"{rel}: missing report")
+            continue
+        text = _read_text(path)
+
+        if expected_commit not in text:
+            errors.append(f"{rel}: missing source commit {expected_commit}")
+        if expected_model_revision not in text:
+            errors.append(f"{rel}: missing model revision {expected_model_revision}")
+        if expected_model_hash not in text:
+            errors.append(f"{rel}: missing model hash {expected_model_hash}")
+        for total in ("27/27", "17/17"):
+            if total not in text:
+                errors.append(f"{rel}: missing browser total {total}")
+        for sbom in expected_sboms:
+            if sbom not in text:
+                errors.append(f"{rel}: missing SBOM reference {sbom}")
+
+        # Package names, hashes, sizes, and file counts.
+        package_pattern = re.compile(
+            r"-\s*Model-(?:free|backed)(?: package)?\s*:\s*`([^`]+)`\s*\n"
+            r"\s*-\s*SHA-256:\s*`([^`]+)`\s*\n"
+            r"\s*-\s*Size:\s*(\d+)\s*bytes\s*\n"
+            r"\s*-\s*Files:\s*(\d+)",
+            re.IGNORECASE,
+        )
+        matches = list(package_pattern.finditer(text))
+        parsed = {}
+        for match in matches:
+            parsed[match.group(1).strip()] = {
+                "sha256": match.group(2).strip(),
+                "size": int(match.group(3)),
+                "files": int(match.group(4)),
+            }
+        expected_packages = {p["name"]: p for p in manifest.get("packages", [])}
+        if len(matches) != len(expected_packages):
+            errors.append(
+                f"{rel}: expected {len(expected_packages)} package entries, found {len(matches)}"
+            )
+        if set(parsed) != set(expected_packages):
+            errors.append(f"{rel}: package names do not match manifest")
+        for name, package in expected_packages.items():
+            if name not in parsed:
+                continue
+            if parsed[name]["sha256"] != package["sha256"]:
+                errors.append(f"{rel}: stale package hash for {name}")
+            if parsed[name]["size"] != package["size"]:
+                errors.append(f"{rel}: stale package size for {name}")
+            if parsed[name]["files"] != package["fileCount"]:
+                errors.append(f"{rel}: stale file count for {name}")
+
+        # Security metadata in reports.
+        if bandit_findings is not None:
+            m = re.search(r"Bandit:\s*(\d+)\s+findings", text)
+            if not m or int(m.group(1)) != bandit_findings:
+                errors.append(f"{rel}: Bandit finding count does not match security result")
+        if "all three sboms" not in text.lower():
+            errors.append(f"{rel}: does not state that all three SBOMs were validated")
+        if "requirements.txt" not in text:
+            errors.append(f"{rel}: does not scope pip-audit to requirements.txt")
+        if osv_phrase not in text:
+            errors.append(f"{rel}: OSV extracted/queried counts do not match canonical evidence")
+        if "OSV did not query the Hugging Face model PURL" not in text:
+            errors.append(f"{rel}: missing Hugging Face OSV limitation")
+        if integration_branch not in text:
+            errors.append(f"{rel}: missing package integration branch")
+        if evidence_branch and evidence_branch not in text:
+            errors.append(f"{rel}: missing evidence branch")
+        if scan_commit and scan_commit not in text:
+            errors.append(f"{rel}: missing security scan commit {scan_commit}")
+
+    # Exact-ZIP reports must use the current package hashes.
+    for report_name in (
+        "qual_modelbacked_edge.json",
+        "qual_modelbacked_chrome.json",
+        "qual_public_edge.json",
+        "qual_public_chrome.json",
+    ):
+        path = os.path.join(here, report_name)
+        if not os.path.isfile(path):
+            continue
+        try:
+            data = _read_json(path)
+        except Exception as exc:
+            errors.append(f"{report_name}: cannot read: {exc}")
+            continue
+        if data.get("zip_sha256") not in expected_package_hashes:
+            errors.append(f"{report_name}: stale package hash")
+
+    # SBOM hashes, copy parity, source revision, and PURL provenance.
+    for s in manifest.get("sboms", []):
+        sbom_path = os.path.join(root, s["path"])
+        if not os.path.isfile(sbom_path):
+            errors.append(f"missing SBOM file {s['path']}")
+            continue
+        actual = hashlib.sha256(open(sbom_path, "rb").read()).hexdigest()
+        if actual != s["sha256"]:
+            errors.append(f"{s['path']}: hash mismatch {actual} != {s['sha256']}")
+        cdx_path = sbom_path.replace(".json", ".cdx.json")
+        if os.path.isfile(cdx_path):
+            if open(sbom_path, "rb").read() != open(cdx_path, "rb").read():
+                errors.append(f"{s['path']}: .json and .cdx.json copies differ")
+        try:
+            sbom = _read_json(sbom_path)
+        except Exception as exc:
+            errors.append(f"{s['path']}: cannot parse: {exc}")
+            continue
+        meta_props = sbom.get("metadata", {}).get("properties", [])
+        sc_values = [p.get("value") for p in meta_props if p.get("name") == "sourceCommit"]
+        if expected_commit not in sc_values:
+            errors.append(f"{s['path']}: sourceCommit property missing or stale")
+        meta_comp_purl = sbom.get("metadata", {}).get("component", {}).get("purl", "")
+        if meta_comp_purl and "pornguard-ai" in meta_comp_purl and expected_commit not in meta_comp_purl:
+            errors.append(f"{s['path']}: project PURL does not identify source revision")
+
+    # OSV counts must agree with sbom_purl_validation.json.
+    validation_path = os.path.join(here, "sbom_purl_validation.json")
+    try:
+        validation = _read_json(validation_path)
+    except Exception as exc:
+        errors.append(f"sbom_purl_validation.json: cannot read: {exc}")
+        validation = {}
+    for entry in osv_entries:
+        vkey = "public" if "public" in entry.get("path", "") else "model-backed" if "model_backed" in entry.get("path", "") else None
+        if vkey is None:
+            continue
+        v = validation.get(vkey, {})
+        if entry.get("packagesExtracted") != v.get("osvExtractedPackageCount"):
+            errors.append(f"{entry.get('path')}: packagesExtracted mismatch")
+        if entry.get("packagesMeaningfullyQueried") != v.get("osvMeaningfullyQueriedCount"):
+            errors.append(f"{entry.get('path')}: packagesMeaningfullyQueried mismatch")
+
+    # Actual package archives.
+    for p in manifest.get("packages", []):
+        path = os.path.join(root, p["name"])
+        if not os.path.isfile(path):
+            errors.append(f"missing package {p['name']}")
+            continue
+        actual_hash = hashlib.sha256(open(path, "rb").read()).hexdigest()
+        actual_size = os.path.getsize(path)
+        if actual_hash != p["sha256"]:
+            errors.append(f"{p['name']}: package hash mismatch")
+        if actual_size != p["size"]:
+            errors.append(f"{p['name']}: package size mismatch")
+
+    return errors
+
+
+def main():
+    errors = validate_release_evidence(ROOT)
+    if errors:
+        print("CONSISTENCY FAILURES:")
+        for error in errors:
+            print(f" - {error}")
+        sys.exit(1)
+    print("release manifest consistency: OK")
+
+
+if __name__ == "__main__":
+    main()

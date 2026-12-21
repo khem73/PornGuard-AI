@@ -2,7 +2,8 @@
 
 Date: 21 December 2026
 
-Integration branch: `release/final-candidate-reconciliation`
+Integration branch: `release/final-candidate-reconciliation` (package integration/build branch; not independently verified as the branch that assembled the ZIPs)
+Evidence branch: `fix/sprint26-release-evidence-integrity`
 
 Starting SHA: `af3ff5c4ee08f4a9a384303e5520c0caa75be54a`
 
@@ -12,11 +13,11 @@ Source SHA: `94cd1919de4befc07544f425fe20cd240280bc00`
 
 - Model-free: `dist/pornguard-ai-0.14.1-public-beta.zip`
   - SHA-256: `0a667fa0549f5d1009a06e7be35d376133818473e7db0646a5c5e494e1ee347c`
-  - Size: 5352620 bytes
+  - Size: 5352569 bytes
   - Files: 72
 - Model-backed: `dist/pornguard-ai-0.14.1-model-backed.zip`
   - SHA-256: `d06cb9813020c83e3656b2ea6bbde37185f8743c3f622cd52fa87d7b3c7dc0eb`
-  - Size: 27225613 bytes
+  - Size: 27225562 bytes
   - Files: 88
 
 ## Browser acceptance
@@ -32,12 +33,14 @@ Console errors: none in all four runs.
 
 ## Security
 
-- pip-audit: no known vulnerabilities in current `requirements.txt`.
+- pip-audit: no known vulnerabilities in current `requirements.txt` (requirements.txt only; not every dependency in the product).
 - OSV-Scanner: no vulnerabilities found in requirements scan.
+- OSV SBOM coverage: public 3 extracted / 1 meaningfully queried; model-backed 4 extracted / 2 meaningfully queried.
+- OSV did not query the Hugging Face model PURL; it rejected it as invalid.
 - Gitleaks: no leaks found after narrowly scoped allowlist for `extension/rules/adult.json`.
 - Semgrep: 0 findings in `extension/`.
-- Bandit: 0 high-severity findings; 9 low in `build.py`; 324 findings in `tools/` (313 low, 11 medium).
-- CycloneDX: both final SBOMs pass schema validation.
+- Bandit: 421 findings in the recorded scan; no high-severity findings. Medium findings are in non-shipped development tools and are documented.
+- CycloneDX: all three SBOMs pass schema validation.
 - `nudenet` is absent from `requirements.txt` and both distributable packages.
 
 ## Model provenance
