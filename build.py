@@ -78,7 +78,7 @@ PUBLIC_REQUIRED_EXTRA = [
 
 def required_files(profile: str) -> list[str]:
     if profile == "public":
-        base = [name for name in REQUIRED_MODEL_BACKED if name not in FORBIDDEN_PUBLIC and name != "vendor/public_suffix_list/LICENSE"]
+        base = [name for name in REQUIRED_MODEL_BACKED if name not in FORBIDDEN_PUBLIC and name not in ("vendor/public_suffix_list/LICENSE", "MODEL_DISTRIBUTION_STATUS.json")]
         return base + PUBLIC_REQUIRED_EXTRA
     return list(REQUIRED_MODEL_BACKED)
 
@@ -106,6 +106,8 @@ def read_model_evidence() -> tuple[dict | None, list[str]]:
         "record_type": "model_evidence_only_not_distribution_approval",
         "model_spdx": "Apache-2.0",
         "model_licence_verified": True,
+        "model_release": "v0.10-preview",
+        "model_training_run": "s1-v5.1-nano",
         "publisher_declared_commercial_use": True,
         "model_revision": MODEL_REVISION,
         "model_sha256": MODEL_SHA256,
