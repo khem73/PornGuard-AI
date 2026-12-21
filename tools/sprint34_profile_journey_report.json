@@ -1,0 +1,17 @@
+{
+  "browser_automation_available": false,
+  "browsers_found": {
+    "edge": null,
+    "chrome": null
+  },
+  "checks": [
+    {
+      "name": "user_journey_check.mjs",
+      "passed": true,
+      "stdout": "profile-user-journey-module-checks-ok",
+      "stderr": ""
+    }
+  ],
+  "status": "BROWSER_AUTOMATION_BLOCKED",
+  "note": "Module checks are not browser verification."
+}
