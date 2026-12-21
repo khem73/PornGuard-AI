@@ -1,0 +1,220 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "name": "PornGuard AI",
+      "version": "0.14.1",
+      "type": "application"
+    },
+    "profile": "model-backed",
+    "package_sha256": "d93fbee489cf5beed9f8b1c7004c5a701932a27acbc5065780cf717f6212ab65"
+  },
+  "components": [
+    {
+      "name": "PornGuard AI",
+      "version": "0.14.1",
+      "type": "application",
+      "license": "AGPL-3.0",
+      "supplier": "PornGuard AI project",
+      "classification": "first-party"
+    },
+    {
+      "name": "NotSoSafety vision nano",
+      "version": "v0.10-preview",
+      "type": "machine-learning-model",
+      "license": "Apache-2.0",
+      "purl": "pkg:huggingface/NotSoCompany/notsosafety-vision-nano@2b91a4a71e722fd2029d9a6d06f63022a8750fe5",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675"
+        }
+      ],
+      "properties": [
+        {
+          "name": "revision",
+          "value": "2b91a4a71e722fd2029d9a6d06f63022a8750fe5"
+        },
+        {
+          "name": "size",
+          "value": "19870256"
+        }
+      ]
+    },
+    {
+      "name": "onnxruntime-web",
+      "version": "1.31.1",
+      "type": "library",
+      "license": "MIT",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c21d9c326d453a4a61398270c804d5979e118540597cb0c07f7b3d64e6098234"
+        }
+      ],
+      "properties": [
+        {
+          "name": "file",
+          "value": "vendor/ort/ort.wasm.min.mjs"
+        }
+      ]
+    },
+    {
+      "name": "onnxruntime-web",
+      "version": "1.31.1",
+      "type": "library",
+      "license": "MIT",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3"
+        }
+      ],
+      "properties": [
+        {
+          "name": "file",
+          "value": "vendor/ort/ort-wasm-simd-threaded.mjs"
+        }
+      ]
+    },
+    {
+      "name": "onnxruntime-web",
+      "version": "1.31.1",
+      "type": "library",
+      "license": "MIT",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "file",
+          "value": "vendor/ort/ort-wasm-simd-threaded.wasm"
+        }
+      ]
+    },
+    {
+      "name": "NotSoSafety license bundle",
+      "version": "v0.10-preview",
+      "type": "data",
+      "license": "Apache-2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ae9a9240cf7e39f2e71c5127f4e7b74469b8bf6145aaadfcde8e006fa23ca56d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "file",
+          "value": "third_party_licenses/notsosafety/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "NotSoSafety license bundle",
+      "version": "v0.10-preview",
+      "type": "data",
+      "license": "Apache-2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "16863a9c8d91ef60ff8313d72cd64af56695834a9e1b7e5265c0b45c754ac307"
+        }
+      ],
+      "properties": [
+        {
+          "name": "file",
+          "value": "third_party_licenses/notsosafety/NOTICE"
+        }
+      ]
+    },
+    {
+      "name": "NotSoSafety license bundle",
+      "version": "v0.10-preview",
+      "type": "data",
+      "license": "Apache-2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0bcfa6cd0e32cf296d7902d4d62450b60d7644369f375124665d0e66e3288cec"
+        }
+      ],
+      "properties": [
+        {
+          "name": "file",
+          "value": "third_party_licenses/notsosafety/CREDITS.jsonl.gz"
+        }
+      ]
+    },
+    {
+      "name": "Public Suffix List",
+      "version": "d55ac0cfb7319178f9a0fa26a12a5d259a553226",
+      "type": "data",
+      "license": "MPL-2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172"
+        }
+      ]
+    },
+    {
+      "name": "LICENSE",
+      "type": "file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+        }
+      ]
+    },
+    {
+      "name": "THIRD_PARTY_NOTICES.md",
+      "type": "file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0fed4c10085851a9287cb9338b3ddd0e414ba98ea5c1a5ae1edcced1628cf73a"
+        }
+      ]
+    },
+    {
+      "name": "nudenet>=3.4",
+      "type": "library",
+      "scope": "development",
+      "classification": "development-only"
+    },
+    {
+      "name": "flask>=3.0",
+      "type": "library",
+      "scope": "development",
+      "classification": "development-only"
+    },
+    {
+      "name": "pillow>=10.0",
+      "type": "library",
+      "scope": "development",
+      "classification": "development-only"
+    },
+    {
+      "name": "requests>=2.31",
+      "type": "library",
+      "scope": "development",
+      "classification": "development-only"
+    },
+    {
+      "name": "numpy>=1.26",
+      "type": "library",
+      "scope": "development",
+      "classification": "development-only"
+    }
+  ]
+}

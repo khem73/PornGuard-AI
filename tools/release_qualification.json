@@ -1,0 +1,50 @@
+{
+  "starting_branch": "release/release-readiness-corrections",
+  "starting_sha": "bde8a8cc5521aa16044ee09412ab9864a496ed31",
+  "final_branch": "feature/release-package-security-qualification",
+  "final_sha": "6cef8a63c9ca61bccdfb08227e8fb70f7928c9f7",
+  "packages": {
+    "model_free": {
+      "zip": "dist/pornguard-ai-0.14.1-public-beta.zip",
+      "sha256": "1a88db84c012cb95e76d6ebc928cbf4fdd1d57e26126b958bb2e1c61b6ccf191",
+      "inventory": "tools/public_beta_zip_inventory.json",
+      "sbom": "tools/sbom_public.json",
+      "browser_tests": [
+        "tools/package_zip_public_edge.json",
+        "tools/package_zip_public_chrome.json"
+      ]
+    },
+    "model_backed": {
+      "zip": "dist/pornguard-ai-0.14.1-model-backed.zip",
+      "sha256": "d93fbee489cf5beed9f8b1c7004c5a701932a27acbc5065780cf717f6212ab65",
+      "inventory": "tools/model_backed_zip_inventory.json",
+      "sbom": "tools/sbom_model_backed.json",
+      "browser_tests": [
+        "tools/package_zip_modelbacked_edge.json",
+        "tools/package_zip_modelbacked_chrome.json"
+      ]
+    }
+  },
+  "tests": {
+    "model_release_evidence_test": "PASS",
+    "licensing_package_test": "PASS",
+    "model_free_build_test": "PASS",
+    "browser_smoke_edge": "PASS (17/17)",
+    "browser_smoke_chrome": "PASS (17/17)",
+    "browser_status_edge": "PASS (18/0)",
+    "package_zip_browser_tests": "PASS (9/9 each, 4 runs)"
+  },
+  "vulnerability_scanning": "NOT_RUN",
+  "legal_flags": {
+    "training_data_cleared": false,
+    "training_data_review_status": "not_independently_audited",
+    "public_distribution_authorized": false
+  },
+  "not_run": [
+    "Vulnerability scanning",
+    "Secret scanning",
+    "Static application security analysis",
+    "Packaged-build security inspection beyond ZIP inventory"
+  ],
+  "conclusion": "Technical package, browser, privacy and licence checks pass. Legal/ownership gates remain pending."
+}
