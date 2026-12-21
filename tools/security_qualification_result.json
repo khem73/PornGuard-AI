@@ -1,9 +1,9 @@
 {
   "repository": "khem73/PornGuard-AI",
-  "branch": "release/final-candidate-reconciliation",
-  "sourceCommit": "aed1a2b4820434d1a66e7769373b9d8986ba11bf",
-  "timestamp": "2026-12-21T15:16:27Z",
-  "durationSeconds": 59.03,
+  "branch": "fix/download-redirects-and-sbom-purls",
+  "sourceCommit": "7c192882ec1cdf853289947140e224be99aa73df",
+  "timestamp": "2026-12-21T15:33:51Z",
+  "durationSeconds": 59.35,
   "gates": [
     {
       "name": "message-validation",
@@ -57,7 +57,7 @@
       "name": "bandit",
       "ok": true,
       "mandatory": true,
-      "detail": "version=bandit.EXE 1.9.4; findings=342"
+      "detail": "version=bandit.EXE 1.9.4; findings=393"
     },
     {
       "name": "cyclonedx-schema-validation",
@@ -109,7 +109,7 @@
       "command": "bandit -r build.py tools",
       "target": "Python build and development scripts",
       "result": "PASS_WITH_FINDINGS",
-      "findings": 342,
+      "findings": 393,
       "limitations": "No high-severity findings; medium findings are in non-shipped development tools and are documented."
     },
     {

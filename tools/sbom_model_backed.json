@@ -4,9 +4,11 @@
   "version": 1,
   "metadata": {
     "component": {
+      "bom-ref": "pkg:github/khem73/PornGuard-AI@7c192882ec1cdf853289947140e224be99aa73df",
       "name": "PornGuard AI",
       "version": "0.14.1",
-      "type": "application"
+      "type": "application",
+      "purl": "pkg:github/khem73/PornGuard-AI@7c192882ec1cdf853289947140e224be99aa73df"
     },
     "properties": [
       {
@@ -16,14 +18,20 @@
       {
         "name": "package_sha256",
         "value": "d06cb9813020c83e3656b2ea6bbde37185f8743c3f622cd52fa87d7b3c7dc0eb"
+      },
+      {
+        "name": "sourceCommit",
+        "value": "7c192882ec1cdf853289947140e224be99aa73df"
       }
     ]
   },
   "components": [
     {
+      "bom-ref": "pkg:github/khem73/PornGuard-AI@7c192882ec1cdf853289947140e224be99aa73df",
       "name": "PornGuard AI",
       "version": "0.14.1",
       "type": "application",
+      "purl": "pkg:github/khem73/PornGuard-AI@7c192882ec1cdf853289947140e224be99aa73df",
       "licenses": [
         {
           "license": {
@@ -33,12 +41,20 @@
       ],
       "supplier": {
         "name": "PornGuard AI project"
-      }
+      },
+      "properties": [
+        {
+          "name": "sourceCommit",
+          "value": "7c192882ec1cdf853289947140e224be99aa73df"
+        }
+      ]
     },
     {
+      "bom-ref": "pkg:huggingface/NotSoCompany/notsosafety-vision-nano@2b91a4a71e722fd2029d9a6d06f63022a8750fe5",
       "name": "NotSoSafety vision nano",
       "version": "v0.10-preview",
       "type": "machine-learning-model",
+      "purl": "pkg:huggingface/NotSoCompany/notsosafety-vision-nano@2b91a4a71e722fd2029d9a6d06f63022a8750fe5",
       "licenses": [
         {
           "license": {
@@ -46,7 +62,6 @@
           }
         }
       ],
-      "purl": "pkg:huggingface/NotSoCompany/notsosafety-vision-nano@2b91a4a71e722fd2029d9a6d06f63022a8750fe5",
       "hashes": [
         {
           "alg": "SHA-256",
@@ -61,13 +76,19 @@
         {
           "name": "size",
           "value": "19870256"
+        },
+        {
+          "name": "trainingDataReviewStatus",
+          "value": "not_independently_audited"
         }
       ]
     },
     {
+      "bom-ref": "pkg:npm/onnxruntime-web@1.31.1",
       "name": "onnxruntime-web",
       "version": "1.31.1",
       "type": "library",
+      "purl": "pkg:npm/onnxruntime-web@1.31.1",
       "licenses": [
         {
           "license": {
@@ -76,6 +97,21 @@
         }
       ],
       "scope": "required",
+      "properties": [
+        {
+          "name": "source",
+          "value": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/"
+        },
+        {
+          "name": "transitiveNotice",
+          "value": "Emscripten and musl identities are not individually established; retain bundled notices."
+        }
+      ]
+    },
+    {
+      "bom-ref": "file:vendor/ort/ort.wasm.min.mjs",
+      "name": "ort.wasm.min.mjs",
+      "type": "file",
       "hashes": [
         {
           "alg": "SHA-256",
@@ -84,23 +120,19 @@
       ],
       "properties": [
         {
-          "name": "file",
+          "name": "package",
+          "value": "onnxruntime-web"
+        },
+        {
+          "name": "path",
           "value": "vendor/ort/ort.wasm.min.mjs"
         }
       ]
     },
     {
-      "name": "onnxruntime-web",
-      "version": "1.31.1",
-      "type": "library",
-      "licenses": [
-        {
-          "license": {
-            "name": "MIT"
-          }
-        }
-      ],
-      "scope": "required",
+      "bom-ref": "file:vendor/ort/ort-wasm-simd-threaded.mjs",
+      "name": "ort-wasm-simd-threaded.mjs",
+      "type": "file",
       "hashes": [
         {
           "alg": "SHA-256",
@@ -109,23 +141,19 @@
       ],
       "properties": [
         {
-          "name": "file",
+          "name": "package",
+          "value": "onnxruntime-web"
+        },
+        {
+          "name": "path",
           "value": "vendor/ort/ort-wasm-simd-threaded.mjs"
         }
       ]
     },
     {
-      "name": "onnxruntime-web",
-      "version": "1.31.1",
-      "type": "library",
-      "licenses": [
-        {
-          "license": {
-            "name": "MIT"
-          }
-        }
-      ],
-      "scope": "required",
+      "bom-ref": "file:vendor/ort/ort-wasm-simd-threaded.wasm",
+      "name": "ort-wasm-simd-threaded.wasm",
+      "type": "file",
       "hashes": [
         {
           "alg": "SHA-256",
@@ -134,14 +162,18 @@
       ],
       "properties": [
         {
-          "name": "file",
+          "name": "package",
+          "value": "onnxruntime-web"
+        },
+        {
+          "name": "path",
           "value": "vendor/ort/ort-wasm-simd-threaded.wasm"
         }
       ]
     },
     {
-      "name": "NotSoSafety license bundle",
-      "version": "v0.10-preview",
+      "bom-ref": "file:third_party_licenses/notsosafety/LICENSE",
+      "name": "LICENSE",
       "type": "file",
       "licenses": [
         {
@@ -158,14 +190,18 @@
       ],
       "properties": [
         {
-          "name": "file",
+          "name": "package",
+          "value": "notsosafety-vision-nano"
+        },
+        {
+          "name": "path",
           "value": "third_party_licenses/notsosafety/LICENSE"
         }
       ]
     },
     {
-      "name": "NotSoSafety license bundle",
-      "version": "v0.10-preview",
+      "bom-ref": "file:third_party_licenses/notsosafety/NOTICE",
+      "name": "NOTICE",
       "type": "file",
       "licenses": [
         {
@@ -182,14 +218,18 @@
       ],
       "properties": [
         {
-          "name": "file",
+          "name": "package",
+          "value": "notsosafety-vision-nano"
+        },
+        {
+          "name": "path",
           "value": "third_party_licenses/notsosafety/NOTICE"
         }
       ]
     },
     {
-      "name": "NotSoSafety license bundle",
-      "version": "v0.10-preview",
+      "bom-ref": "file:third_party_licenses/notsosafety/CREDITS.jsonl.gz",
+      "name": "CREDITS.jsonl.gz",
       "type": "file",
       "licenses": [
         {
@@ -206,14 +246,44 @@
       ],
       "properties": [
         {
-          "name": "file",
+          "name": "package",
+          "value": "notsosafety-vision-nano"
+        },
+        {
+          "name": "path",
           "value": "third_party_licenses/notsosafety/CREDITS.jsonl.gz"
         }
       ]
     },
     {
+      "bom-ref": "pkg:github/publicsuffix/list@d55ac0cfb7319178f9a0fa26a12a5d259a553226",
       "name": "Public Suffix List",
       "version": "d55ac0cfb7319178f9a0fa26a12a5d259a553226",
+      "type": "library",
+      "purl": "pkg:github/publicsuffix/list@d55ac0cfb7319178f9a0fa26a12a5d259a553226",
+      "licenses": [
+        {
+          "license": {
+            "name": "MPL-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dead1f96af5589bb45128a6d811d927e34557a3bffe12d0b17449588b565b7fb"
+        }
+      ],
+      "properties": [
+        {
+          "name": "source",
+          "value": "https://github.com/publicsuffix/list"
+        }
+      ]
+    },
+    {
+      "bom-ref": "file:vendor/public_suffix_list/LICENSE",
+      "name": "public_suffix_list LICENSE",
       "type": "file",
       "licenses": [
         {
@@ -227,9 +297,105 @@
           "alg": "SHA-256",
           "content": "66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172"
         }
+      ],
+      "properties": [
+        {
+          "name": "package",
+          "value": "publicsuffix/list"
+        }
       ]
     },
     {
+      "bom-ref": "component:stevenblack-hosts",
+      "name": "StevenBlack hosts porn-only domain data",
+      "version": "unavailable",
+      "type": "data",
+      "purl": "pkg:github/StevenBlack/hosts",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "source",
+          "value": "https://github.com/StevenBlack/hosts"
+        },
+        {
+          "name": "exactRevision",
+          "value": "unavailable; not invented"
+        },
+        {
+          "name": "licenseFile",
+          "value": "third_party_licenses/StevenBlack-hosts-license.txt"
+        }
+      ]
+    },
+    {
+      "bom-ref": "file:third_party_licenses/StevenBlack-hosts-license.txt",
+      "name": "StevenBlack-hosts-license.txt",
+      "type": "file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8fea4b3d2ea66f1186ab6a029231441d6f3a9b4a36648d63711eb25f9eb72aa5"
+        }
+      ],
+      "properties": [
+        {
+          "name": "package",
+          "value": "StevenBlack/hosts"
+        }
+      ]
+    },
+    {
+      "bom-ref": "component:oisd-nsfw",
+      "name": "OISD nsfw domain data",
+      "version": "unavailable",
+      "type": "data",
+      "licenses": [
+        {
+          "license": {
+            "name": "GPL-3.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "source",
+          "value": "https://nsfw.oisd.nl/domainswild"
+        },
+        {
+          "name": "exactSnapshot",
+          "value": "unavailable; not invented"
+        },
+        {
+          "name": "licenseFile",
+          "value": "third_party_licenses/oisd-LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "bom-ref": "file:third_party_licenses/oisd-LICENSE.txt",
+      "name": "oisd-LICENSE.txt",
+      "type": "file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        }
+      ],
+      "properties": [
+        {
+          "name": "package",
+          "value": "oisd"
+        }
+      ]
+    },
+    {
+      "bom-ref": "file:LICENSE",
       "name": "LICENSE",
       "type": "file",
       "hashes": [
@@ -237,9 +403,16 @@
           "alg": "SHA-256",
           "content": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
         }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "LICENSE"
+        }
       ]
     },
     {
+      "bom-ref": "file:THIRD_PARTY_NOTICES.md",
       "name": "THIRD_PARTY_NOTICES.md",
       "type": "file",
       "hashes": [
@@ -247,50 +420,107 @@
           "alg": "SHA-256",
           "content": "0fed4c10085851a9287cb9338b3ddd0e414ba98ea5c1a5ae1edcced1628cf73a"
         }
-      ]
-    },
-    {
-      "name": "flask>=3.0",
-      "type": "library",
-      "scope": "optional",
+      ],
       "properties": [
         {
-          "name": "development-only",
-          "value": "true"
+          "name": "path",
+          "value": "THIRD_PARTY_NOTICES.md"
         }
       ]
     },
     {
-      "name": "pillow>=10.0",
-      "type": "library",
-      "scope": "optional",
+      "bom-ref": "file:third_party_licenses/onnxruntime-LICENSE.txt",
+      "name": "onnxruntime-LICENSE.txt",
+      "type": "file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c"
+        }
+      ],
       "properties": [
         {
-          "name": "development-only",
-          "value": "true"
+          "name": "path",
+          "value": "third_party_licenses/onnxruntime-LICENSE.txt"
         }
       ]
     },
     {
-      "name": "requests>=2.31",
-      "type": "library",
-      "scope": "optional",
+      "bom-ref": "file:third_party_licenses/onnxruntime-ThirdPartyNotices.txt",
+      "name": "onnxruntime-ThirdPartyNotices.txt",
+      "type": "file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "143764b952fdb1a7c69ce653bfba74a7744d6a8a573bfb73e235fba356c83de3"
+        }
+      ],
       "properties": [
         {
-          "name": "development-only",
-          "value": "true"
+          "name": "path",
+          "value": "third_party_licenses/onnxruntime-ThirdPartyNotices.txt"
         }
       ]
     },
     {
-      "name": "numpy>=1.26",
-      "type": "library",
-      "scope": "optional",
+      "bom-ref": "file:third_party_licenses/onnx-LICENSE.txt",
+      "name": "onnx-LICENSE.txt",
+      "type": "file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ],
       "properties": [
         {
-          "name": "development-only",
-          "value": "true"
+          "name": "path",
+          "value": "third_party_licenses/onnx-LICENSE.txt"
         }
+      ]
+    },
+    {
+      "bom-ref": "file:third_party_licenses/emscripten-LICENSE.txt",
+      "name": "emscripten-LICENSE.txt",
+      "type": "file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "third_party_licenses/emscripten-LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "bom-ref": "file:third_party_licenses/musl-COPYRIGHT.txt",
+      "name": "musl-COPYRIGHT.txt",
+      "type": "file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b870108ec5e7790e9f9919064f1b9421d62d5f9b0e6c230c6adf7ea2da62e97b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "third_party_licenses/musl-COPYRIGHT.txt"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:github/khem73/PornGuard-AI@7c192882ec1cdf853289947140e224be99aa73df",
+      "dependsOn": [
+        "pkg:npm/onnxruntime-web@1.31.1",
+        "pkg:huggingface/NotSoCompany/notsosafety-vision-nano@2b91a4a71e722fd2029d9a6d06f63022a8750fe5",
+        "pkg:github/publicsuffix/list@d55ac0cfb7319178f9a0fa26a12a5d259a553226"
       ]
     }
   ]

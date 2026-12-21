@@ -4,9 +4,11 @@
   "version": 1,
   "metadata": {
     "component": {
+      "bom-ref": "pkg:github/khem73/PornGuard-AI@7c192882ec1cdf853289947140e224be99aa73df",
       "name": "PornGuard AI",
       "version": "0.14.1",
-      "type": "application"
+      "type": "application",
+      "purl": "pkg:github/khem73/PornGuard-AI@7c192882ec1cdf853289947140e224be99aa73df"
     },
     "properties": [
       {
@@ -16,14 +18,20 @@
       {
         "name": "package_sha256",
         "value": "0a667fa0549f5d1009a06e7be35d376133818473e7db0646a5c5e494e1ee347c"
+      },
+      {
+        "name": "sourceCommit",
+        "value": "7c192882ec1cdf853289947140e224be99aa73df"
       }
     ]
   },
   "components": [
     {
+      "bom-ref": "pkg:github/khem73/PornGuard-AI@7c192882ec1cdf853289947140e224be99aa73df",
       "name": "PornGuard AI",
       "version": "0.14.1",
       "type": "application",
+      "purl": "pkg:github/khem73/PornGuard-AI@7c192882ec1cdf853289947140e224be99aa73df",
       "licenses": [
         {
           "license": {
@@ -33,11 +41,17 @@
       ],
       "supplier": {
         "name": "PornGuard AI project"
-      }
+      },
+      "properties": [
+        {
+          "name": "sourceCommit",
+          "value": "7c192882ec1cdf853289947140e224be99aa73df"
+        }
+      ]
     },
     {
-      "name": "NotSoSafety license bundle",
-      "version": "v0.10-preview",
+      "bom-ref": "file:third_party_licenses/notsosafety/LICENSE",
+      "name": "LICENSE",
       "type": "file",
       "licenses": [
         {
@@ -54,14 +68,18 @@
       ],
       "properties": [
         {
-          "name": "file",
+          "name": "package",
+          "value": "notsosafety-vision-nano"
+        },
+        {
+          "name": "path",
           "value": "third_party_licenses/notsosafety/LICENSE"
         }
       ]
     },
     {
-      "name": "NotSoSafety license bundle",
-      "version": "v0.10-preview",
+      "bom-ref": "file:third_party_licenses/notsosafety/NOTICE",
+      "name": "NOTICE",
       "type": "file",
       "licenses": [
         {
@@ -78,14 +96,18 @@
       ],
       "properties": [
         {
-          "name": "file",
+          "name": "package",
+          "value": "notsosafety-vision-nano"
+        },
+        {
+          "name": "path",
           "value": "third_party_licenses/notsosafety/NOTICE"
         }
       ]
     },
     {
-      "name": "NotSoSafety license bundle",
-      "version": "v0.10-preview",
+      "bom-ref": "file:third_party_licenses/notsosafety/CREDITS.jsonl.gz",
+      "name": "CREDITS.jsonl.gz",
       "type": "file",
       "licenses": [
         {
@@ -102,12 +124,132 @@
       ],
       "properties": [
         {
-          "name": "file",
+          "name": "package",
+          "value": "notsosafety-vision-nano"
+        },
+        {
+          "name": "path",
           "value": "third_party_licenses/notsosafety/CREDITS.jsonl.gz"
         }
       ]
     },
     {
+      "bom-ref": "pkg:github/publicsuffix/list@d55ac0cfb7319178f9a0fa26a12a5d259a553226",
+      "name": "Public Suffix List",
+      "version": "d55ac0cfb7319178f9a0fa26a12a5d259a553226",
+      "type": "library",
+      "purl": "pkg:github/publicsuffix/list@d55ac0cfb7319178f9a0fa26a12a5d259a553226",
+      "licenses": [
+        {
+          "license": {
+            "name": "MPL-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dead1f96af5589bb45128a6d811d927e34557a3bffe12d0b17449588b565b7fb"
+        }
+      ],
+      "properties": [
+        {
+          "name": "source",
+          "value": "https://github.com/publicsuffix/list"
+        }
+      ]
+    },
+    {
+      "bom-ref": "component:stevenblack-hosts",
+      "name": "StevenBlack hosts porn-only domain data",
+      "version": "unavailable",
+      "type": "data",
+      "purl": "pkg:github/StevenBlack/hosts",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "source",
+          "value": "https://github.com/StevenBlack/hosts"
+        },
+        {
+          "name": "exactRevision",
+          "value": "unavailable; not invented"
+        },
+        {
+          "name": "licenseFile",
+          "value": "third_party_licenses/StevenBlack-hosts-license.txt"
+        }
+      ]
+    },
+    {
+      "bom-ref": "file:third_party_licenses/StevenBlack-hosts-license.txt",
+      "name": "StevenBlack-hosts-license.txt",
+      "type": "file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8fea4b3d2ea66f1186ab6a029231441d6f3a9b4a36648d63711eb25f9eb72aa5"
+        }
+      ],
+      "properties": [
+        {
+          "name": "package",
+          "value": "StevenBlack/hosts"
+        }
+      ]
+    },
+    {
+      "bom-ref": "component:oisd-nsfw",
+      "name": "OISD nsfw domain data",
+      "version": "unavailable",
+      "type": "data",
+      "licenses": [
+        {
+          "license": {
+            "name": "GPL-3.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "source",
+          "value": "https://nsfw.oisd.nl/domainswild"
+        },
+        {
+          "name": "exactSnapshot",
+          "value": "unavailable; not invented"
+        },
+        {
+          "name": "licenseFile",
+          "value": "third_party_licenses/oisd-LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "bom-ref": "file:third_party_licenses/oisd-LICENSE.txt",
+      "name": "oisd-LICENSE.txt",
+      "type": "file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        }
+      ],
+      "properties": [
+        {
+          "name": "package",
+          "value": "oisd"
+        }
+      ]
+    },
+    {
+      "bom-ref": "file:LICENSE",
       "name": "LICENSE",
       "type": "file",
       "hashes": [
@@ -115,9 +257,16 @@
           "alg": "SHA-256",
           "content": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
         }
+      ],
+      "properties": [
+        {
+          "name": "path",
+          "value": "LICENSE"
+        }
       ]
     },
     {
+      "bom-ref": "file:THIRD_PARTY_NOTICES.md",
       "name": "THIRD_PARTY_NOTICES.md",
       "type": "file",
       "hashes": [
@@ -125,50 +274,20 @@
           "alg": "SHA-256",
           "content": "58e300c3fbfecd53adfedf646a63094e4aeddfcac1785c89d4481e2a1bc1b203"
         }
-      ]
-    },
-    {
-      "name": "flask>=3.0",
-      "type": "library",
-      "scope": "optional",
+      ],
       "properties": [
         {
-          "name": "development-only",
-          "value": "true"
+          "name": "path",
+          "value": "THIRD_PARTY_NOTICES.md"
         }
       ]
-    },
+    }
+  ],
+  "dependencies": [
     {
-      "name": "pillow>=10.0",
-      "type": "library",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "development-only",
-          "value": "true"
-        }
-      ]
-    },
-    {
-      "name": "requests>=2.31",
-      "type": "library",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "development-only",
-          "value": "true"
-        }
-      ]
-    },
-    {
-      "name": "numpy>=1.26",
-      "type": "library",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "development-only",
-          "value": "true"
-        }
+      "ref": "pkg:github/khem73/PornGuard-AI@7c192882ec1cdf853289947140e224be99aa73df",
+      "dependsOn": [
+        "pkg:github/publicsuffix/list@d55ac0cfb7319178f9a0fa26a12a5d259a553226"
       ]
     }
   ]

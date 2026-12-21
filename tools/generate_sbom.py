@@ -1,12 +1,21 @@
 #!/usr/bin/env python3
-"""Generate a lightweight JSON SBOM from a package inventory."""
+"""Generate CycloneDX SBOMs from package inventories."""
 
 import argparse
 import hashlib
 import json
 import os
+import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SOURCE_COMMIT = "7c192882ec1cdf853289947140e224be99aa73df"
+
+PURL_PROJECT = "pkg:github/khem73/PornGuard-AI@" + SOURCE_COMMIT
+PURL_MODEL = "pkg:huggingface/NotSoCompany/notsosafety-vision-nano@2b91a4a71e722fd2029d9a6d06f63022a8750fe5"
+PURL_ORT = "pkg:npm/onnxruntime-web@1.31.1"
+PURL_PSL = "pkg:github/publicsuffix/list@d55ac0cfb7319178f9a0fa26a12a5d259a553226"
+PURL_STEVENBLACK = "pkg:github/StevenBlack/hosts"
+PURL_OISD = "pkg:url/nsfw.oisd.nl/domainswild"
 
 
 def sha256_file(path):
@@ -22,76 +31,233 @@ def load_inventory(path):
         return json.load(fh)
 
 
-def make_sbom(profile, inventory):
+def find_entry(inventory, path):
+    return next((f for f in inventory["files"] if f["path"] == path), None)
+
+
+def file_component(bom_ref, name, entry, component_type="file", licenses=None, purl=None, properties=None):
+    component = {
+        "bom-ref": bom_ref,
+        "name": name,
+        "type": component_type,
+    }
+    if purl:
+        component["purl"] = purl
+    if licenses:
+        component["licenses"] = [{"license": {"name": lic}} for lic in licenses]
+    if entry:
+        component["hashes"] = [{"alg": "SHA-256", "content": entry["sha256"]}]
+    if properties:
+        component["properties"] = properties
+    return component
+
+
+def make_production_sbom(profile, inventory):
     components = []
-    # Project itself
+    dependencies = []
+
+    # Application project.
+    project_ref = PURL_PROJECT
     components.append({
+        "bom-ref": project_ref,
         "name": "PornGuard AI",
         "version": "0.14.1",
         "type": "application",
+        "purl": project_ref,
         "licenses": [{"license": {"name": "AGPL-3.0"}}],
         "supplier": {"name": "PornGuard AI project"},
+        "properties": [{"name": "sourceCommit", "value": SOURCE_COMMIT}],
     })
-    # Model artifact if present
-    model_entry = next((f for f in inventory["files"] if f["path"] == "models/notsosafety-nano.onnx"), None)
+
+    # Model artifact.
+    model_entry = find_entry(inventory, "models/notsosafety-nano.onnx")
+    model_ref = PURL_MODEL
     if model_entry:
         components.append({
+            "bom-ref": model_ref,
             "name": "NotSoSafety vision nano",
             "version": "v0.10-preview",
             "type": "machine-learning-model",
+            "purl": model_ref,
             "licenses": [{"license": {"name": "Apache-2.0"}}],
-            "purl": "pkg:huggingface/NotSoCompany/notsosafety-vision-nano@2b91a4a71e722fd2029d9a6d06f63022a8750fe5",
             "hashes": [{"alg": "SHA-256", "content": model_entry["sha256"]}],
             "properties": [
                 {"name": "revision", "value": "2b91a4a71e722fd2029d9a6d06f63022a8750fe5"},
                 {"name": "size", "value": str(model_entry["size"])},
+                {"name": "trainingDataReviewStatus", "value": "not_independently_audited"},
             ],
         })
-    # ONNX Runtime files
-    for ort_name in ("ort.wasm.min.mjs", "ort-wasm-simd-threaded.mjs", "ort-wasm-simd-threaded.wasm"):
-        entry = next((f for f in inventory["files"] if f["path"] == f"vendor/ort/{ort_name}"), None)
-        if entry:
-            components.append({
-                "name": "onnxruntime-web",
-                "version": "1.31.1",
-                "type": "library",
-                "licenses": [{"license": {"name": "MIT"}}],
-                "scope": "required",
-                "hashes": [{"alg": "SHA-256", "content": entry["sha256"]}],
-                "properties": [{"name": "file", "value": entry["path"]}],
-            })
-    # NotSoSafety license/notice/credits
-    for p in ("third_party_licenses/notsosafety/LICENSE", "third_party_licenses/notsosafety/NOTICE", "third_party_licenses/notsosafety/CREDITS.jsonl.gz"):
-        entry = next((f for f in inventory["files"] if f["path"] == p), None)
-        if entry:
-            components.append({
-                "name": "NotSoSafety license bundle",
-                "version": "v0.10-preview",
-                "type": "file",
-                "licenses": [{"license": {"name": "Apache-2.0"}}],
-                "hashes": [{"alg": "SHA-256", "content": entry["sha256"]}],
-                "properties": [{"name": "file", "value": entry["path"]}],
-            })
-    # Public Suffix List
-    entry = next((f for f in inventory["files"] if f["path"] == "vendor/public_suffix_list/LICENSE"), None)
-    if entry:
+
+    # One package identity for ONNX Runtime Web, even though three files ship.
+    ort_entry = find_entry(inventory, "vendor/ort/ort.wasm.min.mjs")
+    if ort_entry:
         components.append({
+            "bom-ref": PURL_ORT,
+            "name": "onnxruntime-web",
+            "version": "1.31.1",
+            "type": "library",
+            "purl": PURL_ORT,
+            "licenses": [{"license": {"name": "MIT"}}],
+            "scope": "required",
+            "properties": [
+                {"name": "source", "value": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/"},
+                {"name": "transitiveNotice", "value": "Emscripten and musl identities are not individually established; retain bundled notices."},
+            ],
+        })
+        for ort_name in ("ort.wasm.min.mjs", "ort-wasm-simd-threaded.mjs", "ort-wasm-simd-threaded.wasm"):
+            entry = find_entry(inventory, f"vendor/ort/{ort_name}")
+            if entry:
+                components.append(file_component(
+                    f"file:vendor/ort/{ort_name}",
+                    ort_name,
+                    entry,
+                    component_type="file",
+                    properties=[
+                        {"name": "package", "value": "onnxruntime-web"},
+                        {"name": "path", "value": entry["path"]},
+                    ],
+                ))
+
+    # NotSoSafety license and notice files remain associated with the model.
+    for rel in ("third_party_licenses/notsosafety/LICENSE", "third_party_licenses/notsosafety/NOTICE", "third_party_licenses/notsosafety/CREDITS.jsonl.gz"):
+        entry = find_entry(inventory, rel)
+        if entry:
+            components.append(file_component(
+                f"file:{rel}",
+                os.path.basename(rel),
+                entry,
+                component_type="file",
+                licenses=["Apache-2.0"],
+                properties=[{"name": "package", "value": "notsosafety-vision-nano"}, {"name": "path", "value": rel}],
+            ))
+
+    # Public Suffix List package and its vendored license file.
+    psl_entry = find_entry(inventory, "psl_data.js")
+    psl_license_entry = find_entry(inventory, "vendor/public_suffix_list/LICENSE")
+    if psl_entry or psl_license_entry:
+        components.append({
+            "bom-ref": PURL_PSL,
             "name": "Public Suffix List",
             "version": "d55ac0cfb7319178f9a0fa26a12a5d259a553226",
-            "type": "file",
+            "type": "library",
+            "purl": PURL_PSL,
             "licenses": [{"license": {"name": "MPL-2.0"}}],
-            "hashes": [{"alg": "SHA-256", "content": entry["sha256"]}],
+            "hashes": [{"alg": "SHA-256", "content": psl_entry["sha256"]}] if psl_entry else [],
+            "properties": [{"name": "source", "value": "https://github.com/publicsuffix/list"}],
         })
-    # License files present
-    for lic in ("LICENSE", "THIRD_PARTY_NOTICES.md"):
-        entry = next((f for f in inventory["files"] if f["path"] == lic), None)
+    if psl_license_entry:
+        components.append(file_component(
+            "file:vendor/public_suffix_list/LICENSE",
+            "public_suffix_list LICENSE",
+            psl_license_entry,
+            component_type="file",
+            licenses=["MPL-2.0"],
+            properties=[{"name": "package", "value": "publicsuffix/list"}],
+        ))
+
+    # StevenBlack domain data has no recoverable exact revision.
+    steven_entry = find_entry(inventory, "third_party_licenses/StevenBlack-hosts-license.txt")
+    if steven_entry:
+        components.append({
+            "bom-ref": "component:stevenblack-hosts",
+            "name": "StevenBlack hosts porn-only domain data",
+            "version": "unavailable",
+            "type": "data",
+            "purl": PURL_STEVENBLACK,
+            "licenses": [{"license": {"name": "MIT"}}],
+            "properties": [
+                {"name": "source", "value": "https://github.com/StevenBlack/hosts"},
+                {"name": "exactRevision", "value": "unavailable; not invented"},
+                {"name": "licenseFile", "value": "third_party_licenses/StevenBlack-hosts-license.txt"},
+            ],
+        })
+        components.append(file_component(
+            "file:third_party_licenses/StevenBlack-hosts-license.txt",
+            "StevenBlack-hosts-license.txt",
+            steven_entry,
+            component_type="file",
+            properties=[{"name": "package", "value": "StevenBlack/hosts"}],
+        ))
+
+    # OISD domain data has no recoverable exact snapshot.
+    oisd_entry = find_entry(inventory, "third_party_licenses/oisd-LICENSE.txt")
+    if oisd_entry:
+        components.append({
+            "bom-ref": "component:oisd-nsfw",
+            "name": "OISD nsfw domain data",
+            "version": "unavailable",
+            "type": "data",
+            "licenses": [{"license": {"name": "GPL-3.0"}}],
+            "properties": [
+                {"name": "source", "value": "https://nsfw.oisd.nl/domainswild"},
+                {"name": "exactSnapshot", "value": "unavailable; not invented"},
+                {"name": "licenseFile", "value": "third_party_licenses/oisd-LICENSE.txt"},
+            ],
+        })
+        components.append(file_component(
+            "file:third_party_licenses/oisd-LICENSE.txt",
+            "oisd-LICENSE.txt",
+            oisd_entry,
+            component_type="file",
+            properties=[{"name": "package", "value": "oisd"}],
+        ))
+
+    # Project license and notice files are tracked as files, without PURLs.
+    for rel in ("LICENSE", "THIRD_PARTY_NOTICES.md"):
+        entry = find_entry(inventory, rel)
         if entry:
-            components.append({
-                "name": lic,
-                "type": "file",
-                "hashes": [{"alg": "SHA-256", "content": entry["sha256"]}],
-            })
-    # Python dev dependencies (development only)
+            components.append(file_component(
+                f"file:{rel}",
+                rel,
+                entry,
+                component_type="file",
+                properties=[{"name": "path", "value": rel}],
+            ))
+
+    # ONNX Runtime license and bundled notices.
+    for rel in ("third_party_licenses/onnxruntime-LICENSE.txt", "third_party_licenses/onnxruntime-ThirdPartyNotices.txt", "third_party_licenses/onnx-LICENSE.txt", "third_party_licenses/emscripten-LICENSE.txt", "third_party_licenses/musl-COPYRIGHT.txt"):
+        entry = find_entry(inventory, rel)
+        if entry:
+            components.append(file_component(
+                f"file:{rel}",
+                os.path.basename(rel),
+                entry,
+                component_type="file",
+                properties=[{"name": "path", "value": rel}],
+            ))
+
+    # Dependency relationships that are actually known.
+    ort_depends = [PURL_ORT] if find_entry(inventory, "vendor/ort/ort.wasm.min.mjs") else []
+    model_depends = [PURL_MODEL] if model_entry else []
+    project_depends = ort_depends + model_depends + ([PURL_PSL] if psl_entry or psl_license_entry else [])
+    dependencies.append({"ref": project_ref, "dependsOn": project_depends})
+
+    sbom = {
+        "bomFormat": "CycloneDX",
+        "specVersion": "1.5",
+        "version": 1,
+        "metadata": {
+            "component": {
+                "bom-ref": project_ref,
+                "name": "PornGuard AI",
+                "version": "0.14.1",
+                "type": "application",
+                "purl": project_ref,
+            },
+            "properties": [
+                {"name": "profile", "value": profile},
+                {"name": "package_sha256", "value": inventory["zip_sha256"]},
+                {"name": "sourceCommit", "value": SOURCE_COMMIT},
+            ],
+        },
+        "components": components,
+        "dependencies": dependencies,
+    }
+    return sbom
+
+
+def make_development_sbom():
+    components = []
     req_path = os.path.join(ROOT, "requirements.txt")
     if os.path.isfile(req_path):
         with open(req_path, encoding="utf-8") as fh:
@@ -99,41 +265,58 @@ def make_sbom(profile, inventory):
                 line = line.strip()
                 if not line or line.startswith("#"):
                     continue
+                # Keep the original constraint; PURL has no exact version.
+                match = re.match(r"^([A-Za-z0-9_.-]+)", line)
+                name = match.group(1).lower() if match else line.lower()
+                constraint = line[len(name):].strip() if match else ""
                 components.append({
-                    "name": line,
+                    "bom-ref": f"pkg:pypi/{name}",
+                    "name": name,
+                    "version": "unspecified",
                     "type": "library",
+                    "purl": f"pkg:pypi/{name}",
                     "scope": "optional",
-                    "properties": [{"name": "development-only", "value": "true"}],
+                    "properties": [
+                        {"name": "development-only", "value": "true"},
+                        {"name": "versionConstraint", "value": constraint or "unspecified"},
+                    ],
                 })
-    # Domain list sources are documented but not individually hashed here beyond package files.
-    sbom = {
+    return {
         "bomFormat": "CycloneDX",
         "specVersion": "1.5",
         "version": 1,
         "metadata": {
             "component": {
-                "name": "PornGuard AI",
+                "bom-ref": PURL_PROJECT,
+                "name": "PornGuard AI development dependencies",
                 "version": "0.14.1",
                 "type": "application",
             },
             "properties": [
-                {"name": "profile", "value": profile},
-                {"name": "package_sha256", "value": inventory["zip_sha256"]},
+                {"name": "profile", "value": "development"},
+                {"name": "sourceCommit", "value": SOURCE_COMMIT},
             ],
         },
         "components": components,
     }
-    return sbom
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--profile", required=True)
-    parser.add_argument("--inventory", required=True)
+    parser.add_argument("--profile")
+    parser.add_argument("--inventory")
     parser.add_argument("--out", required=True)
+    parser.add_argument("--development", action="store_true")
     args = parser.parse_args()
-    inventory = load_inventory(args.inventory)
-    sbom = make_sbom(args.profile, inventory)
+
+    if args.development:
+        sbom = make_development_sbom()
+    else:
+        if not args.profile or not args.inventory:
+            raise SystemExit("--profile and --inventory are required unless --development is used")
+        inventory = load_inventory(args.inventory)
+        sbom = make_production_sbom(args.profile, inventory)
+
     with open(args.out, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(sbom, fh, indent=2)
         fh.write("\n")
@@ -142,4 +325,3 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

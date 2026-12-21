@@ -19,7 +19,10 @@ import os
 import re
 import shutil
 import sys
+import socket
 import tempfile
+import urllib.error
+import urllib.parse
 import urllib.request
 import zipfile
 
@@ -55,9 +58,12 @@ ORT_EXPECTED = {
     "ort-wasm-simd-threaded.wasm": ("4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d", 14848852),
 }
 
+# Exact host allowlist for build-time downloads. Redirect destinations are
+# validated before every request; no wildcard or parent-domain matching is used.
 PERMITTED_DOWNLOAD_HOSTS = {
-    "huggingface.co",
-    "cdn.jsdelivr.net",
+    "huggingface.co",          # Model resolve endpoint; redirects to Hugging Face CDN.
+    "us.aws.cdn.hf.co",        # Observed Hugging Face CDN destination for the pinned model.
+    "cdn.jsdelivr.net",        # ONNX Runtime Web package assets.
 }
 MAX_DOWNLOAD_REDIRECTS = 5
 
@@ -193,67 +199,120 @@ def stage_ext(profile: str) -> str:
     return os.path.join(stage_dir(profile), "extension")
 
 
+REDIRECT_STATUSES = {301, 302, 303, 307, 308}
+
+
+def _build_opener():
+    # Use an opener without cookie or credential processors. Each request below
+    # sends only a neutral User-Agent header.
+    opener = urllib.request.OpenerDirector()
+    opener.add_handler(urllib.request.HTTPSHandler())
+    opener.add_handler(_NoRedirectHandler())
+    return opener
+
+
 def _validate_download_url(url: str) -> None:
     parsed = urllib.parse.urlsplit(url)
     if parsed.scheme != "https":
-        raise ValueError(f"download URL must use HTTPS: {url}")
-    if parsed.hostname not in PERMITTED_DOWNLOAD_HOSTS:
-        raise ValueError(f"download host is not permitted: {parsed.hostname}")
+        raise ValueError(f"download URL must use HTTPS: {parsed.scheme or 'missing'}")
+    if not parsed.hostname:
+        raise ValueError("download URL has no host")
+    host = parsed.hostname.lower()
+    if host not in PERMITTED_DOWNLOAD_HOSTS:
+        raise ValueError(f"download host is not permitted: {host}")
+    if parsed.username or parsed.password:
+        raise ValueError("download URL must not contain credentials")
+    if parsed.port not in (None, 443):
+        raise ValueError(f"download port is not permitted: {parsed.port}")
     if not parsed.path:
-        raise ValueError(f"download URL has no path: {url}")
+        raise ValueError("download URL has no path")
+
+
+def _response_status(response) -> int:
+    status = getattr(response, "status", None)
+    if status is None:
+        status = getattr(response, "code", 200)
+    return int(status)
+
+
+def _redirect_location(response, current_url: str) -> str:
+    location = response.headers.get("Location")
+    if not location:
+        raise ValueError("redirect response has no Location header")
+    return urllib.parse.urljoin(current_url, location)
 
 
 def download(url: str, path: str, expected_sha256: str | None = None, expected_size: int | None = None) -> None:
     _validate_download_url(url)
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    if os.path.exists(path) and os.path.getsize(path) > 1024:
-        if expected_sha256 is not None:
-            actual_sha = _sha256_file(path)
-            if actual_sha.lower() != expected_sha256.lower():
-                raise SystemExit(f"FAIL existing file SHA-256 mismatch: {actual_sha} != {expected_sha256}")
-        if expected_size is not None and os.path.getsize(path) != expected_size:
-            raise SystemExit(f"FAIL existing file size mismatch: {os.path.getsize(path)} != {expected_size}")
+
+    # Reuse a cache file only when both expected identity checks are available
+    # and pass. A stale or tampered cache is never trusted on size alone.
+    if (
+        os.path.isfile(path)
+        and expected_sha256 is not None
+        and expected_size is not None
+        and os.path.getsize(path) == expected_size
+        and _sha256_file(path).lower() == expected_sha256.lower()
+    ):
         print(f"  keep   {os.path.relpath(path, BASE)} ({human(os.path.getsize(path))})")
         return
-    print(f"  fetch  {url}")
+
+    print(f"  fetch  {urllib.parse.urlsplit(url).hostname}")
     current_url = url
+    visited = {current_url}
     fd, tmp = tempfile.mkstemp(prefix=os.path.basename(path) + ".", suffix=".part", dir=os.path.dirname(path))
     os.close(fd)
+    response = None
     try:
         redirects = 0
         while True:
             request = urllib.request.Request(current_url, headers={"User-Agent": "PornGuard-AI-build/1"})
-            opener = urllib.request.build_opener(_NoRedirectHandler)
-            response = opener.open(request, timeout=120)
-            status = getattr(response, "status", 200)
-            if status in (301, 302, 303, 307, 308):
+            opener = _build_opener()
+            try:
+                response = opener.open(request, timeout=120)
+            except urllib.error.HTTPError as exc:
+                response = exc
+
+            status = _response_status(response)
+            if status in REDIRECT_STATUSES:
                 if redirects >= MAX_DOWNLOAD_REDIRECTS:
                     raise ValueError("too many redirects")
-                location = response.headers.get("Location")
-                if not location:
-                    raise ValueError("redirect without Location")
-                next_url = urllib.parse.urljoin(current_url, location)
+                next_url = _redirect_location(response, current_url)
                 _validate_download_url(next_url)
-                current_url = next_url
+                if next_url in visited:
+                    raise ValueError("redirect loop detected")
+                visited.add(next_url)
                 redirects += 1
+                response.close()
+                response = None
+                current_url = next_url
                 continue
             if status != 200:
                 raise ValueError(f"unexpected HTTP status {status}")
             with open(tmp, "wb") as fh:
                 shutil.copyfileobj(response, fh)
+            response.close()
+            response = None
             break
+
         if expected_size is not None:
             actual_size = os.path.getsize(tmp)
             if actual_size != expected_size:
-                raise SystemExit(f"FAIL downloaded file size mismatch: {actual_size} != {expected_size}")
+                raise ValueError(f"downloaded file size mismatch: {actual_size} != {expected_size}")
         if expected_sha256 is not None:
             actual_sha = _sha256_file(tmp)
             if actual_sha.lower() != expected_sha256.lower():
-                raise SystemExit(f"FAIL downloaded file SHA-256 mismatch: {actual_sha} != {expected_sha256}")
+                raise ValueError(f"downloaded file SHA-256 mismatch: {actual_sha} != {expected_sha256}")
         os.replace(tmp, path)
         tmp = None
         print(f"  wrote  {os.path.relpath(path, BASE)} ({human(os.path.getsize(path))})")
     finally:
+        if response is not None:
+            try:
+                response.close()
+            except Exception:
+                pass
         if tmp and os.path.exists(tmp):
             os.remove(tmp)
 

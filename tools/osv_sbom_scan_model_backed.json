@@ -1,0 +1,50 @@
+{
+  "results": [
+    {
+      "source": {
+        "path": "C:/Users/atnkh/.config/freebuff-desktop/local-projects/2fd8040e-954e-490d-9e28-c12da5c22d97/guardian/tools/sbom_model_backed.cdx.json",
+        "type": "sbom"
+      },
+      "packages": [
+        {
+          "package": {
+            "name": "khem73/PornGuard AI",
+            "version": "0.14.1",
+            "ecosystem": "GitHub Actions",
+            "purl": "pkg:github/khem73/pornguard-ai@7c192882ec1cdf853289947140e224be99aa73df"
+          }
+        },
+        {
+          "package": {
+            "name": "publicsuffix/Public Suffix List",
+            "version": "d55ac0cfb7319178f9a0fa26a12a5d259a553226",
+            "ecosystem": "GitHub Actions",
+            "purl": "pkg:github/publicsuffix/list@d55ac0cfb7319178f9a0fa26a12a5d259a553226"
+          }
+        },
+        {
+          "package": {
+            "name": "stevenblack/StevenBlack hosts porn-only domain data",
+            "version": "unavailable",
+            "ecosystem": "GitHub Actions",
+            "purl": "pkg:github/stevenblack/hosts"
+          }
+        },
+        {
+          "package": {
+            "name": "onnxruntime-web",
+            "version": "1.31.1",
+            "ecosystem": "npm",
+            "purl": "pkg:npm/onnxruntime-web@1.31.1"
+          }
+        }
+      ]
+    }
+  ],
+  "experimental_config": {
+    "licenses": {
+      "summary": false,
+      "allowlist": null
+    }
+  }
+}

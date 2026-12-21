@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-21 20:41:34",
+  "date": "2026-12-21 21:01:32",
   "browser": "Google Chrome 159.0.8154.113",
   "zip": "pornguard-ai-0.14.1-model-backed.zip",
   "zip_sha256": "d06cb9813020c83e3656b2ea6bbde37185f8743c3f622cd52fa87d7b3c7dc0eb",
@@ -267,15 +267,15 @@
         "configuredExecutionProvider": "wasm",
         "confirmedExecutionProvider": "wasm",
         "initialization": {
-          "startedAt": 1797865899167,
-          "ms": 359,
+          "startedAt": 1797867097837,
+          "ms": 399,
           "outcome": "success",
           "error": ""
         },
         "inferenceCompleted": 1,
         "inferenceFailed": 0,
-        "avgInferenceMs": 188,
-        "maxInferenceMs": 188,
+        "avgInferenceMs": 173,
+        "maxInferenceMs": 173,
         "timeouts": 0,
         "queueFailures": 0,
         "queueMax": 8,
@@ -283,15 +283,15 @@
         "queueWaitAvgMs": 0,
         "queueWaitMaxMs": 0,
         "latencySamplesMs": [
-          188
+          173
         ],
         "rejectedLateResults": 0,
         "stalledProviders": 0,
         "providerRecreations": 0,
         "preprocessingCompleted": 1,
-        "avgPreprocessingMs": 6,
+        "avgPreprocessingMs": 5,
         "modelInferenceCompleted": 1,
-        "avgModelInferenceMs": 179
+        "avgModelInferenceMs": 166
       },
       "remembered": 0
     },
@@ -578,5 +578,5 @@
   "extension_name": "PornGuard AI - Content Blocker",
   "extension_version": "0.14.1",
   "os": "win32 Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
-  "extension_id": "npcejebjgfhmihioncobkighbbodmhma"
+  "extension_id": "lebpdlpenleppojjhejbcicjfdjndgpa"
 }
