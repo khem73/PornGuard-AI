@@ -120,5 +120,5 @@
   "packageIntegrationBranch": "release/final-candidate-reconciliation",
   "packageIntegrationBranchVerified": false,
   "evidenceBranch": "fix/sprint26-release-evidence-integrity",
-  "securityScanCommit": "PENDING_SECURITY_RERUN"
+  "securityScanCommit": "5da015016bacf428db8f09a1951ead9f1c74a33c"
 }

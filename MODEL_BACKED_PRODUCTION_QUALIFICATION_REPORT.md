@@ -70,6 +70,7 @@ Results:
 - Semgrep: 0 findings in `extension/`.
 - Bandit: 421 findings in the recorded scan; no high-severity findings. Medium findings are in non-shipped development tools and are documented.
 - Gitleaks: no leaks found.
+- Security scan commit: `5da015016bacf428db8f09a1951ead9f1c74a33c` (security qualification timestamp 2026-12-21T16:27:00Z).
 - CycloneDX: all three SBOMs pass schema validation.
 
 ## 5. Additional qualification gates

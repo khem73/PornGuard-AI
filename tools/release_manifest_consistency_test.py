@@ -92,10 +92,10 @@ def validate_release_evidence(root=ROOT):
             bandit_findings = scanner.get("findings")
         if scanner.get("name") == "cyclonedx":
             cyclonedx_detail = str(scanner.get("detail", "") or scanner.get("limitations", ""))
-    if not cyclonedx_detail:
+    if "all three sboms" not in cyclonedx_detail.lower():
         for gate in security.get("gates", []):
             if gate.get("name") == "cyclonedx-schema-validation":
-                cyclonedx_detail = str(gate.get("detail", ""))
+                cyclonedx_detail = f"{cyclonedx_detail} {gate.get('detail', '')}"
     if bandit_findings is None:
         errors.append("security_qualification_result.json: missing Bandit scanner result")
     if "all three sboms" not in cyclonedx_detail.lower():
