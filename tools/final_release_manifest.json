@@ -1,6 +1,6 @@
 {
   "repository": "khem73/PornGuard-AI",
-  "sourceBranch": "fix/download-redirects-and-sbom-purls",
+  "sourceBranch": "fix/final-downloader-sbom-canonicalization",
   "sourceCommit": "8560619ce5eaf3ff3ff5c0a2f4cb225d714e34ca",
   "packages": [
     {
@@ -31,17 +31,17 @@
   "sboms": [
     {
       "path": "tools/sbom_public.json",
-      "sha256": "c5dbbb171ca648e5c5bed41bab4d645c201677ddbd53b6546719ae1cb02e7417",
+      "sha256": "24bda94cc32ffd65f44847f784cfa0dbe90079f973cde1eccb05642d82551f04",
       "profile": "public"
     },
     {
       "path": "tools/sbom_model_backed.json",
-      "sha256": "90063e59b048ee13eeead03230f938954040dc38987107808e1af5a7a7e585a2",
+      "sha256": "5cc2e1b6da50b7a532eff0e720e920d64a00edff49f1673e38a6811e40e00541",
       "profile": "model-backed"
     },
     {
       "path": "tools/sbom_development.json",
-      "sha256": "94c53d1db9765b24f695cc00b6d7a16b8401a899abaa9074bcf18004f3ef2879",
+      "sha256": "4f6c44e9fd84614561e44094dfdc43953acfa7cb285fd3defbb4b49de686de6b",
       "profile": "development"
     }
   ],
