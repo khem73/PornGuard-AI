@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-21T17:19:41Z",
+  "generated_utc": "2026-12-21T17:49:12Z",
   "build_script": "tools/make_big_list.py",
   "curated_excluded_count": 150,
   "final_rule_count": 539312,

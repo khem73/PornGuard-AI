@@ -9,6 +9,9 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOURCE_COMMIT = "94cd1919de4befc07544f425fe20cd240280bc00"
+# Implementation source commit (application code) and package build-input commit are tracked separately.
+IMPLEMENTATION_COMMIT = SOURCE_COMMIT
+BUILD_INPUT_COMMIT = SOURCE_COMMIT
 
 PURL_PROJECT = "pkg:github/khem73/pornguard-ai@" + SOURCE_COMMIT
 PURL_MODEL = "pkg:huggingface/NotSoCompany/notsosafety-vision-nano@2b91a4a71e722fd2029d9a6d06f63022a8750fe5"
@@ -56,12 +59,15 @@ def make_production_sbom(profile, inventory):
     components = []
     dependencies = []
 
+    # Profile-specific application version.
+    app_version = "0.14.2" if profile == "model-backed" else "0.14.1"
+
     # Application project.
     project_ref = PURL_PROJECT
     components.append({
         "bom-ref": project_ref,
         "name": "PornGuard AI",
-        "version": "0.14.1",
+        "version": app_version,
         "type": "application",
         "purl": project_ref,
         "licenses": [{"license": {"name": "AGPL-3.0"}}],
@@ -246,7 +252,7 @@ def make_production_sbom(profile, inventory):
             "component": {
                 "bom-ref": project_ref,
                 "name": "PornGuard AI",
-                "version": "0.14.1",
+                "version": app_version,
                 "type": "application",
                 "purl": project_ref,
             },
@@ -254,6 +260,8 @@ def make_production_sbom(profile, inventory):
                 {"name": "profile", "value": profile},
                 {"name": "package_sha256", "value": inventory["zip_sha256"]},
                 {"name": "sourceCommit", "value": SOURCE_COMMIT},
+                {"name": "implementationCommit", "value": IMPLEMENTATION_COMMIT},
+                {"name": "packageBuildCommit", "value": BUILD_INPUT_COMMIT},
             ],
         },
         "components": components,
@@ -295,12 +303,14 @@ def make_development_sbom():
             "component": {
                 "bom-ref": PURL_PROJECT,
                 "name": "PornGuard AI development dependencies",
-                "version": "0.14.1",
+                "version": "0.14.2",
                 "type": "application",
             },
             "properties": [
                 {"name": "profile", "value": "development"},
                 {"name": "sourceCommit", "value": SOURCE_COMMIT},
+                {"name": "implementationCommit", "value": IMPLEMENTATION_COMMIT},
+                {"name": "packageBuildCommit", "value": BUILD_INPUT_COMMIT},
             ],
         },
         "components": components,

@@ -2,8 +2,8 @@
 
 Date: 21 December 2026
 
-Integration branch: `release/final-candidate-reconciliation` (package integration/build branch; not independently verified as the branch that assembled the ZIPs)
-Evidence branch: `fix/sprint26-release-evidence-integrity`
+Integration branch: `fix/sprint29-final-ai-release-candidate` (package integration/build branch; not independently verified as the branch that assembled the ZIPs)
+Evidence branch: `fix/sprint29-final-ai-release-candidate`
 
 Starting SHA: `af3ff5c4ee08f4a9a384303e5520c0caa75be54a`
 
@@ -42,6 +42,10 @@ Console errors: none in all four runs.
 - Bandit: 421 findings in the recorded scan; no high-severity findings. Medium findings are in non-shipped development tools and are documented.
 - Security scan commit: `5da015016bacf428db8f09a1951ead9f1c74a33c` (security qualification timestamp 2026-12-21T16:27:00Z).
 - CycloneDX: all three SBOMs pass schema validation.
+- Build manifest: `release-evidence/sprint29/pornguard-ai-0.14.2-model-backed-build-manifest.json` (SHA-256 `a29fdc4bdce2063bc60dcdad35b77a999f51102b9fe8d69c8f1be8cab851dcb8`).
+- Build performed from a clean checkout pinned to the implementation source commit (see tools/final_release_manifest.json); package build branch `fix/sprint29-final-ai-release-candidate`.
+- Sprint 29 build-tooling scan (bandit): 11 findings (10 low, 1 medium), no high; scoped to `build.py` and Sprint 29 evidence tooling only.
+- Contractor clean-checkout rebuild: performed. Independent reproduction: not performed. Exact-ZIP browser acceptance: performed (Chrome/Edge, clean profiles). Synthetic model inference tests: performed. Real-world AI accuracy, precision, and recall: not measured.
 - `nudenet` is absent from `requirements.txt` and both distributable packages.
 
 ## Model provenance

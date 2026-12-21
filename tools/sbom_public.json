@@ -22,6 +22,14 @@
       {
         "name": "sourceCommit",
         "value": "94cd1919de4befc07544f425fe20cd240280bc00"
+      },
+      {
+        "name": "implementationCommit",
+        "value": "94cd1919de4befc07544f425fe20cd240280bc00"
+      },
+      {
+        "name": "packageBuildCommit",
+        "value": "94cd1919de4befc07544f425fe20cd240280bc00"
       }
     ]
   },

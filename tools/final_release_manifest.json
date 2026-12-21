@@ -1,6 +1,6 @@
 {
   "repository": "khem73/PornGuard-AI",
-  "sourceBranch": "release/final-candidate-reconciliation",
+  "sourceBranch": "fix/sprint29-final-ai-release-candidate",
   "sourceCommit": "94cd1919de4befc07544f425fe20cd240280bc00",
   "packages": [
     {
@@ -10,7 +10,7 @@
       "inventory": "tools/public_beta_zip_inventory.json",
       "fileCount": 72,
       "profile": "model-free",
-      "buildManifest": "dist/pornguard-ai-0.14.1-public-beta-build-manifest.json",
+      "buildManifest": "release-evidence/sprint28/pornguard-ai-0.14.1-public-beta-build-manifest.json",
       "packageBuildCommit": "94cd1919de4befc07544f425fe20cd240280bc00",
       "packageBuildBranch": "fix/sprint27-package-provenance-closure"
     },
@@ -21,10 +21,11 @@
       "inventory": "tools/model_backed_zip_inventory.json",
       "fileCount": 88,
       "profile": "model-backed",
-      "buildManifest": "dist/pornguard-ai-0.14.2-model-backed-build-manifest.json",
+      "buildManifest": "release-evidence/sprint29/pornguard-ai-0.14.2-model-backed-build-manifest.json",
       "packageBuildCommit": "94cd1919de4befc07544f425fe20cd240280bc00",
       "packageBuildBranch": "fix/sprint29-final-ai-release-candidate",
-      "version": "0.14.2"
+      "version": "0.14.2",
+      "buildManifestSha256": "a29fdc4bdce2063bc60dcdad35b77a999f51102b9fe8d69c8f1be8cab851dcb8"
     }
   ],
   "model": {
@@ -38,17 +39,17 @@
   "sboms": [
     {
       "path": "tools/sbom_public.json",
-      "sha256": "6b8b4b660dcd0c414d2de9dcec88c1b510335c3ebad13cb5fae1dc6a70205d0a",
+      "sha256": "d454bb31253031fca1f0da96c2348304e7fe412aca7ffaba68aea8edd3038d39",
       "profile": "public"
     },
     {
       "path": "tools/sbom_model_backed.json",
-      "sha256": "c48e6976b0a54311b0840b6a6477048122827cff39d2f8957cf462c010ac6b62",
+      "sha256": "d934d7abd5d5c9ed9d9d5593af86385c7ae2ef6905337dfeb4b19283c1b83eb7",
       "profile": "model-backed"
     },
     {
       "path": "tools/sbom_development.json",
-      "sha256": "683d0bfdf760075611b4b6d25be24e215b44b575d6a28806dfb82c2da76712a8",
+      "sha256": "fd4180b68676f6017f32176099f5af0d3a8b5739676f0d5013eb335f664630fa",
       "profile": "development"
     }
   ],
@@ -122,30 +123,26 @@
     "public_distribution_authorized": false
   },
   "packageSourceCommit": "94cd1919de4befc07544f425fe20cd240280bc00",
-  "packageIntegrationBranch": "release/final-candidate-reconciliation",
+  "packageIntegrationBranch": "fix/sprint29-final-ai-release-candidate",
   "packageIntegrationBranchVerified": false,
-  "evidenceBranch": "fix/sprint26-release-evidence-integrity",
+  "evidenceBranch": "fix/sprint29-final-ai-release-candidate",
   "securityScanCommit": "5da015016bacf428db8f09a1951ead9f1c74a33c",
   "implementationSourceCommit": "94cd1919de4befc07544f425fe20cd240280bc00",
   "packageBuildCommit": "94cd1919de4befc07544f425fe20cd240280bc00",
-  "packageBuildBranch": "fix/sprint27-package-provenance-closure",
-  "packageBuildRef": "fix/sprint27-package-provenance-closure",
+  "packageBuildBranch": "fix/sprint29-final-ai-release-candidate",
+  "packageBuildRef": "fix/sprint29-final-ai-release-candidate",
   "packageIntegrationCommit": "7c192882ec1cdf853289947140e224be99aa73df",
   "securityScanBranch": "fix/sprint26-release-evidence-integrity",
   "finalEvidenceBranch": "fix/sprint29-final-ai-release-candidate",
-  "finalEvidenceCommit": "3c65e1b8ddda50b83097ea195b3e96a680c6eb41",
+  "finalEvidenceCommit": "dfbd758e5355f4e2e48606b0cdeae8e1b13b1aef",
   "releaseEvidence": {
-    "sprint": 28,
-    "directory": "release-evidence/sprint28",
+    "sprint": 29,
+    "directory": "release-evidence/sprint29",
     "clockRecord": "release-evidence/sprint28/clock-record.md",
     "buildManifests": [
       {
-        "path": "release-evidence/sprint28/pornguard-ai-0.14.1-public-beta-build-manifest.json",
-        "sha256": "ac41ff4b8c201bb000c103bc68914f6864c258a214a47a9ba9b9a2dc83bbe939"
-      },
-      {
-        "path": "release-evidence/sprint28/pornguard-ai-0.14.1-model-backed-build-manifest.json",
-        "sha256": "fd5a3ff0cab93ecee02b5020fedf444ad6e5309acbe5269d441f0f38117c8192"
+        "path": "release-evidence/sprint29/pornguard-ai-0.14.2-model-backed-build-manifest.json",
+        "sha256": "a29fdc4bdce2063bc60dcdad35b77a999f51102b9fe8d69c8f1be8cab851dcb8"
       }
     ],
     "qualificationResult": {

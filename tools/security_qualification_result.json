@@ -1,12 +1,12 @@
 {
   "repository": "khem73/PornGuard-AI",
-  "branch": "fix/sprint26-release-evidence-integrity",
-  "evidenceBranch": "fix/sprint26-release-evidence-integrity",
+  "branch": "fix/sprint29-final-ai-release-candidate",
+  "evidenceBranch": "fix/sprint29-final-ai-release-candidate",
   "sourceCommit": "94cd1919de4befc07544f425fe20cd240280bc00",
   "packageSourceCommit": "94cd1919de4befc07544f425fe20cd240280bc00",
   "securityScanCommit": "5da015016bacf428db8f09a1951ead9f1c74a33c",
-  "securityScanBranch": "fix/sprint26-release-evidence-integrity",
-  "packageIntegrationBranch": "release/final-candidate-reconciliation",
+  "securityScanBranch": "fix/sprint29-final-ai-release-candidate",
+  "packageIntegrationBranch": "fix/sprint29-final-ai-release-candidate",
   "packageIntegrationBranchVerified": false,
   "timestamp": "2026-12-21T16:27:00Z",
   "durationSeconds": 49.98,
@@ -126,6 +126,15 @@
       "result": "PASS",
       "findings": 0,
       "limitations": "CycloneDX 1.5 schema."
+    },
+    {
+      "name": "bandit-build-tooling",
+      "version": "bandit 1.9.4",
+      "command": "bandit -r build.py tools/make_big_list.py tools/generate_sbom.py tools/package_inventory.py -f json",
+      "target": "Sprint 29 build and evidence tooling",
+      "result": "PASS_WITH_FINDINGS",
+      "findings": 11,
+      "limitations": "Scoped to build.py and Sprint 29 evidence tooling only; runtime extension scan remains separate (421 findings). 10 low, 1 medium; no high. Model and dependency components not fully queried by this scanner."
     }
   ],
   "failedMandatoryGates": [],
