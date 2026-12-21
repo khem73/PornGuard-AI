@@ -1,3 +1,17 @@
+> **SUPERSEDED — historical architecture document.**
+> This file describes the earlier server-based NudeNet design. It is not the
+> current implementation or a release guide. The selected implementation is
+> the Chromium extension with NotSoSafety Nano v0.10-preview and local
+> ONNX Runtime Web. NudeNet is excluded. The model publisher declares
+> Apache-2.0 and free commercial use; training-data upstream rights have not
+> been independently audited. The project source remains AGPL-3.0.
+>
+> Current sources of truth: README.md, LICENSING_RELEASE_DECISION.md,
+> RELEASE_READINESS_REGISTER.md and extension/THIRD_PARTY_NOTICES.md.
+> Public distribution is currently NOT AUTHORIZED.
+>
+> ---
+>
 # PornGuard AI — architecture
 
 Version 0.2 · 10 December 2026
