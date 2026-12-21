@@ -1,9 +1,9 @@
 {
   "repository": "khem73/PornGuard-AI",
-  "branch": "fix/final-downloader-sbom-canonicalization",
-  "sourceCommit": "8560619ce5eaf3ff3ff5c0a2f4cb225d714e34ca",
-  "timestamp": "2026-12-21T15:36:10Z",
-  "durationSeconds": 55.51,
+  "branch": "fix/source-commit-and-security-evidence-reconciliation",
+  "sourceCommit": "94cd1919de4befc07544f425fe20cd240280bc00",
+  "timestamp": "2026-12-21T16:09:07Z",
+  "durationSeconds": 48.43,
   "gates": [
     {
       "name": "message-validation",
@@ -57,13 +57,13 @@
       "name": "bandit",
       "ok": true,
       "mandatory": true,
-      "detail": "version=bandit.EXE 1.9.4; findings=393"
+      "detail": "version=bandit.EXE 1.9.4; findings=421"
     },
     {
       "name": "cyclonedx-schema-validation",
       "ok": true,
       "mandatory": true,
-      "detail": "both SBOMs valid"
+      "detail": "all three SBOMs valid"
     }
   ],
   "scanners": [
@@ -109,14 +109,14 @@
       "command": "bandit -r build.py tools",
       "target": "Python build and development scripts",
       "result": "PASS_WITH_FINDINGS",
-      "findings": 393,
+      "findings": 421,
       "limitations": "No high-severity findings; medium findings are in non-shipped development tools and are documented."
     },
     {
       "name": "cyclonedx",
       "version": "11.14.0",
       "command": "cyclonedx.validation.json.JsonValidator",
-      "target": "both final SBOMs",
+      "target": "all three final SBOMs",
       "result": "PASS",
       "findings": 0,
       "limitations": "CycloneDX 1.5 schema."

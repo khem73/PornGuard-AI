@@ -8,12 +8,12 @@
     "invalidPurls": [],
     "missingRequiredPurls": [],
     "purls": [
-      "pkg:github/khem73/pornguard-ai@8560619ce5eaf3ff3ff5c0a2f4cb225d714e34ca",
+      "pkg:github/khem73/pornguard-ai@94cd1919de4befc07544f425fe20cd240280bc00",
       "pkg:github/publicsuffix/list@d55ac0cfb7319178f9a0fa26a12a5d259a553226",
       "pkg:github/stevenblack/hosts"
     ],
     "osvExtractedPackages": [
-      "pkg:github/khem73/pornguard-ai@8560619ce5eaf3ff3ff5c0a2f4cb225d714e34ca",
+      "pkg:github/khem73/pornguard-ai@94cd1919de4befc07544f425fe20cd240280bc00",
       "pkg:github/publicsuffix/list@d55ac0cfb7319178f9a0fa26a12a5d259a553226",
       "pkg:github/stevenblack/hosts"
     ],
@@ -21,7 +21,7 @@
       "pkg:github/publicsuffix/list@d55ac0cfb7319178f9a0fa26a12a5d259a553226"
     ],
     "purlsNotRecognizedByOsv": [
-      "pkg:github/khem73/pornguard-ai@8560619ce5eaf3ff3ff5c0a2f4cb225d714e34ca",
+      "pkg:github/khem73/pornguard-ai@94cd1919de4befc07544f425fe20cd240280bc00",
       "pkg:github/stevenblack/hosts"
     ],
     "osvMeaningfullyQueriedPurls": [
@@ -29,7 +29,7 @@
     ],
     "osvNotMeaningfullyQueried": [
       {
-        "purl": "pkg:github/khem73/pornguard-ai@8560619ce5eaf3ff3ff5c0a2f4cb225d714e34ca",
+        "purl": "pkg:github/khem73/pornguard-ai@94cd1919de4befc07544f425fe20cd240280bc00",
         "reason": "OSV maps this GitHub PURL to the GitHub Actions ecosystem, which does not provide meaningful vulnerability coverage for the project source."
       },
       {
@@ -61,14 +61,14 @@
     "invalidPurls": [],
     "missingRequiredPurls": [],
     "purls": [
-      "pkg:github/khem73/pornguard-ai@8560619ce5eaf3ff3ff5c0a2f4cb225d714e34ca",
+      "pkg:github/khem73/pornguard-ai@94cd1919de4befc07544f425fe20cd240280bc00",
       "pkg:huggingface/NotSoCompany/notsosafety-vision-nano@2b91a4a71e722fd2029d9a6d06f63022a8750fe5",
       "pkg:github/stevenblack/hosts",
       "pkg:npm/onnxruntime-web@1.31.1",
       "pkg:github/publicsuffix/list@d55ac0cfb7319178f9a0fa26a12a5d259a553226"
     ],
     "osvExtractedPackages": [
-      "pkg:github/khem73/pornguard-ai@8560619ce5eaf3ff3ff5c0a2f4cb225d714e34ca",
+      "pkg:github/khem73/pornguard-ai@94cd1919de4befc07544f425fe20cd240280bc00",
       "pkg:github/publicsuffix/list@d55ac0cfb7319178f9a0fa26a12a5d259a553226",
       "pkg:github/stevenblack/hosts",
       "pkg:npm/onnxruntime-web@1.31.1"
@@ -78,7 +78,7 @@
       "pkg:github/publicsuffix/list@d55ac0cfb7319178f9a0fa26a12a5d259a553226"
     ],
     "purlsNotRecognizedByOsv": [
-      "pkg:github/khem73/pornguard-ai@8560619ce5eaf3ff3ff5c0a2f4cb225d714e34ca",
+      "pkg:github/khem73/pornguard-ai@94cd1919de4befc07544f425fe20cd240280bc00",
       "pkg:huggingface/NotSoCompany/notsosafety-vision-nano@2b91a4a71e722fd2029d9a6d06f63022a8750fe5",
       "pkg:github/stevenblack/hosts"
     ],
@@ -88,7 +88,7 @@
     ],
     "osvNotMeaningfullyQueried": [
       {
-        "purl": "pkg:github/khem73/pornguard-ai@8560619ce5eaf3ff3ff5c0a2f4cb225d714e34ca",
+        "purl": "pkg:github/khem73/pornguard-ai@94cd1919de4befc07544f425fe20cd240280bc00",
         "reason": "OSV maps this GitHub PURL to the GitHub Actions ecosystem, which does not provide meaningful vulnerability coverage for the project source."
       },
       {

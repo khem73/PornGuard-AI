@@ -189,19 +189,19 @@ def main():
         spec = importlib.util.spec_from_file_location("cyclonedx", "cyclonedx")
         from cyclonedx.validation.json import JsonValidator
         from cyclonedx.schema import SchemaVersion
-        for sbom in ("sbom_public.json", "sbom_model_backed.json"):
+        for sbom in ("sbom_public.json", "sbom_model_backed.json", "sbom_development.json"):
             data = open(os.path.join(HERE, sbom), encoding="utf-8").read()
             err = JsonValidator(SchemaVersion.V1_5).validate_str(data)
             if err is not None:
                 cdx_ok = False
                 cdx_detail += f"{sbom}: {err}; "
         if not cdx_detail:
-            cdx_detail = "both SBOMs valid"
+            cdx_detail = "all three SBOMs valid"
     except Exception as exc:
         cdx_ok = False
         cdx_detail = str(exc)
     gate("cyclonedx-schema-validation", cdx_ok, cdx_detail)
-    scanner("cyclonedx", "11.14.0", "cyclonedx.validation.json.JsonValidator", "both final SBOMs", "PASS" if cdx_ok else "FAIL", 0, "CycloneDX 1.5 schema.")
+    scanner("cyclonedx", "11.14.0", "cyclonedx.validation.json.JsonValidator", "all three final SBOMs", "PASS" if cdx_ok else "FAIL", 0, "CycloneDX 1.5 schema.")
 
     mandatory_failed = [g["name"] for g in GATES if g["mandatory"] and not g["ok"]]
     status = "BLOCKED_BY_SECURITY_FAILURES" if mandatory_failed else "SECURITY_QUALIFIED_FOR_FURTHER_REVIEW"
