@@ -1,0 +1,46 @@
+{
+  "tests": [
+    {
+      "name": "empty file rejected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "truncated image rejected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "corrupt header rejected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "text file rejected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "malformed png rejected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "valid png decodes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "zero width rejected conceptually",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "max pixel bound defined",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "passed": 8,
+  "failed": 0
+}

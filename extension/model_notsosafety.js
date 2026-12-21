@@ -149,6 +149,14 @@ export function createProvider() {
     const bytes = readBytes(message);
     const blob = new Blob([bytes], { type: message.mime || "image/jpeg" });
     const bitmap = await createImageBitmap(blob);
+    if (!bitmap.width || !bitmap.height || bitmap.width < 1 || bitmap.height < 1) {
+      bitmap.close();
+      throw new Error("invalid-image-dimensions");
+    }
+    if (bitmap.width * bitmap.height > 16 * 1024 * 1024) {
+      bitmap.close();
+      throw new Error("image-too-large");
+    }
     let prepared;
     try {
       prepared = preprocess(bitmap);

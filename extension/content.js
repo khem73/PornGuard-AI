@@ -643,6 +643,7 @@
       const w = video.videoWidth;
       const h = video.videoHeight;
       if (!w || !h) return null;
+      if (w > 4096 || h > 4096 || w * h > 16 * 1024 * 1024) return null;
       const scale = Math.min(1, 320 / Math.max(w, h));
       const canvas = document.createElement("canvas");
       canvas.width = Math.round(w * scale);
