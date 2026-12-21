@@ -1,5 +1,35 @@
 {
+  "schema_version": 2,
+  "record_type": "model_evidence_only_not_distribution_approval",
+  "checked_on": "2026-12-21",
   "model_spdx": "Apache-2.0",
-  "training_data_cleared": true,
-  "model_licence_verified": true
+  "model_licence_verified": true,
+  "publisher_declared_commercial_use": true,
+  "licence_verification_scope": "Checked the publisher's public model-card declaration and the Apache-2.0 LICENSE/NOTICE files at the pinned revision. This is not an independent legal opinion.",
+  "model_release": "v0.10-preview",
+  "model_training_run": "s1-v5.1-nano",
+  "model_revision": "2b91a4a71e722fd2029d9a6d06f63022a8750fe5",
+  "model_artifact": "onnx/notsosafety-vision-nano.fp32.onnx",
+  "model_sha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+  "model_size": 19870256,
+  "training_data_cleared": false,
+  "training_data_review_status": "not_independently_audited",
+  "third_party_rights_review_status": "pending",
+  "contractor_ownership_status": "pending",
+  "project_distribution_review_status": "pending",
+  "public_distribution_authorized": false,
+  "scope": "Internal model-backed release candidate only. This record is not approval for public distribution, commercial launch, or store submission.",
+  "evidence": {
+    "model_card": "https://huggingface.co/NotSoCompany/notsosafety-vision-nano",
+    "license_path": "extension/third_party_licenses/notsosafety/LICENSE",
+    "notice_path": "extension/third_party_licenses/notsosafety/NOTICE",
+    "credits_path": "extension/third_party_licenses/notsosafety/CREDITS.jsonl.gz"
+  },
+  "notes": [
+    "The publisher's current model card declares Apache-2.0 and free commercial use.",
+    "The model publisher describes the training data and provides attribution records, but the project has not independently audited the upstream rights chain.",
+    "Do not change training_data_cleared to true without documented review evidence.",
+    "Do not change public_distribution_authorized to true without project-wide legal, ownership, privacy, security, and release approval.",
+    "NudeNet is excluded from active providers and distributable packages."
+  ]
 }
