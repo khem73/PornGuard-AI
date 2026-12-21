@@ -1,0 +1,25 @@
+{
+  "sprint": 34,
+  "branch": "fix/sprint29-final-ai-release-candidate",
+  "report_date": "2026-12-21",
+  "public_distribution_authorized": false,
+  "release_candidate": true,
+  "upload_to_store": false,
+  "extension": {
+    "name": "PornGuard AI - Content Blocker",
+    "version": "0.14.2",
+    "manifest_version": 3
+  },
+  "model": {
+    "id": "notsosafety-nano",
+    "version": "v0.10-preview",
+    "sha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+    "size_bytes": 19870256
+  },
+  "browsers": ["chrome", "edge"],
+  "legal_flags": {
+    "training_data_cleared": false,
+    "training_data_review_status": "not_independently_audited",
+    "public_distribution_authorized": false
+  }
+}

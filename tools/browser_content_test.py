@@ -40,6 +40,8 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
 import browser_smoke as bs  # noqa: E402
+bs.set_browser("edge")
+bs.edge_path = bs.browser_path
 import browser_status_test as bst  # noqa: E402
 
 EXTENSION_NAME = "PornGuard AI - Model-Free Dev"

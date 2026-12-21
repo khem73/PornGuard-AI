@@ -18,6 +18,8 @@ BASE = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
 import browser_smoke as bs  # noqa: E402
+bs.set_browser("edge")
+bs.edge_path = bs.browser_path
 import browser_status_test as bst  # noqa: E402
 import browser_website_acceptance_test as w  # noqa: E402
 

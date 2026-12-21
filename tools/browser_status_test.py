@@ -25,6 +25,8 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
 import browser_smoke as bs  # noqa: E402
+bs.set_browser("edge")
+bs.edge_path = bs.browser_path
 
 
 async def wait_until(fn, timeout=20.0, step=0.25):

@@ -34,6 +34,8 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
 import browser_smoke as bs  # noqa: E402
+bs.set_browser("edge")
+bs.edge_path = bs.browser_path
 import browser_status_test as bst  # noqa: E402
 
 PROBE_HTML = "<!doctype html><meta charset=\"utf-8\"><title>probe</title><body>probe</body>\n"
