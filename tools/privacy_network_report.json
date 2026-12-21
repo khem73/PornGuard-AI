@@ -1,0 +1,45 @@
+{
+  "networkCallSites": 8,
+  "samples": [
+    {
+      "file": "background.js",
+      "line": 204,
+      "text": "const res = await fetch(chrome.runtime.getURL(file), { cache: \"no-store\" });"
+    },
+    {
+      "file": "background.js",
+      "line": 218,
+      "text": "const res = await fetch(chrome.runtime.getURL(BIG_META_FILE), { cache: \"no-store\" });"
+    },
+    {
+      "file": "background.js",
+      "line": 242,
+      "text": "const res = await fetch(chrome.runtime.getURL(CATEGORIES_FILE), { cache: \"no-store\" });"
+    },
+    {
+      "file": "background.js",
+      "line": 573,
+      "text": "const res = await fetch(url, { credentials: \"omit\" });"
+    },
+    {
+      "file": "background.js",
+      "line": 635,
+      "text": "const blob = await (await fetch(dataUrl)).blob();"
+    },
+    {
+      "file": "demo.js",
+      "line": 79,
+      "text": "const res = await fetch(artifactFetchUrl);"
+    },
+    {
+      "file": "demo.js",
+      "line": 454,
+      "text": "const res = await fetch(chrome.runtime.getURL(\"blocklist.txt\"));"
+    },
+    {
+      "file": "model_notsosafety.js",
+      "line": 68,
+      "text": "const res = await fetch(url);"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "dataTypes": [
+    { "name": "image pixels", "collected": "in-memory during inference", "retained": "no", "leavesDevice": "no" },
+    { "name": "image URLs", "collected": "content script", "retained": "memory cache only", "leavesDevice": "no" },
+    { "name": "page title", "collected": "context collector", "retained": "ephemeral", "leavesDevice": "no" },
+    { "name": "hostname/path", "collected": "context collector", "retained": "ephemeral", "leavesDevice": "no" },
+    { "name": "model scores", "collected": "inference", "retained": "memory", "leavesDevice": "no" },
+    { "name": "user settings", "collected": "options", "retained": "chrome.storage.local", "leavesDevice": "no" },
+    { "name": "diagnostics", "collected": "optional", "retained": "local", "leavesDevice": "no" }
+  ],
+  "network": "model acquired from local package; no image/page data transmitted"
+}
