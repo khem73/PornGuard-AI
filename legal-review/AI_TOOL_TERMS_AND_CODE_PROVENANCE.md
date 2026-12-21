@@ -320,7 +320,7 @@ Effective 2026-12-17 (with a cryptography-attack prohibition added on that date)
 - Total commits on current branch: 229.
 - Machine-readable provenance list: legal-review/ai_marked_commits.json (75 unique AI-marked commits, with SHA, date, author name, subject, and marker types).
 - First commit: 8e3b93315b2acc835de25b8ab791b7709a610150 (2026-12-15), "v0.13.0 reconstructed baseline: extension from release ZIP".
-- Latest commit: 5766ad2e70bda1755a592409ba43c36ab01e3f5c (2026-12-21).
+- Latest commit: 44ab97c14ed5dfcf5ecda29902ddbf8ddd4a5ea1 (2026-12-21).
 - Unique commit author identities: khem73 <[REDACTED — owner email on file]> and Freebuff <dev@freebuff.com>.
 - Unique committer identities: same two.
 - 217 commits authored by khem73 <[REDACTED — owner email on file]>.
