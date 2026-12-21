@@ -214,11 +214,27 @@ def main():
         commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     except Exception:
         commit = "unknown"
+    try:
+        manifest = json.load(open(os.path.join(HERE, "final_release_manifest.json"), encoding="utf-8"))
+        package_source_commit = manifest.get("sourceCommit", "94cd1919de4befc07544f425fe20cd240280bc00")
+        package_integration_branch = manifest.get("packageIntegrationBranch", manifest.get("sourceBranch"))
+        package_integration_verified = bool(manifest.get("packageIntegrationBranchVerified", False))
+    except Exception:
+        manifest = {}
+        package_source_commit = "94cd1919de4befc07544f425fe20cd240280bc00"
+        package_integration_branch = "release/final-candidate-reconciliation"
+        package_integration_verified = False
 
     result = {
         "repository": "khem73/PornGuard-AI",
         "branch": branch,
-        "sourceCommit": commit,
+        "evidenceBranch": branch,
+        "sourceCommit": package_source_commit,
+        "packageSourceCommit": package_source_commit,
+        "securityScanCommit": commit,
+        "securityScanBranch": branch,
+        "packageIntegrationBranch": package_integration_branch,
+        "packageIntegrationBranchVerified": package_integration_verified,
         "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "durationSeconds": round(time.time() - started, 2),
         "gates": GATES,

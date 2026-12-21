@@ -1,6 +1,6 @@
 {
   "repository": "khem73/PornGuard-AI",
-  "sourceBranch": "fix/source-commit-and-security-evidence-reconciliation",
+  "sourceBranch": "release/final-candidate-reconciliation",
   "sourceCommit": "94cd1919de4befc07544f425fe20cd240280bc00",
   "packages": [
     {
@@ -115,5 +115,10 @@
     "training_data_cleared": false,
     "training_data_review_status": "not_independently_audited",
     "public_distribution_authorized": false
-  }
+  },
+  "packageSourceCommit": "94cd1919de4befc07544f425fe20cd240280bc00",
+  "packageIntegrationBranch": "release/final-candidate-reconciliation",
+  "packageIntegrationBranchVerified": false,
+  "evidenceBranch": "fix/sprint26-release-evidence-integrity",
+  "securityScanCommit": "PENDING_SECURITY_RERUN"
 }
