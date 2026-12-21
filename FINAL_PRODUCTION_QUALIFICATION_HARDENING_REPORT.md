@@ -2,51 +2,77 @@
 
 Date: 21 December 2026
 
-Integration branch: `production/final-qualification-hardening`
+Integration branch: `release/final-candidate-reconciliation`
 
 Starting SHA: `af3ff5c4ee08f4a9a384303e5520c0caa75be54a`
+
+Source SHA: `SOURCE_COMMIT_PLACEHOLDER`
 
 ## Packages
 
 - Model-free: `dist/pornguard-ai-0.14.1-public-beta.zip`
-  - SHA-256: `cf6056675fbe6489047810b98f3beb2ad03f2f1f305aff111a6bbf13e7f6e906`
+  - SHA-256: `0a667fa0549f5d1009a06e7be35d376133818473e7db0646a5c5e494e1ee347c`
+  - Size: 5352620 bytes
+  - Files: 72
 - Model-backed: `dist/pornguard-ai-0.14.1-model-backed.zip`
-  - SHA-256: `d93fbee489cf5beed9f8b1c7004c5a701932a27acbc5065780cf717f6212ab65`
+  - SHA-256: `d06cb9813020c83e3656b2ea6bbde37185f8743c3f622cd52fa87d7b3c7dc0eb`
+  - Size: 27225613 bytes
+  - Files: 88
 
 ## Browser acceptance
 
-- Model-backed Edge: 13/13
-- Model-backed Chrome: 13/13
-- Model-free Edge: 13/13
-- Model-free Chrome: 13/13
+Exact-ZIP acceptance:
+
+- Model-backed Edge: 27/27
+- Model-backed Chrome: 27/27
+- Model-free Edge: 17/17
+- Model-free Chrome: 17/17
+
+Console errors: none in all four runs.
 
 ## Security
 
-- pip-audit: no known vulnerabilities.
-- Semgrep: 3 low findings in `extension/demo.js`.
-- Bandit: 10 findings in `build.py`, 1 medium build-time download.
-- SBOMs: both pass CycloneDX 1.5 schema validation.
-- `nudenet>=3.4` removed from `requirements.txt`.
-- Gitleaks not installed; manual secret scan found no secrets.
-- OSV-Scanner not installed; pip-audit provides OSV-backed Python dependency coverage.
+- pip-audit: no known vulnerabilities in current `requirements.txt`.
+- OSV-Scanner: no vulnerabilities found in requirements scan.
+- Gitleaks: no leaks found after narrowly scoped allowlist for `extension/rules/adult.json`.
+- Semgrep: 0 findings in `extension/`.
+- Bandit: 0 high-severity findings; 9 low in `build.py`; 324 findings in `tools/` (313 low, 11 medium).
+- CycloneDX: both final SBOMs pass schema validation.
+- `nudenet` is absent from `requirements.txt` and both distributable packages.
 
 ## Model provenance
 
-- Pinned revision `2b91a4a71e722fd2029d9a6d06f63022a8750fe5` exists on Hugging Face and is labeled `v0.10-preview`.
-- Model SHA-256 and size match pinned metadata.
+- Pinned revision: `2b91a4a71e722fd2029d9a6d06f63022a8750fe5`
+- Model SHA-256: `286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675`
+- Model size: 19870256 bytes
+- Label mapping: verified against immutable publisher metadata. See `MODEL_LABEL_MAPPING_EVIDENCE.md`.
+
+## Runtime measurement
+
+Runtime counters now distinguish:
+
+- Configured execution provider: `wasm`
+- Confirmed execution provider: `wasm` after successful ONNX inference
+- Model initialization
+- Image preprocessing
+- Actual ONNX inference
+- Complete classification and policy decision
+
+## AI quality
+
+See `AI_QUALITY_EVIDENCE.md`. The browser suite proves pipeline execution only. No accuracy, precision, recall, or false-negative measurement is claimed.
 
 ## Privacy and permissions
 
-- `host_permissions: <all_urls>` is required for content scanning and DNR.
-- Content script runs in all frames.
-- Runtime network calls are limited to local extension resources, optional blocklist refresh, and model loading in the demo.
-- `store/privacy.html` remains marked draft.
+See `PRIVACY_PERMISSIONS_REPORT.md`. `store/privacy.html` remains draft. Consumer-facing demo resources are removed from `web_accessible_resources`.
 
 ## Final decisions
 
 - Technical qualification: GO
-- Security qualification: GO
-- Legal/public distribution: PENDING QUALIFIED REVIEW
+- Security qualification: GO FOR FURTHER REVIEW
+- Privacy review: PENDING
+- Model and third-party rights review: PENDING
+- Contractor and contributor ownership: PENDING
+- Public distribution authorization: PENDING
 
-Legal flags remain unchanged and false.
-No public distribution was authorized.
+Legal flags remain unchanged and false. No public distribution was authorized.

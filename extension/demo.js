@@ -32,19 +32,16 @@ document.querySelectorAll(".tabs button").forEach((btn) => {
 
 function rowsToTable(tableId, rows) {
   const table = byId(tableId);
-  table.innerHTML = "";
+  table.replaceChildren();
   for (const [key, value] of rows) {
     const tr = document.createElement("tr");
-    tr.innerHTML = `<th>${escapeHtml(String(key))}</th><td>${escapeHtml(String(value))}</td>`;
+    const th = document.createElement("th");
+    th.textContent = String(key);
+    const td = document.createElement("td");
+    td.textContent = String(value);
+    tr.append(th, td);
     table.appendChild(tr);
   }
-}
-
-function escapeHtml(text) {
-  return String(text)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;");
 }
 
 function statusBadge(el, text, kind) {
@@ -268,30 +265,55 @@ function renderInferenceResult(fixture, result, totalMs) {
   const card = document.createElement("div");
   card.className = "result-card";
   if (result && result.error) {
-    card.innerHTML = `<span class="real">REAL MODEL INFERENCE</span> <b>${escapeHtml(fixture.name)}</b> — <span class="status bad">${escapeHtml(result.error)}</span>
-      <div>${escapeHtml(result.reason || "")}</div>`;
+    const real = document.createElement("span");
+    real.className = "real";
+    real.textContent = "REAL MODEL INFERENCE";
+    const name = document.createElement("b");
+    name.textContent = fixture.name;
+    const status = document.createElement("span");
+    status.className = "status bad";
+    status.textContent = result.error;
+    const reason = document.createElement("div");
+    reason.textContent = result.reason || "";
+    card.append(real, document.createTextNode(" "), name, document.createTextNode(" — "), status, reason);
     results.prepend(card);
     return;
   }
 
   const scores = NOTSOSAFETY_LABELS.map((label) => [label, labelScore(result, label)]);
-  const scoreHtml = scores.map(([label, score]) => `
-    <div class="score">
-      <div class="label">${escapeHtml(label)}</div>
-      <div class="value">${typeof score === "number" ? score.toFixed(4) : "n/a"}</div>
-    </div>`).join("");
+  const scoreGrid = document.createElement("div");
+  scoreGrid.className = "score-grid";
+  for (const [label, score] of scores) {
+    const scoreEl = document.createElement("div");
+    scoreEl.className = "score";
+    const labelEl = document.createElement("div");
+    labelEl.className = "label";
+    labelEl.textContent = label;
+    const valueEl = document.createElement("div");
+    valueEl.className = "value";
+    valueEl.textContent = typeof score === "number" ? score.toFixed(4) : "n/a";
+    scoreEl.append(labelEl, valueEl);
+    scoreGrid.appendChild(scoreEl);
+  }
 
   const verdict = result.verdict || (result.evidence ? result.evidence.category : "");
   const moderationDecision = result.moderationDecision || "n/a";
   const reasonCode = result.moderationReasonCode || "n/a";
   const forceUncertain = result.forceUncertain === true ? "Yes" : "No";
   const modelMs = typeof result.ms === "number" ? `${result.ms} ms` : "Not reported";
-  card.innerHTML = `
-    <span class="real">REAL MODEL INFERENCE</span>
-    <b>${escapeHtml(fixture.name)}</b> — verdict: <b>${escapeHtml(verdict)}</b>
-    <div>Moderation: ${escapeHtml(moderationDecision)} · Reason: ${escapeHtml(reasonCode)} · Force uncertain: ${forceUncertain}</div>
-    <div>Total processing time: ${totalMs} ms · Model time: ${modelMs}</div>
-    <div class="score-grid">${scoreHtml}</div>`;
+
+  const real = document.createElement("span");
+  real.className = "real";
+  real.textContent = "REAL MODEL INFERENCE";
+  const name = document.createElement("b");
+  name.textContent = fixture.name;
+  const verdictLabel = document.createElement("b");
+  verdictLabel.textContent = verdict;
+  const moderationLine = document.createElement("div");
+  moderationLine.textContent = `Moderation: ${moderationDecision} · Reason: ${reasonCode} · Force uncertain: ${forceUncertain}`;
+  const timingLine = document.createElement("div");
+  timingLine.textContent = `Total processing time: ${totalMs} ms · Model time: ${modelMs}`;
+  card.append(real, document.createTextNode(" "), name, document.createTextNode(" — verdict: "), verdictLabel, moderationLine, timingLine, scoreGrid);
   results.prepend(card);
 }
 
@@ -322,7 +344,7 @@ byId("run-all").addEventListener("click", async () => {
   }
 });
 byId("clear-results").addEventListener("click", () => {
-  byId("inference-results").innerHTML = "";
+  byId("inference-results").replaceChildren();
 });
 
 // Policy scenarios (simulated)
@@ -433,15 +455,28 @@ function runScenario(scenario) {
   }
   const card = document.createElement("div");
   card.className = "result-card";
-  card.innerHTML = `
-    <b>${escapeHtml(scenario.label)}</b> <span class="simulated">(SIMULATED)</span>
-    <div>${escapeHtml(scenario.description)}</div>
-    <div>Moderation decision: <b>${escapeHtml(moderation.decision || "n/a")}</b></div>
-    <div>Moderation category: ${escapeHtml(moderation.category || "n/a")}</div>
-    <div>Reason code: ${escapeHtml(moderation.reasonCode || "n/a")}</div>
-    <div>Policy version: ${escapeHtml(moderation.moderationPolicyVersion || MODERATION_POLICY_VERSION)}</div>
-    <div>Legacy verdict: ${escapeHtml(verdict && verdict.verdict ? verdict.verdict : (verdict && verdict.error ? verdict.error : "n/a"))}</div>
-    <div>Force uncertain input: ${scenario.forceUncertain ? "Yes" : "No"}</div>`;
+  const label = document.createElement("b");
+  label.textContent = scenario.label;
+  const simulated = document.createElement("span");
+  simulated.className = "simulated";
+  simulated.textContent = "(SIMULATED)";
+  const description = document.createElement("div");
+  description.textContent = scenario.description;
+  const decision = document.createElement("div");
+  const decisionValue = document.createElement("b");
+  decisionValue.textContent = moderation.decision || "n/a";
+  decision.append(document.createTextNode("Moderation decision: "), decisionValue);
+  const category = document.createElement("div");
+  category.textContent = `Moderation category: ${moderation.category || "n/a"}`;
+  const reason = document.createElement("div");
+  reason.textContent = `Reason code: ${moderation.reasonCode || "n/a"}`;
+  const policy = document.createElement("div");
+  policy.textContent = `Policy version: ${moderation.moderationPolicyVersion || MODERATION_POLICY_VERSION}`;
+  const legacy = document.createElement("div");
+  legacy.textContent = `Legacy verdict: ${verdict && verdict.verdict ? verdict.verdict : (verdict && verdict.error ? verdict.error : "n/a")}`;
+  const uncertain = document.createElement("div");
+  uncertain.textContent = `Force uncertain input: ${scenario.forceUncertain ? "Yes" : "No"}`;
+  card.append(label, document.createTextNode(" "), simulated, description, decision, category, reason, policy, legacy, uncertain);
   results.prepend(card);
 }
 
@@ -540,7 +575,7 @@ function testUrl() {
     hits.push(rule);
   }
   hits.sort((a, b) => b.priority - a.priority);
-  body.innerHTML = "";
+  body.replaceChildren();
   for (const rule of hits) {
     const action =
       rule.action.type === "allow" ? "Let it open" :
@@ -548,19 +583,25 @@ function testUrl() {
       rule.action.redirect && rule.action.redirect.transform ? "Add the safe search parameter" :
       "Open the block screen";
     const tr = document.createElement("tr");
-    tr.innerHTML = `<td>${escapeHtml(ruleName(rule))}</td><td>${rule.priority}</td><td>${escapeHtml(action)}</td>`;
+    const nameCell = document.createElement("td");
+    nameCell.textContent = ruleName(rule);
+    const priorityCell = document.createElement("td");
+    priorityCell.textContent = String(rule.priority);
+    const actionCell = document.createElement("td");
+    actionCell.textContent = action;
+    tr.append(nameCell, priorityCell, actionCell);
     body.appendChild(tr);
   }
   table.hidden = hits.length === 0;
   const winner = hits[0];
   if (!winner) {
-    state.innerHTML = `No rule catches this address. <b>It opens.</b>`;
+    state.textContent = "No rule catches this address. It opens.";
   } else if (winner.action.type === "allow") {
-    state.innerHTML = `The whitelist wins with power ${winner.priority}. <b>It opens.</b>`;
+    state.textContent = `The whitelist wins with power ${winner.priority}. It opens.`;
   } else if (winner.action.redirect && winner.action.redirect.transform) {
-    state.innerHTML = `Safe search rule wins with power ${winner.priority}. <b>The address gets the safe parameter.</b>`;
+    state.textContent = `Safe search rule wins with power ${winner.priority}. The address gets the safe parameter.`;
   } else {
-    state.innerHTML = `${escapeHtml(ruleName(winner))} wins with power ${winner.priority}. <b>This page is blocked.</b>`;
+    state.textContent = `${ruleName(winner)} wins with power ${winner.priority}. This page is blocked.`;
   }
 }
 
@@ -600,8 +641,8 @@ rowsToTable("privacy-table", [
   ["Artifact fetch URL", chrome.runtime.getURL(AI_CONFIG.modelFile)],
   ["Remote blocklist", "Only if the user configures remoteBlocklistUrl; demo uses the packaged file."],
 ]);
-byId("network-result").innerHTML = `Network inspection summary: model bytes load from <code>${escapeHtml(chrome.runtime.getURL(AI_CONFIG.modelFile))}</code>. Classification messages stay inside the extension runtime. No external classification request is made by the demo.`;
-byId("limitations").innerHTML = `Known limitations: ${escapeHtml((capability.knownLimitations || []).join(", "))}.`;
+byId("network-result").textContent = `Network inspection summary: model bytes load from ${chrome.runtime.getURL(AI_CONFIG.modelFile)}. Classification messages stay inside the extension runtime. No external classification request is made by the demo.`;
+byId("limitations").textContent = `Known limitations: ${(capability.knownLimitations || []).join(", ")}.`;
 
 // Init
 loadRules();

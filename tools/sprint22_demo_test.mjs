@@ -15,7 +15,7 @@ const css = readFileSync("extension/demo.css","utf8");
 const manifest = readFileSync("extension/manifest.json","utf8");
 
 check("demo html exists", html.length > 1000);
-check("manifest exposes demo resources", manifest.includes("demo.html") && manifest.includes("demo.css") && manifest.includes("demo.js"));
+check("consumer manifest does not expose demo resources", !manifest.includes("demo.html") && !manifest.includes("demo.css") && !manifest.includes("demo.js"));
 check("demo uses real inference path", js.includes('type: "classifyData"'));
 check("demo does not hardcode scores", !js.includes("scores: [0.9, 0.9, 0.9, 0.9]"));
 check("demo shows REAL MODEL INFERENCE", js.includes("REAL MODEL INFERENCE"));

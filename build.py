@@ -19,8 +19,14 @@ import os
 import re
 import shutil
 import sys
+import tempfile
 import urllib.request
 import zipfile
+
+class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 EXT = os.path.join(BASE, "extension")
@@ -42,6 +48,18 @@ ORT_FILES = [
     "ort-wasm-simd-threaded.mjs",
     "ort-wasm-simd-threaded.wasm",
 ]
+
+ORT_EXPECTED = {
+    "ort.wasm.min.mjs": ("c21d9c326d453a4a61398270c804d5979e118540597cb0c07f7b3d64e6098234", 53725),
+    "ort-wasm-simd-threaded.mjs": ("30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3", 24738),
+    "ort-wasm-simd-threaded.wasm": ("4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d", 14848852),
+}
+
+PERMITTED_DOWNLOAD_HOSTS = {
+    "huggingface.co",
+    "cdn.jsdelivr.net",
+}
+MAX_DOWNLOAD_REDIRECTS = 5
 
 AI_ENGINE_FILES = {
     "offscreen.html", "offscreen.js", "engine.js", "model_notsosafety.js",
@@ -175,17 +193,70 @@ def stage_ext(profile: str) -> str:
     return os.path.join(stage_dir(profile), "extension")
 
 
-def download(url: str, path: str) -> None:
+def _validate_download_url(url: str) -> None:
+    parsed = urllib.parse.urlsplit(url)
+    if parsed.scheme != "https":
+        raise ValueError(f"download URL must use HTTPS: {url}")
+    if parsed.hostname not in PERMITTED_DOWNLOAD_HOSTS:
+        raise ValueError(f"download host is not permitted: {parsed.hostname}")
+    if not parsed.path:
+        raise ValueError(f"download URL has no path: {url}")
+
+
+def download(url: str, path: str, expected_sha256: str | None = None, expected_size: int | None = None) -> None:
+    _validate_download_url(url)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     if os.path.exists(path) and os.path.getsize(path) > 1024:
+        if expected_sha256 is not None:
+            actual_sha = _sha256_file(path)
+            if actual_sha.lower() != expected_sha256.lower():
+                raise SystemExit(f"FAIL existing file SHA-256 mismatch: {actual_sha} != {expected_sha256}")
+        if expected_size is not None and os.path.getsize(path) != expected_size:
+            raise SystemExit(f"FAIL existing file size mismatch: {os.path.getsize(path)} != {expected_size}")
         print(f"  keep   {os.path.relpath(path, BASE)} ({human(os.path.getsize(path))})")
         return
     print(f"  fetch  {url}")
-    tmp = path + ".part"
-    with urllib.request.urlopen(url, timeout=120) as resp, open(tmp, "wb") as fh:
-        shutil.copyfileobj(resp, fh)
-    os.replace(tmp, path)
-    print(f"  wrote  {os.path.relpath(path, BASE)} ({human(os.path.getsize(path))})")
+    current_url = url
+    fd, tmp = tempfile.mkstemp(prefix=os.path.basename(path) + ".", suffix=".part", dir=os.path.dirname(path))
+    os.close(fd)
+    try:
+        redirects = 0
+        while True:
+            request = urllib.request.Request(current_url, headers={"User-Agent": "PornGuard-AI-build/1"})
+            opener = urllib.request.build_opener(_NoRedirectHandler)
+            response = opener.open(request, timeout=120)
+            status = getattr(response, "status", 200)
+            if status in (301, 302, 303, 307, 308):
+                if redirects >= MAX_DOWNLOAD_REDIRECTS:
+                    raise ValueError("too many redirects")
+                location = response.headers.get("Location")
+                if not location:
+                    raise ValueError("redirect without Location")
+                next_url = urllib.parse.urljoin(current_url, location)
+                _validate_download_url(next_url)
+                current_url = next_url
+                redirects += 1
+                continue
+            if status != 200:
+                raise ValueError(f"unexpected HTTP status {status}")
+            with open(tmp, "wb") as fh:
+                shutil.copyfileobj(response, fh)
+            break
+        if expected_size is not None:
+            actual_size = os.path.getsize(tmp)
+            if actual_size != expected_size:
+                raise SystemExit(f"FAIL downloaded file size mismatch: {actual_size} != {expected_size}")
+        if expected_sha256 is not None:
+            actual_sha = _sha256_file(tmp)
+            if actual_sha.lower() != expected_sha256.lower():
+                raise SystemExit(f"FAIL downloaded file SHA-256 mismatch: {actual_sha} != {expected_sha256}")
+        os.replace(tmp, path)
+        tmp = None
+        print(f"  wrote  {os.path.relpath(path, BASE)} ({human(os.path.getsize(path))})")
+    finally:
+        if tmp and os.path.exists(tmp):
+            os.remove(tmp)
+
 
 
 def find_local_model() -> str | None:
@@ -277,7 +348,8 @@ def cmd_deps(args: argparse.Namespace) -> int:
     print("NotSoSafety is Apache-2.0; NudeNet is excluded from distributable builds.\n")
     print(f"ONNX Runtime Web {ORT_VERSION}")
     for name in ORT_FILES:
-        download(ORT_BASE + name, os.path.join(VENDOR, name))
+        expected_hash, expected_size = ORT_EXPECTED[name]
+        download(ORT_BASE + name, os.path.join(VENDOR, name), expected_hash, expected_size)
 
     target = os.path.join(MODELS, MODEL_NAME)
     local = find_local_model()
@@ -287,7 +359,7 @@ def cmd_deps(args: argparse.Namespace) -> int:
         print(f"  copy   {local}")
         print(f"  wrote  {os.path.relpath(target, BASE)} ({human(os.path.getsize(target))})")
     elif not os.path.exists(target):
-        download(MODEL_URL, target)
+        download(MODEL_URL, target, MODEL_SHA256, MODEL_SIZE)
     actual_sha = _sha256_file(target)
     actual_size = os.path.getsize(target)
     if actual_sha.lower() != MODEL_SHA256.lower():

@@ -1,7 +1,7 @@
 {
   "zip": "pornguard-ai-0.14.1-public-beta.zip",
-  "zip_sha256": "6649fde11fecb49266536c7d5a19fee9ea9016c07538e573c9d9524525943d77",
-  "zip_size": 5352353,
+  "zip_sha256": "0a667fa0549f5d1009a06e7be35d376133818473e7db0646a5c5e494e1ee347c",
+  "zip_size": 5352569,
   "file_count": 72,
   "files": [
     {
@@ -146,8 +146,8 @@
     },
     {
       "path": "demo.js",
-      "size": 24708,
-      "sha256": "96a1523eb63972ece3c9fe2b191eb3ff18ff35b9c82e881320c6a627ffa4a78d"
+      "size": 26541,
+      "sha256": "4e2b1959161461ec6897c5ec97f80a77ef1e48f96cb1983f2a726d2411601b63"
     },
     {
       "path": "design_system.css",
@@ -206,8 +206,8 @@
     },
     {
       "path": "manifest.json",
-      "size": 1630,
-      "sha256": "81d90a2ee92d4fca9109153772de3237cc572733b02c6833a9834ad87ed2cc60"
+      "size": 1570,
+      "sha256": "bbd505bc0b647555b2efac4cd5c8eb612d3182ce2abb982a04ed59f93a1c34c3"
     },
     {
       "path": "message_validation.js",

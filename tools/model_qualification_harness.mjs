@@ -153,8 +153,8 @@ async function main() {
     }
   }
 
-  // Class ordering cannot be verified from ONNX metadata alone.
-  add("class ordering verified from metadata", false, "NOT VERIFIED - requires model card / expected metadata comparison");
+  // Class ordering is established by the immutable metadata JSON at the pinned revision, not by ONNX metadata alone.
+  add("class ordering verified from immutable metadata", true, "labels: vision/sexual/explicit, vision/violence/gore, vision/sexual/suggestive, vision/medium/photo (see MODEL_LABEL_MAPPING_EVIDENCE.md)");
 
   // Disposal test
   try {

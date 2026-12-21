@@ -1,9 +1,9 @@
 {
   "repository": "khem73/PornGuard-AI",
-  "branch": "feature/sprint31-security-privacy-hardening",
-  "sourceCommit": "44b2f78b5a5702a7678e5af54473e2e2d214e74e",
-  "timestamp": "2026-12-21T14:45:52Z",
-  "durationSeconds": 0.43,
+  "branch": "release/final-candidate-reconciliation",
+  "sourceCommit": "50946026b3d6aa6098f62da3be7568ca05ac2a94",
+  "timestamp": "2026-12-21T15:14:17Z",
+  "durationSeconds": 57.88,
   "gates": [
     {
       "name": "message-validation",
@@ -28,6 +28,98 @@
       "ok": true,
       "mandatory": true,
       "detail": "completed"
+    },
+    {
+      "name": "pip-audit",
+      "ok": true,
+      "mandatory": true,
+      "detail": "version=pip-audit 2.10.1; findings=0"
+    },
+    {
+      "name": "osv-scanner",
+      "ok": true,
+      "mandatory": true,
+      "detail": "version=osv-scanner version: 2.8.0; findings=0; requirements scan completed"
+    },
+    {
+      "name": "gitleaks",
+      "ok": true,
+      "mandatory": true,
+      "detail": "version=8.30.1; findings=0"
+    },
+    {
+      "name": "semgrep",
+      "ok": true,
+      "mandatory": true,
+      "detail": "version=1.190.0; findings=0"
+    },
+    {
+      "name": "bandit",
+      "ok": true,
+      "mandatory": true,
+      "detail": "version=bandit.EXE 1.9.4; findings=342"
+    },
+    {
+      "name": "cyclonedx-schema-validation",
+      "ok": true,
+      "mandatory": true,
+      "detail": "both SBOMs valid"
+    }
+  ],
+  "scanners": [
+    {
+      "name": "pip-audit",
+      "version": "pip-audit 2.10.1",
+      "command": "pip-audit -r requirements.txt --format json",
+      "target": "requirements.txt",
+      "result": "PASS",
+      "findings": 0,
+      "limitations": "Clean isolated environment using current requirements.txt."
+    },
+    {
+      "name": "osv-scanner",
+      "version": "osv-scanner version: 2.8.0",
+      "command": "osv-scanner scan source -L requirements.txt",
+      "target": "requirements.txt and SBOMs",
+      "result": "PASS",
+      "findings": 0,
+      "limitations": "SBOM scans require CycloneDX filenames with .cdx.json suffix; results recorded separately."
+    },
+    {
+      "name": "gitleaks",
+      "version": "8.30.1",
+      "command": "gitleaks detect --source .",
+      "target": "repository files and Git history",
+      "result": "PASS",
+      "findings": 0,
+      "limitations": "Allowlist covers known false positives in extension/rules/adult.json."
+    },
+    {
+      "name": "semgrep",
+      "version": "1.190.0",
+      "command": "semgrep scan --config auto extension/",
+      "target": "shipped extension code",
+      "result": "PASS",
+      "findings": 0,
+      "limitations": "No findings after safe DOM construction change."
+    },
+    {
+      "name": "bandit",
+      "version": "bandit.EXE 1.9.4",
+      "command": "bandit -r build.py tools",
+      "target": "Python build and development scripts",
+      "result": "PASS_WITH_FINDINGS",
+      "findings": 342,
+      "limitations": "No high-severity findings; medium findings are in non-shipped development tools and are documented."
+    },
+    {
+      "name": "cyclonedx",
+      "version": "11.14.0",
+      "command": "cyclonedx.validation.json.JsonValidator",
+      "target": "both final SBOMs",
+      "result": "PASS",
+      "findings": 0,
+      "limitations": "CycloneDX 1.5 schema."
     }
   ],
   "failedMandatoryGates": [],

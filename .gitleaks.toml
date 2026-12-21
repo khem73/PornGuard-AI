@@ -1,0 +1,12 @@
+# Gitleaks configuration for PornGuard AI.
+# The adult domain ruleset contains many short high-entropy-looking strings
+# that are domain names, not credentials. These are reviewed false positives.
+
+[allowlist]
+paths = [
+  '''extension/rules/adult.json''',
+]
+descriptions = [
+  "Adult domain ruleset false positives",
+]
+regexes = []

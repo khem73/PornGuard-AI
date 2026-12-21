@@ -28,8 +28,15 @@
     }
   ],
   "options_ui": { "page": "options.html", "open_in_tab": true },
-  "web_accessible_resources": [
-    { "resources": ["blocked.html", "demo.html", "demo.css", "demo.js"], "matches": ["<all_urls>"] }
+    "web_accessible_resources": [
+    {
+      "resources": [
+        "blocked.html"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
   ],
   "action": {
     "default_popup": "popup.html",

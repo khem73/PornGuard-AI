@@ -48,6 +48,7 @@ export function createProvider() {
   let canvas = null;
   let ctx = null;
   const executionProvider = "wasm";
+  let confirmedExecutionProviderValue = null;
 
   async function configureOrt() {
     ort.env.wasm.numThreads = 1;
@@ -157,16 +158,21 @@ export function createProvider() {
       bitmap.close();
       throw new Error("image-too-large");
     }
+    const preprocessStarted = performance.now();
     let prepared;
     try {
       prepared = preprocess(bitmap);
     } finally {
       bitmap.close();
     }
+    const preprocessingMs = Math.max(0, performance.now() - preprocessStarted);
 
     const inputName = model.inputNames[0];
     const tensor = new ort.Tensor("float32", prepared.data, [1, 3, INPUT_SIZE, INPUT_SIZE]);
+    const inferenceStarted = performance.now();
     const outputs = await model.run({ [inputName]: tensor });
+    const modelInferenceMs = Math.max(0, performance.now() - inferenceStarted);
+    confirmedExecutionProviderValue = executionProvider;
     const result = outputs[model.outputNames[0]];
     if (!result || !Array.isArray(result.dims) || result.dims.length !== 2 || result.dims[0] !== 1 || result.dims[1] !== LABELS.length) {
       throw new Error("invalid-model-output-shape");
@@ -232,6 +238,10 @@ export function createProvider() {
       evidence,
       ms: Math.round((performance.now() - started) * 10) / 10,
       executionProvider,
+      timings: {
+        preprocessingMs,
+        inferenceMs: modelInferenceMs,
+      },
       threads: 1,
     };
   }
@@ -243,6 +253,7 @@ export function createProvider() {
     session = null;
     canvas = null;
     ctx = null;
+    confirmedExecutionProviderValue = null;
   }
 
   return {
@@ -259,6 +270,8 @@ export function createProvider() {
     isReady: () => Boolean(session),
     isLoading: () => Boolean(loading),
     executionProvider: () => executionProvider,
+    configuredExecutionProvider: () => executionProvider,
+    confirmedExecutionProvider: () => confirmedExecutionProviderValue,
     threads: () => 1,
   };
 }

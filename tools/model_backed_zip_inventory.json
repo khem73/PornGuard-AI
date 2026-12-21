@@ -1,7 +1,7 @@
 {
   "zip": "pornguard-ai-0.14.1-model-backed.zip",
-  "zip_sha256": "b9368803fd9490dd56cec6cca2b8dc1d614304eb842cfccb3a157c4073416d28",
-  "zip_size": 27225225,
+  "zip_sha256": "d06cb9813020c83e3656b2ea6bbde37185f8743c3f622cd52fa87d7b3c7dc0eb",
+  "zip_size": 27225562,
   "file_count": 88,
   "files": [
     {
@@ -151,8 +151,8 @@
     },
     {
       "path": "demo.js",
-      "size": 24708,
-      "sha256": "96a1523eb63972ece3c9fe2b191eb3ff18ff35b9c82e881320c6a627ffa4a78d"
+      "size": 26541,
+      "sha256": "4e2b1959161461ec6897c5ec97f80a77ef1e48f96cb1983f2a726d2411601b63"
     },
     {
       "path": "design_system.css",
@@ -216,8 +216,8 @@
     },
     {
       "path": "manifest.json",
-      "size": 1511,
-      "sha256": "6be167f1a79763575c681893eb3b04eabbd2aa1f3f3b5203be10392b03fa0142"
+      "size": 1532,
+      "sha256": "9999bc8a754f888b3c33d151e5cd7017aec3dfd7b69e4868f863728f8aa66f38"
     },
     {
       "path": "message_validation.js",
@@ -236,8 +236,8 @@
     },
     {
       "path": "model_notsosafety.js",
-      "size": 9488,
-      "sha256": "59ecceb8217e42192145695ab7ef43b38a5e79ed237d5dff30022f9ed4d85dbf"
+      "size": 10111,
+      "sha256": "f19c86943aec096d7e3b206964eafda53934fd1ef59cf85cccde9b32457288f4"
     },
     {
       "path": "model_owen_xs.js",
@@ -444,5 +444,7 @@
       "size": 16727,
       "sha256": "66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172"
     }
-  ]
+  ],
+  "model_sha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+  "model_size": 19870256
 }
