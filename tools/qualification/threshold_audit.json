@@ -1,0 +1,17 @@
+{
+  "source": "notsosafety_policy.js + ai_config.js",
+  "thresholds": [
+    { "name": "NOTSOSAFETY_SUGGESTIVE_THRESHOLD", "value": 0.9313977360725403, "source": "notsosafety_policy.js" },
+    { "name": "NOTSOSAFETY_VIOLENCE_THRESHOLD", "value": 0.8652719855308533, "source": "notsosafety_policy.js" },
+    { "name": "NOTSOSAFETY_PHOTO_CUT", "value": 0.5, "source": "notsosafety_policy.js" },
+    { "name": "gate photo threshold", "value": 0.09884938597679138, "source": "notsosafety_policy.js profile gate" },
+    { "name": "gate drawn threshold", "value": 0.8891733884811401, "source": "notsosafety_policy.js profile gate" },
+    { "name": "block photo threshold", "value": 0.42550554871559143, "source": "notsosafety_policy.js profile block" },
+    { "name": "block drawn threshold", "value": 0.9389947652816772, "source": "notsosafety_policy.js profile block" },
+    { "name": "strict photo threshold", "value": 0.9139915108680725, "source": "notsosafety_policy.js profile strict" },
+    { "name": "strict drawn threshold", "value": 0.9747573137283325, "source": "notsosafety_policy.js profile strict" },
+    { "name": "sensitivity low -> strict", "value": null, "source": "NOTSOSAFETY_SENSITIVITY_TO_PROFILE" },
+    { "name": "sensitivity medium -> block", "value": null, "source": "NOTSOSAFETY_SENSITIVITY_TO_PROFILE" },
+    { "name": "sensitivity high -> gate", "value": null, "source": "NOTSOSAFETY_SENSITIVITY_TO_PROFILE" }
+  ]
+}
