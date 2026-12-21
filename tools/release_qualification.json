@@ -2,7 +2,7 @@
   "starting_branch": "release/release-readiness-corrections",
   "starting_sha": "bde8a8cc5521aa16044ee09412ab9864a496ed31",
   "final_branch": "feature/release-package-security-qualification",
-  "final_sha": "6cef8a63c9ca61bccdfb08227e8fb70f7928c9f7",
+  "final_sha": "bb08670eebfcd5df3d93172b6ae33b112c15d762",
   "packages": {
     "model_free": {
       "zip": "dist/pornguard-ai-0.14.1-public-beta.zip",
