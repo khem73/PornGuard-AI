@@ -1,7 +1,7 @@
 {
   "repository": "khem73/PornGuard-AI",
-  "sourceBranch": "fix/final-downloader-sbom-canonicalization",
-  "sourceCommit": "8560619ce5eaf3ff3ff5c0a2f4cb225d714e34ca",
+  "sourceBranch": "fix/source-commit-and-security-evidence-reconciliation",
+  "sourceCommit": "94cd1919de4befc07544f425fe20cd240280bc00",
   "packages": [
     {
       "name": "dist/pornguard-ai-0.14.1-public-beta.zip",
@@ -31,28 +31,30 @@
   "sboms": [
     {
       "path": "tools/sbom_public.json",
-      "sha256": "24bda94cc32ffd65f44847f784cfa0dbe90079f973cde1eccb05642d82551f04",
+      "sha256": "22a509265939e10e1db74633a19a6f9e8a193c90f2b51524c4fd25993c83a6d2",
       "profile": "public"
     },
     {
       "path": "tools/sbom_model_backed.json",
-      "sha256": "5cc2e1b6da50b7a532eff0e720e920d64a00edff49f1673e38a6811e40e00541",
+      "sha256": "e763c292561c6baad65e57571e9722eed33e08471fe6576972295ce737d09bcb",
       "profile": "model-backed"
     },
     {
       "path": "tools/sbom_development.json",
-      "sha256": "4f6c44e9fd84614561e44094dfdc43953acfa7cb285fd3defbb4b49de686de6b",
+      "sha256": "683d0bfdf760075611b4b6d25be24e215b44b575d6a28806dfb82c2da76712a8",
       "profile": "development"
     }
   ],
   "osvScans": [
     {
       "path": "tools/osv_sbom_scan_public.json",
-      "packagesQueried": 3
+      "packagesExtracted": 3,
+      "packagesMeaningfullyQueried": 1
     },
     {
       "path": "tools/osv_sbom_scan_model_backed.json",
-      "packagesQueried": 4
+      "packagesExtracted": 4,
+      "packagesMeaningfullyQueried": 2
     }
   ],
   "browserAcceptance": [

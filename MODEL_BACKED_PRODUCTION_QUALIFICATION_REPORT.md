@@ -4,7 +4,7 @@ Date: 21 December 2026
 
 Branch: `release/final-candidate-reconciliation`
 
-Source SHA: `8560619ce5eaf3ff3ff5c0a2f4cb225d714e34ca`
+Source SHA: `94cd1919de4befc07544f425fe20cd240280bc00`
 
 ## 1. Packages
 
