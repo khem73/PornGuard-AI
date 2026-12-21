@@ -70,7 +70,7 @@ Results:
 - Semgrep: 0 findings in `extension/`.
 - Bandit: 421 findings in the recorded scan; no high-severity findings. Medium findings are in non-shipped development tools and are documented.
 - Gitleaks: no leaks found.
-- Security scan commit: `5da015016bacf428db8f09a1951ead9f1c74a33c` (security qualification timestamp 2026-12-21T16:27:00Z).
+- Security scan commit: `102d628f098244b7e5932962916d83b786c94f3c` (security qualification timestamp 2026-12-21T16:27:00Z).
 - CycloneDX: all three SBOMs pass schema validation.
 - Build manifest: `release-evidence/sprint29/pornguard-ai-0.14.2-model-backed-build-manifest.json` (SHA-256 `a29fdc4bdce2063bc60dcdad35b77a999f51102b9fe8d69c8f1be8cab851dcb8`).
 - Build performed from a clean checkout pinned to the implementation source commit (see tools/final_release_manifest.json); package build branch `fix/sprint29-final-ai-release-candidate`.

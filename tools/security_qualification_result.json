@@ -4,7 +4,7 @@
   "evidenceBranch": "fix/sprint29-final-ai-release-candidate",
   "sourceCommit": "94cd1919de4befc07544f425fe20cd240280bc00",
   "packageSourceCommit": "94cd1919de4befc07544f425fe20cd240280bc00",
-  "securityScanCommit": "5da015016bacf428db8f09a1951ead9f1c74a33c",
+  "securityScanCommit": "102d628f098244b7e5932962916d83b786c94f3c",
   "securityScanBranch": "fix/sprint29-final-ai-release-candidate",
   "packageIntegrationBranch": "fix/sprint29-final-ai-release-candidate",
   "packageIntegrationBranchVerified": false,

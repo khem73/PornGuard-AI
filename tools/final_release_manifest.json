@@ -126,7 +126,7 @@
   "packageIntegrationBranch": "fix/sprint29-final-ai-release-candidate",
   "packageIntegrationBranchVerified": false,
   "evidenceBranch": "fix/sprint29-final-ai-release-candidate",
-  "securityScanCommit": "5da015016bacf428db8f09a1951ead9f1c74a33c",
+  "securityScanCommit": "102d628f098244b7e5932962916d83b786c94f3c",
   "implementationSourceCommit": "94cd1919de4befc07544f425fe20cd240280bc00",
   "packageBuildCommit": "94cd1919de4befc07544f425fe20cd240280bc00",
   "packageBuildBranch": "fix/sprint29-final-ai-release-candidate",
@@ -134,7 +134,7 @@
   "packageIntegrationCommit": "7c192882ec1cdf853289947140e224be99aa73df",
   "securityScanBranch": "fix/sprint26-release-evidence-integrity",
   "finalEvidenceBranch": "fix/sprint29-final-ai-release-candidate",
-  "finalEvidenceCommit": "dfbd758e5355f4e2e48606b0cdeae8e1b13b1aef",
+  "finalEvidenceCommit": "102d628f098244b7e5932962916d83b786c94f3c",
   "releaseEvidence": {
     "sprint": 29,
     "directory": "release-evidence/sprint29",
