@@ -129,6 +129,7 @@ function validateProviderResult(result, sensitivity, settings = {}) {
   result.moderationReasonCode = checked.moderationReasonCode;
   result.moderationPolicyVersion = checked.moderationPolicyVersion;
   result.moderationCategory = checked.moderationCategory;
+  result.moderationProfile = settings.moderationProfile;
   return null;
 }
 let memoryLoading = null;
@@ -467,6 +468,7 @@ function remember(url, result) {
     suggestive_score: suggestive,
     photo_score: typeof result.photo_score === "number" ? result.photo_score : null,
     verdict: result.verdict,
+    moderationProfile: result.moderationProfile || settings?.moderationProfile,
     ts: Date.now(),
   });
   if (memory.size > MEMORY_LIMIT) {
@@ -558,7 +560,7 @@ async function classifyUrl(url, kind = "image") {
   await loadMemory();
   const known = memory.get(url);
   if (known) {
-    const cached = rememberedVerdict(known, settings.sensitivity, memoryExpectation());
+    const cached = rememberedVerdict(known, settings.sensitivity, memoryExpectation(), { moderationProfile: settings.moderationProfile });
     if (!cached.error) return cached;
     memory.delete(url);
     scheduleSave();
@@ -724,15 +726,16 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   }
   if (msg.type === "cachedVerdicts") {
     const sensitivity = msg.sensitivity;
-    loadMemory()
-      .then(() => {
+    getSettings().then((settings) => {
+      loadMemory()
+        .then(() => {
         const out = {};
         let dropped = false;
         const urls = Array.isArray(msg.urls) ? msg.urls.slice(0, 2000) : [];
         for (const url of urls) {
           const entry = memory.get(url);
           if (!entry) continue;
-          const cached = rememberedVerdict(entry, sensitivity, memoryExpectation());
+          const cached = rememberedVerdict(entry, sensitivity, memoryExpectation(), { moderationProfile: settings.moderationProfile });
           if (cached.error) {
             memory.delete(url);
             dropped = true;
@@ -744,6 +747,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         sendResponse({ verdicts: out });
       })
       .catch(() => sendResponse({ verdicts: {} }));
+    });
     return true;
   }
   if (msg.type === "engineStatus") {

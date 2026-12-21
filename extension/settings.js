@@ -6,6 +6,7 @@
 import { normalizeDomain, domainMatches, websiteEntryHostname, websiteEntryEnabled, websiteEntryIncludesSubdomains } from "./domains.js";
 import { SHORTS_PLATFORM_DEFAULTS, normalizeShortsPlatforms } from "./shorts_settings.js";
 import { validateCustomKeywordsList } from "./keywords.js";
+import { normalizeModerationSettings, MODERATION_PROFILES_NAMES, SUGGESTIVE_ACTIONS, UNCERTAIN_ACTIONS, MODERATION_PROFILES } from "./moderation_policy.js";
 
 export const DEFAULTS = {
   // Content protection (AI)
@@ -30,6 +31,8 @@ export const DEFAULTS = {
   moderationExplicitThreshold: null,
   moderationSuggestiveThreshold: null,
   moderationLowConfidenceThreshold: null,
+  customModerationSuggestiveAction: null,
+  customModerationUncertainAction: null,
 
   // Commitment
   longSentence: false,
@@ -104,6 +107,14 @@ export async function getSettings() {
 }
 
 export async function saveSettings(patch) {
+  const normalizedPatch = patch && typeof patch === "object" ? { ...patch } : patch;
+  if (normalizedPatch && normalizedPatch.protectionProfile !== undefined && normalizedPatch.moderationProfile === undefined) {
+    normalizedPatch.moderationProfile = normalizedPatch.protectionProfile;
+  }
+  if (normalizedPatch && normalizedPatch.profile !== undefined && normalizedPatch.moderationProfile === undefined) {
+    normalizedPatch.moderationProfile = normalizedPatch.profile;
+  }
+  patch = normalizedPatch;
   if (patch && Object.prototype.hasOwnProperty.call(patch, "customKeywords")) {
     const checked = validateCustomKeywordsList(patch.customKeywords);
     if (!checked.ok) throw new Error(checked.errors[0] || "Invalid custom keyword list.");
@@ -308,25 +319,73 @@ export const SETTINGS_VERSION = 1;
 
 export function normalizeSettings(saved) {
   const s = saved || {};
+  const mod = normalizeModerationSettings(s);
   const merged = {
     ...DEFAULTS,
     ...s,
     categories: { ...DEFAULTS.categories, ...(s.categories || {}) },
     shortsPlatforms: normalizeShortsPlatforms(s.shortsPlatforms),
     settingsVersion: SETTINGS_VERSION,
+    moderationProfile: mod.profile,
+    moderationSuggestiveAction: mod.suggestiveAction,
+    moderationUncertainAction: mod.uncertainAction,
+    moderationExplicitThreshold: mod.explicitThreshold,
+    moderationSuggestiveThreshold: mod.suggestiveThreshold,
+    moderationLowConfidenceThreshold: mod.lowConfidenceThreshold,
+    customModerationSuggestiveAction: SUGGESTIVE_ACTIONS.includes(s.customModerationSuggestiveAction)
+      ? s.customModerationSuggestiveAction
+      : (SUGGESTIVE_ACTIONS.includes(s.moderationSuggestiveAction) ? s.moderationSuggestiveAction : DEFAULTS.customModerationSuggestiveAction),
+    customModerationUncertainAction: UNCERTAIN_ACTIONS.includes(s.customModerationUncertainAction)
+      ? s.customModerationUncertainAction
+      : (UNCERTAIN_ACTIONS.includes(s.moderationUncertainAction) ? s.moderationUncertainAction : DEFAULTS.customModerationUncertainAction),
   };
   return merged;
 }
 
 
-export const PROTECTION_PROFILES = {
-  balanced: { moderationProfile: "balanced", moderationSuggestiveAction: "blur", moderationUncertainAction: "uncertain" },
-  more_protective: { moderationProfile: "more_protective", moderationSuggestiveAction: "block", moderationUncertainAction: "blur" },
-  custom: { moderationProfile: "custom" },
-};
+export const PROTECTION_PROFILES = Object.freeze({
+  balanced: Object.freeze({ moderationProfile: "balanced", moderationSuggestiveAction: "blur", moderationUncertainAction: "uncertain" }),
+  more_protective: Object.freeze({ moderationProfile: "more_protective", moderationSuggestiveAction: "block", moderationUncertainAction: "blur" }),
+  custom: Object.freeze({ moderationProfile: "custom" }),
+});
 
-export function applyProtectionProfile(profile) {
+export const CANONICAL_PROTECTION_PROFILES = Object.freeze(["balanced", "more_protective", "custom"]);
+
+export function validateProtectionProfile(profile) {
+  return CANONICAL_PROTECTION_PROFILES.includes(profile);
+}
+
+export function protectionProfileFromSettings(settings) {
+  const profile = settings && settings.moderationProfile;
+  return validateProtectionProfile(profile) ? profile : "balanced";
+}
+
+export function applyProtectionProfile(profile, currentSettings = {}) {
   const preset = PROTECTION_PROFILES[profile];
   if (!preset) return null;
-  return { ...preset };
+  const current = currentSettings || {};
+  if (profile === "custom") {
+    return {
+      moderationProfile: "custom",
+      moderationSuggestiveAction:
+        current.customModerationSuggestiveAction ||
+        current.moderationSuggestiveAction ||
+        "blur",
+      moderationUncertainAction:
+        current.customModerationUncertainAction ||
+        current.moderationUncertainAction ||
+        "uncertain",
+    };
+  }
+  return {
+    ...preset,
+    customModerationSuggestiveAction:
+      current.moderationProfile === "custom"
+        ? current.moderationSuggestiveAction
+        : (current.customModerationSuggestiveAction || null),
+    customModerationUncertainAction:
+      current.moderationProfile === "custom"
+        ? current.moderationUncertainAction
+        : (current.customModerationUncertainAction || null),
+  };
 }

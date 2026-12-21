@@ -35,6 +35,13 @@ export const MODERATION_PROFILES = Object.freeze({
     defaultSuggestiveAction: "block",
     defaultUncertainAction: "uncertain",
   }),
+  more_protective: Object.freeze({
+    explicitThreshold: 0.5,
+    suggestiveThreshold: 0.5,
+    lowConfidenceThreshold: 0.25,
+    defaultSuggestiveAction: "block",
+    defaultUncertainAction: "blur",
+  }),
   custom: Object.freeze({
     explicitThreshold: 0.5,
     suggestiveThreshold: 0.5,
@@ -46,7 +53,13 @@ export const MODERATION_PROFILES = Object.freeze({
 
 export const SUGGESTIVE_ACTIONS = Object.freeze(["allow", "blur", "block"]);
 export const UNCERTAIN_ACTIONS = Object.freeze(["uncertain", "blur"]);
-export const MODERATION_PROFILES_NAMES = Object.freeze(["balanced", "strong", "custom"]);
+export const MODERATION_PROFILES_NAMES = Object.freeze(["balanced", "strong", "more_protective", "custom"]);
+export const CANONICAL_PROTECTION_PROFILES = Object.freeze(["balanced", "more_protective", "custom"]);
+export const PROFILE_ALIASES = Object.freeze({ balanced: "balanced", strong: "more_protective", more_protective: "more_protective", custom: "custom" });
+export function canonicalProtectionProfile(name) {
+  if (typeof name !== "string") return null;
+  return Object.hasOwn(PROFILE_ALIASES, name) ? PROFILE_ALIASES[name] : null;
+}
 
 export const MODERATION_SETTINGS_DEFAULTS = Object.freeze({
   moderationProfile: "balanced",
@@ -78,7 +91,8 @@ const KNOWN_STATUSES = new Set(["ok", "unknown", "unsupported", "error"]);
 export function normalizeModerationSettings(input) {
   const source = isPlainRecord(input) ? input : {};
   let profile = typeof source.profile === "string" ? source.profile : source.moderationProfile;
-  if (!MODERATION_PROFILES_NAMES.includes(profile)) profile = "balanced";
+  if (typeof profile !== "string") profile = "balanced";
+  else if (!MODERATION_PROFILES_NAMES.includes(profile)) profile = "more_protective";
   const profileDefaults = profileFor(profile);
 
   let suggestiveAction = source.suggestiveAction !== undefined ? source.suggestiveAction : source.moderationSuggestiveAction;
@@ -116,7 +130,7 @@ export function validateModerationSettings(input) {
     // both allowed
   }
   const profile = input.profile !== undefined ? input.profile : input.moderationProfile;
-  if (profile !== undefined && !MODERATION_PROFILES_NAMES.includes(profile)) errors.push("invalid-profile");
+  if (profile !== undefined && (typeof profile !== "string" || !MODERATION_PROFILES_NAMES.includes(profile))) errors.push("invalid-profile");
   const sa = input.suggestiveAction !== undefined ? input.suggestiveAction : input.moderationSuggestiveAction;
   if (sa !== undefined && !SUGGESTIVE_ACTIONS.includes(sa)) errors.push("invalid-suggestive-action");
   const ua = input.uncertainAction !== undefined ? input.uncertainAction : input.moderationUncertainAction;

@@ -4,7 +4,7 @@
 //
 // Sensitivity -> [explicit threshold, suggestive threshold].
 import { validateEvidence } from "./evidence.js";
-import { moderate, MODERATION_POLICY_VERSION as MPV } from "./moderation_policy.js";
+import { moderate, MODERATION_POLICY_VERSION as MPV, MODERATION_PROFILES_NAMES } from "./moderation_policy.js";
 import { fuseModeration, CONTEXT_FUSION_VERSION } from "./context_fusion.js";
 import {
   NOTSOSAFETY_PROVIDER_ID,
@@ -84,7 +84,12 @@ export function verdictFromEvidence(evidence, sensitivity = "medium", moderation
     if (!Object.hasOwn(opts, "suggestiveThreshold")) opts.suggestiveThreshold = st;
   }
 
-  if (!Object.hasOwn(opts, "profile")) opts.profile = moderationOptions.moderationProfile || "balanced";
+  if (!Object.hasOwn(opts, "profile")) {
+    const requestedProfile = moderationOptions.moderationProfile || "balanced";
+    opts.profile = MODERATION_PROFILES_NAMES.includes(requestedProfile)
+      ? requestedProfile
+      : "more_protective";
+  }
   if (!Object.hasOwn(opts, "suggestiveAction")) opts.suggestiveAction = moderationOptions.moderationSuggestiveAction || moderationOptions.suggestiveAction || undefined;
   if (!Object.hasOwn(opts, "uncertainAction")) opts.uncertainAction = moderationOptions.moderationUncertainAction || moderationOptions.uncertainAction || undefined;
   if (!Object.hasOwn(opts, "forceUncertain")) opts.forceUncertain = moderationOptions.forceUncertain === true || moderationOptions.moderationForceUncertain === true;
@@ -169,7 +174,7 @@ export function validateFreshResult(result, sensitivity = "medium") {
 // expected (optional): { schemaVersion, provider, model, modelVersion, maxAgeMs }
 // When given, a record must match the current model and schema. An old record
 // from another provider is rejected and rescanned; it is never reinterpreted.
-export function rememberedVerdict(entry, sensitivity = "medium", expected = null) {
+export function rememberedVerdict(entry, sensitivity = "medium", expected = null, moderationOptions = {}) {
   if (!isPlainRecord(entry)) return { error: "invalid-record" };
 
   if (expected !== null && expected !== undefined) {
@@ -193,6 +198,12 @@ export function rememberedVerdict(entry, sensitivity = "medium", expected = null
       if (age > expected.maxAgeMs) return { error: "invalid-record" };
       if (age < -60000) return { error: "invalid-record" };
     }
+  }
+
+  const requestedProfile =
+    moderationOptions && (moderationOptions.moderationProfile || moderationOptions.profile);
+  if (requestedProfile && entry.moderationProfile !== requestedProfile) {
+    return { error: "invalid-record" };
   }
 
   const explicit = entry.explicit_score;
