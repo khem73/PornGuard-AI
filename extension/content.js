@@ -1299,6 +1299,13 @@
       window.addEventListener("scroll", scheduleSweep, { passive: true });
       window.addEventListener("popstate", scheduleSweep);
       window.addEventListener("hashchange", scheduleSweep);
+      window.addEventListener("pageshow", (event) => {
+        if (event.persisted) {
+          // Recover from the back/forward cache: reset scan state and resweep.
+          clearAll();
+          sweep();
+        }
+      });
       document.addEventListener("visibilitychange", handleVisibility);
     });
   }
