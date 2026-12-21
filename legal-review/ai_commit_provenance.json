@@ -1,0 +1,908 @@
+{
+  "schema": "ai_commit_provenance_v1",
+  "description": "Machine-readable list of unique commits in this repository whose message carries an AI tool acknowledgement marker. Commit SHAs are public. Personal email addresses are redacted.",
+  "generated_from": "git history of branch fix/sprint29-final-ai-release-candidate",
+  "total_commits_in_repo": 228,
+  "unique_ai_marked_commits": 75,
+  "note": "A commit may carry more than one marker. This list counts each commit once. Marker presence is a metadata claim by the committing tool; it does not establish which lines were generated, nor legal authorship or copyright ownership.",
+  "marker_types": {
+    "codebuff_coauthor": "Co-Authored-By: Codebuff <noreply@codebuff.com>",
+    "freebuff_coauthor": "Co-Authored-By: Freebuff <noreply@freebuff.com>",
+    "buffy_coauthor": "Co-authored-by: Buffy <buffy@freebuff.ai>",
+    "generated_with_codebuff": "Generated with Codebuff",
+    "generated_with_freebuff": "Generated with Freebuff"
+  },
+  "commits": [
+    {
+      "sha": "064d7a45858e98757d60d1f4b8b28369d8aee4dc",
+      "short_sha": "064d7a45858e",
+      "date": "2026-12-15",
+      "author": "khem73",
+      "subject": "v0.14.0: split policy into policy.js",
+      "markers": [
+        "codebuff_coauthor",
+        "generated_with_codebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "45a31fe59518cf62ad5a404f4189fc735ad3ff76",
+      "short_sha": "45a31fe59518",
+      "date": "2026-12-15",
+      "author": "khem73",
+      "subject": "Verify v0.14 UI, fix hidden options banners, and complete audit reports",
+      "markers": [
+        "codebuff_coauthor",
+        "generated_with_codebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "5e5c23ccb21b6a347e3b052839e69afb1a566702",
+      "short_sha": "5e5c23ccb21b",
+      "date": "2026-12-15",
+      "author": "khem73",
+      "subject": "Release v0.14.1 with parity findings and verification",
+      "markers": [
+        "codebuff_coauthor",
+        "generated_with_codebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "81ee698cb3129078ed3d09f655eda844d1d6a784",
+      "short_sha": "81ee698cb312",
+      "date": "2026-12-15",
+      "author": "khem73",
+      "subject": "Fix popup and options protection status",
+      "markers": [
+        "codebuff_coauthor",
+        "generated_with_codebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "887f9378a5351911c3de80abafb2a9fb5db14330",
+      "short_sha": "887f9378a535",
+      "date": "2026-12-15",
+      "author": "khem73",
+      "subject": "Harden policy and remembered records against invalid scores",
+      "markers": [
+        "codebuff_coauthor",
+        "generated_with_codebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "8e3b93315b2acc835de25b8ab791b7709a610150",
+      "short_sha": "8e3b93315b2a",
+      "date": "2026-12-15",
+      "author": "khem73",
+      "subject": "v0.13.0 reconstructed baseline: extension from release ZIP",
+      "markers": [
+        "codebuff_coauthor",
+        "generated_with_codebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "b2702310f6abad6fa65f49996829e01292e6f1d3",
+      "short_sha": "b2702310f6ab",
+      "date": "2026-12-15",
+      "author": "khem73",
+      "subject": "Investigate parity border case stage by stage",
+      "markers": [
+        "codebuff_coauthor",
+        "generated_with_codebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "d5bafdfa48b64e5a976177ee53e3935f3e305753",
+      "short_sha": "d5bafdfa48b6",
+      "date": "2026-12-15",
+      "author": "khem73",
+      "subject": "v0.14.0: rules regex fix, offscreen cleanup, and tool sync",
+      "markers": [
+        "codebuff_coauthor",
+        "generated_with_codebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "097bca4cde291a25eabc44a6cf2c67d6b5090afa",
+      "short_sha": "097bca4cde29",
+      "date": "2026-12-16",
+      "author": "khem73",
+      "subject": "Record Owen XS qualification evidence, reports and research tests",
+      "markers": [
+        "codebuff_coauthor",
+        "generated_with_codebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "436d5727272405f55b600607f990f41e812339ab",
+      "short_sha": "436d57272724",
+      "date": "2026-12-16",
+      "author": "khem73",
+      "subject": "Add licence clarification drafts and alternative model comparison",
+      "markers": [
+        "codebuff_coauthor",
+        "generated_with_codebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "7d44f73da0066e789812790671bb1202232fb863",
+      "short_sha": "7d44f73da006",
+      "date": "2026-12-16",
+      "author": "khem73",
+      "subject": "Add the v0.15 Track A evaluation harness and planning reports",
+      "markers": [
+        "codebuff_coauthor",
+        "generated_with_codebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "a1dde0ce06b020e13392f3251d8444b24c9dc4eb",
+      "short_sha": "a1dde0ce06b0",
+      "date": "2026-12-16",
+      "author": "khem73",
+      "subject": "Document model licence, technical, Edge and performance findings",
+      "markers": [
+        "codebuff_coauthor",
+        "generated_with_codebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "f1420c1eec1e2d38dc95b61592c68f8d3396775e",
+      "short_sha": "f1420c1eec1e",
+      "date": "2026-12-16",
+      "author": "khem73",
+      "subject": "Correct M3 and Track A reports and add NudeNet licensing addendum",
+      "markers": [
+        "codebuff_coauthor",
+        "generated_with_codebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "08c11e12a78295823332b347b08a42285bc06fd5",
+      "short_sha": "08c11e12a782",
+      "date": "2026-12-17",
+      "author": "khem73",
+      "subject": "Add V020 end-to-end reliability verification and hardening",
+      "markers": [
+        "codebuff_coauthor",
+        "generated_with_codebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "0ca4b72044dca532b207bb757d99232ac586eb55",
+      "short_sha": "0ca4b72044dc",
+      "date": "2026-12-17",
+      "author": "khem73",
+      "subject": "Add v0.16 NotSoSafety Vision Nano browser/ONNX feasibility experiment",
+      "markers": [
+        "codebuff_coauthor",
+        "generated_with_codebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "24f3f98160c365d047ef17af79b0ed863d1c24f6",
+      "short_sha": "24f3f98160c3",
+      "date": "2026-12-17",
+      "author": "khem73",
+      "subject": "Add Owen policy-evidence mapping module and tests",
+      "markers": [
+        "codebuff_coauthor",
+        "generated_with_codebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "3f862f20d90bb51235713088bd2ecb05ff6db37d",
+      "short_sha": "3f862f20d90b",
+      "date": "2026-12-17",
+      "author": "khem73",
+      "subject": "V024: model-independent policy refactor and provider readiness",
+      "markers": [
+        "codebuff_coauthor",
+        "generated_with_codebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "45c6a181678434dd205d0dcd50c52afd7f1ffde3",
+      "short_sha": "45c6a1816784",
+      "date": "2026-12-17",
+      "author": "khem73",
+      "subject": "Add v0.16 final model decision and Nano validation addendum",
+      "markers": [
+        "codebuff_coauthor",
+        "generated_with_codebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "49d1c2e8cdc276a8768532c433b5b8621eb82ac7",
+      "short_sha": "49d1c2e8cdc2",
+      "date": "2026-12-17",
+      "author": "khem73",
+      "subject": "V021.1: make browser content test deterministic for video unavailable",
+      "markers": [
+        "codebuff_coauthor",
+        "generated_with_codebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "589623976150b074e342a2c93ff42ecaa8cd29d9",
+      "short_sha": "589623976150",
+      "date": "2026-12-17",
+      "author": "khem73",
+      "subject": "Add V021 Edge acceptance reports and known issues",
+      "markers": [
+        "codebuff_coauthor",
+        "generated_with_codebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "63cfe7907633180ee18e15cc2fb38b31e1f3d787",
+      "short_sha": "63cfe7907633",
+      "date": "2026-12-17",
+      "author": "khem73",
+      "subject": "Implement versioned local settings backup and restore",
+      "markers": [
+        "codebuff_coauthor",
+        "generated_with_codebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "647ae2e098d769eacc1f0e8b6167fd9cc1782ab8",
+      "short_sha": "647ae2e098d7",
+      "date": "2026-12-17",
+      "author": "khem73",
+      "subject": "Document Owen licensing, policy mapping, performance and migration design",
+      "markers": [
+        "codebuff_coauthor",
+        "generated_with_codebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "993b43bb94238126b3042a07573b47a033ec52d3",
+      "short_sha": "993b43bb9423",
+      "date": "2026-12-17",
+      "author": "khem73",
+      "subject": "Add v0.18 user guides and privacy/backup specifications",
+      "markers": [
+        "codebuff_coauthor",
+        "generated_with_codebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "b6e226c69f715d88764da15b4130cbb629a05d81",
+      "short_sha": "b6e226c69f71",
+      "date": "2026-12-17",
+      "author": "khem73",
+      "subject": "Fix domain normalization and content AI lifecycle reliability",
+      "markers": [
+        "codebuff_coauthor",
+        "generated_with_codebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "bdee7601f55b1a0f28668a6cc371008a203de500",
+      "short_sha": "bdee7601f55b",
+      "date": "2026-12-17",
+      "author": "khem73",
+      "subject": "Add v019 backup, capacity, integration and final test documentation",
+      "markers": [
+        "codebuff_coauthor",
+        "generated_with_codebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "c1549d721d9f1a3a1260eb62328100b7c0117273",
+      "short_sha": "c1549d721d9f",
+      "date": "2026-12-17",
+      "author": "khem73",
+      "subject": "Add review packet and three-path model decision matrix",
+      "markers": [
+        "codebuff_coauthor",
+        "generated_with_codebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "c8e66823092c2177700b37320a0dfc734d9017df",
+      "short_sha": "c8e66823092c",
+      "date": "2026-12-17",
+      "author": "khem73",
+      "subject": "Add v0.17 research, security, and product viability reports",
+      "markers": [
+        "codebuff_coauthor",
+        "generated_with_codebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "cecf6cbba15913a27f9f8b3c43b0a40e4d068659",
+      "short_sha": "cecf6cbba159",
+      "date": "2026-12-17",
+      "author": "khem73",
+      "subject": "V023: final engineering acceptance and project consolidation",
+      "markers": [
+        "codebuff_coauthor",
+        "generated_with_codebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "dcdf3e1598f97c031be4c0664acbfa9fcb7da032",
+      "short_sha": "dcdf3e1598f9",
+      "date": "2026-12-17",
+      "author": "khem73",
+      "subject": "Add bulk domain import/export and local diagnostic report",
+      "markers": [
+        "codebuff_coauthor",
+        "generated_with_codebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "eb578b9a6a243219084a69288a07a27ced551266",
+      "short_sha": "eb578b9a6a24",
+      "date": "2026-12-17",
+      "author": "khem73",
+      "subject": "V022: AI provider readiness, contract, mock provider and tests",
+      "markers": [
+        "codebuff_coauthor",
+        "generated_with_codebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "faa1f1bfa56c5947c6ba514d4e5c4ee1038c3871",
+      "short_sha": "faa1f1bfa56c",
+      "date": "2026-12-17",
+      "author": "khem73",
+      "subject": "Add model-independent filtering, provider boundary and model-free dev build",
+      "markers": [
+        "buffy_coauthor"
+      ],
+      "marker_count": 1
+    },
+    {
+      "sha": "1c9cbe3737a8d22cfcf11f1cce9d233d53f46ecc",
+      "short_sha": "1c9cbe3737a8",
+      "date": "2026-12-18",
+      "author": "khem73",
+      "subject": "V025: provider conformance, normalized evidence production wiring and integration tests",
+      "markers": [
+        "codebuff_coauthor",
+        "generated_with_codebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "3f94d73d64b2398ba5651389f9bb3db6dd868253",
+      "short_sha": "3f94d73d64b2",
+      "date": "2026-12-18",
+      "author": "khem73",
+      "subject": "Fix diagnostics buildType reporting",
+      "markers": [
+        "codebuff_coauthor",
+        "generated_with_codebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "ebc075d3c607e48236d74fe4d016bf6b11f626a7",
+      "short_sha": "ebc075d3c607",
+      "date": "2026-12-18",
+      "author": "khem73",
+      "subject": "V026: provider factory seam, mandatory conformance and Edge pipeline tests",
+      "markers": [
+        "codebuff_coauthor",
+        "generated_with_codebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "1ceaaf95e4d579b5fc061b4ad95b154551ed7672",
+      "short_sha": "1ceaaf95e4d5",
+      "date": "2026-12-19",
+      "author": "khem73",
+      "subject": "V031 release-gate closure: Chrome validation, model-free exclusion, package tests, deliverables",
+      "markers": [
+        "freebuff_coauthor",
+        "generated_with_freebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "208d67a57c1bcb07ddacb7794289f1fc7d6301e9",
+      "short_sha": "208d67a57c1b",
+      "date": "2026-12-19",
+      "author": "khem73",
+      "subject": "Implement Phase 2D AI Protection dashboard and activity tracking",
+      "markers": [
+        "freebuff_coauthor"
+      ],
+      "marker_count": 1
+    },
+    {
+      "sha": "30aefa68a7fc67adbb81eaa1c38d82179f924eb2",
+      "short_sha": "30aefa68a7fc",
+      "date": "2026-12-19",
+      "author": "khem73",
+      "subject": "V031 documentation, licensing, privacy and security closeout",
+      "markers": [
+        "freebuff_coauthor",
+        "generated_with_freebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "3136f4f16c9da5e186e7242e8c5acb483de368cf",
+      "short_sha": "3136f4f16c9d",
+      "date": "2026-12-19",
+      "author": "khem73",
+      "subject": "Add Phase 2B real-Edge acceptance report",
+      "markers": [
+        "freebuff_coauthor"
+      ],
+      "marker_count": 1
+    },
+    {
+      "sha": "48dce5475ca04f6ea1c42d32b0252bec44644a92",
+      "short_sha": "48dce5475ca0",
+      "date": "2026-12-19",
+      "author": "khem73",
+      "subject": "V032 final product validation deliverables",
+      "markers": [
+        "freebuff_coauthor",
+        "generated_with_freebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "6c310af3814a6c4568475d6f9212531f7753c053",
+      "short_sha": "6c310af3814a",
+      "date": "2026-12-19",
+      "author": "khem73",
+      "subject": "Stabilize keyword Edge harness and add Website Manager Edge acceptance harness",
+      "markers": [
+        "freebuff_coauthor"
+      ],
+      "marker_count": 1
+    },
+    {
+      "sha": "73645f247ce3db0a96b7bab68f0bd727b3722bce",
+      "short_sha": "73645f247ce3",
+      "date": "2026-12-19",
+      "author": "khem73",
+      "subject": "V033 blocker elimination: Chrome reliability + deliverables",
+      "markers": [
+        "freebuff_coauthor",
+        "generated_with_freebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "8ce6d7054d8e459520a8b61997151874e47f1353",
+      "short_sha": "8ce6d7054d8e",
+      "date": "2026-12-19",
+      "author": "khem73",
+      "subject": "Fix Website Manager defects found in real-Edge acceptance",
+      "markers": [
+        "freebuff_coauthor"
+      ],
+      "marker_count": 1
+    },
+    {
+      "sha": "a167efa45f302147badfb1570473a4a5b87596f0",
+      "short_sha": "a167efa45f30",
+      "date": "2026-12-19",
+      "author": "khem73",
+      "subject": "V031 acceptance hardening: shared commitment, site export, keyword validation",
+      "markers": [
+        "freebuff_coauthor",
+        "generated_with_freebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "afc621c6122d9d89a9f8eead7230f062ade69a62",
+      "short_sha": "afc621c6122d",
+      "date": "2026-12-19",
+      "author": "khem73",
+      "subject": "Complete Phase 2E integration, validation and final dev build",
+      "markers": [
+        "freebuff_coauthor"
+      ],
+      "marker_count": 1
+    },
+    {
+      "sha": "cc7d9d61716510ac2f64442d05c04984004be838",
+      "short_sha": "cc7d9d617165",
+      "date": "2026-12-19",
+      "author": "khem73",
+      "subject": "Implement Phase 2C independent Shorts and Reels platform controls",
+      "markers": [
+        "freebuff_coauthor"
+      ],
+      "marker_count": 1
+    },
+    {
+      "sha": "e70a3bd0209c1d263dbb5258885c1bcf3985f2b5",
+      "short_sha": "e70a3bd0209c",
+      "date": "2026-12-19",
+      "author": "khem73",
+      "subject": "Add Phase 2D diagnostics and real-Edge AI acceptance tests",
+      "markers": [
+        "freebuff_coauthor"
+      ],
+      "marker_count": 1
+    },
+    {
+      "sha": "e81df60bef85252ec7866d95a7a82002689f4e49",
+      "short_sha": "e81df60bef85",
+      "date": "2026-12-19",
+      "author": "khem73",
+      "subject": "Add Phase 2C real-Edge Shorts/Reels acceptance tests",
+      "markers": [
+        "freebuff_coauthor"
+      ],
+      "marker_count": 1
+    },
+    {
+      "sha": "0ff40e1bcee32fc7e8ffed25f67322f6a4a0ba23",
+      "short_sha": "0ff40e1bcee3",
+      "date": "2026-12-20",
+      "author": "Freebuff",
+      "subject": "Sprint 15: end-to-end context moderation integration",
+      "markers": [
+        "freebuff_coauthor",
+        "generated_with_freebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "146e3e6063cd77052a4753721034050a238b1ffc",
+      "short_sha": "146e3e6063cd",
+      "date": "2026-12-20",
+      "author": "khem73",
+      "subject": "Add bounded image scheduler, queue telemetry and Sprint 6 workload tests",
+      "markers": [
+        "freebuff_coauthor",
+        "generated_with_freebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "2d77d40a06a580a3d774c3239004f2050f29ad92",
+      "short_sha": "2d77d40a06a5",
+      "date": "2026-12-20",
+      "author": "khem73",
+      "subject": "Kill test browser process tree before terminating the parent process",
+      "markers": [
+        "freebuff_coauthor",
+        "generated_with_freebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "2e2b0fc454210d8eca8aee169be5da44b9f4c1cc",
+      "short_sha": "2e2b0fc45421",
+      "date": "2026-12-20",
+      "author": "khem73",
+      "subject": "Add Owen XS experimental qualification deliverables and V2 status reports",
+      "markers": [
+        "freebuff_coauthor",
+        "generated_with_freebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "76764360d6692665f5b742b5e3a20ef249a61036",
+      "short_sha": "76764360d669",
+      "date": "2026-12-20",
+      "author": "Freebuff",
+      "subject": "Sprint 19: integrate AI orchestrator into offscreen runtime",
+      "markers": [
+        "freebuff_coauthor",
+        "generated_with_freebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "788da7b988c530530129f6223b8b4291b03725c4",
+      "short_sha": "788da7b988c5",
+      "date": "2026-12-20",
+      "author": "khem73",
+      "subject": "Terminate full test browser process tree for reliable restart recovery",
+      "markers": [
+        "freebuff_coauthor",
+        "generated_with_freebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "81105a31234cd517dcefa39b90d87d88734e2b94",
+      "short_sha": "81105a31234c",
+      "date": "2026-12-20",
+      "author": "khem73",
+      "subject": "Sprint 2: real video/image E2E, Chrome+Edge, in-flight guard fix",
+      "markers": [
+        "freebuff_coauthor",
+        "generated_with_freebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "aaa2e7ced81edf4c1a0140f2063079264c45e0bd",
+      "short_sha": "aaa2e7ced81e",
+      "date": "2026-12-20",
+      "author": "khem73",
+      "subject": "Harden Sprint 6 browser harness cleanup and fixture server backlog",
+      "markers": [
+        "freebuff_coauthor",
+        "generated_with_freebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "ad0b99b4a91b0acafce8f1ff914dbe3e27004fb1",
+      "short_sha": "ad0b99b4a91b",
+      "date": "2026-12-20",
+      "author": "khem73",
+      "subject": "Retry test browser restart after a transient profile lock",
+      "markers": [
+        "freebuff_coauthor",
+        "generated_with_freebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "ad6225a976bc53a4212e66ed57885b3eb0505a87",
+      "short_sha": "ad6225a976bc",
+      "date": "2026-12-20",
+      "author": "Freebuff",
+      "subject": "Sprint 16: reliability, video pipeline and performance qualification",
+      "markers": [
+        "freebuff_coauthor",
+        "generated_with_freebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "bcb4cad81b7cf95bd8c1bb06d45b22a5f54ad90b",
+      "short_sha": "bcb4cad81b7c",
+      "date": "2026-12-20",
+      "author": "khem73",
+      "subject": "Clean up test browser processes by temporary profile path before restart",
+      "markers": [
+        "freebuff_coauthor",
+        "generated_with_freebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "c13a3e740cf89a66f7d5743b3e524c29a3bf93d7",
+      "short_sha": "c13a3e740cf8",
+      "date": "2026-12-20",
+      "author": "Freebuff",
+      "subject": "Sprint 18: AI capability lab, model bake-off and contextual inference engine",
+      "markers": [
+        "freebuff_coauthor",
+        "generated_with_freebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "c3f337b622309ff516c0bf6e67e90d2adcd398d7",
+      "short_sha": "c3f337b62230",
+      "date": "2026-12-20",
+      "author": "Freebuff",
+      "subject": "Sprint 17: security, privacy, supply-chain and production readiness",
+      "markers": [
+        "freebuff_coauthor",
+        "generated_with_freebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "f198dbded4d520df5b67d00c7ee469acd378a575",
+      "short_sha": "f198dbded4d5",
+      "date": "2026-12-20",
+      "author": "khem73",
+      "subject": "Sprint 14: model-independent product completion fixes and evidence",
+      "markers": [
+        "freebuff_coauthor",
+        "generated_with_freebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "f777aa24197a56f9b31db592962e944c85189dd7",
+      "short_sha": "f777aa24197a",
+      "date": "2026-12-20",
+      "author": "khem73",
+      "subject": "Sprint 14 addendum: context-aware moderation policy and tests",
+      "markers": [
+        "freebuff_coauthor",
+        "generated_with_freebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "ff3757608cdf3ba19bf250fcf18d954db68e9d66",
+      "short_sha": "ff3757608cdf",
+      "date": "2026-12-20",
+      "author": "khem73",
+      "subject": "Add Sprint 13 licensing clearance strike deliverables",
+      "markers": [
+        "freebuff_coauthor",
+        "generated_with_freebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "021976f96245e4744f208bdabf6c624a72c62ca0",
+      "short_sha": "021976f96245",
+      "date": "2026-12-21",
+      "author": "khem73",
+      "subject": "Implement Sprint 26 evidence integrity validation and provenance metadata",
+      "markers": [
+        "freebuff_coauthor",
+        "generated_with_freebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "0d816017e3dd8674c2cb0c500b6eca37b1b551af",
+      "short_sha": "0d816017e3dd",
+      "date": "2026-12-21",
+      "author": "khem73",
+      "subject": "Record Sprint 27 final evidence commit provenance",
+      "markers": [
+        "freebuff_coauthor",
+        "generated_with_freebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "1976560fe5424e4a4c00540d212958eeb3e2ff93",
+      "short_sha": "1976560fe542",
+      "date": "2026-12-21",
+      "author": "khem73",
+      "subject": "Regenerate SBOM, OSV and release manifest evidence",
+      "markers": [
+        "freebuff_coauthor",
+        "generated_with_freebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "5da015016bacf428db8f09a1951ead9f1c74a33c",
+      "short_sha": "5da015016bac",
+      "date": "2026-12-21",
+      "author": "khem73",
+      "subject": "Implement Sprint 26 evidence integrity validation and provenance metadata",
+      "markers": [
+        "freebuff_coauthor",
+        "generated_with_freebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "62c1b950dcaebca2445697952ea8a874ecd17830",
+      "short_sha": "62c1b950dcae",
+      "date": "2026-12-21",
+      "author": "khem73",
+      "subject": "Reconcile source commit and security evidence",
+      "markers": [
+        "freebuff_coauthor",
+        "generated_with_freebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "6e99b11f5296444e8a4f104de838b1d796fee22d",
+      "short_sha": "6e99b11f5296",
+      "date": "2026-12-21",
+      "author": "khem73",
+      "subject": "Regenerate SBOM, OSV and release manifest evidence",
+      "markers": [
+        "freebuff_coauthor",
+        "generated_with_freebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "7acaf6c65651baead12d758d182abf20d4b1b997",
+      "short_sha": "7acaf6c65651",
+      "date": "2026-12-21",
+      "author": "khem73",
+      "subject": "Reconcile source commit and security evidence",
+      "markers": [
+        "freebuff_coauthor",
+        "generated_with_freebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "94cd1919de4befc07544f425fe20cd240280bc00",
+      "short_sha": "94cd1919de4b",
+      "date": "2026-12-21",
+      "author": "khem73",
+      "subject": "Fix downloader streaming size limit and canonicalize SBOM PURLs",
+      "markers": [
+        "freebuff_coauthor",
+        "generated_with_freebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "9e70340e6b357a206fedf39ad0dcc936926c7567",
+      "short_sha": "9e70340e6b35",
+      "date": "2026-12-21",
+      "author": "khem73",
+      "subject": "Sprint 27: package provenance closure and exact-artifact qualification",
+      "markers": [
+        "freebuff_coauthor",
+        "generated_with_freebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "acf8a31d007736fef587ffa8e97d29397bea20f1",
+      "short_sha": "acf8a31d0077",
+      "date": "2026-12-21",
+      "author": "khem73",
+      "subject": "Sprint 26 audit fix: correct stored NotSoSafety model version metadata",
+      "markers": [
+        "freebuff_coauthor",
+        "generated_with_freebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "ce30735c41c418246725ba47984f17bb77c25e5c",
+      "short_sha": "ce30735c41c4",
+      "date": "2026-12-21",
+      "author": "khem73",
+      "subject": "Regenerate Sprint 26 security evidence and reconcile reports",
+      "markers": [
+        "freebuff_coauthor",
+        "generated_with_freebuff"
+      ],
+      "marker_count": 2
+    },
+    {
+      "sha": "f8e977eb4d7bfebdb811eb6c7dfb94616063bfe5",
+      "short_sha": "f8e977eb4d7b",
+      "date": "2026-12-21",
+      "author": "khem73",
+      "subject": "Regenerate Sprint 26 security evidence and reconcile reports",
+      "markers": [
+        "freebuff_coauthor",
+        "generated_with_freebuff"
+      ],
+      "marker_count": 2
+    }
+  ]
+}

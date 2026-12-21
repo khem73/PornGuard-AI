@@ -41,5 +41,8 @@
 22. Do the ChatGPT image generation terms permit commercial use of generated logos and icons? (REQUIRES INDEPENDENT LEGAL REVIEW)
 23. Are there attribution or AI-disclosure obligations under the OpenAI Sharing and Publication Policy for this project's use of ChatGPT output? (REQUIRES INDEPENDENT LEGAL REVIEW)
 24. What records should be created and retained going forward to establish code provenance for AI-assisted contributions? (REQUIRES INDEPENDENT LEGAL REVIEW)
+25. For an Indian user of ChatGPT, do the global Terms of Use apply, and does the Digital Personal Data Protection Act, 2023 raise the effective minimum age above OpenAI's 13-year floor? (REQUIRES INDEPENDENT LEGAL REVIEW)
+26. Does the project owner meet the Freebuff minimum age of 18, and what is the effect of any shortfall on the Terms, including the output-ownership and license clauses? (REQUIRES INDEPENDENT LEGAL REVIEW; no legal conclusion made here)
+27. Are Codebuff, Freebuff, and Buffy separate legal entities or one entity renamed, and what is the effect on the Terms? (REQUIRES INDEPENDENT LEGAL REVIEW)
 
 No licence purchased, no terms accepted, no agreements signed. This document is evidence preparation only.

@@ -5,13 +5,13 @@
 - Total commits: 225.
 - First commit: `8e3b93315b2acc835de25b8ab791b7709a610150` (2026-12-15).
 - Latest commit: `d0ff708249f37354ce8227cb96868e5a8f584931` (2026-12-21).
-- Git authors found: `khem73 <atnkhem73@gmail.com>`, `Freebuff <dev@freebuff.com>`.
+- Git authors found: `khem73 <[REDACTED — owner email on file]>`, `Freebuff <dev@freebuff.com>`.
 
 ## Contributors
 
 | Identity | Email | Role | Evidence | Status |
 |---|---|---|---|---|
-| khem73 | atnkhem73@gmail.com | Repository owner / developer | Git commit author (217 commits) | Unverified ownership scope |
+| khem73 | [REDACTED — owner email on file] | Repository owner / developer | Git commit author (217 commits) | Unverified ownership scope |
 | Freebuff (dev account) | dev@freebuff.com | Commit author (8 commits, Sprints 15-19) | Git commit author and committer | Unverified identity and ownership scope |
 | Codebuff | noreply@codebuff.com | AI coding assistant co-author | Git commit trailer (33 commits) | No ownership claim |
 | Freebuff | noreply@freebuff.com | AI coding assistant co-author | Git commit trailer (41 commits) | No ownership claim |
@@ -42,6 +42,12 @@ These are not present in GitHub and must be provided by the owner:
 - Written permission or policy for AI-assisted code.
 - Asset creation records (icons, logos).
 - Parent/guardian ownership confirmation (owner is a minor).
+
+## Commit attribution versus authorship and ownership
+
+Commit attribution records who made the commit and which tool co-authored it. It is not the same as actual authorship of the code, and it is not the same as legal copyright ownership. A co-author trailer is a metadata claim by the committing tool. It does not identify which lines were generated, nor who reviewed or accepted them. Neither establishes copyright ownership under applicable law.
+
+Unique AI-marked commits (counted once, even when multiple markers are present): 75. See legal-review/ai_commit_provenance.json for the full list of SHAs and marker types.
 
 ## Required follow-up
 

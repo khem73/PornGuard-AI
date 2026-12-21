@@ -16,7 +16,11 @@
 | Freebuff account records (plan, dates, repo connection, contribution terms acceptance) | MISSING | Request from owner |
 | ChatGPT account records (plan, dates, training opt-out, image generation) | MISSING | Request from owner |
 | Code provenance per block (Freebuff vs ChatGPT vs human) | MISSING | Not tracked; record going forward |
-| Freebuff minimum-age compliance (owner age) | UNVERIFIED | Qualified reviewer to resolve |
+| Freebuff minimum-age compliance (owner age) | UNVERIFIED | Appropriate adult and qualified legal review required; no legal conclusion made |
+| ChatGPT India geographic terms and under-18 parental permission | UNVERIFIED | Qualified legal review required |
+| Codebuff/Freebuff/Buffy legal identity separation | NOT VERIFIED | Registry verification required |
+| Commit attribution versus actual authorship and copyright ownership | NOT VERIFIED | Qualified legal review required |
+| Machine-readable unique AI commit provenance | EVIDENCE FOUND | legal-review/ai_commit_provenance.json |
 | Asset creation records (icons, logos) | MISSING | Request from owner |
 | Parent/guardian ownership confirmation | MISSING | Request from owner |
 | Modification notices | MISSING | Add if source modified |

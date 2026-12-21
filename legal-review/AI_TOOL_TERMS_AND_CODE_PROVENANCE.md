@@ -34,6 +34,8 @@ Evidence:
 - Official company blog: "In March 2026, Grugett relaunched the product as a free, advertising-supported coding agent while operating solo." (https://freebuff.com/blog/freebuff-series-a)
 - Y Combinator lists one company under both names: https://www.ycombinator.com/companies/freebuff and https://www.ycombinator.com/companies/codebuff (both show Fall 2024 batch).
 
+Note on separate identities: Codebuff, Freebuff, and Buffy are reported to share product lineage and a common operator. Product lineage is not the same as legal identity. Whether the operating entities are legally interchangeable, or whether separate entities exist, is NOT VERIFIED at registry level (see Section 1.2). The three names are preserved as separate identities in this report and in the contributor register.
+
 ### 1.2 Legal operator (EVIDENCE FOUND)
 
 - Legal entity named in current Terms: Freebuff, Inc.
@@ -87,7 +89,9 @@ No separate mobile-app EULA was found for either store. The App Store listing li
 
 ### 2.1 Applicable version during use (EVIDENCE FOUND)
 
-Usage of Freebuff in this project occurred between 2026-12-15 and 2026-12-21. The Freebuff Terms of Service version in force during that period was:
+GitHub commit markers in this repository are dated 2026-12-15 through 2026-12-21. These markers establish the dates of attributed commits. They do not necessarily establish the account's first-use date or the complete usage history. The account may have been used before the first attributed commit or between commits without a marker. The actual first-use date is NOT VERIFIED.
+
+The Freebuff Terms of Service version in force during the attributed commit period was:
 
 - Last updated: 2026-10-13.
 - Effective: 2026-11-12.
@@ -137,9 +141,11 @@ From the "AI Output and Actions" section:
 - The user is responsible for the environment where agents run and the access given to them. The user must keep backups, test and review output, and maintain human supervision.
 - Output is not legal, medical, financial, or other professional advice.
 
-### 2.5 Prohibited uses and age (EVIDENCE FOUND)
+### 2.5 Prohibited uses and age (UNRESOLVED ELIGIBILITY ISSUE)
 
-- The user must be at least 18 to use Service. By using it, the user represents that they are at least 18 and able to agree to the Terms.
+- The Freebuff Terms require the user to be at least 18 to use Service and require the user to represent that they are at least 18 and able to agree to the Terms.
+- The repository's own documents describe the project owner as a minor. This creates an unresolved eligibility issue. Whether the owner met the age requirement at the time of use is NOT VERIFIED.
+- This issue requires review by an appropriate adult (parent or guardian) and a qualified legal reviewer. No legal conclusion about contract validity is made here. (REQUIRES INDEPENDENT LEGAL REVIEW)
 - Prohibited uses include: violating any law or another person's rights, including intellectual property rights; exploiting or harming minors; scraping or copying material from Service through automated means without written consent; reverse engineering; accessing non-public information belonging to Company or its providers.
 - The user may not resell, rent, proxy, relay, or otherwise provide access to Service or to the free access it offers.
 - Free access is for individual, human-directed use through normal interfaces. A human must initiate each session and remain actively present.
@@ -207,9 +213,17 @@ A full text comparison between the 2024-10-09 Codebuff Terms and the 2026 Freebu
 
 ## 4. ChatGPT official terms
 
-### 4.1 Applicable version (EVIDENCE FOUND)
+### 4.1 Applicable version and geography (EVIDENCE FOUND)
 
-Usage of ChatGPT in this project occurred between 2026-12-15 and 2026-12-21. The OpenAI individual Terms of Use in force during that period were:
+Usage of ChatGPT in this project occurred between 2026-12-15 and 2026-12-21, based on GitHub commit markers. These markers establish the dates of attributed commits, not necessarily the account's first-use date or complete usage history.
+
+India is not in the European Economic Area, Switzerland, or the United Kingdom. Therefore the global (rest-of-world) Terms of Use apply to an Indian user, not the Europe Terms of Use. No India-specific addendum was found in the Terms of Use or Privacy Policy (NOT VERIFIED whether one exists).
+
+Age requirement (EVIDENCE FOUND, from OpenAI Terms of Use, "Registration and access", "Minimum age"): "You must be at least 13 years old or the minimum age required in your country to consent to use the Services. If you are under 18 you must have your parent or legal guardian's permission to use the Services."
+
+For an Indian user, the effective minimum age may be higher than 13, because the minimum age required in the country to consent to use the Services may be 18 under the Digital Personal Data Protection Act, 2023 (which requires parental consent for processing a child's personal data). Whether this raises the effective minimum age to 18 for ChatGPT use in India is a legal question. (REQUIRES INDEPENDENT LEGAL REVIEW.)
+
+The OpenAI individual Terms of Use in force during that period were:
 
 - Terms of Use (individuals, global default): effective 2026-01-01; previous version 2024-12-11.
 - URL: https://openai.com/policies/terms-of-use/
@@ -303,12 +317,13 @@ Effective 2026-12-17 (with a cryptography-attack prohibition added on that date)
 
 ### 5.1 Commit and author statistics (EVIDENCE FOUND)
 
-- Total commits on current branch: 225.
+- Total commits on current branch: 228.
+- Machine-readable provenance list: legal-review/ai_commit_provenance.json (75 unique AI-marked commits, with SHA, date, author name, subject, and marker types).
 - First commit: 8e3b93315b2acc835de25b8ab791b7709a610150 (2026-12-15), "v0.13.0 reconstructed baseline: extension from release ZIP".
 - Latest commit: d0ff708249f37354ce8227cb96868e5a8f584931 (2026-12-21).
-- Unique commit author identities: khem73 <atnkhem73@gmail.com> and Freebuff <dev@freebuff.com>.
+- Unique commit author identities: khem73 <[REDACTED — owner email on file]> and Freebuff <dev@freebuff.com>.
 - Unique committer identities: same two.
-- 217 commits authored by khem73 <atnkhem73@gmail.com>.
+- 217 commits authored by khem73 <[REDACTED — owner email on file]>.
 - 8 commits authored and committed by Freebuff <dev@freebuff.com> (2026-12-20, Sprints 15-19): SPRINT 15 end-to-end context moderation integration; Final SHA update; Sprint 16 reliability, video pipeline and performance qualification; Sprint 17 security, privacy, supply-chain and production readiness; Sprint 18 AI capability lab, model bake-off and contextual inference engine; Update Sprint 18 final SHA; Sprint 19 integrate AI orchestrator into offscreen runtime; and one further SHA update. These 8 commits touch extension/ (20 file changes), tools/ (16 file changes), and many sprint report files.
 
 ### 5.2 Commits mentioning AI tools (EVIDENCE FOUND)
@@ -330,7 +345,7 @@ Counts of commits whose full message contains the term (case-insensitive):
 
 ### 5.3 AI co-author trailers (EVIDENCE FOUND)
 
-75 of 225 commits (about 33 percent) carry at least one AI co-author trailer or "Generated with" marker. Of these 75, 70 were authored by khem73 <atnkhem73@gmail.com> and 5 by Freebuff <dev@freebuff.com>.
+75 of 228 commits (about 33 percent) carry at least one AI co-author trailer or "Generated with" marker. The count of 75 is the number of unique commits; commits carrying more than one marker are counted once. See legal-review/ai_commit_provenance.json for the full list of SHAs and marker types. Of these 75, 70 were authored by khem73 <[REDACTED — owner email on file]> and 5 by Freebuff <dev@freebuff.com>.
 
 | Marker | Commits |
 |---|---|
@@ -351,6 +366,15 @@ Limitations of co-author footers as evidence:
 - It does not identify which files or lines were generated.
 - It does not establish ownership or authorship under copyright law.
 - It can be added or omitted at the discretion of the person making the commit.
+
+### 5.7 Commit attribution versus authorship and ownership (EVIDENCE FOUND)
+
+Repository commit attribution records who made the commit and which tool co-authored it. It is not the same as actual authorship of the code, and it is not the same as legal copyright ownership.
+
+- A commit author line records the identity used to make the commit. It does not prove who wrote every line.
+- A co-author trailer records that a tool participated. It does not identify which lines were generated, nor who reviewed or accepted them.
+- Neither establishes copyright ownership under applicable law.
+- The reconstructed baseline commit (8e3b93315b2acc835de25b8ab791b7709a610150) reconstructs a prior state from a release ZIP. It does not prove the identity of the original author of every file in that baseline.
 
 ### 5.4 Types of work in AI-marked commits (EVIDENCE FOUND)
 
@@ -408,7 +432,7 @@ EVIDENCE FOUND:
 8. OpenAI's Codex terms warn that Output may be subject to third-party licenses, including open source licenses. ChatGPT Voice Output is non-commercial only and is excluded from the assignment. Image and video output may not reproduce a person's likeness without express consent and all necessary rights.
 9. OpenAI's Usage Policies bar using outputs to harm others, using likenesses without consent, academic dishonesty, and using outputs to train competing models. Operating a model-access intermediary platform requires prior approval.
 10. OpenAI's Sharing and Publication Policy requires attribution and AI disclosure for social media, livestreaming, demonstrations, and API co-authored works.
-11. 75 of 225 commits (about 33 percent) in this repository carry an AI co-author trailer or "Generated with" marker, spanning 2026-12-15 through 2026-12-21. The sole human commit author of record for 217 commits is khem73 <atnkhem73@gmail.com>.
+11. 75 of 228 commits (about 33 percent) in this repository carry an AI co-author trailer or "Generated with" marker, spanning 2026-12-15 through 2026-12-21. Commit authorship is recorded as khem73 for 217 commits and Freebuff <dev@freebuff.com> for 8 commits. Commit attribution is not the same as actual authorship or legal copyright ownership (see Section 5.7).
 12. 8 commits were authored and committed by Freebuff <dev@freebuff.com> (2026-12-20, Sprints 15-19), touching extension/ and tools/ and many report files.
 13. No per-file or per-block origin tracking exists. The exact origin of each generated code block is not recorded in the repository.
 14. No contributor license agreements, contractor agreements, invoices, delivery records, or written permissions were found in the repository. This is recorded as an absence of evidence, not as proof of absence.
