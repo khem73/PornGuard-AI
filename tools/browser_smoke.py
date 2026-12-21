@@ -140,6 +140,7 @@ class Browser:
         self.session = {}
         self.ext_dir = ext_dir
         self.loaded_extension_ids = []
+        self.console_messages = []
 
     async def connect(self, wait: float = 60.0) -> None:
         deadline = time.time() + wait
@@ -175,6 +176,9 @@ class Browser:
         await self.ws.send(json.dumps(message))
         while True:
             data = json.loads(await self.ws.recv())
+            if "method" in data and "id" not in data:
+                self.console_messages.append(data)
+                continue
             if data.get("id") == self.next_id:
                 if "error" in data:
                     raise RuntimeError(f"{method}: {data['error'].get('message')}")

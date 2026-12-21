@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-21 20:08:55",
+  "date": "2026-12-21 20:12:31",
   "browser": "Google Chrome 159.0.8154.113",
   "zip": "pornguard-ai-0.14.1-public-beta.zip",
   "zip_sha256": "cf6056675fbe6489047810b98f3beb2ad03f2f1f305aff111a6bbf13e7f6e906",
@@ -12,6 +12,7 @@
     "notice": "A successful build is not authorization for public distribution or store submission."
   },
   "model_sha256": null,
+  "model_size": null,
   "checks": [
     {
       "name": "manifest at package root",
@@ -59,6 +60,11 @@
       "detail": ""
     },
     {
+      "name": "exact package SHA-256 matches",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "warmup reports model-free package",
       "ok": true,
       "detail": ""
@@ -77,14 +83,33 @@
       "name": "all deeper synthetic classifications report model-free",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "no packaged model present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "UI controls present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no unexpected console errors",
+      "ok": true,
+      "detail": ""
     }
   ],
   "console_errors": [],
   "results": {
-    "popup": "AI image detection is unavailable in this build. Site and keyword filtering still work, but pictures and videos are not checked.",
+    "popup": "Checking protection...",
     "options": "AI image detection is unavailable in this build. Site and keyword filtering still work, but pictures and videos are not checked.",
-    "onboarding": "",
-    "dashboard": "",
+    "onboarding": "Welcome \u00b7 PornGuard AI",
+    "dashboard": "PornGuard AI dashboard",
+    "popup_controls": 4,
+    "options_controls": 55,
+    "onboarding_controls": 3,
+    "dashboard_controls": 49,
     "classify_synthetic": {
       "error": "ai-unavailable",
       "reason": "model-not-bundled",
@@ -152,5 +177,5 @@
   "extension_name": "PornGuard AI - Model-Free Public Beta",
   "extension_version": "0.14.1",
   "os": "win32 Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
-  "extension_id": "ckcclfmpohpacpcmddaoeeilijcpbjhe"
+  "extension_id": "apndmlnfdlnkcfigpfkelfakfandboha"
 }

@@ -59,6 +59,7 @@ async def read_text_page(browser, url, script, timeout=20.0):
     target_id = created["targetId"]
     session = await browser.attach(target_id)
     try:
+        await browser.send("Runtime.enable", session=session)
         async def ready():
             try:
                 return await browser.evaluate(script, session)
@@ -111,6 +112,7 @@ async def main():
         "manifest_at_root": os.path.isfile(os.path.join(ext_dir, "manifest.json")),
         "distribution_status": None,
         "model_sha256": None,
+        "model_size": None,
         "checks": [],
         "console_errors": [],
         "results": {},
@@ -131,6 +133,7 @@ async def main():
     model_path = os.path.join(ext_dir, "models", "notsosafety-nano.onnx")
     if os.path.isfile(model_path):
         report["model_sha256"] = sha256_file(model_path)
+        report["model_size"] = os.path.getsize(model_path)
 
     version = bs.subprocess.run([bs.browser_path(), "--version"], capture_output=True, text=True, check=False)
     report["browser"] = (version.stdout or "").strip()
@@ -153,6 +156,18 @@ async def main():
         report["results"]["options"] = await read_text_page(browser, options_url, OPTIONS_SCRIPT)
         report["results"]["onboarding"] = await read_text_page(browser, onboarding_url, ONBOARDING_SCRIPT)
         report["results"]["dashboard"] = await read_text_page(browser, dashboard_url, DASHBOARD_SCRIPT)
+        for page_name, page_url in (("popup", popup_url), ("options", options_url), ("onboarding", onboarding_url), ("dashboard", dashboard_url)):
+            try:
+                created = await browser.send("Target.createTarget", {"url": page_url})
+                tid = created["targetId"]
+                psession = await browser.attach(tid)
+                await browser.send("Runtime.enable", session=psession)
+                await asyncio.sleep(0.5)
+                count = await browser.evaluate("document.querySelectorAll('button, input, select, textarea').length", psession)
+                report["results"][f"{page_name}_controls"] = count
+                await browser.send("Target.closeTarget", {"targetId": tid})
+            except Exception as exc:
+                report["results"][f"{page_name}_controls"] = {"error": str(exc)}
 
         # Warm up and classify a harmless synthetic image.
         png = make_png()
@@ -170,6 +185,7 @@ async def main():
             created = await browser.send("Target.createTarget", {"url": popup_url})
             tid = created["targetId"]
             psession = await browser.attach(tid)
+            await browser.send("Runtime.enable", session=psession)
             await asyncio.sleep(1)
             classify_result = await browser.evaluate(
                 f'chrome.runtime.sendMessage({json.dumps({"type":"classifyData","dataUrl":data_url})})',
@@ -186,6 +202,7 @@ async def main():
             created = await browser.send("Target.createTarget", {"url": popup_url})
             tid = created["targetId"]
             psession = await browser.attach(tid)
+            await browser.send("Runtime.enable", session=psession)
             await asyncio.sleep(1)
             malformed_result = await browser.evaluate(
                 'chrome.runtime.sendMessage({type:"classifyData",dataUrl:"data:image/png;base64,not-base64!!!"})',
@@ -202,6 +219,7 @@ async def main():
             created = await browser.send("Target.createTarget", {"url": popup_url})
             tid = created["targetId"]
             psession = await browser.attach(tid)
+            await browser.send("Runtime.enable", session=psession)
             await asyncio.sleep(1)
             engine_status_result = await browser.evaluate('chrome.runtime.sendMessage({type:"engineStatus"})', psession)
             await browser.send("Target.closeTarget", {"targetId": tid})
@@ -235,6 +253,7 @@ async def main():
             created = await browser.send("Target.createTarget", {"url": popup_url})
             tid = created["targetId"]
             psession = await browser.attach(tid)
+            await browser.send("Runtime.enable", session=psession)
             await asyncio.sleep(1)
             warmup_result = await browser.evaluate('chrome.runtime.sendMessage({type:"warmUp"})', psession)
             report["results"]["warmup"] = warmup_result
@@ -268,16 +287,51 @@ async def main():
     synthetic = report["results"].get("classify_synthetic")
     multi = report["results"].get("classify_multi") or []
 
+    expected_zip_sha = "d93fbee489cf5beed9f8b1c7004c5a701932a27acbc5065780cf717f6212ab65" if model_backed else "cf6056675fbe6489047810b98f3beb2ad03f2f1f305aff111a6bbf13e7f6e906"
+    check("exact package SHA-256 matches", report.get("zip_sha256") == expected_zip_sha)
+
+    console_errors = []
+    for msg in getattr(browser, "console_messages", []):
+        method = msg.get("method")
+        params = msg.get("params", {})
+        if method == "Runtime.consoleAPICalled" and params.get("type") == "error":
+            console_errors.append(params.get("args"))
+        elif method == "Log.entryAdded" and (params.get("entry") or {}).get("level") == "error":
+            console_errors.append((params.get("entry") or {}).get("text"))
+    report["console_errors"] = console_errors
+
     if model_backed:
-        check("warmup ready for model-backed package", isinstance(warmup, dict) and warmup.get("ready") is True and not warmup.get("error"))
-        check("engine status ready for model-backed package", isinstance(engine_status, dict) and engine_status.get("ready") is True and engine_status.get("modelFree") is False)
-        check("synthetic classification returns verdict", isinstance(synthetic, dict) and "verdict" in synthetic and not synthetic.get("error"))
+        check("packaged model exists", report.get("model_sha256") is not None)
+        check("model SHA-256 matches pinned metadata", report.get("model_sha256") == "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675")
+        check("model size matches pinned metadata", report.get("model_size") == 19870256)
+        cold = (engine_status or {}).get("runtime", {}).get("initialization", {}) if isinstance(engine_status, dict) else {}
+        check("cold model initialization succeeded", isinstance(engine_status, dict) and engine_status.get("ready") is True and cold.get("outcome") == "success" and isinstance(cold.get("ms"), (int, float)) and cold.get("ms", 0) > 0)
+        check("warm-up reports ready", isinstance(warmup, dict) and warmup.get("ready") is True and not warmup.get("error"))
+        check("engine status reports ready and not model-free", isinstance(engine_status, dict) and engine_status.get("ready") is True and engine_status.get("modelFree") is False)
+        check("exact pinned revision reported", isinstance(engine_status, dict) and engine_status.get("modelVersion") == "v0.10-preview" and isinstance(synthetic, dict) and (synthetic.get("evidence") or {}).get("provenance", {}).get("revision") == "2b91a4a71e722fd2029d9a6d06f63022a8750fe5")
+        check("real inference returns a verdict", isinstance(synthetic, dict) and "verdict" in synthetic and not synthetic.get("error"))
+        check("inference is not unavailable", not (isinstance(synthetic, dict) and synthetic.get("error")))
+        classes = (synthetic.get("evidence") or {}).get("classes") if isinstance(synthetic, dict) else None
+        expected_labels = ["vision/sexual/explicit", "vision/violence/gore", "vision/sexual/suggestive", "vision/medium/photo"]
+        check("four expected labels present", isinstance(classes, list) and len(classes) == 4 and [c.get("label") for c in classes] == expected_labels)
+        scores = [c.get("score") for c in classes] if isinstance(classes, list) else []
+        check("all scores finite and in range", len(scores) == 4 and all(isinstance(x, (int, float)) and (x == x) and abs(x) != float("inf") and 0 <= x <= 1 for x in scores))
+        check("evidence schema and provider valid", isinstance(synthetic, dict) and (synthetic.get("evidence") or {}).get("schema") == "pornguard-evidence/1" and (synthetic.get("evidence") or {}).get("provider") == "notsosafety-nano-experimental")
+        check("execution provider reported", isinstance(engine_status, dict) and engine_status.get("executionProvider") == "wasm")
+        check("moderation decision returned", isinstance(synthetic, dict) and synthetic.get("moderationDecision") is not None)
         check("all deeper synthetic classifications return verdicts", len(multi) == 3 and all(isinstance(x.get("result"), dict) and "verdict" in x["result"] and not x["result"].get("error") for x in multi))
+        controls_ok = all(isinstance(report["results"].get(f"{p}_controls"), int) and report["results"].get(f"{p}_controls", 0) > 0 for p in ("popup", "options", "onboarding", "dashboard"))
+        check("UI controls present", controls_ok)
+        check("no unexpected console errors", len(console_errors) == 0)
     else:
         check("warmup reports model-free package", isinstance(warmup, dict) and warmup.get("modelFree") is True)
         check("engine status reports model-free package", isinstance(engine_status, dict) and engine_status.get("modelFree") is True)
         check("synthetic classification reports model-free", isinstance(synthetic, dict) and synthetic.get("modelFree") is True)
         check("all deeper synthetic classifications report model-free", len(multi) == 3 and all(isinstance(x.get("result"), dict) and x["result"].get("modelFree") is True for x in multi))
+        check("no packaged model present", report.get("model_sha256") is None)
+        controls_ok = all(isinstance(report["results"].get(f"{p}_controls"), int) and report["results"].get(f"{p}_controls", 0) > 0 for p in ("popup", "options", "onboarding", "dashboard"))
+        check("UI controls present", controls_ok)
+        check("no unexpected console errors", len(console_errors) == 0)
 
     report["checks"] = checks
 
