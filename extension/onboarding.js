@@ -1,14 +1,34 @@
-// First-run page. It opens once, at install.
-// This file is small on purpose: the page is text, and a page that cannot fail
-// is better than a page with features.
+// Versioned first-run onboarding state for PornGuard AI.
 
-const $ = (id) => document.getElementById(id);
+export const ONBOARDING_VERSION = 1;
 
-try {
-  $("version").textContent = `v${chrome.runtime.getManifest().version}`;
-} catch (err) {
-  // Opened outside the extension there is no chrome object. Leave the version out.
+export function defaultOnboardingState() {
+  return { version: ONBOARDING_VERSION, completed: false, step: 0, updatedAt: Date.now() };
 }
 
-$("settings").addEventListener("click", () => chrome.runtime.openOptionsPage());
-$("done").addEventListener("click", () => window.close());
+export function normalizeOnboardingState(raw) {
+  if (!raw || typeof raw !== "object") return defaultOnboardingState();
+  const version = typeof raw.version === "number" ? raw.version : 0;
+  if (version < 1) return defaultOnboardingState();
+  return {
+    version: ONBOARDING_VERSION,
+    completed: !!raw.completed,
+    step: Number.isInteger(raw.step) && raw.step >= 0 ? raw.step : 0,
+    updatedAt: typeof raw.updatedAt === "number" ? raw.updatedAt : Date.now(),
+  };
+}
+
+export async function loadOnboardingState() {
+  try {
+    const { onboarding } = await chrome.storage.local.get("onboarding");
+    return normalizeOnboardingState(onboarding);
+  } catch (e) {
+    return defaultOnboardingState();
+  }
+}
+
+export async function saveOnboardingState(state) {
+  const normalized = normalizeOnboardingState(state);
+  await chrome.storage.local.set({ onboarding: normalized });
+  return normalized;
+}
