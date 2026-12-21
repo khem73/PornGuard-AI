@@ -1,0 +1,74 @@
+{
+  "sprint": 30,
+  "branch": "fix/sprint29-final-ai-release-candidate",
+  "starting_sha": "15c58cbf6f97e2ac6751c6fcb8dd127aa4e827a3",
+  "report_date": "2026-12-21",
+  "os": "Windows 10/11 (win32, x86-64)",
+  "browsers": {
+    "chrome": "159.0.8154.113",
+    "edge": "159.0.4402.72"
+  },
+  "extension_version": "0.14.2",
+  "model": {
+    "provider": "notsosafety-nano-experimental",
+    "model": "notsosafety-nano",
+    "version": "v0.10-preview",
+    "labels": 4,
+    "runtime": "ONNX Runtime Web (WASM)",
+    "threads": 1
+  },
+  "tests": {
+    "chrome_smoke": { "passed": 17, "failed": 0, "report": "tools/browser_smoke_chrome_report.json" },
+    "edge_smoke": { "passed": 17, "failed": 0, "report": "tools/browser_smoke_edge_report.json" },
+    "model_free_regression": { "passed": 20, "failed": 0, "report": "console" },
+    "ai_acceptance_edge": { "passed": 99, "failed": 1, "report": "tools/browser_ai_acceptance_report.json", "failure": "all capabilities available when model ready and rules work (video poster/frame sampling reported unavailable)" },
+    "release_manifest_consistency": { "passed": 1, "failed": 0 },
+    "licensing_package": { "passed": 22, "failed": 0 },
+    "package_content": { "passed": 0, "failed": 2, "note": "hardened zip and model-free extension dir missing in environment; build artifacts not present" }
+  },
+  "performance": {
+    "chrome": {
+      "cold_ms": 179.6,
+      "warm_median_ms": 198.55,
+      "warm_max_ms": 216.9,
+      "wide_ms": 223,
+      "init_ms": 359
+    },
+    "edge": {
+      "cold_ms": 97.3,
+      "warm_median_ms": 100.25,
+      "warm_max_ms": 107.7,
+      "warm_min_ms": 93.5,
+      "wide_ms": 100.4,
+      "tall_ms": 90.9
+    },
+    "ai_acceptance_edge": {
+      "inference_completed": 3,
+      "inference_failed": 1,
+      "avg_inference_ms": 182,
+      "max_inference_ms": 285,
+      "timeouts": 0,
+      "queue_failures": 0
+    }
+  },
+  "capability_reporting_issue": true,
+  "accuracy_measured": false,
+  "legal_flags_unchanged": {
+    "training_data_cleared": false,
+    "training_data_review_status": "not_independently_audited",
+    "public_distribution_authorized": false
+  },
+  "production_ready_claim": false,
+  "remaining_blockers": [
+    "Video capability reporting inconsistency",
+    "Secondary classifier not wired (single-model cascade)",
+    "Thread count limited to 1 (crossOriginIsolated inactive)",
+    "No per-file/per-block provenance tracking",
+    "Accuracy not measured (no labelled eval set)",
+    "WebGPU path not exercised",
+    "Timeout recovery not exercised by tests",
+    "Suspension/recovery not directly tested",
+    "Memory and CPU not measured",
+    "Hardened/model-free build zips absent in this environment"
+  ]
+}
