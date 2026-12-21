@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-21 20:12:31",
+  "date": "2026-12-21 20:15:17",
   "browser": "Google Chrome 159.0.8154.113",
   "zip": "pornguard-ai-0.14.1-public-beta.zip",
-  "zip_sha256": "cf6056675fbe6489047810b98f3beb2ad03f2f1f305aff111a6bbf13e7f6e906",
+  "zip_sha256": "6649fde11fecb49266536c7d5a19fee9ea9016c07538e573c9d9524525943d77",
   "manifest_at_root": true,
   "distribution_status": {
     "schema_version": 1,
@@ -102,8 +102,8 @@
   ],
   "console_errors": [],
   "results": {
-    "popup": "Checking protection...",
-    "options": "AI image detection is unavailable in this build. Site and keyword filtering still work, but pictures and videos are not checked.",
+    "popup": "AI image detection is unavailable in this build. Site and keyword filtering still work, but pictures and videos are not checked.",
+    "options": "Checking protection...",
     "onboarding": "Welcome \u00b7 PornGuard AI",
     "dashboard": "PornGuard AI dashboard",
     "popup_controls": 4,
@@ -177,5 +177,5 @@
   "extension_name": "PornGuard AI - Model-Free Public Beta",
   "extension_version": "0.14.1",
   "os": "win32 Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
-  "extension_id": "apndmlnfdlnkcfigpfkelfakfandboha"
+  "extension_id": "abbpbjjidhdnnmmcamepcibcibihnkpe"
 }

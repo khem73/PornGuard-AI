@@ -1,9 +1,9 @@
 {
   "repository": "khem73/PornGuard-AI",
   "branch": "feature/sprint30-model-qualification",
-  "sourceCommit": "af3ff5c4ee08f4a9a384303e5520c0caa75be54a",
-  "timestamp": "2026-12-21T14:39:18Z",
-  "durationSeconds": 1.52,
+  "sourceCommit": "44b2f78b5a5702a7678e5af54473e2e2d214e74e",
+  "timestamp": "2026-12-21T14:45:54Z",
+  "durationSeconds": 1.31,
   "model": "notsosafety-nano",
   "modelVersion": "v0.10-preview",
   "modelSha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",

@@ -287,7 +287,7 @@ async def main():
     synthetic = report["results"].get("classify_synthetic")
     multi = report["results"].get("classify_multi") or []
 
-    expected_zip_sha = "d93fbee489cf5beed9f8b1c7004c5a701932a27acbc5065780cf717f6212ab65" if model_backed else "cf6056675fbe6489047810b98f3beb2ad03f2f1f305aff111a6bbf13e7f6e906"
+    expected_zip_sha = "b9368803fd9490dd56cec6cca2b8dc1d614304eb842cfccb3a157c4073416d28" if model_backed else "6649fde11fecb49266536c7d5a19fee9ea9016c07538e573c9d9524525943d77"
     check("exact package SHA-256 matches", report.get("zip_sha256") == expected_zip_sha)
 
     console_errors = []

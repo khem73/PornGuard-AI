@@ -1,7 +1,7 @@
 {
   "zip": "pornguard-ai-0.14.1-public-beta.zip",
-  "zip_sha256": "cf6056675fbe6489047810b98f3beb2ad03f2f1f305aff111a6bbf13e7f6e906",
-  "zip_size": 5352295,
+  "zip_sha256": "6649fde11fecb49266536c7d5a19fee9ea9016c07538e573c9d9524525943d77",
+  "zip_size": 5352353,
   "file_count": 72,
   "files": [
     {
@@ -46,8 +46,8 @@
     },
     {
       "path": "ai_status.js",
-      "size": 3748,
-      "sha256": "b1dbe9654f7221d4a0c521fa677e7399ee22a5c6b9b6479cab2b560c98b7b018"
+      "size": 4121,
+      "sha256": "6cf83e3c70de7f1a8f30d6e7a2af3864f63a1627096a559b9f7aa8a45348d931"
     },
     {
       "path": "background.js",
