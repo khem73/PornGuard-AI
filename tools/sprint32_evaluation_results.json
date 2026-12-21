@@ -1,0 +1,72 @@
+{
+  "sprint": 32,
+  "branch": "fix/sprint29-final-ai-release-candidate",
+  "starting_sha": "464e37131914fd9cc2e4b87bb74a9e8d0c2cda60",
+  "report_date": "2026-12-21",
+  "model": {
+    "provider": "notsosafety-nano-experimental",
+    "model": "notsosafety-nano",
+    "version": "v0.10-preview",
+    "revision": "2b91a4a71e722fd2029d9a6d06f63022a8750fe5",
+    "sha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+    "size_bytes": 19870256,
+    "labels": 4,
+    "input_dims": [256, 256, 3],
+    "output_dims": [1, 4],
+    "runtime": "ONNX Runtime Web (WASM)"
+  },
+  "metrics_established": {
+    "cold_start_ms_chrome": 179.6,
+    "cold_start_ms_edge": 97.3,
+    "warm_median_ms_chrome": 198.55,
+    "warm_median_ms_edge": 100.25,
+    "warm_max_ms_chrome": 216.9,
+    "warm_max_ms_edge": 107.7,
+    "ai_init_ms_edge": 359,
+    "inference_avg_ms_edge": 182,
+    "inference_max_ms_edge": 285,
+    "timeouts": 0,
+    "queue_failures": 0,
+    "ai_acceptance_pass": "100/100",
+    "chrome_smoke_pass": "17/17",
+    "edge_smoke_pass": "17/17",
+    "model_free_pass": "20/20"
+  },
+  "metrics_not_established": [
+    "true_positives",
+    "false_positives",
+    "true_negatives",
+    "false_negatives",
+    "precision",
+    "recall",
+    "f1_score",
+    "confusion_matrix",
+    "detection_accuracy_percentage",
+    "threshold_optimality",
+    "p95_latency",
+    "p99_latency",
+    "memory_consumption",
+    "cpu_utilization"
+  ],
+  "claims_classification": {
+    "model_loads_and_runs": "verified",
+    "preprocessing_valid": "verified",
+    "output_scores_valid_probabilities": "verified",
+    "evidence_schema_validation": "verified",
+    "thresholds_applied_per_sensitivity": "verified",
+    "fail_closed_on_errors": "verified",
+    "repeated_inference_consistent": "verified",
+    "invalid_input_handled": "verified",
+    "detection_accuracy": "not_established",
+    "precision_recall_f1": "not_established",
+    "threshold_optimality": "not_independently_verified",
+    "bounding_box_detection": "not_applicable",
+    "multi_model_consensus": "not_applicable"
+  },
+  "legal_flags_unchanged": {
+    "training_data_cleared": false,
+    "training_data_review_status": "not_independently_audited",
+    "public_distribution_authorized": false
+  },
+  "production_ready_claim": false
+}
