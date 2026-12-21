@@ -134,5 +134,5 @@
   "packageIntegrationCommit": "7c192882ec1cdf853289947140e224be99aa73df",
   "securityScanBranch": "fix/sprint26-release-evidence-integrity",
   "finalEvidenceBranch": "fix/sprint27-package-provenance-closure",
-  "finalEvidenceCommit": "0000000000000000000000000000000000000000"
+  "finalEvidenceCommit": "9e70340e6b357a206fedf39ad0dcc936926c7567"
 }
