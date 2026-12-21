@@ -50,8 +50,8 @@ export async function verifyAndStore(file, expectedSha256) {
   if (actual.toLowerCase() !== String(expectedSha256).toLowerCase()) {
     throw new Error("model-sha-mismatch");
   }
-  await storeModelBytes(bytes, actual, { revision: "2b91a4a71e722fd2029d9a6d06f63022a8750fe5", version: "v5.1" });
-  return { sha256: actual, size: bytes.length, revision: "2b91a4a71e722fd2029d9a6d06f63022a8750fe5", version: "v5.1" };
+  await storeModelBytes(bytes, actual, { revision: "2b91a4a71e722fd2029d9a6d06f63022a8750fe5", version: "v0.10-preview" });
+  return { sha256: actual, size: bytes.length, revision: "2b91a4a71e722fd2029d9a6d06f63022a8750fe5", version: "v0.10-preview" };
 }
 
 export async function clearModel() {
