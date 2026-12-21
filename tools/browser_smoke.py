@@ -68,14 +68,35 @@ CONTROL_URLS = [
 ]
 
 
-def edge_path() -> str:
-    for path in EDGE_CANDIDATES:
+BROWSER_PATHS = {
+    "edge": [
+        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+    ],
+    "chrome": [
+        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+    ],
+}
+
+_CURRENT_BROWSER = "edge"
+
+
+def set_browser(name: str) -> None:
+    global _CURRENT_BROWSER
+    if name not in BROWSER_PATHS:
+        raise SystemExit(f"unknown browser: {name}")
+    _CURRENT_BROWSER = name
+
+
+def browser_path() -> str:
+    for path in BROWSER_PATHS.get(_CURRENT_BROWSER, []):
         if os.path.exists(path):
             return path
-    found = shutil.which("msedge") or shutil.which("microsoft-edge")
+    found = shutil.which(_CURRENT_BROWSER)
     if found:
         return found
-    raise SystemExit("Microsoft Edge not found. Set the path in EDGE_CANDIDATES.")
+    raise SystemExit(f"{_CURRENT_BROWSER} not found.")
 
 
 def free_port() -> int:
@@ -103,9 +124,10 @@ def prepare_copy(root: str, keep_model: bool) -> str:
             "<script type=\"module\" src=\"selftest.js\"></script>\n"
         )
     if not keep_model:
-        model = os.path.join(target, "models", "nudenet-320n.onnx")
-        if os.path.exists(model):
-            os.remove(model)
+        for name in ("notsosafety-nano.onnx", "nudenet-320n.onnx"):
+            model = os.path.join(target, "models", name)
+            if os.path.exists(model):
+                os.remove(model)
     return target
 
 
@@ -219,7 +241,7 @@ def new_browser(root: str, ext_dir: str, model: bool, headless: bool) -> Browser
     port = free_port()
     profile = os.path.join(root, "profile")
     args = [
-        edge_path(),
+        browser_path(),
         f"--user-data-dir={profile}",
         f"--remote-debugging-port={port}",
         "--no-first-run",
@@ -554,10 +576,15 @@ async def phase_two(report: dict, root: str, headless: bool) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Edge smoke test for PornGuard AI")
+    parser = argparse.ArgumentParser(description="Browser smoke test for PornGuard AI")
+    parser.add_argument("--browser", choices=sorted(BROWSER_PATHS), default="edge", help="browser to test")
+    parser.add_argument("--out", default=None, help="report output path")
     parser.add_argument("--keep", action="store_true", help="keep the throw-away profile")
     parser.add_argument("--headful", action="store_true", help="show the browser window")
     args = parser.parse_args()
+
+    set_browser(args.browser)
+    report_path = args.out or os.path.join(BASE, "tools", f"browser_smoke_{args.browser}_report.json")
 
     report: dict = {
         "date": time.strftime("%Y-%m-%d %H:%M:%S"),
@@ -565,7 +592,7 @@ def main() -> int:
         "extension_version": "",
         "checks": [],
     }
-    version = subprocess.run([edge_path(), "--version"], capture_output=True, text=True, check=False)
+    version = subprocess.run([browser_path(), "--version"], capture_output=True, text=True, check=False)
     report["browser"] = (version.stdout or "").strip()
     report["os"] = f"{sys.platform} {os.environ.get('PROCESSOR_IDENTIFIER', '')}".strip()
     with open(os.path.join(EXT, "manifest.json"), encoding="utf-8") as fh:
@@ -615,10 +642,10 @@ def main() -> int:
     for name, ok in checks:
         print(f"  {'ok  ' if ok else 'FAIL'} {name}")
 
-    with open(REPORT, "w", encoding="utf-8", newline="\n") as fh:
+    with open(report_path, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(report, fh, indent=2)
         fh.write("\n")
-    print(f"\nreport: {os.path.relpath(REPORT, BASE)}")
+    print(f"\nreport: {os.path.relpath(report_path, BASE)}")
     failed = [name for name, ok in checks if not ok]
     if failed:
         print(f"FAIL: {len(failed)} check(s) did not pass")

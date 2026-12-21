@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-20 20:18:39",
-  "browser": "Microsoft Edge 159.0.4402.55",
+  "date": "2026-12-21 09:37:51",
+  "browser": "Microsoft Edge 159.0.4402.72",
   "extension_version": "0.14.1",
   "checks": [
     {
@@ -74,8 +74,8 @@
   ],
   "os": "win32 Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
   "extension_name": "PornGuard AI - Content Blocker",
-  "extension_id": "cfbkmbepagkioicohodpikdlbikbigbg",
-  "worker_start_s": 4.53,
+  "extension_id": "hempnbmddialekkbjmdkekcnflkjlbmb",
+  "worker_start_s": 4.31,
   "worker_state": {
     "version": "0.14.1",
     "ruleMode": "redirect",
@@ -139,7 +139,7 @@
   },
   "redirect": {
     "from": "https://0-0.asia/",
-    "landed": "chrome-extension://cfbkmbepagkioicohodpikdlbikbigbg/blocked.html",
+    "landed": "chrome-extension://hempnbmddialekkbjmdkekcnflkjlbmb/blocked.html",
     "ok": true
   },
   "control_navigation": {
@@ -173,39 +173,81 @@
     "other": 0,
     "sample": {
       "verdict": "safe",
-      "score": 0,
-      "explicit_score": 0,
-      "suggestive_score": 0,
+      "explicit_score": 0.008533477783203125,
+      "suggestive_score": 0.008505165576934814,
       "sensitivity": "medium",
-      "reasons": [],
-      "labels": [],
-      "provider": "nudenet-320n",
-      "model": "nudenet-320n",
-      "modelVersion": "v0.14.1",
+      "modelVersion": "v0.10-preview",
       "evidence": {
         "schema": "pornguard-evidence/1",
-        "provider": "nudenet-320n",
-        "model": "nudenet-320n",
-        "modelVersion": "v0.14.1",
+        "provider": "notsosafety-nano-experimental",
+        "model": "notsosafety-nano",
+        "modelVersion": "v0.10-preview",
         "status": "ok",
-        "type": "detection",
+        "type": "multilabel",
         "category": "safe",
-        "explicitScore": 0,
-        "suggestiveScore": 0,
-        "score": 0,
-        "classes": [],
+        "explicitScore": 0.008533477783203125,
+        "suggestiveScore": 0.008505165576934814,
+        "score": 0.008533477783203125,
+        "classes": [
+          {
+            "label": "vision/sexual/explicit",
+            "score": 0.008533477783203125
+          },
+          {
+            "label": "vision/violence/gore",
+            "score": 0.00024130940437316895
+          },
+          {
+            "label": "vision/sexual/suggestive",
+            "score": 0.008505165576934814
+          },
+          {
+            "label": "vision/medium/photo",
+            "score": 0.008834898471832275
+          }
+        ],
         "regions": [],
         "inputDims": [
-          640,
-          480
+          256,
+          256
         ],
         "provenance": {
-          "adapter": "extension/engine.js",
-          "scoring": "nudenet-class-sets/1"
+          "adapter": "classification_contract_v2",
+          "kind": "multilabel",
+          "labels": [
+            "vision/sexual/explicit",
+            "vision/violence/gore",
+            "vision/sexual/suggestive",
+            "vision/medium/photo"
+          ],
+          "approvedMappingVersion": "notsosafety-nano-experimental-policy-v1",
+          "mappingValidated": true,
+          "policyMappingVersion": "notsosafety-nano-experimental-policy-v1",
+          "thresholdProfile": "block",
+          "styleCut": 0.5,
+          "isPhoto": false,
+          "photoScore": 0.008834898471832275,
+          "explicitThreshold": 0.9389947652816772,
+          "suggestiveThreshold": 0.9313977360725403,
+          "revision": "2b91a4a71e722fd2029d9a6d06f63022a8750fe5",
+          "executionProvider": "wasm"
         },
         "error": null
       },
-      "ms": 169.3
+      "forceUncertain": false,
+      "orchestration": {
+        "version": "pornguard-ai-orchestrator/1",
+        "stages": [
+          "primary",
+          "fusion"
+        ],
+        "secondaryInvoked": false,
+        "fusedCategory": "safe",
+        "fusedReasonCode": "model-agreement",
+        "contributors": [
+          "notsosafety-nano"
+        ]
+      }
     }
   },
   "selftest": {
@@ -214,28 +256,28 @@
         "name": "cold run returns a verdict",
         "ok": true,
         "verdict": "safe",
-        "ms": 118.5,
-        "labels": 0
+        "ms": 152.6,
+        "labels": 4
       },
       {
         "name": "ten warm runs",
         "ok": true,
-        "first": 110.2,
-        "median": 107.4,
-        "max": 125.2,
-        "min": 88.5
+        "first": 110.8,
+        "median": 173.3,
+        "max": 182.9,
+        "min": 110.8
       },
       {
         "name": "wide picture returns a verdict",
         "ok": true,
         "verdict": "safe",
-        "ms": 102.9
+        "ms": 165
       },
       {
         "name": "tall picture returns a verdict",
         "ok": true,
         "verdict": "safe",
-        "ms": 112.9
+        "ms": 109.7
       },
       {
         "name": "junk bytes do not give a safe answer",
@@ -248,55 +290,102 @@
         "ok": true,
         "answer": {
           "verdict": "safe",
-          "score": 0,
-          "explicit_score": 0,
-          "suggestive_score": 0,
+          "explicit_score": 0.025618046522140503,
+          "suggestive_score": 0.01880130171775818,
           "sensitivity": "medium",
-          "reasons": [],
-          "provider": "nudenet-320n",
-          "model": "nudenet-320n",
-          "modelVersion": "v0.14.1",
+          "modelVersion": "v0.10-preview",
           "evidence": {
             "schema": "pornguard-evidence/1",
-            "provider": "nudenet-320n",
-            "model": "nudenet-320n",
-            "modelVersion": "v0.14.1",
+            "provider": "notsosafety-nano-experimental",
+            "model": "notsosafety-nano",
+            "modelVersion": "v0.10-preview",
             "status": "ok",
-            "type": "detection",
+            "type": "multilabel",
             "category": "safe",
-            "explicitScore": 0,
-            "suggestiveScore": 0,
-            "score": 0,
-            "classes": [],
+            "explicitScore": 0.025618046522140503,
+            "suggestiveScore": 0.01880130171775818,
+            "score": 0.025618046522140503,
+            "classes": [
+              {
+                "label": "vision/sexual/explicit",
+                "score": 0.025618046522140503
+              },
+              {
+                "label": "vision/violence/gore",
+                "score": 0.0016044676303863525
+              },
+              {
+                "label": "vision/sexual/suggestive",
+                "score": 0.01880130171775818
+              },
+              {
+                "label": "vision/medium/photo",
+                "score": 0.011698275804519653
+              }
+            ],
             "regions": [],
             "inputDims": [
-              320,
-              240
+              256,
+              256
             ],
             "provenance": {
-              "adapter": "extension/engine.js",
-              "scoring": "nudenet-class-sets/1"
+              "adapter": "classification_contract_v2",
+              "kind": "multilabel",
+              "labels": [
+                "vision/sexual/explicit",
+                "vision/violence/gore",
+                "vision/sexual/suggestive",
+                "vision/medium/photo"
+              ],
+              "approvedMappingVersion": "notsosafety-nano-experimental-policy-v1",
+              "mappingValidated": true,
+              "policyMappingVersion": "notsosafety-nano-experimental-policy-v1",
+              "thresholdProfile": "block",
+              "styleCut": 0.5,
+              "isPhoto": false,
+              "photoScore": 0.011698275804519653,
+              "explicitThreshold": 0.9389947652816772,
+              "suggestiveThreshold": 0.9313977360725403,
+              "revision": "2b91a4a71e722fd2029d9a6d06f63022a8750fe5",
+              "executionProvider": "wasm"
             },
             "error": null
           },
-          "ms": 97.1
+          "forceUncertain": false,
+          "orchestration": {
+            "version": "pornguard-ai-orchestrator/1",
+            "stages": [
+              "primary",
+              "fusion"
+            ],
+            "secondaryInvoked": false,
+            "fusedCategory": "safe",
+            "fusedReasonCode": "model-agreement",
+            "contributors": [
+              "notsosafety-nano"
+            ]
+          },
+          "moderationDecision": "allow",
+          "moderationReasonCode": "ordinary-content",
+          "moderationPolicyVersion": "pornguard-moderation-policy/2",
+          "moderationCategory": "ordinary"
         }
       },
       {
         "name": "engine status says ready",
         "ok": true,
         "ready": true,
-        "labels": 18,
+        "labels": 4,
         "threads": 1,
         "queue": 0
       }
     ],
     "ok": true,
     "timings": {
-      "cold_ms": 118.5,
-      "warm_median_ms": 107.4,
-      "warm_max_ms": 125.2,
-      "wide_ms": 102.9,
+      "cold_ms": 152.6,
+      "warm_median_ms": 173.3,
+      "warm_max_ms": 182.9,
+      "wide_ms": 165,
       "model_and_inference": "cold_ms is model load + decode + resize + inference"
     },
     "done": true
@@ -312,20 +401,23 @@
         "loading": false,
         "unavailable": "Failed to fetch",
         "modelFree": false,
-        "provider": "nudenet-320n",
+        "provider": "notsosafety-nano-experimental",
         "providerAllowlisted": true,
-        "model": "nudenet-320n",
-        "modelVersion": "v0.14.1",
+        "model": "notsosafety-nano",
+        "modelVersion": "v0.10-preview",
+        "modelSha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
         "evidenceSchema": "pornguard-evidence/1",
         "queue": 0,
-        "labels": 18,
+        "labels": 4,
         "threads": 1,
-        "executionProvider": "webgpu",
+        "executionProvider": "wasm",
         "runtime": {
-          "executionProvider": "webgpu",
+          "executionProvider": "wasm",
+          "configuredExecutionProvider": "wasm",
+          "confirmedExecutionProvider": null,
           "initialization": {
-            "startedAt": 1797778135159,
-            "ms": 12,
+            "startedAt": 1797826087414,
+            "ms": 11,
             "outcome": "failed",
             "error": "Failed to fetch"
           },
@@ -339,7 +431,14 @@
           "queueWaitCount": 1,
           "queueWaitAvgMs": 0,
           "queueWaitMaxMs": 0,
-          "latencySamplesMs": []
+          "latencySamplesMs": [],
+          "rejectedLateResults": 0,
+          "stalledProviders": 0,
+          "providerRecreations": 0,
+          "preprocessingCompleted": 0,
+          "avgPreprocessingMs": null,
+          "modelInferenceCompleted": 0,
+          "avgModelInferenceMs": null
         }
       }
     },
