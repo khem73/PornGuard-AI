@@ -19,9 +19,9 @@ advice.
 | Contractor/contributor ownership | **Pending** | Obtain and review actual written agreements and contribution provenance |
 | Other third-party notices | **Pending final audit** | Reconcile exact package inventory and upstream versions/commits |
 | NudeNet | Excluded | Do not add back without separate rights clearance |
-| Real Edge E2E | **NOT RUN** in latest Sprint 34 report | Requires clean-profile browser test of actual staged package |
-| Real Chrome E2E | **NOT RUN** in latest Sprint 34 report | Requires clean-profile browser test of actual staged package |
-| New real model inference | **NOT RUN** in latest Sprint 34 report | Run pinned FP32 model through actual packaged extension |
+| Edge source-tree browser smoke | **PASS — 17/17** | Edge 159.0.4402.72; real NotSoSafety inference on generated benign fixtures; report: tools/browser_smoke_report.json. Tests a temporary copy of extension/, not the final ZIP. |
+| Chrome source-tree browser smoke | **PASS — 17/17** | Chrome 159.0.8154.113; real NotSoSafety inference on generated benign fixtures; report: tools/browser_smoke_chrome_report.json. Tests a temporary copy of extension/, not the final ZIP. |
+| Real model inference | **PASS for source-tree smoke fixtures** | Pinned FP32 model, four outputs, WASM provider and messaging path exercised in Edge and Chrome. Actual ZIP installation/inference remains unverified. |
 | Project-specific precision/recall | **NOT MEASURED** | Do not claim an accuracy percentage |
 | Real video-feed coverage | **NOT VERIFIED** | Test only supported surfaces using benign fixtures |
 | Privacy/network audit | **PENDING** | Inspect all package-originated requests and data flows |
@@ -68,11 +68,41 @@ Before distribution, a qualified adult/legal reviewer should inspect:
 Do not infer ownership solely from GitHub commits, payment, or a delivery
 summary.
 
+## Browser smoke evidence added 21 December 2026
+
+The committed source-tree smoke reports show:
+
+| Browser | Version | Checks | Model cold path | Warm median | Warm max |
+|---|---|---:|---:|---:|---:|
+| Edge | 159.0.4402.72 | 17/17 | 152.6 ms | 173.3 ms | 182.9 ms |
+| Chrome | 159.0.8154.113 | 17/17 | 170.4 ms | 168.6 ms | 181.9 ms |
+
+The tests used harmless generated synthetic images, exercised the pinned
+NotSoSafety model's four output labels, tested the extension messaging path,
+queue backpressure and malformed image handling, and checked that a missing
+model does not produce a successful safe verdict.
+
+Important qualification: tools/browser_smoke.py creates a temporary copy of
+the source extension directory, adds a test-only
+declarativeNetRequestFeedback permission and a test-only self-test page. It
+does not extract/install the final model-backed ZIP. These results therefore
+establish source-tree browser smoke coverage and synthetic-image model
+inference, not packaged-ZIP acceptance or live social-feed/video coverage.
+
+The reports are committed as:
+- tools/browser_smoke_report.json (Edge)
+- tools/browser_smoke_chrome_report.json (Chrome)
+
+The supplied model-free and model-backed ZIP SHA-256 values are recorded in
+the contractor handover, but the ZIP files themselves are not present in this
+GitHub branch for independent archive inspection. Re-produce and inspect the
+exact candidate ZIPs from a clean checkout before any release decision.
+
 ## Technical evidence still needed
 
 - Re-run model acquisition and verify the pinned artifact hash and size.
-- Run the actual model using the staged model-backed extension.
-- Run clean-profile Edge and Chrome tests independently.
+- Install and test the exact model-backed ZIP in clean-profile Edge and Chrome; the present smoke tests exercise a temporary source-tree copy.
+- Preserve the smoke reports and exact browser versions in the release evidence bundle.
 - Inspect image discovery, supported video surfaces, profile application,
   navigation, worker restart, timeout and error recovery.
 - Rebuild both package profiles from a clean checkout.
