@@ -1,0 +1,35 @@
+{
+  "repository": "khem73/PornGuard-AI",
+  "branch": "feature/sprint31-security-privacy-hardening",
+  "sourceCommit": "afc56f0bde1bf1c84e41a79a449b107214cd54c6",
+  "timestamp": "2026-12-21T04:24:28Z",
+  "durationSeconds": 0.35,
+  "gates": [
+    {
+      "name": "message-validation",
+      "ok": true,
+      "mandatory": true,
+      "detail": "passed=7 failed=0"
+    },
+    {
+      "name": "manifest-security",
+      "ok": true,
+      "mandatory": true,
+      "detail": "passed=8 failed=0"
+    },
+    {
+      "name": "privacy-network-scan",
+      "ok": true,
+      "mandatory": true,
+      "detail": "completed"
+    },
+    {
+      "name": "sbom-generation",
+      "ok": true,
+      "mandatory": true,
+      "detail": "completed"
+    }
+  ],
+  "failedMandatoryGates": [],
+  "status": "SECURITY_QUALIFIED_FOR_FURTHER_REVIEW"
+}
