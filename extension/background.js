@@ -11,6 +11,7 @@
 //      blocked without a new release.
 
 import { isScore, rememberedVerdict, verdictFromScores, verdictFromEvidence } from "./policy.js";
+import { validateExtensionMessage } from "./message_validation.js";
 import { validateEvidence, EVIDENCE_SCHEMA_VERSION } from "./evidence.js";
 import { getSettings } from "./settings.js";
 import { buildRules, categoryList, KEYWORDS } from "./rules.js";
@@ -668,8 +669,12 @@ async function rememberMedia(url, result) {
 // ------------------------------------------------------------------ wiring
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
-  if (!msg || !msg.type) return false;
-  if (msg.target === "offscreen") return false;
+  if (msg && msg.target === "offscreen") return false;
+  const v = validateExtensionMessage(msg, sender);
+  if (!v.ok) {
+    sendResponse({ error: "invalid-request", reason: v.reason });
+    return false;
+  }
 
   if (msg.type === "classify") {
     if (typeof msg.url !== "string" || msg.url.length === 0 || msg.url.length > 8192) {
