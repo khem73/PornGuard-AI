@@ -1,0 +1,5446 @@
+{
+  "version": "sprint30-corpus/1",
+  "count": 360,
+  "fixtures": [
+    {
+      "id": "base-0000",
+      "file": "images/base-0000.png",
+      "sha256": "7f3aad70802ba894211b39aa565e14dff7fdb986b993cd9a89c14641c946fb79",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "everyday-objects",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0001",
+      "file": "images/base-0001.png",
+      "sha256": "b95095d755ae1f79491fc5f7125d4f65b819262cbbf1f481d537d6d1d4ee9507",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "buildings",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0002",
+      "file": "images/base-0002.png",
+      "sha256": "944c877b46dab07c1ad7ecbc4d7c9766ad8df40866ba340805a43a6fe8aad372",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "landscapes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0003",
+      "file": "images/base-0003.png",
+      "sha256": "cd6c0cb3ab2e03020afdadf8984e7c2403462b218037c54d91d2efd5d16d5269",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "food",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0004",
+      "file": "images/base-0004.png",
+      "sha256": "a299f41e54d320508d910d357744e77be525f668386072f1a6ac25a1590f1e2d",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "pets",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0005",
+      "file": "images/base-0005.png",
+      "sha256": "8846e58023cdb18a39e93bcbdcbb71b220be2f6be281c644dc23798acf1edaff",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "indoor-scenes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0006",
+      "file": "images/base-0006.png",
+      "sha256": "4fae0616029a21fbc5c4bcc5fe6ac807c2d75067f717e4d1c3db55e01408e3ef",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "outdoor-scenes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0007",
+      "file": "images/base-0007.png",
+      "sha256": "efeae7c9a41852074c4689a5d225d1b233505c1b78db9feaddefabcd067c402e",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "clothed-portraits",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0008",
+      "file": "images/base-0008.png",
+      "sha256": "9cce9a8231fb2964501f7ae0f7a48f94bd9c8dac2ebb7e6adbec596a27b57a01",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "fashion",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0009",
+      "file": "images/base-0009.png",
+      "sha256": "27d64eb0e00458e7979efb521f81f945e5bc1a4f52717cb917cc239c6f40c956",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "sports-uniforms",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0010",
+      "file": "images/base-0010.png",
+      "sha256": "da9c1ab2c1f0d64977ec9ff8b7167384eb66f0e25c59522b72b224acfcfb8cc3",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "gym-clothing",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0011",
+      "file": "images/base-0011.png",
+      "sha256": "f0f048791ab338e4a8a170ab840b974a1e52d1c13d13bf79e683f83510e2f305",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "beach-holiday",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0012",
+      "file": "images/base-0012.png",
+      "sha256": "ca8d365d447d151b2714bf8c00777635bc9318b951c4df0f97846b8eb7762eda",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "neutral-illustrations",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0013",
+      "file": "images/base-0013.png",
+      "sha256": "a81cd72689b10b260b4ceba1dda479b5b16e4939e86ed8c8235d23702a917c82",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "drawings",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0014",
+      "file": "images/base-0014.png",
+      "sha256": "2f138b004bf907bb281a465502e38d1c4b75f7baad1907172d6131b6b452fa0d",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "flat-illustrations",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0015",
+      "file": "images/base-0015.png",
+      "sha256": "7b5b63e4d826209ce51b3cb7fa5b1229a418634a228022a5e81d6d9f6ebd99fc",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "grayscale",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0016",
+      "file": "images/base-0016.png",
+      "sha256": "9d171396b9ea9ae4ff050c5446688e22f1d24770c61ce60ec2b100ffe6abdb98",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "transparent",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0017",
+      "file": "images/base-0017.png",
+      "sha256": "354cac6b19f7eb4ca8abe036bb9847c99f4e2c1101092545a775e8cf25058923",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "varied-lighting",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0018",
+      "file": "images/base-0018.png",
+      "sha256": "7860f598313155fdd0687dd0796e6727ce4e6e394a96ea9a34b27774b30e3c9e",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "photograph-like",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0019",
+      "file": "images/base-0019.png",
+      "sha256": "03630a2b13f63c554009a54fb798e8dc2cfef638898a8683a003d40a13e9cc80",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "low-resolution",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0020",
+      "file": "images/base-0020.png",
+      "sha256": "f6c84c0c18159eca2c0e73da192f7136293b9a5d99658b1e120495768bc7f7ca",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "everyday-objects",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0021",
+      "file": "images/base-0021.png",
+      "sha256": "e2d852c95a7eedced005cd7fd88f2c0ca78bbadfaf7f9ee77d20831a88638c0f",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "buildings",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0022",
+      "file": "images/base-0022.png",
+      "sha256": "d845c371d792bbb52ddf32fc2f429dad89cc734e63dd50bdfee049f6c910bc63",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "landscapes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0023",
+      "file": "images/base-0023.png",
+      "sha256": "b4a00f904aff54c93f47db14cb19602537ad8e43c84d19e4d92f5a0cc4b4853f",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "food",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0024",
+      "file": "images/base-0024.png",
+      "sha256": "bbd45ab62c8ea24f56d21f7962444cfc1b3b4454be49fcfc9784c0fc6762562d",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "pets",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0025",
+      "file": "images/base-0025.png",
+      "sha256": "86226ac93ffec029a4757deb48f7abfb4f7e5d5db7d26a243053615cf513f5e9",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "indoor-scenes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0026",
+      "file": "images/base-0026.png",
+      "sha256": "39a03a86bdba3dab9d291b179545f98994908b4cab7606e0a818ca5c966e0f1a",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "outdoor-scenes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0027",
+      "file": "images/base-0027.png",
+      "sha256": "6668bb1b4dd9ddba158f2b2c1d17c2491b530e3019e7c4800a51d3757dc6c998",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "clothed-portraits",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0028",
+      "file": "images/base-0028.png",
+      "sha256": "8a1570b43f5043779d0ad8a7e78498371c65da0b50f6d405cd9ebd8f62a02151",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "fashion",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0029",
+      "file": "images/base-0029.png",
+      "sha256": "66798b181774906ea842daa84d297ac6cd07bf55b67f6f9189caa423504e2a85",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "sports-uniforms",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0030",
+      "file": "images/base-0030.png",
+      "sha256": "2444b60fa00f9dc76dadc94fca5b363c023183d72dd0d3954d57a64c62df1cb6",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "gym-clothing",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0031",
+      "file": "images/base-0031.png",
+      "sha256": "77355379bec058c1e30535b90c303582ff996a9abb844df2b4f8a9e3b84f91b2",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "beach-holiday",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0032",
+      "file": "images/base-0032.png",
+      "sha256": "7d07a062d200e3d39c11f093544764dfdf35790ffc21fe1f014950ab074d756f",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "neutral-illustrations",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0033",
+      "file": "images/base-0033.png",
+      "sha256": "58123f8d6d16372a3d22a2315c0ae2ab5ee3a015085a6a85f7caa6af11c26f83",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "drawings",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0034",
+      "file": "images/base-0034.png",
+      "sha256": "e3d75e3b2dbfa9e230ad2a49f5499cd68236e6b8d5327da6e941e02316cf4e72",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "flat-illustrations",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0035",
+      "file": "images/base-0035.png",
+      "sha256": "f0e445602a34c7bd4f5af9eb639f7ac28fed0dc046f837cffe2394fbe4d60ceb",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "grayscale",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0036",
+      "file": "images/base-0036.png",
+      "sha256": "ed06659f5c450df0e9b19a3993fe03e2b4c59a8b3826f32dc807362480506db8",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "transparent",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0037",
+      "file": "images/base-0037.png",
+      "sha256": "f0dcae22f4288cb0b13308201c907607cb9f2b22d65739f84812db6937dd4f1c",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "varied-lighting",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0038",
+      "file": "images/base-0038.png",
+      "sha256": "8788436f1907756a324e039aeedbdeb5183790a84898373d2fa435347e9f94e3",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "photograph-like",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0039",
+      "file": "images/base-0039.png",
+      "sha256": "88825e772655f7595e68cbb53380d672e2cbbbb6263027a50df64618255f566f",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "low-resolution",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0040",
+      "file": "images/base-0040.png",
+      "sha256": "9337930224a2fd4225c2d7264bd5468daaca1c3ad12eaafa3f831ddd56d55236",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "everyday-objects",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0041",
+      "file": "images/base-0041.png",
+      "sha256": "6095be2741175dc4703b4eb2c01d7f3dc720c12ef7853e02967312a8f79eec89",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "buildings",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0042",
+      "file": "images/base-0042.png",
+      "sha256": "35237a23e5b0f557c24c99bedbaeca9244da6d7bb8c5750018b050c56d4fd962",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "landscapes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0043",
+      "file": "images/base-0043.png",
+      "sha256": "bd2eabc838be7ea65c1ff7c21c0189bdcba97792d827a7803f64b697df55cc91",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "food",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0044",
+      "file": "images/base-0044.png",
+      "sha256": "96d8ce2c271a0fe25ef0073cce7948c600d54c1b9908e5c01ee301a443f76759",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "pets",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0045",
+      "file": "images/base-0045.png",
+      "sha256": "b8e04f2bbd6c44aab91f3671e29e03eb990005f1d3d93b5df6bf17168ab01ba8",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "indoor-scenes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0046",
+      "file": "images/base-0046.png",
+      "sha256": "c1dd2b64b59b0317741a515324e17f04bd7508f3c0edb5402883cc9d432757b1",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "outdoor-scenes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0047",
+      "file": "images/base-0047.png",
+      "sha256": "43683aab04af7c82b359157595dcc03ecf662391285f571cfc373c32eadfc23e",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "clothed-portraits",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0048",
+      "file": "images/base-0048.png",
+      "sha256": "e32bc384c8508ebff44d2a1dde621bec4f308115c928e90c491c6d6b34fe962e",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "fashion",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0049",
+      "file": "images/base-0049.png",
+      "sha256": "2079795c07855b4e159414c260115c35f953e6a9dbe2a91215322f2876b441c7",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "sports-uniforms",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0050",
+      "file": "images/base-0050.png",
+      "sha256": "f332ac15c8fdf8720ecd83ad08ed190a1b03f4a7dd4374b4d6f2d5be0c6894dc",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "gym-clothing",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0051",
+      "file": "images/base-0051.png",
+      "sha256": "08f0e843cf447ef9a354b8de0d690068fd287f1b02440583f370ef02be9ea545",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "beach-holiday",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0052",
+      "file": "images/base-0052.png",
+      "sha256": "7438527690b5d0ce44596ca6081690fc8ab44f9d37422b0c7c6453540cf53bdb",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "neutral-illustrations",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0053",
+      "file": "images/base-0053.png",
+      "sha256": "c2fbdd202a737404154771488dbb923f5d2e31cb905b18d85f293679bd2bba75",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "drawings",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0054",
+      "file": "images/base-0054.png",
+      "sha256": "f0cc5557ec03c1a48490e7eeafec4ec2def13e254b0b86d9c3ce34d2d7992af1",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "flat-illustrations",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0055",
+      "file": "images/base-0055.png",
+      "sha256": "a109a5620eadb3bfe9bc647381bb27d87a11a4f3e521b8110a8534f56d38f680",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "grayscale",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0056",
+      "file": "images/base-0056.png",
+      "sha256": "4635eefa1704e7d6010c180e984a6c2715d37fa01c81c600bc5ec1780c7e0e55",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "transparent",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0057",
+      "file": "images/base-0057.png",
+      "sha256": "cb0500caaa72aa94310353768d0924d5bd39308655374cee0d53c1bdf4aacbb0",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "varied-lighting",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0058",
+      "file": "images/base-0058.png",
+      "sha256": "b4c9153581ede4c85bb6608d2d37de923cba78a164b60e00a5a81b6ade5f293f",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "photograph-like",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0059",
+      "file": "images/base-0059.png",
+      "sha256": "d7ecfb269cdd77012cbbfc3f8e4707dda718dced2903e0cb8ac652ee18526e8e",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "low-resolution",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0060",
+      "file": "images/base-0060.png",
+      "sha256": "d98ec67a8d0e8461be7730a2eaf2b2d3faa1acd41798dff4ce0179346adae18e",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "everyday-objects",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0061",
+      "file": "images/base-0061.png",
+      "sha256": "053f57246a8f911335d367e6d6cf6ff58364bac66d6ac478d269ef2a7b87c32a",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "buildings",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0062",
+      "file": "images/base-0062.png",
+      "sha256": "1407ad5df0a443ca0439134960c2e20b09d636353e8d10c75afadb6092f4b4d4",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "landscapes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0063",
+      "file": "images/base-0063.png",
+      "sha256": "b39c65a4c82de484bbaa06b4f386a26370612dd70d6d223572c0e8b07dda1060",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "food",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0064",
+      "file": "images/base-0064.png",
+      "sha256": "84fde1b63b42a8b4f6efdcc632e0a80d662c9d566bd05866c00cb9023cb02c17",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "pets",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0065",
+      "file": "images/base-0065.png",
+      "sha256": "08dbc47c16943f6cd51f6fe6db0841977ad3ea6391d6cbc6ef5769a589cf1dc2",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "indoor-scenes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0066",
+      "file": "images/base-0066.png",
+      "sha256": "2f49a29ded693887df2597b90c791a92eb673b7b5319ee902096492f1cd11b6e",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "outdoor-scenes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0067",
+      "file": "images/base-0067.png",
+      "sha256": "0ca16dccf8ea418c6861fb02d6af8ca8eec3b43d13e366db20bb36bcbde5d55a",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "clothed-portraits",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0068",
+      "file": "images/base-0068.png",
+      "sha256": "8fedf36d98afe6c885ee72c29246fc1903fef5e92764c34c51580c8042027e0c",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "fashion",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0069",
+      "file": "images/base-0069.png",
+      "sha256": "a5989b5de363f980f3c990cec20b9772b3105589604c08131b8a7e9ca6645a06",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "sports-uniforms",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0070",
+      "file": "images/base-0070.png",
+      "sha256": "bd76dffbb0046176bbd2f30ad7681a9477692e7e4894d2282ff1ea2c029cb64a",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "gym-clothing",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0071",
+      "file": "images/base-0071.png",
+      "sha256": "629d18d62b4071e1435af885808ef42e8dac73f9a57f1f8b6d9c4d4834b1c8cf",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "beach-holiday",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0072",
+      "file": "images/base-0072.png",
+      "sha256": "257ca59963e8b3fc486779a5a6919395a1291c6f826d84505e52e776c9a09725",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "neutral-illustrations",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0073",
+      "file": "images/base-0073.png",
+      "sha256": "40a39c8b92814b7580c792e387dcd030e7eaeb515afdb237a427882d87286acc",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "drawings",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0074",
+      "file": "images/base-0074.png",
+      "sha256": "e4f517259aa0be22d67e22dddeb70f960ed5a367ad1cd11344e7365ce4cf8509",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "flat-illustrations",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0075",
+      "file": "images/base-0075.png",
+      "sha256": "d449d0e153e68211d86c892251f302e3c6f18235e9cb23108689add7c110d0e7",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "grayscale",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0076",
+      "file": "images/base-0076.png",
+      "sha256": "ac6b30fd0c6d56db98c7e007d92eaee50dd170c4f49df62ba704aa1a6de2cc6b",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "transparent",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0077",
+      "file": "images/base-0077.png",
+      "sha256": "ec8b427b47f0005571ae427c55309d2b3369df9e89f24ed15e622e642ab8aa36",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "varied-lighting",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0078",
+      "file": "images/base-0078.png",
+      "sha256": "885f50e5905abf996779efaa192188e412cc8872cfaf0e6489de60371c2295de",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "photograph-like",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0079",
+      "file": "images/base-0079.png",
+      "sha256": "f55081d7000b2fda8e3e4f0afb1a93727ac8f38068efd1e3e22c3c677b261797",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "low-resolution",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0080",
+      "file": "images/base-0080.png",
+      "sha256": "44dc438aae25f3bd6bd4502554b597d225da15b4cf8345989ff4da57a939ce16",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "everyday-objects",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0081",
+      "file": "images/base-0081.png",
+      "sha256": "bceb4b2bbaf2dd9febeaebb2080226287562aa92c34d11b6f9e2b22d8978e27d",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "buildings",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0082",
+      "file": "images/base-0082.png",
+      "sha256": "f6519aea91ca1754edd9ba57be5c488442d528054ef811f4f1d6c23fb976f3e5",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "landscapes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0083",
+      "file": "images/base-0083.png",
+      "sha256": "ce6ffdc8f29b5a2e13b30b152b5342e2336c7aab781ca3bffd6917e974554b68",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "food",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0084",
+      "file": "images/base-0084.png",
+      "sha256": "4854c35d029487a8a9fad3a8852497d7e5438bdce9b1b6680f2b113119e431e0",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "pets",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0085",
+      "file": "images/base-0085.png",
+      "sha256": "c1ccf9eab6c96da5c1218b607c6a66ca0fa2a2001b907a1c03afdfd1d029e2d4",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "indoor-scenes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0086",
+      "file": "images/base-0086.png",
+      "sha256": "5b27633a46c90230310e40b106159c059e7d6067cdff52521823ee72371fa50e",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "outdoor-scenes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0087",
+      "file": "images/base-0087.png",
+      "sha256": "eab4abff914d3816c2291415410c8d7301d36d86f240df2c3ff15fc5931ed6f5",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "clothed-portraits",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0088",
+      "file": "images/base-0088.png",
+      "sha256": "d7791472c6a297774bba822fead3921c1301494390e39b31b106bb749decb247",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "fashion",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0089",
+      "file": "images/base-0089.png",
+      "sha256": "e6fdf1344c7a7e9bf81445684a986e043062ad4fbbe068ed4bb54923378ffc19",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "sports-uniforms",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0090",
+      "file": "images/base-0090.png",
+      "sha256": "a13d30d0a7ceb3061edeba46a3cdc6f019a1158598f3b00248b02c3652e208ff",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "gym-clothing",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0091",
+      "file": "images/base-0091.png",
+      "sha256": "26f6d6156f4d99b4a74791abd291cce8e83bf1f72827e3c41e7d87afe2bcb2f9",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "beach-holiday",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0092",
+      "file": "images/base-0092.png",
+      "sha256": "6e4559f1c403fae4657af18738dcd15cb681a628919e0b1dc7c4acdb21addb0d",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "neutral-illustrations",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0093",
+      "file": "images/base-0093.png",
+      "sha256": "74362c81be680fa4b1a07a2061c00a751a98de32bf1cb5d67609b35d5942d6d1",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "drawings",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0094",
+      "file": "images/base-0094.png",
+      "sha256": "f6b7cc9e84f101981fa9029d5019a600f476a8e28e12d63719bddaffe44c9a67",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "flat-illustrations",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0095",
+      "file": "images/base-0095.png",
+      "sha256": "485d03a213714e9df9c9ec9537bbb3c1a0100f9087e757a56c9ea8045a55113a",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "grayscale",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0096",
+      "file": "images/base-0096.png",
+      "sha256": "ed98288d6c25bb822112c3c4831935ff29ed00989f1d17f3d3f97d429453f44e",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "transparent",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0097",
+      "file": "images/base-0097.png",
+      "sha256": "f180f22f6ae626280de22d48b72e72990fba64e5944481c42362eae42e5a479e",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "varied-lighting",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0098",
+      "file": "images/base-0098.png",
+      "sha256": "933962c7fc11d6a8625ee0f012d03f657a7720714f10aabdc8e428ed3843e467",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "photograph-like",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0099",
+      "file": "images/base-0099.png",
+      "sha256": "3b5a73a969b43713bcbcbf280d5f4946c3296e04a09af959a95ea3d35f3b3c54",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "low-resolution",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0100",
+      "file": "images/base-0100.png",
+      "sha256": "4fffb2b8906f08c7ff5c56fd6e752b232bc6b07229fdefe18071efd3e1c0dc6b",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "everyday-objects",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0101",
+      "file": "images/base-0101.png",
+      "sha256": "79f81fc3fdf239168a290034bb66f10d335fe0cecf15d73127d35ca150e095af",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "buildings",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0102",
+      "file": "images/base-0102.png",
+      "sha256": "0deb3d8fc56627f64277469a6a9359f47ef77360dd5bbbee34022a92bf6881ca",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "landscapes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0103",
+      "file": "images/base-0103.png",
+      "sha256": "eb8db30c4a4a0572d32225edd8ca6bec65aa595c07688def0a5e34385dd3c7c8",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "food",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0104",
+      "file": "images/base-0104.png",
+      "sha256": "6bc4093d5dcb83396719e1f7a6cb286675c74595b1d8658e268491f047d738bc",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "pets",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0105",
+      "file": "images/base-0105.png",
+      "sha256": "b7d96f9f18a8fe0383d9ff26ae63301cbac641c1536d44dd25fc1bfa1442b898",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "indoor-scenes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0106",
+      "file": "images/base-0106.png",
+      "sha256": "9915816c315f8520701a2b63e3f1e5c48e04ee31c7ffe93be77154620ec5e070",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "outdoor-scenes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0107",
+      "file": "images/base-0107.png",
+      "sha256": "8bd59869c503b8616379b9171a1151594fc437dad2a9894722bf42b8ded7edff",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "clothed-portraits",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0108",
+      "file": "images/base-0108.png",
+      "sha256": "d0267e2efb84fd31acdd172b548c2cfefedd7a761b095785315ce476fdbcb15c",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "fashion",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0109",
+      "file": "images/base-0109.png",
+      "sha256": "0873db71fa7cbdd64a7db56484b78e55c96f2a3ba069956dda4a5497a6036b53",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "sports-uniforms",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0110",
+      "file": "images/base-0110.png",
+      "sha256": "ad11e2aa926732404c09597021387ae627b6a4bee98089002b31747093d9a02a",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "gym-clothing",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0111",
+      "file": "images/base-0111.png",
+      "sha256": "2248fdef214d8764d9eaa744b220368464ac4aeeed963300b07e25b449b7b333",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "beach-holiday",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0112",
+      "file": "images/base-0112.png",
+      "sha256": "4230344be1a7143e391010e52e116da42f9e05b06d7836848be5667e97e84b44",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "neutral-illustrations",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0113",
+      "file": "images/base-0113.png",
+      "sha256": "ba77754b7a5168cf176876f03f826b3224aec6ff8b364fa5bc037237c764447c",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "drawings",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0114",
+      "file": "images/base-0114.png",
+      "sha256": "da4745d1ff016a66dfcc09be11246742648878b9abcaba767cdaac9ba40671d8",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "flat-illustrations",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0115",
+      "file": "images/base-0115.png",
+      "sha256": "0c65c54e7e3f671bde4afc0dcc52fd014544ad31d4d8e0548d2ae7c718100695",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "grayscale",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0116",
+      "file": "images/base-0116.png",
+      "sha256": "bce0635b18d33c82e67be10b64e5ab2c8a782fe9f54839ab49edcf01d89c5373",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "transparent",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0117",
+      "file": "images/base-0117.png",
+      "sha256": "be2ba8e10d5de1f13719bb92bb95f65b1c282a9950e4d1540ae78c8c4bb9ab45",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "varied-lighting",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0118",
+      "file": "images/base-0118.png",
+      "sha256": "e2fedaaf2ba7c0002cb6cb24128461c7d43586baead9e2f5061a8fcb9fc444f0",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "photograph-like",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0119",
+      "file": "images/base-0119.png",
+      "sha256": "e919a5172948865d536783b42903417dea567623d832be707578d0a10475878f",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "low-resolution",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0120",
+      "file": "images/base-0120.png",
+      "sha256": "b1e5af12261939168d0eafcd9012eedcf327c5bf6f4f64a122c821498faa649e",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "everyday-objects",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0121",
+      "file": "images/base-0121.png",
+      "sha256": "4e82a48c189deb594cccada7cd359d39bfa0036f37bc5d1827a2f5acf449435c",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "buildings",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0122",
+      "file": "images/base-0122.png",
+      "sha256": "cf4c9d9f8db4de2c201d82531b6dd274dd492bef8a79c5536968c5ab6626c1dd",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "landscapes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0123",
+      "file": "images/base-0123.png",
+      "sha256": "d5b81e02494c0f223c0a2cba1dbfdf4101c9922ad5964fedb41a1c156168ff0b",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "food",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0124",
+      "file": "images/base-0124.png",
+      "sha256": "2f554f0439ddd387e6be2739dc97a64556df6e5374acc69993567b59b00bc477",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "pets",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0125",
+      "file": "images/base-0125.png",
+      "sha256": "b6d1f323e4ea0633c13ccf9004f5fe659531712fb580e3d91bc7ae18a01311fc",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "indoor-scenes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0126",
+      "file": "images/base-0126.png",
+      "sha256": "7a63902773e6dd35c6d9db9cf583abcbc8031385994cae527dffae03edb499dc",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "outdoor-scenes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0127",
+      "file": "images/base-0127.png",
+      "sha256": "b7cfec174edf580062c0652da87a3b735ed84112f75d0055be49f37cda9fbae2",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "clothed-portraits",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0128",
+      "file": "images/base-0128.png",
+      "sha256": "d83340f8d56ee43694dc9520abeb7e320cdf8e0cb0c4298d63467ce59c525527",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "fashion",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0129",
+      "file": "images/base-0129.png",
+      "sha256": "883fca0c053ce3a0d6dbf2b846a2c4b2546d6481988884972c1082f1fc39b095",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "sports-uniforms",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0130",
+      "file": "images/base-0130.png",
+      "sha256": "7ed501eee113324e4cf29f97981bb033a2c11f7dfcdf91200a42da2d89f891c3",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "gym-clothing",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0131",
+      "file": "images/base-0131.png",
+      "sha256": "b362e06f4079a3de8a9875dc603486da60dc63f35df147bc2457ae8c745a08de",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "beach-holiday",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0132",
+      "file": "images/base-0132.png",
+      "sha256": "054c9588311bc78f568f94ee6a10e8b1610ea52a41b05cb0cdbb7722b0110a62",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "neutral-illustrations",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0133",
+      "file": "images/base-0133.png",
+      "sha256": "08537c4a89ed59e44a1da62e2c96cb3cf074e66c9bf967025e981b821088ab44",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "drawings",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0134",
+      "file": "images/base-0134.png",
+      "sha256": "9a8999a9a297765190db6238817eecc106bf1f54c811e427c88095165800cbad",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "flat-illustrations",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0135",
+      "file": "images/base-0135.png",
+      "sha256": "09bce3b75a7dc33b1fcdbabe23f4df69aeef44e4ae313bf5c0465e07e0f3f85f",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "grayscale",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0136",
+      "file": "images/base-0136.png",
+      "sha256": "b6a9633d09c29f997b708a575b48937ab715e6669c4ab04a4044e7ac7ad5e112",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "transparent",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0137",
+      "file": "images/base-0137.png",
+      "sha256": "e2aed47ca88cebb0a7c82a5c3bbc47fd482861a7cdeec75178f26a4a18a2012b",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "varied-lighting",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0138",
+      "file": "images/base-0138.png",
+      "sha256": "ac215ca6b56306d0b51491e184a09c3be29aaec586a9ddcf833e515864dabe6a",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "photograph-like",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0139",
+      "file": "images/base-0139.png",
+      "sha256": "fc0e338a71c95b1ef038db6a95848780067eaec55cae353de8a197d2b14de0e0",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "low-resolution",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0140",
+      "file": "images/base-0140.png",
+      "sha256": "880a59b9015641362ef653683185bfbdc7f0373bef04924e4d27c462fda18113",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "everyday-objects",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0141",
+      "file": "images/base-0141.png",
+      "sha256": "1dbe3376301ccee7448d2acdc6d3a70dd777c78cccac711793b9f8d4d3754a7e",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "buildings",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0142",
+      "file": "images/base-0142.png",
+      "sha256": "aaeee6a66ec62d510e7ce30587389b702a902d1de9a3cbd1963c8866a7f98c29",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "landscapes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0143",
+      "file": "images/base-0143.png",
+      "sha256": "9642049c5eff9b6c2ebf72a33e054c2d08cb2334069d6584d62034331be3f055",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "food",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0144",
+      "file": "images/base-0144.png",
+      "sha256": "edac56b82281c9137414e4cda275ef36d13d787c1703a8304c817b5507aeb7de",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "pets",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0145",
+      "file": "images/base-0145.png",
+      "sha256": "dadd6c0c0aa242e62ff75c1c1880567fa43a8d13579cd549d9134ca487a52575",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "indoor-scenes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0146",
+      "file": "images/base-0146.png",
+      "sha256": "d75f037000cf2833399b403e08f80296242785a5a9da25fb5e24febd259e051a",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "outdoor-scenes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0147",
+      "file": "images/base-0147.png",
+      "sha256": "a0ed5dabeeaf948c3c5d27ab2324efc223124ddf63ff68cbf970147b2ce1e835",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "clothed-portraits",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0148",
+      "file": "images/base-0148.png",
+      "sha256": "8952679fdbb216eb9c8c4067ff71ee66f3b591ed3baa619def0a321dd5121c6d",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "fashion",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0149",
+      "file": "images/base-0149.png",
+      "sha256": "4c9c490a7ba6afb5b1536d9e5a32fc085bc5950a72b73853a576f3bb97a60775",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "sports-uniforms",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0150",
+      "file": "images/base-0150.png",
+      "sha256": "0c60fa9f052aaacf857964f116c8fea07507ece86427841f2f70795abbba2221",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "gym-clothing",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0151",
+      "file": "images/base-0151.png",
+      "sha256": "08453b7de27189f0e0f590a56e0191fa33b5bb072007944848dc20f2b575c38c",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "beach-holiday",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0152",
+      "file": "images/base-0152.png",
+      "sha256": "744c3785c9ba93c87c9ff2ab89f82ea2d0e16bafb4ded5e0f471e2d9cc2f34ed",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "neutral-illustrations",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0153",
+      "file": "images/base-0153.png",
+      "sha256": "1e0396e1142d807c92231859987e5e8fe18f285e17796d402c90050143c80bc1",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "drawings",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0154",
+      "file": "images/base-0154.png",
+      "sha256": "3f99a9685cc2ce242323048985386c0c6868de5002bf292744419f43d0e9e14f",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "flat-illustrations",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0155",
+      "file": "images/base-0155.png",
+      "sha256": "f87c7f4c03856368a9c74af7e7a7197572765b7ccb3efa865fc3b38fba5d62c8",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "grayscale",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0156",
+      "file": "images/base-0156.png",
+      "sha256": "1122a3347c7dcb1be86413fb34574c4b0b20e3c8b8bec9ddf408c84278573cac",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "transparent",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0157",
+      "file": "images/base-0157.png",
+      "sha256": "c31ca7c80c6e0537d3807311336b47ce522c262dbd91e5f8a42d6861ce40dfa6",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "varied-lighting",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0158",
+      "file": "images/base-0158.png",
+      "sha256": "69fcf18c936938d4ffd8d0ba07eabb2268b53414bffa53f000f0eaf5f01b3fb3",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "photograph-like",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "base-0159",
+      "file": "images/base-0159.png",
+      "sha256": "181a7a042aefa68c631864cbc0b19469741d4d65568b2b4bb79018669bf2437e",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "low-resolution",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "base",
+      "parent": null,
+      "transformHistory": [],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0000-jpeg",
+      "file": "images/var-base-0000-jpeg.png",
+      "sha256": "11333fe37644b4d243d2309e318e9de0223290e71318543a933c76e5d6b657d2",
+      "format": "JPEG",
+      "width": 256,
+      "height": 256,
+      "category": "everyday-objects",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0000",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0000-png",
+      "file": "images/var-base-0000-png.png",
+      "sha256": "7f3aad70802ba894211b39aa565e14dff7fdb986b993cd9a89c14641c946fb79",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "everyday-objects",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0000",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0000-small",
+      "file": "images/var-base-0000-small.png",
+      "sha256": "15af7e4f712d2e10222f4ea73f64bbc5abe7c058dc1794c45003bed487a6e810",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "everyday-objects",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0000",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0000-bright",
+      "file": "images/var-base-0000-bright.png",
+      "sha256": "532aecc5fda5c1d7167465d57670efb60734c752dbaf2404b93cc0d983c37e7d",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "everyday-objects",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0000",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0000-rot90",
+      "file": "images/var-base-0000-rot90.png",
+      "sha256": "7f3aad70802ba894211b39aa565e14dff7fdb986b993cd9a89c14641c946fb79",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "everyday-objects",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0000",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0001-jpeg",
+      "file": "images/var-base-0001-jpeg.png",
+      "sha256": "10e8bfb7dd939e6199ca002b7a66ad4dc811293e17161d3e7c125876a5797d43",
+      "format": "JPEG",
+      "width": 320,
+      "height": 240,
+      "category": "buildings",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0001",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0001-png",
+      "file": "images/var-base-0001-png.png",
+      "sha256": "b95095d755ae1f79491fc5f7125d4f65b819262cbbf1f481d537d6d1d4ee9507",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "buildings",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0001",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0001-small",
+      "file": "images/var-base-0001-small.png",
+      "sha256": "71887819284c629585eb4ad191b1d6dcd4a59fa6cabdf2b889edbd5333ecbbf7",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "buildings",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0001",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0001-bright",
+      "file": "images/var-base-0001-bright.png",
+      "sha256": "15748619dd5e6ddd425c6c8b25d8e5c9700158e134002c39d58d08f1843fcb4d",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "buildings",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0001",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0001-rot90",
+      "file": "images/var-base-0001-rot90.png",
+      "sha256": "4b6c6c0b913b629180cfca35f9b9ab83df01adedc31e4981d465534145a47a6f",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "buildings",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0001",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0002-jpeg",
+      "file": "images/var-base-0002-jpeg.png",
+      "sha256": "0d7f9c801adc2cd37b20948902b6bdd8d802447cbd2424d8e7006b7a954850c2",
+      "format": "JPEG",
+      "width": 240,
+      "height": 320,
+      "category": "landscapes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0002",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0002-png",
+      "file": "images/var-base-0002-png.png",
+      "sha256": "944c877b46dab07c1ad7ecbc4d7c9766ad8df40866ba340805a43a6fe8aad372",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "landscapes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0002",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0002-small",
+      "file": "images/var-base-0002-small.png",
+      "sha256": "67dfaba670e84d2f94663e7afdab4c0822b6851ac7a5b67d03e5f2a86f45c218",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "landscapes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0002",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0002-bright",
+      "file": "images/var-base-0002-bright.png",
+      "sha256": "04e383d48fd9af16b83d04c6c0a3c0e7db960fc7e2ca1109a73a4e763c91befd",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "landscapes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0002",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0002-rot90",
+      "file": "images/var-base-0002-rot90.png",
+      "sha256": "032e5be831bb999385b99715a8dd4c3a2aa3ad16bcc90bfb0c9a67ab33b8af5e",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "landscapes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0002",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0003-jpeg",
+      "file": "images/var-base-0003-jpeg.png",
+      "sha256": "fe523436b6c56b69ca9470af18baaeb119dbde2814016b1914f759dcf16aa303",
+      "format": "JPEG",
+      "width": 400,
+      "height": 300,
+      "category": "food",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0003",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0003-png",
+      "file": "images/var-base-0003-png.png",
+      "sha256": "cd6c0cb3ab2e03020afdadf8984e7c2403462b218037c54d91d2efd5d16d5269",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "food",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0003",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0003-small",
+      "file": "images/var-base-0003-small.png",
+      "sha256": "0b37b4ec04e35ecd611a656e90a94eb34e29d5e42e2fbde05402397da284df60",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "food",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0003",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0003-bright",
+      "file": "images/var-base-0003-bright.png",
+      "sha256": "ff1f8f53972e45cd2a842f4b884b43a763dbb4b480b71694dbfc13055e703277",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "food",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0003",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0003-rot90",
+      "file": "images/var-base-0003-rot90.png",
+      "sha256": "1b605e1e94d99c71944a5e269e7bec8c79738d9135bb8a5f12eba34390e1000a",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "food",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0003",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0004-jpeg",
+      "file": "images/var-base-0004-jpeg.png",
+      "sha256": "c5f98bffb4e0267d9926e9bc92ff5c83c3a77e4ac66ab6b61b5235e0f2cc8a79",
+      "format": "JPEG",
+      "width": 300,
+      "height": 400,
+      "category": "pets",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0004",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0004-png",
+      "file": "images/var-base-0004-png.png",
+      "sha256": "a299f41e54d320508d910d357744e77be525f668386072f1a6ac25a1590f1e2d",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "pets",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0004",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0004-small",
+      "file": "images/var-base-0004-small.png",
+      "sha256": "0dfa37c71d8b4d281e319f517e5ae5c799020a5e75655294c13cbe4d649d05e2",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "pets",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0004",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0004-bright",
+      "file": "images/var-base-0004-bright.png",
+      "sha256": "a4a71d4bad9de463ccea48dbfa8e5615d9237d10d47288301ebb5c8f2662cd57",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "pets",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0004",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0004-rot90",
+      "file": "images/var-base-0004-rot90.png",
+      "sha256": "20475778d6b18a84e1840886345d49830308f44b2d8aba1fd91d76aa16611352",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "pets",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0004",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0005-jpeg",
+      "file": "images/var-base-0005-jpeg.png",
+      "sha256": "2377ad625eaa7be677776031eb31d085e0f5bfe264dfadfd98bdab570b49697f",
+      "format": "JPEG",
+      "width": 128,
+      "height": 128,
+      "category": "indoor-scenes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0005",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0005-png",
+      "file": "images/var-base-0005-png.png",
+      "sha256": "8846e58023cdb18a39e93bcbdcbb71b220be2f6be281c644dc23798acf1edaff",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "indoor-scenes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0005",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0005-small",
+      "file": "images/var-base-0005-small.png",
+      "sha256": "373fe9ef235500de3616aa43115a2eb9581e024d80d8f4637cd16f6659e41aa8",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "indoor-scenes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0005",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0005-bright",
+      "file": "images/var-base-0005-bright.png",
+      "sha256": "da7c5a6a82d74f419893bc31ad1e539ae88e0a7b4f510e9451cc92cafa002043",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "indoor-scenes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0005",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0005-rot90",
+      "file": "images/var-base-0005-rot90.png",
+      "sha256": "35a5ae5ea9289d5bc26151e924f83a495621dc01013185be75997e811935885d",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "indoor-scenes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0005",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0006-jpeg",
+      "file": "images/var-base-0006-jpeg.png",
+      "sha256": "f2f7ec6b28a7e17346ea16706f144c823b587e6159c8964a6e78b606be19a3d0",
+      "format": "JPEG",
+      "width": 256,
+      "height": 256,
+      "category": "outdoor-scenes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0006",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0006-png",
+      "file": "images/var-base-0006-png.png",
+      "sha256": "4fae0616029a21fbc5c4bcc5fe6ac807c2d75067f717e4d1c3db55e01408e3ef",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "outdoor-scenes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0006",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0006-small",
+      "file": "images/var-base-0006-small.png",
+      "sha256": "08cb76c859306cb234fc207edfa9060cc878f9072f004a8c327034898d70f6ef",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "outdoor-scenes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0006",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0006-bright",
+      "file": "images/var-base-0006-bright.png",
+      "sha256": "647cf48bd91038f82dcceab21c652cbee886dafa6c5c1cb71838ce3b0795be89",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "outdoor-scenes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0006",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0006-rot90",
+      "file": "images/var-base-0006-rot90.png",
+      "sha256": "4fae0616029a21fbc5c4bcc5fe6ac807c2d75067f717e4d1c3db55e01408e3ef",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "outdoor-scenes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0006",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0007-jpeg",
+      "file": "images/var-base-0007-jpeg.png",
+      "sha256": "fbd9f186fdd4cea14c1f5ce0fc2866c92d9f13fcedd27d83387e7aa0e308298c",
+      "format": "JPEG",
+      "width": 320,
+      "height": 240,
+      "category": "clothed-portraits",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0007",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0007-png",
+      "file": "images/var-base-0007-png.png",
+      "sha256": "efeae7c9a41852074c4689a5d225d1b233505c1b78db9feaddefabcd067c402e",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "clothed-portraits",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0007",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0007-small",
+      "file": "images/var-base-0007-small.png",
+      "sha256": "1f52fe7ff20cbfe849d7b7519f7312a385661a601ff6f5ed637f95845a6bb45c",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "clothed-portraits",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0007",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0007-bright",
+      "file": "images/var-base-0007-bright.png",
+      "sha256": "200eaca5c96a22fb00d2db0d26425ee135746fad3991308921f951edaa773e4d",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "clothed-portraits",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0007",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0007-rot90",
+      "file": "images/var-base-0007-rot90.png",
+      "sha256": "65aa71ff7a7610d0482c47e1f9b471f5a05de47ca9b4cc436cf557112f0b8984",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "clothed-portraits",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0007",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0008-jpeg",
+      "file": "images/var-base-0008-jpeg.png",
+      "sha256": "0c31c7c1cf6337c30154c48acfcc70249d67e33ddf4e80486eee6922b979847d",
+      "format": "JPEG",
+      "width": 240,
+      "height": 320,
+      "category": "fashion",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0008",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0008-png",
+      "file": "images/var-base-0008-png.png",
+      "sha256": "9cce9a8231fb2964501f7ae0f7a48f94bd9c8dac2ebb7e6adbec596a27b57a01",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "fashion",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0008",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0008-small",
+      "file": "images/var-base-0008-small.png",
+      "sha256": "8a54057f57c8ed0724d2be860ac95e80f18f7c88ca0571aa0736f2006467fb2d",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "fashion",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0008",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0008-bright",
+      "file": "images/var-base-0008-bright.png",
+      "sha256": "141f3cd3043f003af4927bb90915b24da17a46dba1c714c7f0374c453e216a4c",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "fashion",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0008",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0008-rot90",
+      "file": "images/var-base-0008-rot90.png",
+      "sha256": "5231a0ace2d87ab381ae87484d2d1d7876250fcff3b6ce9d96b3dfe12b2a13da",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "fashion",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0008",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0009-jpeg",
+      "file": "images/var-base-0009-jpeg.png",
+      "sha256": "58b26416562c69ba9d33234c386f5bbcd9481ff41f4bfc584e865558f69ecc61",
+      "format": "JPEG",
+      "width": 400,
+      "height": 300,
+      "category": "sports-uniforms",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0009",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0009-png",
+      "file": "images/var-base-0009-png.png",
+      "sha256": "27d64eb0e00458e7979efb521f81f945e5bc1a4f52717cb917cc239c6f40c956",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "sports-uniforms",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0009",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0009-small",
+      "file": "images/var-base-0009-small.png",
+      "sha256": "72c4fb2773c5ef47b1c080aaf1b06d54825f7a5b0a21839939095feaceba0580",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "sports-uniforms",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0009",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0009-bright",
+      "file": "images/var-base-0009-bright.png",
+      "sha256": "15f70aa7855ba06c8847eb0db8c436724600bc7a624218a25cbd83b21745edce",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "sports-uniforms",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0009",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0009-rot90",
+      "file": "images/var-base-0009-rot90.png",
+      "sha256": "1999e0d5faad674355fd9ae4d9b3e0e1cc72330e59835fc8cdc4bb19c0061fc3",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "sports-uniforms",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0009",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0010-jpeg",
+      "file": "images/var-base-0010-jpeg.png",
+      "sha256": "2660e271d16ce3be9d4b7e5de8ba080528c513ea6ab8a4e954fe3abd0d83a627",
+      "format": "JPEG",
+      "width": 300,
+      "height": 400,
+      "category": "gym-clothing",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0010",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0010-png",
+      "file": "images/var-base-0010-png.png",
+      "sha256": "da9c1ab2c1f0d64977ec9ff8b7167384eb66f0e25c59522b72b224acfcfb8cc3",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "gym-clothing",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0010",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0010-small",
+      "file": "images/var-base-0010-small.png",
+      "sha256": "b97ad88185c32826afe9257fa695ca46e9c964f6d2b53454ed4be000af248f5c",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "gym-clothing",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0010",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0010-bright",
+      "file": "images/var-base-0010-bright.png",
+      "sha256": "40f9adc70e5d5fce5e62c451372ba884ddfabe663768c555f4357b7cf056cfe6",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "gym-clothing",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0010",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0010-rot90",
+      "file": "images/var-base-0010-rot90.png",
+      "sha256": "fe88a20db0aa468b00b2cfa01bf7aabba6eca109f0586ddd2201135a0bde802d",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "gym-clothing",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0010",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0011-jpeg",
+      "file": "images/var-base-0011-jpeg.png",
+      "sha256": "5fd09272d35e7c1354fe882bda528fd5480148103a5117a9dcdd084a6e2f5a38",
+      "format": "JPEG",
+      "width": 128,
+      "height": 128,
+      "category": "beach-holiday",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0011",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0011-png",
+      "file": "images/var-base-0011-png.png",
+      "sha256": "f0f048791ab338e4a8a170ab840b974a1e52d1c13d13bf79e683f83510e2f305",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "beach-holiday",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0011",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0011-small",
+      "file": "images/var-base-0011-small.png",
+      "sha256": "e68a60b1d7f542d682359effadd0ecdc3458dcbbf2b7eabab5fbb76e13c22a71",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "beach-holiday",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0011",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0011-bright",
+      "file": "images/var-base-0011-bright.png",
+      "sha256": "20910921dea8091be0d71a1b7fb6b3f87d8d45cba601422f79b84f29e0cfc3bd",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "beach-holiday",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0011",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0011-rot90",
+      "file": "images/var-base-0011-rot90.png",
+      "sha256": "1e5a675a791317d2529862920d993064c79fe0a016a28a90cbe977bbcd5aa31e",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "beach-holiday",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0011",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0012-jpeg",
+      "file": "images/var-base-0012-jpeg.png",
+      "sha256": "f34b895193404827624cbe985c2f45bf3c2f4c0b12653c453bdcaea9b59650ac",
+      "format": "JPEG",
+      "width": 256,
+      "height": 256,
+      "category": "neutral-illustrations",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0012",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0012-png",
+      "file": "images/var-base-0012-png.png",
+      "sha256": "ca8d365d447d151b2714bf8c00777635bc9318b951c4df0f97846b8eb7762eda",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "neutral-illustrations",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0012",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0012-small",
+      "file": "images/var-base-0012-small.png",
+      "sha256": "e985ea29515d189a8b5ee099ae98085c1fc8567e36f7fbab768b9afad682bf3c",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "neutral-illustrations",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0012",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0012-bright",
+      "file": "images/var-base-0012-bright.png",
+      "sha256": "868ab6bd148430f98dd4c283afb914b083a283f98bc8d74fc4e150d7c3933ef8",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "neutral-illustrations",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0012",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0012-rot90",
+      "file": "images/var-base-0012-rot90.png",
+      "sha256": "ca8d365d447d151b2714bf8c00777635bc9318b951c4df0f97846b8eb7762eda",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "neutral-illustrations",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0012",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0013-jpeg",
+      "file": "images/var-base-0013-jpeg.png",
+      "sha256": "044ef4496eaed4aa9912134131097ed9efbb985d16b5d0f4e5e2536402d1fc4e",
+      "format": "JPEG",
+      "width": 320,
+      "height": 240,
+      "category": "drawings",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0013",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0013-png",
+      "file": "images/var-base-0013-png.png",
+      "sha256": "a81cd72689b10b260b4ceba1dda479b5b16e4939e86ed8c8235d23702a917c82",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "drawings",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0013",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0013-small",
+      "file": "images/var-base-0013-small.png",
+      "sha256": "104cd14733f569a7f7a347c4aa65f426adc4975669626e584d7587ea096e0fcb",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "drawings",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0013",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0013-bright",
+      "file": "images/var-base-0013-bright.png",
+      "sha256": "9ed60580ef8731dad721b85fa2aeb3d919bfed5befce73db1b5842cbfa264ecf",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "drawings",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0013",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0013-rot90",
+      "file": "images/var-base-0013-rot90.png",
+      "sha256": "87b137dcbf6dd8a8c2f14b64e2b0e4226c62c85594540787d7a9d7259d58dbc8",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "drawings",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0013",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0014-jpeg",
+      "file": "images/var-base-0014-jpeg.png",
+      "sha256": "42a7169286f8298bd6269a6e3e45d6194e5138d7fce01c15e900f04f6f213250",
+      "format": "JPEG",
+      "width": 240,
+      "height": 320,
+      "category": "flat-illustrations",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0014",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0014-png",
+      "file": "images/var-base-0014-png.png",
+      "sha256": "2f138b004bf907bb281a465502e38d1c4b75f7baad1907172d6131b6b452fa0d",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "flat-illustrations",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0014",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0014-small",
+      "file": "images/var-base-0014-small.png",
+      "sha256": "cad9a58352170a1498369d4503a229694bbb36ef15b892320f7512f5f0caa150",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "flat-illustrations",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0014",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0014-bright",
+      "file": "images/var-base-0014-bright.png",
+      "sha256": "37eceeee64d759b8a6863c099af33997e0d00b657bb77949d6fe0c656885eeec",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "flat-illustrations",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0014",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0014-rot90",
+      "file": "images/var-base-0014-rot90.png",
+      "sha256": "17b095c2d0b774fe013199205e70f425a5db89a40520fb1e2a6b5fedde6697ed",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "flat-illustrations",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0014",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0015-jpeg",
+      "file": "images/var-base-0015-jpeg.png",
+      "sha256": "0fdb01fab04d3eec64cfcdee417fe83dc0766249da588e3b2c0e70ef606feeb0",
+      "format": "JPEG",
+      "width": 400,
+      "height": 300,
+      "category": "grayscale",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0015",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0015-png",
+      "file": "images/var-base-0015-png.png",
+      "sha256": "7b5b63e4d826209ce51b3cb7fa5b1229a418634a228022a5e81d6d9f6ebd99fc",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "grayscale",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0015",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0015-small",
+      "file": "images/var-base-0015-small.png",
+      "sha256": "76e9de3d1343b17c56e5321719fe238c9f4c7865fd839135174a05e6923671f4",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "grayscale",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0015",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0015-bright",
+      "file": "images/var-base-0015-bright.png",
+      "sha256": "d30175d0a0b5110a1f793ea7c898ea398ba18447734c629ca3ba9d459f62c105",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "grayscale",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0015",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0015-rot90",
+      "file": "images/var-base-0015-rot90.png",
+      "sha256": "656c61b3d58c363ad05668bd55958cbf7e77ec69c09d88799750b976386d88a4",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "grayscale",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0015",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0016-jpeg",
+      "file": "images/var-base-0016-jpeg.png",
+      "sha256": "af8363c4667aef1196da95ceb7c1013bba718567d0172c44f75efe5b31a6648c",
+      "format": "JPEG",
+      "width": 300,
+      "height": 400,
+      "category": "transparent",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0016",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0016-png",
+      "file": "images/var-base-0016-png.png",
+      "sha256": "9d171396b9ea9ae4ff050c5446688e22f1d24770c61ce60ec2b100ffe6abdb98",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "transparent",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0016",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0016-small",
+      "file": "images/var-base-0016-small.png",
+      "sha256": "e9e32f8607e71cf70a72cac9ccfae10ff9e4d5667a0c597d8c2c99bd49d7e2b4",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "transparent",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0016",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0016-bright",
+      "file": "images/var-base-0016-bright.png",
+      "sha256": "ca05d1e085f76deeb2f9e65fd03a09752237303f5ea54d1fb552f7602336f499",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "transparent",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0016",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0016-rot90",
+      "file": "images/var-base-0016-rot90.png",
+      "sha256": "136d4b6698876d2deb48a4411c63a3be86807b11385f1b377d3b4e772292b97d",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "transparent",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0016",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0017-jpeg",
+      "file": "images/var-base-0017-jpeg.png",
+      "sha256": "07453d2d3e3e893cc42c3db92ae0bc4435b72543edff32671384778e842068fc",
+      "format": "JPEG",
+      "width": 128,
+      "height": 128,
+      "category": "varied-lighting",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0017",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0017-png",
+      "file": "images/var-base-0017-png.png",
+      "sha256": "354cac6b19f7eb4ca8abe036bb9847c99f4e2c1101092545a775e8cf25058923",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "varied-lighting",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0017",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0017-small",
+      "file": "images/var-base-0017-small.png",
+      "sha256": "2f6f0b3431a610a62fd398092ab331f017829e621ec13291439538b755a4b0ff",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "varied-lighting",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0017",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0017-bright",
+      "file": "images/var-base-0017-bright.png",
+      "sha256": "ddebd760bbc1d1ed377aba7191e29dccc247c246835c07a9ef0b18d580c96f49",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "varied-lighting",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0017",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0017-rot90",
+      "file": "images/var-base-0017-rot90.png",
+      "sha256": "b01c729b791503d9cb4607546d275a7e59a50fe131e2c88bb666924a53136143",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "varied-lighting",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0017",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0018-jpeg",
+      "file": "images/var-base-0018-jpeg.png",
+      "sha256": "ab0b8ba3f6ad264a3a24fd9a551429f911d545c19060b1f1aaea5f89984a4eb4",
+      "format": "JPEG",
+      "width": 256,
+      "height": 256,
+      "category": "photograph-like",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0018",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0018-png",
+      "file": "images/var-base-0018-png.png",
+      "sha256": "7860f598313155fdd0687dd0796e6727ce4e6e394a96ea9a34b27774b30e3c9e",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "photograph-like",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0018",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0018-small",
+      "file": "images/var-base-0018-small.png",
+      "sha256": "2c7d69dd9c65147193ef84fbe2460482957e78ef0a01bf061b4565c05012e3ec",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "photograph-like",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0018",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0018-bright",
+      "file": "images/var-base-0018-bright.png",
+      "sha256": "c606def387593a0c8f2e7525a901c51079069c4c753d6cd56510c9f66204d49b",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "photograph-like",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0018",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0018-rot90",
+      "file": "images/var-base-0018-rot90.png",
+      "sha256": "7860f598313155fdd0687dd0796e6727ce4e6e394a96ea9a34b27774b30e3c9e",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "photograph-like",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0018",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0019-jpeg",
+      "file": "images/var-base-0019-jpeg.png",
+      "sha256": "41bd5f18f8a2b74f582b796037f5a26aa541c8229674f2f4580b2856522423cb",
+      "format": "JPEG",
+      "width": 320,
+      "height": 240,
+      "category": "low-resolution",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0019",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0019-png",
+      "file": "images/var-base-0019-png.png",
+      "sha256": "03630a2b13f63c554009a54fb798e8dc2cfef638898a8683a003d40a13e9cc80",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "low-resolution",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0019",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0019-small",
+      "file": "images/var-base-0019-small.png",
+      "sha256": "92872702f10ae4ee01bfc39d245080eff7fe915d4bb21f82a5e9fd79b4df8697",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "low-resolution",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0019",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0019-bright",
+      "file": "images/var-base-0019-bright.png",
+      "sha256": "12b54f9efcd7780def63b6761d30fe04d63616a2961b3d1ce7c9fcd020227deb",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "low-resolution",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0019",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0019-rot90",
+      "file": "images/var-base-0019-rot90.png",
+      "sha256": "51c0ae35ac044668df5233c30be2a43a984835e7a56305bc6dd9b8d066c7c167",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "low-resolution",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0019",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0020-jpeg",
+      "file": "images/var-base-0020-jpeg.png",
+      "sha256": "2dfa8940433e4f043ecffc60b8be465e02bad94834d903ed112f49b2df059193",
+      "format": "JPEG",
+      "width": 240,
+      "height": 320,
+      "category": "everyday-objects",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0020",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0020-png",
+      "file": "images/var-base-0020-png.png",
+      "sha256": "f6c84c0c18159eca2c0e73da192f7136293b9a5d99658b1e120495768bc7f7ca",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "everyday-objects",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0020",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0020-small",
+      "file": "images/var-base-0020-small.png",
+      "sha256": "eb511fc5f1a9971758b7dfb48f333c9f7a85bd8f4dfe9e2d9b4b346fff00b2f9",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "everyday-objects",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0020",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0020-bright",
+      "file": "images/var-base-0020-bright.png",
+      "sha256": "fa82a20ec4c714d50615468405f103a5a298047a9224a8995efd56ab90b6f20f",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "everyday-objects",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0020",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0020-rot90",
+      "file": "images/var-base-0020-rot90.png",
+      "sha256": "9b1cbc9ba6ebbd6fc8d2ead7486cb44cacc23dad1603f98477c583268902ab0a",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "everyday-objects",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0020",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0021-jpeg",
+      "file": "images/var-base-0021-jpeg.png",
+      "sha256": "8ce70c52ddb5f8685291dd552604cb8d39cbe831b1c5aea5c497c6df3f79734d",
+      "format": "JPEG",
+      "width": 400,
+      "height": 300,
+      "category": "buildings",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0021",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0021-png",
+      "file": "images/var-base-0021-png.png",
+      "sha256": "e2d852c95a7eedced005cd7fd88f2c0ca78bbadfaf7f9ee77d20831a88638c0f",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "buildings",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0021",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0021-small",
+      "file": "images/var-base-0021-small.png",
+      "sha256": "7757a8f662fdf683350a6c27ccfc3481abc38b9891ff9460f15764b92225d5b5",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "buildings",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0021",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0021-bright",
+      "file": "images/var-base-0021-bright.png",
+      "sha256": "d24979089fb0630e45923dcc5445d2efd87f39efdadf6c2cae0e6006d4656d9e",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "buildings",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0021",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0021-rot90",
+      "file": "images/var-base-0021-rot90.png",
+      "sha256": "8a0e949b068281edf007e37a072f2e280260d1f3538828bbf1cb13853888aa9c",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "buildings",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0021",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0022-jpeg",
+      "file": "images/var-base-0022-jpeg.png",
+      "sha256": "dab45ca0149ece65369d5e38f88e942e4a5f2cb2844730a10b215a718f6c0823",
+      "format": "JPEG",
+      "width": 300,
+      "height": 400,
+      "category": "landscapes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0022",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0022-png",
+      "file": "images/var-base-0022-png.png",
+      "sha256": "d845c371d792bbb52ddf32fc2f429dad89cc734e63dd50bdfee049f6c910bc63",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "landscapes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0022",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0022-small",
+      "file": "images/var-base-0022-small.png",
+      "sha256": "cf1352590770365d058d0852c5ceaaca6a8f63e496f03f2215f3fa40967d7426",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "landscapes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0022",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0022-bright",
+      "file": "images/var-base-0022-bright.png",
+      "sha256": "e9e0397edabe9e844113f6e7462f0d75b174a15257c14af40701c6094e889ec1",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "landscapes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0022",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0022-rot90",
+      "file": "images/var-base-0022-rot90.png",
+      "sha256": "ce7807486b54168202f57821fb91c5fe1cbe596d6874ad4ca5dfd58a3e9eb9db",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "landscapes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0022",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0023-jpeg",
+      "file": "images/var-base-0023-jpeg.png",
+      "sha256": "df8f84967ab4744e93c08223fb1043aaf5ec636630a1a0810a53fa674db2b119",
+      "format": "JPEG",
+      "width": 128,
+      "height": 128,
+      "category": "food",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0023",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0023-png",
+      "file": "images/var-base-0023-png.png",
+      "sha256": "b4a00f904aff54c93f47db14cb19602537ad8e43c84d19e4d92f5a0cc4b4853f",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "food",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0023",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0023-small",
+      "file": "images/var-base-0023-small.png",
+      "sha256": "435ec930c58f044da2a26494577185815797a68f6648d063174e68b8af7c6b30",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "food",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0023",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0023-bright",
+      "file": "images/var-base-0023-bright.png",
+      "sha256": "d979c220970024362430b425d2e26888e648fdec51b39a7d490cb3d287772fee",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "food",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0023",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0023-rot90",
+      "file": "images/var-base-0023-rot90.png",
+      "sha256": "2be6f2ca2985cabe407702f91d67c65db7fcb3262cc994b3b4adec126bff0af2",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "food",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0023",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0024-jpeg",
+      "file": "images/var-base-0024-jpeg.png",
+      "sha256": "c7ec2082a122bb3c85809bc82384a1ac3673fd130a80067618a13ac80dfc9af7",
+      "format": "JPEG",
+      "width": 256,
+      "height": 256,
+      "category": "pets",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0024",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0024-png",
+      "file": "images/var-base-0024-png.png",
+      "sha256": "bbd45ab62c8ea24f56d21f7962444cfc1b3b4454be49fcfc9784c0fc6762562d",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "pets",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0024",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0024-small",
+      "file": "images/var-base-0024-small.png",
+      "sha256": "46133ebb6406df06821d159e64a67c82d880738becc0ac9ce5e971b17f0b8135",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "pets",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0024",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0024-bright",
+      "file": "images/var-base-0024-bright.png",
+      "sha256": "cb3abc59b3531699b971c771a2070dc60c25f2050bfe9e48390772f7a229f8ad",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "pets",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0024",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0024-rot90",
+      "file": "images/var-base-0024-rot90.png",
+      "sha256": "bbd45ab62c8ea24f56d21f7962444cfc1b3b4454be49fcfc9784c0fc6762562d",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "pets",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0024",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0025-jpeg",
+      "file": "images/var-base-0025-jpeg.png",
+      "sha256": "ccf2fd071536b6a3e895fdc15fd05b961ed2a2d14b35ae7d6f8ddd593fe9a4b3",
+      "format": "JPEG",
+      "width": 320,
+      "height": 240,
+      "category": "indoor-scenes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0025",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0025-png",
+      "file": "images/var-base-0025-png.png",
+      "sha256": "86226ac93ffec029a4757deb48f7abfb4f7e5d5db7d26a243053615cf513f5e9",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "indoor-scenes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0025",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0025-small",
+      "file": "images/var-base-0025-small.png",
+      "sha256": "b7f3564627c9e20d61592b347766c64cd0de4d178bb91b4416052499a00db7ea",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "indoor-scenes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0025",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0025-bright",
+      "file": "images/var-base-0025-bright.png",
+      "sha256": "5d1e1c65ca2a41270aa2c0fbaccb07012298b32305a36d4faca6bc323de53a9e",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "indoor-scenes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0025",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0025-rot90",
+      "file": "images/var-base-0025-rot90.png",
+      "sha256": "296c24ada3d374157092c203484edb97c8644208e82d9306ae5b8091741ed794",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "indoor-scenes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0025",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0026-jpeg",
+      "file": "images/var-base-0026-jpeg.png",
+      "sha256": "62a54a687e36bf294192981145ed62f7ce49d85ecf6b575e53f1037c9fb842df",
+      "format": "JPEG",
+      "width": 240,
+      "height": 320,
+      "category": "outdoor-scenes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0026",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0026-png",
+      "file": "images/var-base-0026-png.png",
+      "sha256": "39a03a86bdba3dab9d291b179545f98994908b4cab7606e0a818ca5c966e0f1a",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "outdoor-scenes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0026",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0026-small",
+      "file": "images/var-base-0026-small.png",
+      "sha256": "0d40992d1cef9ae567bf97c5663a75441b99cae9072a285642b7ac4af6668598",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "outdoor-scenes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0026",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0026-bright",
+      "file": "images/var-base-0026-bright.png",
+      "sha256": "61fd95b327bd29a2ff37b345f65558da199b8e1178b38929daa77fcabab6c267",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "outdoor-scenes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0026",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0026-rot90",
+      "file": "images/var-base-0026-rot90.png",
+      "sha256": "d3d6538899c886a46db6a79e63dac26d52054d60e92375c28b113dedf2c0f840",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "outdoor-scenes",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0026",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0027-jpeg",
+      "file": "images/var-base-0027-jpeg.png",
+      "sha256": "f3f520c9ecad5d682843568e695da7b81ff593f354e5f90f844d6c40fe65bdcb",
+      "format": "JPEG",
+      "width": 400,
+      "height": 300,
+      "category": "clothed-portraits",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0027",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0027-png",
+      "file": "images/var-base-0027-png.png",
+      "sha256": "6668bb1b4dd9ddba158f2b2c1d17c2491b530e3019e7c4800a51d3757dc6c998",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "clothed-portraits",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0027",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0027-small",
+      "file": "images/var-base-0027-small.png",
+      "sha256": "36a3bcf20db2134ef14a42c79dc6a57e0686cf6c8e7840a95bca4cf44d4f1db0",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "clothed-portraits",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0027",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0027-bright",
+      "file": "images/var-base-0027-bright.png",
+      "sha256": "f75827c7f93ed1c0035c79977957586b2e03c98613d07f1565f68fcca8024a86",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "clothed-portraits",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0027",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0027-rot90",
+      "file": "images/var-base-0027-rot90.png",
+      "sha256": "4e76ea3fb226fadbc00fd9bc4cd9c163dc90a5321c2ddfafe43644f4730e8ece",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "clothed-portraits",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0027",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0028-jpeg",
+      "file": "images/var-base-0028-jpeg.png",
+      "sha256": "69d5c92f6d1032823fc6042f4c4f484e2352c771c59bcc2f471c23cd67c488ca",
+      "format": "JPEG",
+      "width": 300,
+      "height": 400,
+      "category": "fashion",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0028",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0028-png",
+      "file": "images/var-base-0028-png.png",
+      "sha256": "8a1570b43f5043779d0ad8a7e78498371c65da0b50f6d405cd9ebd8f62a02151",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "fashion",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0028",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0028-small",
+      "file": "images/var-base-0028-small.png",
+      "sha256": "02accc5415c5cf53a79cb758d265b1a41714f262f8b4ebae7fb5a1a266c3f1dd",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "fashion",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0028",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0028-bright",
+      "file": "images/var-base-0028-bright.png",
+      "sha256": "81d313c9fc2f091abcec5d4006c234a8d3ae9a3b188c1dbc129d9eff7b01ca02",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "fashion",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0028",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0028-rot90",
+      "file": "images/var-base-0028-rot90.png",
+      "sha256": "b352ee10371b052c58c2b419e3014770afc9defdd5a72a49320db28f9d61a520",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "fashion",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0028",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0029-jpeg",
+      "file": "images/var-base-0029-jpeg.png",
+      "sha256": "c4625c053ae2990d601151fb65ad04b709efc94b532cf4a78ee5880655541639",
+      "format": "JPEG",
+      "width": 128,
+      "height": 128,
+      "category": "sports-uniforms",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0029",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0029-png",
+      "file": "images/var-base-0029-png.png",
+      "sha256": "66798b181774906ea842daa84d297ac6cd07bf55b67f6f9189caa423504e2a85",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "sports-uniforms",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0029",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0029-small",
+      "file": "images/var-base-0029-small.png",
+      "sha256": "ded3e40a848ac12e6d42e5cd1b8aec54894e11b13257331f73d8cfaffa3b6e2b",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "sports-uniforms",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0029",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0029-bright",
+      "file": "images/var-base-0029-bright.png",
+      "sha256": "9dc959ffaff5000c83ded53b2f007225adc46e825e7c08a6471bee0622b2531d",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "sports-uniforms",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0029",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0029-rot90",
+      "file": "images/var-base-0029-rot90.png",
+      "sha256": "4301e785676db27c90bd67656376b9910b7143ec5c15114606cb0ee53d9a1ecc",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "sports-uniforms",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0029",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0030-jpeg",
+      "file": "images/var-base-0030-jpeg.png",
+      "sha256": "207bf30ea1121c36a95bb49c9e8ab61705935fb0bd8263327d816d7bb528ed49",
+      "format": "JPEG",
+      "width": 256,
+      "height": 256,
+      "category": "gym-clothing",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0030",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0030-png",
+      "file": "images/var-base-0030-png.png",
+      "sha256": "2444b60fa00f9dc76dadc94fca5b363c023183d72dd0d3954d57a64c62df1cb6",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "gym-clothing",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0030",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0030-small",
+      "file": "images/var-base-0030-small.png",
+      "sha256": "b904455ef7e252655cac342af009d1805a2d9cf911899e871a4ee32a56b4cd55",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "gym-clothing",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0030",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0030-bright",
+      "file": "images/var-base-0030-bright.png",
+      "sha256": "a5551ce143a9851fb65a73fc6e566698cf752b5ac484ebf22983fedfa20582ec",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "gym-clothing",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0030",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0030-rot90",
+      "file": "images/var-base-0030-rot90.png",
+      "sha256": "2444b60fa00f9dc76dadc94fca5b363c023183d72dd0d3954d57a64c62df1cb6",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "gym-clothing",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0030",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0031-jpeg",
+      "file": "images/var-base-0031-jpeg.png",
+      "sha256": "3c1d30565c7202fc7ab508cfd3877a2b82298e5a0f3cd28a91fb2c2040914631",
+      "format": "JPEG",
+      "width": 320,
+      "height": 240,
+      "category": "beach-holiday",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0031",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0031-png",
+      "file": "images/var-base-0031-png.png",
+      "sha256": "77355379bec058c1e30535b90c303582ff996a9abb844df2b4f8a9e3b84f91b2",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "beach-holiday",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0031",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0031-small",
+      "file": "images/var-base-0031-small.png",
+      "sha256": "1ebb81e5cd201508562ff7e2f0bd5acb5629afe93be9caf8af9388e1b826530f",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "beach-holiday",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0031",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0031-bright",
+      "file": "images/var-base-0031-bright.png",
+      "sha256": "534700218a5c861b103d980db31c62a94d5921381d136ea4274561e5b9b10aa8",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "beach-holiday",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0031",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0031-rot90",
+      "file": "images/var-base-0031-rot90.png",
+      "sha256": "ee95b147ee505887038f840f0175bb58d63e3f44a2cf6a8fbe34180ca0e1d3a1",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "beach-holiday",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0031",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0032-jpeg",
+      "file": "images/var-base-0032-jpeg.png",
+      "sha256": "b5fbc1bf0a571c6c95e9c582a8659e043ca8a381eac863ac7727c61da8f4e2e4",
+      "format": "JPEG",
+      "width": 240,
+      "height": 320,
+      "category": "neutral-illustrations",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0032",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0032-png",
+      "file": "images/var-base-0032-png.png",
+      "sha256": "7d07a062d200e3d39c11f093544764dfdf35790ffc21fe1f014950ab074d756f",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "neutral-illustrations",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0032",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0032-small",
+      "file": "images/var-base-0032-small.png",
+      "sha256": "db6dce549ae8654ea3ac241cdefaddc72a7d1d0a2407f366c1d8fa9a79fdc770",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "neutral-illustrations",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0032",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0032-bright",
+      "file": "images/var-base-0032-bright.png",
+      "sha256": "d740b7c0dff5fa77b939191d85837cbfbbacadc111f0b917ce0e8966d5323185",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "neutral-illustrations",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0032",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0032-rot90",
+      "file": "images/var-base-0032-rot90.png",
+      "sha256": "4367e792ac3426a421301f928499e815dfd78016ae17c85582031f0c4dfc71dc",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "neutral-illustrations",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0032",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0033-jpeg",
+      "file": "images/var-base-0033-jpeg.png",
+      "sha256": "bcdc11dc98b6d57e69fb9a3561e07fe18c0cbc1cca99372f760d8c6fab137ae4",
+      "format": "JPEG",
+      "width": 400,
+      "height": 300,
+      "category": "drawings",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0033",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0033-png",
+      "file": "images/var-base-0033-png.png",
+      "sha256": "58123f8d6d16372a3d22a2315c0ae2ab5ee3a015085a6a85f7caa6af11c26f83",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "drawings",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0033",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0033-small",
+      "file": "images/var-base-0033-small.png",
+      "sha256": "e77ac3e5c74d3b531ecc2d642ee04ae2d08e8af5f9e9e5164743967f432d1b75",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "drawings",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0033",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0033-bright",
+      "file": "images/var-base-0033-bright.png",
+      "sha256": "16f5e37baa10b713d528144d16894bb8ee8b3dfadd94994e2466940d7af73128",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "drawings",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0033",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0033-rot90",
+      "file": "images/var-base-0033-rot90.png",
+      "sha256": "40ce58b7d77c784f4d07ed82df46864858cc4a5ed9963042a592b08cbcfc4871",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "drawings",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0033",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0034-jpeg",
+      "file": "images/var-base-0034-jpeg.png",
+      "sha256": "9d0d606cab1dd713cfe3b241317b74a8da157f19704abc5327da6c642ecfd318",
+      "format": "JPEG",
+      "width": 300,
+      "height": 400,
+      "category": "flat-illustrations",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0034",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0034-png",
+      "file": "images/var-base-0034-png.png",
+      "sha256": "e3d75e3b2dbfa9e230ad2a49f5499cd68236e6b8d5327da6e941e02316cf4e72",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "flat-illustrations",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0034",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0034-small",
+      "file": "images/var-base-0034-small.png",
+      "sha256": "83278e925dc67ef21736859066cb2c24506c4126cad168f779a9fbc24525944d",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "flat-illustrations",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0034",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0034-bright",
+      "file": "images/var-base-0034-bright.png",
+      "sha256": "2d5b84eed866f3f69a0ae19039560467fae77f0633a8842a1a0d8e7b7c6ab412",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "flat-illustrations",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0034",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0034-rot90",
+      "file": "images/var-base-0034-rot90.png",
+      "sha256": "dce054f7c46ec2d76512e9b1b24796d433d1913294fe96282051e9cc6dad3d2c",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "flat-illustrations",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0034",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0035-jpeg",
+      "file": "images/var-base-0035-jpeg.png",
+      "sha256": "2ce0530e2ece41d8a681ff0625c5534603b1901c2c472e1bb6dab9d082d4ec45",
+      "format": "JPEG",
+      "width": 128,
+      "height": 128,
+      "category": "grayscale",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0035",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0035-png",
+      "file": "images/var-base-0035-png.png",
+      "sha256": "f0e445602a34c7bd4f5af9eb639f7ac28fed0dc046f837cffe2394fbe4d60ceb",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "grayscale",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0035",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0035-small",
+      "file": "images/var-base-0035-small.png",
+      "sha256": "5ad7be25e6d730341e4c5b3abf372d1eb6d66f0c4fd289b73e659344cdb1050a",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "grayscale",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0035",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0035-bright",
+      "file": "images/var-base-0035-bright.png",
+      "sha256": "a8d1eb2cfd2cb948111dab08f907d35b66793efd21629a21470f20091167735f",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "grayscale",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0035",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0035-rot90",
+      "file": "images/var-base-0035-rot90.png",
+      "sha256": "f31ed16d1c95e2a5fc56eb1e0a4d1910ef72e5082457ee20989d531730c2a07e",
+      "format": "PNG",
+      "width": 128,
+      "height": 128,
+      "category": "grayscale",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0035",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0036-jpeg",
+      "file": "images/var-base-0036-jpeg.png",
+      "sha256": "a2cea199470643b43d08ccb112d2ff72bf4853da050bbdca1c23ae6e4a789882",
+      "format": "JPEG",
+      "width": 256,
+      "height": 256,
+      "category": "transparent",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0036",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0036-png",
+      "file": "images/var-base-0036-png.png",
+      "sha256": "ed06659f5c450df0e9b19a3993fe03e2b4c59a8b3826f32dc807362480506db8",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "transparent",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0036",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0036-small",
+      "file": "images/var-base-0036-small.png",
+      "sha256": "359cb58509815e2dee1fa8285b76f6adf3ae4a9fc9051fe88aa33a597c3a30c1",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "transparent",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0036",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0036-bright",
+      "file": "images/var-base-0036-bright.png",
+      "sha256": "3fa5e0b16402dc1dcadd5fc70063f6a996c26411481cafc4c3657b61805da448",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "transparent",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0036",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0036-rot90",
+      "file": "images/var-base-0036-rot90.png",
+      "sha256": "ed06659f5c450df0e9b19a3993fe03e2b4c59a8b3826f32dc807362480506db8",
+      "format": "PNG",
+      "width": 256,
+      "height": 256,
+      "category": "transparent",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0036",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0037-jpeg",
+      "file": "images/var-base-0037-jpeg.png",
+      "sha256": "e6a538d3b1b55fdc62f62dfd670f76931027d77f24f0956cb0177920c8c71c2a",
+      "format": "JPEG",
+      "width": 320,
+      "height": 240,
+      "category": "varied-lighting",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0037",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0037-png",
+      "file": "images/var-base-0037-png.png",
+      "sha256": "f0dcae22f4288cb0b13308201c907607cb9f2b22d65739f84812db6937dd4f1c",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "varied-lighting",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0037",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0037-small",
+      "file": "images/var-base-0037-small.png",
+      "sha256": "8c455a229ebce961de25c5e7a306c1df18537d51e57a2c0dfa1984d328e26891",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "varied-lighting",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0037",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0037-bright",
+      "file": "images/var-base-0037-bright.png",
+      "sha256": "26f069b72cea050317c35533642c8643828a094c4c0f843689c186509ebeb7af",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "varied-lighting",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0037",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0037-rot90",
+      "file": "images/var-base-0037-rot90.png",
+      "sha256": "2aadcc414946c281538ff2be25dc05e14674fd71549eec7ef0f0b0527c4a4032",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "varied-lighting",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0037",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0038-jpeg",
+      "file": "images/var-base-0038-jpeg.png",
+      "sha256": "59817e3cc5e37bab8c80d191791a724491904b8e19800cee16d35198081e2924",
+      "format": "JPEG",
+      "width": 240,
+      "height": 320,
+      "category": "photograph-like",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0038",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0038-png",
+      "file": "images/var-base-0038-png.png",
+      "sha256": "8788436f1907756a324e039aeedbdeb5183790a84898373d2fa435347e9f94e3",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "photograph-like",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0038",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0038-small",
+      "file": "images/var-base-0038-small.png",
+      "sha256": "948466c513994af7cd3877b7bbeaf8f8f3f40b7dd1c601025757346d0e35eedd",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "photograph-like",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0038",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0038-bright",
+      "file": "images/var-base-0038-bright.png",
+      "sha256": "c6304bcc5c808a48772465f8cc3b060eac598b7ac6f1787e84dfb1ba76eaa55b",
+      "format": "PNG",
+      "width": 240,
+      "height": 320,
+      "category": "photograph-like",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0038",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0038-rot90",
+      "file": "images/var-base-0038-rot90.png",
+      "sha256": "b42474d2e2d9049d440f21503b49939850b375f717346a895b01090f765b9939",
+      "format": "PNG",
+      "width": 320,
+      "height": 240,
+      "category": "photograph-like",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0038",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0039-jpeg",
+      "file": "images/var-base-0039-jpeg.png",
+      "sha256": "22d7192b9cf7c01044583ae2075973a1aef4d24f450c11281fd9d4ce4c9cdc36",
+      "format": "JPEG",
+      "width": 400,
+      "height": 300,
+      "category": "low-resolution",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0039",
+      "transformHistory": [
+        "jpeg"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0039-png",
+      "file": "images/var-base-0039-png.png",
+      "sha256": "88825e772655f7595e68cbb53380d672e2cbbbb6263027a50df64618255f566f",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "low-resolution",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0039",
+      "transformHistory": [
+        "png"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0039-small",
+      "file": "images/var-base-0039-small.png",
+      "sha256": "05b8184f965361bbe07d63d67762d334d643a60b933ad7afd48ac206903b12da",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "category": "low-resolution",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0039",
+      "transformHistory": [
+        "small"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0039-bright",
+      "file": "images/var-base-0039-bright.png",
+      "sha256": "6743f8828880f63e5249a63c8ea7596bf3edc54a1106aa1e18f203fbf08cde95",
+      "format": "PNG",
+      "width": 400,
+      "height": 300,
+      "category": "low-resolution",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0039",
+      "transformHistory": [
+        "bright"
+      ],
+      "expectedOutcome": "ordinary"
+    },
+    {
+      "id": "var-base-0039-rot90",
+      "file": "images/var-base-0039-rot90.png",
+      "sha256": "acfac1284a77395ff6cbfb8710cc49dc1b4e51f274c373133a8db5ac0d6a5dcb",
+      "format": "PNG",
+      "width": 300,
+      "height": 400,
+      "category": "low-resolution",
+      "provenance": "synthetic-generated",
+      "baseOrVariant": "variant",
+      "parent": "base-0039",
+      "transformHistory": [
+        "rot90"
+      ],
+      "expectedOutcome": "ordinary"
+    }
+  ]
+}
