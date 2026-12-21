@@ -62,6 +62,7 @@ REQUIRED_MODEL_BACKED = [
     "provider_factory.js", "icons/icon16.png", "icons/icon32.png", "icons/icon48.png",
     "icons/icon128.png", "LICENSE", "THIRD_PARTY_NOTICES.md",
     "model_provenance.json",
+    "DISTRIBUTION_STATUS.json",
     "MODEL_DISTRIBUTION_STATUS.json",
     "vendor/public_suffix_list/LICENSE", f"models/{MODEL_NAME}",
     "third_party_licenses/notsosafety/LICENSE",
@@ -70,6 +71,7 @@ REQUIRED_MODEL_BACKED = [
 ] + [f"vendor/ort/{name}" for name in ORT_FILES]
 
 PUBLIC_REQUIRED_EXTRA = [
+    "DISTRIBUTION_STATUS.json",
     "third_party_licenses/public_suffix_list-LICENSE.txt",
     "third_party_licenses/StevenBlack-hosts-license.txt",
     "third_party_licenses/oisd-LICENSE.txt",
@@ -121,6 +123,21 @@ def read_model_evidence() -> tuple[dict | None, list[str]]:
     if record.get("training_data_cleared") is not False:
         problems.append("training_data_cleared must remain false until documented independent review")
     return record, problems
+
+
+def write_distribution_status(ext_dir: str, profile: str) -> None:
+    """Mark every generated package as a candidate, not public-release approval."""
+    status = {
+        "schema_version": 1,
+        "status": "REVIEW_CANDIDATE_ONLY",
+        "build_profile": profile,
+        "public_distribution_authorized": False,
+        "notice": "A successful build is not authorization for public distribution or store submission.",
+    }
+    target = os.path.join(ext_dir, "DISTRIBUTION_STATUS.json")
+    with open(target, "w", encoding="utf-8", newline="\\n") as fh:
+        json.dump(status, fh, indent=2)
+        fh.write("\\n")
 
 
 def write_model_distribution_status(ext_dir: str, record: dict) -> None:
@@ -297,6 +314,8 @@ def prepare_stage(profile: str) -> int:
         shutil.rmtree(root)
     os.makedirs(root, exist_ok=True)
     shutil.copytree(EXT, ext_out)
+
+    write_distribution_status(ext_out, profile)
 
     if profile == "public":
         # Remove restricted assets after copying the PSL licence out.
