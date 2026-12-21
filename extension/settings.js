@@ -317,3 +317,16 @@ export function normalizeSettings(saved) {
   };
   return merged;
 }
+
+
+export const PROTECTION_PROFILES = {
+  balanced: { moderationProfile: "balanced", moderationSuggestiveAction: "blur", moderationUncertainAction: "uncertain" },
+  more_protective: { moderationProfile: "more_protective", moderationSuggestiveAction: "block", moderationUncertainAction: "blur" },
+  custom: { moderationProfile: "custom" },
+};
+
+export function applyProtectionProfile(profile) {
+  const preset = PROTECTION_PROFILES[profile];
+  if (!preset) return null;
+  return { ...preset };
+}
