@@ -520,8 +520,9 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       queue: queue.getLength(),
       labels: MODEL_FREE ? 0 : AI_CONFIG.labelCount,
       threads: (provider && typeof provider.threads === "function") ? provider.threads() : (MODEL_FREE ? 0 : threadCount()),
-      executionProvider: (provider && typeof provider.executionProvider === "function") ? provider.executionProvider() : (MODEL_FREE ? null : "wasm"),
-      runtime: MODEL_FREE ? null : runtimeMetrics(),
+            executionProvider: (provider && typeof provider.executionProvider === "function") ? provider.executionProvider() : (MODEL_FREE ? null : "wasm"),
+      runtime: MODEL_FREE ? null : runtimeMetrics(),
+      videoCapabilities: MODEL_FREE ? null : (provider && provider.isReady() ? { poster: true, frameSampling: true } : null),
     });
     return false;
   }

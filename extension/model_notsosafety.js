@@ -170,7 +170,14 @@ export function createProvider() {
     const inputName = model.inputNames[0];
     const tensor = new ort.Tensor("float32", prepared.data, [1, 3, INPUT_SIZE, INPUT_SIZE]);
     const inferenceStarted = performance.now();
-    const outputs = await model.run({ [inputName]: tensor });
+    let outputs;
+    try {
+      outputs = await model.run({ [inputName]: tensor });
+    } finally {
+      if (typeof tensor.dispose === "function") {
+        try { tensor.dispose(); } catch (e) { /* ignore */ }
+      }
+    }
     const modelInferenceMs = Math.max(0, performance.now() - inferenceStarted);
     confirmedExecutionProviderValue = executionProvider;
     const result = outputs[model.outputNames[0]];
@@ -178,6 +185,9 @@ export function createProvider() {
       throw new Error("invalid-model-output-shape");
     }
     const scores = Array.from(result.data);
+    if (result && typeof result.dispose === "function") {
+      try { result.dispose(); } catch (e) { /* ignore */ }
+    }
     if (scores.length !== LABELS.length) throw new Error("invalid-model-output-count");
 
     // Validate finiteness and range before creating evidence.
