@@ -2,9 +2,9 @@
 
 ## Git history summary
 
-- Total commits: 225.
+- Total commits: 229.
 - First commit: `8e3b93315b2acc835de25b8ab791b7709a610150` (2026-12-15).
-- Latest commit: `d0ff708249f37354ce8227cb96868e5a8f584931` (2026-12-21).
+- Latest commit: `5766ad2e70bda1755a592409ba43c36ab01e3f5c` (2026-12-21).
 - Git authors found: `khem73 <[REDACTED — owner email on file]>`, `Freebuff <dev@freebuff.com>`.
 
 ## Contributors
@@ -47,7 +47,7 @@ These are not present in GitHub and must be provided by the owner:
 
 Commit attribution records who made the commit and which tool co-authored it. It is not the same as actual authorship of the code, and it is not the same as legal copyright ownership. A co-author trailer is a metadata claim by the committing tool. It does not identify which lines were generated, nor who reviewed or accepted them. Neither establishes copyright ownership under applicable law.
 
-Unique AI-marked commits (counted once, even when multiple markers are present): 75. See legal-review/ai_commit_provenance.json for the full list of SHAs and marker types.
+Unique AI-marked commits (counted once, even when multiple markers are present): 75. See legal-review/ai_marked_commits.json for the full list of SHAs and marker types.
 
 ## Required follow-up
 

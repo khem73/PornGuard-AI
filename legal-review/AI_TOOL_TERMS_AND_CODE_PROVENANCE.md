@@ -317,10 +317,10 @@ Effective 2026-12-17 (with a cryptography-attack prohibition added on that date)
 
 ### 5.1 Commit and author statistics (EVIDENCE FOUND)
 
-- Total commits on current branch: 228.
-- Machine-readable provenance list: legal-review/ai_commit_provenance.json (75 unique AI-marked commits, with SHA, date, author name, subject, and marker types).
+- Total commits on current branch: 229.
+- Machine-readable provenance list: legal-review/ai_marked_commits.json (75 unique AI-marked commits, with SHA, date, author name, subject, and marker types).
 - First commit: 8e3b93315b2acc835de25b8ab791b7709a610150 (2026-12-15), "v0.13.0 reconstructed baseline: extension from release ZIP".
-- Latest commit: d0ff708249f37354ce8227cb96868e5a8f584931 (2026-12-21).
+- Latest commit: 5766ad2e70bda1755a592409ba43c36ab01e3f5c (2026-12-21).
 - Unique commit author identities: khem73 <[REDACTED — owner email on file]> and Freebuff <dev@freebuff.com>.
 - Unique committer identities: same two.
 - 217 commits authored by khem73 <[REDACTED — owner email on file]>.
@@ -345,7 +345,7 @@ Counts of commits whose full message contains the term (case-insensitive):
 
 ### 5.3 AI co-author trailers (EVIDENCE FOUND)
 
-75 of 228 commits (about 33 percent) carry at least one AI co-author trailer or "Generated with" marker. The count of 75 is the number of unique commits; commits carrying more than one marker are counted once. See legal-review/ai_commit_provenance.json for the full list of SHAs and marker types. Of these 75, 70 were authored by khem73 <[REDACTED — owner email on file]> and 5 by Freebuff <dev@freebuff.com>.
+75 of 229 commits (about 33 percent) carry at least one AI co-author trailer or "Generated with" marker. The count of 75 is the number of unique commits; commits carrying more than one marker are counted once. See legal-review/ai_marked_commits.json for the full list of SHAs and marker types. Of these 75, 70 were authored by khem73 <[REDACTED — owner email on file]> and 5 by Freebuff <dev@freebuff.com>.
 
 | Marker | Commits |
 |---|---|
@@ -401,6 +401,23 @@ The first commit, 8e3b93315b2acc835de25b8ab791b7709a610150 (2026-12-15), is titl
 
 The repository does not explicitly acknowledge ChatGPT in any commit message inspected. Zero commits contain "chatgpt" or "openai". This absence is not proof that no code-related assistance occurred. It only means ChatGPT assistance is not recorded in Git metadata.
 
+### 5.8 Commits authored by Freebuff <dev@freebuff.com> (EVIDENCE FOUND)
+
+Eight commits were authored and committed by `Freebuff <dev@freebuff.com>` on 2026-12-20 (Sprints 15-19). Author and committer identity for all eight: `Freebuff <dev@freebuff.com>`. The identity behind this account is NOT VERIFIED; no legal identity is inferred. Changed files are listed per commit.
+
+| # | SHA | Date | Subject | Changed files |
+|---|---|---|---|---|
+| 1 | `0ff40e1bcee32fc7e8ffed25f67322f6a4a0ba23` | 2026-12-20 | Sprint 15: end-to-end context moderation integration | SPRINT15_BROWSER_E2E_REPORT.md, SPRINT15_END_TO_END_MODERATION_REPORT.md, SPRINT15_FALSE_POSITIVE_REPORT.md, SPRINT15_KNOWN_LIMITATIONS.md, SPRINT15_MODERATION_ACCEPTANCE_MATRIX.json, SPRINT15_VIDEO_PIPELINE_REPORT.md, extension/background.js, extension/content.css, extension/content.js, extension/moderation_policy.js, extension/policy.js, extension/settings.js, extension/temporal_moderation.js, tools/model_free_bg_test.mjs, tools/sprint15_moderation_integration_test.mjs |
+| 2 | `73a0ef6cb66d180e7895eba29dc5aa19eede3d1d` | 2026-12-20 | Update final SHA in Sprint 15 report | SPRINT15_END_TO_END_MODERATION_REPORT.md |
+| 3 | `76764360d6692665f5b742b5e3a20ef249a61036` | 2026-12-20 | Sprint 19: integrate AI orchestrator into offscreen runtime | extension/ai_orchestrator.js, extension/background.js, extension/model_capabilities.js, extension/moderation_policy.js, extension/offscreen.js, extension/policy.js, tools/model_bakeoff.py, tools/sprint19_nudenet_benchmark.json |
+| 4 | `ad6225a976bc53a4212e66ed57885b3eb0505a87` | 2026-12-20 | Sprint 16: reliability, video pipeline and performance qualification | SPRINT16_ACCEPTANCE_MATRIX.json, SPRINT16_BROWSER_PARITY_REPORT.md, SPRINT16_DEFECT_AND_ROOT_CAUSE_REPORT.md, SPRINT16_PERFORMANCE_REPORT.md, SPRINT16_RELIABILITY_REPORT.md, SPRINT16_STRESS_TEST_REPORT.md, SPRINT16_VIDEO_PIPELINE_REPORT.md, extension/background.js, extension/offscreen.js, tools/sprint16_reliability_test.mjs |
+| 5 | `c13a3e740cf89a66f7d5743b3e524c29a3bf93d7` | 2026-12-20 | Sprint 18: AI capability lab, model bake-off and contextual inference engine | MODEL_CARD_TEMPLATE.md, SPRINT18_HANDOVER.md, extension/ai_orchestrator.js, extension/model_capabilities.js, extension/model_consensus.js, extension/moderation_policy.js, extension/temporal_moderation.js, tools/false_positive_eval_suite.json, tools/model_bakeoff.py, tools/model_benchmark_manifest.schema.json, tools/model_benchmark_test.py, tools/model_capability_test.mjs, tools/model_consensus_test.mjs, tools/model_orchestrator_test.mjs, tools/model_training_config.schema.json, tools/sprint18_nudenet_benchmark.json, tools/sprint18_phase_a_regression_test.mjs |
+| 6 | `c3f337b622309ff516c0bf6e67e90d2adcd398d7` | 2026-12-20 | Sprint 17: security, privacy, supply-chain and production readiness | SPRINT17_AGPL_OWNERSHIP_READINESS.md, SPRINT17_DEPENDENCY_SUPPLY_CHAIN_REPORT.md, SPRINT17_FINAL_ACCEPTANCE_MATRIX.json, SPRINT17_GO_NO_GO_DECISION.md, SPRINT17_PRIVACY_NETWORK_AUDIT.md, SPRINT17_RELEASE_BUILD_REPORT.md, SPRINT17_SECURITY_TEST_REPORT.md, SPRINT17_SECURITY_THREAT_MODEL.md, tools/sprint17_security_test.mjs |
+| 7 | `c46f0eff2f4e723eaeb3609e2b57a7fc055cbe85` | 2026-12-20 | Update Sprint 18 final SHA | SPRINT18_HANDOVER.md |
+| 8 | `fd1956bf553bc37dce17b557af4f2e467f7e0583` | 2026-12-20 | Final SHA update | SPRINT15_END_TO_END_MODERATION_REPORT.md |
+
+Total changed-file entries across these eight commits: 62.
+
 ## 6. ChatGPT contribution record (OWNER-REPORTED)
 
 The project owner reports that ChatGPT assisted with:
@@ -432,7 +449,7 @@ EVIDENCE FOUND:
 8. OpenAI's Codex terms warn that Output may be subject to third-party licenses, including open source licenses. ChatGPT Voice Output is non-commercial only and is excluded from the assignment. Image and video output may not reproduce a person's likeness without express consent and all necessary rights.
 9. OpenAI's Usage Policies bar using outputs to harm others, using likenesses without consent, academic dishonesty, and using outputs to train competing models. Operating a model-access intermediary platform requires prior approval.
 10. OpenAI's Sharing and Publication Policy requires attribution and AI disclosure for social media, livestreaming, demonstrations, and API co-authored works.
-11. 75 of 228 commits (about 33 percent) in this repository carry an AI co-author trailer or "Generated with" marker, spanning 2026-12-15 through 2026-12-21. Commit authorship is recorded as khem73 for 217 commits and Freebuff <dev@freebuff.com> for 8 commits. Commit attribution is not the same as actual authorship or legal copyright ownership (see Section 5.7).
+11. 75 of 229 commits (about 33 percent) in this repository carry an AI co-author trailer or "Generated with" marker, spanning 2026-12-15 through 2026-12-21. Commit authorship is recorded as khem73 for 217 commits and Freebuff <dev@freebuff.com> for 8 commits. Commit attribution is not the same as actual authorship or legal copyright ownership (see Section 5.7).
 12. 8 commits were authored and committed by Freebuff <dev@freebuff.com> (2026-12-20, Sprints 15-19), touching extension/ and tools/ and many report files.
 13. No per-file or per-block origin tracking exists. The exact origin of each generated code block is not recorded in the repository.
 14. No contributor license agreements, contractor agreements, invoices, delivery records, or written permissions were found in the repository. This is recorded as an absence of evidence, not as proof of absence.

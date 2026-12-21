@@ -20,7 +20,7 @@
 | ChatGPT India geographic terms and under-18 parental permission | UNVERIFIED | Qualified legal review required |
 | Codebuff/Freebuff/Buffy legal identity separation | NOT VERIFIED | Registry verification required |
 | Commit attribution versus actual authorship and copyright ownership | NOT VERIFIED | Qualified legal review required |
-| Machine-readable unique AI commit provenance | EVIDENCE FOUND | legal-review/ai_commit_provenance.json |
+| Machine-readable unique AI commit provenance | EVIDENCE FOUND | legal-review/ai_marked_commits.json |
 | Asset creation records (icons, logos) | MISSING | Request from owner |
 | Parent/guardian ownership confirmation | MISSING | Request from owner |
 | Modification notices | MISSING | Add if source modified |
