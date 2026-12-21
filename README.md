@@ -78,12 +78,32 @@ The staging path is dist/staging/<profile>/extension.
 
 ## Verification status
 
-The following gaps remain open based on the latest Sprint 34 handover and
-repository inspection:
+## Browser smoke evidence (21 December 2026)
 
-- Edge packaged-extension end-to-end verification: **NOT RUN**.
-- Chrome packaged-extension end-to-end verification: **NOT RUN**.
-- A new real model-inference run for Sprint 34: **NOT RUN**.
+The committed source-tree smoke reports record 17/17 checks in each browser:
+
+- Microsoft Edge 159.0.4402.72:
+  tools/browser_smoke_report.json
+- Google Chrome 159.0.8154.113:
+  tools/browser_smoke_chrome_report.json
+
+Both reports include a real NotSoSafety FP32 inference run on harmless generated
+synthetic fixtures, four output labels, the extension message path, queue
+backpressure checks and a missing-model failure check that does not return a
+successful safe verdict.
+
+These scripts copy the source extension into a temporary profile, add a
+test-only permission and a test-only self-test page. They do **not** install
+the exact generated ZIP files. Therefore source-tree browser smoke and
+synthetic-image inference have passed, but final packaged-ZIP acceptance is
+still pending.
+
+The following gaps remain open:
+
+- Edge packaged model-backed ZIP end-to-end verification: **NOT RUN**.
+- Chrome packaged model-backed ZIP end-to-end verification: **NOT RUN**.
+- Clean-checkout rebuild and independent inspection of the exact ZIP artifacts:
+  **PENDING**.
 - Project-specific precision/recall qualification: **NOT MEASURED**.
 - Real-world feed/video coverage: **NOT VERIFIED**.
 - Full network/privacy audit: **PENDING**.
