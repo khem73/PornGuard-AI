@@ -1,156 +1,123 @@
 # Third-party notices for PornGuard AI
 
-This file lists every third-party component actually shipped in the PornGuard AI
-extension package, with source, version, licence and redistribution duty.
-Licence texts that must be preserved verbatim are stored under
-`extension/third_party_licenses/` and `extension/vendor/public_suffix_list/`.
+This inventory describes third-party material intended to ship in the
+model-backed review candidate. The actual ZIP must be inspected before every
+distribution. Licence texts must remain with their corresponding components.
 
 ## 1. Project licence
 
-PornGuard AI source code is licensed under the GNU Affero General Public
-License v3.0 (AGPL-3.0). See the repository `LICENSE` file. Keep the source
-available under AGPL-3.0 to recipients.
+PornGuard AI source code is licensed under GNU AGPL-3.0. See the repository
+LICENSE. The exact corresponding-source, modification-notice and
+redistribution obligations must be reviewed for the actual package and
+distribution method before any public distribution.
 
-## 2. Shipped components
+## 2. Model-backed candidate components
 
-### 2.1 NotSoSafety vision nano — `models/notsosafety-nano.onnx`
+### 2.1 NotSoSafety vision nano — models/notsosafety-nano.onnx
 
-- Component: NotSoSafety vision nano image classifier.
-- Exact file: `models/notsosafety-nano.onnx`
-- Size: 19870256 bytes
-- SHA-256: `286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675`
-- Upstream repository: https://huggingface.co/NotSoCompany/notsosafety-vision-nano
-- Immutable revision: `2b91a4a71e722fd2029d9a6d06f63022a8750fe5`
-- Licence: Apache-2.0
-- Notices: `third_party_licenses/notsosafety/LICENSE`, `NOTICE`, `CREDITS.jsonl.gz`
-- NudeNet is excluded from all distributable builds.
+- Release: v0.10-preview; training run: s1-v5.1-nano.
+- Artifact: onnx/notsosafety-vision-nano.fp32.onnx.
+- Size: 19,870,256 bytes.
+- SHA-256: 286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675.
+- Upstream: https://huggingface.co/NotSoCompany/notsosafety-vision-nano
+- Immutable revision: 2b91a4a71e722fd2029d9a6d06f63022a8750fe5.
+- Publisher-declared licence: Apache-2.0; publisher's model card states free
+  commercial use under that licence.
+- Required model materials: third_party_licenses/notsosafety/LICENSE,
+  NOTICE, and CREDITS.jsonl.gz.
+- The publisher describes training sources and attribution, but this project
+  has not independently audited every upstream training-data right.
 
-### 2.2 ONNX Runtime Web — `vendor/ort/*`
+### 2.2 ONNX Runtime Web — vendor/ort/*
 
-- Component: ONNX Runtime Web (WASM build), used to run the model on device.
-- Version: 1.31.1 (pinned in `build.py` as `ORT_VERSION`).
+- Component: ONNX Runtime Web WASM runtime.
+- Version: 1.31.1 (pinned in build.py).
 - Source: https://github.com/microsoft/onnxruntime
-- Package: https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/
-- Files shipped:
-  - `vendor/ort/ort.wasm.min.mjs` (SHA-256 `c21d9c326d453a4a61398270c804d5979e118540597cb0c07f7b3d64e6098234`)
-  - `vendor/ort/ort-wasm-simd-threaded.mjs` (SHA-256 `30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3`)
-  - `vendor/ort/ort-wasm-simd-threaded.wasm` (SHA-256 `4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d`)
-- Licence: MIT (Microsoft Corporation).
-- Licence text: `extension/third_party_licenses/onnxruntime-LICENSE.txt`.
-- Third-party notices bundled inside ORT: `extension/third_party_licenses/onnxruntime-ThirdPartyNotices.txt`
-  (covers Emscripten, musl and other components compiled into the WASM).
-- Modified: No (unmodified upstream files).
-- Redistribution duty: retain the MIT copyright notice and permission notice.
+- Package source: https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/
+- Shipped files and current recorded hashes:
+  - ort.wasm.min.mjs: SHA-256
+    c21d9c326d453a4a61398270c804d5979e118540597cb0c07f7b3d64e6098234
+  - ort-wasm-simd-threaded.mjs: SHA-256
+    30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3
+  - ort-wasm-simd-threaded.wasm: SHA-256
+    4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d
+- Licence recorded: MIT.
+- Licence text: third_party_licenses/onnxruntime-LICENSE.txt.
+- Bundled notices: third_party_licenses/onnxruntime-ThirdPartyNotices.txt.
+- Preserve the upstream licence and bundled notices. Re-verify exact files
+  and hashes from the final staged build.
 
-### 2.3 Emscripten and musl (inside the ORT WASM)
+### 2.3 Emscripten and musl
 
-- Component: Emscripten runtime and musl libc, compiled into `ort-wasm-simd-threaded.wasm`.
-- Source: https://github.com/emscripten-core/emscripten ; https://musl.libc.org
-- Licence: Emscripten (MIT/University of Illinois/NCSA-style) and musl (MIT).
-- Licence texts: `extension/third_party_licenses/emscripten-LICENSE.txt`,
-  `extension/third_party_licenses/musl-COPYRIGHT.txt`.
-- Redistribution duty: retain the copyright and permission notices. They are
-  preserved via the ORT third-party notices file above.
+These are identified in the ONNX Runtime Web bundled third-party notices.
+Retain the applicable notices and verify them against the exact runtime
+artifacts shipped.
 
-### 2.4 ONNX (model format reference)
+### 2.4 ONNX format reference
 
-- Component: ONNX (Open Neural Network Exchange) — format only, no ONNX
-  library is shipped; the model is read by ONNX Runtime Web.
-- Source: https://github.com/onnx/onnx
-- Licence: Apache License 2.0.
-- Licence text: `extension/third_party_licenses/onnx-LICENSE.txt`.
-- Modified: n/a (format specification, not redistributed as code).
+The project uses the ONNX file format; this does not by itself mean that the
+ONNX library is shipped. If any ONNX library code is later added, inventory it
+separately. The current notice text is stored as
+third_party_licenses/onnx-LICENSE.txt.
 
-### 2.5 Public Suffix List — `psl_data.js`
+### 2.5 Public Suffix List
 
-- Component: derived from a pinned snapshot of the Public Suffix List.
-- Source repository: https://github.com/publicsuffix/list
-- Pinned commit: `d55ac0cfb7319178f9a0fa26a12a5d259a553226`
-- Snapshot SHA-256: `8fbacf569307c10b03a6e0a751722f853e88522af788ae9052b26e02ef7af0c2`
-- Licence: Mozilla Public License 2.0 (MPL-2.0).
-- Vendored snapshot and licence text: `extension/vendor/public_suffix_list/LICENSE`.
-- Modified: Yes (compiled into `psl_data.js` for runtime use).
-- Redistribution duty: keep the MPL-2.0 notice with the data. The MPL-2.0 applies
-  to the Public Suffix List data and to `psl_data.js`.
+- Source: https://github.com/publicsuffix/list
+- Pinned snapshot commit: d55ac0cfb7319178f9a0fa26a12a5d259a553226.
+- Recorded snapshot SHA-256:
+  8fbacf569307c10b03a6e0a751722f853e88522af788ae9052b26e02ef7af0c2.
+- Licence: MPL-2.0.
+- Licence text: vendor/public_suffix_list/LICENSE.
+- The generated psl_data.js must remain associated with the required MPL-2.0
+  notice. Verify the exact source snapshot and generated data.
 
-### 2.6 StevenBlack/hosts (porn-only) — part of `rules/adult.json`
+### 2.6 StevenBlack/hosts domain data
 
-- Component: adult domain list (merged).
-- Source: https://github.com/StevenBlack/hosts → `alternates/porn-only/hosts`
-- Licence: MIT for the project; merged sources keep their own free licences
-  (MIT, CC BY 3.0 and similar).
-- Licence text: `extension/third_party_licenses/StevenBlack-hosts-license.txt`.
-- Modified: Yes (merged and deduplicated).
-- Redistribution duty: keep this credit and the credits in the upstream file
-  header.
+- Source: https://github.com/StevenBlack/hosts, porn-only list.
+- Recorded project licence: MIT; merged data may retain upstream source terms.
+- Licence text: third_party_licenses/StevenBlack-hosts-license.txt.
+- Verify the exact upstream revision and preserve all applicable source
+  headers/attribution in the generated domain data.
 
-### 2.7 oisd nsfw — part of `rules/adult.json`
+### 2.7 oisd domain data
 
-- Component: adult domain list (merged).
-- Source: https://nsfw.oisd.nl/domainswild, project https://oisd.nl
-- Licence: GPL-3.0 (https://github.com/sjhgvr/oisd/blob/main/LICENSE).
-- Licence text: `extension/third_party_licenses/oisd-LICENSE.txt`.
-- Modified: Yes (merged and deduplicated).
-- Redistribution duty: a GPL-3.0 work may join an AGPL-3.0 work; the result
-  stays under AGPL-3.0. Source is public, so this duty is met. No payment is due.
+- Source: https://nsfw.oisd.nl/domainswild
+- Recorded project licence: GPL-3.0.
+- Licence text: third_party_licenses/oisd-LICENSE.txt.
+- Verify the exact source snapshot and licence text used to generate the
+  packaged list. Do not rely on an unrelated current upstream version.
 
-### 2.8 Curated block list — `blocklist.txt`
+### 2.8 Project assets
 
-- Component: 150 adult domains written for this project.
-- Licence: AGPL-3.0 (same as the project). The list is facts about sites, so
-  it is not creative work.
-- Modified: n/a (original work).
+Project icons and original files are identified as project-created. Confirm
+the creator and rights for every image, logo, font or other asset before
+distribution. Do not bundle assets from unknown sources.
 
-### 2.9 Icons
+## 3. Model-free candidate
 
-- Component: extension icons (`icons/icon16.png`, `icon32.png`, `icon48.png`,
-  `icon128.png`).
-- Source: `assets/logo.png`, made for this project.
-- Licence: AGPL-3.0 (same as the project).
+The model-free beta candidate contains no AI model weights and no ONNX Runtime
+inference files. It must include only notices for the components actually
+present in that package. The model's Apache notice files should not be
+represented as shipped by a model-free ZIP.
 
-### 2.10 Fonts and colours
+## 4. Excluded components
 
-- No font file ships. The pages use the fonts already installed in the browser.
-- No third-party icon font or image library is bundled.
+NudeNet 320n is not part of the selected provider or current candidate
+packages. It is excluded and must not appear in the final model-backed or
+model-free ZIP. No redistribution permission is claimed for it.
 
-### 2.11 Browser platform APIs
+## 5. Items requiring final review
 
-- Chrome/Edge extension APIs (`chrome.*`) are provided by the host browser and
-  are not redistributed. No polyfill or third-party extension library is bundled.
+1. Independently reconcile every component above against the actual staged
+   directory and final ZIP, including transitive runtime components.
+2. Verify exact commits, snapshots and notices for the merged domain sources.
+3. Review the publisher's disclosed training-data provenance and upstream
+   rights with a qualified reviewer.
+4. Review the project's AGPL-3.0 obligations for the actual combined extension
+   and distribution method.
+5. Review contractor/contributor ownership and the rights to every contributed
+   asset and source file.
 
-## 3. Development-only / not shipped
-
-- `tools/*` test scripts and Python helpers are development-only and are not
-  included in the distributable ZIP.
-- `dev/model-free/` is a separate model-free development build; it carries its
-  own `THIRD_PARTY_NOTICES.md` (see `DEV_NOTICES` in `build.py`).
-
-## 4. Unresolved licensing questions
-
-1. **NudeNet model weights and training data** — UNRESOLVED. See section 2.1.
-   Public redistribution of any package containing `nudenet-320n.onnx` remains
-   blocked pending written rights-holder clarification and legal review.
-2. **StevenBlack merged sources** — individual upstream sources merged into the
-   porn-only hosts file may carry their own licences (MIT, CC BY 3.0 and
-   similar). The upstream file header credits are preserved in `rules/adult.json`
-   provenance where present; verify headers are intact in the shipped file.
-3. **oisd licence text completeness** — the downloaded text is the oisd
-   repository LICENSE; confirm it matches the exact upstream commit used to
-   generate the list.
-
-## 5. Component inventory (summary table)
-
-| Component | Version | Licence (SPDX) | Shipped path | Licence text |
-|---|---|---|---|---|
-| PornGuard AI source | V031 | AGPL-3.0 | whole package | `LICENSE` |
-| NudeNet 320n | v3.4-weights (320n.onnx) | UNRESOLVED | `models/nudenet-320n.onnx` | none (blocked) |
-| ONNX Runtime Web | 1.31.1 | MIT | `vendor/ort/*` | `third_party_licenses/onnxruntime-LICENSE.txt` |
-| Emscripten (in ORT WASM) | (bundled) | MIT/NCSA-style | `vendor/ort/*.wasm` | `third_party_licenses/emscripten-LICENSE.txt` |
-| musl (in ORT WASM) | (bundled) | MIT | `vendor/ort/*.wasm` | `third_party_licenses/musl-COPYRIGHT.txt` |
-| ONNX (format) | n/a | Apache-2.0 | not shipped (format only) | `third_party_licenses/onnx-LICENSE.txt` |
-| Public Suffix List | commit d55ac0cf | MPL-2.0 | `psl_data.js` | `vendor/public_suffix_list/LICENSE` |
-| StevenBlack/hosts porn-only | merged | MIT (+ upstream) | `rules/adult.json` | `third_party_licenses/StevenBlack-hosts-license.txt` |
-| oisd nsfw | merged | GPL-3.0 | `rules/adult.json` | `third_party_licenses/oisd-LICENSE.txt` |
-| Curated block list | project | AGPL-3.0 | `blocklist.txt` | `LICENSE` |
-| Icons | project | AGPL-3.0 | `icons/*` | `LICENSE` |
-| Fonts | system | n/a (not shipped) | none | n/a |
+This document is an inventory aid, not a legal opinion or release approval.
+The model-backed ZIP generated before completion of these reviews must contain
+MODEL_DISTRIBUTION_STATUS.json with public_distribution_authorized set to false.
