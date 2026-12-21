@@ -13,6 +13,10 @@
 | Contractor invoices / delivery records | MISSING | Request from owner |
 | Contributor license agreements | MISSING | Request from owner |
 | AI-assisted code permission | MISSING | Request from owner |
+| Freebuff account records (plan, dates, repo connection, contribution terms acceptance) | MISSING | Request from owner |
+| ChatGPT account records (plan, dates, training opt-out, image generation) | MISSING | Request from owner |
+| Code provenance per block (Freebuff vs ChatGPT vs human) | MISSING | Not tracked; record going forward |
+| Freebuff minimum-age compliance (owner age) | UNVERIFIED | Qualified reviewer to resolve |
 | Asset creation records (icons, logos) | MISSING | Request from owner |
 | Parent/guardian ownership confirmation | MISSING | Request from owner |
 | Modification notices | MISSING | Add if source modified |
@@ -27,6 +31,9 @@
 - Written permission or policy for AI-assisted code.
 - Asset creation records.
 - Parent/guardian ownership confirmation.
+- Freebuff account export and usage history.
+- ChatGPT account export and usage history.
+- Code provenance records for AI-assisted blocks.
 
 ## Notes
 

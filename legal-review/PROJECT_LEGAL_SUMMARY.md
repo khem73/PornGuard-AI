@@ -51,3 +51,4 @@ legal advice, not legal clearance, and not distribution authorization.
 - `legal-review/CONTRIBUTOR_OWNERSHIP_REGISTER.md`
 - `legal-review/LEGAL_QUESTIONS_FOR_REVIEWER.md`
 - `legal-review/MISSING_EVIDENCE_CHECKLIST.md`
+- `legal-review/AI_TOOL_TERMS_AND_CODE_PROVENANCE.md`

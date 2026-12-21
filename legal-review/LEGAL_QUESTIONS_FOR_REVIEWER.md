@@ -32,4 +32,14 @@
 16. What gates must close before any public distribution? (REQUIRES INDEPENDENT LEGAL REVIEW)
 17. Is browser store submission permitted under current evidence? (NO — not authorized)
 
+## AI tool terms and code provenance
+
+18. Does the project owner meet the minimum age (18) required by the Freebuff Terms, given the repository documents describe the owner as a minor? (REQUIRES INDEPENDENT LEGAL REVIEW)
+19. Does the Freebuff output-ownership clause confer usable rights where local law does not recognise copyright in AI-generated material? (REQUIRES INDEPENDENT LEGAL REVIEW)
+20. Was the repository connected to Freebuff Cloud, and if so, what is the scope and duration of the license granted under the Repository Contribution Terms? (REQUIRES INDEPENDENT LEGAL REVIEW)
+21. Does any AI-generated code reproduce third-party copyrighted or open-source code, and what is the effect of the OpenAI Codex warning? (REQUIRES INDEPENDENT LEGAL REVIEW)
+22. Do the ChatGPT image generation terms permit commercial use of generated logos and icons? (REQUIRES INDEPENDENT LEGAL REVIEW)
+23. Are there attribution or AI-disclosure obligations under the OpenAI Sharing and Publication Policy for this project's use of ChatGPT output? (REQUIRES INDEPENDENT LEGAL REVIEW)
+24. What records should be created and retained going forward to establish code provenance for AI-assisted contributions? (REQUIRES INDEPENDENT LEGAL REVIEW)
+
 No licence purchased, no terms accepted, no agreements signed. This document is evidence preparation only.

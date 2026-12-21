@@ -2,9 +2,9 @@
 
 ## Git history summary
 
-- Total commits: 224.
+- Total commits: 225.
 - First commit: `8e3b93315b2acc835de25b8ab791b7709a610150` (2026-12-15).
-- Latest commit: `f2420f1335a449f89f8a0fedcd6256b29cccac56` (2026-12-21).
+- Latest commit: `005b85fb199d2edc2b317e60d4b481a0ec056124` (2026-12-21).
 - Git authors found: `khem73 <atnkhem73@gmail.com>`, `Freebuff <dev@freebuff.com>`.
 
 ## Contributors
@@ -12,7 +12,11 @@
 | Identity | Email | Role | Evidence | Status |
 |---|---|---|---|---|
 | khem73 | atnkhem73@gmail.com | Repository owner / developer | Git commit author | Unverified ownership scope |
-| Freebuff | dev@freebuff.com | AI coding assistant co-author | Commit metadata only | No ownership claim |
+| Codebuff | noreply@codebuff.com | AI coding assistant co-author | Git commit trailer (33 commits) | No ownership claim |
+| Freebuff | noreply@freebuff.com | AI coding assistant co-author | Git commit trailer (41 commits) | No ownership claim |
+| Buffy | buffy@freebuff.ai | AI coding assistant co-author | Git commit trailer (1 commit) | No ownership claim |
+
+Note: an earlier version of this register listed Freebuff <dev@freebuff.com>. That address does not appear in any git commit trailer. The actual co-author addresses found in git history are listed above. See AI_TOOL_TERMS_AND_CODE_PROVENANCE.md for details.
 
 ## Agreements located in repository
 
