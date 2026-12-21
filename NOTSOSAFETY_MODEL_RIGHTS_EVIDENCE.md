@@ -16,8 +16,8 @@
 
 | Material | Path | SHA-256 | Size (bytes) |
 |---|---|---|---|
-| LICENSE | extension/third_party_licenses/notsosafety/LICENSE | (see file) | 11284 |
-| NOTICE | extension/third_party_licenses/notsosafety/NOTICE | (see file) | 602 |
+| LICENSE | extension/third_party_licenses/notsosafety/LICENSE | ae9a9240cf7e39f2e71c5127f4e7b74469b8bf6145aaadfcde8e006fa23ca56d | 11284 |
+| NOTICE | extension/third_party_licenses/notsosafety/NOTICE | 16863a9c8d91ef60ff8313d72cd64af56695834a9e1b7e5265c0b45c754ac307 | 602 |
 | CREDITS.jsonl.gz | extension/third_party_licenses/notsosafety/CREDITS.jsonl.gz | 0bcfa6cd0e32cf296d7902d4d62450b60d7644369f375124665d0e66e3288cec | 2558118 |
 
 ## Attribution content (NOTICE)

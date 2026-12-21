@@ -1,0 +1,38 @@
+{
+  "generated_utc": "2026-12-21T17:19:41Z",
+  "build_script": "tools/make_big_list.py",
+  "curated_excluded_count": 150,
+  "final_rule_count": 539312,
+  "rules_file": "extension/rules/adult.json",
+  "rules_sha256": "6d8a1e24f923cde3a4c9b352d5e8bb15a40479f4a177e04aa2414489a0b41f17",
+  "rules_file_size_bytes": 10493840,
+  "meta_file": "extension/blocklist-meta.json",
+  "sources": [
+    {
+      "key": "stevenblack",
+      "title": "StevenBlack/hosts porn-only",
+      "source_url": "https://raw.githubusercontent.com/StevenBlack/hosts/8f043bbc6051809afd4507ccf145aa1e04a56695/alternates/porn-only/hosts",
+      "commit": "8f043bbc6051809afd4507ccf145aa1e04a56695",
+      "snapshot_version": null,
+      "path": "third_party_data/stevenblack_hosts_porn-only.txt",
+      "sha256": "87111b33d4bb86f4d61914ad79436d46ddff52840db455aad1c16afe10a96fe7",
+      "acquired_utc": "2026-12-21T17:18:25Z",
+      "kind": "hosts",
+      "parsed_domain_count": 76838
+    },
+    {
+      "key": "oisd",
+      "title": "oisd nsfw",
+      "source_url": "https://nsfw.oisd.nl/domainswild",
+      "commit": null,
+      "snapshot_version": "202612211655",
+      "path": "third_party_data/oisd_nsfw_domainswild.txt",
+      "sha256": "c2feab310ee0ebf09cf1895763fb7b761a5790e64ca7e3f7f838388b413cf793",
+      "acquired_utc": "2026-12-21T17:18:25Z",
+      "kind": "plain",
+      "parsed_domain_count": 483519
+    }
+  ],
+  "deterministic": true,
+  "live_download": false
+}

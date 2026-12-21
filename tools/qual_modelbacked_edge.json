@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-21 22:35:25",
+  "date": "2026-12-21 22:54:20",
   "browser": "Microsoft Edge 159.0.4402.72",
-  "zip": "pornguard-ai-0.14.1-model-backed.zip",
-  "zip_sha256": "d06cb9813020c83e3656b2ea6bbde37185f8743c3f622cd52fa87d7b3c7dc0eb",
+  "zip": "pornguard-ai-0.14.2-model-backed.zip",
+  "zip_sha256": "23488beebb79c27326e0f7f48ffe44f10f93af0cbb8f9576e0df6f7ea68724b7",
   "manifest_at_root": true,
   "distribution_status": {
     "schema_version": 1,
@@ -267,23 +267,23 @@
         "configuredExecutionProvider": "wasm",
         "confirmedExecutionProvider": "wasm",
         "initialization": {
-          "startedAt": 1797872729566,
-          "ms": 343,
+          "startedAt": 1797873865391,
+          "ms": 459,
           "outcome": "success",
           "error": ""
         },
         "inferenceCompleted": 1,
         "inferenceFailed": 0,
-        "avgInferenceMs": 117,
-        "maxInferenceMs": 117,
+        "avgInferenceMs": 212,
+        "maxInferenceMs": 212,
         "timeouts": 0,
         "queueFailures": 0,
         "queueMax": 8,
         "queueWaitCount": 1,
-        "queueWaitAvgMs": 0,
-        "queueWaitMaxMs": 0,
+        "queueWaitAvgMs": 1,
+        "queueWaitMaxMs": 1,
         "latencySamplesMs": [
-          117
+          212
         ],
         "rejectedLateResults": 0,
         "stalledProviders": 0,
@@ -291,7 +291,7 @@
         "preprocessingCompleted": 1,
         "avgPreprocessingMs": 4,
         "modelInferenceCompleted": 1,
-        "avgModelInferenceMs": 111
+        "avgModelInferenceMs": 206
       },
       "remembered": 0
     },
@@ -576,7 +576,7 @@
     }
   },
   "extension_name": "PornGuard AI - Content Blocker",
-  "extension_version": "0.14.1",
+  "extension_version": "0.14.2",
   "os": "win32 Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
-  "extension_id": "enfpkdpehpknknmihgmaccoehnocdidk"
+  "extension_id": "laikehelghmmbomjddgakhiijopnmcbh"
 }

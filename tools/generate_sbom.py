@@ -155,19 +155,22 @@ def make_production_sbom(profile, inventory):
             properties=[{"name": "package", "value": "publicsuffix/list"}],
         ))
 
-    # StevenBlack domain data has no recoverable exact revision.
+    # StevenBlack domain data, pinned immutable revision.
     steven_entry = find_entry(inventory, "third_party_licenses/StevenBlack-hosts-license.txt")
     if steven_entry:
         components.append({
             "bom-ref": "component:stevenblack-hosts",
             "name": "StevenBlack hosts porn-only domain data",
-            "version": "unavailable",
+            "version": "8f043bbc6051809afd4507ccf145aa1e04a56695",
             "type": "data",
             "purl": PURL_STEVENBLACK,
             "licenses": [{"license": {"name": "MIT"}}],
             "properties": [
                 {"name": "source", "value": "https://github.com/StevenBlack/hosts"},
-                {"name": "exactRevision", "value": "unavailable; not invented"},
+                {"name": "exactRevision", "value": "8f043bbc6051809afd4507ccf145aa1e04a56695"},
+                {"name": "snapshotPath", "value": "third_party_data/stevenblack_hosts_porn-only.txt"},
+                {"name": "snapshotSha256", "value": "87111b33d4bb86f4d61914ad79436d46ddff52840db455aad1c16afe10a96fe7"},
+                {"name": "acquiredUtc", "value": "2026-12-21T17:18:25Z"},
                 {"name": "licenseFile", "value": "third_party_licenses/StevenBlack-hosts-license.txt"},
             ],
         })
@@ -179,18 +182,21 @@ def make_production_sbom(profile, inventory):
             properties=[{"name": "package", "value": "StevenBlack/hosts"}],
         ))
 
-    # OISD domain data has no recoverable exact snapshot.
+    # OISD domain data, pinned immutable snapshot.
     oisd_entry = find_entry(inventory, "third_party_licenses/oisd-LICENSE.txt")
     if oisd_entry:
         components.append({
             "bom-ref": "component:oisd-nsfw",
             "name": "OISD nsfw domain data",
-            "version": "unavailable",
+            "version": "202612211655",
             "type": "data",
             "licenses": [{"license": {"name": "GPL-3.0"}}],
             "properties": [
                 {"name": "source", "value": "https://nsfw.oisd.nl/domainswild"},
-                {"name": "exactSnapshot", "value": "unavailable; not invented"},
+                {"name": "exactSnapshot", "value": "202612211655"},
+                {"name": "snapshotPath", "value": "third_party_data/oisd_nsfw_domainswild.txt"},
+                {"name": "snapshotSha256", "value": "c2feab310ee0ebf09cf1895763fb7b761a5790e64ca7e3f7f838388b413cf793"},
+                {"name": "acquiredUtc", "value": "2026-12-21T17:18:25Z"},
                 {"name": "licenseFile", "value": "third_party_licenses/oisd-LICENSE.txt"},
             ],
         })

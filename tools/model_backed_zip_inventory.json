@@ -1,7 +1,7 @@
 {
-  "zip": "pornguard-ai-0.14.1-model-backed.zip",
-  "zip_sha256": "d06cb9813020c83e3656b2ea6bbde37185f8743c3f622cd52fa87d7b3c7dc0eb",
-  "zip_size": 27225562,
+  "zip": "pornguard-ai-0.14.2-model-backed.zip",
+  "zip_sha256": "23488beebb79c27326e0f7f48ffe44f10f93af0cbb8f9576e0df6f7ea68724b7",
+  "zip_size": 27424869,
   "file_count": 88,
   "files": [
     {
@@ -76,8 +76,8 @@
     },
     {
       "path": "blocklist-meta.json",
-      "size": 136,
-      "sha256": "58e42229b46a50a619ede35aab0259f34832550405b1cbd12384f11d2786179d"
+      "size": 187,
+      "sha256": "cb343d111f80460f0cfa5c7c8960eabbd2349124dba04a15ad9a8e00fae32f22"
     },
     {
       "path": "blocklist.txt",
@@ -217,7 +217,7 @@
     {
       "path": "manifest.json",
       "size": 1532,
-      "sha256": "9999bc8a754f888b3c33d151e5cd7017aec3dfd7b69e4868f863728f8aa66f38"
+      "sha256": "6b05d3977c67b1108cbb47b78dc9e20db5a856b30975bfb68fa1abb8eb27f289"
     },
     {
       "path": "message_validation.js",
@@ -346,8 +346,8 @@
     },
     {
       "path": "rules/adult.json",
-      "size": 9848770,
-      "sha256": "e06128bd6896b438090444d22ef15f658b6616629f2c32f372ceeb11692d733c"
+      "size": 10493840,
+      "sha256": "6d8a1e24f923cde3a4c9b352d5e8bb15a40479f4a177e04aa2414489a0b41f17"
     },
     {
       "path": "settings.js",

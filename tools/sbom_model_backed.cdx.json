@@ -17,7 +17,7 @@
       },
       {
         "name": "package_sha256",
-        "value": "d06cb9813020c83e3656b2ea6bbde37185f8743c3f622cd52fa87d7b3c7dc0eb"
+        "value": "23488beebb79c27326e0f7f48ffe44f10f93af0cbb8f9576e0df6f7ea68724b7"
       },
       {
         "name": "sourceCommit",
@@ -308,7 +308,7 @@
     {
       "bom-ref": "component:stevenblack-hosts",
       "name": "StevenBlack hosts porn-only domain data",
-      "version": "unavailable",
+      "version": "8f043bbc6051809afd4507ccf145aa1e04a56695",
       "type": "data",
       "purl": "pkg:github/stevenblack/hosts",
       "licenses": [
@@ -325,7 +325,19 @@
         },
         {
           "name": "exactRevision",
-          "value": "unavailable; not invented"
+          "value": "8f043bbc6051809afd4507ccf145aa1e04a56695"
+        },
+        {
+          "name": "snapshotPath",
+          "value": "third_party_data/stevenblack_hosts_porn-only.txt"
+        },
+        {
+          "name": "snapshotSha256",
+          "value": "87111b33d4bb86f4d61914ad79436d46ddff52840db455aad1c16afe10a96fe7"
+        },
+        {
+          "name": "acquiredUtc",
+          "value": "2026-12-21T17:18:25Z"
         },
         {
           "name": "licenseFile",
@@ -353,7 +365,7 @@
     {
       "bom-ref": "component:oisd-nsfw",
       "name": "OISD nsfw domain data",
-      "version": "unavailable",
+      "version": "202612211655",
       "type": "data",
       "licenses": [
         {
@@ -369,7 +381,19 @@
         },
         {
           "name": "exactSnapshot",
-          "value": "unavailable; not invented"
+          "value": "202612211655"
+        },
+        {
+          "name": "snapshotPath",
+          "value": "third_party_data/oisd_nsfw_domainswild.txt"
+        },
+        {
+          "name": "snapshotSha256",
+          "value": "c2feab310ee0ebf09cf1895763fb7b761a5790e64ca7e3f7f838388b413cf793"
+        },
+        {
+          "name": "acquiredUtc",
+          "value": "2026-12-21T17:18:25Z"
         },
         {
           "name": "licenseFile",

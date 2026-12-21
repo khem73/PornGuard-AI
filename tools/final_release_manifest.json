@@ -15,15 +15,16 @@
       "packageBuildBranch": "fix/sprint27-package-provenance-closure"
     },
     {
-      "name": "dist/pornguard-ai-0.14.1-model-backed.zip",
-      "size": 27225562,
-      "sha256": "d06cb9813020c83e3656b2ea6bbde37185f8743c3f622cd52fa87d7b3c7dc0eb",
+      "name": "dist/pornguard-ai-0.14.2-model-backed.zip",
+      "size": 27424869,
+      "sha256": "23488beebb79c27326e0f7f48ffe44f10f93af0cbb8f9576e0df6f7ea68724b7",
       "inventory": "tools/model_backed_zip_inventory.json",
       "fileCount": 88,
       "profile": "model-backed",
-      "buildManifest": "dist/pornguard-ai-0.14.1-model-backed-build-manifest.json",
+      "buildManifest": "dist/pornguard-ai-0.14.2-model-backed-build-manifest.json",
       "packageBuildCommit": "94cd1919de4befc07544f425fe20cd240280bc00",
-      "packageBuildBranch": "fix/sprint27-package-provenance-closure"
+      "packageBuildBranch": "fix/sprint29-final-ai-release-candidate",
+      "version": "0.14.2"
     }
   ],
   "model": {
@@ -37,12 +38,12 @@
   "sboms": [
     {
       "path": "tools/sbom_public.json",
-      "sha256": "22a509265939e10e1db74633a19a6f9e8a193c90f2b51524c4fd25993c83a6d2",
+      "sha256": "6b8b4b660dcd0c414d2de9dcec88c1b510335c3ebad13cb5fae1dc6a70205d0a",
       "profile": "public"
     },
     {
       "path": "tools/sbom_model_backed.json",
-      "sha256": "e763c292561c6baad65e57571e9722eed33e08471fe6576972295ce737d09bcb",
+      "sha256": "c48e6976b0a54311b0840b6a6477048122827cff39d2f8957cf462c010ac6b62",
       "profile": "model-backed"
     },
     {
@@ -110,8 +111,6 @@
     "contractor and contributor ownership pending",
     "public distribution authorization pending",
     "OSV did not query Hugging Face model PURL",
-    "StevenBlack exact revision unavailable",
-    "OISD exact snapshot unavailable",
     "Emscripten and musl identities not established",
     "bandit low and medium findings documented",
     "demo screenshots not captured",
@@ -133,7 +132,7 @@
   "packageBuildRef": "fix/sprint27-package-provenance-closure",
   "packageIntegrationCommit": "7c192882ec1cdf853289947140e224be99aa73df",
   "securityScanBranch": "fix/sprint26-release-evidence-integrity",
-  "finalEvidenceBranch": "fix/sprint28-licensing-closure-final-production-qualification",
+  "finalEvidenceBranch": "fix/sprint29-final-ai-release-candidate",
   "finalEvidenceCommit": "c5493b9a799567162b5f27804568091727fd93d9",
   "releaseEvidence": {
     "sprint": 28,
@@ -152,6 +151,7 @@
     "qualificationResult": {
       "path": "tools/qualification/qualification_result.json",
       "sha256": "9756d0849c4574a2f0e0f74ebbcd790cc8992574829d9369759e833e534f5e81"
-    }
+    },
+    "clockRecordSha256": "512d1d87256e8554fa6f4446beb68e736eaea28c771ae979d1d51816a6c8105f"
   }
 }

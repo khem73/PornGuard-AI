@@ -13,9 +13,9 @@ Source SHA: `94cd1919de4befc07544f425fe20cd240280bc00`
   - SHA-256: `0a667fa0549f5d1009a06e7be35d376133818473e7db0646a5c5e494e1ee347c`
   - Size: 5352569 bytes
   - Files: 72
-- Model-backed package: `dist/pornguard-ai-0.14.1-model-backed.zip`
-  - SHA-256: `d06cb9813020c83e3656b2ea6bbde37185f8743c3f622cd52fa87d7b3c7dc0eb`
-  - Size: 27225562 bytes
+- Model-backed package: `dist/pornguard-ai-0.14.2-model-backed.zip`
+  - SHA-256: `23488beebb79c27326e0f7f48ffe44f10f93af0cbb8f9576e0df6f7ea68724b7`
+  - Size: 27424869 bytes
   - Files: 88
 
 Model:

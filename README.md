@@ -78,39 +78,37 @@ The staging path is dist/staging/<profile>/extension.
 
 ## Verification status
 
-## Browser smoke evidence (21 December 2026)
+## Browser acceptance evidence (Sprint 27/28, 21 December 2026)
 
-The committed source-tree smoke reports record 17/17 checks in each browser:
+Exact generated ZIP files were installed in clean browser profiles.
 
-- Microsoft Edge 159.0.4402.72:
-  tools/browser_smoke_report.json
-- Google Chrome 159.0.8154.113:
-  tools/browser_smoke_chrome_report.json
+**Model-backed profile** (NotSoSafety FP32 + ONNX Runtime Web):
+- Google Chrome: 27/27 checks passed (tools/qual_modelbacked_chrome.json)
+- Microsoft Edge: 27/27 checks passed (tools/qual_modelbacked_edge.json)
 
-Both reports include a real NotSoSafety FP32 inference run on harmless generated
-synthetic fixtures, four output labels, the extension message path, queue
-backpressure checks and a missing-model failure check that does not return a
-successful safe verdict.
+**Model-free profile** (site/domain and keyword filtering only):
+- Google Chrome: 17/17 checks passed (tools/qual_public_chrome.json)
+- Microsoft Edge: 17/17 checks passed (tools/qual_public_edge.json)
 
-These scripts copy the source extension into a temporary profile, add a
-test-only permission and a test-only self-test page. They do **not** install
-the exact generated ZIP files. Therefore source-tree browser smoke and
-synthetic-image inference have passed, but final packaged-ZIP acceptance is
-still pending.
+These checks cover extension installation and startup, cold/warm model
+initialization, real inference on harmless synthetic fixtures, error and
+malformed-input handling, offscreen lifecycle and queue recovery, settings
+persistence, blocking rule installation and application, false-positive
+protection with benign cases, network and permissions behaviour, and console
+errors. They use synthetic fixtures only. They are not proof of real-world
+accuracy or recall, and they are not proof of universal protection.
 
 The following gaps remain open:
 
-- Edge packaged model-backed ZIP end-to-end verification: **NOT RUN**.
-- Chrome packaged model-backed ZIP end-to-end verification: **NOT RUN**.
 - Clean-checkout rebuild and independent inspection of the exact ZIP artifacts:
-  **PENDING**.
+  **PENDING** (Sprint 29 rebuild of 0.14.2).
 - Project-specific precision/recall qualification: **NOT MEASURED**.
 - Real-world feed/video coverage: **NOT VERIFIED**.
 - Full network/privacy audit: **PENDING**.
-- Security scanner results and packaged-build security inspection: **PENDING**.
 - Independent training-data/upstream-rights review: **PENDING**.
 - Contractor/contributor ownership evidence: **PENDING**.
 - Final AGPL and complete third-party distribution review: **PENDING**.
+- Public distribution authorization: **false**.
 
 Unit and policy-path test results in sprint handovers are contractor-reported;
 they are not a substitute for the browser, package and independent review gates

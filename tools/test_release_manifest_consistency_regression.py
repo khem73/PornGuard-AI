@@ -46,9 +46,9 @@ def make_fixture(root):
         shutil.copy2(src, dst)
     dist = fixture / "dist"
     dist.mkdir(exist_ok=True)
-    for archive in (ROOT / "dist").glob("pornguard-ai-0.14.1-*.zip"):
+    for archive in (ROOT / "dist").glob("pornguard-ai-*.zip"):
         shutil.copy2(archive, dist / archive.name)
-    for bm in (ROOT / "dist").glob("pornguard-ai-0.14.1-*-build-manifest.json"):
+    for bm in (ROOT / "dist").glob("pornguard-ai-*-build-manifest.json"):
         shutil.copy2(bm, dist / bm.name)
     for report in (ROOT / "tools").glob("qual_*.json"):
         shutil.copy2(report, fixture / "tools" / report.name)
