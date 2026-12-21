@@ -1,28 +1,144 @@
-"""Generate a minimal SBOM for shipped extension files."""
+#!/usr/bin/env python3
+"""Generate a lightweight JSON SBOM from a package inventory."""
 
-from __future__ import annotations
-
+import argparse
 import hashlib
 import json
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-EXT = os.path.join(ROOT, "extension")
 
-components = []
-for dirpath, _, files in os.walk(EXT):
-    for name in files:
-        path = os.path.join(dirpath, name)
-        rel = os.path.relpath(path, ROOT)
-        h = hashlib.sha256()
-        with open(path, "rb") as f:
-            for chunk in iter(lambda: f.read(65536), b""):
-                h.update(chunk)
-        components.append({"name": rel, "sha256": h.hexdigest(), "size": os.path.getsize(path)})
 
-sbom = {"format": "pornguard-sbom/1", "componentCount": len(components), "components": components}
-out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sbom.json")
-with open(out, "w", encoding="utf-8") as f:
-    json.dump(sbom, f, indent=2)
-print(f"components: {len(components)}")
-print(f"sbom: {out}")
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def load_inventory(path):
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def make_sbom(profile, inventory):
+    components = []
+    # Project itself
+    components.append({
+        "name": "PornGuard AI",
+        "version": "0.14.1",
+        "type": "application",
+        "license": "AGPL-3.0",
+        "supplier": "PornGuard AI project",
+        "classification": "first-party",
+    })
+    # Model artifact if present
+    model_entry = next((f for f in inventory["files"] if f["path"] == "models/notsosafety-nano.onnx"), None)
+    if model_entry:
+        components.append({
+            "name": "NotSoSafety vision nano",
+            "version": "v0.10-preview",
+            "type": "machine-learning-model",
+            "license": "Apache-2.0",
+            "purl": "pkg:huggingface/NotSoCompany/notsosafety-vision-nano@2b91a4a71e722fd2029d9a6d06f63022a8750fe5",
+            "hashes": [{"alg": "SHA-256", "content": model_entry["sha256"]}],
+            "properties": [
+                {"name": "revision", "value": "2b91a4a71e722fd2029d9a6d06f63022a8750fe5"},
+                {"name": "size", "value": str(model_entry["size"])},
+            ],
+        })
+    # ONNX Runtime files
+    for ort_name in ("ort.wasm.min.mjs", "ort-wasm-simd-threaded.mjs", "ort-wasm-simd-threaded.wasm"):
+        entry = next((f for f in inventory["files"] if f["path"] == f"vendor/ort/{ort_name}"), None)
+        if entry:
+            components.append({
+                "name": "onnxruntime-web",
+                "version": "1.31.1",
+                "type": "library",
+                "license": "MIT",
+                "scope": "required",
+                "hashes": [{"alg": "SHA-256", "content": entry["sha256"]}],
+                "properties": [{"name": "file", "value": entry["path"]}],
+            })
+    # NotSoSafety license/notice/credits
+    for p in ("third_party_licenses/notsosafety/LICENSE", "third_party_licenses/notsosafety/NOTICE", "third_party_licenses/notsosafety/CREDITS.jsonl.gz"):
+        entry = next((f for f in inventory["files"] if f["path"] == p), None)
+        if entry:
+            components.append({
+                "name": "NotSoSafety license bundle",
+                "version": "v0.10-preview",
+                "type": "data",
+                "license": "Apache-2.0",
+                "hashes": [{"alg": "SHA-256", "content": entry["sha256"]}],
+                "properties": [{"name": "file", "value": entry["path"]}],
+            })
+    # Public Suffix List
+    entry = next((f for f in inventory["files"] if f["path"] == "vendor/public_suffix_list/LICENSE"), None)
+    if entry:
+        components.append({
+            "name": "Public Suffix List",
+            "version": "d55ac0cfb7319178f9a0fa26a12a5d259a553226",
+            "type": "data",
+            "license": "MPL-2.0",
+            "hashes": [{"alg": "SHA-256", "content": entry["sha256"]}],
+        })
+    # License files present
+    for lic in ("LICENSE", "THIRD_PARTY_NOTICES.md"):
+        entry = next((f for f in inventory["files"] if f["path"] == lic), None)
+        if entry:
+            components.append({
+                "name": lic,
+                "type": "file",
+                "hashes": [{"alg": "SHA-256", "content": entry["sha256"]}],
+            })
+    # Python dev dependencies (development only)
+    req_path = os.path.join(ROOT, "requirements.txt")
+    if os.path.isfile(req_path):
+        with open(req_path, encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line or line.startswith("#"):
+                    continue
+                components.append({
+                    "name": line,
+                    "type": "library",
+                    "scope": "development",
+                    "classification": "development-only",
+                })
+    # Domain list sources are documented but not individually hashed here beyond package files.
+    sbom = {
+        "bomFormat": "CycloneDX",
+        "specVersion": "1.5",
+        "version": 1,
+        "metadata": {
+            "component": {
+                "name": "PornGuard AI",
+                "version": "0.14.1",
+                "type": "application",
+            },
+            "profile": profile,
+            "package_sha256": inventory["zip_sha256"],
+        },
+        "components": components,
+    }
+    return sbom
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--profile", required=True)
+    parser.add_argument("--inventory", required=True)
+    parser.add_argument("--out", required=True)
+    args = parser.parse_args()
+    inventory = load_inventory(args.inventory)
+    sbom = make_sbom(args.profile, inventory)
+    with open(args.out, "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(sbom, fh, indent=2)
+        fh.write("\n")
+    print(f"wrote {args.out}")
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+

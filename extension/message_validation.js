@@ -8,8 +8,17 @@ export const ALLOWED_MESSAGE_TYPES = Object.freeze([
   "rememberMedia",
   "activityEvent",
   "status",
+  "warmUp",
+  "engineStatus",
   "getSettings",
   "setSettings",
+  "resetActivity",
+  "refreshBlocklist",
+  "refreshRules",
+  "ruleStatus",
+  "forgetMemory",
+  "signedUpdateStatus",
+  "applySignedUpdate",
 ]);
 
 export const MAX_PAYLOAD_BYTES = 20 * 1024 * 1024;

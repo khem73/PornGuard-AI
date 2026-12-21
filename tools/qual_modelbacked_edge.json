@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-21 19:29:42",
+  "browser": "Microsoft Edge 159.0.4402.72",
+  "zip": "pornguard-ai-0.14.1-model-backed.zip",
+  "zip_sha256": "d93fbee489cf5beed9f8b1c7004c5a701932a27acbc5065780cf717f6212ab65",
+  "manifest_at_root": true,
+  "distribution_status": {
+    "schema_version": 1,
+    "status": "REVIEW_CANDIDATE_ONLY",
+    "build_profile": "model-backed",
+    "public_distribution_authorized": false,
+    "notice": "A successful build is not authorization for public distribution or store submission."
+  },
+  "model_sha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+  "checks": [
+    {
+      "name": "manifest at package root",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "distribution status review candidate",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "public distribution not authorized",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "extension loaded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "popup available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "options available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "onboarding available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dashboard available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "malformed input not treated as safe",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "console_errors": [],
+  "results": {
+    "popup": "AI starting. The first check takes a few seconds.",
+    "options": "AI ready \u00b7 0 flagged items remembered",
+    "onboarding": "",
+    "dashboard": "",
+    "classify_synthetic": {
+      "verdict": "safe",
+      "explicit_score": 0.03595966100692749,
+      "suggestive_score": 0.0223405659198761,
+      "sensitivity": "medium",
+      "modelVersion": "v0.10-preview",
+      "evidence": {
+        "schema": "pornguard-evidence/1",
+        "provider": "notsosafety-nano-experimental",
+        "model": "notsosafety-nano",
+        "modelVersion": "v0.10-preview",
+        "status": "ok",
+        "type": "multilabel",
+        "category": "safe",
+        "explicitScore": 0.03595966100692749,
+        "suggestiveScore": 0.0223405659198761,
+        "score": 0.03595966100692749,
+        "classes": [
+          {
+            "label": "vision/sexual/explicit",
+            "score": 0.03595966100692749
+          },
+          {
+            "label": "vision/violence/gore",
+            "score": 0.0028564631938934326
+          },
+          {
+            "label": "vision/sexual/suggestive",
+            "score": 0.0223405659198761
+          },
+          {
+            "label": "vision/medium/photo",
+            "score": 0.018750548362731934
+          }
+        ],
+        "regions": [],
+        "inputDims": [
+          256,
+          256
+        ],
+        "provenance": {
+          "adapter": "classification_contract_v2",
+          "kind": "multilabel",
+          "labels": [
+            "vision/sexual/explicit",
+            "vision/violence/gore",
+            "vision/sexual/suggestive",
+            "vision/medium/photo"
+          ],
+          "approvedMappingVersion": "notsosafety-nano-experimental-policy-v1",
+          "mappingValidated": true,
+          "policyMappingVersion": "notsosafety-nano-experimental-policy-v1",
+          "thresholdProfile": "block",
+          "styleCut": 0.5,
+          "isPhoto": false,
+          "photoScore": 0.018750548362731934,
+          "explicitThreshold": 0.9389947652816772,
+          "suggestiveThreshold": 0.9313977360725403,
+          "revision": "2b91a4a71e722fd2029d9a6d06f63022a8750fe5",
+          "executionProvider": "wasm"
+        },
+        "error": null
+      },
+      "forceUncertain": false,
+      "orchestration": {
+        "version": "pornguard-ai-orchestrator/1",
+        "stages": [
+          "primary",
+          "fusion"
+        ],
+        "secondaryInvoked": false,
+        "fusedCategory": "safe",
+        "fusedReasonCode": "model-agreement",
+        "contributors": [
+          "notsosafety-nano"
+        ]
+      },
+      "moderationDecision": "allow",
+      "moderationReasonCode": "ordinary-content",
+      "moderationPolicyVersion": "pornguard-moderation-policy/2",
+      "moderationCategory": "ordinary",
+      "moderationProfile": "balanced",
+      "mediaKind": "image"
+    },
+    "classify_malformed": {
+      "error": "ai-unavailable"
+    },
+    "warmup": {
+      "ready": true,
+      "ms": 0
+    }
+  },
+  "extension_name": "PornGuard AI - Content Blocker",
+  "extension_version": "0.14.1",
+  "os": "win32 Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "extension_id": "llmlmlfdblipinjgkckfdpennnoadhcp"
+}
