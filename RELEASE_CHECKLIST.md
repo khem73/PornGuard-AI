@@ -84,18 +84,30 @@ or collect sensitive test material.
 
 ## Gate 5 — Browser and user-journey verification
 
-- [ ] Install the actual staged model-backed package in a clean Edge profile.
-- [ ] Verify real NotSoSafety inference on harmless synthetic fixtures.
-- [ ] Verify image discovery, result delivery, policy action and UI status.
+- [x] Source-tree smoke harness ran in Edge 159.0.4402.72 — 17/17 checks;
+      report: tools/browser_smoke_report.json.
+- [x] Source-tree smoke harness ran in Chrome 159.0.8154.113 — 17/17 checks;
+      report: tools/browser_smoke_chrome_report.json.
+- [x] Both source-tree smoke reports include real NotSoSafety FP32 inference
+      on harmless generated synthetic fixtures and failure handling.
+- [ ] Install the exact generated model-backed ZIP in a clean Edge profile.
+- [ ] Install the exact generated model-backed ZIP in a clean Chrome profile.
+- [ ] Verify image discovery, actual model inference, policy action and UI
+      status using the packaged ZIP, not a source-tree copy.
 - [ ] Verify supported video surfaces separately; unsupported captures remain
       explicitly unsupported/uncertain.
 - [ ] Verify startup, service-worker restart, offscreen lifecycle, tab close,
-      navigation, timeout and recovery.
-- [ ] Verify onboarding, settings, profiles and diagnostic export.
-- [ ] Repeat the applicable test suite in a clean Chrome profile.
+      navigation, timeout and recovery in the packaged ZIP.
+- [ ] Verify onboarding, settings, profiles and diagnostic export in the
+      packaged ZIP.
 - [ ] Record exact OS/browser versions, package hashes, console errors,
       screenshots and machine-readable results.
-- [ ] Do not mark a browser passed if the tests were not actually run.
+- [ ] Do not mark a packaged browser passed if the ZIP itself was not run.
+
+**Qualification note:** the existing browser smoke harness copies the source
+extension to a temporary profile, adds a test-only permission and a test-only
+self-test page. Its 17/17 results are valid source-tree smoke evidence, not
+proof that either generated ZIP passed browser acceptance.
 
 ## Gate 6 — Privacy and security
 
