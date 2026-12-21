@@ -1,4 +1,4 @@
-# Privacy and Permissions Report
+# Privacy and Permissions Report — Sprint 28
 
 Date: 21 December 2026
 
@@ -7,7 +7,7 @@ Date: 21 December 2026
 - `storage`: settings, cache, activity and diagnostics.
 - `declarativeNetRequest`: site blocking and redirect rules.
 - `alarms`: periodic blocklist refresh.
-- `offscreen`: local ONNX inference document.
+- `offscreen`: local ONNX inference document (model-backed profile only).
 
 ## Host permissions
 
@@ -18,9 +18,21 @@ Date: 21 December 2026
 
 - Model inference runs locally in an offscreen document.
 - `chrome.runtime.getURL(...)` fetches are internal extension resources, not external AI API calls.
-- Optional blocklist refresh may fetch a remote ruleset.
+- Optional blocklist refresh may fetch a remote ruleset (disabled by default in public beta).
 - Build-time model download is separate from runtime inference.
+- No runtime telemetry endpoint identified in shipped code; diagnostics stored locally.
 
-## Privacy policy
+## Data handling
 
-- `store/privacy.html` remains marked DRAFT until claims are verified.
+- Page and media processing occurs locally in the browser.
+- Persistent storage holds settings, cache, activity and diagnostics.
+- Media memory is held in browser memory during processing; not transmitted.
+- No external network request for inference.
+
+## Privacy status
+
+- Privacy review pending.
+- `store/privacy.html` remains DRAFT until claims are verified.
+- Consumer privacy notice updated to describe actual behaviour; remains draft.
+EOF
+echo done

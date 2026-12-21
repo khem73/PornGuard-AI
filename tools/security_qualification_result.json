@@ -134,5 +134,5 @@
   "packageBuildCommit": "94cd1919de4befc07544f425fe20cd240280bc00",
   "packageBuildBranch": "fix/sprint27-package-provenance-closure",
   "packageIntegrationCommit": "7c192882ec1cdf853289947140e224be99aa73df",
-  "finalEvidenceBranch": "fix/sprint27-package-provenance-closure"
+  "finalEvidenceBranch": "fix/sprint28-licensing-closure-final-production-qualification"
 }

@@ -90,3 +90,33 @@ The model-backed build is a review candidate only. The builder must carry
 MODEL_DISTRIBUTION_STATUS.json stating that public distribution is not
 authorized. No store upload, public release, or commercial launch is approved
 by this document.
+
+---
+
+## Sprint 28 update
+
+### NotSoSafety model rights
+- Pinned revision: 2b91a4a71e722fd2029d9a6d06f63022a8750fe5
+- Artifact SHA-256: 286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675
+- Apache-2.0 LICENSE, NOTICE and CREDITS.jsonl.gz preserved under extension/third_party_licenses/notsosafety/.
+- Publisher grant covers redistribution subject to Apache-2.0 conditions; independent legal confirmation pending.
+- Training data not independently audited; training_data_cleared remains false.
+
+### OISD and StevenBlack
+- StevenBlack: MIT licence present; upstream revision not individually pinned; status PENDING INDEPENDENT REVIEW.
+- oisd: GPL-3.0 documented; exact snapshot not pinned; status BLOCKED pending GPL compatibility review.
+
+### Other dependencies
+- ONNX Runtime Web 1.31.1: MIT, cleared.
+- Emscripten and musl: exact upstream identities not established; status PENDING INDEPENDENT REVIEW.
+- Public Suffix List: MPL-2.0, cleared.
+- Icons and packaged assets: status PENDING INDEPENDENT REVIEW.
+
+### AGPL and source obligations
+- Root and packaged licence files present. Corresponding source availability requires qualified review.
+- Source-availability and notice checklist per profile recorded in THIRD_PARTY_LICENSE_AUDIT.md.
+
+### Final decision
+- Model-free package: NO-GO (pending rights, privacy, ownership, legal review).
+- Model-backed package: NO-GO (pending rights, privacy, ownership, legal review).
+- Public distribution authorization remains false.

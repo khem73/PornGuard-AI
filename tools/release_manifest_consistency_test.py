@@ -136,6 +136,31 @@ def validate_release_evidence(root=ROOT):
     if "all three sboms" not in cyclonedx_detail.lower():
         errors.append("security_qualification_result.json: CycloneDX does not cover all three SBOMs")
 
+    # Qualification result must identify source commit, branch, timestamp and evidence references.
+    qual_result_path = os.path.join(here, "qualification", "qualification_result.json")
+    if os.path.isfile(qual_result_path):
+        try:
+            qual = _read_json(qual_result_path)
+        except Exception as exc:
+            errors.append(f"qualification/qualification_result.json: cannot read: {exc}")
+            qual = {}
+        if qual.get("sourceCommit") not in (None, expected_commit):
+            errors.append("qualification/qualification_result.json: stale source commit")
+        if qual.get("branch") not in (None, evidence_branch):
+            errors.append("qualification/qualification_result.json: branch does not identify evidence branch")
+        if qual.get("evidenceBranch") not in (None, evidence_branch):
+            errors.append("qualification/qualification_result.json: stale evidenceBranch")
+        if not qual.get("timestamp"):
+            errors.append("qualification/qualification_result.json: missing timestamp")
+        if qual.get("modelSha256") not in (None, expected_model_hash):
+            errors.append("qualification/qualification_result.json: stale model hash")
+        if not isinstance(qual.get("evidenceReferences"), list) or not qual.get("evidenceReferences"):
+            errors.append("qualification/qualification_result.json: missing evidence references")
+        else:
+            for ref in qual.get("evidenceReferences"):
+                if not os.path.isfile(os.path.join(root, ref)):
+                    errors.append(f"qualification/qualification_result.json: missing evidence reference {ref}")
+
     # Release reports must cite package metadata, provenance, and security metadata.
     report_paths = [
         "FINAL_PRODUCTION_QUALIFICATION_HARDENING_REPORT.md",

@@ -19,6 +19,8 @@ REQUIRED_FILES = [
     "MODEL_BACKED_PRODUCTION_QUALIFICATION_REPORT.md",
     "tools/final_release_manifest.json",
     "tools/security_qualification_result.json",
+    "tools/qualification/qualification_result.json",
+    "tools/qualification/model_contract_report.json",
     "tools/sbom_purl_validation.json",
     "tools/public_beta_zip_inventory.json",
     "tools/model_backed_zip_inventory.json",

@@ -1,8 +1,9 @@
 {
   "repository": "khem73/PornGuard-AI",
-  "branch": "feature/sprint30-model-qualification",
+  "branch": "fix/sprint26-release-evidence-integrity",
   "sourceCommit": "94cd1919de4befc07544f425fe20cd240280bc00",
-  "timestamp": "2026-12-21T16:45:45Z",
+  "evidenceBranch": "fix/sprint26-release-evidence-integrity",
+  "timestamp": "2026-12-21T17:05:00Z",
   "durationSeconds": 1.42,
   "model": "notsosafety-nano",
   "modelVersion": "v0.10-preview",
@@ -54,5 +55,12 @@
     }
   ],
   "failedMandatoryGates": [],
-  "status": "QUALIFIED_FOR_FURTHER_BROWSER_TESTING"
+  "status": "QUALIFIED_FOR_FURTHER_BROWSER_TESTING",
+  "evidenceReferences": [
+    "tools/qualification/model_contract_report.json",
+    "tools/qual_public_chrome.json",
+    "tools/qual_public_edge.json",
+    "tools/qual_modelbacked_chrome.json",
+    "tools/qual_modelbacked_edge.json"
+  ]
 }
