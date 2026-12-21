@@ -19,8 +19,10 @@ advice.
 | Contractor/contributor ownership | **Pending** | Obtain and review actual written agreements and contribution provenance |
 | Other third-party notices | **Pending final audit** | Reconcile exact package inventory and upstream versions/commits |
 | NudeNet | Excluded | Do not add back without separate rights clearance |
-| Edge source-tree browser smoke | **PASS — 17/17** | Edge 159.0.4402.72; real NotSoSafety inference on generated benign fixtures; report: tools/browser_smoke_report.json. Tests a temporary copy of extension/, not the final ZIP. |
-| Chrome source-tree browser smoke | **PASS — 17/17** | Chrome 159.0.8154.113; real NotSoSafety inference on generated benign fixtures; report: tools/browser_smoke_chrome_report.json. Tests a temporary copy of extension/, not the final ZIP. |
+| Edge exact-ZIP acceptance (model-backed) | **PASS — 27/27** | Clean Edge profile; tools/qual_modelbacked_edge.json |
+| Chrome exact-ZIP acceptance (model-backed) | **PASS — 27/27** | Clean Chrome profile; tools/qual_modelbacked_chrome.json |
+| Edge exact-ZIP acceptance (model-free) | **PASS — 17/17** | Clean Edge profile; tools/qual_public_edge.json |
+| Chrome exact-ZIP acceptance (model-free) | **PASS — 17/17** | Clean Chrome profile; tools/qual_public_chrome.json |
 | Real model inference | **PASS for source-tree smoke fixtures** | Pinned FP32 model, four outputs, WASM provider and messaging path exercised in Edge and Chrome. Actual ZIP installation/inference remains unverified. |
 | Project-specific precision/recall | **NOT MEASURED** | Do not claim an accuracy percentage |
 | Real video-feed coverage | **NOT VERIFIED** | Test only supported surfaces using benign fixtures |
