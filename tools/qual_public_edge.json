@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-21 20:08:42",
+  "browser": "Microsoft Edge 159.0.4402.72",
+  "zip": "pornguard-ai-0.14.1-public-beta.zip",
+  "zip_sha256": "cf6056675fbe6489047810b98f3beb2ad03f2f1f305aff111a6bbf13e7f6e906",
+  "manifest_at_root": true,
+  "distribution_status": {
+    "schema_version": 1,
+    "status": "REVIEW_CANDIDATE_ONLY",
+    "build_profile": "public",
+    "public_distribution_authorized": false,
+    "notice": "A successful build is not authorization for public distribution or store submission."
+  },
+  "model_sha256": null,
+  "checks": [
+    {
+      "name": "manifest at package root",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "distribution status review candidate",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "public distribution not authorized",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "extension loaded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "popup available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "options available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "onboarding available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dashboard available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "malformed input not treated as safe",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "warmup reports model-free package",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "engine status reports model-free package",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "synthetic classification reports model-free",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all deeper synthetic classifications report model-free",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "console_errors": [],
+  "results": {
+    "popup": "AI image detection is unavailable in this build. Site and keyword filtering still work, but pictures and videos are not checked.",
+    "options": "AI image detection is unavailable in this build. Site and keyword filtering still work, but pictures and videos are not checked.",
+    "onboarding": "",
+    "dashboard": "",
+    "classify_synthetic": {
+      "error": "ai-unavailable",
+      "reason": "model-not-bundled",
+      "modelFree": true
+    },
+    "classify_malformed": {
+      "error": "ai-unavailable",
+      "reason": "model-not-bundled",
+      "modelFree": true
+    },
+    "engine_status": {
+      "ready": false,
+      "loading": false,
+      "unavailable": "model-not-bundled",
+      "modelFree": true,
+      "provider": "none",
+      "queue": 0,
+      "modelSha256": null,
+      "remembered": 0
+    },
+    "classify_multi": [
+      {
+        "rgb": [
+          120,
+          80,
+          60
+        ],
+        "result": {
+          "error": "ai-unavailable",
+          "reason": "model-not-bundled",
+          "modelFree": true
+        }
+      },
+      {
+        "rgb": [
+          30,
+          120,
+          200
+        ],
+        "result": {
+          "error": "ai-unavailable",
+          "reason": "model-not-bundled",
+          "modelFree": true
+        }
+      },
+      {
+        "rgb": [
+          200,
+          200,
+          200
+        ],
+        "result": {
+          "error": "ai-unavailable",
+          "reason": "model-not-bundled",
+          "modelFree": true
+        }
+      }
+    ],
+    "warmup": {
+      "error": "ai-unavailable",
+      "reason": "model-not-bundled",
+      "modelFree": true
+    }
+  },
+  "extension_name": "PornGuard AI - Model-Free Public Beta",
+  "extension_version": "0.14.1",
+  "os": "win32 Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "extension_id": "fbbildfeecdpibcjlejdjnfoacbaeibn"
+}

@@ -8,23 +8,44 @@
       "version": "0.14.1",
       "type": "application"
     },
-    "profile": "public",
-    "package_sha256": "1a88db84c012cb95e76d6ebc928cbf4fdd1d57e26126b958bb2e1c61b6ccf191"
+    "properties": [
+      {
+        "name": "profile",
+        "value": "public"
+      },
+      {
+        "name": "package_sha256",
+        "value": "cf6056675fbe6489047810b98f3beb2ad03f2f1f305aff111a6bbf13e7f6e906"
+      }
+    ]
   },
   "components": [
     {
       "name": "PornGuard AI",
       "version": "0.14.1",
       "type": "application",
-      "license": "AGPL-3.0",
-      "supplier": "PornGuard AI project",
-      "classification": "first-party"
+      "licenses": [
+        {
+          "license": {
+            "name": "AGPL-3.0"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "PornGuard AI project"
+      }
     },
     {
       "name": "NotSoSafety license bundle",
       "version": "v0.10-preview",
-      "type": "data",
-      "license": "Apache-2.0",
+      "type": "file",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
       "hashes": [
         {
           "alg": "SHA-256",
@@ -41,8 +62,14 @@
     {
       "name": "NotSoSafety license bundle",
       "version": "v0.10-preview",
-      "type": "data",
-      "license": "Apache-2.0",
+      "type": "file",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
       "hashes": [
         {
           "alg": "SHA-256",
@@ -59,8 +86,14 @@
     {
       "name": "NotSoSafety license bundle",
       "version": "v0.10-preview",
-      "type": "data",
-      "license": "Apache-2.0",
+      "type": "file",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
       "hashes": [
         {
           "alg": "SHA-256",
@@ -95,34 +128,48 @@
       ]
     },
     {
-      "name": "nudenet>=3.4",
-      "type": "library",
-      "scope": "development",
-      "classification": "development-only"
-    },
-    {
       "name": "flask>=3.0",
       "type": "library",
-      "scope": "development",
-      "classification": "development-only"
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "development-only",
+          "value": "true"
+        }
+      ]
     },
     {
       "name": "pillow>=10.0",
       "type": "library",
-      "scope": "development",
-      "classification": "development-only"
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "development-only",
+          "value": "true"
+        }
+      ]
     },
     {
       "name": "requests>=2.31",
       "type": "library",
-      "scope": "development",
-      "classification": "development-only"
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "development-only",
+          "value": "true"
+        }
+      ]
     },
     {
       "name": "numpy>=1.26",
       "type": "library",
-      "scope": "development",
-      "classification": "development-only"
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "development-only",
+          "value": "true"
+        }
+      ]
     }
   ]
 }

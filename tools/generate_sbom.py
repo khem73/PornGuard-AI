@@ -29,9 +29,8 @@ def make_sbom(profile, inventory):
         "name": "PornGuard AI",
         "version": "0.14.1",
         "type": "application",
-        "license": "AGPL-3.0",
-        "supplier": "PornGuard AI project",
-        "classification": "first-party",
+        "licenses": [{"license": {"name": "AGPL-3.0"}}],
+        "supplier": {"name": "PornGuard AI project"},
     })
     # Model artifact if present
     model_entry = next((f for f in inventory["files"] if f["path"] == "models/notsosafety-nano.onnx"), None)
@@ -40,7 +39,7 @@ def make_sbom(profile, inventory):
             "name": "NotSoSafety vision nano",
             "version": "v0.10-preview",
             "type": "machine-learning-model",
-            "license": "Apache-2.0",
+            "licenses": [{"license": {"name": "Apache-2.0"}}],
             "purl": "pkg:huggingface/NotSoCompany/notsosafety-vision-nano@2b91a4a71e722fd2029d9a6d06f63022a8750fe5",
             "hashes": [{"alg": "SHA-256", "content": model_entry["sha256"]}],
             "properties": [
@@ -56,7 +55,7 @@ def make_sbom(profile, inventory):
                 "name": "onnxruntime-web",
                 "version": "1.31.1",
                 "type": "library",
-                "license": "MIT",
+                "licenses": [{"license": {"name": "MIT"}}],
                 "scope": "required",
                 "hashes": [{"alg": "SHA-256", "content": entry["sha256"]}],
                 "properties": [{"name": "file", "value": entry["path"]}],
@@ -68,8 +67,8 @@ def make_sbom(profile, inventory):
             components.append({
                 "name": "NotSoSafety license bundle",
                 "version": "v0.10-preview",
-                "type": "data",
-                "license": "Apache-2.0",
+                "type": "file",
+                "licenses": [{"license": {"name": "Apache-2.0"}}],
                 "hashes": [{"alg": "SHA-256", "content": entry["sha256"]}],
                 "properties": [{"name": "file", "value": entry["path"]}],
             })
@@ -79,8 +78,8 @@ def make_sbom(profile, inventory):
         components.append({
             "name": "Public Suffix List",
             "version": "d55ac0cfb7319178f9a0fa26a12a5d259a553226",
-            "type": "data",
-            "license": "MPL-2.0",
+            "type": "file",
+            "licenses": [{"license": {"name": "MPL-2.0"}}],
             "hashes": [{"alg": "SHA-256", "content": entry["sha256"]}],
         })
     # License files present
@@ -103,8 +102,8 @@ def make_sbom(profile, inventory):
                 components.append({
                     "name": line,
                     "type": "library",
-                    "scope": "development",
-                    "classification": "development-only",
+                    "scope": "optional",
+                    "properties": [{"name": "development-only", "value": "true"}],
                 })
     # Domain list sources are documented but not individually hashed here beyond package files.
     sbom = {
@@ -117,8 +116,10 @@ def make_sbom(profile, inventory):
                 "version": "0.14.1",
                 "type": "application",
             },
-            "profile": profile,
-            "package_sha256": inventory["zip_sha256"],
+            "properties": [
+                {"name": "profile", "value": profile},
+                {"name": "package_sha256", "value": inventory["zip_sha256"]},
+            ],
         },
         "components": components,
     }

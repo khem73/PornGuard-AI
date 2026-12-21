@@ -1,0 +1,193 @@
+{
+  "date": "2026-12-21 19:31:09",
+  "browser": "Microsoft Edge 159.0.4402.72",
+  "extension_name": "PornGuard AI - Content Blocker",
+  "extension_version": "0.14.1",
+  "states": {
+    "enabled_operational": {
+      "popup": {
+        "text": "AI ready. 501395 sites on the list. 66 rules active. 0 flagged items remembered.",
+        "dot": "dot ok",
+        "enabled": true
+      },
+      "options": {
+        "text": "AI ready \u00b7 0 flagged items remembered",
+        "dot": "dot ok",
+        "ruleBannerHidden": true,
+        "ruleText": ""
+      }
+    },
+    "disabled": {
+      "popup": {
+        "text": "Protection is off. No sites are blocked and pictures are not checked.",
+        "dot": "dot",
+        "enabled": false
+      },
+      "options": {
+        "text": "Protection is off. No sites are blocked and pictures are not checked.",
+        "dot": "dot",
+        "ruleBannerHidden": true,
+        "ruleText": ""
+      }
+    },
+    "rules_failed": {
+      "popup": {
+        "text": "Site blocking is off. The AI still checks pictures.",
+        "dot": "dot bad",
+        "enabled": true
+      },
+      "options": {
+        "text": "Site blocking is off. The AI still checks pictures.",
+        "dot": "dot bad",
+        "ruleBannerHidden": false,
+        "ruleText": "PornGuard AI could not set its site rules, so no website is blocked. Browser error: test rule failure"
+      }
+    },
+    "partial_rules": {
+      "popup": {
+        "text": "The AI is ready. Sites are blocked, but the block page cannot show.",
+        "dot": "dot warn",
+        "enabled": true
+      },
+      "options": {
+        "text": "The AI is ready. Sites are blocked, but the block page cannot show.",
+        "dot": "dot warn",
+        "ruleBannerHidden": false,
+        "ruleText": "The browser refused the block page link. Websites are blocked with no block page. Browser error: The browser refused the block page link."
+      }
+    },
+    "ai_unavailable": {
+      "popup": {
+        "text": "The AI cannot run here. Site blocking still works.",
+        "dot": "dot bad",
+        "enabled": true
+      },
+      "options": {
+        "text": "The AI cannot run here. Site blocking still works.",
+        "dot": "dot bad",
+        "ruleBannerHidden": true,
+        "ruleText": ""
+      }
+    },
+    "rules_failed_ai_unavailable": {
+      "popup": {
+        "text": "Protection is not working. Site blocking is off and the AI cannot run.",
+        "dot": "dot bad",
+        "enabled": true
+      },
+      "options": {
+        "text": "Protection is not working. Site blocking is off and the AI cannot run.",
+        "dot": "dot bad",
+        "ruleBannerHidden": false,
+        "ruleText": "PornGuard AI could not set its site rules, so no website is blocked. Browser error: test rule failure"
+      }
+    },
+    "disabled_ai_unavailable": {
+      "popup": {
+        "text": "Protection is off. No sites are blocked and pictures are not checked.",
+        "dot": "dot",
+        "enabled": false
+      },
+      "options": {
+        "text": "Protection is off. No sites are blocked and pictures are not checked.",
+        "dot": "dot",
+        "ruleBannerHidden": true,
+        "ruleText": ""
+      }
+    }
+  },
+  "extension_id": "lgilcbonnonfdldccfbdgllbcfkbooog",
+  "no_model_extension_id": "hgaoboonbhebgknjhfcpehnaadibhcmi",
+  "checks": [
+    {
+      "name": "operational popup is green and says AI ready",
+      "ok": true,
+      "detail": "{\"text\": \"AI ready. 501395 sites on the list. 66 rules active. 0 flagged items remembered.\", \"dot\": \"dot ok\", \"enabled\": true}"
+    },
+    {
+      "name": "operational options is green and says AI ready",
+      "ok": true,
+      "detail": "{\"text\": \"AI ready \\u00b7 0 flagged items remembered\", \"dot\": \"dot ok\", \"ruleBannerHidden\": true, \"ruleText\": \"\"}"
+    },
+    {
+      "name": "operational options has no rule banner",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "disabled popup says off and is not green",
+      "ok": true,
+      "detail": "{\"text\": \"Protection is off. No sites are blocked and pictures are not checked.\", \"dot\": \"dot\", \"enabled\": false}"
+    },
+    {
+      "name": "disabled options says off and is not green",
+      "ok": true,
+      "detail": "{\"text\": \"Protection is off. No sites are blocked and pictures are not checked.\", \"dot\": \"dot\", \"ruleBannerHidden\": true, \"ruleText\": \"\"}"
+    },
+    {
+      "name": "failed rules popup is red and does not say AI ready",
+      "ok": true,
+      "detail": "{\"text\": \"Site blocking is off. The AI still checks pictures.\", \"dot\": \"dot bad\", \"enabled\": true}"
+    },
+    {
+      "name": "failed rules options top status is red and names site blocking",
+      "ok": true,
+      "detail": "{\"text\": \"Site blocking is off. The AI still checks pictures.\", \"dot\": \"dot bad\", \"ruleBannerHidden\": false, \"ruleText\": \"PornGuard AI could not set its site rules, so no website is blocked. Browser error: test rule failure\"}"
+    },
+    {
+      "name": "failed rules options keeps the rule banner",
+      "ok": true,
+      "detail": "{\"text\": \"Site blocking is off. The AI still checks pictures.\", \"dot\": \"dot bad\", \"ruleBannerHidden\": false, \"ruleText\": \"PornGuard AI could not set its site rules, so no website is blocked. Browser error: test rule failure\"}"
+    },
+    {
+      "name": "partial rules popup is amber and names the missing block page",
+      "ok": true,
+      "detail": "{\"text\": \"The AI is ready. Sites are blocked, but the block page cannot show.\", \"dot\": \"dot warn\", \"enabled\": true}"
+    },
+    {
+      "name": "partial rules options top status is amber and names the missing block page",
+      "ok": true,
+      "detail": "{\"text\": \"The AI is ready. Sites are blocked, but the block page cannot show.\", \"dot\": \"dot warn\", \"ruleBannerHidden\": false, \"ruleText\": \"The browser refused the block page link. Websites are blocked with no block page. Browser error: The browser refused the block page link.\"}"
+    },
+    {
+      "name": "partial rules options keeps the rule banner",
+      "ok": true,
+      "detail": "{\"text\": \"The AI is ready. Sites are blocked, but the block page cannot show.\", \"dot\": \"dot warn\", \"ruleBannerHidden\": false, \"ruleText\": \"The browser refused the block page link. Websites are blocked with no block page. Browser error: The browser refused the block page link.\"}"
+    },
+    {
+      "name": "unavailable AI popup is red and says site blocking still works",
+      "ok": true,
+      "detail": "{\"text\": \"The AI cannot run here. Site blocking still works.\", \"dot\": \"dot bad\", \"enabled\": true}"
+    },
+    {
+      "name": "unavailable AI options is red and says site blocking still works",
+      "ok": true,
+      "detail": "{\"text\": \"The AI cannot run here. Site blocking still works.\", \"dot\": \"dot bad\", \"ruleBannerHidden\": true, \"ruleText\": \"\"}"
+    },
+    {
+      "name": "unavailable AI options has no rule banner",
+      "ok": true,
+      "detail": "{\"text\": \"The AI cannot run here. Site blocking still works.\", \"dot\": \"dot bad\", \"ruleBannerHidden\": true, \"ruleText\": \"\"}"
+    },
+    {
+      "name": "failed rules and unavailable AI popup says protection is not working",
+      "ok": true,
+      "detail": "{\"text\": \"Protection is not working. Site blocking is off and the AI cannot run.\", \"dot\": \"dot bad\", \"enabled\": true}"
+    },
+    {
+      "name": "failed rules and unavailable AI options says protection is not working",
+      "ok": true,
+      "detail": "{\"text\": \"Protection is not working. Site blocking is off and the AI cannot run.\", \"dot\": \"dot bad\", \"ruleBannerHidden\": false, \"ruleText\": \"PornGuard AI could not set its site rules, so no website is blocked. Browser error: test rule failure\"}"
+    },
+    {
+      "name": "disabled popup with unavailable AI says off",
+      "ok": true,
+      "detail": "{\"text\": \"Protection is off. No sites are blocked and pictures are not checked.\", \"dot\": \"dot\", \"enabled\": false}"
+    },
+    {
+      "name": "disabled options with unavailable AI says off",
+      "ok": true,
+      "detail": "{\"text\": \"Protection is off. No sites are blocked and pictures are not checked.\", \"dot\": \"dot\", \"ruleBannerHidden\": true, \"ruleText\": \"\"}"
+    }
+  ]
+}

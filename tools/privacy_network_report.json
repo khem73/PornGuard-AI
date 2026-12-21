@@ -3,27 +3,27 @@
   "samples": [
     {
       "file": "background.js",
-      "line": 204,
+      "line": 205,
       "text": "const res = await fetch(chrome.runtime.getURL(file), { cache: \"no-store\" });"
     },
     {
       "file": "background.js",
-      "line": 218,
+      "line": 219,
       "text": "const res = await fetch(chrome.runtime.getURL(BIG_META_FILE), { cache: \"no-store\" });"
     },
     {
       "file": "background.js",
-      "line": 242,
+      "line": 243,
       "text": "const res = await fetch(chrome.runtime.getURL(CATEGORIES_FILE), { cache: \"no-store\" });"
     },
     {
       "file": "background.js",
-      "line": 573,
+      "line": 575,
       "text": "const res = await fetch(url, { credentials: \"omit\" });"
     },
     {
       "file": "background.js",
-      "line": 635,
+      "line": 637,
       "text": "const blob = await (await fetch(dataUrl)).blob();"
     },
     {

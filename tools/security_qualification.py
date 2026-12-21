@@ -32,8 +32,14 @@ def main():
     r = subprocess.run([sys.executable, os.path.join(HERE, "privacy_network_check.py")], capture_output=True, text=True)
     gate("privacy-network-scan", r.returncode == 0, "completed")
     # sbom
-    r = subprocess.run([sys.executable, os.path.join(HERE, "generate_sbom.py")], capture_output=True, text=True)
-    gate("sbom-generation", r.returncode == 0, "completed")
+    sbom_ok = True
+    for profile, inventory, out in (
+        ("public", os.path.join(HERE, "public_beta_zip_inventory.json"), os.path.join(HERE, "sbom_public.json")),
+        ("model-backed", os.path.join(HERE, "model_backed_zip_inventory.json"), os.path.join(HERE, "sbom_model_backed.json")),
+    ):
+        r = subprocess.run([sys.executable, os.path.join(HERE, "generate_sbom.py"), "--profile", profile, "--inventory", inventory, "--out", out], capture_output=True, text=True)
+        sbom_ok = sbom_ok and r.returncode == 0
+    gate("sbom-generation", sbom_ok, "completed")
 
     mandatory_failed = [g["name"] for g in GATES if g["mandatory"] and not g["ok"]]
     status = "BLOCKED_BY_SECURITY_FAILURES" if mandatory_failed else "SECURITY_QUALIFIED_FOR_FURTHER_REVIEW"
