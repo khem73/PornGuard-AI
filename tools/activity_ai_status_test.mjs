@@ -129,7 +129,8 @@ console.log("ai status: build type separate from runtime state");
     ruleMode: "redirect",
   });
   check("ready engine with working rules is ready", ready.runtimeState === "ready" && ready.buildType === "model-backed");
-  check("ready capabilities all true", Object.values(ready.capabilities).every((c) => c.available === true));
+  check("ready image capability true", ready.capabilities.imageScanning.available === true);
+  check("video capabilities not overclaimed", ready.capabilities.videoPosterScanning.available === false && ready.capabilities.videoFrameSampling.available === false);
 
   const rulesFailed = describeAiStatus({
     settings: baseSettings,
@@ -137,7 +138,7 @@ console.log("ai status: build type separate from runtime state");
     ruleMode: "failed",
   });
   check("rules failure gives partially available", rulesFailed.runtimeState === "partially_available");
-  check("AI capabilities still available with rules failed", rulesFailed.capabilities.imageScanning.available === true && rulesFailed.capabilities.videoFrameSampling.available === true);
+  check("AI image capability still available with rules failed", rulesFailed.capabilities.imageScanning.available === true);
   check("website filtering unavailable with rules failed", rulesFailed.capabilities.websiteFiltering.available === false);
 
   const blockError = describeAiStatus({

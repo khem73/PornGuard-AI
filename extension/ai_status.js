@@ -68,6 +68,9 @@ export function describeAiStatus({ settings = {}, engine = null, ruleMode = "off
   }
 
   const aiImages = enabled && !modelFree && !engineMissing && !engineUnavailable && engineReady;
+  const videoCapabilities = (engine && engine.videoCapabilities) || {};
+  const videoPosterScanning = aiImages && Boolean(videoCapabilities.poster);
+  const videoFrameSampling = aiImages && Boolean(videoCapabilities.frameSampling);
   const imageReason = aiImages
     ? ""
     : !enabled
@@ -86,8 +89,8 @@ export function describeAiStatus({ settings = {}, engine = null, ruleMode = "off
     urlKeywordBlocking: enabled && rulesWorking,
     pageTextMatching: enabled,
     imageScanning: aiImages,
-    videoPosterScanning: aiImages,
-    videoFrameSampling: aiImages,
+    videoPosterScanning: videoPosterScanning,
+    videoFrameSampling: videoFrameSampling,
   };
   for (const [key, label] of Object.entries(CAPABILITY_LABELS)) {
     const available = Boolean(flags[key]);
