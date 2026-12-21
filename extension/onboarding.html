@@ -179,8 +179,8 @@
               <h3>Adult sites are blocked now</h3>
               <p>
                 Adult sites and adult words stop at the block screen. Pictures on other
-                sites are checked on your computer, so soft porn on Instagram, Reddit and
-                X blurs too. The model loads on the first picture.
+                sites may be checked on your computer when image detection is available.
+                The model loads only when it is needed.
               </p>
             </div>
           </li>
@@ -209,6 +209,20 @@
           </li>
         </ol>
       </section>
+
+      <div class="card" style="margin-top:14px">
+        <h2>Protection profile</h2>
+        <p class="lead">Choose how strict picture checks are. This changes the action, not the model.</p>
+        <div class="field">
+          <label for="onboardingProfile">Profile</label>
+          <select id="onboardingProfile">
+            <option value="balanced">Balanced</option>
+            <option value="more_protective">More protective</option>
+            <option value="custom">Custom</option>
+          </select>
+        </div>
+        <p id="modelStatus" class="muted"></p>
+      </div>
 
       <div class="actions">
         <button class="primary" id="settings">Open settings</button>
