@@ -133,7 +133,7 @@
   "packageIntegrationCommit": "7c192882ec1cdf853289947140e224be99aa73df",
   "securityScanBranch": "fix/sprint26-release-evidence-integrity",
   "finalEvidenceBranch": "fix/sprint29-final-ai-release-candidate",
-  "finalEvidenceCommit": "c5493b9a799567162b5f27804568091727fd93d9",
+  "finalEvidenceCommit": "3c65e1b8ddda50b83097ea195b3e96a680c6eb41",
   "releaseEvidence": {
     "sprint": 28,
     "directory": "release-evidence/sprint28",
