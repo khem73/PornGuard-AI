@@ -20,6 +20,8 @@ REQUIRED_FILES = [
     "tools/final_release_manifest.json",
     "tools/security_qualification_result.json",
     "tools/sbom_purl_validation.json",
+    "tools/public_beta_zip_inventory.json",
+    "tools/model_backed_zip_inventory.json",
     "tools/generate_sbom.py",
     "tools/sbom_public.json",
     "tools/sbom_model_backed.json",
@@ -44,6 +46,8 @@ def make_fixture(root):
     dist.mkdir(exist_ok=True)
     for archive in (ROOT / "dist").glob("pornguard-ai-0.14.1-*.zip"):
         shutil.copy2(archive, dist / archive.name)
+    for bm in (ROOT / "dist").glob("pornguard-ai-0.14.1-*-build-manifest.json"):
+        shutil.copy2(bm, dist / bm.name)
     for report in (ROOT / "tools").glob("qual_*.json"):
         shutil.copy2(report, fixture / "tools" / report.name)
     return fixture
@@ -124,6 +128,67 @@ class ReleaseEvidenceRegressionTests(unittest.TestCase):
         report.write_text(text, encoding="utf-8")
         errors = validate_release_evidence(str(fixture))
         self.assertTrue(any("OSV extracted/queried counts" in error for error in errors))
+
+    def test_package_build_commit_mismatch_fails(self):
+        fixture = self.make()
+        manifest_path = fixture / "tools" / "final_release_manifest.json"
+        import json
+        data = json.loads(manifest_path.read_text(encoding="utf-8"))
+        data["packageBuildCommit"] = "1" + data["packageBuildCommit"][1:]
+        manifest_path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+        errors = validate_release_evidence(str(fixture))
+        self.assertTrue(any("package build commit" in e for e in errors))
+
+    def test_stale_integration_branch_verified_fails(self):
+        fixture = self.make()
+        manifest_path = fixture / "tools" / "final_release_manifest.json"
+        import json
+        data = json.loads(manifest_path.read_text(encoding="utf-8"))
+        data["packageIntegrationBranchVerified"] = True
+        manifest_path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+        errors = validate_release_evidence(str(fixture))
+        self.assertTrue(any("stale package integration branch claim" in e for e in errors))
+
+    def test_inventory_hash_mismatch_fails(self):
+        fixture = self.make()
+        inv_path = fixture / "tools" / "public_beta_zip_inventory.json"
+        import json
+        data = json.loads(inv_path.read_text(encoding="utf-8"))
+        data["zip_sha256"] = "1" + data["zip_sha256"][1:]
+        inv_path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+        errors = validate_release_evidence(str(fixture))
+        self.assertTrue(any("inventory hash mismatch" in e for e in errors))
+
+    def test_browser_report_different_hash_fails(self):
+        fixture = self.make()
+        report_path = fixture / "tools" / "qual_public_chrome.json"
+        import json
+        data = json.loads(report_path.read_text(encoding="utf-8"))
+        data["zip_sha256"] = "1" + data["zip_sha256"][1:]
+        report_path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+        errors = validate_release_evidence(str(fixture))
+        self.assertTrue(any("stale package hash" in e for e in errors))
+
+    def test_browser_report_failing_check_fails(self):
+        fixture = self.make()
+        report_path = fixture / "tools" / "qual_public_chrome.json"
+        import json
+        data = json.loads(report_path.read_text(encoding="utf-8"))
+        if data.get("checks"):
+            data["checks"][0]["ok"] = False
+        report_path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+        errors = validate_release_evidence(str(fixture))
+        self.assertTrue(any("without passing evidence" in e for e in errors))
+
+    def test_missing_build_provenance_fails(self):
+        fixture = self.make()
+        manifest_path = fixture / "tools" / "final_release_manifest.json"
+        import json
+        data = json.loads(manifest_path.read_text(encoding="utf-8"))
+        del data["packageBuildCommit"]
+        manifest_path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+        errors = validate_release_evidence(str(fixture))
+        self.assertTrue(any("packageBuildCommit" in e for e in errors))
 
 
 if __name__ == "__main__":

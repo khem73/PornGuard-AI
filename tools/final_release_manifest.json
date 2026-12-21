@@ -9,7 +9,10 @@
       "sha256": "0a667fa0549f5d1009a06e7be35d376133818473e7db0646a5c5e494e1ee347c",
       "inventory": "tools/public_beta_zip_inventory.json",
       "fileCount": 72,
-      "profile": "model-free"
+      "profile": "model-free",
+      "buildManifest": "dist/pornguard-ai-0.14.1-public-beta-build-manifest.json",
+      "packageBuildCommit": "94cd1919de4befc07544f425fe20cd240280bc00",
+      "packageBuildBranch": "fix/sprint27-package-provenance-closure"
     },
     {
       "name": "dist/pornguard-ai-0.14.1-model-backed.zip",
@@ -17,7 +20,10 @@
       "sha256": "d06cb9813020c83e3656b2ea6bbde37185f8743c3f622cd52fa87d7b3c7dc0eb",
       "inventory": "tools/model_backed_zip_inventory.json",
       "fileCount": 88,
-      "profile": "model-backed"
+      "profile": "model-backed",
+      "buildManifest": "dist/pornguard-ai-0.14.1-model-backed-build-manifest.json",
+      "packageBuildCommit": "94cd1919de4befc07544f425fe20cd240280bc00",
+      "packageBuildBranch": "fix/sprint27-package-provenance-closure"
     }
   ],
   "model": {
@@ -120,5 +126,13 @@
   "packageIntegrationBranch": "release/final-candidate-reconciliation",
   "packageIntegrationBranchVerified": false,
   "evidenceBranch": "fix/sprint26-release-evidence-integrity",
-  "securityScanCommit": "5da015016bacf428db8f09a1951ead9f1c74a33c"
+  "securityScanCommit": "5da015016bacf428db8f09a1951ead9f1c74a33c",
+  "implementationSourceCommit": "94cd1919de4befc07544f425fe20cd240280bc00",
+  "packageBuildCommit": "94cd1919de4befc07544f425fe20cd240280bc00",
+  "packageBuildBranch": "fix/sprint27-package-provenance-closure",
+  "packageBuildRef": "fix/sprint27-package-provenance-closure",
+  "packageIntegrationCommit": "7c192882ec1cdf853289947140e224be99aa73df",
+  "securityScanBranch": "fix/sprint26-release-evidence-integrity",
+  "finalEvidenceBranch": "fix/sprint27-package-provenance-closure",
+  "finalEvidenceCommit": "0000000000000000000000000000000000000000"
 }

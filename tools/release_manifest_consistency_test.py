@@ -37,6 +37,37 @@ def validate_release_evidence(root=ROOT):
     if expected_package_source_commit != expected_commit:
         errors.append("final_release_manifest.json: packageSourceCommit differs from sourceCommit")
 
+    # Sprint 27: distinguish implementation, build, integration, security, and evidence commits.
+    implementation_commit = manifest.get("implementationSourceCommit", expected_commit)
+    if implementation_commit != expected_commit:
+        errors.append("final_release_manifest.json: implementationSourceCommit differs from sourceCommit")
+
+    package_build_commit = manifest.get("packageBuildCommit")
+    if not isinstance(package_build_commit, str) or not re.fullmatch(r"[0-9a-f]{40}", package_build_commit):
+        errors.append("final_release_manifest.json: missing or malformed packageBuildCommit")
+    elif package_build_commit != expected_commit:
+        errors.append("final_release_manifest.json: package build commit was not the source commit used for the build")
+
+    package_build_branch = manifest.get("packageBuildBranch") or manifest.get("packageBuildRef")
+    if not isinstance(package_build_branch, str) or not package_build_branch.strip():
+        errors.append("final_release_manifest.json: missing package build branch/ref")
+
+    package_integration_commit = manifest.get("packageIntegrationCommit")
+    if not isinstance(package_integration_commit, str) or not re.fullmatch(r"[0-9a-f]{40}", package_integration_commit):
+        errors.append("final_release_manifest.json: missing or malformed packageIntegrationCommit")
+
+    security_scan_commit = manifest.get("securityScanCommit")
+    if not isinstance(security_scan_commit, str) or not re.fullmatch(r"[0-9a-f]{40}", security_scan_commit):
+        errors.append("final_release_manifest.json: missing or malformed securityScanCommit")
+
+    final_evidence_commit = manifest.get("finalEvidenceCommit")
+    if not isinstance(final_evidence_commit, str) or not re.fullmatch(r"[0-9a-f]{40}", final_evidence_commit):
+        errors.append("final_release_manifest.json: missing or malformed finalEvidenceCommit")
+
+    if manifest.get("packageIntegrationBranchVerified") is True:
+        if package_integration_commit != expected_commit:
+            errors.append("final_release_manifest.json: stale package integration branch claim")
+
     expected_branch = manifest.get("sourceBranch")
     integration_branch = manifest.get("packageIntegrationBranch", expected_branch)
     evidence_branch = manifest.get("evidenceBranch")
@@ -69,6 +100,10 @@ def validate_release_evidence(root=ROOT):
         errors.append("security_qualification_result.json: stale source commit")
     if security.get("packageSourceCommit") not in (None, expected_commit):
         errors.append("security_qualification_result.json: stale package source commit")
+    if security.get("packageBuildCommit") not in (None, expected_commit):
+        errors.append("security_qualification_result.json: stale package build commit")
+    if security.get("packageIntegrationCommit") not in (None, package_integration_commit):
+        errors.append("security_qualification_result.json: stale package integration commit")
     if "securityScanCommit" not in security:
         errors.append("security_qualification_result.json: missing securityScanCommit")
     else:
@@ -251,6 +286,49 @@ def validate_release_evidence(root=ROOT):
         if entry.get("packagesMeaningfullyQueried") != v.get("osvMeaningfullyQueriedCount"):
             errors.append(f"{entry.get('path')}: packagesMeaningfullyQueried mismatch")
 
+    # Package inventories must agree with manifest package metadata.
+    for p in manifest.get("packages", []):
+        inv_rel = p.get("inventory")
+        if not inv_rel:
+            errors.append(f"{p['name']}: missing inventory reference")
+            continue
+        inv_path = os.path.join(root, inv_rel)
+        if not os.path.isfile(inv_path):
+            errors.append(f"missing inventory file {inv_rel}")
+            continue
+        try:
+            inv = _read_json(inv_path)
+        except Exception as exc:
+            errors.append(f"{inv_rel}: cannot parse: {exc}")
+            continue
+        if inv.get("zip") and os.path.basename(inv.get("zip")) != os.path.basename(p["name"]):
+            errors.append(f"{inv_rel}: inventory zip name mismatch")
+        if "zip_sha256" in inv and inv.get("zip_sha256") != p["sha256"]:
+            errors.append(f"{inv_rel}: inventory hash mismatch")
+        if "zip_size" in inv and inv.get("zip_size") != p["size"]:
+            errors.append(f"{inv_rel}: inventory size mismatch")
+        if "file_count" in inv and inv.get("file_count") != p.get("fileCount"):
+            errors.append(f"{inv_rel}: inventory file count mismatch")
+
+        # Build manifest sidecar provenance (when present).
+        build_manifest_rel = p.get("buildManifest")
+        if build_manifest_rel:
+            bm_path = os.path.join(root, build_manifest_rel)
+            if os.path.isfile(bm_path):
+                try:
+                    bm = _read_json(bm_path)
+                except Exception as exc:
+                    errors.append(f"{build_manifest_rel}: cannot parse: {exc}")
+                    bm = {}
+                if bm.get("source_commit") not in (None, expected_commit):
+                    errors.append(f"{build_manifest_rel}: stale source commit")
+                if bm.get("archive_sha256") not in (None, p["sha256"]):
+                    errors.append(f"{build_manifest_rel}: archive hash mismatch")
+                if bm.get("archive_file_count") not in (None, p.get("fileCount")):
+                    errors.append(f"{build_manifest_rel}: archive file count mismatch")
+                if not bm.get("branch"):
+                    errors.append(f"{build_manifest_rel}: missing build branch")
+
     # Actual package archives.
     for p in manifest.get("packages", []):
         path = os.path.join(root, p["name"])
@@ -263,6 +341,29 @@ def validate_release_evidence(root=ROOT):
             errors.append(f"{p['name']}: package hash mismatch")
         if actual_size != p["size"]:
             errors.append(f"{p['name']}: package size mismatch")
+
+    # Browser reports must exist and use current package hashes; all checks must pass.
+    browser_reports = (
+        "qual_modelbacked_edge.json",
+        "qual_modelbacked_chrome.json",
+        "qual_public_edge.json",
+        "qual_public_chrome.json",
+    )
+    for report_name in browser_reports:
+        path = os.path.join(here, report_name)
+        if not os.path.isfile(path):
+            errors.append(f"missing browser report {report_name}")
+            continue
+        try:
+            data = _read_json(path)
+        except Exception as exc:
+            errors.append(f"{report_name}: cannot read: {exc}")
+            continue
+        if data.get("zip_sha256") not in expected_package_hashes:
+            errors.append(f"{report_name}: stale package hash")
+        checks = data.get("checks", [])
+        if not checks or not all(c.get("ok") for c in checks):
+            errors.append(f"{report_name}: report claims successful tests without passing evidence")
 
     return errors
 

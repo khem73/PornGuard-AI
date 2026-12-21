@@ -3,7 +3,7 @@
     {
       "name": "model file exists",
       "ok": true,
-      "detail": "C:\\Users\\atnkh\\.config\\freebuff-desktop\\local-projects\\2fd8040e-954e-490d-9e28-c12da5c22d97\\guardian\\extension\\models\\notsosafety-nano.onnx"
+      "detail": "C:\\Users\\atnkh\\.config\\freebuff-desktop\\local-projects\\2fd8040e-954e-490d-9e28-c12da5c22d97\\guardian-sprint27\\extension\\models\\notsosafety-nano.onnx"
     },
     {
       "name": "model size matches",
