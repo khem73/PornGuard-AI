@@ -1,28 +1,16 @@
 # Licensing Release Decision — PornGuard AI
 
-Date: 20 December 2026
+**Checked:** 21 December 2026  
+**Status:** Model-level licence evidence is positive. **Public distribution is not authorized.**  
+**Scope:** Engineering evidence record; not legal advice or a legal opinion.
 
-Branch: `feature/licensing-closeout-notsosafety-only`
+## 1. Model-level finding
 
-Status: **Release candidate for review only. Not approved for public distribution.**
+The current NotSoCompany NotSoSafety Nano model card identifies release
+v0.10-preview / training run s1-v5.1-nano, declares Apache-2.0, and states
+that the model is free for commercial use under that licence.
 
-This document is a decision record. It is not legal advice.
-
-## 1. Decision
-
-1. NotSoSafety Nano v0.10-preview is published under Apache-2.0.
-2. The publisher explicitly states free commercial use.
-3. The selected ONNX artifact is identified by immutable revision and SHA-256.
-4. Apache licence and notice obligations must be fulfilled.
-5. Dataset provenance and individual upstream rights have not been independently
-   legally audited.
-6. NudeNet is excluded from all distributable builds.
-7. The PornGuard AI project remains under AGPL-3.0.
-8. The exact source corresponding to the distributed package must remain available.
-9. Contractor ownership, contribution rights and remaining third-party notices
-   require review.
-
-## 2. Selected model
+Selected artifact:
 
 - Publisher: NotSoCompany
 - Repository: NotSoCompany/notsosafety-vision-nano
@@ -31,12 +19,74 @@ This document is a decision record. It is not legal advice.
 - Immutable revision: 2b91a4a71e722fd2029d9a6d06f63022a8750fe5
 - Artifact: onnx/notsosafety-vision-nano.fp32.onnx
 - SHA-256: 286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675
-- Size: 19870256 bytes
-- Declared licence: Apache-2.0
+- Size: 19,870,256 bytes
+- Publisher-declared licence: Apache-2.0
+- Publisher-declared commercial use: permitted
 
-## 3. Release boundary
+The selected revision's Apache-2.0 LICENSE, NOTICE and CREDITS archive are
+preserved under extension/third_party_licenses/notsosafety/. Apache-2.0
+redistribution requires, among other things, supplying a copy of the licence
+and preserving applicable notices and attribution material. The final package
+must be checked against those conditions.
 
-Produce a model-containing release candidate for review only. Do not publish,
-submit, merge or claim legal approval. Dataset provenance is not independently
-legally audited. Contractor ownership and remaining third-party notices require
-review.
+This finding means the publisher's published model-level licence provides a
+strong basis for use and redistribution of the selected weights, subject to
+the licence terms. It is not an independent legal opinion, a warranty, or
+clearance of every other component in PornGuard AI.
+
+## 2. Training-data provenance
+
+The publisher's model card describes the training sources and says the
+attribution archive covers CC BY / CC BY-SA / CC0 source material. It also
+describes copyrighted artwork and fair-use research frames as not being
+redistributed with the model.
+
+PornGuard AI has not independently audited the training-data source chain,
+permissions or every upstream right. The record therefore remains:
+
+- training_data_cleared: false
+- training_data_review_status: not_independently_audited
+
+Do not set this field to true without documented review evidence. A published
+model licence and publisher-provided provenance are relevant evidence, but
+they are not the same thing as an independent upstream rights audit.
+
+## 3. PornGuard AI source and other components
+
+PornGuard AI source code remains under GNU AGPL-3.0. The project must preserve
+the licence and comply with the obligations that apply to the actual combined
+work and distribution method, including corresponding-source and notice
+requirements where applicable. The precise distribution analysis requires
+qualified review.
+
+The third-party inventory includes ONNX Runtime Web, its bundled runtime
+notices, the Public Suffix List, and the upstream sources used to build the
+domain rules. Those exact package contents and notices still require final
+reconciliation.
+
+## 4. NudeNet
+
+NudeNet is excluded from the selected active provider and current distribution
+profiles. Its unresolved model-specific licensing question is not a dependency
+of the selected NotSoSafety path. Do not reintroduce NudeNet without a separate
+rights review.
+
+## 5. Ownership and distribution status
+
+Contractor and contributor ownership/redistribution rights have not yet been
+verified from complete written agreements and contribution provenance.
+
+Therefore:
+
+- Model licence evidence: **positive**.
+- Model Apache-2.0 notice packaging: **implemented; verify in final ZIP**.
+- Training-data upstream review: **pending**.
+- Complete third-party audit: **pending**.
+- AGPL combined-work/source obligations review: **pending**.
+- Contractor/contributor ownership review: **pending**.
+- Public distribution authorization: **false**.
+
+The model-backed build is a review candidate only. The builder must carry
+MODEL_DISTRIBUTION_STATUS.json stating that public distribution is not
+authorized. No store upload, public release, or commercial launch is approved
+by this document.
