@@ -1,0 +1,97 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "bom-ref": "pkg:github/khem73/pornguard-ai@8560619ce5eaf3ff3ff5c0a2f4cb225d714e34ca",
+      "name": "PornGuard AI development dependencies",
+      "version": "0.14.1",
+      "type": "application"
+    },
+    "properties": [
+      {
+        "name": "profile",
+        "value": "development"
+      },
+      {
+        "name": "sourceCommit",
+        "value": "8560619ce5eaf3ff3ff5c0a2f4cb225d714e34ca"
+      }
+    ]
+  },
+  "components": [
+    {
+      "bom-ref": "pkg:pypi/flask",
+      "name": "flask",
+      "version": "unspecified",
+      "type": "library",
+      "purl": "pkg:pypi/flask",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "development-only",
+          "value": "true"
+        },
+        {
+          "name": "versionConstraint",
+          "value": ">=3.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/pillow",
+      "name": "pillow",
+      "version": "unspecified",
+      "type": "library",
+      "purl": "pkg:pypi/pillow",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "development-only",
+          "value": "true"
+        },
+        {
+          "name": "versionConstraint",
+          "value": ">=10.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/requests",
+      "name": "requests",
+      "version": "unspecified",
+      "type": "library",
+      "purl": "pkg:pypi/requests",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "development-only",
+          "value": "true"
+        },
+        {
+          "name": "versionConstraint",
+          "value": ">=2.31"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/numpy",
+      "name": "numpy",
+      "version": "unspecified",
+      "type": "library",
+      "purl": "pkg:pypi/numpy",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "development-only",
+          "value": "true"
+        },
+        {
+          "name": "versionConstraint",
+          "value": ">=1.26"
+        }
+      ]
+    }
+  ]
+}

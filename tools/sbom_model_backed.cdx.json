@@ -4,11 +4,11 @@
   "version": 1,
   "metadata": {
     "component": {
-      "bom-ref": "pkg:github/khem73/PornGuard-AI@8560619ce5eaf3ff3ff5c0a2f4cb225d714e34ca",
+      "bom-ref": "pkg:github/khem73/pornguard-ai@8560619ce5eaf3ff3ff5c0a2f4cb225d714e34ca",
       "name": "PornGuard AI",
       "version": "0.14.1",
       "type": "application",
-      "purl": "pkg:github/khem73/PornGuard-AI@8560619ce5eaf3ff3ff5c0a2f4cb225d714e34ca"
+      "purl": "pkg:github/khem73/pornguard-ai@8560619ce5eaf3ff3ff5c0a2f4cb225d714e34ca"
     },
     "properties": [
       {
@@ -27,11 +27,11 @@
   },
   "components": [
     {
-      "bom-ref": "pkg:github/khem73/PornGuard-AI@8560619ce5eaf3ff3ff5c0a2f4cb225d714e34ca",
+      "bom-ref": "pkg:github/khem73/pornguard-ai@8560619ce5eaf3ff3ff5c0a2f4cb225d714e34ca",
       "name": "PornGuard AI",
       "version": "0.14.1",
       "type": "application",
-      "purl": "pkg:github/khem73/PornGuard-AI@8560619ce5eaf3ff3ff5c0a2f4cb225d714e34ca",
+      "purl": "pkg:github/khem73/pornguard-ai@8560619ce5eaf3ff3ff5c0a2f4cb225d714e34ca",
       "licenses": [
         {
           "license": {
@@ -310,7 +310,7 @@
       "name": "StevenBlack hosts porn-only domain data",
       "version": "unavailable",
       "type": "data",
-      "purl": "pkg:github/StevenBlack/hosts",
+      "purl": "pkg:github/stevenblack/hosts",
       "licenses": [
         {
           "license": {
@@ -516,7 +516,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/khem73/PornGuard-AI@8560619ce5eaf3ff3ff5c0a2f4cb225d714e34ca",
+      "ref": "pkg:github/khem73/pornguard-ai@8560619ce5eaf3ff3ff5c0a2f4cb225d714e34ca",
       "dependsOn": [
         "pkg:npm/onnxruntime-web@1.31.1",
         "pkg:huggingface/NotSoCompany/notsosafety-vision-nano@2b91a4a71e722fd2029d9a6d06f63022a8750fe5",
