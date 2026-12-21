@@ -120,7 +120,7 @@ async function main() {
   }
 
   // Smoke inference with a synthetic image of the expected size.
-  const size = (inDims && inDims.length >= 2) ? inDims[inDims.length - 1] : 224;
+  const size = (inDims && inDims.length >= 2) ? inDims[inDims.length - 1] : 256;
   const channels = (inDims && inDims.length >= 3) ? inDims[1] : 3;
   const total = (inDims && inDims.length === 4) ? inDims.reduce((a, b) => (typeof b === "number" ? a * b : a), 1) : (1 * channels * size * size);
   const inputData = new Float32Array(total);

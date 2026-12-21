@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-21 19:30:20",
+  "date": "2026-12-21 19:59:41",
   "browser": "Google Chrome 159.0.8154.113",
   "zip": "pornguard-ai-0.14.1-public-beta.zip",
   "zip_sha256": "cf6056675fbe6489047810b98f3beb2ad03f2f1f305aff111a6bbf13e7f6e906",
@@ -57,6 +57,26 @@
       "name": "malformed input not treated as safe",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "warmup reports model-free package",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "engine status reports model-free package",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "synthetic classification reports model-free",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all deeper synthetic classifications report model-free",
+      "ok": true,
+      "detail": ""
     }
   ],
   "console_errors": [],
@@ -75,6 +95,54 @@
       "reason": "model-not-bundled",
       "modelFree": true
     },
+    "engine_status": {
+      "ready": false,
+      "loading": false,
+      "unavailable": "model-not-bundled",
+      "modelFree": true,
+      "provider": "none",
+      "queue": 0,
+      "modelSha256": null,
+      "remembered": 0
+    },
+    "classify_multi": [
+      {
+        "rgb": [
+          120,
+          80,
+          60
+        ],
+        "result": {
+          "error": "ai-unavailable",
+          "reason": "model-not-bundled",
+          "modelFree": true
+        }
+      },
+      {
+        "rgb": [
+          30,
+          120,
+          200
+        ],
+        "result": {
+          "error": "ai-unavailable",
+          "reason": "model-not-bundled",
+          "modelFree": true
+        }
+      },
+      {
+        "rgb": [
+          200,
+          200,
+          200
+        ],
+        "result": {
+          "error": "ai-unavailable",
+          "reason": "model-not-bundled",
+          "modelFree": true
+        }
+      }
+    ],
     "warmup": {
       "error": "ai-unavailable",
       "reason": "model-not-bundled",
@@ -84,5 +152,5 @@
   "extension_name": "PornGuard AI - Model-Free Public Beta",
   "extension_version": "0.14.1",
   "os": "win32 Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
-  "extension_id": "mcgcicnbblbjdpncgelkijflaiilgfjh"
+  "extension_id": "mkmdbljmdhelknadhedkbfelkicgpkgd"
 }

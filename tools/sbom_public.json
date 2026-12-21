@@ -1,0 +1,128 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "name": "PornGuard AI",
+      "version": "0.14.1",
+      "type": "application"
+    },
+    "profile": "public",
+    "package_sha256": "cf6056675fbe6489047810b98f3beb2ad03f2f1f305aff111a6bbf13e7f6e906"
+  },
+  "components": [
+    {
+      "name": "PornGuard AI",
+      "version": "0.14.1",
+      "type": "application",
+      "license": "AGPL-3.0",
+      "supplier": "PornGuard AI project",
+      "classification": "first-party"
+    },
+    {
+      "name": "NotSoSafety license bundle",
+      "version": "v0.10-preview",
+      "type": "data",
+      "license": "Apache-2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ae9a9240cf7e39f2e71c5127f4e7b74469b8bf6145aaadfcde8e006fa23ca56d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "file",
+          "value": "third_party_licenses/notsosafety/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "NotSoSafety license bundle",
+      "version": "v0.10-preview",
+      "type": "data",
+      "license": "Apache-2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "16863a9c8d91ef60ff8313d72cd64af56695834a9e1b7e5265c0b45c754ac307"
+        }
+      ],
+      "properties": [
+        {
+          "name": "file",
+          "value": "third_party_licenses/notsosafety/NOTICE"
+        }
+      ]
+    },
+    {
+      "name": "NotSoSafety license bundle",
+      "version": "v0.10-preview",
+      "type": "data",
+      "license": "Apache-2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0bcfa6cd0e32cf296d7902d4d62450b60d7644369f375124665d0e66e3288cec"
+        }
+      ],
+      "properties": [
+        {
+          "name": "file",
+          "value": "third_party_licenses/notsosafety/CREDITS.jsonl.gz"
+        }
+      ]
+    },
+    {
+      "name": "LICENSE",
+      "type": "file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+        }
+      ]
+    },
+    {
+      "name": "THIRD_PARTY_NOTICES.md",
+      "type": "file",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "58e300c3fbfecd53adfedf646a63094e4aeddfcac1785c89d4481e2a1bc1b203"
+        }
+      ]
+    },
+    {
+      "name": "nudenet>=3.4",
+      "type": "library",
+      "scope": "development",
+      "classification": "development-only"
+    },
+    {
+      "name": "flask>=3.0",
+      "type": "library",
+      "scope": "development",
+      "classification": "development-only"
+    },
+    {
+      "name": "pillow>=10.0",
+      "type": "library",
+      "scope": "development",
+      "classification": "development-only"
+    },
+    {
+      "name": "requests>=2.31",
+      "type": "library",
+      "scope": "development",
+      "classification": "development-only"
+    },
+    {
+      "name": "numpy>=1.26",
+      "type": "library",
+      "scope": "development",
+      "classification": "development-only"
+    }
+  ]
+}

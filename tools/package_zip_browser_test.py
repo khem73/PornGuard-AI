@@ -196,6 +196,40 @@ async def main():
             malformed_result = {"error": str(exc)}
         report["results"]["classify_malformed"] = malformed_result
 
+        # Engine status.
+        engine_status_result = None
+        try:
+            created = await browser.send("Target.createTarget", {"url": popup_url})
+            tid = created["targetId"]
+            psession = await browser.attach(tid)
+            await asyncio.sleep(1)
+            engine_status_result = await browser.evaluate('chrome.runtime.sendMessage({type:"engineStatus"})', psession)
+            await browser.send("Target.closeTarget", {"targetId": tid})
+        except Exception as exc:
+            engine_status_result = {"error": str(exc)}
+        report["results"]["engine_status"] = engine_status_result
+
+        # Deeper inference: classify three distinct harmless synthetic images.
+        multi_results = []
+        for rgb in ((120, 80, 60), (30, 120, 200), (200, 200, 200)):
+            png = make_png(rgb=rgb)
+            du = "data:image/png;base64," + base64.b64encode(png).decode("ascii")
+            r = None
+            try:
+                created = await browser.send("Target.createTarget", {"url": popup_url})
+                tid = created["targetId"]
+                psession = await browser.attach(tid)
+                await asyncio.sleep(1)
+                r = await browser.evaluate(
+                    f'chrome.runtime.sendMessage({json.dumps({"type":"classifyData","dataUrl":du})})',
+                    psession,
+                )
+                await browser.send("Target.closeTarget", {"targetId": tid})
+            except Exception as exc:
+                r = {"error": str(exc)}
+            multi_results.append({"rgb": rgb, "result": r})
+        report["results"]["classify_multi"] = multi_results
+
         # Model-unavailable behaviour for model-free package: warmUp should report model-free.
         try:
             created = await browser.send("Target.createTarget", {"url": popup_url})
@@ -227,6 +261,24 @@ async def main():
     check("dashboard available", report["results"].get("dashboard") is not None)
     malformed = report["results"].get("classify_malformed")
     check("malformed input not treated as safe", not (isinstance(malformed, dict) and malformed.get("verdict") == "safe" and not malformed.get("error")))
+
+    model_backed = report.get("model_sha256") is not None
+    warmup = report["results"].get("warmup")
+    engine_status = report["results"].get("engine_status")
+    synthetic = report["results"].get("classify_synthetic")
+    multi = report["results"].get("classify_multi") or []
+
+    if model_backed:
+        check("warmup ready for model-backed package", isinstance(warmup, dict) and warmup.get("ready") is True and not warmup.get("error"))
+        check("engine status ready for model-backed package", isinstance(engine_status, dict) and engine_status.get("ready") is True and engine_status.get("modelFree") is False)
+        check("synthetic classification returns verdict", isinstance(synthetic, dict) and "verdict" in synthetic and not synthetic.get("error"))
+        check("all deeper synthetic classifications return verdicts", len(multi) == 3 and all(isinstance(x.get("result"), dict) and "verdict" in x["result"] and not x["result"].get("error") for x in multi))
+    else:
+        check("warmup reports model-free package", isinstance(warmup, dict) and warmup.get("modelFree") is True)
+        check("engine status reports model-free package", isinstance(engine_status, dict) and engine_status.get("modelFree") is True)
+        check("synthetic classification reports model-free", isinstance(synthetic, dict) and synthetic.get("modelFree") is True)
+        check("all deeper synthetic classifications report model-free", len(multi) == 3 and all(isinstance(x.get("result"), dict) and x["result"].get("modelFree") is True for x in multi))
+
     report["checks"] = checks
 
     text = json.dumps(report, indent=2)
