@@ -6,7 +6,7 @@ Integration branch: `release/final-candidate-reconciliation`
 
 Starting SHA: `af3ff5c4ee08f4a9a384303e5520c0caa75be54a`
 
-Source SHA: `SOURCE_COMMIT_PLACEHOLDER`
+Source SHA: `aed1a2b4820434d1a66e7769373b9d8986ba11bf`
 
 ## Packages
 
@@ -76,3 +76,5 @@ See `PRIVACY_PERMISSIONS_REPORT.md`. `store/privacy.html` remains draft. Consume
 - Public distribution authorization: PENDING
 
 Legal flags remain unchanged and false. No public distribution was authorized.
+
+SBOM references: `tools/sbom_public.json`, `tools/sbom_model_backed.json`

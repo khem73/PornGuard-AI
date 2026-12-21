@@ -1,0 +1,97 @@
+{
+  "repository": "khem73/PornGuard-AI",
+  "sourceBranch": "release/final-candidate-reconciliation",
+  "sourceCommit": "aed1a2b4820434d1a66e7769373b9d8986ba11bf",
+  "packages": [
+    {
+      "name": "dist/pornguard-ai-0.14.1-public-beta.zip",
+      "size": 5352569,
+      "sha256": "0a667fa0549f5d1009a06e7be35d376133818473e7db0646a5c5e494e1ee347c",
+      "inventory": "tools/public_beta_zip_inventory.json",
+      "fileCount": 72,
+      "profile": "model-free"
+    },
+    {
+      "name": "dist/pornguard-ai-0.14.1-model-backed.zip",
+      "size": 27225562,
+      "sha256": "d06cb9813020c83e3656b2ea6bbde37185f8743c3f622cd52fa87d7b3c7dc0eb",
+      "inventory": "tools/model_backed_zip_inventory.json",
+      "fileCount": 88,
+      "profile": "model-backed"
+    }
+  ],
+  "model": {
+    "id": "notsosafety-nano",
+    "version": "v0.10-preview",
+    "revision": "2b91a4a71e722fd2029d9a6d06f63022a8750fe5",
+    "sha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+    "size": 19870256,
+    "mappingEvidence": "MODEL_LABEL_MAPPING_EVIDENCE.md"
+  },
+  "sboms": [
+    {
+      "path": "tools/sbom_public.json",
+      "sha256": "27175e6029c53d4defa955b24a90a387fc187f0dc73c09b2b7f7d570fc3a39b6",
+      "profile": "public"
+    },
+    {
+      "path": "tools/sbom_model_backed.json",
+      "sha256": "c7ceac48824f0b1b36a8e9e45af7dd204675cfe30e47d124ad984bc34ffa982c",
+      "profile": "model-backed"
+    }
+  ],
+  "browserAcceptance": [
+    {
+      "report": "tools/qual_modelbacked_edge.json",
+      "browser": "Edge",
+      "profile": "model-backed",
+      "passed": 27,
+      "total": 27
+    },
+    {
+      "report": "tools/qual_modelbacked_chrome.json",
+      "browser": "Chrome",
+      "profile": "model-backed",
+      "passed": 27,
+      "total": 27
+    },
+    {
+      "report": "tools/qual_public_edge.json",
+      "browser": "Edge",
+      "profile": "model-free",
+      "passed": 17,
+      "total": 17
+    },
+    {
+      "report": "tools/qual_public_chrome.json",
+      "browser": "Chrome",
+      "profile": "model-free",
+      "passed": 17,
+      "total": 17
+    }
+  ],
+  "securityResult": "tools/security_qualification_result.json",
+  "reports": [
+    "FINAL_PRODUCTION_QUALIFICATION_HARDENING_REPORT.md",
+    "MODEL_BACKED_PRODUCTION_QUALIFICATION_REPORT.md",
+    "PRIVACY_PERMISSIONS_REPORT.md",
+    "VIDEO_COVERAGE_MATRIX.md",
+    "AI_QUALITY_EVIDENCE.md",
+    "MODEL_LABEL_MAPPING_EVIDENCE.md"
+  ],
+  "unresolvedGates": [
+    "privacy review pending",
+    "model and third-party rights review pending",
+    "contractor and contributor ownership pending",
+    "public distribution authorization pending",
+    "OSV SBOM scan found no packages with PURL",
+    "bandit low and medium findings documented",
+    "demo screenshots not captured",
+    "legal review pending"
+  ],
+  "legalFlags": {
+    "training_data_cleared": false,
+    "training_data_review_status": "not_independently_audited",
+    "public_distribution_authorized": false
+  }
+}

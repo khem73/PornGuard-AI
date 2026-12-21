@@ -1,9 +1,9 @@
 {
   "repository": "khem73/PornGuard-AI",
   "branch": "release/final-candidate-reconciliation",
-  "sourceCommit": "50946026b3d6aa6098f62da3be7568ca05ac2a94",
-  "timestamp": "2026-12-21T15:14:17Z",
-  "durationSeconds": 57.88,
+  "sourceCommit": "aed1a2b4820434d1a66e7769373b9d8986ba11bf",
+  "timestamp": "2026-12-21T15:16:27Z",
+  "durationSeconds": 59.03,
   "gates": [
     {
       "name": "message-validation",

@@ -4,7 +4,7 @@ Date: 21 December 2026
 
 Branch: `release/final-candidate-reconciliation`
 
-Source SHA: `SOURCE_COMMIT_PLACEHOLDER`
+Source SHA: `aed1a2b4820434d1a66e7769373b9d8986ba11bf`
 
 ## 1. Packages
 
@@ -90,3 +90,5 @@ Reasons:
 - Public distribution is not authorized.
 
 No public release, merge, or store submission was performed.
+
+SBOM references: `tools/sbom_public.json`, `tools/sbom_model_backed.json`
