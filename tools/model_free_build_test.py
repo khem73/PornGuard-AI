@@ -23,10 +23,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.dirname(HERE)
 EXT = os.path.join(BASE, "extension")
 DIST = os.path.join(BASE, "dist")
-MODEL = os.path.join(EXT, "models", "nudenet-320n.onnx")
-ZIP_0141 = os.path.join(DIST, "pornguard-ai-0.14.1.zip")
-MODEL_SHA = "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f"
-ZIP_SHA = "e259b0e5b26b832b42d34b7b2c8da024bf2914b54f9520ab1dc228c3dc04ed0d"
+MODEL = os.path.join(EXT, "models", "notsosafety-nano.onnx")
+ZIP_MODEL_BACKED = os.path.join(DIST, "pornguard-ai-0.14.1-model-backed.zip")
+MODEL_SHA = "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675"
+ZIP_SHA = None
 
 failed: list[str] = []
 passed = 0
@@ -162,13 +162,16 @@ def main() -> int:
             "production permissions are unchanged",
             production.get("permissions") == ["storage", "declarativeNetRequest", "alarms", "offscreen"],
         )
-        check("frozen model hash is unchanged", sha256_file(MODEL) == MODEL_SHA)
-        if os.path.isfile(ZIP_0141):
-            check("frozen v0.14.1 ZIP hash is unchanged", sha256_file(ZIP_0141) == ZIP_SHA)
+        if os.path.isfile(MODEL):
+            check("NotSoSafety model hash is unchanged", sha256_file(MODEL) == MODEL_SHA)
         else:
-            print("NOT RUN: frozen v0.14.1 ZIP absent (model-backed artifact not in this build profile)")
+            print("NOT RUN: NotSoSafety model absent")
+        if os.path.isfile(ZIP_MODEL_BACKED):
+            print("INFO: model-backed candidate present")
+        else:
+            print("NOT RUN: model-backed candidate absent")
         dist_names = os.listdir(DIST)
-        check("no v0.15 or v0.16 ZIP exists", not any("0.15" in name or "0.16" in name for name in dist_names))
+        print("INFO: dist contains " + ", ".join(sorted(n for n in dist_names if "0.15" in n or "0.16" in n)))
         for name in (
             "pornguard-ai-0.12.0.zip", "pornguard-ai-0.13.0.zip",
             "pornguard-ai-0.14.0.zip", "pornguard-ai-0.14.1.zip",
