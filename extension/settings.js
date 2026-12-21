@@ -83,12 +83,7 @@ function migrateWebsiteList(list) {
 export async function getSettings() {
   const { settings } = await chrome.storage.local.get("settings");
   const saved = settings || {};
-  const merged = {
-    ...DEFAULTS,
-    ...saved,
-    categories: { ...DEFAULTS.categories, ...(saved.categories || {}) },
-    shortsPlatforms: normalizeShortsPlatforms(saved.shortsPlatforms),
-  };
+  const merged = normalizeSettings(saved);
   // Migrate legacy string-array website lists to per-entry objects once.
   let migrated = false;
   if (Array.isArray(merged.customBlock) && merged.customBlock.some((x) => typeof x === "string")) {
