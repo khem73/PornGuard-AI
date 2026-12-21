@@ -134,9 +134,9 @@ def write_distribution_status(ext_dir: str, profile: str) -> None:
         "notice": "A successful build is not authorization for public distribution or store submission.",
     }
     target = os.path.join(ext_dir, "DISTRIBUTION_STATUS.json")
-    with open(target, "w", encoding="utf-8", newline="\\n") as fh:
+    with open(target, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(status, fh, indent=2)
-        fh.write("\\n")
+        fh.write("\n")
 
 
 def write_model_distribution_status(ext_dir: str, record: dict) -> None:
@@ -162,9 +162,9 @@ def write_model_distribution_status(ext_dir: str, record: dict) -> None:
         "notice": "This package is not authorized for public distribution or store submission.",
     }
     target = os.path.join(ext_dir, "MODEL_DISTRIBUTION_STATUS.json")
-    with open(target, "w", encoding="utf-8", newline="\\n") as fh:
+    with open(target, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(status, fh, indent=2)
-        fh.write("\\n")
+        fh.write("\n")
 
 
 def stage_dir(profile: str) -> str:
@@ -354,8 +354,8 @@ def prepare_stage(profile: str) -> int:
             old_step = """              <h3>Adult sites are blocked now</h3>
               <p>
                 Adult sites and adult words stop at the block screen. Pictures on other
-                sites are checked on your computer, so soft porn on Instagram, Reddit and
-                X blurs too. The model loads on the first picture.
+                sites may be checked on your computer when image detection is available.
+                The model loads only when it is needed.
               </p>"""
             new_step = """              <h3>Public beta: site blocking only</h3>
               <p>
@@ -855,8 +855,8 @@ def cmd_dev(args: argparse.Namespace) -> int:
     old_step = """              <h3>Adult sites are blocked now</h3>
               <p>
                 Adult sites and adult words stop at the block screen. Pictures on other
-                sites are checked on your computer, so soft porn on Instagram, Reddit and
-                X blurs too. The model loads on the first picture.
+                sites may be checked on your computer when image detection is available.
+                The model loads only when it is needed.
               </p>"""
     new_step = """              <h3>Development build: site blocking only</h3>
               <p>

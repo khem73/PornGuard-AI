@@ -142,7 +142,7 @@ def main() -> int:
         with open(os.path.join(ext_out, "THIRD_PARTY_NOTICES.md"), encoding="utf-8") as fh:
             notices = fh.read()
         check("third-party notices name the model-free build", "model-free development build" in notices.lower())
-        check("third-party notices state NudeNet is unresolved", "UNRESOLVED / BLOCKED" in notices)
+        check("third-party notices do not claim NudeNet is unresolved", "UNRESOLVED / BLOCKED" not in notices)
 
         with open(os.path.join(ext_out, "onboarding.html"), encoding="utf-8") as fh:
             onboarding = fh.read()

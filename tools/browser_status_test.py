@@ -389,7 +389,7 @@ def main() -> int:
         "extension_version": "",
         "states": {},
     }
-    version = bs.subprocess.run([bs.edge_path(), "--version"], capture_output=True, text=True, check=False)
+    version = bs.subprocess.run([bs.browser_path(), "--version"], capture_output=True, text=True, check=False)
     report["browser"] = (version.stdout or "").strip()
     with open(os.path.join(bs.EXT, "manifest.json"), encoding="utf-8") as fh:
         manifest = json.load(fh)
