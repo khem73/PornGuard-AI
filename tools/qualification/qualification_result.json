@@ -1,0 +1,58 @@
+{
+  "repository": "khem73/PornGuard-AI",
+  "branch": "feature/sprint30-model-qualification",
+  "sourceCommit": "303a4300d0305944a436d51ab5fa2c138854044d",
+  "timestamp": "2026-12-21T04:21:03Z",
+  "durationSeconds": 1.3,
+  "model": "notsosafety-nano",
+  "modelVersion": "v0.10-preview",
+  "modelSha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+  "corpusManifestHash": "208ea9daf6c7c17a6fae2f9fa5933b7c40ea15cd41ee9ed78c3c53bc26bdbbb3",
+  "corpusCount": 360,
+  "gates": [
+    {
+      "name": "model-contract",
+      "ok": true,
+      "mandatory": true,
+      "detail": "report: C:\\Users\\atnkh\\.config\\freebuff-desktop\\local-projects\\2fd8040e-954e-490d-9e28-c12da5c22d97\\guardian\\tools\\qualification\\model_contract_report.json"
+    },
+    {
+      "name": "malformed-input",
+      "ok": true,
+      "mandatory": true,
+      "detail": "passed=8 failed=0"
+    },
+    {
+      "name": "harmless-corpus",
+      "ok": true,
+      "mandatory": true,
+      "detail": "valid=360/360"
+    },
+    {
+      "name": "threshold-policy",
+      "ok": true,
+      "mandatory": true,
+      "detail": "passed=34 failed=0"
+    },
+    {
+      "name": "context-fusion",
+      "ok": true,
+      "mandatory": true,
+      "detail": "passed=12 failed=0"
+    },
+    {
+      "name": "browser-smoke-edge",
+      "ok": true,
+      "mandatory": false,
+      "detail": "17/17"
+    },
+    {
+      "name": "browser-smoke-chrome",
+      "ok": true,
+      "mandatory": false,
+      "detail": "17/17"
+    }
+  ],
+  "failedMandatoryGates": [],
+  "status": "QUALIFIED_FOR_FURTHER_BROWSER_TESTING"
+}

@@ -1,0 +1,28 @@
+name: Qualification
+
+on:
+  push:
+    branches: [feature/sprint30-model-qualification]
+  workflow_dispatch:
+
+jobs:
+  unit-and-policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun tools/qualification/threshold_policy_test.mjs
+      - run: bun tools/context_fusion_test.mjs
+
+  python-qualification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install onnxruntime numpy pillow
+      - run: python tools/qualification/model_contract_test.py
+      - run: python tools/qualification/robustness_test.py
+      - run: python tools/qualification/build_corpus.py
+      - run: python tools/qualification/run_qualification.py
