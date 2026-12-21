@@ -71,7 +71,6 @@ REQUIRED_MODEL_BACKED = [
 ] + [f"vendor/ort/{name}" for name in ORT_FILES]
 
 PUBLIC_REQUIRED_EXTRA = [
-    "DISTRIBUTION_STATUS.json",
     "third_party_licenses/public_suffix_list-LICENSE.txt",
     "third_party_licenses/StevenBlack-hosts-license.txt",
     "third_party_licenses/oisd-LICENSE.txt",
