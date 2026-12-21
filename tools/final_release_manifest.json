@@ -134,7 +134,7 @@
   "packageIntegrationCommit": "7c192882ec1cdf853289947140e224be99aa73df",
   "securityScanBranch": "fix/sprint26-release-evidence-integrity",
   "finalEvidenceBranch": "fix/sprint28-licensing-closure-final-production-qualification",
-  "finalEvidenceCommit": "9e70340e6b357a206fedf39ad0dcc936926c7567",
+  "finalEvidenceCommit": "c5493b9a799567162b5f27804568091727fd93d9",
   "releaseEvidence": {
     "sprint": 28,
     "directory": "release-evidence/sprint28",
