@@ -40,6 +40,7 @@ Console errors: none in all four runs.
 - Gitleaks: no leaks found after narrowly scoped allowlist for `extension/rules/adult.json`.
 - Semgrep: 0 findings in `extension/`.
 - Bandit: 421 findings in the recorded scan; no high-severity findings. Medium findings are in non-shipped development tools and are documented.
+- Security scan commit: `5da015016bacf428db8f09a1951ead9f1c74a33c` (security qualification timestamp 2026-12-21T16:27:00Z).
 - CycloneDX: all three SBOMs pass schema validation.
 - `nudenet` is absent from `requirements.txt` and both distributable packages.
 

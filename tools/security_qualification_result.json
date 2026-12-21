@@ -1,9 +1,15 @@
 {
   "repository": "khem73/PornGuard-AI",
-  "branch": "fix/source-commit-and-security-evidence-reconciliation",
+  "branch": "fix/sprint26-release-evidence-integrity",
+  "evidenceBranch": "fix/sprint26-release-evidence-integrity",
   "sourceCommit": "94cd1919de4befc07544f425fe20cd240280bc00",
-  "timestamp": "2026-12-21T16:09:07Z",
-  "durationSeconds": 48.43,
+  "packageSourceCommit": "94cd1919de4befc07544f425fe20cd240280bc00",
+  "securityScanCommit": "5da015016bacf428db8f09a1951ead9f1c74a33c",
+  "securityScanBranch": "fix/sprint26-release-evidence-integrity",
+  "packageIntegrationBranch": "release/final-candidate-reconciliation",
+  "packageIntegrationBranchVerified": false,
+  "timestamp": "2026-12-21T16:27:00Z",
+  "durationSeconds": 49.98,
   "gates": [
     {
       "name": "message-validation",
