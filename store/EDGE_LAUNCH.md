@@ -1,3 +1,13 @@
+> **RELEASE STATUS — NOT APPROVED FOR SUBMISSION (21 December 2026).**
+> This launch note is retained for historical planning only. Older test
+> references in this document are not evidence that the current NotSoSafety
+> model-backed package has passed end-to-end browser testing. The latest
+> Sprint 34 handover reports Edge and Chrome browser journeys as NOT RUN.
+> Do not submit a package until RELEASE_CHECKLIST.md and
+> RELEASE_READINESS_REGISTER.md show all required evidence and approvals.
+>
+> ---
+>
 # PornGuard AI — launch on Microsoft Edge
 
 Decision: **Edge only for version 1.0.0.** The Edge Add-ons store takes no fee.
