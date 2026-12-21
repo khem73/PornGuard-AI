@@ -1,3 +1,15 @@
+> **SUPERSEDED — historical implementation plan.**
+> This plan describes the earlier NudeNet model and architecture. It must not
+> be used to build or distribute the current product. PornGuard AI now selects
+> NotSoSafety Nano v0.10-preview under the publisher-declared Apache-2.0
+> licence; NudeNet is excluded. The model-backed build is a review candidate
+> only and is not authorized for public distribution.
+>
+> Current sources of truth: README.md, LICENSING_RELEASE_DECISION.md,
+> RELEASE_READINESS_REGISTER.md and the current build.py.
+>
+> ---
+>
 # PornGuard AI — AI inside the extension
 
 Plan for version 1.0: no Python, no local server. A user installs the extension
