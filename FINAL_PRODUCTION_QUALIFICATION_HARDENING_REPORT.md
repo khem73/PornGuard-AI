@@ -6,7 +6,7 @@ Integration branch: `release/final-candidate-reconciliation`
 
 Starting SHA: `af3ff5c4ee08f4a9a384303e5520c0caa75be54a`
 
-Source SHA: `aed1a2b4820434d1a66e7769373b9d8986ba11bf`
+Source SHA: `8560619ce5eaf3ff3ff5c0a2f4cb225d714e34ca`
 
 ## Packages
 
@@ -78,3 +78,5 @@ See `PRIVACY_PERMISSIONS_REPORT.md`. `store/privacy.html` remains draft. Consume
 Legal flags remain unchanged and false. No public distribution was authorized.
 
 SBOM references: `tools/sbom_public.json`, `tools/sbom_model_backed.json`
+
+SBOM references include `tools/sbom_development.json`.

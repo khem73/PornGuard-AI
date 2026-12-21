@@ -4,7 +4,7 @@ Date: 21 December 2026
 
 Branch: `release/final-candidate-reconciliation`
 
-Source SHA: `aed1a2b4820434d1a66e7769373b9d8986ba11bf`
+Source SHA: `8560619ce5eaf3ff3ff5c0a2f4cb225d714e34ca`
 
 ## 1. Packages
 
@@ -92,3 +92,5 @@ Reasons:
 No public release, merge, or store submission was performed.
 
 SBOM references: `tools/sbom_public.json`, `tools/sbom_model_backed.json`
+
+SBOM references include `tools/sbom_development.json`.

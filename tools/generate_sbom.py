@@ -8,7 +8,7 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SOURCE_COMMIT = "7c192882ec1cdf853289947140e224be99aa73df"
+SOURCE_COMMIT = "8560619ce5eaf3ff3ff5c0a2f4cb225d714e34ca"
 
 PURL_PROJECT = "pkg:github/khem73/PornGuard-AI@" + SOURCE_COMMIT
 PURL_MODEL = "pkg:huggingface/NotSoCompany/notsosafety-vision-nano@2b91a4a71e722fd2029d9a6d06f63022a8750fe5"

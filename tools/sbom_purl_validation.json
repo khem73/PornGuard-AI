@@ -11,7 +11,7 @@
       "pkg:github/publicsuffix/list@d55ac0cfb7319178f9a0fa26a12a5d259a553226"
     ],
     "purlsNotRecognizedByOsv": [
-      "pkg:github/khem73/PornGuard-AI@7c192882ec1cdf853289947140e224be99aa73df",
+      "pkg:github/khem73/PornGuard-AI@8560619ce5eaf3ff3ff5c0a2f4cb225d714e34ca",
       "pkg:github/StevenBlack/hosts"
     ],
     "componentsWithoutPurl": [
@@ -40,7 +40,7 @@
       "pkg:github/publicsuffix/list@d55ac0cfb7319178f9a0fa26a12a5d259a553226"
     ],
     "purlsNotRecognizedByOsv": [
-      "pkg:github/khem73/PornGuard-AI@7c192882ec1cdf853289947140e224be99aa73df",
+      "pkg:github/khem73/PornGuard-AI@8560619ce5eaf3ff3ff5c0a2f4cb225d714e34ca",
       "pkg:huggingface/NotSoCompany/notsosafety-vision-nano@2b91a4a71e722fd2029d9a6d06f63022a8750fe5",
       "pkg:github/StevenBlack/hosts"
     ],

@@ -1,9 +1,9 @@
 {
   "repository": "khem73/PornGuard-AI",
   "branch": "fix/download-redirects-and-sbom-purls",
-  "sourceCommit": "7c192882ec1cdf853289947140e224be99aa73df",
-  "timestamp": "2026-12-21T15:33:51Z",
-  "durationSeconds": 59.35,
+  "sourceCommit": "8560619ce5eaf3ff3ff5c0a2f4cb225d714e34ca",
+  "timestamp": "2026-12-21T15:36:10Z",
+  "durationSeconds": 55.51,
   "gates": [
     {
       "name": "message-validation",

@@ -4,11 +4,11 @@
   "version": 1,
   "metadata": {
     "component": {
-      "bom-ref": "pkg:github/khem73/PornGuard-AI@7c192882ec1cdf853289947140e224be99aa73df",
+      "bom-ref": "pkg:github/khem73/PornGuard-AI@8560619ce5eaf3ff3ff5c0a2f4cb225d714e34ca",
       "name": "PornGuard AI",
       "version": "0.14.1",
       "type": "application",
-      "purl": "pkg:github/khem73/PornGuard-AI@7c192882ec1cdf853289947140e224be99aa73df"
+      "purl": "pkg:github/khem73/PornGuard-AI@8560619ce5eaf3ff3ff5c0a2f4cb225d714e34ca"
     },
     "properties": [
       {
@@ -21,17 +21,17 @@
       },
       {
         "name": "sourceCommit",
-        "value": "7c192882ec1cdf853289947140e224be99aa73df"
+        "value": "8560619ce5eaf3ff3ff5c0a2f4cb225d714e34ca"
       }
     ]
   },
   "components": [
     {
-      "bom-ref": "pkg:github/khem73/PornGuard-AI@7c192882ec1cdf853289947140e224be99aa73df",
+      "bom-ref": "pkg:github/khem73/PornGuard-AI@8560619ce5eaf3ff3ff5c0a2f4cb225d714e34ca",
       "name": "PornGuard AI",
       "version": "0.14.1",
       "type": "application",
-      "purl": "pkg:github/khem73/PornGuard-AI@7c192882ec1cdf853289947140e224be99aa73df",
+      "purl": "pkg:github/khem73/PornGuard-AI@8560619ce5eaf3ff3ff5c0a2f4cb225d714e34ca",
       "licenses": [
         {
           "license": {
@@ -45,7 +45,7 @@
       "properties": [
         {
           "name": "sourceCommit",
-          "value": "7c192882ec1cdf853289947140e224be99aa73df"
+          "value": "8560619ce5eaf3ff3ff5c0a2f4cb225d714e34ca"
         }
       ]
     },
@@ -285,7 +285,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/khem73/PornGuard-AI@7c192882ec1cdf853289947140e224be99aa73df",
+      "ref": "pkg:github/khem73/PornGuard-AI@8560619ce5eaf3ff3ff5c0a2f4cb225d714e34ca",
       "dependsOn": [
         "pkg:github/publicsuffix/list@d55ac0cfb7319178f9a0fa26a12a5d259a553226"
       ]

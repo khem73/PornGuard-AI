@@ -1,7 +1,7 @@
 {
   "repository": "khem73/PornGuard-AI",
-  "sourceBranch": "release/final-candidate-reconciliation",
-  "sourceCommit": "aed1a2b4820434d1a66e7769373b9d8986ba11bf",
+  "sourceBranch": "fix/download-redirects-and-sbom-purls",
+  "sourceCommit": "8560619ce5eaf3ff3ff5c0a2f4cb225d714e34ca",
   "packages": [
     {
       "name": "dist/pornguard-ai-0.14.1-public-beta.zip",
@@ -31,13 +31,28 @@
   "sboms": [
     {
       "path": "tools/sbom_public.json",
-      "sha256": "27175e6029c53d4defa955b24a90a387fc187f0dc73c09b2b7f7d570fc3a39b6",
+      "sha256": "c5dbbb171ca648e5c5bed41bab4d645c201677ddbd53b6546719ae1cb02e7417",
       "profile": "public"
     },
     {
       "path": "tools/sbom_model_backed.json",
-      "sha256": "c7ceac48824f0b1b36a8e9e45af7dd204675cfe30e47d124ad984bc34ffa982c",
+      "sha256": "90063e59b048ee13eeead03230f938954040dc38987107808e1af5a7a7e585a2",
       "profile": "model-backed"
+    },
+    {
+      "path": "tools/sbom_development.json",
+      "sha256": "94c53d1db9765b24f695cc00b6d7a16b8401a899abaa9074bcf18004f3ef2879",
+      "profile": "development"
+    }
+  ],
+  "osvScans": [
+    {
+      "path": "tools/osv_sbom_scan_public.json",
+      "packagesQueried": 3
+    },
+    {
+      "path": "tools/osv_sbom_scan_model_backed.json",
+      "packagesQueried": 4
     }
   ],
   "browserAcceptance": [
@@ -45,32 +60,34 @@
       "report": "tools/qual_modelbacked_edge.json",
       "browser": "Edge",
       "profile": "model-backed",
-      "passed": 27,
-      "total": 27
+      "checksPassed": 27,
+      "checksTotal": 27
     },
     {
       "report": "tools/qual_modelbacked_chrome.json",
       "browser": "Chrome",
       "profile": "model-backed",
-      "passed": 27,
-      "total": 27
+      "checksPassed": 27,
+      "checksTotal": 27
     },
     {
       "report": "tools/qual_public_edge.json",
       "browser": "Edge",
       "profile": "model-free",
-      "passed": 17,
-      "total": 17
+      "checksPassed": 17,
+      "checksTotal": 17
     },
     {
       "report": "tools/qual_public_chrome.json",
       "browser": "Chrome",
       "profile": "model-free",
-      "passed": 17,
-      "total": 17
+      "checksPassed": 17,
+      "checksTotal": 17
     }
   ],
   "securityResult": "tools/security_qualification_result.json",
+  "purlValidation": "tools/sbom_purl_validation.json",
+  "redirectTests": "tools/build_download_redirect_test.py",
   "reports": [
     "FINAL_PRODUCTION_QUALIFICATION_HARDENING_REPORT.md",
     "MODEL_BACKED_PRODUCTION_QUALIFICATION_REPORT.md",
@@ -84,7 +101,10 @@
     "model and third-party rights review pending",
     "contractor and contributor ownership pending",
     "public distribution authorization pending",
-    "OSV SBOM scan found no packages with PURL",
+    "OSV did not query Hugging Face model PURL",
+    "StevenBlack exact revision unavailable",
+    "OISD exact snapshot unavailable",
+    "Emscripten and musl identities not established",
     "bandit low and medium findings documented",
     "demo screenshots not captured",
     "legal review pending"
