@@ -307,3 +307,18 @@ export function protectionState({ enabled, engine, ruleMode = "off", ruleError =
     text: "AI starting. The first check takes a few seconds.",
   };
 }
+
+
+export const SETTINGS_VERSION = 1;
+
+export function normalizeSettings(saved) {
+  const s = saved || {};
+  const merged = {
+    ...DEFAULTS,
+    ...s,
+    categories: { ...DEFAULTS.categories, ...(s.categories || {}) },
+    shortsPlatforms: normalizeShortsPlatforms(s.shortsPlatforms),
+    settingsVersion: SETTINGS_VERSION,
+  };
+  return merged;
+}
