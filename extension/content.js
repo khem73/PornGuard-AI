@@ -823,6 +823,10 @@
           sendActivityEvent("captureUnavailable", 1);
         }
         saveWorkload();
+        // Stop retrying once capture is clearly unsupported; playback continues.
+        if (rec.unusableCaptures >= 2) {
+          stopVideo(video, "capture-unsupported");
+        }
         return;
       }
       if (samples >= MAX_VIDEO_SAMPLES) stopVideo(video);

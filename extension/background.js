@@ -57,6 +57,7 @@ function modelFreeStatus(base = {}) {
     modelFree: true,
     provider: "none",
     queue: 0,
+    modelSha256: null,
     ...base,
   };
 }
@@ -617,6 +618,7 @@ async function classifyUrl(url, kind = "image") {
   await noteClassify(kind, result, latencyMs);
   remember(url, result);
   if (result.labels) delete result.labels; // the page needs the verdict only
+  if (result && typeof result === "object") result.mediaKind = kind;
   return result;
 }
 
@@ -646,6 +648,7 @@ async function classifyDataUrl(dataUrl, kind = "image") {
     }
     await noteClassify(kind, result, latencyMs);
     if (result.labels) delete result.labels;
+    result.mediaKind = kind;
     return result;
   } catch (err) {
     const failed = { error: "ai-unavailable" };
