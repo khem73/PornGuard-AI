@@ -608,3 +608,21 @@ loadRules();
 loadSettingsSummary();
 refreshStatus();
 verifyArtifact();
+
+// Optional browser harness mode: ?autotest=1 runs warm-up and status automatically.
+if (new URLSearchParams(location.search).get("autotest") === "1") {
+  window.__BROWSER_TEST_RESULT = { started: Date.now() };
+  (async () => {
+    try {
+      await initModel();
+      await refreshStatus();
+      window.__BROWSER_TEST_RESULT = {
+        ok: true,
+        engineStatusText: (document.getElementById("runtime-table") || {}).innerText || "",
+        finished: Date.now(),
+      };
+    } catch (err) {
+      window.__BROWSER_TEST_RESULT = { ok: false, error: String(err && err.message ? err.message : err), finished: Date.now() };
+    }
+  })();
+}

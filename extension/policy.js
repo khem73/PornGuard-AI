@@ -5,6 +5,7 @@
 // Sensitivity -> [explicit threshold, suggestive threshold].
 import { validateEvidence } from "./evidence.js";
 import { moderate, MODERATION_POLICY_VERSION as MPV } from "./moderation_policy.js";
+import { fuseModeration, CONTEXT_FUSION_VERSION } from "./context_fusion.js";
 import {
   NOTSOSAFETY_PROVIDER_ID,
   notsosafetyVerdict,
@@ -88,7 +89,8 @@ export function verdictFromEvidence(evidence, sensitivity = "medium", moderation
   if (!Object.hasOwn(opts, "uncertainAction")) opts.uncertainAction = moderationOptions.moderationUncertainAction || moderationOptions.uncertainAction || undefined;
   if (!Object.hasOwn(opts, "forceUncertain")) opts.forceUncertain = moderationOptions.forceUncertain === true || moderationOptions.moderationForceUncertain === true;
 
-  const mod = moderate(evidence, opts);
+  const context = (moderationOptions && moderationOptions.context) ? moderationOptions.context : (opts && opts.context);
+  const mod = fuseModeration(evidence, context, opts);
 
   // Map moderation decision to legacy verdict.
   const decisionToVerdict = { allow: "safe", blur: "suggestive", block: "explicit", uncertain: "uncertain" };
@@ -114,6 +116,11 @@ export function verdictFromEvidence(evidence, sensitivity = "medium", moderation
     moderationReasonCode: mod.reasonCode,
     moderationPolicyVersion: mod.moderationPolicyVersion,
     moderationCategory: mod.category,
+    contextAvailable: mod.contextAvailable,
+    contextQuality: mod.contextQuality,
+    contextContribution: mod.contextContribution,
+    contextReasonCode: mod.contextReasonCode,
+    contextFusionVersion: CONTEXT_FUSION_VERSION,
   };
 }
 
