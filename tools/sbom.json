@@ -1,0 +1,431 @@
+{
+  "format": "pornguard-sbom/1",
+  "componentCount": 85,
+  "components": [
+    {
+      "name": "extension\\activity.js",
+      "sha256": "5ff0eaa11351d8c7a6df68e86b0215441594a9ffe15f201d977d605423ae9c5b",
+      "size": 7168
+    },
+    {
+      "name": "extension\\ai_config.js",
+      "sha256": "9cecba13e4a652efa225d58bc09ab801ac2f50a2712a6a36d55741eadded98c8",
+      "size": 579
+    },
+    {
+      "name": "extension\\ai_config_notsosafety_experimental.js",
+      "sha256": "56c810b999100910c8fade63e944a526a306514bb148ea033aac81fe2ea3721e",
+      "size": 410
+    },
+    {
+      "name": "extension\\ai_config_owen_xs.js",
+      "sha256": "259f07156503f44a5fb060df93ad68fb23d45c369e74b88e3052304d6f665633",
+      "size": 549
+    },
+    {
+      "name": "extension\\ai_orchestrator.js",
+      "sha256": "81433bcd8fe82893dee5f46da0b414a06b16a48cbeed8affc8aaacbd6fb88e76",
+      "size": 4260
+    },
+    {
+      "name": "extension\\ai_status.js",
+      "sha256": "b1dbe9654f7221d4a0c521fa677e7399ee22a5c6b9b6479cab2b560c98b7b018",
+      "size": 3748
+    },
+    {
+      "name": "extension\\background.js",
+      "sha256": "e718901dc2503c666a3dc1f5e05cb5701ed761a250182c4690378a088095faaf",
+      "size": 30559
+    },
+    {
+      "name": "extension\\backup.js",
+      "sha256": "dcb19611ec2278d7ab7c4051f3d52e380b3e39154a009625ca2c1579d3be3121",
+      "size": 6753
+    },
+    {
+      "name": "extension\\blocked.html",
+      "sha256": "5031fe13f524cdf5bb410b5da311c98fd0cf4f60ae2174d3f1aecdac5658655b",
+      "size": 8005
+    },
+    {
+      "name": "extension\\blocked.js",
+      "sha256": "23b60e5fb1129d48f8031c72986592ee1df13b39c497ab4c0936477d018879f8",
+      "size": 2072
+    },
+    {
+      "name": "extension\\blocklist-meta.json",
+      "sha256": "58e42229b46a50a619ede35aab0259f34832550405b1cbd12384f11d2786179d",
+      "size": 136
+    },
+    {
+      "name": "extension\\blocklist.txt",
+      "sha256": "f30d62d85cebf6b8bd31a7bc1c70c1e1da473efa84abc70dfeef0f0cf439d914",
+      "size": 2284
+    },
+    {
+      "name": "extension\\bulk_import.js",
+      "sha256": "fe96866e39ba6b77ec71d8ecdc758e521b7f92aad0b22b0b562b8fb272b5e7aa",
+      "size": 1508
+    },
+    {
+      "name": "extension\\candidate_adapter_experimental.js",
+      "sha256": "f1895675a1b1183b63007eb4d628293024a606672b40efa7ead983c004bc24c1",
+      "size": 2793
+    },
+    {
+      "name": "extension\\categories.json",
+      "sha256": "541cb55a7517bfd906700e684148eaa9205be8aa7b6b77678107bff1749f3ea9",
+      "size": 1519
+    },
+    {
+      "name": "extension\\classification_contract_v2.js",
+      "sha256": "643df76e83ea86c94a98febcee9c46b4cdf6e6c950bd36f3291eff1ee068a7ff",
+      "size": 11009
+    },
+    {
+      "name": "extension\\commitment.js",
+      "sha256": "677b3b05dee6c2b04657c6baedd0ce2f5936cba8605263acf3dcc9e2dc78bfd8",
+      "size": 7029
+    },
+    {
+      "name": "extension\\content.css",
+      "sha256": "41b1e6a7eeae7ccfbd6d71efe665719a517e6197e4761205d9d0276360566beb",
+      "size": 2365
+    },
+    {
+      "name": "extension\\content.js",
+      "sha256": "95b9a8d060f59ed820ba80e78e198e420bcf8992e6c1216d3113e3c61653c016",
+      "size": 44832
+    },
+    {
+      "name": "extension\\context_fusion.js",
+      "sha256": "71c30ee2f42aeb735b7dabb48ee611727d515d3ca3506fbf64714ab7e867dbab",
+      "size": 5776
+    },
+    {
+      "name": "extension\\context_intelligence.js",
+      "sha256": "4dd4a774675776a801daff66d1c0408839f93d862d9402d1bd4ae6af8e61bc71",
+      "size": 3789
+    },
+    {
+      "name": "extension\\dashboard.html",
+      "sha256": "f7ac2190549d8cad4b247edfa08763342a771e8e76ff499f2bfeb94955d496e2",
+      "size": 17456
+    },
+    {
+      "name": "extension\\dashboard.js",
+      "sha256": "ba156c3089385e28117a0f744439594fd5bf897ccd09f539990feb1c3c8cf884",
+      "size": 49711
+    },
+    {
+      "name": "extension\\demo.css",
+      "sha256": "b15f60cf03d8bdf91557151beaa5b1aaeb7b7a2641bcc9a7cfa95d0f4518c5bc",
+      "size": 3978
+    },
+    {
+      "name": "extension\\demo.html",
+      "sha256": "3e85c51494216e279457854924871c33e63c3a8e5681dce46d4d4b35167963a0",
+      "size": 5391
+    },
+    {
+      "name": "extension\\demo.js",
+      "sha256": "96a1523eb63972ece3c9fe2b191eb3ff18ff35b9c82e881320c6a627ffa4a78d",
+      "size": 24708
+    },
+    {
+      "name": "extension\\diagnostics.js",
+      "sha256": "f30ceda535ff3f2edca906a81340e6a8032e78722afd583ae8ff7388dfac38fb",
+      "size": 3768
+    },
+    {
+      "name": "extension\\domains.js",
+      "sha256": "d6d457fe6b6ca7aad3e31e9787c710c98dabce4fc3a1744f8385a6764fa53db8",
+      "size": 11052
+    },
+    {
+      "name": "extension\\engine.js",
+      "sha256": "3a866d198ab31feef1d94eb51b5a1adce2ed00a8f7ade78da1b22b36d7d74cfe",
+      "size": 8499
+    },
+    {
+      "name": "extension\\engine_owen_xs.js",
+      "sha256": "5b94bf3ee092987383654b0284a02a2304e4cd65a46fc14d2b8dc89ff2ce6879",
+      "size": 5448
+    },
+    {
+      "name": "extension\\evidence.js",
+      "sha256": "e40acdb0f7042bd3ea9e0d2da74ca8e864c3f3687fa098a752c0028cd30f06cc",
+      "size": 7272
+    },
+    {
+      "name": "extension\\keywords.js",
+      "sha256": "f983c4c7f2cef97f06c4b94c422e961cbc09720810cab866aff01c2411c65a4f",
+      "size": 9680
+    },
+    {
+      "name": "extension\\LICENSE",
+      "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+      "size": 34523
+    },
+    {
+      "name": "extension\\local_model_loader.js",
+      "sha256": "a3254bbb79b0889ac88dc758f05f723795f90a4de4be61a7bd78c0513b965404",
+      "size": 2553
+    },
+    {
+      "name": "extension\\manifest.json",
+      "sha256": "6be167f1a79763575c681893eb3b04eabbd2aa1f3f3b5203be10392b03fa0142",
+      "size": 1511
+    },
+    {
+      "name": "extension\\message_validation.js",
+      "sha256": "40ad8a6a75d82fe355c93a6b8acf9435b16241ec58211fe50bfad45cf5f88844",
+      "size": 1407
+    },
+    {
+      "name": "extension\\model_capabilities.js",
+      "sha256": "7b34a1007885299a4dfe345a8c8fbfae6195094c9348df19e066933f4f09ee1b",
+      "size": 11587
+    },
+    {
+      "name": "extension\\model_consensus.js",
+      "sha256": "fbb2c702130713c85f6f6e7a70b901c33ae5cd865aa41463a5484bc4c60d4caf",
+      "size": 4582
+    },
+    {
+      "name": "extension\\model_notsosafety.js",
+      "sha256": "59ecceb8217e42192145695ab7ef43b38a5e79ed237d5dff30022f9ed4d85dbf",
+      "size": 9488
+    },
+    {
+      "name": "extension\\model_owen_xs.js",
+      "sha256": "d836ea5b082262be0e84410ff4a2dd2c2f85bc4430b450631a1a98ae4c1a9455",
+      "size": 10134
+    },
+    {
+      "name": "extension\\model_provenance.json",
+      "sha256": "bbb5961a58dad8c4842ee62b78a3213e255101b304cd9cfff37384094ce32485",
+      "size": 1567
+    },
+    {
+      "name": "extension\\moderation_policy.js",
+      "sha256": "c02eceff4b64de93aa7d01f2bd949b97a823acee7a99cf474caa83c27c793517",
+      "size": 12889
+    },
+    {
+      "name": "extension\\notsosafety_manifest.js",
+      "sha256": "951856dd1a8765b82fdfbbbdade9d8cce61bce1286bf063f6df80c78ed7e8302",
+      "size": 716
+    },
+    {
+      "name": "extension\\notsosafety_policy.js",
+      "sha256": "53045bb0d2e11abf31fe1ddf8a6c0fc8e992e14fd489d69ee97923dffb193274",
+      "size": 4485
+    },
+    {
+      "name": "extension\\offscreen.html",
+      "sha256": "8d91298926cde9dad57c82308040890ed0ef57c1a372bca97ad18cf2d3dc0a39",
+      "size": 266
+    },
+    {
+      "name": "extension\\offscreen.js",
+      "sha256": "224329dc51d3db873f7def6df320ad1d2d3ab9bda6bcb838b61051e042fe9309",
+      "size": 23338
+    },
+    {
+      "name": "extension\\onboarding.html",
+      "sha256": "8b8e749096527e9f7444cbcf4df141d7a41dd95b172399ed4d0fa4e57f050ce4",
+      "size": 7600
+    },
+    {
+      "name": "extension\\onboarding.js",
+      "sha256": "9551eb3adb16a73590b28785364016b226df11982c92c0ab884cf9598e8226c3",
+      "size": 537
+    },
+    {
+      "name": "extension\\options.html",
+      "sha256": "c5c98448e3bafcd953c56568c2c234da6db0874fe7fbd4f1bd6ebb0f5b28ef50",
+      "size": 23483
+    },
+    {
+      "name": "extension\\options.js",
+      "sha256": "423d12dd86f816f6e2c617db70674f96314b26b5d01647ef202b91bc89a52508",
+      "size": 27555
+    },
+    {
+      "name": "extension\\policy.js",
+      "sha256": "34692b982810e9dbcbae32c233810996683bca6c49af0b8702c7c1e7e917684b",
+      "size": 10780
+    },
+    {
+      "name": "extension\\popup.html",
+      "sha256": "9a2bf49f889d37ffa7be35e8330c0f1f0da8e40e0b33e82a8de832a34d7c3cda",
+      "size": 3138
+    },
+    {
+      "name": "extension\\popup.js",
+      "sha256": "b7e71f0d701a8a544f1121248f11a19479ed961d51626ae2fdb146bf839b0cfe",
+      "size": 3987
+    },
+    {
+      "name": "extension\\provider_factory.js",
+      "sha256": "89955cb49755590df30590874adba335707c64c3202568b1df176083cdf1a28e",
+      "size": 6528
+    },
+    {
+      "name": "extension\\provider_factory_experimental.js",
+      "sha256": "0a2e497fab5bf7f75e1bc51eac07b9b34a1a4cc792eb62b4d105ae1b84c535df",
+      "size": 5931
+    },
+    {
+      "name": "extension\\provider_factory_public.js",
+      "sha256": "770d527cdc2c2b038f9fbc5795402849c2f16ff073807e352b6a1b53fbfe6927",
+      "size": 713
+    },
+    {
+      "name": "extension\\psl_data.js",
+      "sha256": "dead1f96af5589bb45128a6d811d927e34557a3bffe12d0b17449588b565b7fb",
+      "size": 153440
+    },
+    {
+      "name": "extension\\queue.js",
+      "sha256": "3c3353276a08d098f8da0443929ad058e32d406bea31857f438524bb793d6d43",
+      "size": 682
+    },
+    {
+      "name": "extension\\rules.js",
+      "sha256": "6770da1f28f0b05ca11e5376ac0eb3e640cd0fda77a8e10998d04492bdf57bf0",
+      "size": 13467
+    },
+    {
+      "name": "extension\\settings.js",
+      "sha256": "c79ad5c2339ee49a60882829f1354801c6554d86a524a31f3d2f2ba786a7db2f",
+      "size": 10621
+    },
+    {
+      "name": "extension\\shorts_settings.js",
+      "sha256": "8cef7ad438f0e6910e2783fdd48ef098b653ad40a10d19ca341d0c8228657ff9",
+      "size": 2283
+    },
+    {
+      "name": "extension\\signed_update.js",
+      "sha256": "7f67a109812d9f85e71d904ab7f6635a1fc835b5cc93e0410fa554498eb6b93c",
+      "size": 9851
+    },
+    {
+      "name": "extension\\site_export.js",
+      "sha256": "324f66d128d9fb7d84bba1869f119e8f7594c95db8714ec1ffe18b73ea5f8b47",
+      "size": 2363
+    },
+    {
+      "name": "extension\\temporal_moderation.js",
+      "sha256": "7eeffc6c2b18d1681ceeebd54880753f1d40ae192d5dca3acb0162a90406f757",
+      "size": 4998
+    },
+    {
+      "name": "extension\\THIRD_PARTY_NOTICES.md",
+      "sha256": "d9ee7519aaca93d3e84f7c9700180cf368650a960ebcf647bf68c1216420ecab",
+      "size": 7987
+    },
+    {
+      "name": "extension\\icons\\icon128.png",
+      "sha256": "217981fa33871ef2aff5397497920ed6ad8c36669c9a02923097a7451c2ef3e0",
+      "size": 32339
+    },
+    {
+      "name": "extension\\icons\\icon16.png",
+      "sha256": "0df23a8201fc304eae139fad12f72a5d2fb93dd2c6df55530171b7ad822e65c9",
+      "size": 935
+    },
+    {
+      "name": "extension\\icons\\icon32.png",
+      "sha256": "a93002bba04cadae1bd8a33bfdfbf6355ce65a270c46098f6f1225a34c095a08",
+      "size": 2970
+    },
+    {
+      "name": "extension\\icons\\icon48.png",
+      "sha256": "1351f0ee1c656370f9d0461ddf5296b40136743086c2ee313b8d1a1466ec7bc6",
+      "size": 5908
+    },
+    {
+      "name": "extension\\models\\notsosafety-nano.onnx",
+      "sha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+      "size": 19870256
+    },
+    {
+      "name": "extension\\rules\\adult.json",
+      "sha256": "e06128bd6896b438090444d22ef15f658b6616629f2c32f372ceeb11692d733c",
+      "size": 9848770
+    },
+    {
+      "name": "extension\\third_party_licenses\\emscripten-LICENSE.txt",
+      "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86",
+      "size": 5093
+    },
+    {
+      "name": "extension\\third_party_licenses\\musl-COPYRIGHT.txt",
+      "sha256": "b870108ec5e7790e9f9919064f1b9421d62d5f9b0e6c230c6adf7ea2da62e97b",
+      "size": 6196
+    },
+    {
+      "name": "extension\\third_party_licenses\\oisd-LICENSE.txt",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "size": 35149
+    },
+    {
+      "name": "extension\\third_party_licenses\\onnx-LICENSE.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "size": 11358
+    },
+    {
+      "name": "extension\\third_party_licenses\\onnxruntime-LICENSE.txt",
+      "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+      "size": 1073
+    },
+    {
+      "name": "extension\\third_party_licenses\\onnxruntime-ThirdPartyNotices.txt",
+      "sha256": "143764b952fdb1a7c69ce653bfba74a7744d6a8a573bfb73e235fba356c83de3",
+      "size": 338088
+    },
+    {
+      "name": "extension\\third_party_licenses\\StevenBlack-hosts-license.txt",
+      "sha256": "8fea4b3d2ea66f1186ab6a029231441d6f3a9b4a36648d63711eb25f9eb72aa5",
+      "size": 1086
+    },
+    {
+      "name": "extension\\third_party_licenses\\notsosafety\\CREDITS.jsonl.gz",
+      "sha256": "0bcfa6cd0e32cf296d7902d4d62450b60d7644369f375124665d0e66e3288cec",
+      "size": 2558118
+    },
+    {
+      "name": "extension\\third_party_licenses\\notsosafety\\LICENSE",
+      "sha256": "ae9a9240cf7e39f2e71c5127f4e7b74469b8bf6145aaadfcde8e006fa23ca56d",
+      "size": 11284
+    },
+    {
+      "name": "extension\\third_party_licenses\\notsosafety\\NOTICE",
+      "sha256": "16863a9c8d91ef60ff8313d72cd64af56695834a9e1b7e5265c0b45c754ac307",
+      "size": 602
+    },
+    {
+      "name": "extension\\vendor\\ort\\ort-wasm-simd-threaded.mjs",
+      "sha256": "30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3",
+      "size": 24738
+    },
+    {
+      "name": "extension\\vendor\\ort\\ort-wasm-simd-threaded.wasm",
+      "sha256": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d",
+      "size": 14848852
+    },
+    {
+      "name": "extension\\vendor\\ort\\ort.wasm.min.mjs",
+      "sha256": "c21d9c326d453a4a61398270c804d5979e118540597cb0c07f7b3d64e6098234",
+      "size": 53725
+    },
+    {
+      "name": "extension\\vendor\\public_suffix_list\\LICENSE",
+      "sha256": "66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172",
+      "size": 16727
+    }
+  ]
+}
