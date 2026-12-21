@@ -24,8 +24,16 @@ loaded, errors = build.read_model_evidence()
 assert errors == [], errors
 assert loaded["public_distribution_authorized"] is False
 
+assert "DISTRIBUTION_STATUS.json" in build.required_files("model-backed")
+assert "DISTRIBUTION_STATUS.json" in build.required_files("public")
 assert "MODEL_DISTRIBUTION_STATUS.json" in build.required_files("model-backed")
 assert "MODEL_DISTRIBUTION_STATUS.json" not in build.required_files("public")
+
+with tempfile.TemporaryDirectory(prefix="pg-release-status-") as temp:
+    build.write_distribution_status(temp, "public")
+    public_status = json.loads((Path(temp) / "DISTRIBUTION_STATUS.json").read_text(encoding="utf-8"))
+    assert public_status["status"] == "REVIEW_CANDIDATE_ONLY"
+    assert public_status["public_distribution_authorized"] is False
 
 with tempfile.TemporaryDirectory(prefix="pg-release-status-") as temp:
     build.write_model_distribution_status(temp, loaded)
