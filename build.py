@@ -62,6 +62,7 @@ REQUIRED_MODEL_BACKED = [
     "provider_factory.js", "icons/icon16.png", "icons/icon32.png", "icons/icon48.png",
     "icons/icon128.png", "LICENSE", "THIRD_PARTY_NOTICES.md",
     "model_provenance.json",
+    "MODEL_DISTRIBUTION_STATUS.json",
     "vendor/public_suffix_list/LICENSE", f"models/{MODEL_NAME}",
     "third_party_licenses/notsosafety/LICENSE",
     "third_party_licenses/notsosafety/NOTICE",
@@ -80,6 +81,72 @@ def required_files(profile: str) -> list[str]:
         base = [name for name in REQUIRED_MODEL_BACKED if name not in FORBIDDEN_PUBLIC and name != "vendor/public_suffix_list/LICENSE"]
         return base + PUBLIC_REQUIRED_EXTRA
     return list(REQUIRED_MODEL_BACKED)
+
+
+
+def read_model_evidence() -> tuple[dict | None, list[str]]:
+    """Read model-level licence evidence without treating it as release approval.
+
+    The model-backed profile creates a review candidate only. Public distribution
+    remains disabled until a separate documented review authorizes it.
+    """
+    path = os.path.join(BASE, "model_approval.json")
+    problems: list[str] = []
+    if not os.path.isfile(path):
+        return None, ["model_approval.json evidence record is missing"]
+    try:
+        with open(path, encoding="utf-8") as fh:
+            record = json.load(fh)
+    except Exception as exc:
+        return None, [f"model_approval.json is invalid: {exc}"]
+    if not isinstance(record, dict):
+        return None, ["model_approval.json must contain a JSON object"]
+    expected = {
+        "schema_version": 2,
+        "record_type": "model_evidence_only_not_distribution_approval",
+        "model_spdx": "Apache-2.0",
+        "model_licence_verified": True,
+        "publisher_declared_commercial_use": True,
+        "model_revision": MODEL_REVISION,
+        "model_sha256": MODEL_SHA256,
+        "model_size": MODEL_SIZE,
+        "training_data_review_status": "not_independently_audited",
+        "public_distribution_authorized": False,
+    }
+    for field, wanted in expected.items():
+        if record.get(field) != wanted:
+            problems.append(f"model evidence field {field!r} must equal {wanted!r}")
+    if record.get("training_data_cleared") is not False:
+        problems.append("training_data_cleared must remain false until documented independent review")
+    return record, problems
+
+
+def write_model_distribution_status(ext_dir: str, record: dict) -> None:
+    """Mark the model-backed ZIP as a review candidate, never as an approved release."""
+    status = {
+        "schema_version": 1,
+        "status": "REVIEW_CANDIDATE_ONLY",
+        "public_distribution_authorized": False,
+        "reason": [
+            "Training-data provenance has not been independently audited.",
+            "Project-wide third-party rights review remains pending.",
+            "Contractor and contributor ownership evidence remains pending.",
+            "Browser, privacy, security and packaged-build release gates remain incomplete.",
+        ],
+        "model": {
+            "release": record.get("model_release"),
+            "revision": MODEL_REVISION,
+            "sha256": MODEL_SHA256,
+            "size": MODEL_SIZE,
+            "spdx": "Apache-2.0",
+            "publisher_declared_commercial_use": True,
+        },
+        "notice": "This package is not authorized for public distribution or store submission.",
+    }
+    target = os.path.join(ext_dir, "MODEL_DISTRIBUTION_STATUS.json")
+    with open(target, "w", encoding="utf-8", newline="\\n") as fh:
+        json.dump(status, fh, indent=2)
+        fh.write("\\n")
 
 
 def stage_dir(profile: str) -> str:
@@ -134,19 +201,10 @@ export const MODEL_FREE = true;
 export const MODEL_FREE_REASON = "model-not-bundled";
 '''
 
-PUBLIC_NOTICES = """# Third-party notices for the PornGuard AI model-free public beta
+PUBLIC_NOTICES = """# Third-party notices — PornGuard AI model-free beta candidate
 
-This model-free public beta contains no NudeNet model weights and no ONNX
-Runtime files. AI image detection and video analysis are unavailable.
-
-## NudeNet model - licence status: UNRESOLVED / BLOCKED
-
-The full production package would bundle the NudeNet 320n model
-(models/nudenet-320n.onnx, SHA-256
-c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f), whose
-weight licence and training-data rights are unresolved. This public beta
-excludes that model and its inference runtime. Exclusion is not a licence
-grant and does not clear the remaining package contents.
+This package contains no AI model weights and no ONNX Runtime inference files.
+AI image and video classification are unavailable in this build profile.
 
 ## Public Suffix List
 
@@ -154,21 +212,21 @@ The domain normalizer uses a pinned Public Suffix List snapshot under MPL-2.0.
 Source: https://github.com/publicsuffix/list, commit
 d55ac0cfb7319178f9a0fa26a12a5d259a553226, snapshot SHA-256
 8fbacf569307c10b03a6e0a751722f853e88522af788ae9052b26e02ef7af0c2.
-The vendored snapshot licence text lives in
+The vendored snapshot licence text is supplied as
 third_party_licenses/public_suffix_list-LICENSE.txt.
 
 ## Adult domain lists
 
-The packaged adult-domain lists keep their upstream credits and licences:
-
-- StevenBlack/hosts porn-only (MIT, plus upstream licences). Licence text:
-  third_party_licenses/StevenBlack-hosts-license.txt.
-- oisd nsfw (GPL-3.0). Licence text:
-  third_party_licenses/oisd-LICENSE.txt.
+The packaged adult-domain lists retain their upstream notices and licence files:
+- StevenBlack/hosts porn-only; see third_party_licenses/StevenBlack-hosts-license.txt.
+- oisd nsfw; see third_party_licenses/oisd-LICENSE.txt.
 
 ## Project licence
 
-PornGuard AI source code is licensed under the GNU AGPL-3.0. See LICENSE.
+PornGuard AI source code is licensed under GNU AGPL-3.0. See LICENSE.
+
+This build profile is a model-free beta package. This notice is not a release
+authorization or a statement that all project-wide legal reviews are complete.
 """
 
 
@@ -187,9 +245,11 @@ def cmd_deps(args: argparse.Namespace) -> int:
             print("FAIL private-testing profile requires PORNGUARD_PRIVATE_TESTING=1")
             return 1
     elif profile == "model-backed":
-        approval_path = os.path.join(BASE, "model_approval.json")
-        if not os.path.exists(approval_path):
-            print("FAIL model-backed profile requires model_approval.json")
+        _, evidence_problems = read_model_evidence()
+        if evidence_problems:
+            print("FAIL model-backed candidate evidence:")
+            for item in evidence_problems:
+                print(f"  - {item}")
             return 1
     else:
         print(f"FAIL unknown build profile: {profile}")
@@ -320,16 +380,13 @@ def prepare_stage(profile: str) -> int:
             print("FAIL private-testing profile requires PORNGUARD_PRIVATE_TESTING=1")
             return 1
     elif profile == "model-backed":
-        approval_path = os.path.join(BASE, "model_approval.json")
-        if not os.path.exists(approval_path):
-            print("FAIL model-backed profile requires model_approval.json")
+        evidence, evidence_problems = read_model_evidence()
+        if evidence_problems or evidence is None:
+            print("FAIL model-backed candidate evidence:")
+            for item in evidence_problems:
+                print(f"  - {item}")
             return 1
-        try:
-            with open(approval_path, encoding="utf-8") as fh:
-                json.load(fh)
-        except Exception as exc:
-            print(f"FAIL model_approval.json invalid: {exc}")
-            return 1
+        write_model_distribution_status(ext_out, evidence)
 
     return 0
 
@@ -461,7 +518,7 @@ def cmd_check(args: argparse.Namespace) -> int:
         notices_path = os.path.join(ext, "THIRD_PARTY_NOTICES.md")
         if os.path.exists(notices_path):
             txt = open(notices_path, encoding="utf-8").read()
-            for kw in ("NudeNet", "UNRESOLVED", "Public Suffix List"):
+            for kw in ("AGPL-3.0", "Public Suffix List", "oisd nsfw"):
                 if kw not in txt:
                     problems.append(f"public profile notices missing keyword: {kw}")
         # Required notice files.
@@ -501,9 +558,8 @@ def cmd_check(args: argparse.Namespace) -> int:
             except Exception as exc:
                 problems.append(f"model_approval.json invalid: {exc}")
                 approval = {}
-            for field in ("model_spdx", "training_data_cleared", "model_licence_verified"):
-                if not approval.get(field):
-                    problems.append(f"model_approval.json missing or false: {field}")
+            _, evidence_problems = read_model_evidence()
+            problems.extend(evidence_problems)
 
     if problems:
         print("\nFAIL")
@@ -704,10 +760,12 @@ def cmd_zip(args: argparse.Namespace) -> int:
         except Exception as exc:
             print(f"FAIL cannot zip: invalid model_approval.json: {exc}")
             return 1
-        for field in ("model_spdx", "training_data_cleared", "model_licence_verified"):
-            if not approval.get(field):
-                print(f"FAIL cannot zip: model_approval.json missing/false: {field}")
-                return 1
+        _, evidence_problems = read_model_evidence()
+        if evidence_problems:
+            print("FAIL cannot zip: model-backed candidate evidence is incomplete")
+            for item in evidence_problems:
+                print(f"  - {item}")
+            return 1
     else:
         print(f"FAIL unknown profile: {profile}")
         return 1
@@ -900,42 +958,30 @@ local development. Do not upload it to a store and do not build a release ZIP
 from it.
 """
 
-DEV_NOTICES = """# Third-party notices for the PornGuard AI model-free development build
+DEV_NOTICES = """# Third-party notices — PornGuard AI model-free development build
 
-This model-free development build contains no NudeNet model weights and no
-ONNX Runtime files. AI image detection and video analysis are unavailable.
-
-## NudeNet model - licence status: UNRESOLVED / BLOCKED
-
-The full production package bundles the NudeNet 320n model (models/nudenet-320n.onnx,
-SHA-256 c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f),
-whose weight licence and training-data rights are unresolved. Public distribution
-of that package remains blocked pending written rights-holder clarification and
-qualified legal review. No model file is included in this model-free development
-build, so this build is not subject to the NudeNet redistribution block on its
-own; however, any feature that depends on the model is unavailable.
+This unpacked development build contains no AI model weights and no ONNX Runtime
+inference files. AI image and video classification are unavailable.
 
 ## Public Suffix List
 
 The domain normalizer uses a pinned Public Suffix List snapshot under MPL-2.0.
-Source: https://github.com/publicsuffix/list, commit d55ac0cfb7319178f9a0fa26a12a5d259a553226,
-snapshot SHA-256 8fbacf569307c10b03a6e0a751722f853e88522af788ae9052b26e02ef7af0c2.
-The vendored snapshot and its MPL-2.0 licence text live in vendor/public_suffix_list/.
+Source: https://github.com/publicsuffix/list, commit
+d55ac0cfb7319178f9a0fa26a12a5d259a553226, snapshot SHA-256
+8fbacf569307c10b03a6e0a751722f853e88522af788ae9052b26e02ef7af0c2.
+The vendored snapshot licence text lives in vendor/public_suffix_list/.
 
 ## Adult domain lists
 
-The packaged adult-domain lists keep their upstream credits and licences:
-
-- StevenBlack/hosts porn-only (MIT, plus upstream licences). Licence text:
-  third_party_licenses/StevenBlack-hosts-license.txt.
-- oisd nsfw (GPL-3.0). Licence text: third_party_licenses/oisd-LICENSE.txt.
-
-See the full package notice (extension/THIRD_PARTY_NOTICES.md) for the full
-component inventory and licence texts.
+The packaged adult-domain lists retain their upstream notices and licence files:
+- StevenBlack/hosts porn-only; see third_party_licenses/StevenBlack-hosts-license.txt.
+- oisd nsfw; see third_party_licenses/oisd-LICENSE.txt.
 
 ## Project licence
 
-PornGuard AI source code is licensed under the GNU AGPL-3.0. See LICENSE.
+PornGuard AI source code is licensed under GNU AGPL-3.0. See LICENSE.
+
+This is a development copy, not a public release package.
 """
 
 
