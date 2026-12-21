@@ -359,6 +359,106 @@ def test_existing_cache_valid_not_downloaded(tmp_path):
     assert opener.calls == []
 
 
+def test_exact_expected_size(tmp_path):
+    body = b"exact-size-payload"
+    factory, opener = make_opener_factory([FakeResponse(200, body=body)])
+    build._build_opener = factory
+    dest = tmp_path / "exact.bin"
+    build.download("https://huggingface.co/model.bin", str(dest), sha256_bytes(body), len(body))
+    assert dest.read_bytes() == body
+
+
+def test_response_exceeding_expected_size(tmp_path):
+    body = b"x" * 10
+    factory, opener = make_opener_factory([FakeResponse(200, body=body)])
+    build._build_opener = factory
+    dest = tmp_path / "too-big.bin"
+    try:
+        build.download("https://huggingface.co/model.bin", str(dest), sha256_bytes(body[:5]), 5)
+    except ValueError as exc:
+        assert "size" in str(exc).lower() or "exceed" in str(exc).lower()
+    else:
+        raise AssertionError("oversized response was accepted")
+    assert not dest.exists()
+    assert not any(p.name.endswith(".part") for p in tmp_path.iterdir())
+
+
+def test_missing_content_length(tmp_path):
+    body = b"no-cl"
+    factory, opener = make_opener_factory([FakeResponse(200, headers={}, body=body)])
+    build._build_opener = factory
+    dest = tmp_path / "nocl.bin"
+    build.download("https://huggingface.co/model.bin", str(dest), sha256_bytes(body), len(body))
+    assert dest.read_bytes() == body
+
+
+def test_misleading_content_length(tmp_path):
+    body = b"misleading-cl"
+    factory, opener = make_opener_factory([FakeResponse(200, headers={"Content-Length": "1"}, body=body)])
+    build._build_opener = factory
+    dest = tmp_path / "miscl.bin"
+    build.download("https://huggingface.co/model.bin", str(dest), sha256_bytes(body), len(body))
+    assert dest.read_bytes() == body
+
+
+def test_truncated_response(tmp_path):
+    body = b"short"
+    factory, opener = make_opener_factory([FakeResponse(200, headers={"Content-Length": "10"}, body=body)])
+    build._build_opener = factory
+    dest = tmp_path / "trunc.bin"
+    try:
+        build.download("https://huggingface.co/model.bin", str(dest), sha256_bytes(b"longer-payload"), 10)
+    except ValueError as exc:
+        assert "size" in str(exc).lower()
+    else:
+        raise AssertionError("truncated response was accepted")
+    assert not dest.exists()
+    assert not any(p.name.endswith(".part") for p in tmp_path.iterdir())
+
+
+def test_oversized_interrupted_before_full_body(tmp_path):
+    body = b"y" * 1000
+    factory, opener = make_opener_factory([FakeResponse(200, body=body)])
+    build._build_opener = factory
+    dest = tmp_path / "interrupted.bin"
+    try:
+        build.download("https://huggingface.co/model.bin", str(dest), sha256_bytes(body), 10)
+    except ValueError as exc:
+        assert "size" in str(exc).lower() or "exceed" in str(exc).lower()
+    else:
+        raise AssertionError("oversized response was accepted")
+    assert not dest.exists()
+    assert not any(p.name.endswith(".part") for p in tmp_path.iterdir())
+
+
+def test_existing_destination_intact_after_failure(tmp_path):
+    body = b"new-bad-data"
+    dest = tmp_path / "existing.bin"
+    original = b"original-keep"
+    dest.write_bytes(original)
+    factory, opener = make_opener_factory([FakeResponse(200, body=body)])
+    build._build_opener = factory
+    try:
+        build.download("https://huggingface.co/model.bin", str(dest), sha256_bytes(b"expected"), len(body))
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("expected failure did not occur")
+    assert dest.read_bytes() == original
+
+
+def test_no_temp_residue_after_failure(tmp_path):
+    body = b"bad"
+    factory, opener = make_opener_factory([FakeResponse(200, body=body)])
+    build._build_opener = factory
+    dest = tmp_path / "residue.bin"
+    try:
+        build.download("https://huggingface.co/model.bin", str(dest), sha256_bytes(b"good"), 3)
+    except ValueError:
+        pass
+    assert not any(p.name.endswith(".part") for p in tmp_path.iterdir())
+
+
 if __name__ == "__main__":
     # Minimal runner for environments without pytest.
     import tempfile as _tempfile

@@ -290,8 +290,44 @@ def download(url: str, path: str, expected_sha256: str | None = None, expected_s
                 continue
             if status != 200:
                 raise ValueError(f"unexpected HTTP status {status}")
+
+            # Stream with a strict byte limit. Content-Length is advisory only;
+            # the expected size (when supplied) is the maximum accepted count.
+            max_bytes = expected_size
+            content_length = None
+            raw_length = response.headers.get("Content-Length")
+            if raw_length is not None:
+                try:
+                    content_length = int(raw_length)
+                except (TypeError, ValueError):
+                    content_length = None
+            if (
+                content_length is not None
+                and max_bytes is not None
+                and content_length > max_bytes
+            ):
+                raise ValueError(
+                    f"Content-Length exceeds expected size: {content_length} > {max_bytes}"
+                )
+
+            written = 0
+            chunk_size = 64 * 1024
             with open(tmp, "wb") as fh:
-                shutil.copyfileobj(response, fh)
+                while True:
+                    chunk = response.read(chunk_size)
+                    if not chunk:
+                        break
+                    if max_bytes is not None and written + len(chunk) > max_bytes:
+                        raise ValueError(
+                            f"downloaded file size exceeds expected size: "
+                            f"{written + len(chunk)} > {max_bytes}"
+                        )
+                    fh.write(chunk)
+                    written += len(chunk)
+                    if max_bytes is not None and written > max_bytes:
+                        raise ValueError(
+                            f"downloaded file size exceeds expected size: {written} > {max_bytes}"
+                        )
             response.close()
             response = None
             break

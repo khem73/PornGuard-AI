@@ -10,11 +10,11 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOURCE_COMMIT = "8560619ce5eaf3ff3ff5c0a2f4cb225d714e34ca"
 
-PURL_PROJECT = "pkg:github/khem73/PornGuard-AI@" + SOURCE_COMMIT
+PURL_PROJECT = "pkg:github/khem73/pornguard-ai@" + SOURCE_COMMIT
 PURL_MODEL = "pkg:huggingface/NotSoCompany/notsosafety-vision-nano@2b91a4a71e722fd2029d9a6d06f63022a8750fe5"
 PURL_ORT = "pkg:npm/onnxruntime-web@1.31.1"
 PURL_PSL = "pkg:github/publicsuffix/list@d55ac0cfb7319178f9a0fa26a12a5d259a553226"
-PURL_STEVENBLACK = "pkg:github/StevenBlack/hosts"
+PURL_STEVENBLACK = "pkg:github/stevenblack/hosts"
 PURL_OISD = "pkg:url/nsfw.oisd.nl/domainswild"
 
 
