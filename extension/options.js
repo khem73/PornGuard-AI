@@ -11,6 +11,7 @@ import {
   cleanDomain,
   CONFIRM_SENTENCE,
   protectionState,
+  applyProtectionProfile,
 } from "./settings.js";
 import { normalizeDomain, isPublicSuffix } from "./domains.js";
 import { BACKUP_SCHEMA_VERSION, approvedKeys, validateBackup } from "./backup.js";
@@ -137,6 +138,10 @@ function render() {
   $("fReveal").checked = settings.revealSuggestive;
   $("fSensitivity").value = settings.sensitivity;
   $("fMode").value = settings.mode;
+  ["protectionProfile", "fProtectionProfile", "fProfile"].forEach((id) => {
+    const sel = $(id);
+    if (sel) sel.value = settings.moderationProfile || "balanced";
+  });
 
   $("fEnabled").disabled = locked;
   $("fAdult").disabled = locked;
@@ -258,6 +263,46 @@ $("fMode").addEventListener("change", async (event) => {
     return;
   }
   settings = await saveSettings(patch);
+});
+
+["protectionProfile", "fProtectionProfile", "fProfile"].forEach((id) => {
+  const sel = $(id);
+  if (!sel) return;
+  sel.addEventListener("change", async (event) => {
+    const profile = event.target.value;
+    const current = await getSettings();
+    const patch = applyProtectionProfile(profile, current);
+    if (!patch) {
+      toast("Invalid protection profile.");
+      settings = await getSettings();
+      ["protectionProfile", "fProtectionProfile", "fProfile"].forEach((x) => {
+        const s2 = $(x);
+        if (s2) s2.value = settings.moderationProfile || "balanced";
+      });
+      return;
+    }
+    if (!(await authorizePatch(patch))) {
+      settings = await getSettings();
+      ["protectionProfile", "fProtectionProfile", "fProfile"].forEach((x) => {
+        const s2 = $(x);
+        if (s2) s2.value = settings.moderationProfile || "balanced";
+      });
+      return;
+    }
+    try {
+      settings = await saveSettings(patch);
+    } catch (err) {
+      toast(err.message || "Settings could not be saved.");
+      settings = await getSettings();
+      return;
+    }
+    ["protectionProfile", "fProtectionProfile", "fProfile"].forEach((x) => {
+      const s2 = $(x);
+      if (s2) s2.value = settings.moderationProfile || "balanced";
+    });
+    render();
+    toast("Protection profile saved.");
+  });
 });
 
 document.querySelectorAll("[data-category]").forEach((input) => {

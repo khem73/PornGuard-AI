@@ -1,4 +1,4 @@
-import { getSettings, saveSettings, isLocked, protectionState, CONFIRM_SENTENCE, lockMinutesLeft } from "./settings.js";
+import { getSettings, saveSettings, isLocked, protectionState, CONFIRM_SENTENCE, lockMinutesLeft, applyProtectionProfile } from "./settings.js";
 import { authorizeMutation, confirmationMatches } from "./commitment.js";
 import { normalizeDomain } from "./domains.js";
 import { validateCustomKeywordText, MAX_KEYWORD_LENGTH, MAX_KEYWORD_ENTRIES, KEYWORD_SCOPES } from "./keywords.js";
@@ -1168,6 +1168,11 @@ function renderSettings() {
     mode.value = s.mode || "blur";
     mode.disabled = locked;
   }
+  const profile = document.getElementById("setProtectionProfile");
+  if (profile) {
+    profile.value = s.moderationProfile || "balanced";
+    profile.disabled = locked;
+  }
 }
 
 async function loadSettingsSection() {
@@ -1217,6 +1222,12 @@ const setSensitivity = document.getElementById("setSensitivity");
 if (setSensitivity) setSensitivity.addEventListener("change", () => saveGeneral({ sensitivity: setSensitivity.value }));
 const setMode = document.getElementById("setMode");
 if (setMode) setMode.addEventListener("change", () => saveGeneral({ mode: setMode.value }));
+const setProtectionProfile = document.getElementById("setProtectionProfile");
+if (setProtectionProfile) setProtectionProfile.addEventListener("change", async () => {
+  const current = await getSettings();
+  const patch = applyProtectionProfile(setProtectionProfile.value, current);
+  if (patch) await saveGeneral(patch);
+});
 
 // initial state
 showSection("overview");
