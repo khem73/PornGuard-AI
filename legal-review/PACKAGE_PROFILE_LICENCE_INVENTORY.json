@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "project": "PornGuard AI",
+  "sprint": 40,
+  "date": "2026-12-22",
+  "description": "Private package profile licence inventories. No profile is approved for distribution.",
+  "profiles": {
+    "model_free": {
+      "name": "Model-free public beta",
+      "build_artifact": "dist/pornguard-ai-0.14.1-public-beta.zip",
+      "build_artifact_sha256": "0a667fa0549f5d1009a06e7be35d376133818473e7db0646a5c5e494e1ee347c",
+      "build_artifact_size_bytes": 5352569,
+      "file_count": 72,
+      "staging_dir": "dist/staging/public",
+      "model_included": false,
+      "blocklist": "combined (StevenBlack + OISD)",
+      "root_licence": "AGPL-3.0",
+      "licence_files": [
+        "LICENSE",
+        "extension/LICENSE",
+        "extension/THIRD_PARTY_NOTICES.md",
+        "extension/third_party_licenses/*"
+      ],
+      "sbom": "tools/sbom_public.json",
+      "sbom_sha256": "d454bb31253031fca1f0da96c2348304e7fe412aca7ffaba68aea8edd3038d39",
+      "source_availability_reference": "AGPL_CORRESPONDING_SOURCE_PLAN.md",
+      "known_legal_blockers": [
+        "LB-03",
+        "LB-05",
+        "LB-06",
+        "LB-07",
+        "LB-18",
+        "LB-19",
+        "LB-20"
+      ],
+      "approved_for_distribution": false
+    },
+    "model_backed_combined": {
+      "name": "Model-backed (combined blocklist)",
+      "build_artifact": "dist/pornguard-ai-0.14.2-model-backed.zip",
+      "build_artifact_sha256": "23488beebb79c27326e0f7f48ffe44f10f93af0cbb8f9576e0df6f7ea68724b7",
+      "build_artifact_size_bytes": 27424869,
+      "file_count": 88,
+      "staging_dir": "dist/staging/model-backed",
+      "model_included": true,
+      "model_sha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+      "model_size_bytes": 19870256,
+      "blocklist": "combined (StevenBlack + OISD)",
+      "root_licence": "AGPL-3.0",
+      "model_licence": "Apache-2.0 (publisher-declared)",
+      "licence_files": [
+        "LICENSE",
+        "extension/LICENSE",
+        "extension/THIRD_PARTY_NOTICES.md",
+        "extension/third_party_licenses/*",
+        "extension/third_party_licenses/notsosafety/{LICENSE,NOTICE,CREDITS.jsonl.gz}"
+      ],
+      "sbom": "tools/sbom_model_backed.json",
+      "sbom_sha256": "d934d7abd5d5c9ed9d9d5593af86385c7ae2ef6905337dfeb4b19283c1b83eb7",
+      "source_availability_reference": "AGPL_CORRESPONDING_SOURCE_PLAN.md",
+      "known_legal_blockers": [
+        "LB-01",
+        "LB-02",
+        "LB-03",
+        "LB-05",
+        "LB-06",
+        "LB-07",
+        "LB-18",
+        "LB-19",
+        "LB-20"
+      ],
+      "approved_for_distribution": false
+    },
+    "model_backed_oisd_excluded": {
+      "name": "Model-backed (OISD excluded, StevenBlack only)",
+      "build_artifact": "tools/alt_build_stevenblack_only/adult.json (blocklist only; no full package built)",
+      "build_artifact_sha256": "fe8babf088da9b55cfd34c655ff183f7e388607de2c922100c961dfed8af1de0",
+      "build_artifact_size_bytes": 1508542,
+      "file_count": null,
+      "staging_dir": "tools/alt_build_stevenblack_only",
+      "model_included": true,
+      "model_sha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+      "blocklist": "StevenBlack only (OISD excluded)",
+      "root_licence": "AGPL-3.0",
+      "model_licence": "Apache-2.0 (publisher-declared)",
+      "licence_files": [
+        "same as model_backed_combined"
+      ],
+      "sbom": "not generated for this profile",
+      "source_availability_reference": "AGPL_CORRESPONDING_SOURCE_PLAN.md",
+      "known_legal_blockers": [
+        "LB-01",
+        "LB-02",
+        "LB-04",
+        "LB-05",
+        "LB-06",
+        "LB-07",
+        "LB-18",
+        "LB-19",
+        "LB-20"
+      ],
+      "approved_for_distribution": false,
+      "note": "Technical mitigation only; not a legal clearance."
+    }
+  },
+  "legal_flags": {
+    "training_data_cleared": false,
+    "training_data_review_status": "not_independently_audited",
+    "public_distribution_authorized": false
+  }
+}

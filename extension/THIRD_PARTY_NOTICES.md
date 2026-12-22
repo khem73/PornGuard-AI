@@ -121,3 +121,16 @@ model-free ZIP. No redistribution permission is claimed for it.
 This document is an inventory aid, not a legal opinion or release approval.
 The model-backed ZIP generated before completion of these reviews must contain
 MODEL_DISTRIBUTION_STATUS.json with public_distribution_authorized set to false.
+
+---
+
+## 6. Sprint 40 reconciliation update (22 December 2026)
+
+- Blocklist sources pinned and verified: StevenBlack/hosts commit 8f043bbc6051809afd4507ccf145aa1e04a56695 (MIT, snapshot SHA-256 87111b33d4bb86f4d61914ad79436d46ddff52840db455aad1c16afe10a96fe7); OISD snapshot 202612211655 (GPL-3.0, snapshot SHA-256 c2feab310ee0ebf09cf1895763fb7b761a5790e64ca7e3f7f838388b413cf793).
+- Combined build: extension/rules/adult.json (SHA-256 6d8a1e24f923cde3a4c9b352d5e8bb15a40479f4a177e04aa2414489a0b41f17, 539,312 domains, 540 rules).
+- Alternative build (OISD excluded): tools/alt_build_stevenblack_only/adult.json (SHA-256 fe8babf088da9b55cfd34c655ff183f7e388607de2c922100c961dfed8af1de0, 76,702 domains, 77 rules).
+- Vendored runtime components: ONNX Runtime Web 1.31.1 (MIT), Emscripten, musl, Public Suffix List (MPL-2.0). Version and checksum pins missing for vendored runtime (P2).
+- Full component matrix: legal-review/THIRD_PARTY_COMPONENT_COMPLIANCE_MATRIX.md.
+- Source availability plan: legal-review/AGPL_CORRESPONDING_SOURCE_PLAN.md.
+- Package profile inventories: legal-review/PACKAGE_PROFILE_LICENCE_INVENTORY.json.
+- No component is cleared for distribution by this update. Legal flags unchanged.
