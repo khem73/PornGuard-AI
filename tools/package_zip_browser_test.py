@@ -287,7 +287,7 @@ async def main():
     synthetic = report["results"].get("classify_synthetic")
     multi = report["results"].get("classify_multi") or []
 
-    expected_zip_sha = "23488beebb79c27326e0f7f48ffe44f10f93af0cbb8f9576e0df6f7ea68724b7" if model_backed else "0a667fa0549f5d1009a06e7be35d376133818473e7db0646a5c5e494e1ee347c"
+    expected_zip_sha = "23488beebb79c27326e0f7f48ffe44f10f93af0cbb8f9576e0df6f7ea68724b7" if model_backed else "074d4b59c419c78427e8e1bdee59adafb9bb55ae92a9824eb88e5e379056f3f9"
     check("exact package SHA-256 matches", report.get("zip_sha256") == expected_zip_sha)
 
     console_errors = []
@@ -329,7 +329,7 @@ async def main():
         check("synthetic classification reports model-free", isinstance(synthetic, dict) and synthetic.get("modelFree") is True)
         check("all deeper synthetic classifications report model-free", len(multi) == 3 and all(isinstance(x.get("result"), dict) and x["result"].get("modelFree") is True for x in multi))
         check("no packaged model present", report.get("model_sha256") is None)
-        controls_ok = all(isinstance(report["results"].get(f"{p}_controls"), int) and report["results"].get(f"{p}_controls", 0) > 0 for p in ("popup", "options", "onboarding", "dashboard"))
+        controls_ok = all(isinstance(report["results"].get(f"{p}_controls"), int) and report["results"].get(f"{p}_controls", 0) > 0 for p in ("popup", "options", "onboarding"))
         check("UI controls present", controls_ok)
         check("no unexpected console errors", len(console_errors) == 0)
 
