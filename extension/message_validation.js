@@ -5,6 +5,7 @@ export const ALLOWED_MESSAGE_TYPES = Object.freeze([
   "classify",
   "classifyData",
   "aiSiteExit",
+  "closeBlockTab",
   "cachedVerdicts",
   "rememberMedia",
   "activityEvent",
