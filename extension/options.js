@@ -485,9 +485,17 @@ async function warmEngine() {
 // The worker writes `ruleMode` and `ruleError` when it sets the network rules.
 // A refused rule must not stay silent: the page then shows nothing works.
 async function showRules() {
-  let state = { ruleMode: "off", ruleError: "" };
+  let state = {
+    ruleMode: "off",
+    ruleError: "",
+    adultRulesetStatus: { requested: false, enabled: false, error: "" },
+  };
   try {
-    state = await chrome.storage.local.get({ ruleMode: "off", ruleError: "" });
+    state = await chrome.storage.local.get({
+      ruleMode: "off",
+      ruleError: "",
+      adultRulesetStatus: { requested: false, enabled: false, error: "" },
+    });
   } catch (err) {
     state = { ruleMode: "off", ruleError: "" };
   }
@@ -498,9 +506,20 @@ async function showRules() {
     text.textContent = `PornGuard AI could not set its site rules, so no website is blocked. Browser error: ${state.ruleError || "unknown"}`;
     return;
   }
+  if (state.adultRulesetStatus && state.adultRulesetStatus.requested &&
+      (!state.adultRulesetStatus.enabled || state.adultRulesetStatus.error)) {
+    banner.hidden = false;
+    text.textContent = `The large adult-domain ruleset is not fully active. Curated website rules and AI media checks may still work, but domain-list coverage is reduced. Browser details: ${state.adultRulesetStatus.error || "ruleset not enabled"}`;
+    return;
+  }
   if (state.ruleMode === "block" && state.ruleError) {
     banner.hidden = false;
-    text.textContent = `The browser refused the block page link. Websites are blocked with no block page. Browser error: ${state.ruleError}`;
+    text.textContent = `The browser refused the block page link. Websites are blocked without the block page. Browser error: ${state.ruleError}`;
+    return;
+  }
+  if (state.ruleError) {
+    banner.hidden = false;
+    text.textContent = `Some website-protection rules did not load. Other protection layers may still work. Browser details: ${state.ruleError}`;
     return;
   }
   banner.hidden = true;
@@ -520,7 +539,7 @@ $("ruleRetry").addEventListener("click", async () => {
 
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== "local") return;
-  if (changes.ruleMode || changes.ruleError) showRules();
+  if (changes.ruleMode || changes.ruleError || changes.adultRulesetStatus) showRules();
   if (changes.settings) showEngine();
 });
 
