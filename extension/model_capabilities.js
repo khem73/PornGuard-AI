@@ -86,7 +86,7 @@ export const MODEL_CANDIDATES = Object.freeze({
     rawOutputLabels: ["vision/sexual/explicit", "vision/violence/gore", "vision/sexual/suggestive", "vision/medium/photo"],
     normalizedPolicyCategories: ["explicit", "suggestive", "safe", "uncertain"],
     classificationType: "multilabel",
-    capabilities: { image: true, video: false, detection: false, sceneContext: false, contextUnderstanding: false, temporal: false },
+    capabilities: { image: true, video: true, detection: false, sceneContext: false, contextUnderstanding: false, temporal: false },
     scoreSemantics: { type: "sigmoid-multilabel", calibrated: true },
     calibrationStatus: "author-reported",
     runtime: { backend: "onnx-web", onnxOpset: 18 },

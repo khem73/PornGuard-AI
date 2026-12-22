@@ -1,0 +1,13 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>video test</title></head>
+<body>
+<h1>Video test</h1>
+<video id="v" src="test_video.webm" width="320" height="240" autoplay muted playsinline loop></video>
+<script>
+const v = document.getElementById('v');
+v.play().catch(e=>console.log('play err',e));
+window.__videoReady = true;
+</script>
+</body>
+</html>
