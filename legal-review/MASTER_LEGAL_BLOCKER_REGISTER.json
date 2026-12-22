@@ -164,7 +164,7 @@
     },
     {
       "id": "LB-18",
-      "title": "ONNX Runtime integrity evidence partially reconciled; final build linkage remains",
+      "title": "ONNX Runtime Web 1.31.1 build-time integrity controls",
       "area": "Supply chain",
       "classification": "RESOLVED — build-time version, SHA-256 and size verification",
       "severity": "P2",
@@ -199,5 +199,7 @@
   ],
   "total_blockers": 20,
   "p0_count": 7,
-  "note": "Reconciled against Path A final gap-closure commit f1542bffc2e7db206db2d3286d3939621c4fc27b and source inspection on work/distribution-salvage. Seven individual records are P0 (prior p0_count=6 was incorrect). LB-18 is resolved as a technical version/hash/size pin: build.py pins ONNX Runtime Web 1.31.1 and verifies all three assets on cache reuse and download; tools/onnx_runtime_integrity.json records the hashes. This does not resolve separate transitive supply-chain licence questions. All rights, ownership, training-data, AGPL, privacy and distribution blockers remain open unless supported by new evidence. Legal flags unchanged."
+  "note": "Reconciled on 2026-12-22 against source inspection and Path A final gap-closure evidence. Seven individual records are P0 (the earlier count of six was incorrect). LB-18 is technically resolved: build.py pins ONNX Runtime Web 1.31.1 and expected SHA-256/size values for all three runtime assets and verifies these values on cache reuse/download; tools/onnx_runtime_integrity.json records the same hashes. This is a technical supply-chain control, not a legal review of transitive runtime components. Current count: 1 technically resolved; 19 remaining open or requiring external review. All legal flags remain unchanged.",
+  "resolved_blocker_count": 1,
+  "open_blocker_count": 19
 }
