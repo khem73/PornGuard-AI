@@ -32,5 +32,21 @@
       "sha256": "0bcfa6cd0e32cf296d7902d4d62450b60d7644369f375124665d0e66e3288cec",
       "size": 2558118
     }
+  },
+  "redistributionConfirmation": {
+    "date": "2026-12-22",
+    "publisherReplyBy": "Dan Soul (@cakedan)",
+    "sourceUrl": "https://huggingface.co/NotSoCompany/notsosafety-vision-nano/discussions/1#6b2a6eb37fbb459844516feb",
+    "confirmedLicense": "Apache-2.0",
+    "publicBrowserExtensionRedistribution": true,
+    "paidExtensionRedistribution": true,
+    "fp32UsesSameTermsAsFp16": true,
+    "royaltiesOrSeparateApprovalRequired": false,
+    "requiredFiles": [
+      "LICENSE",
+      "NOTICE"
+    ],
+    "creditsArchiveRequiredForModelOnlyRedistribution": false,
+    "caveat": "The model licence does not grant rights to underlying training images; the publisher cannot guarantee clearance of third-party rights for every use. Project training-data review remains not independently audited."
   }
 }
