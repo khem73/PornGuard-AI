@@ -254,7 +254,13 @@ async def main():
                 "elapsed_ms": ms,
             }
             c["classified_as"] = next(iter(c["activity_delta"]["failureCodes"]), None)
-            c["pass"] = (c["classified_as"] == expected) and (not c["returned_safe"])
+            if expected == "invalid-request":
+                # The message boundary rejects this before inference. It is not
+                # an inference attempt, so activity counters must not change.
+                c["pass"] = (c["response"].get("error") == "invalid-request" and not c["returned_safe"]
+                             and c["activity_delta"]["failedInference"] == 0)
+            else:
+                c["pass"] = (c["classified_as"] == expected) and (not c["returned_safe"])
             report["cases"].append(c)
             print(f"{'PASS' if c['pass'] else 'FAIL'} {name} -> error={c['response'].get('error')!r} code={c['classified_as']} safe={c['returned_safe']} delta={c['activity_delta']}")
 
