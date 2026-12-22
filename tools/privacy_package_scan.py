@@ -87,6 +87,30 @@ def main() -> int:
         options_js = zf.read("options.js").decode("utf-8")
         if "AI model (experimental)" in options_html or "verifyAndStore" in options_js:
             raise SystemExit("model upload UI/handler is present in model-free package")
+
+        popup_html = zf.read("popup.html").decode("utf-8")
+        popup_js = zf.read("popup.js").decode("utf-8")
+        background_js = zf.read("background.js").decode("utf-8")
+        forbidden_profile_files = {
+            "dashboard.html", "dashboard.js",
+            "ai_config_notsosafety_experimental.js", "ai_config_owen_xs.js",
+            "candidate_adapter_experimental.js", "engine_owen_xs.js",
+            "model_capabilities.js", "model_consensus.js", "ai_orchestrator.js",
+            "temporal_moderation.js", "context_intelligence.js",
+        }
+        present_profile_files = sorted(forbidden_profile_files & names)
+        if present_profile_files:
+            raise SystemExit("model/dashboard-only files are present: " + ", ".join(present_profile_files))
+        if "dashboard.html" in popup_html or "dashboard.html" in popup_js or "dashboard.html" in options_html or "dashboard.html" in options_js:
+            raise SystemExit("model-free UI still links to the removed dashboard")
+        if 'id="dashboard"' in popup_html or 'id="openDashboard"' in options_html:
+            raise SystemExit("model-free UI still exposes dashboard controls")
+        if re.search(r"\bfetch\s*\(\s*(?:url|dataUrl)\b", background_js):
+            raise SystemExit("model-free background still fetches page images or data URLs")
+        if "chrome.offscreen" in background_js or "OFFSCREEN_DOCUMENT" in background_js:
+            raise SystemExit("model-free background still contains an offscreen execution path")
+        if "classifyBytes" in background_js:
+            raise SystemExit("model-free background still contains a model inference request")
         if "local_model_loader.js" in names or "notsosafety_manifest.js" in names:
             raise SystemExit("model storage helper or model manifest is present in model-free package")
         if totals["indexeddb"]:
@@ -95,6 +119,17 @@ def main() -> int:
             raise SystemExit("excluded OISD licence file is present")
         if any(p.startswith("models/") or p.startswith("vendor/ort/") for p in names):
             raise SystemExit("model/runtime assets are present in model-free package")
+
+
+        html_script_errors = []
+        for html_name in sorted(n for n in names if n.endswith(".html")):
+            html_text = zf.read(html_name).decode("utf-8")
+            for match in re.finditer(r"<script[^>]+src=[\"']([^\"']+)[\"']", html_text):
+                script_path = str(PurePosixPath(PurePosixPath(html_name).parent, match.group(1)))
+                if script_path not in names:
+                    html_script_errors.append(f"{html_name}: missing {match.group(1)}")
+        if html_script_errors:
+            raise SystemExit("HTML references missing scripts: " + "; ".join(html_script_errors[:8]))
 
         distribution = json.loads(zf.read("DISTRIBUTION_STATUS.json").decode("utf-8"))
         if distribution.get("public_distribution_authorized") is not False:
