@@ -79,5 +79,6 @@ jobs:
             dist/pornguard-ai-0.14.2-public-beta-single-source.zip.sha256
             dist/pornguard-ai-0.14.2-public-beta-single-source-build-manifest.json
             reports/privacy_source_scan.json
+            reports/privacy_package_scan.json
           if-no-files-found: error
           retention-days: 30
