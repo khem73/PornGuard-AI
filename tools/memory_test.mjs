@@ -96,7 +96,7 @@ globalThis.chrome = {
           resolve(value);
         };
         let async = false;
-        for (const fn of listeners) async = fn(msg, {}, answer) === true || async;
+        for (const fn of listeners) async = fn(msg, { url: "chrome-extension://test/background.js" }, answer) === true || async;
         if (!async) {
           clearTimeout(timer);
           resolve(undefined);
@@ -171,18 +171,18 @@ const NOW = Date.now();
 if (phase === 4) {
   data.settings = { ...(data.settings || {}), enabled: true, blockAdult: true, sensitivity: "medium" };
   data.mediaMemory = {
-    [SEED_VALID]: { schemaVersion: EVIDENCE_SCHEMA_VERSION, provider: "nudenet-320n", model: "nudenet-320n", modelVersion: "v0.14.1", explicit_score: 0.91, suggestive_score: 0.12, verdict: "explicit", ts: NOW },
-    [SEED_BAD.null_score]: { schemaVersion: EVIDENCE_SCHEMA_VERSION, provider: "nudenet-320n", model: "nudenet-320n", explicit_score: null, suggestive_score: 0.12, verdict: "explicit", ts: NOW },
-    [SEED_BAD.text_score]: { schemaVersion: EVIDENCE_SCHEMA_VERSION, provider: "nudenet-320n", model: "nudenet-320n", explicit_score: "0.91", suggestive_score: 0.12, verdict: "explicit", ts: NOW },
-    [SEED_BAD.high_score]: { schemaVersion: EVIDENCE_SCHEMA_VERSION, provider: "nudenet-320n", model: "nudenet-320n", explicit_score: 1.5, suggestive_score: 0.12, verdict: "explicit", ts: NOW },
-    [SEED_BAD.negative_score]: { schemaVersion: EVIDENCE_SCHEMA_VERSION, provider: "nudenet-320n", model: "nudenet-320n", explicit_score: -0.2, suggestive_score: 0.12, verdict: "explicit", ts: NOW },
-    [SEED_BAD.missing_score]: { schemaVersion: EVIDENCE_SCHEMA_VERSION, provider: "nudenet-320n", model: "nudenet-320n", suggestive_score: 0.12, verdict: "explicit", ts: NOW },
-    [SEED_BAD.safe_verdict]: { schemaVersion: EVIDENCE_SCHEMA_VERSION, provider: "nudenet-320n", model: "nudenet-320n", explicit_score: 0.1, suggestive_score: 0.1, verdict: "safe", ts: NOW },
+    [SEED_VALID]: { schemaVersion: EVIDENCE_SCHEMA_VERSION, provider: "notsosafety-nano-experimental", model: "notsosafety-nano", modelVersion: "v0.10-preview", explicit_score: 0.91, suggestive_score: 0.12, photo_score: 0.9, verdict: "explicit", moderationProfile: "balanced", ts: NOW },
+    [SEED_BAD.null_score]: { schemaVersion: EVIDENCE_SCHEMA_VERSION, provider: "notsosafety-nano-experimental", model: "notsosafety-nano", explicit_score: null, suggestive_score: 0.12, verdict: "explicit", ts: NOW },
+    [SEED_BAD.text_score]: { schemaVersion: EVIDENCE_SCHEMA_VERSION, provider: "notsosafety-nano-experimental", model: "notsosafety-nano", explicit_score: "0.91", suggestive_score: 0.12, verdict: "explicit", ts: NOW },
+    [SEED_BAD.high_score]: { schemaVersion: EVIDENCE_SCHEMA_VERSION, provider: "notsosafety-nano-experimental", model: "notsosafety-nano", explicit_score: 1.5, suggestive_score: 0.12, verdict: "explicit", ts: NOW },
+    [SEED_BAD.negative_score]: { schemaVersion: EVIDENCE_SCHEMA_VERSION, provider: "notsosafety-nano-experimental", model: "notsosafety-nano", explicit_score: -0.2, suggestive_score: 0.12, verdict: "explicit", ts: NOW },
+    [SEED_BAD.missing_score]: { schemaVersion: EVIDENCE_SCHEMA_VERSION, provider: "notsosafety-nano-experimental", model: "notsosafety-nano", suggestive_score: 0.12, verdict: "explicit", ts: NOW },
+    [SEED_BAD.safe_verdict]: { schemaVersion: EVIDENCE_SCHEMA_VERSION, provider: "notsosafety-nano-experimental", model: "notsosafety-nano", explicit_score: 0.1, suggestive_score: 0.1, verdict: "safe", ts: NOW },
     [SEED_BAD.legacy_record]: { explicit_score: 0.91, suggestive_score: 0.12, verdict: "explicit", ts: NOW },
     [SEED_BAD.wrong_provider]: { schemaVersion: EVIDENCE_SCHEMA_VERSION, provider: "owen-xs", model: "owen-xs", explicit_score: 0.91, suggestive_score: 0.12, verdict: "explicit", ts: NOW },
-    [SEED_BAD.wrong_model]: { schemaVersion: EVIDENCE_SCHEMA_VERSION, provider: "nudenet-320n", model: "nano", explicit_score: 0.91, suggestive_score: 0.12, verdict: "explicit", ts: NOW },
-    [SEED_BAD.wrong_schema]: { schemaVersion: 999, provider: "nudenet-320n", model: "nudenet-320n", explicit_score: 0.91, suggestive_score: 0.12, verdict: "explicit", ts: NOW },
-    [SEED_BAD.expired_record]: { schemaVersion: EVIDENCE_SCHEMA_VERSION, provider: "nudenet-320n", model: "nudenet-320n", explicit_score: 0.91, suggestive_score: 0.12, verdict: "explicit", ts: NOW - 31 * 24 * 60 * 60 * 1000 },
+    [SEED_BAD.wrong_model]: { schemaVersion: EVIDENCE_SCHEMA_VERSION, provider: "notsosafety-nano-experimental", model: "nano", explicit_score: 0.91, suggestive_score: 0.12, verdict: "explicit", ts: NOW },
+    [SEED_BAD.wrong_schema]: { schemaVersion: 999, provider: "notsosafety-nano-experimental", model: "notsosafety-nano", explicit_score: 0.91, suggestive_score: 0.12, verdict: "explicit", ts: NOW },
+    [SEED_BAD.expired_record]: { schemaVersion: EVIDENCE_SCHEMA_VERSION, provider: "notsosafety-nano-experimental", model: "notsosafety-nano", explicit_score: 0.91, suggestive_score: 0.12, verdict: "explicit", ts: NOW - 31 * 24 * 60 * 60 * 1000 },
     [SEED_BAD.null_record]: null,
     [SEED_BAD.number_record]: 42,
   };
@@ -201,36 +201,38 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function evidenceFor(verdict, explicit, suggestive, score) {
   return makeEvidence({
-    provider: "nudenet-320n",
-    model: "nudenet-320n",
-    modelVersion: "v0.14.1",
+    provider: "notsosafety-nano-experimental",
+    model: "notsosafety-nano",
+    modelVersion: "v0.10-preview",
     type: "detection",
     status: "ok",
     category: verdict,
     score,
     explicitScore: explicit,
     suggestiveScore: suggestive,
-    classes: [],
+    classes: [{ label: "vision/medium/photo", score: 0.9 }],
     regions: [],
   });
 }
 
 const EXPLICIT = {
   verdict: "explicit",
-  score: 0.91,
-  explicit_score: 0.91,
+  score: 0.95,
+  explicit_score: 0.95,
   suggestive_score: 0.12,
-  provider: "nudenet-320n",
-  evidence: evidenceFor("explicit", 0.91, 0.12, 0.91),
+  provider: "notsosafety-nano-experimental",
+  photo_score: 0.9,
+  evidence: evidenceFor("explicit", 0.95, 0.12, 0.95),
   labels: [{ class: "FEMALE_BREAST_EXPOSED", score: 0.91, box: [1, 2, 3, 4] }],
 };
 const SUGGESTIVE = {
   verdict: "suggestive",
-  score: 0.78,
+  score: 0.95,
   explicit_score: 0.1,
-  suggestive_score: 0.78,
-  provider: "nudenet-320n",
-  evidence: evidenceFor("suggestive", 0.1, 0.78, 0.78),
+  suggestive_score: 0.95,
+  provider: "notsosafety-nano-experimental",
+  photo_score: 0.9,
+  evidence: evidenceFor("suggestive", 0.1, 0.95, 0.95),
   labels: [{ class: "FEMALE_BREAST_COVERED", score: 0.8, box: [1, 2, 3, 4] }],
 };
 const SAFE = {
@@ -238,7 +240,8 @@ const SAFE = {
   score: 0.05,
   explicit_score: 0.05,
   suggestive_score: 0.02,
-  provider: "nudenet-320n",
+  provider: "notsosafety-nano-experimental",
+  photo_score: 0.9,
   evidence: evidenceFor("safe", 0.05, 0.02, 0.05),
   labels: [],
 };
