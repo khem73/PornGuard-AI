@@ -121,19 +121,9 @@
       .list-empty { color: var(--muted); font-size: 13px; padding: 16px 0; }
       .trash { border: 0; background: transparent; font-size: 15px; cursor: pointer; color: #9ca3af; padding: 4px 6px; }
       .trash:hover { color: #ef4444; }
-      .premium {
-        background: linear-gradient(150deg, #3b45f5, #4030d9);
-        border-radius: var(--radius); padding: 8px 22px 14px; color: #fff;
-      }
-      .premium .row {
-        display: flex; align-items: center; justify-content: space-between;
-        gap: 14px; padding: 13px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-        font-size: 13.5px;
-      }
-      .premium .row:last-child { border-bottom: 0; }
-      .premium .switch input:disabled + span { background: rgba(255, 255, 255, 0.45); }
-      .premium-note { margin: 6px 0 14px; color: var(--muted); font-size: 13px; }
-      .crown { font-size: 14px; }
+      .advanced { border-top: 1px solid var(--line); padding-top: 12px; }
+      .advanced summary { cursor: pointer; font-weight: 650; color: var(--muted); font-size: 13px; }
+      .advanced[open] summary { color: var(--ink); margin-bottom: 8px; }
       .banner {
         background: #1e293b; color: #f8fafc; border-radius: 12px;
         padding: 12px 16px; margin-bottom: 20px; font-size: 13px;
@@ -176,7 +166,7 @@
           <div class="logo"><img src="icons/icon48.png" alt="PornGuard AI" /></div>
           <div>
             <h1>PornGuard AI</h1>
-            <p class="sub">AI content blocker · version <span id="version">0.12.0</span></p>
+            <p class="sub">AI content blocker · version <span id="version">0.14.2</span></p>
           </div>
         </div>
         <div class="state">
@@ -354,21 +344,6 @@
           <p>Ask for a typed sentence before protection is turned off. It stops a quick decision in a weak moment.</p>
         </div>
 
-        <div class="card locked">
-          <div class="head">
-            <div class="title"><span class="ico">🙋</span><h3>Uninstall Notification</h3></div>
-            <span class="badge">Needs service</span>
-          </div>
-          <p>Tell your partner when someone removes PornGuard AI. This needs a partner account on our server, and this build has no server.</p>
-        </div>
-
-        <div class="card locked">
-          <div class="head">
-            <div class="title"><span class="ico">🤝</span><h3>Email Partner Protection</h3></div>
-            <span class="badge">Needs service</span>
-          </div>
-          <p>Send a code to your partner before a feature is turned off. This needs a partner account on our server, and this build has no server.</p>
-        </div>
       </div>
 
       <div class="grid two">
@@ -432,18 +407,6 @@
         </section>
       </div>
 
-      <h2>Extended features <span class="crown">👑</span></h2>
-      <p class="premium-note">These need the PornGuard AI desktop app. They are not in this browser build.</p>
-      <div class="premium">
-        <div class="row"><span>Enable Blocking in Incognito Mode</span><label class="switch"><input type="checkbox" disabled aria-label="Enable blocking in Incognito mode (needs desktop app)" /><span></span></label></div>
-        <div class="row"><span>Browsing Filter by VPN</span><label class="switch"><input type="checkbox" disabled aria-label="Browsing filter by VPN (needs desktop app)" /><span></span></label></div>
-        <div class="row"><span>Block all Unsupported Browsers</span><label class="switch"><input type="checkbox" disabled aria-label="Block all unsupported browsers (needs desktop app)" /><span></span></label></div>
-        <div class="row"><span>Block Guest Mode</span><label class="switch"><input type="checkbox" disabled aria-label="Block guest mode (needs desktop app)" /><span></span></label></div>
-        <div class="row"><span>Block Phone Emulators</span><label class="switch"><input type="checkbox" disabled aria-label="Block phone emulators (needs desktop app)" /><span></span></label></div>
-        <div class="row"><span>Block Adding User Profiles</span><label class="switch"><input type="checkbox" disabled aria-label="Block adding user profiles (needs desktop app)" /><span></span></label></div>
-      </div>
-    </div>
-
     <section style="margin-top:24px" aria-labelledby="aiEngineHeading">
       <h2 id="aiEngineHeading">AI engine</h2>
       <div class="card">
@@ -457,27 +420,31 @@
       </div>
     </section>
 
-    <section style="margin-top:24px">
-      <h2>Diagnostics</h2>
-      <div class="card">
-        <p>Generate a local privacy-safe diagnostic report. No browsing data is included.</p>
-        <button class="small" id="diagPreview">Preview diagnostic report</button>
-        <button class="primary small" id="diagDownload" disabled>Download diagnostic report</button>
-        <pre id="diagOut" style="white-space:pre-wrap;margin-top:8px;font-size:12px"></pre>
-      </div>
-    </section>
+    <details class="advanced" style="margin-top:24px">
+      <summary>Advanced tools · diagnostics and settings backup</summary>
+  <section style="margin-top:24px">
+    <h2>Diagnostics</h2>
+    <div class="card">
+      <p>Generate a local privacy-safe diagnostic report. No browsing data is included.</p>
+      <button class="small" id="diagPreview">Preview diagnostic report</button>
+      <button class="primary small" id="diagDownload" disabled>Download diagnostic report</button>
+      <pre id="diagOut" style="white-space:pre-wrap;margin-top:8px;font-size:12px"></pre>
+    </div>
+  </section>
 
-    <section style="margin-top:24px">
-      <h2>Settings backup</h2>
-      <div class="card">
-        <p>Export or restore user settings as a local JSON file. No browsing data is included.</p>
-        <button class="small" id="backupExport">Export settings backup</button>
-        <input type="file" id="backupFile" accept="application/json" />
-        <button class="small" id="backupPreview">Preview restore</button>
-        <button class="primary small" id="backupApply" disabled>Apply restore</button>
-        <pre id="backupOut" style="white-space:pre-wrap;margin-top:8px;font-size:12px"></pre>
-      </div>
-    </section>
+  <section style="margin-top:24px">
+    <h2>Settings backup</h2>
+    <div class="card">
+      <p>Export or restore user settings as a local JSON file. No browsing data is included.</p>
+      <button class="small" id="backupExport">Export settings backup</button>
+      <input type="file" id="backupFile" accept="application/json" />
+      <button class="small" id="backupPreview">Preview restore</button>
+      <button class="primary small" id="backupApply" disabled>Apply restore</button>
+      <pre id="backupOut" style="white-space:pre-wrap;margin-top:8px;font-size:12px"></pre>
+    </div>
+  </section>
+
+    </details>
 
     <div class="toast" id="toast"></div>
 
