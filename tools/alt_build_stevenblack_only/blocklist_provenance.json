@@ -1,0 +1,26 @@
+{
+  "generated_utc": "2026-12-22T04:34:24Z",
+  "build_script": "tools/make_big_list.py",
+  "curated_excluded_count": 150,
+  "final_rule_count": 76702,
+  "rules_file": "extension/rules/adult.json",
+  "rules_sha256": "fe8babf088da9b55cfd34c655ff183f7e388607de2c922100c961dfed8af1de0",
+  "rules_file_size_bytes": 1508542,
+  "meta_file": "extension/blocklist-meta.json",
+  "sources": [
+    {
+      "key": "stevenblack",
+      "title": "StevenBlack/hosts porn-only",
+      "source_url": "https://raw.githubusercontent.com/StevenBlack/hosts/8f043bbc6051809afd4507ccf145aa1e04a56695/alternates/porn-only/hosts",
+      "commit": "8f043bbc6051809afd4507ccf145aa1e04a56695",
+      "snapshot_version": null,
+      "path": "third_party_data/stevenblack_hosts_porn-only.txt",
+      "sha256": "87111b33d4bb86f4d61914ad79436d46ddff52840db455aad1c16afe10a96fe7",
+      "acquired_utc": "2026-12-21T17:18:25Z",
+      "kind": "hosts",
+      "parsed_domain_count": 76838
+    }
+  ],
+  "deterministic": true,
+  "live_download": false
+}

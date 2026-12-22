@@ -1,0 +1,14 @@
+{
+  "stevenblack": {
+    "key": "stevenblack",
+    "title": "StevenBlack/hosts porn-only",
+    "source_url": "https://raw.githubusercontent.com/StevenBlack/hosts/8f043bbc6051809afd4507ccf145aa1e04a56695/alternates/porn-only/hosts",
+    "commit": "8f043bbc6051809afd4507ccf145aa1e04a56695",
+    "path": "third_party_data/stevenblack_hosts_porn-only.txt",
+    "sha256": "87111b33d4bb86f4d61914ad79436d46ddff52840db455aad1c16afe10a96fe7",
+    "kind": "hosts",
+    "acquired_utc": "2026-12-21T17:18:25Z",
+    "licence": "MIT (StevenBlack) plus upstream attributions",
+    "notice": "extension/third_party_licenses/StevenBlack-hosts-license.txt"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "count": 76702,
+  "rules": 77,
+  "updated": "2026-12-22",
+  "sources": [
+    "StevenBlack/hosts porn-only"
+  ],
+  "provenance": "tools/blocklist_provenance.json"
+}
