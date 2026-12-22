@@ -54,6 +54,7 @@ async function init() {
     $("host").textContent = aiCategory === "explicit"
       ? "Detected category: Explicit content."
       : "Detected category: Suggestive content.";
+    $("back").textContent = "Close this tab";
   } else {
     $("host").textContent = host ? `${host} is on the block list.` : "This website matches your block list.";
   }
@@ -77,11 +78,29 @@ async function init() {
   }
 }
 
+function closeBlockedTab() {
+  chrome.runtime.sendMessage({ type: "closeBlockTab" })
+    .then((reply) => {
+      if (!reply || reply.closed !== true) window.close();
+    })
+    .catch(() => window.close());
+}
+
 $("back").addEventListener("click", () => {
-  if (history.length > 1) history.back();
+  const reason = new URLSearchParams(location.search).get("reason") || "";
+  if (reason === "ai-explicit" || reason === "ai-suggestive") {
+    closeBlockedTab();
+  } else if (history.length > 1) {
+    history.back();
+  } else {
+    window.close();
+  }
+});
+$("close").addEventListener("click", () => {
+  const reason = new URLSearchParams(location.search).get("reason") || "";
+  if (reason === "ai-explicit" || reason === "ai-suggestive") closeBlockedTab();
   else window.close();
 });
-$("close").addEventListener("click", () => window.close());
 
 const settingsLink = $("settings");
 if (settingsLink) {
