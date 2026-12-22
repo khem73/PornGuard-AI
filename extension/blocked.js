@@ -38,9 +38,25 @@ function hostOf(url) {
 }
 
 async function init() {
+  const params = new URLSearchParams(location.search);
+  const reason = params.get("reason") || "";
   const address = blockedAddress();
   const host = hostOf(address);
-  $("host").textContent = host ? `${host} is on the block list.` : "This address is on the block list.";
+  const aiCategory = reason === "ai-explicit"
+    ? "explicit"
+    : reason === "ai-suggestive"
+      ? "suggestive"
+      : "";
+
+  if (aiCategory) {
+    $("blockTitle").textContent = "AI Protection Triggered";
+    $("blockDescription").textContent = "PornGuard AI detected content matching your protection settings and left the website.";
+    $("host").textContent = aiCategory === "explicit"
+      ? "Detected category: Explicit content."
+      : "Detected category: Suggestive content.";
+  } else {
+    $("host").textContent = host ? `${host} is on the block list.` : "This website matches your block list.";
+  }
 
   let settings = null;
   try {
