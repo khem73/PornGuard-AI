@@ -14,6 +14,7 @@ import { isScore, rememberedVerdict, verdictFromScores, verdictFromEvidence } fr
 import { validateExtensionMessage } from "./message_validation.js";
 import { validateEvidence, EVIDENCE_SCHEMA_VERSION } from "./evidence.js";
 import { getSettings, hostAllowed } from "./settings.js";
+import { shouldRequestSiteExit } from "./site_exit_policy.js";
 import { buildRules, categoryList, KEYWORDS } from "./rules.js";
 import { validateRemoteUpdate } from "./domains.js";
 import { AI_CONFIG, MODEL_FREE, MODEL_FREE_REASON } from "./ai_config.js";
@@ -752,13 +753,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       }
 
       const settings = await getSettings();
-      if (!settings.enabled || !settings.blockAdult) {
-        return { ok: false, reason: "protection-disabled" };
-      }
-      const configured = settings.aiSiteExitMode || "off";
-      if (configured === "off" ||
-          (category === "suggestive" && configured !== "explicit_and_suggestive") ||
-          (category === "explicit" && !["explicit_only", "explicit_and_suggestive"].includes(configured))) {
+      if (!shouldRequestSiteExit(settings, category)) {
         return { ok: false, reason: "site-exit-not-enabled-for-category" };
       }
 
