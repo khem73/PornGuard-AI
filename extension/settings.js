@@ -63,7 +63,7 @@ export const DEFAULTS = {
 export const CONFIRM_SENTENCE = "I choose to protect myself.";
 
 // A switch that turns one of these off is a "protection change".
-export const PROTECTED_KEYS = ["enabled", "blockAdult", "shorts", "safeSearch", "categories"];
+export const PROTECTED_KEYS = ["enabled", "blockAdult", "shorts", "safeSearch", "categories", "aiSiteExitMode"];
 
 function migrateWebsiteList(list) {
   if (!Array.isArray(list)) return list;
