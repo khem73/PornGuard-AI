@@ -1,0 +1,156 @@
+# Training Data Provenance Reconciliation — NotSoSafety Nano v0.10-preview
+
+Date: 22 December 2026
+Sprint: 38
+Status: EVIDENCE PREPARATION ONLY. Not legal advice. No training-data clearance claimed or implied.
+
+## 1. Purpose
+
+This document reconciles the publisher's statements about training-data provenance (as recorded in `manifests/notsosafety-nano-v5.1.json`) with the shipped attribution file `CREDITS.jsonl.gz`. It documents dataset names, licence declarations, attribution records, provenance limitations, missing documentation, and specific restrictions identified by the publisher. It does not independently declare the training data cleared.
+
+## 2. Publisher-declared training data (manifest)
+
+Source: `manifests/notsosafety-nano-v5.1.json` (trainingData section).
+
+| Field | Value (publisher-declared) |
+|---|---|
+| Total image count | 514,070 |
+| Synthetic count | 248,517 |
+| Real count | 265,553 |
+| Attribution file | CREDITS.jsonl.gz |
+| Opt-out contact | optout@notsocompany.com |
+| Status in manifest | VERIFIED (publisher-declared) |
+| Source in manifest | README Data provenance section |
+
+Declared training sources (19):
+
+1. e621
+2. Danbooru
+3. Wikimedia Commons
+4. Open Images V7
+5. SOHAS weapons
+6. ISIC
+7. PAD-UFES-20
+8. PMC OA
+9. Wellcome Collection
+10. Met Open Access
+11. Dollar Street
+12. Simuletic
+13. COCO
+14. FairFace
+15. WebSight
+16. ScreenSpot
+17. ChartQAPro
+18. BlenderLore
+19. SCFD
+
+Declared exclusions:
+
+- NudeNet dataset
+- Re-LAION-5B
+- user images sent to NotSoBot
+
+## 3. Shipped attribution file (CREDITS.jsonl.gz)
+
+Source: `extension/third_party_licenses/notsosafety/CREDITS.jsonl.gz` (SHA-256 0bcfa6cd0e32cf296d7902d4d62450b60d7644369f375124665d0e66e3288cec, 2,558,118 bytes).
+
+| Metric | Value (verified by parsing) |
+|---|---|
+| Total records | 62,391 |
+| Image records | 62,376 |
+| Dataset records | 15 |
+| Distinct sources (image + dataset) | 17 |
+| Sources with image records | 9 (openimages, wikimedia_commons, isic, sohas_weapons, wellcome, pmc_oa, dollarstreet, simuletic, pad_ufes_20) |
+| Dataset-level records only (no image records) | 8 (fairface, websight, coco, met_open_access, screenspot, chartqapro, blenderlore, scfd) |
+
+## 4. Reconciliation of declared sources versus CREDITS
+
+| Declared source (manifest) | CREDITS representation | Status |
+|---|---|---|
+| e621 | NOT PRESENT in CREDITS | GAP — publisher-declared source absent from attribution file |
+| Danbooru | NOT PRESENT in CREDITS | GAP — publisher-declared source absent from attribution file |
+| Wikimedia Commons | wikimedia_commons (11,543 image records) | Present |
+| Open Images V7 | openimages (29,704 image records, CC BY 2.0) | Present (recorded as openimages) |
+| SOHAS weapons | sohas_weapons (5,210 image records, CC BY-SA 4.0) | Present |
+| ISIC | isic (9,473 image records; CC-BY 8,826 + CC-0 647) | Present |
+| PAD-UFES-20 | pad_ufes_20 (1 image record, CC BY 4.0) | Present (record count low; dataset-level record present) |
+| PMC OA | pmc_oa (2,534 image records, CC BY) | Present |
+| Wellcome Collection | wellcome (2,626 image records; Public Domain Mark 1,958 + CC BY 4.0 668) | Present |
+| Met Open Access | met_open_access (dataset record only, CC0-1.0) | Present (dataset-level only) |
+| Dollar Street | dollarstreet (927 image records, CC BY 4.0) | Present |
+| Simuletic | simuletic (358 image records, CC BY 4.0) | Present |
+| COCO | coco (dataset record only; licence "CC BY / US Gov / No Known Copyright (NC/ND excluded per image)") | Present (dataset-level only) |
+| FairFace | fairface (dataset record only, CC BY 4.0) | Present (dataset-level only) |
+| WebSight | websight (dataset record only, CC BY 4.0) | Present (dataset-level only) |
+| ScreenSpot | screenspot (dataset record only, Apache-2.0) | Present (dataset-level only) |
+| ChartQAPro | chartqapro (dataset record only, MIT) | Present (dataset-level only) |
+| BlenderLore | blenderlore (dataset record only, Apache-2.0) | Present (dataset-level only) |
+| SCFD | scfd (dataset record only, MIT) | Present (dataset-level only) |
+
+## 5. Provenance limitations (identified, not resolved)
+
+1. e621 and Danbooru are listed as training sources in the manifest but are not represented in CREDITS.jsonl.gz. The CREDITS file's stated scope is "CC BY and CC BY-SA licensed source material". If e621 and Danbooru images were used and require attribution, their absence is a gap. Whether they require attribution, and whether they were used, is NOT VERIFIED. Publisher clarification required.
+
+2. The total image count (514,070) and the CREDITS image records (62,376) differ by roughly a factor of eight. The publisher states CREDITS covers only CC BY and CC BY-SA licensed source material requiring attribution. The remainder (CC0, Public Domain, Apache-2.0, MIT, and synthetic images) may not require attribution. This explanation is publisher-declared and not independently verified.
+
+3. Synthetic count (248,517) and real count (265,553) sum to 514,070. Whether "synthetic" means generated by the publisher or licensed synthetic data is not stated. The synthetic data's provenance and licence are not documented in CREDITS. NOT VERIFIED.
+
+4. Open Images V7 is recorded in CREDITS as `openimages` with licence "CC BY 2.0". Open Images V7 is generally published under CC BY 4.0 in later versions; the publisher records CC BY 2.0. Whether this is accurate is not verified.
+
+5. ISIC dataset record declares "CC-0 / CC-BY / CC-BY-NC (per-image; see image records)". The image records show only CC-BY and CC-0. No image record carries a CC-BY-NC licence. Whether NC material was excluded, or whether the absence reflects incomplete records, is not verified. If NC material was used, commercial redistribution may be restricted. INDEPENDENT LEGAL REVIEW REQUIRED.
+
+6. PAD-UFES-20 has 1 image record in CREDITS despite being a dataset-level source. The dataset record is present. The low image-record count is unexplained. NOT VERIFIED.
+
+7. Dataset-level-only sources (fairface, websight, coco, met_open_access, screenspot, chartqapro, blenderlore, scfd) have no per-image records. Whether their individual images carry per-image licences (as ISIC/PMC OA/Wellcome/Simuletic declare) is not recorded. For COCO, the dataset record notes "NC/ND excluded per image", but no per-image records exist to confirm. NOT VERIFIED.
+
+8. CREDITS does not record whether any training image contains identifiable persons, or whether consent or release documentation exists. NOT VERIFIED.
+
+## 6. Licence distribution in CREDITS image records (verified by parsing)
+
+| Source | Records | Licence(s) | Share-alike? |
+|---|---|---|---|
+| openimages | 29,704 | CC BY 2.0 | No (BY only) |
+| wikimedia_commons | 11,543 | CC BY / CC BY-SA / CC0 / Public Domain variants | Yes (CC BY-SA subset, ~5,505 records) |
+| isic | 9,473 | CC-BY (8,826), CC-0 (647) | No |
+| sohas_weapons | 5,210 | CC BY-SA 4.0 | Yes |
+| wellcome | 2,626 | Public Domain Mark (1,958), CC BY 4.0 (668) | No |
+| pmc_oa | 2,534 | CC BY | No |
+| dollarstreet | 927 | CC BY 4.0 | No |
+| simuletic | 358 | CC BY 4.0 | No |
+| pad_ufes_20 | 1 | CC BY 4.0 | No |
+
+Approximate CC BY-SA records (share-alike): wikimedia_commons subset (~5,505) + sohas_weapons (5,210) = ~10,715 records.
+
+## 7. Specific restrictions identified by the publisher
+
+- Excluded datasets: NudeNet dataset, Re-LAION-5B, user images sent to NotSoBot (publisher-declared).
+- Opt-out contact: optout@notsocompany.com.
+- ISIC: CC-BY-NC possible per dataset record; image records show only CC-BY and CC-0.
+- COCO: "NC/ND excluded per image" (publisher-declared filtering).
+- PMC OA, Wellcome, Simuletic: per-image licence variants (CC0 / CC BY / CC BY-SA).
+
+## 8. Legal questions (unresolved)
+
+1. Does the presence of CC BY-SA training data make the trained model a derivative work subject to share-alike? UNRESOLVED. INDEPENDENT LEGAL REVIEW REQUIRED.
+2. Do the CC BY-SA attribution obligations require shipping CREDITS as-is, or additional attribution in the model card or documentation? UNRESOLVED. INDEPENDENT LEGAL REVIEW REQUIRED.
+3. Were e621 and Danbooru used, and if so, under what terms? UNRESOLVED. Publisher clarification required.
+4. What is the provenance and licence of the 248,517 synthetic images? UNRESOLVED. Publisher clarification required.
+5. Was any CC-BY-NC material used? UNRESOLVED. Publisher clarification required.
+6. Does the publisher have the rights it declares in the training data, or does it rely on upstream licence terms? UNRESOLVED. INDEPENDENT LEGAL REVIEW REQUIRED.
+
+## 9. What would be needed to close this
+
+- Written publisher confirmation of: complete dataset list with licences; whether e621 and Danbooru were used; provenance of synthetic data; whether any NC material was used; whether per-image licences for dataset-level-only sources are recorded elsewhere.
+- Independent legal review of the CC BY-SA share-alike question as applied to trained model weights.
+- Independent audit of a sample of CREDITS records against upstream sources.
+- No clearance is declared until the above are complete.
+
+## 10. Restrictions applied
+
+- No datasets acquired. VERIFIED.
+- No explicit sexual material acquired or stored. VERIFIED.
+- No training-data labels fabricated. VERIFIED.
+- Model weights unchanged. VERIFIED.
+- Legal flags unchanged. VERIFIED.
+
+Legal flags unchanged: training_data_cleared=false, training_data_review_status=not_independently_audited, public_distribution_authorized=false.
