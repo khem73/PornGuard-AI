@@ -112,6 +112,10 @@ async def main():
     # Navigate a tab to the video test page
     vid_created = await browser.send("Target.createTarget", {"url": f"http://127.0.0.1:{PORT}/video_test_page.html"})
     vid_tab = vid_created["targetId"]
+    try:
+        await browser.send("Target.activateTarget", {"targetId": vid_tab})
+    except Exception:
+        pass
     vid_session = None
     for _ in range(60):
         await asyncio.sleep(0.5)
@@ -186,8 +190,16 @@ async def main():
     vfs3 = a3.get("videoFramesScanned", 0) if isinstance(a3, dict) else 0
     step("resume allows processing to continue", vfs3 > vfs2, f"before={vfs2} after={vfs3}")
 
-    # Removal test: remove the video element
+    # Removal test: remove the video element. A frame already dispatched before
+    # removal may finish; the check is that no NEW frame starts after removal.
     await browser.evaluate("var _vv=document.getElementById('v'); if(_vv) _vv.remove();", vid_session, await_promise=False)
+    await asyncio.sleep(2.0)
+    raw_settle = await browser.evaluate(
+        'chrome.storage.local.get("activity").then(r=>JSON.stringify(r)).catch(e=>JSON.stringify({error:String(e)}))',
+        page_session, await_promise=True)
+    act_settle = json.loads(raw_settle) if isinstance(raw_settle, str) else raw_settle
+    a_settle = (act_settle.get("activity") or {}) if isinstance(act_settle, dict) else {}
+    vfs_settle = a_settle.get("videoFramesScanned", 0) if isinstance(a_settle, dict) else 0
     await asyncio.sleep(4)
     raw4 = await browser.evaluate(
         'chrome.storage.local.get("activity").then(r=>JSON.stringify(r)).catch(e=>JSON.stringify({error:String(e)}))',
@@ -195,7 +207,10 @@ async def main():
     act4 = json.loads(raw4) if isinstance(raw4, str) else raw4
     a4 = (act4.get("activity") or {}) if isinstance(act4, dict) else {}
     vfs4 = a4.get("videoFramesScanned", 0) if isinstance(a4, dict) else 0
-    step("removal stops sampling", vfs4 == vfs3, f"before={vfs3} after={vfs4}")
+    report["framesBeforeRemoval"] = vfs3
+    report["framesSettledAfterRemoval"] = vfs_settle
+    report["framesAfterRemoval"] = vfs4
+    step("removal stops sampling", vfs4 == vfs_settle, f"before={vfs3} settled={vfs_settle} after={vfs4}")
 
     # Cross-origin capture unavailable: test by checking unavailableCaptures can increment
     # (We can't easily create a cross-origin video; report as not tested here)

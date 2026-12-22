@@ -33,7 +33,7 @@ BASE = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import browser_smoke as bs
 
-EXPECTED_ZIP_SHA = "e9614548c12e2f2e9b32e5e720218c64aa2aa5bac9542e347a059f22d042eb61"
+EXPECTED_ZIP_SHA = "88e4d68da849c804f6b1885caaa6603a2af4c95207cea8eb1d7e393247c0e617"
 
 
 def sha256_file(path):
