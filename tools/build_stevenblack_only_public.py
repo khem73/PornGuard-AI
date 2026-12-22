@@ -105,6 +105,13 @@ def read_json(path: Path) -> dict:
     return value
 
 
+def replace_exactly_once(text: str, old: str, new: str, label: str) -> str:
+    count = text.count(old)
+    if count != 1:
+        raise RuntimeError(f"Expected exactly one {label} marker, found {count}.")
+    return text.replace(old, new, 1)
+
+
 def load_verified_alternative() -> tuple[Path, dict, dict]:
     rules = ALT / "adult.json"
     meta_path = ALT / "blocklist-meta.json"
@@ -208,6 +215,168 @@ def prepare_candidate() -> tuple[Path, Path]:
     options_js.write_text(js_text, encoding="utf-8")
 
     for rel in ("local_model_loader.js", "notsosafety_manifest.js", "demo.html", "demo.js", "demo.css"):
+        candidate = target_ext / rel
+        if candidate.exists():
+            candidate.unlink()
+
+
+    # Remove legacy dashboard navigation and its model-specific page entirely.
+    popup_html = target_ext / "popup.html"
+    popup_text = popup_html.read_text(encoding="utf-8")
+    popup_text = replace_exactly_once(
+        popup_text,
+        '    <button class="primary" id="dashboard">Open dashboard</button>\n',
+        "",
+        "popup dashboard button",
+    )
+    popup_html.write_text(popup_text, encoding="utf-8", newline="\n")
+
+    popup_js = target_ext / "popup.js"
+    popup_code = popup_js.read_text(encoding="utf-8")
+    popup_code = replace_exactly_once(
+        popup_code,
+        '''  $("dashboard").addEventListener("click", () => {
+    chrome.tabs.create({ url: chrome.runtime.getURL("dashboard.html") });
+    window.close();
+  });
+
+''',
+        "",
+        "popup dashboard handler",
+    )
+    popup_code = popup_code.replace("AI content blocker", "Site and URL keyword blocker")
+    popup_code = popup_code.replace(
+        "Site blocker · AI images off (dev build)",
+        "Site and URL keyword blocker · AI media checks unavailable",
+    )
+    popup_code = popup_code.replace("Site blocker · AI off", "Site and URL keyword blocker")
+    popup_code = popup_code.replace("AI ready.", "Protection rules ready.")
+    warm_start = popup_code.find("// Start the model now, so the first page is not slow.")
+    warm_end = popup_code.find("\nasync function init()", warm_start)
+    if warm_start < 0 or warm_end < 0:
+        raise RuntimeError("Could not locate popup model warm-up helper.")
+    popup_code = popup_code[:warm_start] + '''// This profile has no image/video model to warm up.
+async function warmEngine() {
+  return showEngine();
+}
+''' + popup_code[warm_end:]
+    popup_js.write_text(popup_code, encoding="utf-8", newline="\n")
+
+    options_html = target_ext / "options.html"
+    options_ui = options_html.read_text(encoding="utf-8")
+    options_ui = replace_exactly_once(
+        options_ui,
+        '      <div class="row-actions" style="margin-bottom:16px"><button class="primary small" id="openDashboard">Open dashboard</button></div>\n',
+        "",
+        "options dashboard button",
+    )
+    options_ui = options_ui.replace("AI content blocker · version", "Site and URL keyword blocker · version")
+    options_ui = options_ui.replace(
+        "Turn all protection on or off. Site blocking, categories, safe search and image checks follow this switch.",
+        "Turn site and URL keyword protection on or off. Site blocking, categories and safe-search rules follow this switch. AI image and video checks are unavailable in this build.",
+    )
+    options_ui = options_ui.replace(
+        "These settings apply only when image detection is available.",
+        "AI image and video checks are not included in this build. These media settings are disabled.",
+    )
+    options_ui = options_ui.replace(
+        "Block known adult websites, even when the address is not on your list. The AI also checks the pictures on a new site.",
+        "Block known adult websites using the bundled list and URL rules. Unlisted sites and images are not classified by AI in this build.",
+    )
+    options_ui = options_ui.replace('<select id="fSensitivity">', '<select id="fSensitivity" disabled>')
+    options_ui = options_ui.replace('<select id="fMode">', '<select id="fMode" disabled>')
+    options_ui = options_ui.replace(
+        '<input type="checkbox" id="fReveal" aria-label="Click to reveal soft content" />',
+        '<input type="checkbox" id="fReveal" aria-label="Click to reveal soft content" disabled />',
+    )
+    options_html.write_text(options_ui, encoding="utf-8", newline="\n")
+
+    options_js = target_ext / "options.js"
+    options_code = options_js.read_text(encoding="utf-8")
+    options_code = replace_exactly_once(
+        options_code,
+        '''  const openDashboard = document.getElementById("openDashboard");
+  if (openDashboard) {
+    openDashboard.addEventListener("click", () => {
+      chrome.tabs.create({ url: chrome.runtime.getURL("dashboard.html") });
+    });
+  }
+
+''',
+        "",
+        "options dashboard handler",
+    )
+    warm_start = options_code.find("async function warmEngine() {")
+    warm_end = options_code.find("\n// ------------------------------------------------------------ rule status", warm_start)
+    if warm_start < 0 or warm_end < 0:
+        raise RuntimeError("Could not locate options model warm-up helper.")
+    options_code = options_code[:warm_start] + '''async function warmEngine() {
+  return showEngine();
+}
+''' + options_code[warm_end:]
+    options_js.write_text(options_code, encoding="utf-8", newline="\n")
+
+    # Replace model-only classifier functions with deterministic unavailable
+    # responses. This removes page-image and data-URL fetches from the ZIP.
+    background_js = target_ext / "background.js"
+    background_code = background_js.read_text(encoding="utf-8")
+    classify_start = background_code.find("async function classifyUrl(")
+    remember_start = background_code.find("// A video is one URL", classify_start)
+    if classify_start < 0 or remember_start < 0:
+        raise RuntimeError("Could not locate background classifier section.")
+    model_free_classifiers = '''async function classifyUrl(_url, kind = "image") {
+  const settings = await getSettings();
+  if (!settings.enabled || !settings.blockAdult) return { verdict: "safe", skipped: true };
+  const unavailable = modelFreeResult();
+  await noteClassify(kind, unavailable, null);
+  return unavailable;
+}
+
+async function classifyDataUrl(_dataUrl, kind = "image") {
+  const settings = await getSettings();
+  if (!settings.enabled || !settings.blockAdult) return { verdict: "safe", skipped: true };
+  const unavailable = modelFreeResult();
+  await noteClassify(kind, unavailable, null);
+  return unavailable;
+}
+
+'''
+    background_code = background_code[:classify_start] + model_free_classifiers + background_code[remember_start:]
+
+    # No offscreen document is shipped or used in this profile.
+    offscreen_start = background_code.find("async function ensureOffscreen() {")
+    engine_status_start = background_code.find("async function engineStatus() {", offscreen_start)
+    if offscreen_start < 0 or engine_status_start < 0:
+        raise RuntimeError("Could not locate offscreen engine helpers.")
+    model_free_engine = '''async function warmUp() {
+  return modelFreeResult();
+}
+
+'''
+    background_code = background_code[:offscreen_start] + model_free_engine + background_code[engine_status_start:]
+    engine_status_start = background_code.find("async function engineStatus() {")
+    classify_section_start = background_code.find("// ---------------------------------------------------------------- classify", engine_status_start)
+    if engine_status_start < 0 or classify_section_start < 0:
+        raise RuntimeError("Could not locate engine status section.")
+    background_code = background_code[:engine_status_start] + '''async function engineStatus() {
+  await loadMemory();
+  return modelFreeStatus({ remembered: memory.size });
+}
+
+''' + background_code[classify_section_start:]
+    background_code = background_code.replace('const OFFSCREEN_FILE = "offscreen.html";\n', "")
+    background_code = background_code.replace("let creating = null;\n", "")
+    background_js.write_text(background_code, encoding="utf-8", newline="\n")
+
+    # Prune model/dashboard-only modules unreachable from this profile's entry points.
+    model_free_exclusions = (
+        "dashboard.html", "dashboard.js",
+        "ai_config_notsosafety_experimental.js", "ai_config_owen_xs.js",
+        "candidate_adapter_experimental.js", "engine_owen_xs.js",
+        "model_capabilities.js", "model_consensus.js", "ai_orchestrator.js",
+        "temporal_moderation.js", "context_intelligence.js",
+    )
+    for rel in model_free_exclusions:
         candidate = target_ext / rel
         if candidate.exists():
             candidate.unlink()
@@ -321,6 +490,8 @@ THIRD_PARTY_NOTICES.md. Public distribution remains unauthorized.
     # Fail closed on required files and model/runtime exclusions.
     required = set(build.required_files("public"))
     required.discard(OISD_NOTICE)
+    required.discard("dashboard.html")
+    required.discard("dashboard.js")
     required = {p for p in required if not p.startswith(MODEL_NOTICES_DIR + "/")}
     required.discard(MODEL_PROVENANCE)
     required.add("blocklist-provenance.json")
@@ -339,6 +510,23 @@ THIRD_PARTY_NOTICES.md. Public distribution remains unauthorized.
 
     if (target_ext / OISD_NOTICE).exists():
         raise RuntimeError("Excluded-source licence file remains in the candidate.")
+
+    forbidden_profile_files = (
+        "dashboard.html", "dashboard.js",
+        "ai_config_notsosafety_experimental.js", "ai_config_owen_xs.js",
+        "candidate_adapter_experimental.js", "engine_owen_xs.js",
+        "model_capabilities.js", "model_consensus.js", "ai_orchestrator.js",
+        "temporal_moderation.js", "context_intelligence.js",
+    )
+    leftovers = [rel for rel in forbidden_profile_files if (target_ext / rel).exists()]
+    if leftovers:
+        raise RuntimeError("Model/dashboard-only files remain: " + ", ".join(leftovers))
+    if "fetch(url" in background_code or "fetch(dataUrl" in background_code:
+        raise RuntimeError("Model-free background still fetches page images or data URLs.")
+    if "dashboard.html" in popup_code or "dashboard.html" in options_code:
+        raise RuntimeError("Model-free UI still links to the removed dashboard.")
+    if 'id="dashboard"' in popup_text or 'id="openDashboard"' in options_ui:
+        raise RuntimeError("Model-free HTML still exposes the removed dashboard controls.")
     if (target_ext / MODEL_NOTICES_DIR).exists() or (target_ext / MODEL_PROVENANCE).exists():
         raise RuntimeError("Model-only provenance remains in the model-free candidate.")
     for rel in ("local_model_loader.js", "notsosafety_manifest.js", "demo.html", "demo.js", "demo.css"):
