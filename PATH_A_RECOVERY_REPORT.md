@@ -1,7 +1,7 @@
 # PATH A — EXISTING BUILD RECOVERY AND RELEASE QUALIFICATION REPORT
 
 Date: 2026-12-22
-Source revision: 3ff878f5c806c21c712159d773aca556968f8025 (review/path-a-recovery)
+Source revision: 3ff878f5c806c21c712159d773aca556968f8025 (Sprint 43); review branch HEAD 7ac970d (Path A fix)
 Branch pushed: origin/review/path-a-recovery (no merge to master)
 
 ## 1. Repository recovery
