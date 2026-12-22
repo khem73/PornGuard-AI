@@ -134,6 +134,7 @@ function render() {
   $("fQuotes").checked = settings.quotes;
   $("fSentence").checked = settings.longSentence;
   $("fReveal").checked = settings.revealSuggestive;
+  $("fAiSiteExit").value = settings.aiSiteExitMode || "off";
   $("fSensitivity").value = settings.sensitivity;
   $("fMode").value = settings.mode;
   ["protectionProfile", "fProtectionProfile", "fProfile"].forEach((id) => {
@@ -149,6 +150,7 @@ function render() {
   $("fSensitivity").disabled = locked || !aiAvailable;
   $("fMode").disabled = locked || !aiAvailable;
   $("fReveal").disabled = locked || !aiAvailable;
+  $("fAiSiteExit").disabled = locked || !aiAvailable;
   document.querySelectorAll("[data-category]").forEach((box) => {
     box.checked = Boolean(settings.categories[box.dataset.category]);
     box.disabled = locked;
@@ -242,6 +244,24 @@ bindSwitch("fSafeSearch", "safeSearch");
 bindSwitch("fQuotes", "quotes", true);
 bindSwitch("fSentence", "longSentence", false);
 bindSwitch("fReveal", "revealSuggestive", true);
+
+$("fAiSiteExit").addEventListener("change", async (event) => {
+  const patch = { aiSiteExitMode: event.target.value };
+  if (!(await authorizePatch(patch))) {
+    settings = await getSettings();
+    event.target.value = settings.aiSiteExitMode || "off";
+    return;
+  }
+  try {
+    settings = await saveSettings(patch);
+  } catch (err) {
+    settings = await getSettings();
+    event.target.value = settings.aiSiteExitMode || "off";
+    toast(String(err && err.message ? err.message : "Could not save site-exit setting."));
+    return;
+  }
+  toast("AI site-exit setting saved.");
+});
 
 $("fSensitivity").addEventListener("change", async (event) => {
   const patch = { sensitivity: event.target.value };
@@ -440,6 +460,7 @@ async function showEngine() {
   $("fSensitivity").disabled = lockedNow || !aiAvailable;
   $("fMode").disabled = lockedNow || !aiAvailable;
   $("fReveal").disabled = lockedNow || !aiAvailable;
+  $("fAiSiteExit").disabled = lockedNow || !aiAvailable;
   if (status.state === "operational") {
     $("stateText").textContent = `AI ready · ${engine.remembered || 0} flagged items remembered`;
     $("adultDesc").textContent = "Blur nudity and soft porn in pictures and videos. The AI runs on this device.";
