@@ -1,0 +1,31 @@
+{
+  "manifestVersion": "candidate-2026-12-22",
+  "sourceBranch": "review/path-a-recovery",
+  "sourceCommit": "f1542bffc2e7db206db2d3286d3939621c4fc27b",
+  "packages": [
+    {
+      "name": "dist/pornguard-ai-0.14.2-public-beta.zip",
+      "profile": "model-free",
+      "size": 5352569,
+      "sha256": "09295825d7a1fe77bc4035e0bb84e1124ec36d7ce65da485afaa1da620835492",
+      "fileCount": 72,
+      "buildManifest": "dist/pornguard-ai-0.14.2-public-beta-build-manifest.json"
+    },
+    {
+      "name": "dist/pornguard-ai-0.14.2-model-backed.zip",
+      "profile": "model-backed",
+      "size": 27424869,
+      "sha256": "a1904e6d4bc19b798500f9a1f2a34d3cbad54aef5a2607e8f28e35f200a5c18a",
+      "fileCount": 88,
+      "buildManifest": "dist/pornguard-ai-0.14.2-model-backed-build-manifest.json"
+    }
+  ],
+  "model": {
+    "name": "notsosafety-nano",
+    "revision": "2b91a4a71e722fd2029d9a6d06f63022a8750fe5",
+    "sha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+    "size": 19870256
+  },
+  "onnxRuntime": "tools/onnx_runtime_integrity.json",
+  "note": "Historical manifest preserved at tools/final_release_manifest.json (sourceCommit 94cd191). This candidate manifest supersedes package hashes only."
+}

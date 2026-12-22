@@ -1,0 +1,92 @@
+{
+  "matrix": [
+    {
+      "component": "NotSoSafety model weights (notsosafety-nano.onnx)",
+      "revision": "2b91a4a71e722fd2029d9a6d06f63022a8750fe5",
+      "hash": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+      "rightsEvidence": "Publisher declares Apache-2.0; publisher clarification email not sent (draft only)",
+      "established": "Model runs, checksum verified, browser acceptance 27/27",
+      "unknown": "Redistribution permission not confirmed; training data provenance unresolved",
+      "retainAfterConditions": "Yes if publisher grants written redistribution permission and training-data audit passes",
+      "writtenPermissionRequired": true,
+      "independentReplacementFeasible": "Yes, but requires training data and compute (not in scope)",
+      "evidenceNeeded": "Signed publisher permission, training-data provenance, dataset licences"
+    },
+    {
+      "component": "OISD blocklist",
+      "revision": "202612211655",
+      "hash": "c2feab310ee0ebf09cf1895763fb7b761a5790e64ca7e3f7f838388b413cf793",
+      "rightsEvidence": "OISD licence terms reviewed; distribution review pending",
+      "established": "Snapshot captured, hash verified",
+      "unknown": "Whether OISD permits redistribution in a commercial extension",
+      "retainAfterConditions": "Yes if licence permits; otherwise use OISD-excluded profile",
+      "writtenPermissionRequired": "Possibly",
+      "independentReplacementFeasible": "Yes (StevenBlack-only profile already built)",
+      "evidenceNeeded": "OISD licence text confirmation, author contact"
+    },
+    {
+      "component": "StevenBlack hosts (porn-only)",
+      "revision": "8f043bbc6051809afd4507ccf145aa1e04a56695",
+      "hash": "87111b33d4bb86f4d61914ad79436d46ddff52840db455aad1c16afe10a96fe7",
+      "rightsEvidence": "MIT licence (verified)",
+      "established": "Licence verified, attribution present",
+      "unknown": "None significant",
+      "retainAfterConditions": "Yes",
+      "writtenPermissionRequired": false,
+      "independentReplacementFeasible": "N/A (already permitted)",
+      "evidenceNeeded": "None"
+    },
+    {
+      "component": "Freebuff-authored commits (8 commits)",
+      "revision": "0ff40e1b..fd1956bf",
+      "hash": "n/a",
+      "rightsEvidence": "Freebuff contribution rights unresolved",
+      "established": "Commit SHAs identified, files affected catalogued",
+      "unknown": "Whether Freebuff grants distribution rights or assignment",
+      "retainAfterConditions": "Yes if CLA/assignment obtained; otherwise clean-room replacement",
+      "writtenPermissionRequired": true,
+      "independentReplacementFeasible": "Yes (clean-room rewrite plan prepared)",
+      "evidenceNeeded": "CLAs, invoices, written rights confirmation, or clean-room rewrite approval"
+    },
+    {
+      "component": "ONNX Runtime Web",
+      "revision": "1.31.1",
+      "hash": "see tools/onnx_runtime_integrity.json",
+      "rightsEvidence": "MIT licence (verified)",
+      "established": "Hashes pinned, licence present",
+      "unknown": "None significant",
+      "retainAfterConditions": "Yes",
+      "writtenPermissionRequired": false,
+      "independentReplacementFeasible": "N/A",
+      "evidenceNeeded": "None"
+    }
+  ],
+  "salvageRoutes": {
+    "A_modelBackedNotSoSafety": "Blocked on publisher permission and training-data audit. Highest capability, highest risk.",
+    "B_modelFree": "No NotSoSafety; lowest risk. Requires Freebuff rights or clean-room replacement of Freebuff commits. Most feasible near-term.",
+    "C_oisdExcluded": "Removes OISD; uses StevenBlack only. Reduces blocklist rights risk. Combine with B for lowest-risk profile.",
+    "D_futureIndependentModel": "Longest timeline; requires training data and compute. Not in scope for this sprint."
+  },
+  "rankedPlan": [
+    "1. Model-free + StevenBlack-only profile (B+C) as first publishable candidate after Freebuff rights or clean-room replacement.",
+    "2. Add OISD only after licence confirmation.",
+    "3. Add NotSoSafety only after publisher permission and training-data audit.",
+    "4. Independent model only as long-term alternative."
+  ],
+  "agpl": {
+    "correspondingSource": "Extension source, build scripts, blocklist build tools, third-party notices",
+    "modificationNotices": "Required for any modified AGPL component",
+    "sourceAvailability": "Source archive or repository link",
+    "thirdPartyLicenceMaterials": "All bundled licence texts",
+    "legalInterpretation": "Refer to qualified reviewer"
+  },
+  "blockerSummary": {
+    "p0": 6,
+    "engineeringComplete": "Chrome/Edge acceptance 27/27, memory tests all pass, model checksum guards verified, ONNX pinned",
+    "ownerActionRequired": "Private records, contracts, CLAs",
+    "rightsHolderResponseRequired": "NotSoCompany, Freebuff",
+    "independentReviewRequired": "Legal, security, privacy"
+  },
+  "goNoGo": "NO-GO: rights-holder responses and independent reviews not received; legal flags unchanged"
+}
+EOF
