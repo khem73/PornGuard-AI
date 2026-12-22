@@ -151,7 +151,7 @@ def prepare_candidate() -> tuple[Path, Path]:
     # Remove the unused model-upload UI and model-storage helper from this
     # model-free profile. There is no inference runtime in this package.
     options_html = target_ext / "options.html"
-    html_text = options_html.read_text(encoding="utf-8")
+    html_text = options_html.read_text(encoding="utf-8").replace("\r\n", "\n")
     model_section = '<section style="margin-top:24px">\\n      <h2>AI model (experimental)</h2>'
     section_start = html_text.find(model_section)
     if section_start < 0:
@@ -163,7 +163,7 @@ def prepare_candidate() -> tuple[Path, Path]:
     options_html.write_text(html_text, encoding="utf-8", newline="\\n")
 
     options_js = target_ext / "options.js"
-    js_text = options_js.read_text(encoding="utf-8")
+    js_text = options_js.read_text(encoding="utf-8").replace("\r\n", "\n")
     js_lines = js_text.splitlines()
     js_lines = [line for line in js_lines if
                 'from "./local_model_loader.js"' not in line and
