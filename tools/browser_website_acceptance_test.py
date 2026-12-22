@@ -613,11 +613,17 @@ async def run(report, root, headless):
         m_adult = await wmatch(browser, worker, "https://pornhub.com/")
         m_xhamster = await wmatch(browser, worker, "https://xhamster.com/")
         m_xhamster_www = await wmatch(browser, worker, "https://www.xhamster.com/")
+        m_xhamster_sub = await wmatch(browser, worker, "https://media.xhamster.com/")
+        m_xhamster_look = await wmatch(browser, worker, "https://xhamster.com.evil.test/")
         m_clean = await wmatch(browser, worker, "https://example.org/")
         m_word = await wmatch(browser, worker, "https://example.org/nude-pics")
         rec("baseline: existing adult list still blocks pornhub.com", bool(m_adult["matched"]), m_adult)
         rec("baseline: xhamster.com root host matches a block rule", bool(m_xhamster["matched"]), m_xhamster)
         rec("baseline: www.xhamster.com matches a block rule", bool(m_xhamster_www["matched"]), m_xhamster_www)
+        rec("baseline: media.xhamster.com subdomain matches a block rule",
+            any(m["priority"] == 100 for m in m_xhamster_sub["matched"]), m_xhamster_sub)
+        rec("baseline: look-alike xhamster.com.evil.test does not match the adult domain-list rule",
+            not any(m["priority"] == 100 for m in m_xhamster_look["matched"]), m_xhamster_look)
         rec("baseline: unrelated clean host still has no match", not m_clean["matched"], m_clean)
         rec("baseline: adult URL keyword rule still matches", bool(m_word["matched"]), m_word)
 

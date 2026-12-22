@@ -1,5 +1,5 @@
 import { validateBackup, BACKUP_SCHEMA_VERSION, SUPPORTED_BACKUP_VERSIONS } from "../extension/backup.js";
-import { DEFAULTS } from "../extension/settings.js";
+import { DEFAULTS, normalizeSettings } from "../extension/settings.js";
 
 let pass = 0, fail = 0;
 function check(name, ok, extra = "") {
@@ -32,6 +32,16 @@ const bad2 = validateBackup({ schemaVersion: 2, settings: { ...DEFAULTS, customK
 check("empty scopes rejected", !bad2.ok);
 const bad3 = validateBackup({ schemaVersion: 2, settings: { ...DEFAULTS, customKeywords: "nope" } });
 check("non-array rejected", !bad3.ok);
+
+console.log("backup: normalized settings round-trip");
+const normalized = normalizeSettings({ ...DEFAULTS, moderationProfile: "more_protective" });
+const exported = {};
+for (const key of Object.keys(DEFAULTS)) exported[key] = normalized[key];
+const roundTrip = validateBackup({ schemaVersion: 2, settings: exported });
+check("exported normalized settings are accepted", roundTrip.ok, JSON.stringify(roundTrip.errors));
+check("numeric moderation thresholds are preserved", roundTrip.ok && roundTrip.settings.moderationExplicitThreshold === normalized.moderationExplicitThreshold, String(roundTrip.ok && roundTrip.settings.moderationExplicitThreshold));
+const badThreshold = validateBackup({ schemaVersion: 2, settings: { ...DEFAULTS, moderationExplicitThreshold: { bad: true } } });
+check("non-scalar moderation threshold is rejected", !badThreshold.ok);
 
 console.log("backup: enabled/disabled preserved round-trip");
 const restored = validateBackup({ schemaVersion: 2, settings: { ...DEFAULTS, customKeywords: kw } });

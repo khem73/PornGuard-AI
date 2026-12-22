@@ -726,6 +726,7 @@
     if (handle) {
       if (typeof handle === "object" && handle.type === "video-frame") {
         handle.stopped = true;
+        if (handle.fallback !== null && handle.fallback !== undefined) clearInterval(handle.fallback);
         if (handle.id !== null && typeof video.cancelVideoFrameCallback === "function") {
           try { video.cancelVideoFrameCallback(handle.id); } catch (err) {}
         }
@@ -959,9 +960,16 @@
     };
 
     if (typeof video.requestVideoFrameCallback === "function") {
-      const handle = { type: "video-frame", id: null, stopped: false };
+      const handle = {
+        type: "video-frame",
+        id: null,
+        stopped: false,
+        lastCallbackAt: performance.now(),
+        fallback: null,
+      };
       const onFrame = (now) => {
         if (handle.stopped || generation !== scanGeneration) return;
+        handle.lastCallbackAt = performance.now();
         // Schedule the next callback before inference so stopVideo can cancel
         // it if this frame produces a positive result.
         handle.id = video.requestVideoFrameCallback(onFrame);
@@ -970,6 +978,19 @@
         tick().catch(() => {});
       };
       handle.id = video.requestVideoFrameCallback(onFrame);
+      // One-second fallback interval. Some videos present no new compositor
+      // frames for a while (a static frame, a loop boundary or a hidden
+      // compositor), so rVFC alone can go silent. If no frame callback arrived
+      // in the last interval, the timer samples instead with the same throttle
+      // and the same in-flight guard. It never runs while frame callbacks flow.
+      handle.fallback = setInterval(() => {
+        if (handle.stopped) return;
+        if (performance.now() - handle.lastCallbackAt < VIDEO_SAMPLE_MS) return;
+        const now = performance.now();
+        if (now - lastSampleAt < VIDEO_SAMPLE_MS) return;
+        lastSampleAt = now;
+        tick().catch(() => {});
+      }, VIDEO_SAMPLE_MS);
       videoTimers.set(video, handle);
     } else {
       const timer = setInterval(() => {

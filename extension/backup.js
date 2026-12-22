@@ -44,6 +44,14 @@ export function validateBackup(obj) {
       next[key] = null;
       continue;
     }
+    // Normalized settings fill optional moderation overrides with numbers or
+    // action strings. A backup exported from those settings must restore.
+    if (def === null) {
+      if (typeof val === "number" && Number.isFinite(val)) { next[key] = val; continue; }
+      if (typeof val === "string") { next[key] = val; continue; }
+      errors.push(`${key} must be null, a string or a finite number.`);
+      continue;
+    }
     if (key === "shortsPlatforms") {
       if (!val || typeof val !== "object" || Array.isArray(val)) {
         errors.push(`${key} must be an object.`);

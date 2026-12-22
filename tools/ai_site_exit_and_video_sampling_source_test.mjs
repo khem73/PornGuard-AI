@@ -18,6 +18,8 @@ function check(name, condition) {
 check("video sample throttle is one second", /const VIDEO_SAMPLE_MS = 1000;/.test(content));
 check("video uses requestVideoFrameCallback when available", /typeof video\.requestVideoFrameCallback === "function"/.test(content));
 check("video fallback timer uses the same throttle", /setInterval\(\(\) => \{[\s\S]{0,300}VIDEO_SAMPLE_MS/.test(content));
+check("video frame callback keeps a one-second fallback interval", /handle\.fallback = setInterval\(\(\) => \{/.test(content));
+check("video stop clears the fallback interval", /clearInterval\(handle\.fallback\)/.test(content));
 check("video sampling has an in-flight guard", /if \(inFlight\) return;/.test(content));
 check("image discovery-to-result timing is recorded", /resultLatencyTotalMs/.test(content) && /recordImageResultLatency\(job\)/.test(content));
 check("video capture-to-result timing is recorded", /frameLatencyTotalMs/.test(content) && /frameLatencyCount/.test(content));
