@@ -176,3 +176,23 @@ Do not combine unrelated legal cleanup, model replacement, retraining, or a visu
 5. Full exact-package Chrome/Edge acceptance and UI review.
 
 The publisher's model redistribution confirmation is tracked in `legal-review/NOTSOSAFETY_PUBLISHER_REDISTRIBUTION_CONFIRMATION.md`. Keep all other project release gates visible and unchanged until their own evidence is complete.
+
+
+## 0.1 Model artifact variant decision
+
+The project already integrates **NotSoSafety Vision Nano v0.10-preview** through the production provider path:
+
+`ai_config.js` → `provider_factory.js` → `model_notsosafety.js` → ONNX Runtime Web/WASM.
+
+The currently qualified project artifact is the **FP32** export:
+
+- Upstream file: `onnx/notsosafety-vision-nano.fp32.onnx`
+- Pinned revision: `2b91a4a71e722fd2029d9a6d06f63022a8750fe5`
+- Size: 19,870,256 bytes
+- SHA-256: `286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675`
+
+The publisher's 2026-12-22 written reply explicitly confirms that the same Apache-2.0 terms apply to this FP32 export as to the FP16 export. Therefore there is no need to replace the working FP32 model merely to obtain commercial redistribution permission.
+
+The publisher also identifies an FP16 alternative (10,200,625 bytes; SHA-256 `f5e9e6a4cd312119396c9e0755edfcdef6d0a941b3506e8cbffc1981c4bcdeba`). It is a separate model artifact, not the binary currently qualified by PornGuard AI. Do not silently substitute it. If a smaller download/runtime footprint is desired, evaluate FP16 on a separate candidate: verify its ONNX input/output contract, WASM operator compatibility, numerical score drift, moderation-threshold behavior, real image/video inference, latency and exact-package Chrome/Edge acceptance. Retain FP32 as the known-good baseline unless FP16 passes the same qualification gates.
+
+No model weight, model precision, provider or inference runtime change is part of Sprint 32's product-remediation work.
