@@ -1,0 +1,48 @@
+name: Sprint 32 — Product Remediation
+
+on:
+  push:
+    branches:
+      - work/sprint32-product-remediation-20261222
+  pull_request:
+    branches:
+      - work/sprint32-product-remediation-20261222
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rules-and-model-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile build and browser acceptance scripts
+        run: |
+          python -m py_compile build.py tools/browser_website_acceptance_test.py tools/browser_ai_acceptance_test.py tools/exact_zip_ai_test.py tools/exact_zip_video_test.py
+
+      - name: Run domain and DNR rule-builder regressions
+        run: bun tools/rules_test.mjs
+
+      - name: Run protection status regressions
+        run: bun tools/status_test.mjs
+
+      - name: Run NotSoSafety model contract regressions
+        run: bun tools/notsosafety_contract_test.mjs
+
+      - name: Run NotSoSafety capability regressions
+        run: bun tools/sprint20_notsosafety_capability_test.mjs
+
+      - name: Run NotSoSafety engine regressions
+        run: bun tools/sprint21_notsosafety_engine_test.mjs
