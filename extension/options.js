@@ -831,7 +831,16 @@ async function refreshModelStatus() {
   out.textContent = "";
   try {
     const engine = await chrome.runtime.sendMessage({ type: "engineStatus" });
-    if (!engine || engine.modelFree || engine.provider === "none") {
+    if (!engine) {
+      statusEl.textContent = "Could not read AI engine status.";
+      out.textContent = "The extension did not return an engine-status response. Reload the extension and retry. This does not mean the model is missing.";
+      if (button) {
+        button.disabled = false;
+        button.textContent = "Retry AI status";
+      }
+      return;
+    }
+    if (engine.modelFree === true || engine.provider === "none") {
       statusEl.textContent = "AI model is not included in this build.";
       out.textContent = "This build provides website and keyword filtering only. Image and video AI are unavailable.";
       if (button) {
