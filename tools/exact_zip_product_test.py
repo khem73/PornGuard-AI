@@ -33,7 +33,7 @@ BASE = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import browser_smoke as bs
 
-EXPECTED_ZIP_SHA = "88e4d68da849c804f6b1885caaa6603a2af4c95207cea8eb1d7e393247c0e617"
+EXPECTED_ZIP_SHA = "91e0be56ea099be412eb15a5e79f4d4222a2f3247b889bc1f3b78962e8910bad"
 
 
 def sha256_file(path):
@@ -267,7 +267,7 @@ async def main():
       const stored = await chrome.storage.local.get(['ruleMode','ruleError','adultRulesetStatus','ruleCount']);
       const enabledRulesets = await dm.getEnabledRulesets();
       const dyn = await dm.getDynamicRules();
-      const urls = ['https://xhamster.com/','https://www.xhamster.com/','https://media.xhamster.com/','https://example.org/','https://xhamster.com.evil.test/','https://pornhub.com/'];
+      const urls = ['https://xhamster.com/','https://www.xhamster.com/','https://media.xhamster.com/','https://example.org/','https://xhamster.com.evil.test/','https://pornhub.com/','https://hotmaals.art/','https://www.hotmaals.art/','https://hotmaals.art.evil.test/'];
       const matches = {};
       for (const url of urls) {
         const r = await dm.testMatchOutcome({url, type: 'main_frame'});
@@ -293,6 +293,15 @@ async def main():
     step("clean domain example.org has no match", m["https://example.org/"] == [], m["https://example.org/"])
     step("look-alike xhamster.com.evil.test does not match the adult domain-list rule",
          not (root_rules & {(x["id"], x["ruleset"]) for x in m["https://xhamster.com.evil.test/"]}), m["https://xhamster.com.evil.test/"])
+    hot_root = m["https://hotmaals.art/"]
+    hot_www = m["https://www.hotmaals.art/"]
+    step("hotmaals.art root matches a packaged block rule", bool(hot_root), hot_root)
+    step("www.hotmaals.art matches the same packaged block rule",
+         bool(hot_root) and bool({(x["id"], x["ruleset"]) for x in hot_root} & {(x["id"], x["ruleset"]) for x in hot_www}),
+         {"root": hot_root, "www": hot_www})
+    step("look-alike hotmaals.art.evil.test does not match the adult domain-list rule",
+         not ({(x["id"], x["ruleset"]) for x in hot_root} & {(x["id"], x["ruleset"]) for x in m["https://hotmaals.art.evil.test/"]}),
+         m["https://hotmaals.art.evil.test/"])
 
     # Allowlist respected in the exact copy (use an extension page as sender context)
     created = await browser.send("Target.createTarget", {"url": f"chrome-extension://{ext_id}/options.html"})

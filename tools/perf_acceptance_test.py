@@ -34,7 +34,7 @@ BASE = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import browser_smoke as bs
 
-EXPECTED_ZIP_SHA = "88e4d68da849c804f6b1885caaa6603a2af4c95207cea8eb1d7e393247c0e617"
+EXPECTED_ZIP_SHA = "91e0be56ea099be412eb15a5e79f4d4222a2f3247b889bc1f3b78962e8910bad"
 VIDEO_BYTES = open(os.path.join(HERE, "test_video.webm"), "rb").read()
 
 

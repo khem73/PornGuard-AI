@@ -176,11 +176,20 @@ function activityErrorCode(result) {
   if (!result.error) {
     return ["safe", "explicit", "suggestive"].includes(result.verdict) ? "" : "invalid-verdict";
   }
-  const reason = result.reason || "";
+  const reason = String(result.reason || "");
   if (result.modelFree === true || reason === "model-not-bundled") return "model-not-bundled";
   if (result.error === "busy") return "busy";
   if (result.error === "inference-timeout" || reason === "provider-stalled") return "inference-timeout";
-  return String(result.error);
+  if (result.error === "ai-failed") {
+    // Split generic provider errors into stable, privacy-safe causes.
+    if (/decod/i.test(reason)) return "decode-failed";
+    if (/image-too-large|invalid-image|dimension/i.test(reason)) return "invalid-image";
+    if (/invalid-evidence|evidence/i.test(reason)) return "invalid-evidence";
+    if (/model|contract|output/i.test(reason)) return "model-output-invalid";
+    return "ai-failed";
+  }
+  const code = String(result.error || "unknown").toLowerCase().replace(/[^a-z0-9-]/g, "-").slice(0, 40);
+  return code || "unknown";
 }
 
 async function noteClassify(kind, result, latencyMs) {

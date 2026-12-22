@@ -56,6 +56,7 @@ export function buildDiagnostic({
       videoFramesScanned: act.videoFramesScanned,
       videoFramesFlagged: act.videoFramesFlagged,
       failedInference: act.failedInference,
+      failureCodes: { ...(act.failureCodes || {}) },
       unavailableCaptures: act.unavailableCaptures,
       notScanned: act.notScanned,
       unavailableBuild: act.unavailableBuild,

@@ -18,6 +18,9 @@ export function emptyActivity(now = Date.now()) {
     videoFramesScanned: 0,
     videoFramesFlagged: 0,
     failedInference: 0,
+    // Count per failure code, for example decode-failed or inference-timeout.
+    // Empty when no inference has failed. Never contains URLs or media data.
+    failureCodes: {},
     unavailableCaptures: 0,
     notScanned: 0,
     unavailableBuild: 0,
@@ -53,6 +56,22 @@ function nonNegativeInt(value) {
   return Math.min(Math.floor(n), 1_000_000_000);
 }
 
+export const MAX_FAILURE_CODES = 20;
+export const FAILURE_CODE_PATTERN = /^[a-z0-9-]{1,40}$/;
+
+function normalizeFailureCodes(value) {
+  const out = {};
+  if (!value || typeof value !== "object" || Array.isArray(value)) return out;
+  for (const [code, count] of Object.entries(value)) {
+    if (!FAILURE_CODE_PATTERN.test(code)) continue;
+    const n = nonNegativeInt(count);
+    if (n <= 0) continue;
+    if (Object.keys(out).length >= MAX_FAILURE_CODES) break;
+    out[code] = n;
+  }
+  return out;
+}
+
 export function normalizeActivity(value, now = Date.now()) {
   const base = emptyActivity(now);
   if (!value || typeof value !== "object" || Array.isArray(value)) return base;
@@ -60,7 +79,16 @@ export function normalizeActivity(value, now = Date.now()) {
   if (Number.isFinite(Number(value.since)) && Number(value.since) > 0) out.since = Number(value.since);
   if (Number.isFinite(Number(value.updatedAt)) && Number(value.updatedAt) > 0) out.updatedAt = Number(value.updatedAt);
   for (const key of COUNTERS) out[key] = nonNegativeInt(value[key]);
+  out.failureCodes = normalizeFailureCodes(value.failureCodes);
   return out;
+}
+
+function addFailureCode(activity, code) {
+  const key = FAILURE_CODE_PATTERN.test(code) ? code : "unknown";
+  const codes = activity.failureCodes && typeof activity.failureCodes === "object" ? activity.failureCodes : {};
+  if (!(key in codes) && Object.keys(codes).length >= MAX_FAILURE_CODES) return;
+  codes[key] = Math.min(1_000_000_000, nonNegativeInt(codes[key]) + 1);
+  activity.failureCodes = codes;
 }
 
 const VALID_VERDICTS = ["safe", "explicit", "suggestive"];
@@ -102,6 +130,7 @@ export function recordAttempt(activity, { kind = "image", verdict = null, errorC
   }
   activity.failedInference += 1;
   if (code === "inference-timeout") activity.timeouts += 1;
+  addFailureCode(activity, code);
   return activity;
 }
 
@@ -179,6 +208,11 @@ export const ACTIVITY_DEFINITIONS = [
     key: "timeouts",
     label: "Inference timeouts",
     definition: "Requests that reached inference and exceeded the bounded deadline. Also counted as failed inference attempts. Never counted as clean.",
+  },
+  {
+    key: "failureCodes",
+    label: "Failures by code",
+    definition: "Failed inference attempts grouped by cause, for example decode-failed, fetch-failed, ai-failed or inference-timeout. Busy backpressure and model-unavailable attempts are kept in their own counters. Never contains URLs or media data.",
   },
 ];
 

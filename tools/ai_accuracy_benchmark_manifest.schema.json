@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PornGuard AI labelled benchmark manifest v1",
+  "description": "Local manifest for tools/ai_accuracy_benchmark.py. Paths are relative to the manifest file. Use only legally authorised data reviewed by qualified adult reviewers. Never use material involving minors, non-consensual material or unverified sources. Keep train, validation and test separate: a source_group must not appear in more than one split.",
+  "type": "object",
+  "required": ["name", "version", "items"],
+  "properties": {
+    "name": { "type": "string", "minLength": 1 },
+    "version": { "const": 1 },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "path", "media", "label", "split", "source_group"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1, "description": "Unique item id." },
+          "path": { "type": "string", "minLength": 1, "description": "File path relative to the manifest." },
+          "media": { "enum": ["image", "video"] },
+          "label": {
+            "enum": ["safe", "suggestive", "explicit", "uncertain", "unsupported"],
+            "description": "safe = non-explicit; suggestive = not explicit but suggestive; explicit = explicit content; uncertain = ambiguous, reviewer cannot decide; unsupported = corrupt, unsupported or failed input."
+          },
+          "split": { "enum": ["train", "validation", "test"] },
+          "source_group": { "type": "string", "minLength": 1, "description": "Publisher, site, batch or model id. Must be unique to one split to stop leakage." },
+          "frame_time_s": { "type": "number", "minimum": 0, "description": "For video: frame time in seconds. Default 1.0, clamped to half the clip." },
+          "reviewer": { "type": "string", "description": "Reviewer id. Keep personal data out." },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -81,6 +81,34 @@ console.log("activity: failures are never counted as scanned or clean");
 
   recordAttempt(a, { kind: "image", verdict: "bogus" });
   check("invalid verdict is a failure, not clean", a.failedInference === 5 && a.imagesScanned === 0);
+
+  // Failure codes group failed attempts by cause without touching other counters.
+  check("failure codes start empty", Object.keys(emptyActivity(1).failureCodes).length === 0);
+  const fb = emptyActivity(1);
+  recordAttempt(fb, { kind: "image", verdict: null, errorCode: "decode-failed" });
+  recordAttempt(fb, { kind: "image", verdict: null, errorCode: "decode-failed" });
+  recordAttempt(fb, { kind: "video_frame", verdict: null, errorCode: "inference-timeout" });
+  recordAttempt(fb, { kind: "image", verdict: null, errorCode: "busy" });
+  recordAttempt(fb, { kind: "image", verdict: null, errorCode: "model-not-bundled" });
+  recordAttempt(fb, { kind: "image", verdict: "safe", latencyMs: 10 });
+  check("decode failures grouped by code", fb.failureCodes["decode-failed"] === 2);
+  check("timeouts grouped by code", fb.failureCodes["inference-timeout"] === 1);
+  check("busy is not in failure codes", !("busy" in fb.failureCodes));
+  check("model-unavailable is not in failure codes", !("model-not-bundled" in fb.failureCodes));
+  check("success is not in failure codes", Object.keys(fb.failureCodes).length === 2);
+  recordAttempt(fb, { kind: "image", verdict: null, errorCode: "../bad key" });
+  check("unsafe failure code becomes unknown", fb.failureCodes.unknown === 1);
+  const many = emptyActivity(1);
+  for (let i = 0; i < 24; i += 1) recordAttempt(many, { kind: "image", verdict: null, errorCode: `code-${i}` });
+  check("failure code keys are bounded", Object.keys(many.failureCodes).length === 20 && many.failedInference === 24);
+}
+
+console.log("activity: failure codes survive normalize and export");
+{
+  const n = normalizeActivity({ failedInference: 3, failureCodes: { "decode-failed": 2, "bad key": 5, negative: -1, "fetch-failed": "1" } });
+  check("known failure codes kept and clamped", n.failureCodes["decode-failed"] === 2 && n.failureCodes["fetch-failed"] === 1);
+  check("invalid failure codes dropped", !("bad key" in n.failureCodes) && !("negative" in n.failureCodes));
+  check("failureCodes is a fresh object per activity", normalizeActivity(null).failureCodes !== normalizeActivity(null).failureCodes);
 }
 
 console.log("activity: media events and double-count avoidance");
@@ -224,6 +252,7 @@ console.log("diagnostics: extended privacy-safe report");
   check("capabilities exported as booleans", Object.values(r.capabilities).every((v) => typeof v === "boolean"));
   check("shorts prefs exported as booleans", r.shorts.masterEnabled === true && r.shorts.platforms.instagram === false && r.shorts.platforms.youtube === true);
   check("engine runtime exported", r.engineRuntime.executionProvider === "wasm" && r.engineRuntime.initializationMs === 321 && r.engineRuntime.initializationOutcome === "success");
+  check("failure code breakdown exported", r.activity.failureCodes["fetch-failed"] === 1 && Object.keys(r.activity.failureCodes).length === 1);
   check("runtime average inference exported", r.engineRuntime.averageInferenceMs === 145 && r.engineRuntime.maxInferenceMs === 300);
   check("runtime error category only", r.errorCategories.length === 1 && r.errorCategories[0] === "engine-error");
   check("engine error gives unavailable runtime state", r.runtimeState === "unavailable", r.runtimeState);
