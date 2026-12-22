@@ -148,6 +148,38 @@ def prepare_candidate() -> tuple[Path, Path]:
     if model_notices.exists():
         shutil.rmtree(model_notices)
 
+    # Remove the unused model-upload UI and model-storage helper from this
+    # model-free profile. There is no inference runtime in this package.
+    options_html = target_ext / "options.html"
+    html_text = options_html.read_text(encoding="utf-8")
+    model_section = '<section style="margin-top:24px">\\n      <h2>AI model (experimental)</h2>'
+    section_start = html_text.find(model_section)
+    if section_start < 0:
+        raise RuntimeError("Could not locate the model-upload section in options.html.")
+    section_end = html_text.find("</section>", section_start)
+    if section_end < 0:
+        raise RuntimeError("Could not locate the end of the model-upload section.")
+    html_text = html_text[:section_start] + html_text[section_end + len("</section>"):]
+    options_html.write_text(html_text, encoding="utf-8", newline="\\n")
+
+    options_js = target_ext / "options.js"
+    js_text = options_js.read_text(encoding="utf-8")
+    js_lines = js_text.splitlines()
+    js_lines = [line for line in js_lines if
+                'from "./local_model_loader.js"' not in line and
+                'from "./notsosafety_manifest.js"' not in line]
+    js_text = "\\n".join(js_lines) + "\\n"
+    model_code_start = js_text.find("// ---------------------------------------------------------------- AI model")
+    if model_code_start < 0:
+        raise RuntimeError("Could not locate the model-upload handlers in options.js.")
+    js_text = js_text[:model_code_start].rstrip() + "\\n"
+    options_js.write_text(js_text, encoding="utf-8", newline="\\n")
+
+    for rel in ("local_model_loader.js", "notsosafety_manifest.js", "demo.html", "demo.js", "demo.css"):
+        candidate = target_ext / rel
+        if candidate.exists():
+            candidate.unlink()
+
     oisd_notice = target_ext / OISD_NOTICE
     if oisd_notice.exists():
         oisd_notice.unlink()
@@ -225,6 +257,15 @@ def prepare_candidate() -> tuple[Path, Path]:
         raise RuntimeError("Excluded-source licence file remains in the candidate.")
     if (target_ext / MODEL_NOTICES_DIR).exists() or (target_ext / MODEL_PROVENANCE).exists():
         raise RuntimeError("Model-only provenance remains in the model-free candidate.")
+    for rel in ("local_model_loader.js", "notsosafety_manifest.js", "demo.html", "demo.js", "demo.css"):
+        if (target_ext / rel).exists():
+            raise RuntimeError(f"Model-only helper/demo file remains: {rel}")
+    options_text = (target_ext / "options.html").read_text(encoding="utf-8")
+    options_js_text = (target_ext / "options.js").read_text(encoding="utf-8")
+    if "AI model (experimental)" in options_text or "verifyAndStore" in options_js_text:
+        raise RuntimeError("Model-upload UI or handler remains in model-free candidate.")
+    if "indexedDB" in options_js_text:
+        raise RuntimeError("Model-free options page still references IndexedDB.")
 
     notices = (target_ext / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8").lower()
     if "oisd" in notices:
