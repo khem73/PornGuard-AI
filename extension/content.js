@@ -173,7 +173,7 @@
       notice: "PornGuard AI: Facebook Reels are hidden. Open a normal post or page.",
     },
   };
-  const VIDEO_SAMPLE_MS = 2500;
+  const VIDEO_SAMPLE_MS = 1000;
   const MAX_VIDEO_SAMPLES = 20;
 
   let settings = { ...DEFAULTS };
@@ -713,8 +713,17 @@
   }
 
   function stopVideo(video, reason = "") {
-    const timer = videoTimers.get(video);
-    if (timer) clearInterval(timer);
+    const handle = videoTimers.get(video);
+    if (handle) {
+      if (typeof handle === "object" && handle.type === "video-frame") {
+        handle.stopped = true;
+        if (handle.id !== null && typeof video.cancelVideoFrameCallback === "function") {
+          try { video.cancelVideoFrameCallback(handle.id); } catch (err) {}
+        }
+      } else {
+        clearInterval(typeof handle === "object" ? handle.id : handle);
+      }
+    }
     videoTimers.delete(video);
     activeVideos.delete(video);
     const rec = videoTelemetry.get(video);
@@ -787,6 +796,7 @@
     let samples = 0;
     let inFlight = false;
     let wasPaused = false;
+    let lastSampleAt = -Infinity;
     let rec = videoTelemetry.get(video);
     if (!rec) {
       rec = {
@@ -806,9 +816,10 @@
       workload.videos.push(rec);
       if (workload.videos.length > 120) workload.videos.shift();
     }
-    const timer = setInterval(async () => {
-      // Guard against overlapping async ticks: if a previous inference is
-      // still running, skip this tick instead of starting a second one.
+
+    const tick = async () => {
+      // A single real frame is processed at a time. Extra display callbacks
+      // are skipped while WASM inference or the shared queue is busy.
       if (inFlight) return;
       if (
         generation !== scanGeneration ||
@@ -820,8 +831,6 @@
         stopVideo(video);
         return;
       }
-      // A hidden tab does no new video sampling. The timer stays alive so the
-      // video can resume when the tab is visible again.
       if (document.visibilityState === "hidden") return;
       if (!document.contains(video)) {
         stopVideo(video, "removed");
@@ -843,6 +852,7 @@
         stopVideo(video);
         return;
       }
+
       samples += 1;
       const frame = captureFrame(video);
       if (!frame) {
@@ -852,13 +862,9 @@
           sendActivityEvent("captureUnavailable", 1);
         }
         saveWorkload();
-        // Stop retrying once capture is clearly unsupported; playback continues.
-        if (rec.unusableCaptures >= 2) {
-          stopVideo(video, "capture-unsupported");
-        }
+        if (rec.unusableCaptures >= 2) stopVideo(video, "capture-unsupported");
         return;
       }
-      if (samples >= MAX_VIDEO_SAMPLES) stopVideo(video);
       if (wasPaused) {
         rec.resumedAfterPause = true;
         wasPaused = false;
@@ -870,6 +876,7 @@
       rec.frameTimes.push(now);
       if (rec.frameTimes.length > 40) rec.frameTimes.shift();
       saveWorkload();
+
       inFlight = true;
       let result = null;
       try {
@@ -889,8 +896,6 @@
         markAiUnavailable();
         return;
       }
-      // Backpressure from the queue is not a failed inference; just try again
-      // on the next sample tick.
       if (result && result.error === "busy") {
         rec.busy += 1;
         saveWorkload();
@@ -917,8 +922,30 @@
         }
         stopVideo(video, "flagged");
       }
-    }, VIDEO_SAMPLE_MS);
-    videoTimers.set(video, timer);
+    };
+
+    if (typeof video.requestVideoFrameCallback === "function") {
+      const handle = { type: "video-frame", id: null, stopped: false };
+      const onFrame = (now) => {
+        if (handle.stopped || generation !== scanGeneration) return;
+        // Schedule the next callback before inference so stopVideo can cancel
+        // it if this frame produces a positive result.
+        handle.id = video.requestVideoFrameCallback(onFrame);
+        if (now - lastSampleAt < VIDEO_SAMPLE_MS) return;
+        lastSampleAt = now;
+        tick().catch(() => {});
+      };
+      handle.id = video.requestVideoFrameCallback(onFrame);
+      videoTimers.set(video, handle);
+    } else {
+      const timer = setInterval(() => {
+        const now = performance.now();
+        if (now - lastSampleAt < VIDEO_SAMPLE_MS) return;
+        lastSampleAt = now;
+        tick().catch(() => {});
+      }, VIDEO_SAMPLE_MS);
+      videoTimers.set(video, { type: "interval", id: timer });
+    }
     activeVideos.add(video);
   }
 
@@ -1161,7 +1188,7 @@
       sweepTimer = null;
       sweep();
       scheduleKeywordScan();
-    }, 400);
+    }, 120);
   }
 
   function customUrlText() {
