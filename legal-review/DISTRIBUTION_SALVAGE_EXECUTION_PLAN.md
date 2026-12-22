@@ -193,23 +193,25 @@ Action:
 
 Owner: engineering prepares verified data-flow; actual operator details and retention commitment require owner decision; qualified reviewer checks the final declarations.
 
-### 2.9 ONNX Runtime — ASSET HASH EVIDENCE ADDED; FINAL SUPPLY-CHAIN RECONCILIATION REQUIRED
+### 2.9 ONNX Runtime — TECHNICAL PIN AND BUILD-TIME INTEGRITY CONTROL VERIFIED
 
-Evidence added in Path A final gap closure:
-- ONNX Runtime Web version: 1.31.1.
-- Three asset SHA-256 hashes recorded in tools/onnx_runtime_integrity.json.
-- Report states that source and model-backed ZIP assets match.
-- Runtime MIT licence and bundled notices are inventoried.
+Verified source evidence:
+- build.py pins ORT_VERSION = 1.31.1.
+- ORT_EXPECTED contains expected SHA-256 and byte-size values for all three bundled runtime files.
+- The shared download() function verifies both expected size and SHA-256 before accepting a new download and before reusing a cached file.
+- tools/onnx_runtime_integrity.json records the three runtime asset hashes and sizes.
+- Path A final gap-closure report states that source and model-backed ZIP assets match.
+- The master blocker register now marks LB-18 RESOLVED_TECHNICAL.
 
-Remaining work:
-1. Confirm build.py pins 1.31.1 and does not silently acquire a floating version.
-2. Add the integrity JSON to the candidate manifest/SBOM references.
-3. Independently rehash the exact final ZIP assets from a clean checkout.
-4. Check all runtime files included in the final profile against the recorded inventory.
-5. Update the blocker register; do not retain stale wording that says no hashes exist.
-6. Do not claim runtime hashes are enforced at runtime unless the code actually performs that verification.
+Remaining separate supply-chain work:
+1. Link the integrity record to the new candidate manifest and exact SBOM evidence.
+2. Rehash all runtime files from a clean checkout and final candidate ZIP.
+3. Independently reconcile transitive Emscripten and musl components and their notices.
+4. Re-run this verification for every future release candidate.
 
-Owner: engineering. The current evidence supports partial remediation, not a claim that every supply-chain question is closed.
+The code performs build-time integrity checks; no claim is made that the browser extension re-hashes these runtime files at runtime. The MIT licence and transitive-component questions remain part of the broader qualified review.
+
+Owner: engineering. LB-18 is closed as a version/hash/size pinning task, not as a blanket legal clearance of all dependencies.
 
 ## 3. Release-profile recommendation
 
