@@ -13,7 +13,7 @@
 import { isScore, rememberedVerdict, verdictFromScores, verdictFromEvidence } from "./policy.js";
 import { validateExtensionMessage } from "./message_validation.js";
 import { validateEvidence, EVIDENCE_SCHEMA_VERSION } from "./evidence.js";
-import { getSettings } from "./settings.js";
+import { getSettings, hostAllowed } from "./settings.js";
 import { buildRules, categoryList, KEYWORDS } from "./rules.js";
 import { validateRemoteUpdate } from "./domains.js";
 import { AI_CONFIG, MODEL_FREE, MODEL_FREE_REASON } from "./ai_config.js";
@@ -45,6 +45,12 @@ const REMOTE_DISABLED_REASON = "disabled-pending-authentication";
 // Signed remote data updates: foundation implemented, production disabled.
 const SIGNED_UPDATES_ENABLED = false;
 const SIGNED_UPDATES_DISABLED_REASON = "disabled-pending-provisioning";
+
+// Per-tab short deduplication window for AI-positive site-exit requests.
+const aiSiteExitAt = new Map();
+const AI_SITE_EXIT_DEDUPE_MS = 20_000;
+
+chrome.tabs.onRemoved.addListener((tabId) => aiSiteExitAt.delete(tabId));
 
 function modelFreeResult() {
   return { error: "ai-unavailable", reason: MODEL_FREE_REASON, modelFree: true };
@@ -731,6 +737,69 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (!v.ok) {
     sendResponse({ error: "invalid-request", reason: v.reason });
     return false;
+  }
+
+  if (msg.type === "aiSiteExit") {
+    (async () => {
+      const tabId = sender && sender.tab && sender.tab.id;
+      if (!Number.isInteger(tabId) || tabId < 0) {
+        return { ok: false, reason: "missing-origin-tab" };
+      }
+
+      const category = msg.category;
+      if (category !== "explicit" && category !== "suggestive") {
+        return { ok: false, reason: "invalid-category" };
+      }
+
+      const settings = await getSettings();
+      if (!settings.enabled || !settings.blockAdult) {
+        return { ok: false, reason: "protection-disabled" };
+      }
+      const configured = settings.aiSiteExitMode || "off";
+      if (configured === "off" ||
+          (category === "suggestive" && configured !== "explicit_and_suggestive") ||
+          (category === "explicit" && !["explicit_only", "explicit_and_suggestive"].includes(configured))) {
+        return { ok: false, reason: "site-exit-not-enabled-for-category" };
+      }
+
+      let tab;
+      try {
+        tab = await chrome.tabs.get(tabId);
+      } catch (err) {
+        return { ok: false, reason: "origin-tab-unavailable" };
+      }
+      let pageUrl;
+      try {
+        pageUrl = new URL(tab.url || "");
+      } catch (err) {
+        return { ok: false, reason: "invalid-origin-tab-url" };
+      }
+      if (!["http:", "https:"].includes(pageUrl.protocol)) {
+        return { ok: false, reason: "origin-is-not-a-web-page" };
+      }
+      if (hostAllowed(pageUrl.hostname, settings.allowList)) {
+        return { ok: false, reason: "origin-is-allowlisted" };
+      }
+
+      const now = Date.now();
+      const previous = aiSiteExitAt.get(tabId) || 0;
+      if (now - previous < AI_SITE_EXIT_DEDUPE_MS) {
+        return { ok: true, redirected: false, reason: "duplicate-site-exit-suppressed" };
+      }
+
+      const blockedUrl = `${chrome.runtime.getURL("blocked.html")}?reason=ai-${category}`;
+      aiSiteExitAt.set(tabId, now);
+      try {
+        await chrome.tabs.update(tabId, { url: blockedUrl });
+        return { ok: true, redirected: true, category };
+      } catch (err) {
+        aiSiteExitAt.delete(tabId);
+        return { ok: false, reason: "tab-navigation-failed" };
+      }
+    })()
+      .then(sendResponse)
+      .catch(() => sendResponse({ ok: false, reason: "site-exit-failed" }));
+    return true;
   }
 
   if (msg.type === "classify") {
