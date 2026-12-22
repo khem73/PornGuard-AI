@@ -138,7 +138,7 @@ def launch_browser(profile_dir, ext_dir, headless, log_path):
     port = bs.free_port()
     os.makedirs(profile_dir, exist_ok=True)
     args = [
-        bs.edge_path(),
+        bs.browser_path(),
         f"--user-data-dir={profile_dir}",
         f"--remote-debugging-port={port}",
         "--no-first-run",
@@ -1460,10 +1460,12 @@ async def main_async(report, root, headless):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default="")
+    parser.add_argument("--browser", default="edge", choices=["edge", "chrome"])
     parser.add_argument("--headful", action="store_true")
     parser.add_argument("--keep", action="store_true")
     args = parser.parse_args()
-    report = {"date": time.strftime("%Y-%m-%d %H:%M:%S"), "browser": "", "extension_name": EXTENSION_NAME}
+    bs.set_browser(args.browser)
+    report = {"date": time.strftime("%Y-%m-%d %H:%M:%S"), "browser": "", "requested_browser": args.browser, "extension_name": EXTENSION_NAME}
     root = tempfile.mkdtemp(prefix="pornguard-web-accept-")
     try:
         asyncio.run(main_async(report, root, not args.headful))

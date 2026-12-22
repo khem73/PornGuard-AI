@@ -60,6 +60,7 @@ async def main():
     ap.add_argument("--zip", default=os.path.join(BASE, "dist", "pornguard-ai-0.14.2-model-backed.zip"))
     ap.add_argument("--out", default=os.path.join(HERE, "exact_zip_video_test_report.json"))
     ap.add_argument("--browser", default="edge", choices=["edge","chrome"])
+    ap.add_argument("--expected-zip-sha", default=EXPECTED_ZIP_SHA, help="expected SHA-256 of the exact ZIP under test")
     args = ap.parse_args()
 
     report = {"steps": [], "errors": []}
@@ -68,7 +69,7 @@ async def main():
         print(f"{'PASS' if ok else 'FAIL'} {name}" + (f"  ({detail})" if detail else ""))
 
     zip_sha = sha256_file(args.zip)
-    step("zip sha256 matches expected", zip_sha == EXPECTED_ZIP_SHA, zip_sha)
+    step("zip sha256 matches expected", zip_sha == args.expected_zip_sha, zip_sha)
 
     root = tempfile.mkdtemp(prefix="exactzipvid-")
     ext_dir = os.path.join(root, "extension")

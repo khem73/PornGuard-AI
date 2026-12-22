@@ -494,9 +494,11 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--out-dir", default=os.path.join(BASE, "V014_UI_SCREENSHOTS"))
     parser.add_argument("--report", default=os.path.join(HERE, "browser_ui_report.json"))
+    parser.add_argument("--browser", default="edge", choices=["edge", "chrome"])
     parser.add_argument("--headful", action="store_true")
     parser.add_argument("--keep", action="store_true")
     args = parser.parse_args()
+    bs.set_browser(args.browser)
 
     out_dir = os.path.abspath(args.out_dir)
     os.makedirs(out_dir, exist_ok=True)
@@ -515,7 +517,7 @@ def main() -> int:
         "keyboard": {},
         "checks": [],
     }
-    version = bs.subprocess.run([bs.edge_path(), "--version"], capture_output=True, text=True, check=False)
+    version = bs.subprocess.run([bs.browser_path(), "--version"], capture_output=True, text=True, check=False)
     report["browser"] = (version.stdout or "").strip()
     with open(os.path.join(bs.EXT, "manifest.json"), encoding="utf-8") as fh:
         manifest = json.load(fh)
