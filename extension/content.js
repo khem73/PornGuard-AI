@@ -962,7 +962,7 @@
   }
 
   function scanMedia(el) {
-    if (!settings.enabled || !settings.blockAdult || scans >= MAX_SCANS) return;
+    if (aiExitRequested || !settings.enabled || !settings.blockAdult || scans >= MAX_SCANS) return;
     if (el.tagName !== "VIDEO") {
       if (!discoveredImages.has(el)) {
         discoveredImages.add(el);
@@ -1062,7 +1062,7 @@
   }
 
   function drainImageQueue() {
-    if (!settings.enabled || document.visibilityState === "hidden") return;
+    if (aiExitRequested || !settings.enabled || document.visibilityState === "hidden") return;
     while (imageQueue.length > 0 && imageInFlight < MAX_IMAGE_IN_FLIGHT) {
       const job = imageQueue.shift();
       const { el, url, generation } = job;
