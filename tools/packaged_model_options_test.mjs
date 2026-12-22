@@ -31,6 +31,17 @@ check("settings initializes the packaged engine on request", /sendMessage\(\{ ty
 check("status displays pinned model identity and hash", /engine\.modelVersion/.test(js) && /engine\.modelSha256/.test(js));
 check("status displays inference counters", /runtime\.inferenceCompleted/.test(js) && /runtime\.inferenceFailed/.test(js));
 check("model-free build is described accurately", /AI model is not included in this build/.test(js));
+check("automatic site-exit setting is visible", /id="fAiSiteExit"/.test(html));
+check("automatic site-exit offers explicit-only mode", /value="explicit_only"/.test(html));
+check("automatic site-exit offers explicit-and-suggestive mode", /value="explicit_and_suggestive"/.test(html));
+check("advanced tools are collapsed under a details section", /<details class="advanced"/.test(html));
+check("VPN filtering placeholder is removed", !/Browsing Filter by VPN/.test(html));
+check("guest mode placeholder is removed", !/Block Guest Mode/.test(html));
+check("phone emulator placeholder is removed", !/Block Phone Emulators/.test(html));
+check("unsupported browser placeholder is removed", !/Block all Unsupported Browsers/.test(html));
+check("new profile blocking placeholder is removed", !/Block Adding User Profiles/.test(html));
+check("partner service cards are removed", !/Uninstall Notification|Email Partner Protection/.test(html));
+check("advanced diagnostics remain available", /id="diagPreview"/.test(html) && /id="backupExport"/.test(html));
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
