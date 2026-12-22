@@ -435,17 +435,16 @@
       </div>
     </div>
 
-    <section style="margin-top:24px">
-      <h2>AI model (experimental)</h2>
+    <section style="margin-top:24px" aria-labelledby="aiEngineHeading">
+      <h2 id="aiEngineHeading">AI engine</h2>
       <div class="card">
-        <p>Install your own verified local ONNX model. No model is bundled. The file is checked against the pinned SHA-256 before it is stored. Model bytes stay on this device.</p>
-        <div class="row-actions">
-          <input type="file" id="modelFileInput" accept=".onnx" />
-          <button class="primary small" id="modelInstallBtn">Verify and install</button>
-          <button class="small" id="modelClearBtn">Clear installed model</button>
+        <p>NotSoSafety Vision Nano runs locally in this model-backed build. The model is packaged with the extension; there is no separate model upload or installation step.</p>
+        <div class="row-actions" style="align-items:center;gap:12px">
+          <button class="primary small" id="modelWarmBtn" type="button">Initialize AI</button>
+          <span id="modelStatus" role="status" aria-live="polite" style="font-size:13px;color:var(--muted)">Checking packaged AI engine…</span>
         </div>
-        <pre id="modelStatus" style="white-space:pre-wrap;margin-top:8px;font-size:12px"></pre>
-        <p id="modelHelp" style="color:var(--muted);font-size:12px;margin-top:8px">Expected revision: 2b91a4a71e722fd2029d9a6d06f63022a8750fe5. Expected SHA-256: 286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675.</p>
+        <pre id="modelDiagnostics" style="white-space:pre-wrap;margin-top:12px;font-size:12px"></pre>
+        <p style="color:var(--muted);font-size:12px;margin-top:8px">Pinned model revision: 2b91a4a71e722fd2029d9a6d06f63022a8750fe5. Model integrity is checked by the runtime when it loads the packaged ONNX file.</p>
       </div>
     </section>
 
