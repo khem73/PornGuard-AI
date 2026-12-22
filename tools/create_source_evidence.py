@@ -176,7 +176,8 @@ def main() -> int:
         "source_archive_size_bytes": archive_path.stat().st_size,
         "source_archive_sha256": archive_sha,
         "source_archive_method": "git archive of the exact source commit; tracked files only",
-        "source_archive_tracked_file_count": source_archive_tracked_file_count,\n        "source_archive_tar_bytes": len(tar_bytes),
+        "source_archive_tracked_file_count": source_archive_tracked_file_count,
+        "source_archive_tar_bytes": len(tar_bytes),
         "package_file_map": package_file_map,
         "limitations": [
             "This is a reproducible source snapshot and file map, not an independent legal opinion.",
