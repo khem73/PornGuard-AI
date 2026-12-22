@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Static privacy/data-flow inventory for the extension source tree.
 
-This deliberately reports API names, file paths, line numbers and counts only.
-It never prints page URLs, blocklist entries, image URLs or source-line content.
-The scan is lexical, not proof of runtime network behavior.
+Reports API names, file paths, line numbers and counts only. It never prints
+page URLs, blocklist entries, image URLs or source-line content. This is a
+lexical scan, not proof of runtime network behavior.
 """
 
 from __future__ import annotations
@@ -26,21 +26,21 @@ EXCLUDED_DATA = {
     "psl_data.js",
 }
 PATTERNS = {
-    "chrome_storage_local": re.compile(r"chrome\\.storage\\.local"),
-    "chrome_storage_sync": re.compile(r"chrome\\.storage\\.sync"),
-    "chrome_storage_session": re.compile(r"chrome\\.storage\\.session"),
-    "browser_storage_local": re.compile(r"browser\\.storage\\.local"),
-    "browser_storage_sync": re.compile(r"browser\\.storage\\.sync"),
-    "indexeddb": re.compile(r"\\bindexedDB\\b", re.IGNORECASE),
-    "localstorage": re.compile(r"\\blocalStorage\\b"),
-    "sessionstorage": re.compile(r"\\bsessionStorage\\b"),
-    "fetch_calls": re.compile(r"\\bfetch\\s*\\("),
-    "xmlhttprequest": re.compile(r"\\bXMLHttpRequest\\b"),
-    "websocket": re.compile(r"\\bWebSocket\\b"),
-    "send_beacon": re.compile(r"\\bsendBeacon\\b"),
-    "event_source": re.compile(r"\\bEventSource\\b"),
+    "chrome_storage_local": re.compile(r"chrome\.storage\.local"),
+    "chrome_storage_sync": re.compile(r"chrome\.storage\.sync"),
+    "chrome_storage_session": re.compile(r"chrome\.storage\.session"),
+    "browser_storage_local": re.compile(r"browser\.storage\.local"),
+    "browser_storage_sync": re.compile(r"browser\.storage\.sync"),
+    "indexeddb": re.compile(r"\bindexedDB\b", re.IGNORECASE),
+    "localstorage": re.compile(r"\blocalStorage\b"),
+    "sessionstorage": re.compile(r"\bsessionStorage\b"),
+    "fetch_calls": re.compile(r"\bfetch\s*\("),
+    "xmlhttprequest": re.compile(r"\bXMLHttpRequest\b"),
+    "websocket": re.compile(r"\bWebSocket\b"),
+    "send_beacon": re.compile(r"\bsendBeacon\b"),
+    "event_source": re.compile(r"\bEventSource\b"),
 }
-URL_PATTERN = re.compile(r"https?://([^/'\"\\s)]+)", re.IGNORECASE)
+URL_PATTERN = re.compile(r"https?://([^/'\"\s)]+)", re.IGNORECASE)
 
 
 def sha256(path: Path) -> str:
@@ -114,7 +114,7 @@ def main() -> int:
         ]
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(report, indent=2) + "\\n", encoding="utf-8")
+    OUT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(f"privacy source scan: {len(scanned)} files")
     print("API totals: " + json.dumps(totals, sort_keys=True))
     print(f"literal external URL count: {external_url_literal_count}; distinct hosts redacted")
