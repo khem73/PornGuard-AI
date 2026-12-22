@@ -1,0 +1,233 @@
+{
+  "project": "PornGuard AI",
+  "sprint": 41,
+  "date": "2026-12-22",
+  "status": "NO-GO for public distribution",
+  "legal_flags": {
+    "training_data_cleared": false,
+    "training_data_review_status": "not_independently_audited",
+    "public_distribution_authorized": false
+  },
+  "rows": [
+    {
+      "blocker_id": "LB-01",
+      "title": "Model rights not independently cleared",
+      "relevant_evidence": "MODEL_RIGHTS_FINAL_REPORT.md; MODEL_ARTIFACT_VERIFICATION.md",
+      "specific_legal_question": "Is redistribution of NotSoSafety nano permitted under its declared licence?",
+      "rights_holder_or_authority": "NotSoCompany (publisher)",
+      "proposed_technical_mitigation": "Independent legal review of publisher licence and terms",
+      "reviewer_decision": "INDEPENDENT LEGAL REVIEW REQUIRED",
+      "supporting_written_evidence": "Publisher clarification email (draft, not sent)",
+      "final_status": "INDEPENDENT LEGAL REVIEW REQUIRED"
+    },
+    {
+      "blocker_id": "LB-02",
+      "title": "Training-data provenance not audited",
+      "relevant_evidence": "TRAINING_DATA_PROVENANCE_RECONCILIATION.md; manifests/notsosafety-nano-v5.1.json",
+      "specific_legal_question": "Were e621/Danbooru used, and are credits complete?",
+      "rights_holder_or_authority": "NotSoCompany (publisher)",
+      "proposed_technical_mitigation": "Publisher clarification; independent audit",
+      "reviewer_decision": "RIGHTS-HOLDER CONFIRMATION REQUIRED",
+      "supporting_written_evidence": "Publisher clarification email (draft, not sent)",
+      "final_status": "RIGHTS-HOLDER CONFIRMATION REQUIRED"
+    },
+    {
+      "blocker_id": "LB-03",
+      "title": "OISD GPL-3.0 compatibility unresolved",
+      "relevant_evidence": "OISD_DISTRIBUTION_REVIEW.md; BLOCKLIST_SOURCE_AND_LICENCE_AUDIT.md",
+      "specific_legal_question": "Is combining OISD GPL-3.0 data with AGPL-3.0 project permitted?",
+      "rights_holder_or_authority": "OISD maintainer",
+      "proposed_technical_mitigation": "Qualified legal review",
+      "reviewer_decision": "INDEPENDENT LEGAL REVIEW REQUIRED",
+      "supporting_written_evidence": "OISD licence text shipped",
+      "final_status": "INDEPENDENT LEGAL REVIEW REQUIRED"
+    },
+    {
+      "blocker_id": "LB-04",
+      "title": "StevenBlack upstream contributor terms beyond MIT unverified",
+      "relevant_evidence": "STEVENBLACK_ATTRIBUTION_VERIFICATION.md",
+      "specific_legal_question": "Do all upstream contributors agree to MIT?",
+      "rights_holder_or_authority": "StevenBlack/hosts maintainers",
+      "proposed_technical_mitigation": "Verify exact revision and upstream terms",
+      "reviewer_decision": "RIGHTS-HOLDER CONFIRMATION REQUIRED",
+      "supporting_written_evidence": "StevenBlack snapshot hash verified",
+      "final_status": "RIGHTS-HOLDER CONFIRMATION REQUIRED"
+    },
+    {
+      "blocker_id": "LB-05",
+      "title": "AGPL corresponding-source obligations unverified",
+      "relevant_evidence": "AGPL_CORRESPONDING_SOURCE_PLAN.md; REPRODUCIBLE_SOURCE_AVAILABILITY_REPORT.md",
+      "specific_legal_question": "Can corresponding source be provided reproducibly?",
+      "rights_holder_or_authority": "Project owner",
+      "proposed_technical_mitigation": "Prepare and review source package",
+      "reviewer_decision": "INDEPENDENT LEGAL REVIEW REQUIRED",
+      "supporting_written_evidence": "Source plan prepared; no archive uploaded",
+      "final_status": "INDEPENDENT LEGAL REVIEW REQUIRED"
+    },
+    {
+      "blocker_id": "LB-06",
+      "title": "AGPL modification notices missing",
+      "relevant_evidence": "AGPL_CORRESPONDING_SOURCE_PLAN.md",
+      "specific_legal_question": "Are modification notices required and in what form?",
+      "rights_holder_or_authority": "Project owner",
+      "proposed_technical_mitigation": "Add modification notices",
+      "reviewer_decision": "OWNER ACTION REQUIRED",
+      "supporting_written_evidence": "Gap identified",
+      "final_status": "OWNER ACTION REQUIRED"
+    },
+    {
+      "blocker_id": "LB-07",
+      "title": "Combined work obligations (Apache-2.0 model + AGPL project) unreviewed",
+      "relevant_evidence": "THIRD_PARTY_COMPONENT_COMPLIANCE_MATRIX.md",
+      "specific_legal_question": "How do AGPL obligations interact with shipped Apache-2.0 weights?",
+      "rights_holder_or_authority": "Independent reviewer",
+      "proposed_technical_mitigation": "Qualified review of combined work",
+      "reviewer_decision": "INDEPENDENT LEGAL REVIEW REQUIRED",
+      "supporting_written_evidence": "Component matrix",
+      "final_status": "INDEPENDENT LEGAL REVIEW REQUIRED"
+    },
+    {
+      "blocker_id": "LB-08",
+      "title": "Freebuff/Codebuff legal entity continuity not verified",
+      "relevant_evidence": "AI_TOOL_TERMS_FINAL_REPORT.md",
+      "specific_legal_question": "Does Freebuff, Inc. exist and own the tool terms?",
+      "rights_holder_or_authority": "Freebuff, Inc.",
+      "proposed_technical_mitigation": "Delaware registry verification (budget 0)",
+      "reviewer_decision": "INDEPENDENT LEGAL REVIEW REQUIRED",
+      "supporting_written_evidence": "Draft clarification email",
+      "final_status": "INDEPENDENT LEGAL REVIEW REQUIRED"
+    },
+    {
+      "blocker_id": "LB-09",
+      "title": "Freebuff minimum-age compliance unresolved (owner described as minor)",
+      "relevant_evidence": "AI_TOOL_TERMS_FINAL_REPORT.md; FREEBUFF_EIGHT_COMMIT_RIGHTS_REPORT.md",
+      "specific_legal_question": "Can a minor accept the tool terms and own the output?",
+      "rights_holder_or_authority": "Freebuff, Inc.; parent/guardian",
+      "proposed_technical_mitigation": "Confidential review",
+      "reviewer_decision": "INDEPENDENT LEGAL REVIEW REQUIRED",
+      "supporting_written_evidence": "Draft clarification email",
+      "final_status": "INDEPENDENT LEGAL REVIEW REQUIRED"
+    },
+    {
+      "blocker_id": "LB-10",
+      "title": "Freebuff output-ownership clause applicability to local law",
+      "relevant_evidence": "AI_TOOL_TERMS_FINAL_REPORT.md",
+      "specific_legal_question": "Does the output-ownership clause apply under local law?",
+      "rights_holder_or_authority": "Freebuff, Inc.",
+      "proposed_technical_mitigation": "Qualified review",
+      "reviewer_decision": "INDEPENDENT LEGAL REVIEW REQUIRED",
+      "supporting_written_evidence": "Draft clarification email",
+      "final_status": "INDEPENDENT LEGAL REVIEW REQUIRED"
+    },
+    {
+      "blocker_id": "LB-11",
+      "title": "Repository connection to Freebuff Cloud unverified",
+      "relevant_evidence": "AI_TOOL_TERMS_FINAL_REPORT.md",
+      "specific_legal_question": "Is the repo connected to Freebuff Cloud?",
+      "rights_holder_or_authority": "Project owner",
+      "proposed_technical_mitigation": "Owner confirmation",
+      "reviewer_decision": "OWNER ACTION REQUIRED",
+      "supporting_written_evidence": "No evidence of connection found",
+      "final_status": "OWNER ACTION REQUIRED"
+    },
+    {
+      "blocker_id": "LB-12",
+      "title": "8 Freebuff-authored commits identity and authorization unverified",
+      "relevant_evidence": "FREEBUFF_EIGHT_COMMIT_RIGHTS_REPORT.md; CONTRIBUTOR_COMMIT_AUDIT.md",
+      "specific_legal_question": "Who authorized dev@freebuff.com commits?",
+      "rights_holder_or_authority": "Freebuff, Inc.",
+      "proposed_technical_mitigation": "Send clarification request",
+      "reviewer_decision": "RIGHTS-HOLDER CONFIRMATION REQUIRED",
+      "supporting_written_evidence": "Freebuff clarification email (draft, not sent)",
+      "final_status": "RIGHTS-HOLDER CONFIRMATION REQUIRED"
+    },
+    {
+      "blocker_id": "LB-13",
+      "title": "Contractor/CLA/invoice records missing",
+      "relevant_evidence": "CONTRIBUTOR_AND_CONTRACTOR_RIGHTS_REPORT.md",
+      "specific_legal_question": "Are there contracts, CLAs or invoices for contributors?",
+      "rights_holder_or_authority": "Project owner",
+      "proposed_technical_mitigation": "Owner provides private documents",
+      "reviewer_decision": "OWNER ACTION REQUIRED",
+      "supporting_written_evidence": "No records found",
+      "final_status": "OWNER ACTION REQUIRED"
+    },
+    {
+      "blocker_id": "LB-14",
+      "title": "No per-file/per-block AI origin tracking",
+      "relevant_evidence": "AI_GENERATED_CODE_PROVENANCE_REGISTER.json",
+      "specific_legal_question": "Can AI-assisted code be traced to origin?",
+      "rights_holder_or_authority": "Project owner",
+      "proposed_technical_mitigation": "Record provenance going forward",
+      "reviewer_decision": "UNRESOLVED",
+      "supporting_written_evidence": "75 AI-marked commits identified",
+      "final_status": "UNRESOLVED"
+    },
+    {
+      "blocker_id": "LB-15",
+      "title": "Codex third-party licence warning (possible code reproduction)",
+      "relevant_evidence": "AI_GENERATED_ASSET_REGISTER.json; CHATGPT_OUTPUT_RIGHTS_REPORT.md",
+      "specific_legal_question": "Does AI output reproduce third-party code?",
+      "rights_holder_or_authority": "Independent reviewer",
+      "proposed_technical_mitigation": "Review for third-party code reproduction",
+      "reviewer_decision": "INDEPENDENT LEGAL REVIEW REQUIRED",
+      "supporting_written_evidence": "Warning present in tool output",
+      "final_status": "INDEPENDENT LEGAL REVIEW REQUIRED"
+    },
+    {
+      "blocker_id": "LB-16",
+      "title": "Asset provenance (icons/logos) unverified",
+      "relevant_evidence": "AI_GENERATED_ASSET_REGISTER.json",
+      "specific_legal_question": "Who created the icons and logos?",
+      "rights_holder_or_authority": "Project owner",
+      "proposed_technical_mitigation": "Owner provides creation records",
+      "reviewer_decision": "OWNER ACTION REQUIRED",
+      "supporting_written_evidence": "8 assets registered with SHA-256",
+      "final_status": "OWNER ACTION REQUIRED"
+    },
+    {
+      "blocker_id": "LB-17",
+      "title": "AI disclosure obligations (Sharing and Publication Policy)",
+      "relevant_evidence": "AI_TOOL_TERMS_FINAL_REPORT.md",
+      "specific_legal_question": "What AI disclosure is required on publication?",
+      "rights_holder_or_authority": "Independent reviewer",
+      "proposed_technical_mitigation": "Qualified review",
+      "reviewer_decision": "INDEPENDENT LEGAL REVIEW REQUIRED",
+      "supporting_written_evidence": "Tool terms reviewed",
+      "final_status": "INDEPENDENT LEGAL REVIEW REQUIRED"
+    },
+    {
+      "blocker_id": "LB-18",
+      "title": "Vendored ONNX Runtime not version-pinned or checksummed",
+      "relevant_evidence": "THIRD_PARTY_COMPONENT_COMPLIANCE_MATRIX.md",
+      "specific_legal_question": "Are vendored runtime components verified?",
+      "rights_holder_or_authority": "Project owner",
+      "proposed_technical_mitigation": "Document version, checksums, provenance",
+      "reviewer_decision": "OWNER ACTION REQUIRED",
+      "supporting_written_evidence": "v1.31.1 string only",
+      "final_status": "OWNER ACTION REQUIRED"
+    },
+    {
+      "blocker_id": "LB-19",
+      "title": "Privacy policy and store declarations not published/reviewed",
+      "relevant_evidence": "FINAL_PRIVACY_POLICY_DRAFT.md; CHROME_WEB_STORE_DISCLOSURE_DRAFT.md; EDGE_ADDONS_DISCLOSURE_DRAFT.md",
+      "specific_legal_question": "Are privacy disclosures accurate and complete?",
+      "rights_holder_or_authority": "Project owner; reviewer",
+      "proposed_technical_mitigation": "Review and publish with real contact details",
+      "reviewer_decision": "INDEPENDENT LEGAL REVIEW REQUIRED",
+      "supporting_written_evidence": "Drafts prepared",
+      "final_status": "INDEPENDENT LEGAL REVIEW REQUIRED"
+    },
+    {
+      "blocker_id": "LB-20",
+      "title": "Public distribution not authorized",
+      "relevant_evidence": "LOCAL_RELEASE_CANDIDATE_MANIFEST.json; model_approval.json",
+      "specific_legal_question": "Is public distribution authorized?",
+      "rights_holder_or_authority": "Project owner",
+      "proposed_technical_mitigation": "Remains false until all blockers close",
+      "reviewer_decision": "NOT APPLICABLE WITH REASON",
+      "supporting_written_evidence": "Flag preserved false",
+      "final_status": "NOT APPLICABLE WITH REASON"
+    }
+  ]
+}

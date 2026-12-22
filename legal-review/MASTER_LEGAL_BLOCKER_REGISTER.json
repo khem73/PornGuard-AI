@@ -1,0 +1,196 @@
+{
+  "project": "PornGuard AI",
+  "sprint": 41,
+  "date": "2026-12-22",
+  "status": "NO-GO for public distribution",
+  "legal_flags": {
+    "training_data_cleared": false,
+    "training_data_review_status": "not_independently_audited",
+    "public_distribution_authorized": false
+  },
+  "blockers": [
+    {
+      "id": "LB-01",
+      "title": "Model rights not independently cleared",
+      "area": "Model (NotSoSafety nano)",
+      "classification": "Rights-holder confirmation required",
+      "severity": "P0",
+      "evidence": "MODEL_RIGHTS_FINAL_EVIDENCE_REPORT.md",
+      "action": "Obtain publisher clarification and independent legal review"
+    },
+    {
+      "id": "LB-02",
+      "title": "Training-data provenance not audited",
+      "area": "Model (NotSoSafety nano)",
+      "classification": "Independent legal review required",
+      "severity": "P0",
+      "evidence": "MODEL_RIGHTS_FINAL_EVIDENCE_REPORT.md",
+      "action": "Independent audit of CREDITS and upstream datasets"
+    },
+    {
+      "id": "LB-03",
+      "title": "OISD GPL-3.0 compatibility unresolved",
+      "area": "Blocklist",
+      "classification": "Independent legal review required",
+      "severity": "P0",
+      "evidence": "BLOCKLIST_LICENSING_FINAL_REPORT.md",
+      "action": "Qualified review of GPL-3.0 + AGPL-3.0 combination"
+    },
+    {
+      "id": "LB-04",
+      "title": "StevenBlack upstream contributor terms beyond MIT unverified",
+      "area": "Blocklist",
+      "classification": "Rights-holder confirmation required",
+      "severity": "P1",
+      "evidence": "BLOCKLIST_LICENSING_FINAL_REPORT.md",
+      "action": "Verify exact revision and upstream terms"
+    },
+    {
+      "id": "LB-05",
+      "title": "AGPL corresponding-source obligations unverified",
+      "area": "AGPL-3.0",
+      "classification": "Independent legal review required",
+      "severity": "P0",
+      "evidence": "AGPL_DISTRIBUTION_COMPLIANCE_REPORT.md",
+      "action": "Prepare and review corresponding source package"
+    },
+    {
+      "id": "LB-06",
+      "title": "AGPL modification notices missing",
+      "area": "AGPL-3.0",
+      "classification": "Owner confirmation required",
+      "severity": "P1",
+      "evidence": "AGPL_DISTRIBUTION_COMPLIANCE_REPORT.md",
+      "action": "Add modification notices for modified third-party material"
+    },
+    {
+      "id": "LB-07",
+      "title": "Combined work obligations (Apache-2.0 model + AGPL project) unreviewed",
+      "area": "AGPL-3.0",
+      "classification": "Independent legal review required",
+      "severity": "P1",
+      "evidence": "AGPL_DISTRIBUTION_COMPLIANCE_REPORT.md",
+      "action": "Qualified review of combined work"
+    },
+    {
+      "id": "LB-08",
+      "title": "Freebuff/Codebuff legal entity continuity not verified",
+      "area": "AI tool terms",
+      "classification": "Independent legal review required",
+      "severity": "P1",
+      "evidence": "AI_TOOL_TERMS_FINAL_REPORT.md",
+      "action": "Delaware registry verification (budget 0 constraint)"
+    },
+    {
+      "id": "LB-09",
+      "title": "Freebuff minimum-age compliance unresolved (owner described as minor)",
+      "area": "AI tool terms",
+      "classification": "Independent legal review required",
+      "severity": "P0",
+      "evidence": "AI_TOOL_TERMS_FINAL_REPORT.md",
+      "action": "Confidential review with parent/guardian and qualified reviewer"
+    },
+    {
+      "id": "LB-10",
+      "title": "Freebuff output-ownership clause applicability to local law",
+      "area": "AI tool terms",
+      "classification": "Independent legal review required",
+      "severity": "P1",
+      "evidence": "AI_TOOL_TERMS_FINAL_REPORT.md",
+      "action": "Qualified review"
+    },
+    {
+      "id": "LB-11",
+      "title": "Repository connection to Freebuff Cloud unverified",
+      "area": "AI tool terms",
+      "classification": "Owner confirmation required",
+      "severity": "P1",
+      "evidence": "AI_TOOL_TERMS_FINAL_REPORT.md",
+      "action": "Owner confirms connection dates and terms acceptance"
+    },
+    {
+      "id": "LB-12",
+      "title": "8 Freebuff-authored commits identity and authorization unverified",
+      "area": "Contributor rights",
+      "classification": "Rights-holder confirmation required",
+      "severity": "P0",
+      "evidence": "CONTRIBUTOR_AND_CONTRACTOR_RIGHTS_REPORT.md",
+      "action": "Send clarification request to Freebuff, Inc."
+    },
+    {
+      "id": "LB-13",
+      "title": "Contractor/CLA/invoice records missing",
+      "area": "Contributor rights",
+      "classification": "Owner confirmation required",
+      "severity": "P1",
+      "evidence": "CONTRIBUTOR_AND_CONTRACTOR_RIGHTS_REPORT.md",
+      "action": "Owner provides private documents"
+    },
+    {
+      "id": "LB-14",
+      "title": "No per-file/per-block AI origin tracking",
+      "area": "AI provenance",
+      "classification": "Unresolved",
+      "severity": "P2",
+      "evidence": "AI_GENERATED_ASSET_REGISTER.md",
+      "action": "Record provenance going forward"
+    },
+    {
+      "id": "LB-15",
+      "title": "Codex third-party licence warning (possible code reproduction)",
+      "area": "AI provenance",
+      "classification": "Independent legal review required",
+      "severity": "P1",
+      "evidence": "AI_GENERATED_ASSET_REGISTER.md",
+      "action": "Review for third-party code reproduction"
+    },
+    {
+      "id": "LB-16",
+      "title": "Asset provenance (icons/logos) unverified",
+      "area": "AI-generated assets",
+      "classification": "Owner confirmation required",
+      "severity": "P2",
+      "evidence": "AI_GENERATED_ASSET_REGISTER.md",
+      "action": "Owner provides creation records"
+    },
+    {
+      "id": "LB-17",
+      "title": "AI disclosure obligations (Sharing and Publication Policy)",
+      "area": "AI tool terms",
+      "classification": "Independent legal review required",
+      "severity": "P2",
+      "evidence": "AI_TOOL_TERMS_FINAL_REPORT.md",
+      "action": "Qualified review"
+    },
+    {
+      "id": "LB-18",
+      "title": "Vendored ONNX Runtime not version-pinned or checksummed",
+      "area": "Supply chain",
+      "classification": "Owner confirmation required",
+      "severity": "P2",
+      "evidence": "AGPL_DISTRIBUTION_COMPLIANCE_REPORT.md",
+      "action": "Document version, checksums, provenance"
+    },
+    {
+      "id": "LB-19",
+      "title": "Privacy policy and store declarations not published/reviewed",
+      "area": "Privacy",
+      "classification": "Independent legal review required",
+      "severity": "P1",
+      "evidence": "PRIVACY_POLICY_DRAFT.md",
+      "action": "Review and publish with real contact details"
+    },
+    {
+      "id": "LB-20",
+      "title": "Public distribution not authorized",
+      "area": "Distribution",
+      "classification": "Evidence established",
+      "severity": "P0",
+      "evidence": "LOCAL_RELEASE_CANDIDATE_MANIFEST.json",
+      "action": "Remains false until all blockers close"
+    }
+  ],
+  "total_blockers": 20,
+  "p0_count": 6,
+  "note": "Updated in Sprint 41. Decision matrix: legal-review/FINAL_LEGAL_REVIEW_DECISION_MATRIX.json. Distribution gate: legal-review/FINAL_DISTRIBUTION_GATE.md. Legal flags unchanged."
+}

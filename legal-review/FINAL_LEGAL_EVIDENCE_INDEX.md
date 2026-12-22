@@ -1,0 +1,120 @@
+# Final Legal Evidence Index
+
+Date: 22 December 2026
+Sprint: 41
+Status: Evidence index only. Not legal advice. No legal clearance claimed.
+
+## 1. Purpose
+
+This index lists every legal and privacy evidence artifact produced in Sprints 35-40 and its current status. It is the single entry point for the independent reviewer.
+
+## 2. Sprint 35 and 36 technical evidence
+
+| Artifact | Path | Status |
+|---|---|---|
+| Release candidate manifest | LOCAL_RELEASE_CANDIDATE_MANIFEST.json | VERIFIED (legal flags unchanged) |
+| Model approval | model_approval.json | VERIFIED (flags unchanged) |
+| Extension manifest | extension/manifest.json (v0.14.2, MV3) | VERIFIED |
+| Privacy policy draft (earlier) | legal-review/PRIVACY_POLICY_DRAFT.md | VERIFIED (exists) |
+| Network egress inventory (Sprint 34) | release-evidence (Sprint 34) | VERIFIED (referenced) |
+| Timeout recovery harness | tools/timeout_recovery_harness.py | 4/14 pass (P1) |
+| Lifecycle memory persistence | extension/background.js | remembered: 0 (P1) |
+
+## 3. Sprint 37 evidence
+
+| Artifact | Path | Status |
+|---|---|---|
+| Legal evidence baseline | legal-review/LEGAL_EVIDENCE_BASELINE.md | VERIFIED |
+| Model rights final report | legal-review/MODEL_RIGHTS_FINAL_REPORT.md | VERIFIED |
+| Contributor/contractor rights report | legal-review/CONTRIBUTOR_AND_CONTRACTOR_RIGHTS_REPORT.md | VERIFIED |
+| AI tool terms final report | legal-review/AI_TOOL_TERMS_FINAL_REPORT.md | VERIFIED |
+| AI-generated asset register | legal-review/AI_GENERATED_ASSET_REGISTER.md | VERIFIED |
+| Blocklist licensing final report | legal-review/BLOCKLIST_LICENSING_FINAL_REPORT.md | VERIFIED |
+| AGPL distribution compliance report | legal-review/AGPL_DISTRIBUTION_COMPLIANCE_REPORT.md | VERIFIED |
+| Privacy docs | legal-review/PRIVACY_POLICY_DRAFT.md | VERIFIED |
+| Reviewer decision matrix (earlier) | legal-review/REVIEWER_DECISION_MATRIX.md | VERIFIED |
+| Owner action checklist (earlier) | legal-review/OWNER_ACTION_CHECKLIST.md | VERIFIED |
+| Blocker register | legal-review/LEGAL_BLOCKER_REGISTER.json | VERIFIED (20 blockers, 6 P0) |
+| Publisher clarification draft | legal-review/PUBLISHER_CLARIFICATION_EMAIL.md | Draft only, not sent |
+| Freebuff clarification draft | legal-review/FREEBUFF_CLARIFICATION_EMAIL.md | Draft only, not sent |
+| Alternative blocklist build (Sprint 37) | tools/alt_build_stevenblack_only/* | VERIFIED |
+| Release manifest consistency test | tools/release_manifest_consistency_test.py | 13/13 pass |
+
+## 4. Sprint 38 evidence
+
+| Artifact | Path | Status |
+|---|---|---|
+| Model artifact verification | legal-review/MODEL_ARTIFACT_VERIFICATION.md | VERIFIED |
+| Model redistribution rights report | legal-review/MODEL_REDISTRIBUTION_RIGHTS_REPORT.md | VERIFIED (unresolved) |
+| Model attribution compliance matrix | legal-review/MODEL_ATTRIBUTION_COMPLIANCE_MATRIX.md | VERIFIED |
+| Training-data provenance reconciliation | legal-review/TRAINING_DATA_PROVENANCE_RECONCILIATION.md | VERIFIED (e621/Danbooru absent from CREDITS) |
+| Publisher clarification email (14 questions) | legal-review/PUBLISHER_CLARIFICATION_EMAIL.md | Draft only, not sent |
+| Model rights contingency plan | legal-review/MODEL_RIGHTS_CONTINGENCY_PLAN.md | VERIFIED |
+| Machine-readable model rights status | legal-review/MACHINE_READABLE_MODEL_RIGHTS_STATUS.json | VERIFIED (UNRESOLVED) |
+
+## 5. Sprint 39 evidence
+
+| Artifact | Path | Status |
+|---|---|---|
+| Contributor commit audit | legal-review/CONTRIBUTOR_COMMIT_AUDIT.md | VERIFIED (241 commits) |
+| Freebuff eight-commit rights report | legal-review/FREEBUFF_EIGHT_COMMIT_RIGHTS_REPORT.md | VERIFIED |
+| Freebuff clarification email (8 SHAs) | legal-review/FREEBUFF_CLARIFICATION_EMAIL.md | Draft only, not sent |
+| AI-generated code provenance register | legal-review/AI_GENERATED_CODE_PROVENANCE_REGISTER.json | VERIFIED (75 commits) |
+| ChatGPT output rights report | legal-review/CHATGPT_OUTPUT_RIGHTS_REPORT.md | VERIFIED |
+| AI-generated asset register (JSON) | legal-review/AI_GENERATED_ASSET_REGISTER.json | VERIFIED (8 assets) |
+| Reconstructed baseline provenance report | legal-review/RECONSTRUCTED_BASELINE_PROVENANCE_REPORT.md | VERIFIED |
+| Ownership remediation plan | legal-review/OWNERSHIP_REMEDIATION_PLAN.md | VERIFIED |
+| Updated contributor ownership register | legal-review/CONTRIBUTOR_OWNERSHIP_REGISTER.md | VERIFIED |
+
+## 6. Sprint 40 evidence
+
+| Artifact | Path | Status |
+|---|---|---|
+| Blocklist source and licence audit | legal-review/BLOCKLIST_SOURCE_AND_LICENCE_AUDIT.md | VERIFIED |
+| OISD distribution review | legal-review/OISD_DISTRIBUTION_REVIEW.md | VERIFIED |
+| StevenBlack attribution verification | legal-review/STEVENBLACK_ATTRIBUTION_VERIFICATION.md | VERIFIED |
+| Alternative blocklist build report | legal-review/ALTERNATIVE_BLOCKLIST_BUILD_REPORT.md | VERIFIED |
+| AGPL corresponding source plan | legal-review/AGPL_CORRESPONDING_SOURCE_PLAN.md | VERIFIED |
+| Third-party component compliance matrix | legal-review/THIRD_PARTY_COMPONENT_COMPLIANCE_MATRIX.md | VERIFIED |
+| Package profile licence inventory | legal-review/PACKAGE_PROFILE_LICENCE_INVENTORY.json | VERIFIED (JSON valid) |
+| Reproducible source availability report | legal-review/REPRODUCIBLE_SOURCE_AVAILABILITY_REPORT.md | VERIFIED |
+| SBOM and provenance reconciliation | legal-review/SBOM_PROVENANCE_RECONCILIATION.md | VERIFIED |
+| Updated third-party notices | extension/THIRD_PARTY_NOTICES.md | VERIFIED |
+
+## 7. Core technical artifacts
+
+| Artifact | Path | Key values |
+|---|---|---|
+| Model artifact | extension/models/notsosafety-nano.onnx | SHA-256 286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675, 19,870,256 bytes, rev 2b91a4a71e722fd2029d9a6d06f63022a8750fe5 |
+| Model licence materials | extension/third_party_licenses/notsosafety/{LICENSE,NOTICE,CREDITS.jsonl.gz} | VERIFIED (presence) |
+| ONNX Runtime Web | extension/vendor/ort/* | v1.31.1, MIT, checksum NOT pinned (P2) |
+| Blocklist combined | extension/rules/adult.json | SHA-256 6d8a1e24f923cde3a4c9b352d5e8bb15a40479f4a177e04aa2414489a0b41f17, 539,312 domains, 540 rules |
+| Blocklist alternative | tools/alt_build_stevenblack_only/adult.json | SHA-256 fe8babf088da9b55cfd34c655ff183f7e388607de2c922100c961dfed8af1de0, 76,702 domains, 77 rules |
+| StevenBlack snapshot | third_party_data/stevenblack_hosts_porn-only.txt | SHA-256 87111b33d4bb86f4d61914ad79436d46ddff52840db455aad1c16afe10a96fe7 |
+| OISD snapshot | third_party_data/oisd_nsfw_domainswild.txt | SHA-256 c2feab310ee0ebf09cf1895763fb7b761a5790e64ca7e3f7f838388b413cf793 |
+| Blocklist provenance (combined) | tools/blocklist_provenance.json | VERIFIED |
+| Blocklist provenance (alternative) | tools/alt_build_stevenblack_only/blocklist_provenance.json | VERIFIED |
+| Third-party inventory | tools/third_party_inventory.json | VERIFIED |
+| SBOM public | tools/sbom_public.json | SHA-256 d454bb31253031fca1f0da96c2348304e7fe412aca7ffaba68aea8edd3038d39 |
+| SBOM model-backed | tools/sbom_model_backed.json | SHA-256 d934d7abd5d5c9ed9d9d5593af86385c7ae2ef6905337dfeb4b19283c1b83eb7 |
+| SBOM development | tools/sbom_development.json | SHA-256 fd4180b68676f6017f32176099f5af0d3a8b5739676f0d5013eb335f664630fa |
+| Final release manifest | tools/final_release_manifest.json | VERIFIED |
+| Model-free package | dist/pornguard-ai-0.14.1-public-beta.zip | SHA-256 0a667fa0549f5d1009a06e7be35d376133818473e7db0646a5c5e494e1ee347c, 5,352,569 bytes, 72 files |
+| Model-backed package | dist/pornguard-ai-0.14.2-model-backed.zip | SHA-256 23488beebb79c27326e0f7f48ffe44f10f93af0cbb8f9576e0df6f7ea68724b7, 27,424,869 bytes, 88 files |
+
+## 8. Outdated conclusions not carried forward
+
+- Sprint 37 provisional model rights conclusions are superseded by Sprint 38 unresolved findings.
+- Any earlier claim that the model is cleared is not carried forward; status remains UNRESOLVED.
+- The alternative blocklist build is not treated as a legal clearance.
+- No earlier conclusion implying public distribution readiness is carried forward.
+
+## 9. Legal flags (unchanged)
+
+- training_data_cleared = false
+- training_data_review_status = not_independently_audited
+- public_distribution_authorized = false
+
+No distribution authorized.
+EOF
+echo done
