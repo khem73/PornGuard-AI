@@ -1,0 +1,32 @@
+import { readFileSync } from "node:fs";
+
+const content = readFileSync(new URL("../extension/content.js", import.meta.url), "utf8");
+const policy = readFileSync(new URL("../extension/site_exit_policy.js", import.meta.url), "utf8");
+const background = readFileSync(new URL("../extension/background.js", import.meta.url), "utf8");
+const blocked = readFileSync(new URL("../extension/blocked.js", import.meta.url), "utf8");
+
+let passed = 0;
+let failed = 0;
+function check(name, condition) {
+  if (condition) passed++;
+  else {
+    failed++;
+    console.error("FAIL", name);
+  }
+}
+
+check("video sample throttle is one second", /const VIDEO_SAMPLE_MS = 1000;/.test(content));
+check("video uses requestVideoFrameCallback when available", /typeof video\.requestVideoFrameCallback === "function"/.test(content));
+check("video fallback timer uses the same throttle", /setInterval\(\(\) => \{[\s\S]{0,300}VIDEO_SAMPLE_MS/.test(content));
+check("video sampling has an in-flight guard", /if \(inFlight\) return;/.test(content));
+check("pause and resume state remains tracked", /wasPaused = true/.test(content) && /resumedAfterPause = true/.test(content));
+check("video-frame callback is cancelled on stop", /cancelVideoFrameCallback\(handle\.id\)/.test(content));
+check("AI site exit only requests actionable categories", /verdict === "explicit" \|\| verdict === "suggestive"/.test(content));
+check("AI site exit is deduplicated in each content context", /if \(aiExitRequested\) return;/.test(content));
+check("background rechecks site-exit preference", /shouldRequestSiteExit\(settings, category\)/.test(background));
+check("background checks the top-level tab allowlist", /hostAllowed\(pageUrl\.hostname, settings\.allowList\)/.test(background));
+check("background navigates only the originating tab", /chrome\.tabs\.update\(tabId, \{ url: blockedUrl \}\)/.test(background));
+check("AI block page closes the tab rather than returning to the flagged site", /closeBlockedTab\(\)/.test(blocked) && /reason === "ai-explicit"/.test(blocked));
+
+console.log(`passed=${passed} failed=${failed}`);
+if (failed) process.exit(1);
