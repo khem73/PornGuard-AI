@@ -100,6 +100,33 @@ def main() -> int:
         if distribution.get("public_distribution_authorized") is not False:
             raise SystemExit("public_distribution_authorized must remain false")
 
+        # Verify explicit transformation notice and candidate-generated asset provenance.
+        if "MODIFICATIONS.md" not in names:
+            raise SystemExit("candidate modification notice is missing")
+        if "CANDIDATE_ASSET_PROVENANCE.json" not in names:
+            raise SystemExit("candidate asset provenance is missing")
+        asset_record = json.loads(zf.read("CANDIDATE_ASSET_PROVENANCE.json").decode("utf-8"))
+        if asset_record.get("generator") != "tools/generate_candidate_icons.py":
+            raise SystemExit("unexpected candidate icon generator")
+        assets = asset_record.get("assets", [])
+        if len(assets) != 4:
+            raise SystemExit("expected four candidate-generated icons")
+        for item in assets:
+            icon_path = item.get("path", "")
+            if icon_path not in names:
+                raise SystemExit(f"generated icon missing from ZIP: {icon_path}")
+            if digest(zf.read(icon_path)) != item.get("sha256"):
+                raise SystemExit(f"generated icon hash mismatch: {icon_path}")
+
+        notices = zf.read("THIRD_PARTY_NOTICES.md").decode("utf-8")
+        required_notice_terms = (
+            "BigDargon", "brijrajparmar27", "Clefspeare13",
+            "Sinfonietta", "Tiuxo", "creativecommons.org/licenses/by/4.0"
+        )
+        for term in required_notice_terms:
+            if term.lower() not in notices.lower():
+                raise SystemExit(f"upstream attribution notice is missing: {term}")
+
     archive_path = args.archive
     with open(archive_path, "rb") as fh:
         archive_sha = digest(fh.read())
