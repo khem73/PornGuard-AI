@@ -224,17 +224,68 @@ async function bigListCount() {
   return bigCount;
 }
 
-// Turning the adult switch off must also switch off the big ruleset.
+// Reconcile the packaged static ruleset with the user's setting and verify the
+// browser's resulting state. Do not silently report full protection if a
+// browser rejected activation or deactivation.
 async function setBigRuleset(on) {
+  const dnr = chrome.declarativeNetRequest;
+  let error = "";
+  let before = [];
   try {
-    await chrome.declarativeNetRequest.updateEnabledRulesets(
-      on
-        ? { enableRulesetIds: [BIG_RULESET_ID] }
-        : { disableRulesetIds: [BIG_RULESET_ID] }
-    );
+    before = await dnr.getEnabledRulesets();
   } catch (err) {
-    // An older browser may not know the ruleset. The other layers still work.
+    error = `could-not-read-enabled-rulesets: ${errorText(err)}`;
   }
+
+  const wasEnabled = before.includes(BIG_RULESET_ID);
+  if (on !== wasEnabled) {
+    try {
+      await dnr.updateEnabledRulesets(
+        on
+          ? { enableRulesetIds: [BIG_RULESET_ID] }
+          : { disableRulesetIds: [BIG_RULESET_ID] }
+      );
+    } catch (err) {
+      error = [error, `could-not-update-${BIG_RULESET_ID}: ${errorText(err)}`]
+        .filter(Boolean)
+        .join(" | ");
+    }
+  }
+
+  let after = [];
+  try {
+    after = await dnr.getEnabledRulesets();
+  } catch (err) {
+    error = [error, `could-not-verify-enabled-rulesets: ${errorText(err)}`]
+      .filter(Boolean)
+      .join(" | ");
+  }
+
+  const enabled = after.includes(BIG_RULESET_ID);
+  if (on && !enabled) {
+    error = [error, `static-ruleset-${BIG_RULESET_ID}-not-enabled`].filter(Boolean).join(" | ");
+  } else if (!on && enabled) {
+    error = [error, `static-ruleset-${BIG_RULESET_ID}-remained-enabled`].filter(Boolean).join(" | ");
+  }
+
+  let remainingStaticRuleCount = null;
+  if (typeof dnr.getAvailableStaticRuleCount === "function") {
+    try {
+      remainingStaticRuleCount = await dnr.getAvailableStaticRuleCount();
+    } catch (err) {
+      // This is supplemental capacity telemetry; enabled-state verification
+      // above remains authoritative for the requested ruleset.
+    }
+  }
+
+  return {
+    id: BIG_RULESET_ID,
+    requested: Boolean(on),
+    enabled,
+    remainingStaticRuleCount,
+    error,
+    checkedAt: Date.now(),
+  };
 }
 
 let categoryCache = null;
@@ -320,7 +371,7 @@ async function dropUnsupported(rules) {
 async function applyRules() {
   const settings = await getSettings();
   const useAdultList = settings.enabled && settings.blockAdult;
-  await setBigRuleset(useAdultList);
+  const adultRulesetStatus = await setBigRuleset(useAdultList);
   const packagedDomains = useAdultList ? await readLines(BLOCKLIST_FILE) : [];
   const remote = REMOTE_UPDATES_ENABLED && useAdultList ? await remoteDomains() : [];
   const adultDomains = [...new Set([...packagedDomains, ...remote])];
@@ -345,9 +396,12 @@ async function applyRules() {
 
   let count = rules.length;
   let mode = settings.enabled ? "redirect" : "off";
-  let error = checked.dropped.length
-    ? `${checked.dropped.length} rule(s) refused by the browser (${checked.dropped[0]})`
-    : "";
+  const ruleErrors = [];
+  if (checked.dropped.length) {
+    ruleErrors.push(`${checked.dropped.length} rule(s) refused by the browser (${checked.dropped[0]})`);
+  }
+  if (adultRulesetStatus.error) ruleErrors.push(adultRulesetStatus.error);
+  let error = ruleErrors.join(" | ");
 
   try {
     await writeRules(rules);
@@ -372,6 +426,7 @@ async function applyRules() {
   ruleError = error;
   await chrome.storage.local.set({
     blocklistSize: adultDomains.length + (useAdultList ? await bigListCount() : 0),
+    adultRulesetStatus,
     categoryCount: categoryDomains.length,
     domainCounts: { packaged: packagedDomains.length, remote: remote.length, total: adultDomains.length },
     aiMode: MODEL_FREE || AI_CONFIG.provider === "none" ? "none" : "model",
@@ -796,9 +851,24 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg.type === "ruleStatus") {
     // Read the disk, because the worker may be new and hold no value yet.
     chrome.storage.local
-      .get({ ruleMode: "off", ruleError: "" })
-      .then((state) => sendResponse({ ruleMode: state.ruleMode, ruleError: state.ruleError }))
-      .catch(() => sendResponse({ ruleMode: "off", ruleError: "" }));
+      .get({
+        ruleMode: "off",
+        ruleError: "",
+        adultRulesetStatus: {
+          id: BIG_RULESET_ID,
+          requested: false,
+          enabled: false,
+          remainingStaticRuleCount: null,
+          error: "",
+          checkedAt: 0,
+        },
+      })
+      .then((state) => sendResponse({
+        ruleMode: state.ruleMode,
+        ruleError: state.ruleError,
+        adultRulesetStatus: state.adultRulesetStatus,
+      }))
+      .catch(() => sendResponse({ ruleMode: "off", ruleError: "could-not-read-rule-status" }));
     return true;
   }
   if (msg.type === "forgetMemory") {
