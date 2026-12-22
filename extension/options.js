@@ -497,7 +497,11 @@ async function showRules() {
       adultRulesetStatus: { requested: false, enabled: false, error: "" },
     });
   } catch (err) {
-    state = { ruleMode: "off", ruleError: "" };
+    state = {
+      ruleMode: "off",
+      ruleError: "could-not-read-rule-status",
+      adultRulesetStatus: { requested: false, enabled: false, error: "could-not-read-rule-status" },
+    };
   }
   const banner = $("ruleBanner");
   const text = $("ruleText");
