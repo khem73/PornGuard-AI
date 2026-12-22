@@ -209,6 +209,7 @@
   const imageQueue = [];
   let imageInFlight = 0;
   let discoveredImages = new WeakSet();
+  let discoveryTimes = new WeakMap();
   let eligibleImages = new WeakSet();
   let videoTelemetry = new WeakMap();
   let nextVideoIndex = 0;
@@ -233,6 +234,10 @@
         removedDuringProcessing: 0,
         pending: 0,
         inFlight: 0,
+        resultLatencyCount: 0,
+        resultLatencyTotalMs: 0,
+        resultLatencyMaxMs: 0,
+        resultLatencyLastMs: null,
       },
       videos: [],
     };
@@ -810,6 +815,9 @@
         firstFrameAt: null,
         lastFrameAt: null,
         frameTimes: [],
+        frameLatencyCount: 0,
+        frameLatencyTotalMs: 0,
+        frameLatencyMaxMs: 0,
         removed: false,
       };
       videoTelemetry.set(video, rec);
@@ -878,11 +886,16 @@
       saveWorkload();
 
       inFlight = true;
+      const frameStartedAt = performance.now();
       let result = null;
       try {
         result = await chrome.runtime.sendMessage({ type: "classifyData", dataUrl: frame, mediaKind: "video_frame" });
       } catch (err) {
         if (generation === scanGeneration && settings.enabled) {
+          const elapsed = Math.max(0, performance.now() - frameStartedAt);
+          rec.frameLatencyCount += 1;
+          rec.frameLatencyTotalMs += elapsed;
+          rec.frameLatencyMaxMs = Math.max(rec.frameLatencyMaxMs, elapsed);
           rec.failures += 1;
           noteFailure();
           saveWorkload();
@@ -892,6 +905,10 @@
         inFlight = false;
       }
       if (generation !== scanGeneration || !settings.enabled || siteAllowed()) return;
+      const frameLatency = Math.max(0, performance.now() - frameStartedAt);
+      rec.frameLatencyCount += 1;
+      rec.frameLatencyTotalMs += frameLatency;
+      rec.frameLatencyMaxMs = Math.max(rec.frameLatencyMaxMs, frameLatency);
       if (isUnavailableResult(result)) {
         markAiUnavailable();
         return;
@@ -966,6 +983,7 @@
     if (el.tagName !== "VIDEO") {
       if (!discoveredImages.has(el)) {
         discoveredImages.add(el);
+        discoveryTimes.set(el, performance.now());
         workload.images.discovered += 1;
         saveWorkload();
       }
@@ -1005,17 +1023,27 @@
       applyVerdict(el, known);
       return;
     }
-    scheduleImageJob(el, url, generation);
+    scheduleImageJob(el, url, generation, discoveryTimes.get(el));
   }
 
   // --------------------------------------------------- image scheduler
 
-  function scheduleImageJob(el, url, generation) {
+  function scheduleImageJob(el, url, generation, discoveredAt = performance.now()) {
     if (generation !== scanGeneration) return;
     workload.images.scheduled += 1;
-    imageQueue.push({ el, url, generation });
+    imageQueue.push({ el, url, generation, discoveredAt });
     saveWorkload();
     drainImageQueue();
+  }
+
+  function recordImageResultLatency(job) {
+    if (!Number.isFinite(job.discoveredAt)) return;
+    const elapsed = Math.max(0, performance.now() - job.discoveredAt);
+    const metrics = workload.images;
+    metrics.resultLatencyCount += 1;
+    metrics.resultLatencyTotalMs += elapsed;
+    metrics.resultLatencyMaxMs = Math.max(metrics.resultLatencyMaxMs, elapsed);
+    metrics.resultLatencyLastMs = Math.round(elapsed);
   }
 
   function handleImageResult(job, result) {
@@ -1043,6 +1071,7 @@
       saveWorkload();
       return;
     }
+    recordImageResultLatency(job);
     if (result && !result.error && validVerdict(result)) {
       workload.images.completed += 1;
     }
@@ -1103,6 +1132,7 @@
         .catch(() => {
           if (job.generation !== scanGeneration) return;
           imageInFlight = Math.max(0, imageInFlight - 1);
+          recordImageResultLatency(job);
           if (settings.enabled) {
             workload.images.failed += 1;
             saveWorkload();
@@ -1330,6 +1360,7 @@
     notScannedSeen = new WeakSet();
     captureUnavailableVideos = new WeakSet();
     discoveredImages = new WeakSet();
+    discoveryTimes = new WeakMap();
     eligibleImages = new WeakSet();
     videoTelemetry = new WeakMap();
     nextVideoIndex = 0;
