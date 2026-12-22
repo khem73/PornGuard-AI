@@ -320,6 +320,12 @@ console.log("rules: the browser memory limit (Edge 159)");
   );
   check("every curated domain is in some rule", page.length * MAX_REGEX_DOMAINS >= curated.length);
   check("the whole set stays under 100 rules", rules.length < 100, String(rules.length));
+  const covered = (host) => page.some((rule) => new RegExp(rule.condition.regexFilter).test(`https://${host}/`));
+  check("xhamster.com is in the curated source list", curated.includes("xhamster.com"));
+  check("xhamster.com root host matches a packaged rule", covered("xhamster.com"));
+  check("www.xhamster.com matches a packaged rule", covered("www.xhamster.com"));
+  check("media.xhamster.com subdomain matches a packaged rule", covered("media.xhamster.com"));
+  check("look-alike xhamster.com.evil.test does not match", !covered("xhamster.com.evil.test"));
   const re = new RegExp(page[0].condition.regexFilter);
   check("the first domain still matches", re.test(`https://${curated[0]}/x`), curated[0]);
 }
