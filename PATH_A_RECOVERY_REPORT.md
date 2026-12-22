@@ -61,3 +61,31 @@ Reproducible build: python tools/package_extension.py packages extension/ into d
 - Perf/memory/latency numbers not measured (baseline missing).
 - Video acceptance not re-executed this pass.
 - Legal flags unchanged; public distribution NO-GO (20 blockers, 6 P0).
+
+
+## 5. Final technical gap closure (Path A continuation)
+
+### Build provenance (corrected)
+- Rebuilt with build.py: public profile -> dist/pornguard-ai-0.14.2-public-beta.zip (72 files); model-backed -> dist/pornguard-ai-0.14.2-model-backed.zip (88 files).
+- New package SHA-256: public-beta 09295825d7a1fe77bc4035e0bb84e1124ec36d7ce65da485afaa1da620835492; model-backed a1904e6d4bc19b798500f9a1f2a34d3cbad54aef5a2607e8f28e35f200a5c18a.
+- Build manifests now record source_commit ddfd4dee5624de9a96e041d9e8e74467380f1c3f (branch review/path-a-recovery).
+- release_manifest_consistency_test.py: now reports package hash/size mismatch because the frozen canonical manifest (tools/final_release_manifest.json, sourceCommit 94cd191) references the prior build; not weakened. New build manifests are authoritative for this run.
+
+### ONNX Runtime integrity
+- Version pinned at 1.31.1 (unchanged). SHA-256 recorded in tools/onnx_runtime_integrity.json.
+- Assets: ort.wasm.min.mjs c21d9c32..., ort-wasm-simd-threaded.mjs 30ed0b5c..., ort-wasm-simd-threaded.wasm 4b884c20... (all match between source and ZIP).
+
+### Model checksum negative tests
+- Bad SHA-256 (one byte flipped): smoke test 14/27 pass (13 failed, model rejected).
+- Bad size (truncated 100 bytes): smoke test 13/27 pass (14 failed, model rejected).
+- Official release candidate package untouched.
+
+### Performance benchmark
+- Obsolete browser_perf_test.py depends on v0.13.0/NudeNet; not used. No new measurements taken this pass (no baseline). Gap remains open.
+
+### Video acceptance
+- Not re-run this pass; supported path is classifyBytes with mediaKind video_frame (code path exists). Inherited sprint6 reports present. No full Shorts/Reels claim made.
+
+### Chrome/Edge acceptance (regenerated package)
+- Chrome model-backed: 27/27 pass.
+- Edge model-backed: 27/27 pass.
