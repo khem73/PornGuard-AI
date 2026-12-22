@@ -577,10 +577,12 @@ async def run(report, root, headless):
             """
             (async () => {
               const dm = chrome.declarativeNetRequest;
-              const s = await chrome.storage.local.get(['ruleMode','ruleCount','ruleError','blocklistSize','categoryCount']);
+              const s = await chrome.storage.local.get(['ruleMode','ruleCount','ruleError','blocklistSize','categoryCount','adultRulesetStatus']);
+              const enabledRulesets = await dm.getEnabledRulesets();
               return {
                 manifestMinimum: chrome.runtime.getManifest().minimum_chrome_version,
-                enabledRulesets: await dm.getEnabledRulesets(),
+                enabledRulesets,
+                adultRulesetEnabled: enabledRulesets.includes('adult'),
                 availableStaticRules: await dm.getAvailableStaticRuleCount(),
                 dynamicRuleCount: (await dm.getDynamicRules()).length,
                 sessionRuleCount: (await dm.getSessionRules()).length,
@@ -593,6 +595,12 @@ async def run(report, root, headless):
         rec("baseline: extension loaded, rules in redirect mode, no rule error",
             state["state"].get("ruleMode") == "redirect" and not state["state"].get("ruleError"),
             state["state"])
+        rec("baseline: packaged adult static ruleset is actually enabled",
+            state.get("adultRulesetEnabled") is True and "adult" in state.get("enabledRulesets", []),
+            {"enabled": state.get("adultRulesetEnabled"), "enabledRulesets": state.get("enabledRulesets")})
+        rec("baseline: saved adult ruleset health agrees with browser state",
+            state["state"].get("adultRulesetStatus", {}).get("enabled") is True,
+            state["state"].get("adultRulesetStatus"))
         rec("compatibility: manifest minimum_chrome_version is 116",
             manifest.get("minimum_chrome_version") == "116", manifest.get("minimum_chrome_version"))
         rec("compatibility: baseline rules stay inside the 5,000 dynamic rule limit of Chrome 116",
@@ -600,11 +608,16 @@ async def run(report, root, headless):
             state["dynamicRuleCount"])
         evidence["baseline"]["rules_before_websites"] = await wrules(browser, worker)
 
-        # Existing protection before any website entry
+        # Existing protection before any website entry. Use the browser's
+        # real DNR match evaluator; never navigate to an adult website.
         m_adult = await wmatch(browser, worker, "https://pornhub.com/")
+        m_xhamster = await wmatch(browser, worker, "https://xhamster.com/")
+        m_xhamster_www = await wmatch(browser, worker, "https://www.xhamster.com/")
         m_clean = await wmatch(browser, worker, "https://example.org/")
         m_word = await wmatch(browser, worker, "https://example.org/nude-pics")
         rec("baseline: existing adult list still blocks pornhub.com", bool(m_adult["matched"]), m_adult)
+        rec("baseline: xhamster.com root host matches a block rule", bool(m_xhamster["matched"]), m_xhamster)
+        rec("baseline: www.xhamster.com matches a block rule", bool(m_xhamster_www["matched"]), m_xhamster_www)
         rec("baseline: unrelated clean host still has no match", not m_clean["matched"], m_clean)
         rec("baseline: adult URL keyword rule still matches", bool(m_word["matched"]), m_word)
 
