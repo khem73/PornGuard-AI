@@ -802,17 +802,20 @@ $("backupApply").addEventListener("click", async () => {
 
 // ---------------------------------------------------------------- AI engine
 async function refreshModelStatus() {
-  const out = $("modelStatus");
-  if (!out) return;
+  const statusEl = $("modelStatus");
+  const out = $("modelDiagnostics");
+  if (!statusEl || !out) return;
   const button = $("modelWarmBtn");
-  out.textContent = "Checking the packaged AI engine…";
+  statusEl.textContent = "Checking packaged AI engine…";
+  out.textContent = "";
   try {
     const engine = await chrome.runtime.sendMessage({ type: "engineStatus" });
     if (!engine || engine.modelFree || engine.provider === "none") {
-      out.textContent = "This is a model-free build. Image and video AI are unavailable.";
+      statusEl.textContent = "AI model is not included in this build.";
+      out.textContent = "This build provides website and keyword filtering only. Image and video AI are unavailable.";
       if (button) {
         button.disabled = true;
-        button.textContent = "AI model unavailable";
+        button.textContent = "AI unavailable in this build";
       }
       return;
     }
@@ -828,6 +831,7 @@ async function refreshModelStatus() {
           ? "Starting — model initialization is in progress"
           : "Packaged — model will load when initialized";
 
+    statusEl.textContent = ready ? "AI engine ready" : state;
     const lines = [
       `Model: ${engine.modelVersion || "NotSoSafety Vision Nano v0.10-preview"}`,
       `Status: ${state}`,
@@ -838,7 +842,7 @@ async function refreshModelStatus() {
       `Inference completed: ${Number(runtime.inferenceCompleted || 0)}`,
       `Inference failed: ${Number(runtime.inferenceFailed || 0)}`,
       `Average inference: ${Number.isFinite(runtime.avgInferenceMs) ? `${runtime.avgInferenceMs} ms` : "No scans yet"}`,
-      `Video frames supported: ${engine.videoCapabilities && engine.videoCapabilities.frameSampling ? "Yes" : "Not yet verified by runtime"}`,
+      `Video frames supported: ${engine.videoCapabilities && engine.videoCapabilities.frameSampling ? "Yes" : "Not yet confirmed in runtime"}`,
     ];
     out.textContent = lines.join("\n");
     if (button) {
@@ -846,7 +850,8 @@ async function refreshModelStatus() {
       button.textContent = ready ? "AI engine ready" : "Initialize / retry AI";
     }
   } catch (err) {
-    out.textContent = `Could not read AI engine status: ${String(err && err.message ? err.message : err)}`;
+    statusEl.textContent = "Could not read AI engine status.";
+    out.textContent = String(err && err.message ? err.message : err);
     if (button) {
       button.disabled = false;
       button.textContent = "Retry AI status";
