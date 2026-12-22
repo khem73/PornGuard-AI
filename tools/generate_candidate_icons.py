@@ -12,7 +12,7 @@ import zlib
 from pathlib import Path
 
 SIZES = (16, 32, 48, 128)
-SUPER = 4
+SUPER = 3
 NAVY = (14, 35, 56, 255)
 CYAN = (53, 190, 207, 255)
 WHITE = (255, 255, 255, 255)
