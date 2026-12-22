@@ -37,6 +37,13 @@ export function validateBackup(obj) {
     if (incoming[key] === undefined) { next[key] = DEFAULTS[key]; continue; }
     const val = incoming[key];
     const def = DEFAULTS[key];
+    // `null` is an intentional default for optional moderation overrides.
+    // Preserve it during backup validation instead of rejecting a backup
+    // produced directly from the current DEFAULTS/settings state.
+    if (val === null && def === null) {
+      next[key] = null;
+      continue;
+    }
     if (key === "shortsPlatforms") {
       if (!val || typeof val !== "object" || Array.isArray(val)) {
         errors.push(`${key} must be an object.`);
