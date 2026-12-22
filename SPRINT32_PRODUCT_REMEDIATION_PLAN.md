@@ -196,3 +196,54 @@ The publisher's 2026-12-22 written reply explicitly confirms that the same Apach
 The publisher also identifies an FP16 alternative (10,200,625 bytes; SHA-256 `f5e9e6a4cd312119396c9e0755edfcdef6d0a941b3506e8cbffc1981c4bcdeba`). It is a separate model artifact, not the binary currently qualified by PornGuard AI. Do not silently substitute it. If a smaller download/runtime footprint is desired, evaluate FP16 on a separate candidate: verify its ONNX input/output contract, WASM operator compatibility, numerical score drift, moderation-threshold behavior, real image/video inference, latency and exact-package Chrome/Edge acceptance. Retain FP32 as the known-good baseline unless FP16 passes the same qualification gates.
 
 No model weight, model precision, provider or inference runtime change is part of Sprint 32's product-remediation work.
+
+
+---
+
+## Implementation log — 22 December 2026
+
+**Working branch:** `work/sprint32-product-remediation-20261222`  
+**Untouched AI integration base:** `ed52ebfbbf5f316be1a06fd6e06b2b5a64173027`
+
+### Completed source changes in this branch
+
+1. **Static adult ruleset health is now verified rather than silently assumed.**
+   - The background worker reads `getEnabledRulesets()` before and after changes.
+   - It only attempts enable/disable when the actual state differs from the requested state.
+   - It persists `adultRulesetStatus`, including requested state, verified enabled state, capacity telemetry and any activation/deactivation error.
+   - Static-ruleset failures are incorporated into the existing website-rule error state so the product reports partial protection rather than falsely reporting full protection.
+
+2. **Settings UI now surfaces website-rule health.**
+   - It warns when the large adult-domain ruleset is requested but not enabled.
+   - It no longer silently hides rule errors when dynamic rules still use redirect mode.
+   - The retry button still requests a full rule rebuild.
+
+3. **xhamster regression coverage added.**
+   - Unit regressions assert the curated source contains `xhamster.com` and the generated rules match the root, `www` and a subdomain without matching a look-alike hostname.
+   - The real-browser acceptance script now checks the actual DNR match evaluator for `xhamster.com` and `www.xhamster.com`, checks the enabled static ruleset through the browser API, and compares that with persisted status.
+   - The browser acceptance test uses a test-only feedback permission in its throw-away test copy; no such permission was added to the shipped manifest.
+
+4. **Misleading experimental model upload section removed.**
+   - Removed the unused file picker, verify/install and clear-model controls.
+   - Replaced them with a live packaged AI engine status view using the real `engineStatus` and `warmUp` messages.
+   - The view reports the model version, provider, execution backend, pinned SHA, initialization status, inference counters and runtime latency.
+   - Model-free builds now display an accurate unavailable state.
+
+5. **Sprint 32 CI workflow added.**
+   - Workflow: `.github/workflows/sprint32-product-remediation.yml`
+   - It runs the rule-builder, protection-status, packaged-model UI, model-contract, capability and engine regression tests, and compiles the browser acceptance scripts.
+
+### CI evidence
+
+- Run `51070973323` on commit `783f4d726c2371a6dffa36770edd13596368a7dd`: **success**. All included test steps passed. This run predates the final packaged-model UI replacement and UI regression test.
+- Run `51071583412` on commit `77cea0c69cea32ca96633376d80ca998b394eaf1`: queued at the time of this log update; do not treat it as passed until GitHub reports a conclusion.
+
+### Still not claimed complete
+
+- The modified browser website acceptance script has not yet been run in a real Edge session on this branch.
+- No fresh model-backed ZIP has been built after these changes.
+- No new exact-package Chrome/Edge AI acceptance or visual screenshots have been produced after the UI changes.
+- The root cause of the user's installed-browser website blocking failure has not yet been confirmed. We have improved diagnostics and added xhamster match tests, but must still inspect the actual browser's settings, enabled rulesets and allowlist state to identify the exact runtime cause.
+- AI latency profiling, automatic site exit, full interface redesign and remaining legal gates are still outstanding.
+
+**Distribution remains disabled. No model weights, provider configuration or AI architecture have been changed by this remediation work.**
