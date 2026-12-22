@@ -50,8 +50,7 @@ const SIGNED_UPDATES_DISABLED_REASON = "disabled-pending-provisioning";
 // Per-tab short deduplication window for AI-positive site-exit requests.
 const aiSiteExitAt = new Map();
 const AI_SITE_EXIT_DEDUPE_MS = 20_000;
-
-chrome.tabs.onRemoved.addListener((tabId) => aiSiteExitAt.delete(tabId));
+const AI_SITE_EXIT_MAX_TRACKED_TABS = 500;
 
 function modelFreeResult() {
   return { error: "ai-unavailable", reason: MODEL_FREE_REASON, modelFree: true };
@@ -772,6 +771,16 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       if (!["http:", "https:"].includes(pageUrl.protocol)) {
         return { ok: false, reason: "origin-is-not-a-web-page" };
       }
+      // A navigation may have raced the classification result. Never redirect
+      // a tab that has moved to a different origin since this frame was scanned.
+      try {
+        const senderTopUrl = new URL(sender.tab.url || "");
+        if (senderTopUrl.origin !== pageUrl.origin) {
+          return { ok: false, reason: "origin-tab-changed" };
+        }
+      } catch (err) {
+        return { ok: false, reason: "missing-origin-tab-url" };
+      }
       if (hostAllowed(pageUrl.hostname, settings.allowList)) {
         return { ok: false, reason: "origin-is-allowlisted" };
       }
@@ -783,6 +792,10 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       }
 
       const blockedUrl = `${chrome.runtime.getURL("blocked.html")}?reason=ai-${category}`;
+      if (aiSiteExitAt.size >= AI_SITE_EXIT_MAX_TRACKED_TABS) {
+        const oldestTab = aiSiteExitAt.keys().next().value;
+        if (oldestTab !== undefined) aiSiteExitAt.delete(oldestTab);
+      }
       aiSiteExitAt.set(tabId, now);
       try {
         await chrome.tabs.update(tabId, { url: blockedUrl });
@@ -807,8 +820,14 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       } catch (err) {
         return { closed: false, reason: "origin-tab-unavailable" };
       }
-      const blockPage = chrome.runtime.getURL("blocked.html");
-      if (typeof tab.url !== "string" || !tab.url.startsWith(blockPage)) {
+      const blockPage = new URL(chrome.runtime.getURL("blocked.html"));
+      let currentPage;
+      try {
+        currentPage = new URL(tab.url || "");
+      } catch (err) {
+        return { closed: false, reason: "not-a-block-page-tab" };
+      }
+      if (currentPage.origin !== blockPage.origin || currentPage.pathname !== blockPage.pathname) {
         return { closed: false, reason: "not-a-block-page-tab" };
       }
       try {
