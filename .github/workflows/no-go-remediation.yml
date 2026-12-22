@@ -15,10 +15,12 @@ permissions:
 jobs:
   single-source-review-candidate:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -27,7 +29,7 @@ jobs:
 
       - name: Compile build tools and privacy scan
         run: |
-          python -m py_compile build.py tools/build_stevenblack_only_public.py tools/privacy_source_scan.py tools/privacy_package_scan.py
+          python -m py_compile build.py tools/build_stevenblack_only_public.py tools/generate_candidate_icons.py tools/privacy_source_scan.py tools/privacy_package_scan.py tools/create_source_evidence.py
 
       - name: Scan source privacy/data-flow indicators
         run: python tools/privacy_source_scan.py
@@ -70,15 +72,32 @@ jobs:
           print(f"archive_file_count={data.get('archive_file_count')}")
           PY
 
-      - name: Upload review-only package and build evidence
+      - name: Prepare exact-commit corresponding-source evidence
+        run: |
+          package=$(find dist -maxdepth 1 -name '*public-beta-single-source.zip' -print -quit)
+          if [ -z "$package" ]; then
+            echo "candidate package not found" >&2
+            exit 1
+          fi
+          manifest="${package%.zip}-build-manifest.json"
+          if [ ! -f "$manifest" ]; then
+            echo "candidate build manifest not found: $manifest" >&2
+            exit 1
+          fi
+          python tools/create_source_evidence.py --package "$package" --build-manifest "$manifest"
+
+      - name: Upload review-only package, source and audit evidence
         uses: actions/upload-artifact@v4
         with:
-          name: pornguard-ai-single-source-review-candidate
+          name: pornguard-ai-single-source-review-candidate-and-source-evidence
           path: |
             dist/pornguard-ai-0.14.2-public-beta-single-source.zip
             dist/pornguard-ai-0.14.2-public-beta-single-source.zip.sha256
             dist/pornguard-ai-0.14.2-public-beta-single-source-build-manifest.json
             reports/privacy_source_scan.json
             reports/privacy_package_scan.json
+            dist/source-evidence/*.tar.gz
+            dist/source-evidence/*.sha256
+            dist/source-evidence/corresponding-source-manifest.json
           if-no-files-found: error
           retention-days: 30
