@@ -38,6 +38,9 @@ jobs:
       - name: Run protection status regressions
         run: bun tools/status_test.mjs
 
+      - name: Verify packaged-model settings UI
+        run: bun tools/packaged_model_options_test.mjs
+
       - name: Run NotSoSafety model contract regressions
         run: bun tools/notsosafety_contract_test.mjs
 
