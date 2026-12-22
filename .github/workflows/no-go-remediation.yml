@@ -27,13 +27,27 @@ jobs:
 
       - name: Compile build tools and privacy scan
         run: |
-          python -m py_compile build.py tools/build_stevenblack_only_public.py tools/privacy_source_scan.py
+          python -m py_compile build.py tools/build_stevenblack_only_public.py tools/privacy_source_scan.py tools/privacy_package_scan.py
 
       - name: Scan source privacy/data-flow indicators
         run: python tools/privacy_source_scan.py
 
       - name: Build and validate isolated single-source review candidate
         run: python tools/build_stevenblack_only_public.py
+
+      - name: Scan exact candidate ZIP for privacy/data-flow APIs
+        run: |
+          python tools/privacy_package_scan.py dist/pornguard-ai-0.14.2-public-beta-single-source.zip
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("reports/privacy_package_scan.json").read_text(encoding="utf-8"))
+          if report["api_totals"].get("indexeddb", 0) != 0:
+              raise SystemExit("exact model-free package still contains IndexedDB references")
+          if report["api_totals"].get("chrome_storage_sync", 0) != 0:
+              raise SystemExit("unexpected chrome.storage.sync reference found")
+          print("exact ZIP source scan assertions passed")
+          PY
 
       - name: Confirm build manifests point to the checked-out source
         run: |
