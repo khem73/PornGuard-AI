@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
   "record_type": "model_evidence_only_not_distribution_approval",
-  "checked_on": "2026-12-21",
+  "checked_on": "2026-12-22",
   "model_spdx": "Apache-2.0",
   "model_licence_verified": true,
   "publisher_declared_commercial_use": true,
-  "licence_verification_scope": "Checked the publisher's public model-card declaration and the Apache-2.0 LICENSE/NOTICE files at the pinned revision. This is not an independent legal opinion.",
+  "licence_verification_scope": "Checked the publisher's public model-card declaration, the exact pinned Apache-2.0 LICENSE/NOTICE files, and the publisher's written Hugging Face clarification dated 2026-12-22. This records publisher confirmation, not an independent legal opinion.",
   "model_release": "v0.10-preview",
   "model_training_run": "s1-v5.1-nano",
   "model_revision": "2b91a4a71e722fd2029d9a6d06f63022a8750fe5",
@@ -26,10 +26,37 @@
     "credits_path": "extension/third_party_licenses/notsosafety/CREDITS.jsonl.gz"
   },
   "notes": [
-    "The publisher's current model card declares Apache-2.0 and free commercial use.",
-    "The model publisher describes the training data and provides attribution records, but the project has not independently audited the upstream rights chain.",
-    "Do not change training_data_cleared to true without documented review evidence.",
+    "Publisher's written clarification dated 2026-12-22 confirms Apache-2.0 commercial redistribution of the exact v0.10-preview FP32 ONNX artifact in public browser extensions, including paid extensions, with no royalties or separate approval.",
+    "The publisher requires the full pinned LICENSE and matching NOTICE. The publisher says CREDITS.jsonl.gz need not be bundled when distributing only the model; the project currently retains the archive in its provenance inventory.",
+    "Publisher confirmation is specific to redistribution of the model weights and commercial use of scores/labels; it does not grant rights to underlying training images.",
+    "Training-data provenance and third-party rights have not been independently audited; training_data_cleared remains false.",
     "Do not change public_distribution_authorized to true without project-wide legal, ownership, privacy, security, and release approval.",
     "NudeNet is excluded from active providers and distributable packages."
-  ]
+  ],
+  "publisher_written_redistribution_confirmation": {
+    "status": "received",
+    "date": "2026-12-22",
+    "reply_by": "Dan Soul (@cakedan)",
+    "source_url": "https://huggingface.co/NotSoCompany/notsosafety-vision-nano/discussions/1#6b2a6eb37fbb459844516feb",
+    "scope": "Publisher confirms the v0.10-preview ONNX exports are under Apache-2.0 and may be bundled in a publicly distributed browser extension, including a paid extension; no royalties, separate approval, or additional restrictions on commercial use of scores and labels.",
+    "fp16_artifact": {
+      "path": "onnx/notsosafety-vision-nano.fp16.onnx",
+      "size": 10200625,
+      "sha256": "f5e9e6a4cd312119396c9e0755edfcdef6d0a941b3506e8cbffc1981c4bcdeba"
+    },
+    "fp32_artifact": {
+      "path": "onnx/notsosafety-vision-nano.fp32.onnx",
+      "size": 19870256,
+      "sha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+      "selected_by_project": true
+    },
+    "packaging": {
+      "full_license_required": true,
+      "matching_notice_required": true,
+      "credits_archive_required_for_model_only_redistribution": false,
+      "publisher_suggests_linking_to_pinned_release_files": true,
+      "bundled_libraries_keep_their_own_licence_obligations": true
+    },
+    "limitation": "The publisher states that the model licence does not grant rights to underlying training images and that it cannot guarantee clearance of third-party rights for every use."
+  }
 }
