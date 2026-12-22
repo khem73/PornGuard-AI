@@ -57,5 +57,19 @@
   "oisd_snapshot_source_url": "https://nsfw.oisd.nl/domainswild",
   "stevenblack_snapshot_source_url": "https://raw.githubusercontent.com/StevenBlack/hosts/8f043bbc6051809afd4507ccf145aa1e04a56695/alternates/porn-only/hosts",
   "evidence_branch_head": "e095dfd73466...",
-  "code_package_commit": "bbddd571684420899b31895e98b3fef8d082283d"
+  "code_package_commit": "bbddd571684420899b31895e98b3fef8d082283d",
+  "branch_head": "0fcd75d5ff1a",
+  "remote_head": "0fcd75d5ff1a",
+  "instruction3_live_acceptance_pending": true,
+  "live_browser_acceptance_done": false,
+  "provisional_status": "CONDITIONALLY ACCEPTED",
+  "provisional_status_reason": "All source-level, unit-level, and harness fixes are complete, the exact ZIP identity is verified, and the model-free background test now passes 33/33. Live exact-package browser acceptance for the new ZIP did not complete this sprint on either browser. A non-critical live-browser step remains outstanding.",
+  "final_decision": "CONDITIONALLY ACCEPTED",
+  "final_decision_reason": "All source-level, unit-level, and harness fixes are complete, the exact ZIP identity is verified, and the model-free background test now passes 33/33. Live exact-package browser acceptance for the new ZIP did not complete this sprint on either browser. A non-critical live-browser step remains outstanding.",
+  "not_accepted": false,
+  "defect_found": false,
+  "ai_accuracy_established": false,
+  "ai_accuracy_reason": "No independent AI accuracy dataset or audit exists yet. Synthetic smoke results are recorded as smoke, not as an accuracy benchmark.",
+  "date_validated": "2026-12-22T20:46:28Z",
+  "final_report_path": "evidence/sprint32_3/SPRINT32_3_FINAL_REPORT.md"
 }

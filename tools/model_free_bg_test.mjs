@@ -6,7 +6,7 @@
 // still load while AI requests return an explicit unavailable error, never a
 // safe verdict. No model file is needed and no browser is started.
 
-import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync, readdirSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -38,7 +38,7 @@ try {
       `export const MODEL_FREE_REASON = "model-not-bundled";\n`
   );
 
-  const data = {};
+  let data = {};
   const listeners = [];
   let appliedRules = [];
   let enabledRulesets = [];
@@ -162,8 +162,118 @@ try {
     throw new Error(`unexpected fetch ${text}`);
   };
 
+  // Copy the whole extension tree into the temp folder and override only
+  // ai_config.js. The production code uses ESM static imports, so the real
+  // files must be present for the imports to resolve. This does not change
+  // production logic; it is only how this test executes the real production
+  // source in an isolated temp folder.
+  for (const entry of readdirSync(EXT)) {
+    const src = join(EXT, entry);
+    if (!statSync(src).isFile()) continue;
+    if (entry === "ai_config.js" || entry.endsWith(".onnx") || entry.endsWith(".wasm")) continue;
+    copyFileSync(src, join(temp, entry));
+  }
+  writeFileSync(
+    join(temp, "ai_config.js"),
+    `export const AI_CONFIG = { provider: "none", model: "none", modelFile: "", runtimeDir: "", labelCount: 0 };\n` +
+      `export const MODEL_FREE = true;\n` +
+      `export const MODEL_FREE_REASON = "model-not-bundled";\n`
+  );
+  globalThis.chrome = globalThis.chrome || {};
+  globalThis.chrome.runtime = globalThis.chrome.runtime || {};
+  globalThis.chrome.declarativeNetRequest = globalThis.chrome.declarativeNetRequest || {};
+  globalThis.chrome.offscreen = globalThis.chrome.offscreen || {};
+  globalThis.chrome.tabs = globalThis.chrome.tabs || {};
+  globalThis.chrome.alarms = globalThis.chrome.alarms || {};
+  globalThis.chrome.storage = {
+    local: {
+      async get(keys) {
+        if (keys === null || keys === undefined) return { ...data };
+        if (typeof keys === "string") return { [keys]: data[keys] };
+        if (Array.isArray(keys)) return Object.fromEntries(keys.map((k) => [k, data[k]]));
+        return keys.reduce((acc, k) => { acc[k] = data[k]; return acc; }, {});
+      },
+      async set(values) {
+        Object.assign(data, values);
+      },
+    },
+    onChanged: { addListener: () => {} },
+  };
+  globalThis.chrome.runtime.onMessage = { addListener: (fn) => { listeners.push(fn); } };
+  globalThis.chrome.runtime.onInstalled = { addListener: () => {} };
+  globalThis.chrome.runtime.onStartup = { addListener: () => {} };
+  globalThis.chrome.runtime.getURL = (name) => `guardian/extension/${name}`;
+  globalThis.chrome.runtime.getContexts = async () => [];
+  globalThis.chrome.runtime.sendMessage = async (msg) => {
+    if (msg && msg.target === "offscreen") {
+      offscreenMessages += 1;
+      throw new Error("offscreen must not be called in model-free mode");
+    }
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error(`timeout ${msg && msg.type}`)), 5000);
+      const answer = (value) => {
+        clearTimeout(timer);
+        resolve(value);
+      };
+      let async = false;
+      for (const fn of listeners) async = fn(msg, { url: "chrome-extension://test" }, answer) === true || async;
+      if (!async) {
+        clearTimeout(timer);
+        resolve(undefined);
+      }
+    });
+  };
+  globalThis.chrome.tabs.create = () => Promise.resolve({});
+  globalThis.chrome.offscreen.createDocument = () => { offscreenCreates += 1; };
+  globalThis.chrome.declarativeNetRequest.getDynamicRules = () => appliedRules;
+  globalThis.chrome.declarativeNetRequest.getSessionRules = () => [];
+  globalThis.chrome.declarativeNetRequest.getEnabledRulesets = () => enabledRulesets;
+  globalThis.chrome.declarativeNetRequest.updateEnabledRulesets = () => enabledRulesets;
+  globalThis.chrome.declarativeNetRequest.getAvailableStaticRuleCount = () => null;
+  globalThis.chrome.declarativeNetRequest.testMatchOutcome = ({ url, type }) => {
+    const matched = appliedRules.filter((r) => {
+      const c = r.condition || {};
+      if (c.requestDomains && c.requestDomains.includes(new URL(url).hostname)) return true;
+      if (c.regexFilter) {
+        try { return new RegExp(c.regexFilter).test(url); }
+        catch (e) { return false; }
+      }
+      return false;
+    });
+    return { matchedRules: matched, disabledRules: [] };
+  };
+  globalThis.chrome.declarativeNetRequest.updateDynamicRules = (opts = {}) => {
+    appliedRules = [...appliedRules, ...(opts.addRules || [])];
+  };
+  globalThis.chrome.declarativeNetRequest.updateEnabledRulesets = (opts = {}) => {
+    enabledRulesets = enabledRulesets.filter((id) => !(opts.disableRulesetIds || []).includes(id));
+    enabledRulesets.push(...(opts.enableRulesetIds || []));
+  };
+  globalThis.chrome.declarativeNetRequest.isRegexSupported = () => ({ isSupported: true });
+  globalThis.chrome.alarms.create = () => {};
+  globalThis.chrome.alarms.onAlarm = { addListener: () => {} };
+  globalThis.fetch = async (raw) => {
+    const text = String(raw);
+    if (text.includes("blocklist.txt")) {
+      return { ok: true, async text() { return readFileSync(join(EXT, "blocklist.txt"), "utf8"); } };
+    }
+    if (text.includes("categories.json")) {
+      return { ok: true, async json() { return JSON.parse(readFileSync(join(EXT, "categories.json"), "utf8")); } };
+    }
+    if (text.includes("blocklist-meta.json")) {
+      return { ok: true, async json() { return JSON.parse(readFileSync(join(EXT, "blocklist-meta.json"), "utf8")); } };
+    }
+    if (text.startsWith("https://updates.example/")) {
+      remoteFetches += 1;
+      return {
+        ok: true,
+        async json() { return remotePayload; },
+      };
+    }
+    throw new Error(`unexpected fetch ${text}`);
+  };
   await import(pathToFileURL(join(temp, "background.js")).href);
-  const send = (msg) => chrome.runtime.sendMessage(msg);
+  const send = (msg) => globalThis.chrome.runtime.sendMessage(msg);
 
   const status = await send({ type: "engineStatus" });
   check("engine status is model-free", status && status.modelFree === true, JSON.stringify(status));
