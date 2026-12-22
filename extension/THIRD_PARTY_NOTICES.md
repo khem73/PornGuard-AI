@@ -21,12 +21,23 @@ distribution method before any public distribution.
 - SHA-256: 286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675.
 - Upstream: https://huggingface.co/NotSoCompany/notsosafety-vision-nano
 - Immutable revision: 2b91a4a71e722fd2029d9a6d06f63022a8750fe5.
-- Publisher-declared licence: Apache-2.0; publisher's model card states free
-  commercial use under that licence.
-- Required model materials: third_party_licenses/notsosafety/LICENSE,
-  NOTICE, and CREDITS.jsonl.gz.
-- The publisher describes training sources and attribution, but this project
-  has not independently audited every upstream training-data right.
+- Publisher-declared licence: Apache-2.0.
+- Written publisher clarification dated 2026-12-22 (Dan Soul, official
+  Hugging Face discussion comment):
+  https://huggingface.co/NotSoCompany/notsosafety-vision-nano/discussions/1#6b2a6eb37fbb459844516feb
+  confirms that v0.10-preview ONNX exports may be bundled in a publicly
+  distributed browser extension, including a paid extension, without
+  royalties or separate approval. The reply explicitly confirms that the
+  same terms apply to the FP32 artifact listed above.
+- Publisher packaging instructions: include the full pinned LICENSE and
+  matching NOTICE. The publisher says CREDITS.jsonl.gz is not required when
+  redistributing only the model and suggests linking to the pinned release
+  files. This project currently retains the credits archive in its model
+  provenance inventory. Other bundled libraries retain their own licences.
+- Scope limit: the model licence does not grant rights to underlying training
+  images. The publisher cannot guarantee clearance of third-party rights for
+  every use. This project has not independently audited every upstream
+  training-data right; see LB-02.
 
 ### 2.2 ONNX Runtime Web — vendor/ort/*
 
