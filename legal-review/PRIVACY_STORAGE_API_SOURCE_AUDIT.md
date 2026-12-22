@@ -22,6 +22,9 @@ This is a partial scoped audit, not a claim that every source file in every prof
 | extension/popup.js | chrome.storage.local |
 | extension/activity.js | chrome.storage.local |
 | extension/onboarding.js | chrome.storage.local |
+| extension/content.js | chrome.storage.local |
+| extension/signed_update.js | chrome.storage.local |
+| extension/local_model_loader.js | IndexedDB |
 | extension/manifest.json | `storage` permission; no distinct sync permission |
 
 Additional inspected files with no direct chrome.storage.sync call:
@@ -31,6 +34,9 @@ Additional inspected files with no direct chrome.storage.sync call:
 - extension/site_export.js
 - extension/domains.js
 - extension/ai_status.js
+- extension/backup.js
+- extension/diagnostics.js
+- extension/engine.js
 
 ## 3. Network behavior observed in source
 
