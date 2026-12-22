@@ -21,6 +21,9 @@ check("video fallback timer uses the same throttle", /setInterval\(\(\) => \{[\s
 check("video sampling has an in-flight guard", /if \(inFlight\) return;/.test(content));
 check("image discovery-to-result timing is recorded", /resultLatencyTotalMs/.test(content) && /recordImageResultLatency\(job\)/.test(content));
 check("video capture-to-result timing is recorded", /frameLatencyTotalMs/.test(content) && /frameLatencyCount/.test(content));
+check("image latency exposes median and p95", /resultLatencyMedianMs/.test(content) && /resultLatencyP95Ms/.test(content));
+check("video latency exposes median and p95", /frameLatencyMedianMs/.test(content) && /frameLatencyP95Ms/.test(content));
+check("bounded mutation observer records insertion times", /MAX_MUTATION_MEDIA_MARKS = 500/.test(content) && /markInsertedImages\(records\)/.test(content));
 check("pause and resume state remains tracked", /wasPaused = true/.test(content) && /resumedAfterPause = true/.test(content));
 check("video-frame callback is cancelled on stop", /cancelVideoFrameCallback\(handle\.id\)/.test(content));
 check("AI site exit only requests actionable categories", /verdict === "explicit" \|\| verdict === "suggestive"/.test(content));
