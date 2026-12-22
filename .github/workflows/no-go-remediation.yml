@@ -1,0 +1,54 @@
+name: No-Go Remediation — Single-Source Package Qualification
+
+on:
+  push:
+    branches:
+      - work/no-go-remediation-20261222
+  pull_request:
+    branches:
+      - work/no-go-remediation-20261222
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  single-source-review-candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile build tools
+        run: |
+          python -m py_compile build.py tools/build_stevenblack_only_public.py
+
+      - name: Build and validate isolated single-source review candidate
+        run: python tools/build_stevenblack_only_public.py
+
+      - name: Confirm build manifests point to the checked-out source
+        run: |
+          python - <<'PY'
+          import json
+          import subprocess
+          from pathlib import Path
+
+          head = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          manifests = list(Path("dist").glob("*public-beta-single-source-build-manifest.json"))
+          if len(manifests) != 1:
+              raise SystemExit(f"expected one single-source build manifest; found {len(manifests)}")
+          data = json.loads(manifests[0].read_text(encoding="utf-8"))
+          if data.get("source_commit") != head:
+              raise SystemExit(f"stale source_commit: {data.get('source_commit')} != {head}")
+          if data.get("build_profile") != "public-stevenblack-only":
+              raise SystemExit(f"unexpected profile: {data.get('build_profile')}")
+          print(f"source_commit={head}")
+          print(f"archive_sha256={data.get('archive_sha256')}")
+          print(f"archive_file_count={data.get('archive_file_count')}")
+          PY
