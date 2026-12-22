@@ -25,9 +25,12 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Compile build tools
+      - name: Compile build tools and privacy scan
         run: |
-          python -m py_compile build.py tools/build_stevenblack_only_public.py
+          python -m py_compile build.py tools/build_stevenblack_only_public.py tools/privacy_source_scan.py
+
+      - name: Scan source privacy/data-flow indicators
+        run: python tools/privacy_source_scan.py
 
       - name: Build and validate isolated single-source review candidate
         run: python tools/build_stevenblack_only_public.py
