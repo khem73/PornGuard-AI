@@ -11,14 +11,16 @@ This board is the single working ledger for every currently registered NO-GO ite
 
 **Model-free + one pinned blocklist-source candidate**
 
-- CI build completed successfully in GitHub Actions run 50994153934 on source commit `cc325f21344d1d08bc059b653a31051750063e07`.
-- ZIP: 68 files; 638,421 bytes.
-- SHA-256: `bfdc19a818114708968925d21a797bd6d4fb6f6c0c3a619d6feeaef9a001115b`.
+- CI build and exact-ZIP scan passed in GitHub Actions run [51004413477](https://github.com/khem73/PornGuard-AI/actions/runs/51004413477) on source commit `16ca363717e4b1cb82cc25cf23a83c08e2f7e8cf`.
+- ZIP: 63 files; 625,589 bytes.
+- SHA-256: `f90bf39cec58fa16e88cc0a2dd81d1c71f914b005d336fb79c3c1c680b0b8a58`.
 - Package authorization flag: `public_distribution_authorized=false`.
-- It excludes the NotSoSafety model, model-specific notices, ONNX Runtime files, OISD data and the OISD licence notice.
-- It still includes the project's AGPL-3.0 extension source, Public Suffix List component and a single-source blocklist from an upstream aggregator.
-- It is a **review candidate only**, not a legally cleared package. Chrome/Edge browser acceptance of this exact profile has not yet been performed.
-- This profile does not include AI image or video inference. It must not be described as the full AI-enabled product.
+- It excludes NotSoSafety weights/notices, ONNX Runtime assets, OISD data/notices, the experimental model-upload UI, the IndexedDB model-storage helper and demo files.
+- Exact ZIP static scan: 54 source files; 36 `chrome.storage.local` references; zero `chrome.storage.sync`; zero IndexedDB, XMLHttpRequest, WebSocket, sendBeacon and EventSource references; five fetch call sites; `<all_urls>` host permission remains.
+- The five fetch call sites still require runtime classification. Source review indicates the image/data-URL fetch paths return early in the model-free branch, while three resource fetches use local extension URLs; live browser network capture is still outstanding.
+- It still includes AGPL-3.0 project code, a Public Suffix List component and pinned StevenBlack/hosts aggregated domain data.
+- It is a **review candidate only**, not legally cleared. Exact-profile Chrome/Edge browser acceptance has not yet been performed.
+- It does not include AI image/video inference. It is a site/keyword-blocking build, not the full AI-enabled product.
 
 ## Blocker-by-blocker status
 
@@ -51,12 +53,12 @@ This board is the single working ledger for every currently registered NO-GO ite
 2. Current model-backed performance/memory/latency benchmark: NOT MEASURED.
 3. Current model-backed video acceptance: NOT RE-RUN.
 4. Detection accuracy: not independently established using a legitimate labelled evaluation dataset.
-5. Candidate manifest reconciliation: Path A candidate manifest currently records sourceCommit `f1542bffc2e7db206db2d3286d3939621c4fc27b`; the latest handover says the build source commit is `d80edaf...`. The referenced `dist/` build-manifest files are not present in the tracked GitHub tree, so this remains a provenance mismatch until the actual sidecars are retained and verified.
+5. Current candidate provenance: CI generated and retained a build sidecar for source commit `16ca363717e4b1cb82cc25cf23a83c08e2f7e8cf`; its source commit, ZIP SHA-256, file count and profile were verified in workflow run 51004413477. The older Path A `tools/candidate_release_manifest.json` still records historical package metadata/sourceCommit `f1542bf...` and must not be reused as the manifest for this new single-source package. The CI artifact is the source of truth for the current candidate.
 6. Historical reports: the V037 GO/NO-GO report and Sprint 43 technical/security/privacy/source reports are older than the later Path A closeout. Preserve them as historical evidence, but mark them superseded wherever they conflict with later dated evidence.
 
 ## Release decision
 
-The single-source package is a passing **CI build candidate**, not a public release. The remaining candidate-specific gates are LB-04, LB-05, LB-06, LB-08 through LB-17, LB-19, LB-20, plus exact Chrome/Edge browser acceptance, privacy/security review and provenance reconciliation. LB-01, LB-02, LB-03 and LB-07 are excluded from this profile, not globally cleared.
+The single-source package is a passing **CI build candidate**, not a public release. The remaining candidate-specific gates are 15 registered items: LB-04, LB-05, LB-06, LB-08 through LB-17, LB-19 and LB-20, plus exact Chrome/Edge browser acceptance, runtime network observation and independent privacy/security review. LB-01, LB-02, LB-03 and LB-07 are excluded from this profile, not globally cleared. Of the 20 project-wide blockers, one (LB-18) is technically resolved, four are excluded only from this profile, and 15 remain open against this candidate. Seven project-wide entries are P0; four P0 entries still apply to this candidate.
 
 Legal flags remain unchanged:
 - `training_data_cleared=false`
