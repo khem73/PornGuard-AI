@@ -183,7 +183,8 @@ def main() -> int:
             "This is a reproducible source snapshot and file map, not an independent legal opinion.",
             "The source archive includes repository-tracked material beyond the exact extension ZIP.",
             "Build-generated and transformed files are mapped to their generator scripts and source inputs.",
-            "Git commit-message markers provide commit-level tool provenance only, not line/block authorship.",\n            "The source archive contains all tracked repository files at the selected commit, not only the files shipped in the extension ZIP.",
+            "Git commit-message markers provide commit-level tool provenance only, not line/block authorship.",
+            "The source archive contains all tracked repository files at the selected commit, not only the files shipped in the extension ZIP.",
             "The exact delivery method and availability period for corresponding source require qualified AGPL review."
         ]
     }
