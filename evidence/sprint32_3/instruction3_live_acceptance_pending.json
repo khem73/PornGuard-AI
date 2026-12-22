@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-22T20:46:28Z",
+  "instruction": "sprint32.3-instruction-3",
+  "status": "pending",
+  "reason": "live browser acceptance not run this turn",
+  "zip_filename": "pornguard-ai-0.14.2-model-backed.zip",
+  "zip_sha256": "e085487686f8296eccc47fe2822510ce495ede7ce843fa389209b748a1c7db6b",
+  "zip_size_bytes": 27434200,
+  "zip_file_count": 89,
+  "model_sha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+  "model_size_bytes": 19870256,
+  "browser": {},
+  "edge": {
+    "planned_suites": [
+      "product",
+      "ai",
+      "video",
+      "site_exit",
+      "diagnostics",
+      "failure_probe"
+    ],
+    "status": "pending"
+  },
+  "chrome": {
+    "planned_suites": [
+      "product",
+      "ai",
+      "video",
+      "site_exit",
+      "diagnostics",
+      "failure_probe"
+    ],
+    "status": "pending"
+  }
+}
