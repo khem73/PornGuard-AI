@@ -19,6 +19,7 @@ Final commit on this branch: `bbddd571684420899b31895e98b3fef8d082283d`.
 
 **Restrictions honoured:** no main merge, no public release/store submission, no model replacement, no threshold change, no accuracy percentage, no unsupported production-readiness claim.
 
+Date validated: 2026-12-22T20:46:28Z
 ## 1. Starting and final package identity
 
 - Starting ZIP (Sprint 32.2): `dist/pornguard-ai-0.14.2-model-backed.zip`, SHA-256 `91e0be56…`.
@@ -49,6 +50,8 @@ Changes:
 - `tools/curated_blocklist_provenance.json`: provenance record for the addition, with the reason, the two pinned snapshot SHA-256 values checked, and the note that the addition is project-owner reported and not an independent legal review.
 - `tools/make_big_list.py`: rerun to regenerate `extension/rules/adult.json`, `extension/blocklist-meta.json`, and `tools/blocklist_provenance.json`. The curated exclusion count went from 150 to 151. The adult rule count remained 540 rules / 539,312 domains.
 
+The bare hostname `hotmaals.art` is not present in either pinned snapshot. `OISD nsfw` (sha256 `c2feab310ee0ebf09cf1895763fb7b761a5790e64ca7e3f7f838388b413cf793`, `third_party_data/oisd_nsfw_domainswild.txt`, 483536 lines) contains wildcard entries for other `hotmaals` variants but not `hotmaals.art` or `*.hotmaals.art`. `StevenBlack porn-only` (sha256 `87111b33d4bb86f4d61914ad79436d46ddff52840db455aad1c16afe10a96fe7`, `third_party_data/stevenblack_hosts_porn-only.txt`) also does not contain the bare hostname. The exact hostname is present only in the curated source `blocklist.txt` (lines 170 and 175) and its packaged copy `extension/blocklist.txt`; `build.py` copies that file verbatim, and the dynamic adult rules `extension/rules/adult.json` are generated from `extension/blocklist.txt` at build and runtime. The domain is therefore curated, not snapshot-derived. This correction is reflected in `evidence/sprint32_3/facts.json` (`hotmaals_in_snapshot_oisd: false`, `hotmaals_curated: true`, snapshot SHA values, and the exact line numbers).
+
 Important design note: `hotmaals.art` is not in the pinned `oisd_nsfw_domainswild` or `stevenblack_hosts_porn-only` snapshots. It was therefore added as a curated entry, not as a snapshot change. This is the correct source-level fix. The packaged block rule for `hotmaals.art` is generated at runtime from `extension/blocklist.txt` by `extension/rules.js`. The static generated `adult.json` contains other `hotmaals.*` entries that happened to be in the snapshots, but the blocking coverage for `hotmaals.art` itself comes from the curated dynamic ruleset.
 
 **Verification (source rules):**
@@ -68,7 +71,9 @@ This sprint updated `tools/exact_zip_product_test.py` so the exact-package DNR c
 - an unrelated domain (must not match)
 - the static ruleset status, dynamic rule state, and allowlist behaviour
 
-It also updated the expected ZIP SHA to the new value and improved the Chrome/Edge launch path so the extension page is opened after `loadUnpacked`, which helps some headless Edge builds start the service worker.
+It also corrected the harness so extension identification no longer depends on a persistent MV3 service worker, and it added a harness smoke report for the current package.
+
+The actual browser and launch mode for the harness smoke is: Edge `C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe` version `159.0.4402.72`; Chrome `C:\Program Files\Google\Chrome\Application\chrome.exe` version `159.0.8154.113`; both launched headless with `--headless=new`; clean temporary profiles used; extension identification verified from the extension-origin page.
 
 Live browser acceptance runs in this sprint were repeatedly unable to complete the `find_extension` step in headless Edge on this machine. Each attempt loaded the extension (CDP `Extensions.loadUnpacked` returned an id and `getTargets` initially listed the popup page), but the background service worker was garbage-collected before the manifest name could be evaluated. A standalone CDP probe (`resources/edge-probe-once.py`) reproduced the same behaviour: after opening popup/blocked/options pages, the background worker was present briefly and then GC’d, leaving only page targets. The manifest name was never obtained. This is a headless test-environment behaviour, not a package defect, and it blocked all live exact-package browser tests in this sprint, including the product test, AI test, video test, site-exit test, and failure probe.
 
@@ -130,10 +135,12 @@ No model replacement, no threshold change, no fine-tuning, no accuracy percentag
 
 ## 8. Commit and push status
 
-- Local final commit: `bbddd571684420899b31895e98b3fef8d082283d`.
+- Code/package commit (unchanged ZIP source): `bbddd571684420899b31895e98b3fef8d082283d`.
+- Evidence branch HEAD: `e095dfd73466…`.
 - Pushed to `origin/work/sprint32-product-remediation-20261222`.
-- Remote now points at `bbddd57`. Verified by `git ls-remote`.
+- Remote now points at `e095dfd`. Verified by `git ls-remote`.
 - Not merged into main.
+- The exact ZIP tested this sprint is built from `bbddd57` and is unchanged by the `e095dfd` evidence commit.
 
 ## 9. Report location
 

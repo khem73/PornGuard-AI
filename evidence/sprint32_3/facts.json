@@ -13,7 +13,7 @@
   "model_preserved": true,
   "blocklist_domains_count": 151,
   "hotmaals_in_blocklist": true,
-  "hotmaals_in_snapshot_oisd": true,
+  "hotmaals_in_snapshot_oisd": false,
   "hotmaals_in_snapshot_stevenblack": false,
   "adult_rules_count": 540,
   "hotmaals_static_rule_ids": [
@@ -30,5 +30,32 @@
   "build_check_passed": true,
   "model_free_bg_test_unresolved": "missing site_exit_policy.js from dev copy; HEAD has it",
   "edge_probe_outcome": "background worker GC before eval; headless behavior, not a defect",
-  "browser_tests_pending": true
+  "browser_tests_pending": true,
+  "hotmaals_in_snapshot_oisd_reason": "The bare hostname hotmaals.art is absent from the pinned OISD nsfw snapshot (third_party_data/oisd_nsfw_domainswild.txt, sha256 c2feab310ee0ebf09cf1895763fb7b761a5790e64ca7e3f7f838388b413cf793, 483536 lines). The snapshot contains wildcard entries for other hotmaals variants (e.g. *.hotmaals.best) but not hotmaals.art or *.hotmaals.art.",
+  "hotmaals_in_snapshot_stevenblack_reason": "The bare hostname hotmaals.art is absent from the pinned StevenBlack porn-only snapshot (third_party_data/stevenblack_hosts_porn-only.txt, sha256 87111b33d4bb86f4d61914ad79436d46ddff52840db455aad1c16afe10a96fe7, 1961698 bytes).",
+  "hotmaals_source": "curated",
+  "hotmaals_curated": true,
+  "hotmaals_curated_reason": "hotmaals.art was added to the curated blocklist source blocklist.txt on 2026-12-22. It is copied verbatim to extension/blocklist.txt by build.py, and the dynamic adult rules (extension/rules/adult.json) are generated from extension/blocklist.txt at build and runtime. The domain is not derived from either pinned third-party snapshot.",
+  "hotmaals_generated_rule_count": 540,
+  "adult_generated_rule_count": 540,
+  "oisd_snapshot_sha256": "c2feab310ee0ebf09cf1895763fb7b761a5790e64ca7e3f7f838388b413cf793",
+  "oisd_snapshot_path": "third_party_data/oisd_nsfw_domainswild.txt",
+  "oisd_snapshot_total_lines": 483536,
+  "stevenblack_snapshot_sha256": "87111b33d4bb86f4d61914ad79436d46ddff52840db455aad1c16afe10a96fe7",
+  "stevenblack_snapshot_path": "third_party_data/stevenblack_hosts_porn-only.txt",
+  "hotmaals_in_oisd_snapshot_exact": "absent - bare hostname hotmaals.art not present; wildcard *.hotmaals.* variants present",
+  "hotmaals_in_stevenblack_snapshot_exact": "absent - bare hostname hotmaals.art not present",
+  "blocklist_txt_lines": 175,
+  "blocklist_txt_hotmaals_lines": 2,
+  "blocklist_txt_hotmaals_line_numbers": [
+    170,
+    175
+  ],
+  "extension_blocklist_txt_lines": 175,
+  "extension_blocklist_txt_hotmaals_lines": 2,
+  "oisd_snapshot_version": "202612211655",
+  "oisd_snapshot_source_url": "https://nsfw.oisd.nl/domainswild",
+  "stevenblack_snapshot_source_url": "https://raw.githubusercontent.com/StevenBlack/hosts/8f043bbc6051809afd4507ccf145aa1e04a56695/alternates/porn-only/hosts",
+  "evidence_branch_head": "e095dfd73466...",
+  "code_package_commit": "bbddd571684420899b31895e98b3fef8d082283d"
 }
