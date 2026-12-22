@@ -4,6 +4,7 @@
 export const ALLOWED_MESSAGE_TYPES = Object.freeze([
   "classify",
   "classifyData",
+  "aiSiteExit",
   "cachedVerdicts",
   "rememberMedia",
   "activityEvent",
@@ -35,6 +36,14 @@ export function validateMessage(msg, sender) {
   if (!msg || typeof msg !== "object" || Array.isArray(msg)) return { ok: false, reason: "invalid-message" };
   if (typeof msg.type !== "string" || !ALLOWED_MESSAGE_TYPES.includes(msg.type)) return { ok: false, reason: "unknown-type" };
   if (!isExtensionSender(sender)) return { ok: false, reason: "invalid-sender" };
+  if (msg.type === "aiSiteExit") {
+    if (!sender.tab || !Number.isInteger(sender.tab.id) || sender.tab.id < 0) {
+      return { ok: false, reason: "site-exit-requires-tab" };
+    }
+    if (!["explicit", "suggestive"].includes(msg.category)) {
+      return { ok: false, reason: "invalid-site-exit-category" };
+    }
+  }
   // payload size guard
   try {
     if (JSON.stringify(msg).length > MAX_PAYLOAD_BYTES) return { ok: false, reason: "payload-too-large" };
