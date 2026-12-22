@@ -220,6 +220,8 @@ Owner: engineering. LB-18 is closed as a version/hash/size pinning task, not as 
 3. Qualify Profile B (NotSoSafety + OISD-excluded) only if publisher/model/data rights are adequately established.
 4. Treat Profile D (own model) as the long-term independent AI route. It needs its own documented data rights, independent evaluation and browser performance/accuracy qualification.
 
+**Important implementation finding:** build.py currently accepts only the `public`, `private-testing` and `model-backed` profiles. Its `public` profile still stages the combined adult rules and includes the OISD licence notice. The StevenBlack-only output under tools/alt_build_stevenblack_only/ has not yet been wired into a dedicated ZIP build profile. Therefore Profile C above is a proposed route, not an existing package. A dedicated profile, notice filtering, exact ZIP inventory, and Chrome/Edge browser regression must be implemented and tested before calling it a candidate.
+
 The model-free profile must not be marketed as AI image classification. Its actual feature scope and limitations must be disclosed.
 
 ## 4. Immediate work order
