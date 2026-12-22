@@ -50,6 +50,9 @@ jobs:
       - name: Run automatic AI site-exit policy tests
         run: bun tools/site_exit_policy_test.mjs
 
+      - name: Verify AI site-exit and video-sampling source invariants
+        run: bun tools/ai_site_exit_and_video_sampling_source_test.mjs
+
       - name: Run NotSoSafety model contract regressions
         run: bun tools/notsosafety_contract_test.mjs
 
