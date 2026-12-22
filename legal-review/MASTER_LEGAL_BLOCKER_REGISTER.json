@@ -248,14 +248,14 @@
     "LB-07"
   ],
   "candidate_build_evidence": {
-    "workflow_run_id": 51004413477,
-    "workflow_url": "https://github.com/khem73/PornGuard-AI/actions/runs/51004413477",
-    "source_commit": "16ca363717e4b1cb82cc25cf23a83c08e2f7e8cf",
+    "workflow_run_id": 51004645617,
+    "workflow_url": "https://github.com/khem73/PornGuard-AI/actions/runs/51004645617",
+    "source_commit": "9439588a10f1c9e0113b988ce7c99f13501b34c2",
     "package_file_count": 63,
     "package_size_bytes": 625589,
     "package_sha256": "f90bf39cec58fa16e88cc0a2dd81d1c71f914b005d336fb79c3c1c680b0b8a58",
     "public_distribution_authorized": false,
-    "artifact_id": 17524126542,
+    "artifact_id": 17524126761,
     "exact_package_scan": {
       "source_files_scanned": 54,
       "chrome_storage_local_references": 36,
@@ -269,7 +269,7 @@
       "all_urls_host_permission": true,
       "status": "STATIC_EXACT_PACKAGE_SCAN_ONLY_NOT_RUNTIME_PRIVACY_APPROVAL"
     },
-    "note": "CI build and exact-ZIP static scan passed. Build is model-free, OISD-excluded, and strips model-upload UI, IndexedDB model store and model demo files. No exact-package Chrome/Edge browser acceptance or runtime network capture has been performed."
+    "note": "Latest successful CI run 51004645617 retained the candidate ZIP, checksum, source build manifest and exact-package privacy scan. The package hash matches the scan report and sidecar. No exact-package Chrome/Edge browser acceptance or runtime network capture has been performed."
   },
   "candidate_open_count": 15,
   "candidate_excluded_count": 4,
