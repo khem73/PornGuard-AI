@@ -55,3 +55,40 @@ Unique AI-marked commits (counted once, even when multiple markers are present):
 - Obtain and review actual written agreements and contribution provenance.
 
 Status: PENDING. No ownership clearance claimed.
+
+---
+
+# Sprint 39 reconciliation update
+
+Date: 22 December 2026
+Sprint: 39
+
+## Updated totals (re-verified 2026-12-22)
+
+- Total commits on current branch: 241 (HEAD 1cd1c03, Sprint 38).
+- khem73 <atnkhem73@gmail.com>: 233 commits (author and committer).
+- Freebuff <dev@freebuff.com>: 8 commits (author and committer).
+- AI-marked commits: 75 (Codebuff 33, Freebuff 38, Buffy 1 co-author trailers; 33 "Generated with Codebuff", 30 "Generated with Freebuff").
+- Reconstructed baseline commit: 8e3b93315b2acc835de25b8ab791b7709a610150 (unknown individual provenance).
+- Merge commits: 0. Pull requests: none recorded.
+
+## Updated status
+
+- No CLAs, contractor agreements, invoices, or written permissions found in the repository (absence recorded; may exist outside).
+- No human review or acceptance evidence recorded for any commit.
+- Freebuff dev@freebuff.com identity: NOT VERIFIED.
+- ChatGPT assistance: owner-reported only; no Git corroboration.
+- Reconstructed baseline: unknown individual provenance.
+- Clean-room replacement plan prepared (see OWNERSHIP_REMEDIATION_PLAN.md); not executed.
+- Legal flags unchanged. Public distribution remains NO-GO.
+
+## Related Sprint 39 deliverables
+
+- CONTRIBUTOR_COMMIT_AUDIT.md
+- FREEBUFF_EIGHT_COMMIT_RIGHTS_REPORT.md
+- FREEBUFF_CLARIFICATION_EMAIL.md
+- AI_GENERATED_CODE_PROVENANCE_REGISTER.json
+- CHATGPT_OUTPUT_RIGHTS_REPORT.md
+- AI_GENERATED_ASSET_REGISTER.json
+- RECONSTRUCTED_BASELINE_PROVENANCE_REPORT.md
+- OWNERSHIP_REMEDIATION_PLAN.md
