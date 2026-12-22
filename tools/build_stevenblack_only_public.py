@@ -40,19 +40,44 @@ AI image and video classification are unavailable in this build profile.
 ## Public Suffix List
 
 The domain normalizer uses a pinned Public Suffix List snapshot under MPL-2.0.
-Its revision and snapshot hash are recorded in the package provenance record.
+Its revision and snapshot hash are recorded in blocklist-provenance.json.
 The licence text is supplied as third_party_licenses/public_suffix_list-LICENSE.txt.
 
-## Domain-list component
+## Aggregated domain-list data
 
-The packaged rules are generated from the pinned StevenBlack/hosts snapshot.
-The exact revision, snapshot hash and output hash are recorded in
-blocklist-provenance.json. The MIT licence text is supplied as
+The packaged rules are derived from the pinned StevenBlack/hosts category-only
+variant (repository revision 8f043bbc6051809afd4507ccf145aa1e04a56695). The
+aggregator's root source code is MIT-licensed; the six category inputs have
+their own licence declarations and attributions, which are listed separately
+below. The root MIT licence is not represented as a blanket licence for every
+input.
+
+| Upstream source | Declared licence in pinned metadata | Source project |
+|---|---|---|
+| BigDargon / hostsVN-derived input | MIT | https://github.com/bigdargon/hostsVN/ |
+| brijrajparmar27 input | CC BY 4.0 | https://github.com/brijrajparmar27/host-sources |
+| Clefspeare13 input | MIT | https://github.com/Clefspeare13/pornhosts |
+| Sinfonietta input A | MIT | https://github.com/Sinfonietta/hostfiles |
+| Sinfonietta input B | MIT | https://github.com/Sinfonietta/hostfiles |
+| Tiuxo input | CC BY 4.0 | https://github.com/tiuxo/hosts |
+
+The CC BY 4.0 inputs are attributed to their upstream project labels above.
+The canonical licence is https://creativecommons.org/licenses/by/4.0/ .
+The MIT-declared inputs retain the upstream source attribution and are covered
+by their applicable MIT notices; the aggregator MIT text is included as
 third_party_licenses/StevenBlack-hosts-license.txt.
 
-The upstream project aggregates data. Its upstream source composition and any
-additional attribution duties remain subject to independent review. This
-notice does not claim that review is complete.
+Changes made by this build: the pinned snapshot is parsed and normalized,
+duplicate entries are removed, 150 curator-excluded entries are omitted, and
+the resulting records are converted to declarativeNetRequest rules. The local
+input snapshot and generated output hashes are recorded in
+blocklist-provenance.json.
+
+The upstream licence fields are publisher-declared metadata. This inventory
+does not independently prove that each upstream publisher controls all
+contributed records or that each declared licence covers every underlying
+entry. Qualified rights review remains required. This package does not imply
+endorsement by any upstream maintainer.
 
 ## Project licence
 
