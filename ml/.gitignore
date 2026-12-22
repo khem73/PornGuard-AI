@@ -1,0 +1,8 @@
+# Locally generated training outputs; never commit checkpoints by default.
+checkpoints/
+runs/
+*.pt
+*.pth
+*.onnx
+__pycache__/
+*.py[cod]
