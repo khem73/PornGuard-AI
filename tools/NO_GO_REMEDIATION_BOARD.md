@@ -11,7 +11,7 @@ This board is the single working ledger for every currently registered NO-GO ite
 
 **Model-free + one pinned blocklist-source candidate**
 
-- CI build and exact-ZIP scan passed in GitHub Actions run [51004413477](https://github.com/khem73/PornGuard-AI/actions/runs/51004413477) on source commit `16ca363717e4b1cb82cc25cf23a83c08e2f7e8cf`.
+- CI build and exact-ZIP scan passed in GitHub Actions run [51004645617](https://github.com/khem73/PornGuard-AI/actions/runs/51004645617) on source commit `9439588a10f1c9e0113b988ce7c99f13501b34c2`.
 - ZIP: 63 files; 625,589 bytes.
 - SHA-256: `f90bf39cec58fa16e88cc0a2dd81d1c71f914b005d336fb79c3c1c680b0b8a58`.
 - Package authorization flag: `public_distribution_authorized=false`.
@@ -53,7 +53,7 @@ This board is the single working ledger for every currently registered NO-GO ite
 2. Current model-backed performance/memory/latency benchmark: NOT MEASURED.
 3. Current model-backed video acceptance: NOT RE-RUN.
 4. Detection accuracy: not independently established using a legitimate labelled evaluation dataset.
-5. Current candidate provenance: CI generated and retained a build sidecar for source commit `16ca363717e4b1cb82cc25cf23a83c08e2f7e8cf`; its source commit, ZIP SHA-256, file count and profile were verified in workflow run 51004413477. The older Path A `tools/candidate_release_manifest.json` still records historical package metadata/sourceCommit `f1542bf...` and must not be reused as the manifest for this new single-source package. The CI artifact is the source of truth for the current candidate.
+5. Current candidate provenance: CI generated and retained a build sidecar for source commit `9439588a10f1c9e0113b988ce7c99f13501b34c2`; its source commit, ZIP SHA-256, file count and profile were verified in workflow run 51004413477. The older Path A `tools/candidate_release_manifest.json` still records historical package metadata/sourceCommit `f1542bf...` and must not be reused as the manifest for this new single-source package. The CI artifact is the source of truth for the current candidate.
 6. Historical reports: the V037 GO/NO-GO report and Sprint 43 technical/security/privacy/source reports are older than the later Path A closeout. Preserve them as historical evidence, but mark them superseded wherever they conflict with later dated evidence.
 
 ## Release decision
