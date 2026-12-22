@@ -1,0 +1,458 @@
+{
+  "schema_version": 1,
+  "status": "STATIC_EXACT_PACKAGE_SCAN_ONLY_NOT_RUNTIME_PRIVACY_APPROVAL",
+  "archive": "C:/Users/atnkh/AppData/Local/Temp/ci_artifact/extracted/dist/pornguard-ai-0.14.2-public-beta-single-source.zip",
+  "archive_sha256": "074c2c8d07427b8d5d3960d487f580244580718d32ed5f8083eb72355665f73f",
+  "archive_file_count": 54,
+  "source_files_scanned": 44,
+  "source_files": [
+    {
+      "path": "CANDIDATE_ASSET_PROVENANCE.json",
+      "sha256": "4b93d4976eb05665d3f988ea28f0415a81700636008924fc6bc2685f3799ddf7",
+      "bytes": 1685
+    },
+    {
+      "path": "DISTRIBUTION_STATUS.json",
+      "sha256": "0ad5a701b62312cde179a4174c372e9646c4947600baf35ae8fcb680483cdc7a",
+      "bytes": 252
+    },
+    {
+      "path": "activity.js",
+      "sha256": "5ff0eaa11351d8c7a6df68e86b0215441594a9ffe15f201d977d605423ae9c5b",
+      "bytes": 7168
+    },
+    {
+      "path": "ai_config.js",
+      "sha256": "26ea3044424b5604f46f70a9b5d887331222cbc43aac389dc0b702eaa956f862",
+      "bytes": 279
+    },
+    {
+      "path": "ai_status.js",
+      "sha256": "6cf83e3c70de7f1a8f30d6e7a2af3864f63a1627096a559b9f7aa8a45348d931",
+      "bytes": 4121
+    },
+    {
+      "path": "background.js",
+      "sha256": "3a39b16797686af492efba75151176aa79a57e650d894a3942b565a2ee5836d4",
+      "bytes": 25515
+    },
+    {
+      "path": "backup.js",
+      "sha256": "586225083969ef05e9413b23b7ae6200623cae05c218c742d9707cdd8e210464",
+      "bytes": 7055
+    },
+    {
+      "path": "blocked.html",
+      "sha256": "5031fe13f524cdf5bb410b5da311c98fd0cf4f60ae2174d3f1aecdac5658655b",
+      "bytes": 8005
+    },
+    {
+      "path": "blocked.js",
+      "sha256": "23b60e5fb1129d48f8031c72986592ee1df13b39c497ab4c0936477d018879f8",
+      "bytes": 2072
+    },
+    {
+      "path": "blocklist-meta.json",
+      "sha256": "a2fd1f269113cceada34d4ddeca85666411063b62b9359550a930bb48d750947",
+      "bytes": 162
+    },
+    {
+      "path": "blocklist-provenance.json",
+      "sha256": "fb265fa825dcb93c8ba91aaf395d866e55522580cc29f9637db96a0194bcdefb",
+      "bytes": 872
+    },
+    {
+      "path": "bulk_import.js",
+      "sha256": "fe96866e39ba6b77ec71d8ecdc758e521b7f92aad0b22b0b562b8fb272b5e7aa",
+      "bytes": 1508
+    },
+    {
+      "path": "categories.json",
+      "sha256": "541cb55a7517bfd906700e684148eaa9205be8aa7b6b77678107bff1749f3ea9",
+      "bytes": 1519
+    },
+    {
+      "path": "classification_contract_v2.js",
+      "sha256": "643df76e83ea86c94a98febcee9c46b4cdf6e6c950bd36f3291eff1ee068a7ff",
+      "bytes": 11009
+    },
+    {
+      "path": "commitment.js",
+      "sha256": "677b3b05dee6c2b04657c6baedd0ce2f5936cba8605263acf3dcc9e2dc78bfd8",
+      "bytes": 7029
+    },
+    {
+      "path": "content.css",
+      "sha256": "41b1e6a7eeae7ccfbd6d71efe665719a517e6197e4761205d9d0276360566beb",
+      "bytes": 2365
+    },
+    {
+      "path": "content.js",
+      "sha256": "95b9a8d060f59ed820ba80e78e198e420bcf8992e6c1216d3113e3c61653c016",
+      "bytes": 44832
+    },
+    {
+      "path": "context_fusion.js",
+      "sha256": "71c30ee2f42aeb735b7dabb48ee611727d515d3ca3506fbf64714ab7e867dbab",
+      "bytes": 5776
+    },
+    {
+      "path": "design_system.css",
+      "sha256": "4395e489fd8bbcdb12e931a6f79fc4334bce7167d08dcff988b7d956ac3d6cac",
+      "bytes": 465
+    },
+    {
+      "path": "diagnostics.js",
+      "sha256": "d473bdfc0f65d8d18ab9f9c4dc01b8264461f5c311bb912bf127dd3d182a8b71",
+      "bytes": 4340
+    },
+    {
+      "path": "domains.js",
+      "sha256": "d6d457fe6b6ca7aad3e31e9787c710c98dabce4fc3a1744f8385a6764fa53db8",
+      "bytes": 11052
+    },
+    {
+      "path": "evidence.js",
+      "sha256": "e40acdb0f7042bd3ea9e0d2da74ca8e864c3f3687fa098a752c0028cd30f06cc",
+      "bytes": 7272
+    },
+    {
+      "path": "keywords.js",
+      "sha256": "f983c4c7f2cef97f06c4b94c422e961cbc09720810cab866aff01c2411c65a4f",
+      "bytes": 9680
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "58e46b39d01bdb7269eb6a3d18f3e9318f3a369df8fea01d6d1c68e3daa8efe6",
+      "bytes": 1577
+    },
+    {
+      "path": "message_validation.js",
+      "sha256": "611cfd04f12101e03d6574778143300faf167dc071e10ff4fc4b22f059a523e3",
+      "bytes": 1577
+    },
+    {
+      "path": "moderation_policy.js",
+      "sha256": "80d81b41ba9f8efa39f87998a3f275cbbdb323b18e7603068b791b81b93b138e",
+      "bytes": 13649
+    },
+    {
+      "path": "notsosafety_policy.js",
+      "sha256": "53045bb0d2e11abf31fe1ddf8a6c0fc8e992e14fd489d69ee97923dffb193274",
+      "bytes": 4485
+    },
+    {
+      "path": "onboarding.html",
+      "sha256": "de01343bcdd286500ea4555aa896c1a5d41d8ffc7ce9f0e6dd4648e8080134f8",
+      "bytes": 8351
+    },
+    {
+      "path": "onboarding.js",
+      "sha256": "97ec9b7f6557e1c0f06324dbc90c66107b63a61aeeda734d8d4d33fe69873ae4",
+      "bytes": 3594
+    },
+    {
+      "path": "options.html",
+      "sha256": "2a53f75f163cdc00c0cb389b463ccb72e21abd17008497fc11bbd0987e4ccb7e",
+      "bytes": 23310
+    },
+    {
+      "path": "options.js",
+      "sha256": "c6aeb3b595cff2195c9cf4396be64dea61b9252efecc85e9daa4ab6315b92e5d",
+      "bytes": 26477
+    },
+    {
+      "path": "policy.js",
+      "sha256": "eb9d6be435bf9fa1e3df770f0df84e3ea4ae78e35a4601c992a6a9872bf83a78",
+      "bytes": 11214
+    },
+    {
+      "path": "popup.html",
+      "sha256": "d8482c6fd1f1be39ac1c079a01f651002b5a038e618b14ae717a2918ebcb13eb",
+      "bytes": 3126
+    },
+    {
+      "path": "popup.js",
+      "sha256": "03db093c888ce3fd17e4d29bdf6dd34e99c0bedcc082244641e3d369d9105e78",
+      "bytes": 3661
+    },
+    {
+      "path": "provider_factory.js",
+      "sha256": "770d527cdc2c2b038f9fbc5795402849c2f16ff073807e352b6a1b53fbfe6927",
+      "bytes": 713
+    },
+    {
+      "path": "provider_factory_public.js",
+      "sha256": "770d527cdc2c2b038f9fbc5795402849c2f16ff073807e352b6a1b53fbfe6927",
+      "bytes": 713
+    },
+    {
+      "path": "psl_data.js",
+      "sha256": "dead1f96af5589bb45128a6d811d927e34557a3bffe12d0b17449588b565b7fb",
+      "bytes": 153440
+    },
+    {
+      "path": "queue.js",
+      "sha256": "3c3353276a08d098f8da0443929ad058e32d406bea31857f438524bb793d6d43",
+      "bytes": 682
+    },
+    {
+      "path": "rules.js",
+      "sha256": "6770da1f28f0b05ca11e5376ac0eb3e640cd0fda77a8e10998d04492bdf57bf0",
+      "bytes": 13467
+    },
+    {
+      "path": "rules/adult.json",
+      "sha256": "fe8babf088da9b55cfd34c655ff183f7e388607de2c922100c961dfed8af1de0",
+      "bytes": 1508542
+    },
+    {
+      "path": "settings.js",
+      "sha256": "ef7911d5c1a085475bdb21fdfd73100af28a08b65cf6c0789a5fa525e54b4b5a",
+      "bytes": 14683
+    },
+    {
+      "path": "shorts_settings.js",
+      "sha256": "8cef7ad438f0e6910e2783fdd48ef098b653ad40a10d19ca341d0c8228657ff9",
+      "bytes": 2283
+    },
+    {
+      "path": "signed_update.js",
+      "sha256": "7f67a109812d9f85e71d904ab7f6635a1fc835b5cc93e0410fa554498eb6b93c",
+      "bytes": 9851
+    },
+    {
+      "path": "site_export.js",
+      "sha256": "324f66d128d9fb7d84bba1869f119e8f7594c95db8714ec1ffe18b73ea5f8b47",
+      "bytes": 2363
+    }
+  ],
+  "api_totals": {
+    "chrome_storage_local": 33,
+    "chrome_storage_sync": 0,
+    "chrome_storage_session": 0,
+    "browser_storage_local": 0,
+    "browser_storage_sync": 0,
+    "indexeddb": 0,
+    "localstorage": 0,
+    "sessionstorage": 0,
+    "fetch_calls": 3,
+    "xmlhttprequest": 0,
+    "websocket": 0,
+    "send_beacon": 0,
+    "event_source": 0
+  },
+  "locations": {
+    "chrome_storage_local": [
+      {
+        "file": "activity.js",
+        "hits": [
+          {
+            "line": 4,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "file": "background.js",
+        "hits": [
+          {
+            "line": 146,
+            "count": 1
+          },
+          {
+            "line": 160,
+            "count": 1
+          },
+          {
+            "line": 254,
+            "count": 1
+          },
+          {
+            "line": 271,
+            "count": 1
+          },
+          {
+            "line": 371,
+            "count": 1
+          },
+          {
+            "line": 396,
+            "count": 1
+          },
+          {
+            "line": 431,
+            "count": 1
+          },
+          {
+            "line": 563,
+            "count": 1
+          },
+          {
+            "line": 644,
+            "count": 1
+          },
+          {
+            "line": 652,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "file": "content.js",
+        "hits": [
+          {
+            "line": 251,
+            "count": 1
+          },
+          {
+            "line": 261,
+            "count": 1
+          },
+          {
+            "line": 285,
+            "count": 1
+          },
+          {
+            "line": 289,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "file": "onboarding.js",
+        "hits": [
+          {
+            "line": 40,
+            "count": 1
+          },
+          {
+            "line": 49,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "file": "options.js",
+        "hits": [
+          {
+            "line": 3,
+            "count": 1
+          },
+          {
+            "line": 425,
+            "count": 1
+          },
+          {
+            "line": 476,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "file": "popup.js",
+        "hits": [
+          {
+            "line": 28,
+            "count": 1
+          },
+          {
+            "line": 60,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "file": "settings.js",
+        "hits": [
+          {
+            "line": 87,
+            "count": 1
+          },
+          {
+            "line": 104,
+            "count": 1
+          },
+          {
+            "line": 142,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "file": "signed_update.js",
+        "hits": [
+          {
+            "line": 192,
+            "count": 1
+          },
+          {
+            "line": 193,
+            "count": 1
+          },
+          {
+            "line": 201,
+            "count": 1
+          },
+          {
+            "line": 202,
+            "count": 1
+          },
+          {
+            "line": 207,
+            "count": 1
+          },
+          {
+            "line": 208,
+            "count": 1
+          },
+          {
+            "line": 216,
+            "count": 1
+          },
+          {
+            "line": 217,
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "fetch_calls": [
+      {
+        "file": "background.js",
+        "hits": [
+          {
+            "line": 203,
+            "count": 1
+          },
+          {
+            "line": 217,
+            "count": 1
+          },
+          {
+            "line": 241,
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  "external_url_literal_count": 9,
+  "distinct_external_url_host_literal_count": 8,
+  "external_url_host_names_emitted": false,
+  "manifest_permissions": [
+    "storage",
+    "declarativeNetRequest",
+    "alarms"
+  ],
+  "manifest_host_permissions": [
+    "<all_urls>"
+  ],
+  "all_urls_host_permission": true,
+  "limitations": [
+    "Lexical scan of the ZIP does not observe runtime requests or redirects.",
+    "A fetch call can target a local extension resource or an external URL; call sites require classification.",
+    "Live Chrome and Edge network observation on clean profiles remains required.",
+    "A zero count for one API name does not prove equivalent behavior is absent through another API."
+  ]
+}

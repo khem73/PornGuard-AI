@@ -1,6 +1,6 @@
 # PornGuard AI — Release Readiness Register
 
-**Last updated:** 21 December 2026  
+**Last updated:** 22 December 2026 (Sprint 31.1 reconciliation)  
 **Current decision:** **NO-GO for public distribution, store submission or commercial launch.**
 
 This register separates repository facts, publisher declarations,
@@ -21,8 +21,8 @@ advice.
 | NudeNet | Excluded | Do not add back without separate rights clearance |
 | Edge exact-ZIP acceptance (model-backed) | **PASS — 27/27** | Clean Edge profile; tools/qual_modelbacked_edge.json |
 | Chrome exact-ZIP acceptance (model-backed) | **PASS — 27/27** | Clean Chrome profile; tools/qual_modelbacked_chrome.json |
-| Edge exact-ZIP acceptance (model-free) | **PASS — 17/17** | Clean Edge profile; tools/qual_public_edge.json |
-| Chrome exact-ZIP acceptance (model-free) | **PASS — 17/17** | Clean Chrome profile; tools/qual_public_chrome.json |
+| Edge exact-ZIP acceptance (model-free) | **PASS — 16/16** | Clean Edge profile; exact CI ZIP SHA-256 074c2c8d07427b8d5d3960d487f580244580718d32ed5f8083eb72355665f73f; tools/package_zip_browser_test_report.json (Edge 159.0.4402.72) |
+| Chrome exact-ZIP acceptance (model-free) | **PASS — 16/16** | Clean Chrome profile; exact CI ZIP SHA-256 074c2c8d07427b8d5d3960d487f580244580718d32ed5f8083eb72355665f73f; tools/package_zip_browser_test_chrome_report.json (Chrome 159.0.8154.113) |
 | Real model inference | **PASS for source-tree smoke fixtures** | Pinned FP32 model, four outputs, WASM provider and messaging path exercised in Edge and Chrome. Actual ZIP installation/inference remains unverified. |
 | Project-specific precision/recall | **NOT MEASURED** | Do not claim an accuracy percentage |
 | Real video-feed coverage | **NOT VERIFIED** | Test only supported surfaces using benign fixtures |

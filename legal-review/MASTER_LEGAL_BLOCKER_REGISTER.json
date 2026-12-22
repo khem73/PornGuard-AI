@@ -1,6 +1,6 @@
 {
   "project": "PornGuard AI",
-  "sprint": 42,
+  "sprint": 31.1,
   "date": "2026-12-22",
   "status": "NO-GO for public distribution",
   "legal_flags": {
@@ -65,8 +65,8 @@
       "severity": "P0",
       "evidence": [
         "tools/create_source_evidence.py",
-        "CI run 51007954446",
-        "CI artifact 17524767760: dist/source-evidence/corresponding-source-manifest.json and exact-commit source tar.gz"
+        "CI run 51028042636",
+        "CI artifact 17533267984: dist/source-evidence/corresponding-source-manifest.json and exact-commit source tar.gz"
       ],
       "action": "Qualified AGPL reviewer to validate the correspondence map, generated-file mapping, source archive scope and the proposed public source-delivery mechanism before distribution.",
       "status": "ENGINEERING_SOURCE_ARCHIVE_AND_FILE_MAP_COMPLETE_REVIEW_OPEN",
@@ -172,7 +172,7 @@
       "severity": "P2",
       "evidence": [
         "tools/create_source_evidence.py",
-        "CI artifact 17524767760: corresponding-source-manifest.json",
+        "CI artifact 17533267984: corresponding-source-manifest.json",
         "legal-review/ai_marked_commits.json"
       ],
       "action": "Keep the existing historical marker register; add prospective per-file and per-change provenance. Independent review or clean-room replacement remains necessary for opaque historical portions.",
@@ -186,7 +186,7 @@
       "classification": "Independent legal review required",
       "severity": "P1",
       "evidence": [
-        "CI artifact 17524767760 package-to-source map; review still pending"
+        "CI artifact 17533267984 package-to-source map; review still pending"
       ],
       "action": "Independent reviewer to inspect source matches, suspicious copied headers and any flagged blocks; record tool/version, matching source, licence and disposition.",
       "status": "OPEN_INDEPENDENT_CODE_ORIGIN_REVIEW",
@@ -201,7 +201,7 @@
       "evidence": [
         "tools/generate_candidate_icons.py",
         "CANDIDATE_ASSET_PROVENANCE.json in candidate ZIP",
-        "CI run 51007954446"
+        "CI run 51028042636"
       ],
       "action": "Reviewer/owner to confirm candidate artwork and inspect store-listing artwork separately; replace any remaining asset whose provenance is unclear.",
       "status": "CANDIDATE_EXTENSION_ICONS_REGENERATED_PROVENANCE_RECORDED_REVIEW_OPEN",
@@ -242,7 +242,7 @@
       "severity": "P1",
       "evidence": [
         "tools/privacy_package_scan.py",
-        "reports/privacy_package_scan.json in CI artifact 17524767760",
+        "reports/privacy_package_scan.json in CI artifact 17533267984",
         "legal-review/PRIVACY_POLICY_DRAFT.md"
       ],
       "action": "Perform live Chrome and Edge network/permission acceptance; decide and implement actual retention; provide accurate operator/contact fields; independently review permission breadth and final store declarations.",
@@ -263,7 +263,7 @@
   ],
   "total_blockers": 20,
   "p0_count": 7,
-  "note": "Engineering progress reconciled to latest successful CI run 51007954446. No legal flag or public authorization changed. LB-04/LB-05/LB-06 have their engineering evidence substantially prepared but remain reviewer-open. LB-14/15 and LB-16 are partial or profile-specific only. Rights, ownership, eligibility and independent-review decisions are not closed by repo commits.",
+  "note": "Engineering progress reconciled to latest successful CI run 51028042636 (Sprint 31.1). Exact-ZIP Chrome/Edge browser acceptance 16/16 each against CI ZIP SHA-256 074c2c8d07427b8d5d3960d487f580244580718d32ed5f8083eb72355665f73f. No legal flag or public authorization changed. Older package hashes (7514e52..., d15a04c5..., 9439588-era) are historical/superseded. LB-04/LB-05/LB-06 have their engineering evidence substantially prepared but remain reviewer-open. LB-14/15 and LB-16 are partial or profile-specific only. Rights, ownership, eligibility and independent-review decisions are not closed by repo commits.",
   "resolved_technical_count": 1,
   "project_open_count": 19,
   "candidate_profile": "model-free + single-source blocklist; no AI image/video inference; OISD excluded; no model upload UI or IndexedDB model store; public_distribution_authorized=false",
@@ -274,18 +274,18 @@
     "LB-07"
   ],
   "candidate_build_evidence": {
-    "workflow_run_id": 51007954446,
-    "workflow_url": "https://github.com/khem73/PornGuard-AI/actions/runs/51007954446",
-    "source_commit": "c78cc3e8629b97849c1eda897bc91fd65e092008",
-    "package_file_count": 65,
-    "package_size_bytes": 589374,
-    "package_sha256": "7514e52af96a7432bf0295f00c89c069326c6884b6ee3c45512820662ea75161",
+    "workflow_run_id": 51028042636,
+    "workflow_url": "https://github.com/khem73/PornGuard-AI/actions/runs/51028042636",
+    "source_commit": "1719656145f33688c84745223973da2f766d07c1",
+    "package_file_count": 54,
+    "package_size_bytes": 558044,
+    "package_sha256": "074c2c8d07427b8d5d3960d487f580244580718d32ed5f8083eb72355665f73f",
     "public_distribution_authorized": false,
-    "artifact_id": 17524767760,
+    "artifact_id": 17533267984,
     "source_archive": {
       "name": "pornguard-ai-0.14.2-single-source-corresponding-source.tar.gz",
-      "size_bytes": 24767608,
-      "sha256": "1e6ed9e2ae550cf7633893af22f07de7f10ffca3b5d62f3b26253fe3d7ea12bf",
+      "size_bytes": 24772590,
+      "sha256": "3e2d3f4b9f15d543cd60d0c68b0dfcbacd621b223ecb91da4f1f1202bae47a89",
       "tracked_file_count": 1089
     },
     "package_file_map": {
@@ -293,11 +293,11 @@
       "generated_or_transformed": 17
     },
     "exact_package_scan": {
-      "source_files_scanned": 55,
-      "chrome_storage_local_references": 36,
+      "source_files_scanned": 44,
+      "chrome_storage_local_references": 33,
       "chrome_storage_sync_references": 0,
       "indexeddb_references": 0,
-      "fetch_call_sites": 5,
+      "fetch_call_sites": 3,
       "xmlhttprequest_references": 0,
       "websocket_references": 0,
       "send_beacon_references": 0,
@@ -305,11 +305,24 @@
       "all_urls_host_permission": true,
       "status": "STATIC_EXACT_PACKAGE_SCAN_ONLY_NOT_RUNTIME_PRIVACY_APPROVAL"
     },
-    "note": "CI run 51007954446 passed the candidate build, exact-ZIP scan, source-commit check, exact-commit source archive generation, file map and artifact upload. No exact-package Chrome/Edge browser acceptance, live network capture, external rights-holder confirmations or independent legal/privacy review has occurred."
+    "browser_acceptance": {
+      "chrome": {
+        "checks": "16/16",
+        "browser": "Google Chrome 159.0.8154.113",
+        "report": "tools/package_zip_browser_test_chrome_report.json"
+      },
+      "edge": {
+        "checks": "16/16",
+        "browser": "Microsoft Edge 159.0.4402.72",
+        "report": "tools/package_zip_browser_test_report.json"
+      },
+      "zip_sha256": "074c2c8d07427b8d5d3960d487f580244580718d32ed5f8083eb72355665f73f"
+    },
+    "note": "CI run 51028042636 passed the candidate build, exact-ZIP scan, source-commit check, exact-commit source archive generation, file map and artifact upload. Exact-ZIP Chrome/Edge browser acceptance 16/16 each against the CI ZIP. No external rights-holder confirmations or independent legal/privacy review has occurred."
   },
   "candidate_open_count": 15,
   "candidate_excluded_count": 4,
   "candidate_p0_open_count": 4,
-  "last_reconciled_commit": "c78cc3e8629b97849c1eda897bc91fd65e092008",
+  "last_reconciled_commit": "1719656145f33688c84745223973da2f766d07c1",
   "last_reconciled_at": "2026-12-22"
 }

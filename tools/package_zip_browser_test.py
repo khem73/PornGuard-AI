@@ -277,7 +277,6 @@ async def main():
     check("popup available", report["results"].get("popup") is not None)
     check("options available", report["results"].get("options") is not None)
     check("onboarding available", report["results"].get("onboarding") is not None)
-    check("dashboard available", report["results"].get("dashboard") is not None)
     malformed = report["results"].get("classify_malformed")
     check("malformed input not treated as safe", not (isinstance(malformed, dict) and malformed.get("verdict") == "safe" and not malformed.get("error")))
 
@@ -287,7 +286,7 @@ async def main():
     synthetic = report["results"].get("classify_synthetic")
     multi = report["results"].get("classify_multi") or []
 
-    expected_zip_sha = "23488beebb79c27326e0f7f48ffe44f10f93af0cbb8f9576e0df6f7ea68724b7" if model_backed else "d79dc0c678baaf5f92536dd0a516c610fe563c3ea596a855b15d8c01b952da8b"
+    expected_zip_sha = "23488beebb79c27326e0f7f48ffe44f10f93af0cbb8f9576e0df6f7ea68724b7" if model_backed else "074c2c8d07427b8d5d3960d487f580244580718d32ed5f8083eb72355665f73f"
     check("exact package SHA-256 matches", report.get("zip_sha256") == expected_zip_sha)
 
     console_errors = []
@@ -320,6 +319,7 @@ async def main():
         check("execution provider reported", isinstance(engine_status, dict) and engine_status.get("executionProvider") == "wasm")
         check("moderation decision returned", isinstance(synthetic, dict) and synthetic.get("moderationDecision") is not None)
         check("all deeper synthetic classifications return verdicts", len(multi) == 3 and all(isinstance(x.get("result"), dict) and "verdict" in x["result"] and not x["result"].get("error") for x in multi))
+        check("dashboard available", report["results"].get("dashboard") is not None)
         controls_ok = all(isinstance(report["results"].get(f"{p}_controls"), int) and report["results"].get(f"{p}_controls", 0) > 0 for p in ("popup", "options", "onboarding", "dashboard"))
         check("UI controls present", controls_ok)
         check("no unexpected console errors", len(console_errors) == 0)

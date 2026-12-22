@@ -1,0 +1,661 @@
+{
+  "schema_version": 1,
+  "status": "STATIC_SOURCE_SCAN_ONLY_NOT_RUNTIME_PRIVACY_APPROVAL",
+  "scan_scope": "extension source files with suffixes .js, .mjs, .html, .css, .json; blocklist/PSL data excluded",
+  "files_scanned": 63,
+  "source_files": [
+    {
+      "path": "activity.js",
+      "sha256": "5ff0eaa11351d8c7a6df68e86b0215441594a9ffe15f201d977d605423ae9c5b",
+      "bytes": 7168
+    },
+    {
+      "path": "ai_config.js",
+      "sha256": "9cecba13e4a652efa225d58bc09ab801ac2f50a2712a6a36d55741eadded98c8",
+      "bytes": 579
+    },
+    {
+      "path": "ai_config_notsosafety_experimental.js",
+      "sha256": "56c810b999100910c8fade63e944a526a306514bb148ea033aac81fe2ea3721e",
+      "bytes": 410
+    },
+    {
+      "path": "ai_config_owen_xs.js",
+      "sha256": "259f07156503f44a5fb060df93ad68fb23d45c369e74b88e3052304d6f665633",
+      "bytes": 549
+    },
+    {
+      "path": "ai_orchestrator.js",
+      "sha256": "81433bcd8fe82893dee5f46da0b414a06b16a48cbeed8affc8aaacbd6fb88e76",
+      "bytes": 4260
+    },
+    {
+      "path": "ai_status.js",
+      "sha256": "6cf83e3c70de7f1a8f30d6e7a2af3864f63a1627096a559b9f7aa8a45348d931",
+      "bytes": 4121
+    },
+    {
+      "path": "background.js",
+      "sha256": "9dbfc2587eb87c05b9a6c889c1f8f6ecf817e22d7ed8aa3c49e06606959da78b",
+      "bytes": 30849
+    },
+    {
+      "path": "backup.js",
+      "sha256": "586225083969ef05e9413b23b7ae6200623cae05c218c742d9707cdd8e210464",
+      "bytes": 7055
+    },
+    {
+      "path": "blocked.html",
+      "sha256": "5031fe13f524cdf5bb410b5da311c98fd0cf4f60ae2174d3f1aecdac5658655b",
+      "bytes": 8005
+    },
+    {
+      "path": "blocked.js",
+      "sha256": "23b60e5fb1129d48f8031c72986592ee1df13b39c497ab4c0936477d018879f8",
+      "bytes": 2072
+    },
+    {
+      "path": "bulk_import.js",
+      "sha256": "fe96866e39ba6b77ec71d8ecdc758e521b7f92aad0b22b0b562b8fb272b5e7aa",
+      "bytes": 1508
+    },
+    {
+      "path": "candidate_adapter_experimental.js",
+      "sha256": "f1895675a1b1183b63007eb4d628293024a606672b40efa7ead983c004bc24c1",
+      "bytes": 2793
+    },
+    {
+      "path": "categories.json",
+      "sha256": "541cb55a7517bfd906700e684148eaa9205be8aa7b6b77678107bff1749f3ea9",
+      "bytes": 1519
+    },
+    {
+      "path": "classification_contract_v2.js",
+      "sha256": "643df76e83ea86c94a98febcee9c46b4cdf6e6c950bd36f3291eff1ee068a7ff",
+      "bytes": 11009
+    },
+    {
+      "path": "commitment.js",
+      "sha256": "677b3b05dee6c2b04657c6baedd0ce2f5936cba8605263acf3dcc9e2dc78bfd8",
+      "bytes": 7029
+    },
+    {
+      "path": "content.css",
+      "sha256": "41b1e6a7eeae7ccfbd6d71efe665719a517e6197e4761205d9d0276360566beb",
+      "bytes": 2365
+    },
+    {
+      "path": "content.js",
+      "sha256": "95b9a8d060f59ed820ba80e78e198e420bcf8992e6c1216d3113e3c61653c016",
+      "bytes": 44832
+    },
+    {
+      "path": "context_fusion.js",
+      "sha256": "71c30ee2f42aeb735b7dabb48ee611727d515d3ca3506fbf64714ab7e867dbab",
+      "bytes": 5776
+    },
+    {
+      "path": "context_intelligence.js",
+      "sha256": "4dd4a774675776a801daff66d1c0408839f93d862d9402d1bd4ae6af8e61bc71",
+      "bytes": 3789
+    },
+    {
+      "path": "dashboard.html",
+      "sha256": "fdbc1fb0e9ceeed9ba8dfe738bf1cd499283cc7d2e43a952948e73af7069bd5c",
+      "bytes": 18127
+    },
+    {
+      "path": "dashboard.js",
+      "sha256": "8e6c59def2768d587f665f85ea4419697a7bccd6eeb1d52f0e55d73db073fb1a",
+      "bytes": 50234
+    },
+    {
+      "path": "demo.css",
+      "sha256": "b15f60cf03d8bdf91557151beaa5b1aaeb7b7a2641bcc9a7cfa95d0f4518c5bc",
+      "bytes": 3978
+    },
+    {
+      "path": "demo.html",
+      "sha256": "3e85c51494216e279457854924871c33e63c3a8e5681dce46d4d4b35167963a0",
+      "bytes": 5391
+    },
+    {
+      "path": "demo.js",
+      "sha256": "4e2b1959161461ec6897c5ec97f80a77ef1e48f96cb1983f2a726d2411601b63",
+      "bytes": 26541
+    },
+    {
+      "path": "design_system.css",
+      "sha256": "4395e489fd8bbcdb12e931a6f79fc4334bce7167d08dcff988b7d956ac3d6cac",
+      "bytes": 465
+    },
+    {
+      "path": "diagnostics.js",
+      "sha256": "d473bdfc0f65d8d18ab9f9c4dc01b8264461f5c311bb912bf127dd3d182a8b71",
+      "bytes": 4340
+    },
+    {
+      "path": "domains.js",
+      "sha256": "d6d457fe6b6ca7aad3e31e9787c710c98dabce4fc3a1744f8385a6764fa53db8",
+      "bytes": 11052
+    },
+    {
+      "path": "engine.js",
+      "sha256": "3a866d198ab31feef1d94eb51b5a1adce2ed00a8f7ade78da1b22b36d7d74cfe",
+      "bytes": 8499
+    },
+    {
+      "path": "engine_owen_xs.js",
+      "sha256": "5b94bf3ee092987383654b0284a02a2304e4cd65a46fc14d2b8dc89ff2ce6879",
+      "bytes": 5448
+    },
+    {
+      "path": "evidence.js",
+      "sha256": "e40acdb0f7042bd3ea9e0d2da74ca8e864c3f3687fa098a752c0028cd30f06cc",
+      "bytes": 7272
+    },
+    {
+      "path": "keywords.js",
+      "sha256": "f983c4c7f2cef97f06c4b94c422e961cbc09720810cab866aff01c2411c65a4f",
+      "bytes": 9680
+    },
+    {
+      "path": "local_model_loader.js",
+      "sha256": "a3254bbb79b0889ac88dc758f05f723795f90a4de4be61a7bd78c0513b965404",
+      "bytes": 2553
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "6b05d3977c67b1108cbb47b78dc9e20db5a856b30975bfb68fa1abb8eb27f289",
+      "bytes": 1532
+    },
+    {
+      "path": "message_validation.js",
+      "sha256": "611cfd04f12101e03d6574778143300faf167dc071e10ff4fc4b22f059a523e3",
+      "bytes": 1577
+    },
+    {
+      "path": "model_capabilities.js",
+      "sha256": "7b34a1007885299a4dfe345a8c8fbfae6195094c9348df19e066933f4f09ee1b",
+      "bytes": 11587
+    },
+    {
+      "path": "model_consensus.js",
+      "sha256": "fbb2c702130713c85f6f6e7a70b901c33ae5cd865aa41463a5484bc4c60d4caf",
+      "bytes": 4582
+    },
+    {
+      "path": "model_notsosafety.js",
+      "sha256": "1e93e9d2cd51bcc4365025440695d7c13e6f76c1ffcf8babc8bea888831e5d9d",
+      "bytes": 10398
+    },
+    {
+      "path": "model_owen_xs.js",
+      "sha256": "d836ea5b082262be0e84410ff4a2dd2c2f85bc4430b450631a1a98ae4c1a9455",
+      "bytes": 10134
+    },
+    {
+      "path": "model_provenance.json",
+      "sha256": "bbb5961a58dad8c4842ee62b78a3213e255101b304cd9cfff37384094ce32485",
+      "bytes": 1567
+    },
+    {
+      "path": "moderation_policy.js",
+      "sha256": "80d81b41ba9f8efa39f87998a3f275cbbdb323b18e7603068b791b81b93b138e",
+      "bytes": 13649
+    },
+    {
+      "path": "notsosafety_manifest.js",
+      "sha256": "951856dd1a8765b82fdfbbbdade9d8cce61bce1286bf063f6df80c78ed7e8302",
+      "bytes": 716
+    },
+    {
+      "path": "notsosafety_policy.js",
+      "sha256": "53045bb0d2e11abf31fe1ddf8a6c0fc8e992e14fd489d69ee97923dffb193274",
+      "bytes": 4485
+    },
+    {
+      "path": "offscreen.html",
+      "sha256": "8d91298926cde9dad57c82308040890ed0ef57c1a372bca97ad18cf2d3dc0a39",
+      "bytes": 266
+    },
+    {
+      "path": "offscreen.js",
+      "sha256": "794093cca07682f1553a472824f9bd0f480ef4c43744c389c525b3ae0dfbeceb",
+      "bytes": 23469
+    },
+    {
+      "path": "onboarding.html",
+      "sha256": "863189315f9c0148745814ad72deacde0585c0168d2889bf515bfac145d0cd55",
+      "bytes": 8232
+    },
+    {
+      "path": "onboarding.js",
+      "sha256": "97ec9b7f6557e1c0f06324dbc90c66107b63a61aeeda734d8d4d33fe69873ae4",
+      "bytes": 3594
+    },
+    {
+      "path": "options.html",
+      "sha256": "124d4426cb0693597a5b946ef49b0ec297d0f79b401f4ca83c9eb56a15a99fc5",
+      "bytes": 24220
+    },
+    {
+      "path": "options.js",
+      "sha256": "2d997a9213f7b549ea3ee61ccf13fad6f6f682e912e5a481f285629a048c263a",
+      "bytes": 29079
+    },
+    {
+      "path": "policy.js",
+      "sha256": "eb9d6be435bf9fa1e3df770f0df84e3ea4ae78e35a4601c992a6a9872bf83a78",
+      "bytes": 11214
+    },
+    {
+      "path": "popup.html",
+      "sha256": "4b217a52de0987c1894252aef132058b7a3300b7071308a3b146adcf47d7b3db",
+      "bytes": 3193
+    },
+    {
+      "path": "popup.js",
+      "sha256": "b7e71f0d701a8a544f1121248f11a19479ed961d51626ae2fdb146bf839b0cfe",
+      "bytes": 3987
+    },
+    {
+      "path": "provider_factory.js",
+      "sha256": "89955cb49755590df30590874adba335707c64c3202568b1df176083cdf1a28e",
+      "bytes": 6528
+    },
+    {
+      "path": "provider_factory_experimental.js",
+      "sha256": "0a2e497fab5bf7f75e1bc51eac07b9b34a1a4cc792eb62b4d105ae1b84c535df",
+      "bytes": 5931
+    },
+    {
+      "path": "provider_factory_public.js",
+      "sha256": "770d527cdc2c2b038f9fbc5795402849c2f16ff073807e352b6a1b53fbfe6927",
+      "bytes": 713
+    },
+    {
+      "path": "queue.js",
+      "sha256": "3c3353276a08d098f8da0443929ad058e32d406bea31857f438524bb793d6d43",
+      "bytes": 682
+    },
+    {
+      "path": "rules.js",
+      "sha256": "6770da1f28f0b05ca11e5376ac0eb3e640cd0fda77a8e10998d04492bdf57bf0",
+      "bytes": 13467
+    },
+    {
+      "path": "settings.js",
+      "sha256": "ef7911d5c1a085475bdb21fdfd73100af28a08b65cf6c0789a5fa525e54b4b5a",
+      "bytes": 14683
+    },
+    {
+      "path": "shorts_settings.js",
+      "sha256": "8cef7ad438f0e6910e2783fdd48ef098b653ad40a10d19ca341d0c8228657ff9",
+      "bytes": 2283
+    },
+    {
+      "path": "signed_update.js",
+      "sha256": "7f67a109812d9f85e71d904ab7f6635a1fc835b5cc93e0410fa554498eb6b93c",
+      "bytes": 9851
+    },
+    {
+      "path": "site_export.js",
+      "sha256": "324f66d128d9fb7d84bba1869f119e8f7594c95db8714ec1ffe18b73ea5f8b47",
+      "bytes": 2363
+    },
+    {
+      "path": "temporal_moderation.js",
+      "sha256": "7eeffc6c2b18d1681ceeebd54880753f1d40ae192d5dca3acb0162a90406f757",
+      "bytes": 4998
+    },
+    {
+      "path": "vendor/ort/ort-wasm-simd-threaded.mjs",
+      "sha256": "30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3",
+      "bytes": 24738
+    },
+    {
+      "path": "vendor/ort/ort.wasm.min.mjs",
+      "sha256": "c21d9c326d453a4a61398270c804d5979e118540597cb0c07f7b3d64e6098234",
+      "bytes": 53725
+    }
+  ],
+  "api_totals": {
+    "chrome_storage_local": 37,
+    "chrome_storage_sync": 0,
+    "chrome_storage_session": 0,
+    "browser_storage_local": 0,
+    "browser_storage_sync": 0,
+    "indexeddb": 2,
+    "localstorage": 0,
+    "sessionstorage": 0,
+    "fetch_calls": 12,
+    "xmlhttprequest": 2,
+    "websocket": 0,
+    "send_beacon": 0,
+    "event_source": 0
+  },
+  "locations": {
+    "chrome_storage_local": [
+      {
+        "file": "activity.js",
+        "hits": [
+          {
+            "line": 4,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "file": "background.js",
+        "hits": [
+          {
+            "line": 148,
+            "count": 1
+          },
+          {
+            "line": 162,
+            "count": 1
+          },
+          {
+            "line": 256,
+            "count": 1
+          },
+          {
+            "line": 273,
+            "count": 1
+          },
+          {
+            "line": 373,
+            "count": 1
+          },
+          {
+            "line": 398,
+            "count": 1
+          },
+          {
+            "line": 433,
+            "count": 1
+          },
+          {
+            "line": 717,
+            "count": 1
+          },
+          {
+            "line": 798,
+            "count": 1
+          },
+          {
+            "line": 806,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "file": "content.js",
+        "hits": [
+          {
+            "line": 251,
+            "count": 1
+          },
+          {
+            "line": 261,
+            "count": 1
+          },
+          {
+            "line": 285,
+            "count": 1
+          },
+          {
+            "line": 289,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "file": "dashboard.js",
+        "hits": [
+          {
+            "line": 817,
+            "count": 1
+          },
+          {
+            "line": 824,
+            "count": 1
+          },
+          {
+            "line": 1056,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "file": "demo.js",
+        "hits": [
+          {
+            "line": 639,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "file": "onboarding.js",
+        "hits": [
+          {
+            "line": 40,
+            "count": 1
+          },
+          {
+            "line": 49,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "file": "options.js",
+        "hits": [
+          {
+            "line": 3,
+            "count": 1
+          },
+          {
+            "line": 427,
+            "count": 1
+          },
+          {
+            "line": 490,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "file": "popup.js",
+        "hits": [
+          {
+            "line": 28,
+            "count": 1
+          },
+          {
+            "line": 60,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "file": "settings.js",
+        "hits": [
+          {
+            "line": 87,
+            "count": 1
+          },
+          {
+            "line": 104,
+            "count": 1
+          },
+          {
+            "line": 142,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "file": "signed_update.js",
+        "hits": [
+          {
+            "line": 192,
+            "count": 1
+          },
+          {
+            "line": 193,
+            "count": 1
+          },
+          {
+            "line": 201,
+            "count": 1
+          },
+          {
+            "line": 202,
+            "count": 1
+          },
+          {
+            "line": 207,
+            "count": 1
+          },
+          {
+            "line": 208,
+            "count": 1
+          },
+          {
+            "line": 216,
+            "count": 1
+          },
+          {
+            "line": 217,
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "fetch_calls": [
+      {
+        "file": "background.js",
+        "hits": [
+          {
+            "line": 205,
+            "count": 1
+          },
+          {
+            "line": 219,
+            "count": 1
+          },
+          {
+            "line": 243,
+            "count": 1
+          },
+          {
+            "line": 575,
+            "count": 1
+          },
+          {
+            "line": 637,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "file": "demo.js",
+        "hits": [
+          {
+            "line": 76,
+            "count": 1
+          },
+          {
+            "line": 489,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "file": "model_notsosafety.js",
+        "hits": [
+          {
+            "line": 69,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "file": "vendor/ort/ort-wasm-simd-threaded.mjs",
+        "hits": [
+          {
+            "line": 4,
+            "count": 1
+          },
+          {
+            "line": 10,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "file": "vendor/ort/ort.wasm.min.mjs",
+        "hits": [
+          {
+            "line": 6,
+            "count": 2
+          }
+        ]
+      }
+    ],
+    "indexeddb": [
+      {
+        "file": "local_model_loader.js",
+        "hits": [
+          {
+            "line": 1,
+            "count": 1
+          },
+          {
+            "line": 15,
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "xmlhttprequest": [
+      {
+        "file": "vendor/ort/ort-wasm-simd-threaded.mjs",
+        "hits": [
+          {
+            "line": 3,
+            "count": 1
+          },
+          {
+            "line": 4,
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  "external_url_literal_count": 19,
+  "distinct_external_url_host_literal_count": 14,
+  "external_url_host_names_emitted": false,
+  "manifest_permissions": [
+    "storage",
+    "declarativeNetRequest",
+    "alarms",
+    "offscreen"
+  ],
+  "manifest_optional_permissions": [],
+  "manifest_host_permissions": [
+    "<all_urls>"
+  ],
+  "all_urls_host_permission": true,
+  "limitations": [
+    "Lexical source scan does not observe runtime requests or redirects.",
+    "Packaged ZIP must be scanned separately to establish exact package correspondence.",
+    "Live Chrome and Edge network observation on clean browser profiles is still required.",
+    "A zero count for an API name does not prove the absence of equivalent behavior through another API."
+  ]
+}

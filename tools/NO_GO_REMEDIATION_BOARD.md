@@ -9,21 +9,27 @@ This board is the single working ledger for every currently registered NO-GO ite
 
 ## Current candidate profile
 
-**Model-free + one pinned blocklist-source candidate**
+**Model-free + one pinned blocklist-source candidate** (Sprint 31.1 reconciliation)
 
-- Candidate build, exact-ZIP scan and corresponding-source evidence passed in GitHub Actions run [51007954446](https://github.com/khem73/PornGuard-AI/actions/runs/51007954446) on source commit `c78cc3e8629b97849c1eda897bc91fd65e092008`.
-- ZIP: 65 files; 589,374 bytes.
-- SHA-256: `7514e52af96a7432bf0295f00c89c069326c6884b6ee3c45512820662ea75161`.
-- Exact-commit source archive: 1,089 tracked files, 24,767,608 bytes; SHA-256 `1e6ed9e2ae550cf7633893af22f07de7f10ffca3b5d62f3b26253fe3d7ea12bf`.
-- Package file map: 48 byte-identical source copies, 17 generated or transformed package files.
+- Candidate build, exact-ZIP scan, corresponding-source evidence and exact-ZIP browser acceptance passed in GitHub Actions run [51028042636](https://github.com/khem73/PornGuard-AI/actions/runs/51028042636) on source commit `1719656145f33688c84745223973da2f766d07c1`.
+- ZIP: 54 files; 558,044 bytes.
+- SHA-256: `074c2c8d07427b8d5d3960d487f580244580718d32ed5f8083eb72355665f73f` (CI artifact [17533267984](https://github.com/khem73/PornGuard-AI/actions/runs/51028042636)).
+- Exact-commit source archive: 1,089 tracked files, 24,772,590 bytes; SHA-256 `3e2d3f4b9f15d543cd60d0c68b0dfcbacd621b223ecb91da4f1f1202bae47a89`.
+- Package file map: 48 byte-identical source copies, 17 generated or transformed package files (historical, see prior sprint; CI manifest records 54 members).
 - Package authorization flag: `public_distribution_authorized=false`.
 - It excludes NotSoSafety weights/notices, ONNX Runtime assets, OISD data/notices, the experimental model-upload UI, the IndexedDB model-storage helper and demo files.
-- Exact ZIP static scan: 54 source files; 36 `chrome.storage.local` references; zero `chrome.storage.sync`; zero IndexedDB, XMLHttpRequest, WebSocket, sendBeacon and EventSource references; five fetch call sites; `<all_urls>` host permission remains.
-- The five fetch call sites still require runtime classification. Source review indicates the image/data-URL fetch paths return early in the model-free branch, while three resource fetches use local extension URLs; live browser network capture is still outstanding.
+- Exact ZIP static scan (CI zip): 44 source files; 33 `chrome.storage.local` references; zero `chrome.storage.sync`; zero IndexedDB, XMLHttpRequest, WebSocket, sendBeacon and EventSource references; 3 fetch call sites; `<all_urls>` host permission remains.
+- The 3 fetch call sites are packaged extension resource reads; live Chrome/Edge network capture is still outstanding.
 - It still includes AGPL-3.0 project code, a Public Suffix List component and pinned StevenBlack/hosts aggregated domain data.
-- The exact source archive and mapping are retained in CI artifact [17524767760](https://github.com/khem73/PornGuard-AI/actions/runs/51007954446). They are not yet published as a public corresponding-source offer.
-- It is a **review candidate only**, not legally cleared. Exact-profile Chrome/Edge browser acceptance has not yet been performed.
+- The exact source archive and mapping are retained in CI artifact [17533267984](https://github.com/khem73/PornGuard-AI/actions/runs/51028042636). They are not yet published as a public corresponding-source offer.
+- It is a **review candidate only**, not legally cleared.
+- Exact-profile Chrome and Edge browser acceptance: PASSED 16/16 each against the exact CI ZIP SHA-256 above (tools/package_zip_browser_test_chrome_report.json, tools/package_zip_browser_test_report.json; Edge 159.0.4402.72, Chrome 159.0.8154.113; date 2026-12-22).
 - It does not include AI image/video inference. It is a site/keyword-blocking build, not the full AI-enabled product.
+
+### Historical (superseded) candidate hashes — do not reuse
+- Source commit c78cc3e / CI run 51007954446: ZIP SHA-256 `7514e52af96a7432bf0295f00c89c069326c6884b6ee3c45512820662ea75161` (65 files, 589,374 bytes) — superseded.
+- Source commit baccb42 local rebuild: ZIP SHA-256 `d15a04c51af7396738aa2993faff24032f9c2394c3b38ca166493a5d23004ef9` — superseded (local, not CI-verified).
+- Source commit 9439588: recorded in older provenance; superseded.
 
 ## Blocker-by-blocker status
 
@@ -52,11 +58,11 @@ This board is the single working ledger for every currently registered NO-GO ite
 
 ## Additional technical gates (not all represented by the 20 legal blockers)
 
-1. Exact single-source candidate Chrome/Edge browser acceptance: RUN and PASSED. Chrome: 17/17 (tools/package_zip_browser_test_chrome_report.json). Edge: 17/17 (tools/package_zip_browser_test_report.json). Exact ZIP SHA-256 d79dc0c678baaf5f92536dd0a516c610fe563c3ea596a855b15d8c01b952da8b. Date: 22 December 2026. Source commit: baccb42 (build manifest verified against HEAD at build time).
+1. Exact single-source candidate Chrome/Edge browser acceptance: RUN and PASSED. Chrome: 16/16 (tools/package_zip_browser_test_chrome_report.json). Edge: 16/16 (tools/package_zip_browser_test_report.json). Exact ZIP SHA-256 074c2c8d07427b8d5d3960d487f580244580718d32ed5f8083eb72355665f73f. Date: 22 December 2026. Source commit: 1719656145f33688c84745223973da2f766d07c1 (build manifest verified against HEAD at build time; CI run 51028042636). Note: check count is 16 (not 17) because the dashboard surface is intentionally stripped from the model-free candidate; the "dashboard available" check applies only to model-backed profiles.
 2. Current model-backed performance/memory/latency benchmark: NOT MEASURED.
 3. Current model-backed video acceptance: NOT RE-RUN.
 4. Detection accuracy: not independently established using a legitimate labelled evaluation dataset.
-5. Current candidate provenance: CI generated and retained a build sidecar for source commit `9439588a10f1c9e0113b988ce7c99f13501b34c2`; its source commit, ZIP SHA-256, file count and profile were verified in workflow run 51004413477. The older Path A `tools/candidate_release_manifest.json` still records historical package metadata/sourceCommit `f1542bf...` and must not be reused as the manifest for this new single-source package. The CI artifact is the source of truth for the current candidate.
+5. Current candidate provenance: CI generated and retained a build sidecar for source commit `1719656145f33688c84745223973da2f766d07c1`; its source commit, ZIP SHA-256 (074c2c8d07427b8d5d3960d487f580244580718d32ed5f8083eb72355665f73f), file count (54) and profile (public-stevenblack-only) were verified in workflow run 51028042636 (artifact 17533267984). The older Path A `tools/candidate_release_manifest.json` still records historical package metadata/sourceCommit `f1542bf...` and must not be reused as the manifest for this new single-source package. The CI artifact is the source of truth for the current candidate. Older package hashes (7514e52..., d15a04c5..., 9439588-era) are historical/superseded.
 6. Historical reports: the V037 GO/NO-GO report and Sprint 43 technical/security/privacy/source reports are older than the later Path A closeout. Preserve them as historical evidence, but mark them superseded wherever they conflict with later dated evidence.
 
 ## Release decision
