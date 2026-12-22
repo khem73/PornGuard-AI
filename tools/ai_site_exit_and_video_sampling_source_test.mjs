@@ -19,6 +19,8 @@ check("video sample throttle is one second", /const VIDEO_SAMPLE_MS = 1000;/.tes
 check("video uses requestVideoFrameCallback when available", /typeof video\.requestVideoFrameCallback === "function"/.test(content));
 check("video fallback timer uses the same throttle", /setInterval\(\(\) => \{[\s\S]{0,300}VIDEO_SAMPLE_MS/.test(content));
 check("video sampling has an in-flight guard", /if \(inFlight\) return;/.test(content));
+check("image discovery-to-result timing is recorded", /resultLatencyTotalMs/.test(content) && /recordImageResultLatency\(job\)/.test(content));
+check("video capture-to-result timing is recorded", /frameLatencyTotalMs/.test(content) && /frameLatencyCount/.test(content));
 check("pause and resume state remains tracked", /wasPaused = true/.test(content) && /resumedAfterPause = true/.test(content));
 check("video-frame callback is cancelled on stop", /cancelVideoFrameCallback\(handle\.id\)/.test(content));
 check("AI site exit only requests actionable categories", /verdict === "explicit" \|\| verdict === "suggestive"/.test(content));
