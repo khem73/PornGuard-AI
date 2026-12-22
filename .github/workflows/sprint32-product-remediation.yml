@@ -41,6 +41,15 @@ jobs:
       - name: Verify packaged-model settings UI
         run: bun tools/packaged_model_options_test.mjs
 
+      - name: Run settings migration regressions
+        run: bun tools/settings_migration_test.mjs
+
+      - name: Run extension message security regressions
+        run: bun tools/security_message_test.mjs
+
+      - name: Run automatic AI site-exit policy tests
+        run: bun tools/site_exit_policy_test.mjs
+
       - name: Run NotSoSafety model contract regressions
         run: bun tools/notsosafety_contract_test.mjs
 
