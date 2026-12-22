@@ -52,7 +52,7 @@ This board is the single working ledger for every currently registered NO-GO ite
 
 ## Additional technical gates (not all represented by the 20 legal blockers)
 
-1. Exact single-source candidate Chrome/Edge browser acceptance: RUN and PASSED. Chrome: 17/17 (tools/package_zip_browser_test_chrome_report.json). Edge: 17/17 (tools/package_zip_browser_test_report.json). Exact ZIP SHA-256 074d4b59c419c78427e8e1bdee59adafb9bb55ae92a9824eb88e5e379056f3f9. Date: 22 December 2026.
+1. Exact single-source candidate Chrome/Edge browser acceptance: RUN and PASSED. Chrome: 17/17 (tools/package_zip_browser_test_chrome_report.json). Edge: 17/17 (tools/package_zip_browser_test_report.json). Exact ZIP SHA-256 d79dc0c678baaf5f92536dd0a516c610fe563c3ea596a855b15d8c01b952da8b. Date: 22 December 2026. Source commit: baccb42 (build manifest verified against HEAD at build time).
 2. Current model-backed performance/memory/latency benchmark: NOT MEASURED.
 3. Current model-backed video acceptance: NOT RE-RUN.
 4. Detection accuracy: not independently established using a legitimate labelled evaluation dataset.
