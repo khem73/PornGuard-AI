@@ -1,6 +1,6 @@
 {
   "project": "PornGuard AI",
-  "sprint": 41,
+  "sprint": 42,
   "date": "2026-12-22",
   "status": "NO-GO for public distribution",
   "legal_flags": {
@@ -229,5 +229,6 @@
       "supporting_written_evidence": "Flag preserved false",
       "final_status": "NOT APPLICABLE WITH REASON"
     }
-  ]
+  ],
+  "note": "Updated in Sprint 42. No reviewer findings received. All 20 rows remain pending. See SPRINT42_REMEDIATION_RESULTS.json."
 }

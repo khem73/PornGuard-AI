@@ -1,6 +1,6 @@
 {
   "project": "PornGuard AI",
-  "sprint": 41,
+  "sprint": 42,
   "date": "2026-12-22",
   "status": "NO-GO for public distribution",
   "legal_flags": {
@@ -192,5 +192,5 @@
   ],
   "total_blockers": 20,
   "p0_count": 6,
-  "note": "Updated in Sprint 41. Decision matrix: legal-review/FINAL_LEGAL_REVIEW_DECISION_MATRIX.json. Distribution gate: legal-review/FINAL_DISTRIBUTION_GATE.md. Legal flags unchanged."
+  "note": "Updated in Sprint 42. No reviewer findings or rights-holder responses received. All 20 blockers remain open. See SPRINT42_REMEDIATION_RESULTS.json. Legal flags unchanged."
 }
