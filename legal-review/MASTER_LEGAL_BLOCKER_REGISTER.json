@@ -16,7 +16,9 @@
       "classification": "Rights-holder confirmation required",
       "severity": "P0",
       "evidence": "MODEL_RIGHTS_FINAL_EVIDENCE_REPORT.md",
-      "action": "Obtain publisher clarification and independent legal review"
+      "action": "Obtain publisher clarification and independent legal review",
+      "status": "EXCLUDED_FROM_CURRENT_CANDIDATE_OPEN_FOR_MODEL_BACKED",
+      "status_note": "NotSoSafety weights and model-only notices are absent from the single-source model-free candidate; exact artifact licensing remains open for future model-backed distribution."
     },
     {
       "id": "LB-02",
@@ -25,7 +27,9 @@
       "classification": "Independent legal review required",
       "severity": "P0",
       "evidence": "MODEL_RIGHTS_FINAL_EVIDENCE_REPORT.md",
-      "action": "Independent audit of CREDITS and upstream datasets"
+      "action": "Independent audit of CREDITS and upstream datasets",
+      "status": "EXCLUDED_FROM_CURRENT_CANDIDATE_OPEN_FOR_MODEL_BACKED",
+      "status_note": "Training data is not included in the single-source model-free candidate; the NotSoSafety publisher's training-data attribution and rights chain remain unaudited."
     },
     {
       "id": "LB-03",
@@ -34,7 +38,9 @@
       "classification": "Independent legal review required",
       "severity": "P0",
       "evidence": "BLOCKLIST_LICENSING_FINAL_REPORT.md",
-      "action": "Qualified review of GPL-3.0 + AGPL-3.0 combination"
+      "action": "Qualified review of GPL-3.0 + AGPL-3.0 combination",
+      "status": "EXCLUDED_FROM_CURRENT_CANDIDATE_OPEN_FOR_COMBINED_BLOCKLIST",
+      "status_note": "OISD data and its licence file are excluded from the CI-built single-source candidate; GPL-3.0/AGPL interaction remains open for any combined profile."
     },
     {
       "id": "LB-04",
@@ -43,7 +49,9 @@
       "classification": "Rights-holder confirmation required",
       "severity": "P1",
       "evidence": "BLOCKLIST_LICENSING_FINAL_REPORT.md",
-      "action": "Verify exact revision and upstream terms"
+      "action": "Verify exact revision and upstream terms",
+      "status": "OPEN_CANDIDATE_BLOCKER",
+      "status_note": "Pinned StevenBlack snapshot is included; its upstream repository is an aggregator and the terms/attributions for all source inputs in the exact pinned output remain to be inventoried and reviewed."
     },
     {
       "id": "LB-05",
@@ -52,7 +60,9 @@
       "classification": "Independent legal review required",
       "severity": "P0",
       "evidence": "AGPL_DISTRIBUTION_COMPLIANCE_REPORT.md",
-      "action": "Prepare and review corresponding source package"
+      "action": "Prepare and review corresponding source package",
+      "status": "OPEN_CANDIDATE_BLOCKER",
+      "status_note": "Corresponding-source plan exists, but exact candidate source archive and source-to-ZIP correspondence are not complete or independently reviewed."
     },
     {
       "id": "LB-06",
@@ -61,7 +71,9 @@
       "classification": "Owner confirmation required",
       "severity": "P1",
       "evidence": "AGPL_DISTRIBUTION_COMPLIANCE_REPORT.md",
-      "action": "Add modification notices for modified third-party material"
+      "action": "Add modification notices for modified third-party material",
+      "status": "OPEN_CANDIDATE_BLOCKER",
+      "status_note": "Modification notices must be assessed file-by-file under each applicable licence; no completed inventory/reviewer decision exists."
     },
     {
       "id": "LB-07",
@@ -70,7 +82,9 @@
       "classification": "Independent legal review required",
       "severity": "P1",
       "evidence": "AGPL_DISTRIBUTION_COMPLIANCE_REPORT.md",
-      "action": "Qualified review of combined work"
+      "action": "Qualified review of combined work",
+      "status": "EXCLUDED_FROM_CURRENT_CANDIDATE_OPEN_FOR_MODEL_BACKED",
+      "status_note": "NotSoSafety is absent from this model-free candidate; combined AGPL/Apache model-package analysis remains open for model-backed profiles."
     },
     {
       "id": "LB-08",
@@ -79,7 +93,9 @@
       "classification": "Independent legal review required",
       "severity": "P1",
       "evidence": "AI_TOOL_TERMS_FINAL_REPORT.md",
-      "action": "Delaware registry verification (budget 0 constraint)"
+      "action": "Delaware registry verification (budget 0 constraint)",
+      "status": "OPEN_CANDIDATE_BLOCKER",
+      "status_note": "Freebuff/Codebuff legal entity continuity is not independently verified."
     },
     {
       "id": "LB-09",
@@ -88,7 +104,9 @@
       "classification": "Independent legal review required",
       "severity": "P0",
       "evidence": "AI_TOOL_TERMS_FINAL_REPORT.md",
-      "action": "Confidential review with parent/guardian and qualified reviewer"
+      "action": "Confidential review with parent/guardian and qualified reviewer",
+      "status": "OPEN_CONFIDENTIAL_ELIGIBILITY_REVIEW",
+      "status_note": "Account/service eligibility requires appropriate adult/guardian and qualified reviewer; do not post personal eligibility records to the repository."
     },
     {
       "id": "LB-10",
@@ -97,7 +115,9 @@
       "classification": "Independent legal review required",
       "severity": "P1",
       "evidence": "AI_TOOL_TERMS_FINAL_REPORT.md",
-      "action": "Qualified review"
+      "action": "Qualified review",
+      "status": "OPEN_CANDIDATE_BLOCKER",
+      "status_note": "Applicable output-ownership terms and their effect under local law require qualified review."
     },
     {
       "id": "LB-11",
@@ -106,7 +126,9 @@
       "classification": "Owner confirmation required",
       "severity": "P1",
       "evidence": "AI_TOOL_TERMS_FINAL_REPORT.md",
-      "action": "Owner confirms connection dates and terms acceptance"
+      "action": "Owner confirms connection dates and terms acceptance",
+      "status": "OPEN_OWNER_EVIDENCE",
+      "status_note": "Whether the repository was connected to Freebuff Cloud and which terms applied remains unverified."
     },
     {
       "id": "LB-12",
@@ -115,7 +137,9 @@
       "classification": "Rights-holder confirmation required",
       "severity": "P0",
       "evidence": "CONTRIBUTOR_AND_CONTRACTOR_RIGHTS_REPORT.md",
-      "action": "Send clarification request to Freebuff, Inc."
+      "action": "Send clarification request to Freebuff, Inc.",
+      "status": "OPEN_CANDIDATE_BLOCKER",
+      "status_note": "Eight Freebuff-authored commits are identified but rights/authorization remain unestablished; no independent clean-room replacement exists."
     },
     {
       "id": "LB-13",
@@ -124,7 +148,9 @@
       "classification": "Owner confirmation required",
       "severity": "P1",
       "evidence": "CONTRIBUTOR_AND_CONTRACTOR_RIGHTS_REPORT.md",
-      "action": "Owner provides private documents"
+      "action": "Owner provides private documents",
+      "status": "OPEN_OWNER_EVIDENCE",
+      "status_note": "Contractor/CLA/invoice evidence is not present; private records require controlled adult/reviewer examination."
     },
     {
       "id": "LB-14",
@@ -133,7 +159,9 @@
       "classification": "Unresolved",
       "severity": "P2",
       "evidence": "AI_GENERATED_ASSET_REGISTER.md",
-      "action": "Record provenance going forward"
+      "action": "Record provenance going forward",
+      "status": "OPEN_PROVENANCE_AUDIT",
+      "status_note": "Historical origin is only commit-level for known AI-marked work; per-file/block provenance is incomplete."
     },
     {
       "id": "LB-15",
@@ -142,7 +170,9 @@
       "classification": "Independent legal review required",
       "severity": "P1",
       "evidence": "AI_GENERATED_ASSET_REGISTER.md",
-      "action": "Review for third-party code reproduction"
+      "action": "Review for third-party code reproduction",
+      "status": "OPEN_INDEPENDENT_CODE_ORIGIN_REVIEW",
+      "status_note": "No specific infringement finding is established, but possible third-party code reproduction remains unreviewed."
     },
     {
       "id": "LB-16",
@@ -151,7 +181,9 @@
       "classification": "Owner confirmation required",
       "severity": "P2",
       "evidence": "AI_GENERATED_ASSET_REGISTER.md",
-      "action": "Owner provides creation records"
+      "action": "Owner provides creation records",
+      "status": "OPEN_ASSET_RIGHTS_REVIEW",
+      "status_note": "Asset hashes exist; creation records and review of third-party marks/likeness/material are missing."
     },
     {
       "id": "LB-17",
@@ -160,16 +192,25 @@
       "classification": "Independent legal review required",
       "severity": "P2",
       "evidence": "AI_TOOL_TERMS_FINAL_REPORT.md",
-      "action": "Qualified review"
+      "action": "Qualified review",
+      "status": "OPEN_TOOL_TERMS_AND_PLATFORM_REVIEW",
+      "status_note": "Applicability of AI disclosure terms to actual uses and release materials remains to be reviewed."
     },
     {
       "id": "LB-18",
       "title": "Vendored ONNX Runtime not version-pinned or checksummed",
       "area": "Supply chain",
-      "classification": "Owner confirmation required",
+      "classification": "Resolved technical build-time integrity controls",
       "severity": "P2",
-      "evidence": "AGPL_DISTRIBUTION_COMPLIANCE_REPORT.md",
-      "action": "Document version, checksums, provenance"
+      "evidence": [
+        "build.py: ORT_VERSION=1.31.1 and ORT_EXPECTED SHA-256/size pins for all three assets",
+        "build.py download(): cached/new files checked against expected SHA-256 and size",
+        "tools/onnx_runtime_integrity.json",
+        "Path A final gap-closure report"
+      ],
+      "action": "Retain pins and verify exact assets for each candidate; separately review transitive Emscripten/musl identities and notices.",
+      "status": "RESOLVED_TECHNICAL_BUILD_TIME",
+      "status_note": "build.py pins ONNX Runtime Web 1.31.1 and expected SHA-256/size for all three assets; build-time cache/download checks verify both values; tools/onnx_runtime_integrity.json records hashes. Transitive Emscripten/musl review remains separate."
     },
     {
       "id": "LB-19",
@@ -178,7 +219,9 @@
       "classification": "Independent legal review required",
       "severity": "P1",
       "evidence": "PRIVACY_POLICY_DRAFT.md",
-      "action": "Review and publish with real contact details"
+      "action": "Review and publish with real contact details",
+      "status": "OPEN_CANDIDATE_BLOCKER",
+      "status_note": "Privacy policy has placeholders and an unsupported chrome.storage.sync statement; full source/package scan, retention decision, real operator contact and independent privacy/security review remain open."
     },
     {
       "id": "LB-20",
@@ -187,10 +230,30 @@
       "classification": "Evidence established",
       "severity": "P0",
       "evidence": "LOCAL_RELEASE_CANDIDATE_MANIFEST.json",
-      "action": "Remains false until all blockers close"
+      "action": "Remains false until all blockers close",
+      "status": "OPEN_FINAL_RELEASE_GATE",
+      "status_note": "No public distribution authorization exists; remains false until the exact selected package satisfies all required rights, source, privacy/security and platform gates."
     }
   ],
   "total_blockers": 20,
-  "p0_count": 6,
-  "note": "Updated in Sprint 42. No reviewer findings or rights-holder responses received. All 20 blockers remain open. See SPRINT42_REMEDIATION_RESULTS.json. Legal flags unchanged."
+  "p0_count": 7,
+  "note": "Reconciled against Path A d80edaf handover and source/CI evidence on work/no-go-remediation-20261222. Seven individual entries are P0 (prior declared count of six was incorrect). LB-18 is resolved as build-time integrity; 19 project-level blockers remain open or excluded only for this specific profile. Exclusion from the model-free single-source candidate is not global rights clearance. Legal flags remain unchanged.",
+  "resolved_technical_count": 1,
+  "project_open_count": 19,
+  "candidate_profile": "model-free + single-source blocklist; CI build only; no AI image/video inference; public_distribution_authorized=false",
+  "candidate_specific_exclusions": [
+    "LB-01",
+    "LB-02",
+    "LB-03",
+    "LB-07"
+  ],
+  "candidate_build_evidence": {
+    "workflow_run_id": 50994153934,
+    "source_commit": "cc325f21344d1d08bc059b653a31051750063e07",
+    "package_file_count": 68,
+    "package_size_bytes": 638421,
+    "package_sha256": "bfdc19a818114708968925d21a797bd6d4fb6f6c0c3a619d6feeaef9a001115b",
+    "public_distribution_authorized": false,
+    "note": "Initial CI run built and inspected the ZIP. A second run is retaining the archive and sidecars as an Actions artifact."
+  }
 }
