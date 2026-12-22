@@ -8,6 +8,7 @@
     mode: "blur",
     sensitivity: "medium",
     revealSuggestive: true,
+    aiSiteExitMode: "explicit_and_suggestive",
     blockAdult: true,
     shorts: true,
     shortsPlatforms: { youtube: true, instagram: true, facebook: true },
@@ -183,6 +184,7 @@
   let sweepTimer = null;
   let sweepInterval = null;
   let aiUnavailable = false;
+  let aiExitRequested = false;
   let scanGeneration = 0;
   const verdictCache = new Map();
   const pending = new Map();
@@ -358,6 +360,29 @@
     el.dataset.guardianRevealed = "1";
   }
 
+  function requestAiSiteExit(category) {
+    if (aiExitRequested) return;
+    const mode = settings.aiSiteExitMode || "off";
+    const enabled = category === "explicit"
+      ? mode === "explicit_only" || mode === "explicit_and_suggestive"
+      : category === "suggestive" && mode === "explicit_and_suggestive";
+    if (!enabled) return;
+
+    aiExitRequested = true;
+    stopAllVideos();
+    chrome.runtime.sendMessage({ type: "aiSiteExit", category })
+      .then((reply) => {
+        if (!reply || reply.redirected !== true) {
+          aiExitRequested = false;
+          scheduleSweep();
+        }
+      })
+      .catch(() => {
+        aiExitRequested = false;
+        scheduleSweep();
+      });
+  }
+
   function applyVerdict(el, result) {
     // No answer is not a safe answer. A model-free build is reported as an
     // explicit unavailable state. Other failures are counted, told to the user
@@ -403,6 +428,9 @@
     } else {
       bumpStats(false);
       updateChip();
+    }
+    if (verdict === "explicit" || verdict === "suggestive") {
+      requestAiSiteExit(verdict);
     }
     delete el.dataset.guardianRetry;
     return "done";
@@ -1101,7 +1129,7 @@
   }
 
   function sweep() {
-    if (!settings.enabled || document.visibilityState === "hidden") return;
+    if (aiExitRequested || !settings.enabled || document.visibilityState === "hidden") return;
     if (siteAllowed()) {
       clearAll();
       return;
