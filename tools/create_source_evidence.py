@@ -12,8 +12,10 @@ from __future__ import annotations
 import argparse
 import gzip
 import hashlib
+import io
 import json
 import subprocess
+import tarfile
 import zipfile
 from pathlib import Path, PurePosixPath
 
@@ -114,6 +116,10 @@ def main() -> int:
     archive_sidecar = Path(str(archive_path) + ".sha256")
     archive_sidecar.write_text(f"{archive_sha}  {archive_path.name}\n", encoding="utf-8")
 
+    # Record the number of files represented in the exact Git source snapshot.
+    with tarfile.open(fileobj=io.BytesIO(tar_bytes), mode="r:") as tar:
+        source_archive_tracked_file_count = sum(1 for member in tar.getmembers() if member.isfile())
+
     package_file_map = []
     with zipfile.ZipFile(package) as zf:
         for info in sorted(zf.infolist(), key=lambda x: x.filename):
@@ -170,13 +176,13 @@ def main() -> int:
         "source_archive_size_bytes": archive_path.stat().st_size,
         "source_archive_sha256": archive_sha,
         "source_archive_method": "git archive of the exact source commit; tracked files only",
-        "source_archive_file_count": len(tar_bytes),
+        "source_archive_tracked_file_count": source_archive_tracked_file_count,\n        "source_archive_tar_bytes": len(tar_bytes),
         "package_file_map": package_file_map,
         "limitations": [
             "This is a reproducible source snapshot and file map, not an independent legal opinion.",
             "The source archive includes repository-tracked material beyond the exact extension ZIP.",
             "Build-generated and transformed files are mapped to their generator scripts and source inputs.",
-            "Git commit-message markers provide commit-level tool provenance only, not line/block authorship.",
+            "Git commit-message markers provide commit-level tool provenance only, not line/block authorship.",\n            "The source archive contains all tracked repository files at the selected commit, not only the files shipped in the extension ZIP.",
             "The exact delivery method and availability period for corresponding source require qualified AGPL review."
         ]
     }
