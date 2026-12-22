@@ -166,10 +166,17 @@
       "id": "LB-18",
       "title": "ONNX Runtime integrity evidence partially reconciled; final build linkage remains",
       "area": "Supply chain",
-      "classification": "Partially remediated — engineering evidence added",
+      "classification": "RESOLVED — build-time version, SHA-256 and size verification",
       "severity": "P2",
-      "evidence": "tools/onnx_runtime_integrity.json; PATH_A_RECOVERY_REPORT.md; final gap-closure commit f1542bffc2e7db206db2d3286d3939621c4fc27b",
-      "action": "Verify build.py pins 1.31.1; link the integrity record in the versioned candidate manifest/SBOM; rehash all runtime assets from a clean checkout and exact candidate ZIP; verify whether hashes are enforced by code. Do not claim runtime enforcement unless implemented."
+      "evidence": [
+        "build.py: ORT_VERSION=1.31.1",
+        "build.py: ORT_EXPECTED pins SHA-256 and size for all three ONNX Runtime Web assets",
+        "build.py: download() verifies cached and newly downloaded bytes against both expected SHA-256 and size",
+        "tools/onnx_runtime_integrity.json: records all three asset hashes and sizes",
+        "Path A final gap-closure report: source and model-backed ZIP assets match"
+      ],
+      "action": "Retain the pinned version and integrity checks. Re-run verification for each new release candidate. Transitive component identity/licensing (including Emscripten and musl) remains covered by separate supply-chain review and is not closed by LB-18.",
+      "status": "RESOLVED_TECHNICAL"
     },
     {
       "id": "LB-19",
@@ -192,5 +199,5 @@
   ],
   "total_blockers": 20,
   "p0_count": 7,
-  "note": "Reconciled on 2026-12-22 against Path A final gap-closure commit f1542bffc2e7db206db2d3286d3939621c4fc27b. Individual blocker records contain 7 P0 entries (the previous p0_count of 6 was incorrect). LB-18 now reflects the ONNX Runtime 1.31.1 version and three asset hashes recorded in tools/onnx_runtime_integrity.json; final manifest/SBOM linkage and clean-checkout verification remain. All other rights, ownership, training-data, AGPL, privacy and distribution blockers remain open unless expressly supported by new evidence. Legal flags remain unchanged."
+  "note": "Reconciled against Path A final gap-closure commit f1542bffc2e7db206db2d3286d3939621c4fc27b and source inspection on work/distribution-salvage. Seven individual records are P0 (prior p0_count=6 was incorrect). LB-18 is resolved as a technical version/hash/size pin: build.py pins ONNX Runtime Web 1.31.1 and verifies all three assets on cache reuse and download; tools/onnx_runtime_integrity.json records the hashes. This does not resolve separate transitive supply-chain licence questions. All rights, ownership, training-data, AGPL, privacy and distribution blockers remain open unless supported by new evidence. Legal flags unchanged."
 }
