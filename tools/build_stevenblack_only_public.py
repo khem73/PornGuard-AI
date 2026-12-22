@@ -1,0 +1,283 @@
+#!/usr/bin/env python3
+"""Build a model-free PornGuard review package with one pinned blocklist source.
+
+This is an isolated alternative build. It never edits extension/ or replaces the
+existing combined public/model-backed candidates. It is a review candidate only:
+the generated DISTRIBUTION_STATUS.json keeps public_distribution_authorized=false.
+
+Run from the repository root:
+    python tools/build_stevenblack_only_public.py
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import shutil
+import sys
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+import build  # noqa: E402
+
+PROFILE = "public-stevenblack-only"
+ALT = ROOT / "tools" / "alt_build_stevenblack_only"
+SOURCE_CONFIG = ROOT / "tools" / "blocklist_sources_stevenblack_only.json"
+BLOCKLIST_NOTICE = "third_party_licenses/StevenBlack-hosts-license.txt"
+PSL_NOTICE = "third_party_licenses/public_suffix_list-LICENSE.txt"
+OISD_NOTICE = "third_party_licenses/oisd-LICENSE.txt"
+MODEL_NOTICES_DIR = "third_party_licenses/notsosafety"
+MODEL_PROVENANCE = "model_provenance.json"
+
+NOTICES = """# Third-party notices — PornGuard AI model-free single-source candidate
+
+This package contains no AI model weights and no ONNX Runtime inference files.
+AI image and video classification are unavailable in this build profile.
+
+## Public Suffix List
+
+The domain normalizer uses a pinned Public Suffix List snapshot under MPL-2.0.
+Its revision and snapshot hash are recorded in the package provenance record.
+The licence text is supplied as third_party_licenses/public_suffix_list-LICENSE.txt.
+
+## Domain-list component
+
+The packaged rules are generated from the pinned StevenBlack/hosts snapshot.
+The exact revision, snapshot hash and output hash are recorded in
+blocklist-provenance.json. The MIT licence text is supplied as
+third_party_licenses/StevenBlack-hosts-license.txt.
+
+The upstream project aggregates data. Its upstream source composition and any
+additional attribution duties remain subject to independent review. This
+notice does not claim that review is complete.
+
+## Project licence
+
+PornGuard AI source code is licensed under GNU AGPL-3.0. See LICENSE.
+
+This is a review candidate, not release authorization. It does not include AI
+image or video classification and is not complete protection.
+"""
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def read_json(path: Path) -> dict:
+    with path.open(encoding="utf-8") as fh:
+        value = json.load(fh)
+    if not isinstance(value, dict):
+        raise ValueError(f"Expected JSON object: {path}")
+    return value
+
+
+def load_verified_alternative() -> tuple[Path, dict, dict]:
+    rules = ALT / "adult.json"
+    meta_path = ALT / "blocklist-meta.json"
+    provenance_path = ALT / "blocklist_provenance.json"
+    config = read_json(SOURCE_CONFIG)
+    provenance = read_json(provenance_path)
+    meta = read_json(meta_path)
+
+    source_config = config.get("stevenblack")
+    sources = provenance.get("sources")
+    if not isinstance(source_config, dict):
+        raise ValueError("Pinned single-source configuration is missing.")
+    if not isinstance(sources, list) or len(sources) != 1:
+        raise ValueError("Alternative provenance must have exactly one source.")
+    source = sources[0]
+    if source.get("key") != "stevenblack":
+        raise ValueError("Alternative provenance does not identify the pinned source.")
+    if source.get("commit") != source_config.get("commit"):
+        raise ValueError("Alternative source commit differs from the pinned configuration.")
+    if source.get("sha256") != source_config.get("sha256"):
+        raise ValueError("Alternative source snapshot hash differs from the pinned configuration.")
+    if not rules.is_file():
+        raise FileNotFoundError(rules)
+
+    expected_sha = provenance.get("rules_sha256")
+    expected_size = provenance.get("rules_file_size_bytes")
+    if not isinstance(expected_sha, str) or sha256_file(rules).lower() != expected_sha.lower():
+        raise ValueError("Alternative rules SHA-256 does not match its provenance.")
+    if not isinstance(expected_size, int) or rules.stat().st_size != expected_size:
+        raise ValueError("Alternative rules size does not match its provenance.")
+    if meta.get("sources") != ["StevenBlack/hosts porn-only"]:
+        raise ValueError("Alternative metadata source list is not exact.")
+    if meta.get("count") != provenance.get("final_rule_count"):
+        raise ValueError("Alternative metadata count differs from provenance.")
+    if not isinstance(meta.get("rules"), int) or meta["rules"] <= 0:
+        raise ValueError("Alternative metadata rule count is invalid.")
+
+    return rules, meta, provenance
+
+
+def prepare_candidate() -> tuple[Path, Path]:
+    """Return (staged extension directory, output ZIP path)."""
+    if build.prepare_stage("public") != 0:
+        raise RuntimeError("Base model-free staging failed.")
+
+    base_ext = Path(build.stage_ext("public"))
+    target_root = Path(build.stage_dir(PROFILE))
+    target_ext = Path(build.stage_ext(PROFILE))
+    if target_root.exists():
+        shutil.rmtree(target_root)
+    target_root.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(base_ext, target_ext)
+
+    rules_source, meta, provenance = load_verified_alternative()
+
+    # Replace only the staged combined rule file; the source tree remains intact.
+    rules_target = target_ext / "rules" / "adult.json"
+    rules_target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(rules_source, rules_target)
+
+    # Remove model-only provenance and notices: this profile ships no model.
+    for rel in (MODEL_PROVENANCE,):
+        candidate = target_ext / rel
+        if candidate.exists():
+            candidate.unlink()
+    model_notices = target_ext / MODEL_NOTICES_DIR
+    if model_notices.exists():
+        shutil.rmtree(model_notices)
+
+    oisd_notice = target_ext / OISD_NOTICE
+    if oisd_notice.exists():
+        oisd_notice.unlink()
+
+    # Store package-relative provenance without upstream download URLs.
+    package_sources = []
+    for item in provenance["sources"]:
+        package_sources.append({
+            "key": item["key"],
+            "title": item["title"],
+            "commit": item["commit"],
+            "snapshot_sha256": item["sha256"],
+            "acquired_utc": item.get("acquired_utc"),
+            "kind": item.get("kind"),
+            "parsed_domain_count": item.get("parsed_domain_count"),
+        })
+    package_provenance = {
+        "schema_version": 1,
+        "component": "domain-blocklist",
+        "rules_file": "rules/adult.json",
+        "rules_sha256": provenance["rules_sha256"],
+        "rules_file_size_bytes": provenance["rules_file_size_bytes"],
+        "final_rule_count": provenance["final_rule_count"],
+        "meta_file": "blocklist-meta.json",
+        "deterministic": provenance.get("deterministic") is True,
+        "live_download_during_package_build": False,
+        "sources": package_sources,
+        "notice": (
+            "Single-source review profile. The upstream repository aggregates "
+            "data; additional upstream attribution and licence review remains open."
+        ),
+    }
+    package_meta = dict(meta)
+    package_meta["provenance"] = "blocklist-provenance.json"
+    with (target_ext / "blocklist-meta.json").open("w", encoding="utf-8", newline="\n") as fh:
+        json.dump(package_meta, fh, indent=2)
+        fh.write("\n")
+    with (target_ext / "blocklist-provenance.json").open("w", encoding="utf-8", newline="\n") as fh:
+        json.dump(package_provenance, fh, indent=2)
+        fh.write("\n")
+
+    # Re-label the profile truthfully: no model, no AI image/video detection.
+    manifest_path = target_ext / "manifest.json"
+    manifest = read_json(manifest_path)
+    manifest["name"] = "PornGuard AI - Model-Free Single-Source Beta"
+    manifest["description"] = (
+        "Blocks a pinned site list and URL keywords. AI image and video detection are not included."
+    )
+    with manifest_path.open("w", encoding="utf-8", newline="\n") as fh:
+        json.dump(manifest, fh, indent=2)
+        fh.write("\n")
+    with (target_ext / "THIRD_PARTY_NOTICES.md").open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(NOTICES)
+
+    build.write_distribution_status(target_ext, PROFILE)
+
+    # Fail closed on required files and model/runtime exclusions.
+    required = set(build.required_files("public"))
+    required.discard(OISD_NOTICE)
+    required = {p for p in required if not p.startswith(MODEL_NOTICES_DIR + "/")}
+    required.discard(MODEL_PROVENANCE)
+    required.add("blocklist-provenance.json")
+    missing = [rel for rel in sorted(required) if not (target_ext / rel).is_file()]
+    if missing:
+        raise RuntimeError("Candidate is missing required files: " + ", ".join(missing))
+
+    forbidden = build.find_forbidden_model_assets(str(target_ext))
+    if forbidden:
+        raise RuntimeError("Model/runtime assets are present: " + ", ".join(forbidden))
+    import_errors = build.static_import_check(str(target_ext))
+    if import_errors:
+        raise RuntimeError("Static imports failed: " + "; ".join(import_errors))
+
+    if (target_ext / OISD_NOTICE).exists():
+        raise RuntimeError("Excluded-source licence file remains in the candidate.")
+    if (target_ext / MODEL_NOTICES_DIR).exists() or (target_ext / MODEL_PROVENANCE).exists():
+        raise RuntimeError("Model-only provenance remains in the model-free candidate.")
+
+    notices = (target_ext / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8").lower()
+    if "oisd" in notices:
+        raise RuntimeError("Excluded-source reference remains in package notices.")
+    meta_out = read_json(target_ext / "blocklist-meta.json")
+    prov_out = read_json(target_ext / "blocklist-provenance.json")
+    if meta_out.get("sources") != ["StevenBlack/hosts porn-only"]:
+        raise RuntimeError("Packaged metadata does not identify the single source.")
+    if len(prov_out.get("sources", [])) != 1 or prov_out["sources"][0].get("key") != "stevenblack":
+        raise RuntimeError("Packaged provenance is not single-source.")
+    if "oisd" in json.dumps(meta_out).lower() or "oisd" in json.dumps(prov_out).lower():
+        raise RuntimeError("Excluded-source reference remains in package metadata.")
+
+    return target_ext, target_root
+
+
+def build_zip() -> Path:
+    extension_dir, _ = prepare_candidate()
+    manifest = read_json(extension_dir / "manifest.json")
+    version = str(manifest.get("version", "unknown"))
+    output = Path(build.DIST) / f"pornguard-ai-{version}-public-beta-single-source.zip"
+    count = build.write_extension_zip(str(extension_dir), str(output))
+    digest = sha256_file(output)
+    with Path(str(output) + ".sha256").open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(f"{digest}  {output.name}\n")
+    build.write_build_manifest(PROFILE, str(output), count, [], str(extension_dir))
+
+    # Re-open the exact ZIP and validate the packaged, not just staged, contents.
+    with zipfile.ZipFile(output) as zf:
+        names = set(zf.namelist())
+        required = ("manifest.json", "rules/adult.json", "blocklist-meta.json",
+                    "blocklist-provenance.json", "THIRD_PARTY_NOTICES.md",
+                    "LICENSE", "DISTRIBUTION_STATUS.json",
+                    PSL_NOTICE, BLOCKLIST_NOTICE)
+        missing = [name for name in required if name not in names]
+        if missing:
+            raise RuntimeError("ZIP missing required files: " + ", ".join(missing))
+        forbidden_paths = [name for name in names if
+                           name == OISD_NOTICE or name.startswith(MODEL_NOTICES_DIR + "/")
+                           or name.startswith("models/") or name.startswith("vendor/ort/")]
+        if forbidden_paths:
+            raise RuntimeError("ZIP contains excluded components: " + ", ".join(forbidden_paths))
+        package_status = json.loads(zf.read("DISTRIBUTION_STATUS.json").decode("utf-8"))
+        if package_status.get("public_distribution_authorized") is not False:
+            raise RuntimeError("Candidate authorization flag must remain false.")
+        package_notices = zf.read("THIRD_PARTY_NOTICES.md").decode("utf-8").lower()
+        if "oisd" in package_notices:
+            raise RuntimeError("ZIP notices contain an excluded-source reference.")
+    print(f"REVIEW CANDIDATE ONLY: {output}")
+    print(f"files={count} bytes={output.stat().st_size} sha256={digest}")
+    print("public_distribution_authorized=false")
+    return output
+
+
+if __name__ == "__main__":
+    build_zip()
