@@ -1004,6 +1004,7 @@
     if (lastUrl.get(el) === url) return; // already done, or sampling runs
     const previousUrl = lastUrl.get(el);
     lastUrl.set(el, url);
+    if (el.tagName !== "VIDEO") discoveryTimes.set(el, performance.now());
     scans += 1;
     const generation = scanGeneration;
 
