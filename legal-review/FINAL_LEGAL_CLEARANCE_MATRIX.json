@@ -1,0 +1,62 @@
+{
+  "project": "PornGuard AI",
+  "sprint": 43,
+  "date": "2026-12-22",
+  "status": "NO-GO for public distribution",
+  "legal_flags": {
+    "training_data_cleared": false,
+    "training_data_review_status": "not_independently_audited",
+    "public_distribution_authorized": false
+  },
+  "requirements": [
+    {
+      "area": "Model rights",
+      "requirement": "Written redistribution rights for NotSoSafety nano exact artifact",
+      "blockers": "LB-01, LB-02",
+      "evidence": "Publisher clarification (not sent)",
+      "status": "RIGHTS-HOLDER CONFIRMATION PENDING"
+    },
+    {
+      "area": "Contributor ownership",
+      "requirement": "Documented rights for human, contractor and Freebuff developer-authored contributions",
+      "blockers": "LB-12, LB-13",
+      "evidence": "Freebuff clarification (not sent); no private records",
+      "status": "RIGHTS-HOLDER CONFIRMATION PENDING"
+    },
+    {
+      "area": "AI-assisted code",
+      "requirement": "Applicable output terms, provenance, third-party rights",
+      "blockers": "LB-14, LB-15, LB-16, LB-17",
+      "evidence": "AI_GENERATED_CODE_PROVENANCE_REGISTER.json",
+      "status": "INDEPENDENT LEGAL REVIEW PENDING"
+    },
+    {
+      "area": "Blocklists",
+      "requirement": "Exact selected blocklist configuration and attribution obligations",
+      "blockers": "LB-03, LB-04",
+      "evidence": "Combined build preserved; alternative exists",
+      "status": "INDEPENDENT LEGAL REVIEW PENDING"
+    },
+    {
+      "area": "AGPL",
+      "requirement": "Project licensing, modification notices, corresponding-source",
+      "blockers": "LB-05, LB-06, LB-07",
+      "evidence": "AGPL_CORRESPONDING_SOURCE_PLAN.md",
+      "status": "INDEPENDENT LEGAL REVIEW PENDING"
+    },
+    {
+      "area": "Privacy",
+      "requirement": "Final policy and disclosures correspond to actual behavior",
+      "blockers": "LB-19",
+      "evidence": "FINAL_PRIVACY_POLICY_DRAFT.md; DATA_FLOW_AND_RETENTION_REPORT.md",
+      "status": "INDEPENDENT LEGAL REVIEW PENDING"
+    },
+    {
+      "area": "Platform eligibility",
+      "requirement": "Responsible publisher account holder meets platform requirements",
+      "blockers": "LB-08, LB-09, LB-11",
+      "evidence": "No entity or account evidence",
+      "status": "OWNER ACTION REQUIRED"
+    }
+  ]
+}

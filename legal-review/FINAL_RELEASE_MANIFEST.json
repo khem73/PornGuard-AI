@@ -1,0 +1,28 @@
+{
+  "project": "PornGuard AI",
+  "sprint": 43,
+  "date": "2026-12-22",
+  "status": "NO-GO for public distribution",
+  "release_frozen": false,
+  "selected_profile": null,
+  "source_commit": "a682979e129b46d3e23e82990b23d3ebc9418b8d",
+  "branch": "fix/sprint29-final-ai-release-candidate",
+  "candidate_packages": [
+    {
+      "name": "dist/pornguard-ai-0.14.1-public-beta.zip",
+      "sha256": "0a667fa0549f5d1009a06e7be35d376133818473e7db0646a5c5e494e1ee347c",
+      "profile": "model-free"
+    },
+    {
+      "name": "dist/pornguard-ai-0.14.2-model-backed.zip",
+      "sha256": "23488beebb79c27326e0f7f48ffe44f10f93af0cbb8f9576e0df6f7ea68724b7",
+      "profile": "model-backed combined"
+    }
+  ],
+  "legal_flags": {
+    "training_data_cleared": false,
+    "training_data_review_status": "not_independently_audited",
+    "public_distribution_authorized": false
+  },
+  "note": "No release frozen. All mandatory approvals missing. Candidate packages listed for reference only."
+}

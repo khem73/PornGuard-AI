@@ -1,0 +1,15 @@
+# Final Package SHA-256 Sums (reference only - no release frozen)
+
+0a667fa0549f5d1009a06e7be35d376133818473e7db0646a5c5e494e1ee347c  dist/pornguard-ai-0.14.1-public-beta.zip
+23488beebb79c27326e0f7f48ffe44f10f93af0cbb8f9576e0df6f7ea68724b7  dist/pornguard-ai-0.14.2-model-backed.zip
+
+Model artifact:
+286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675  extension/models/notsosafety-nano.onnx
+
+Blocklist combined:
+6d8a1e24f923cde3a4c9b352d5e8bb15a40479f4a177e04aa2414489a0b41f17  extension/rules/adult.json
+
+Blocklist alternative (OISD excluded):
+fe8babf088da9b55cfd34c655ff183f7e388607de2c922100c961dfed8af1de0  tools/alt_build_stevenblack_only/adult.json
+EOF
+echo done
