@@ -5,6 +5,11 @@ function check(name, cond, detail) { if (cond) passed++; else { failed++; failur
 
 const validSender = { tab: { id: 1 }, url: "https://example.com/" };
 check("valid message accepted", validateExtensionMessage({ type: "classify", url: "https://x.com" }, validSender).ok);
+check("explicit AI site-exit message accepted from a tab", validateExtensionMessage({ type: "aiSiteExit", category: "explicit" }, validSender).ok);
+check("suggestive AI site-exit message accepted from a tab", validateExtensionMessage({ type: "aiSiteExit", category: "suggestive" }, validSender).ok);
+check("safe category cannot request site exit", !validateExtensionMessage({ type: "aiSiteExit", category: "safe" }, validSender).ok);
+check("uncertain category cannot request site exit", !validateExtensionMessage({ type: "aiSiteExit", category: "uncertain" }, validSender).ok);
+check("site-exit request without tab identity rejected", !validateExtensionMessage({ type: "aiSiteExit", category: "explicit" }, { url: "https://example.com/" }).ok);
 check("unknown type rejected", !validateExtensionMessage({ type: "eval", code: "1" }, validSender).ok);
 check("missing type rejected", !validateExtensionMessage({}, validSender).ok);
 check("invalid sender rejected", !validateExtensionMessage({ type: "classify", url: "https://x.com" }, { url: "https://evil.com" }).ok);
