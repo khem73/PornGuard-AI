@@ -730,11 +730,20 @@ async function buildDiagnostic() {
   const s = await getSettings();
   let engine = {};
   try { engine = await chrome.runtime.sendMessage({ type: "engineStatus" }) || {}; } catch (e) { engine = { error: "unavailable" }; }
+  let stored = {};
+  try {
+    stored = await chrome.storage.local.get({ activity: null, ruleMode: "", ruleError: "" });
+  } catch (e) {
+    stored = {};
+  }
   return buildDiagnosticReport({
     settings: s,
     engine,
     aiAvailable,
     extensionVersion: chrome.runtime.getManifest().version,
+    ruleMode: stored.ruleMode || "",
+    ruleError: stored.ruleError || "",
+    activity: stored.activity || null,
   });
 }
 

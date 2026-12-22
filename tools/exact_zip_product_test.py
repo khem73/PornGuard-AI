@@ -33,7 +33,7 @@ BASE = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import browser_smoke as bs
 
-EXPECTED_ZIP_SHA = "91e0be56ea099be412eb15a5e79f4d4222a2f3247b889bc1f3b78962e8910bad"
+EXPECTED_ZIP_SHA = "e085487686f8296eccc47fe2822510ce495ede7ce843fa389209b748a1c7db6b"
 
 
 def sha256_file(path):
@@ -111,7 +111,16 @@ async def main():
     # ---------------- exact ZIP as-is: UI, engine status, screenshots ----------------
     os.makedirs(os.path.join(root, "exact"), exist_ok=True)
     browser = bs.new_browser(os.path.join(root, "exact"), ext_dir, True, False)
-    await browser.connect(wait=90)
+    for attempt in range(3):
+        try:
+            await browser.connect(wait=90)
+            break
+        except Exception as exc:
+            print(f"  connect attempt {attempt+1} failed: {exc}")
+            try:
+                await bs.stop(browser)
+            except Exception:
+                pass
     ext_id, _target, _worker = await browser.find_extension("PornGuard AI - Content Blocker", timeout=120)
     step("exact ZIP extension loaded in clean profile", bool(ext_id), ext_id)
     report["browser_version"] = (await browser.send("Browser.getVersion")).get("product", "")

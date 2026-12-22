@@ -1,7 +1,7 @@
 {
-  "generated_utc": "2026-12-21T17:49:12Z",
+  "generated_utc": "2026-12-22T16:56:33Z",
   "build_script": "tools/make_big_list.py",
-  "curated_excluded_count": 150,
+  "curated_excluded_count": 151,
   "final_rule_count": 539312,
   "rules_file": "extension/rules/adult.json",
   "rules_sha256": "6d8a1e24f923cde3a4c9b352d5e8bb15a40479f4a177e04aa2414489a0b41f17",

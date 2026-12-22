@@ -28,7 +28,7 @@ BASE = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import browser_smoke as bs
 
-EXPECTED_ZIP_SHA = "91e0be56ea099be412eb15a5e79f4d4222a2f3247b889bc1f3b78962e8910bad"
+EXPECTED_ZIP_SHA = "e085487686f8296eccc47fe2822510ce495ede7ce843fa389209b748a1c7db6b"
 
 FIXTURE = b"""<!doctype html><meta charset="utf-8"><title>site-exit fixture</title><body>
 <img id="pg-target" width="120" height="120" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><rect width='120' height='120' fill='%23888888'/></svg>">

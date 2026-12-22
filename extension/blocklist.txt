@@ -165,3 +165,11 @@ babestation.tv
 faphouse.com
 sexlikereal.com
 vrporn.com
+
+# Curated additions (not present in the pinned oisd / StevenBlack snapshots)
+# hotmaals.art - added 2026-12-22 during Sprint 32.3. The Sprint 32.2 exact-ZIP
+# browser test showed that this domain was matched by no packaged rule. The
+# pinned third-party snapshots do not list it. It is maintained here as a
+# curated entry, with provenance in tools/curated_blocklist_provenance.json.
+# One exact hostname entry; no wildcard matching is used.
+hotmaals.art

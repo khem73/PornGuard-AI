@@ -1,0 +1,21 @@
+{
+  "description": "Provenance record for entries in the curated blocklist source (blocklist.txt). The curated list is copied to extension/blocklist.txt by build.py and used at runtime to generate the dynamic adult-domain rules.",
+  "canonical_source": "blocklist.txt",
+  "packaged_copy": "extension/blocklist.txt",
+  "generated_rule_path": "runtime dynamic ruleset built by extension/rules.js from extension/blocklist.txt",
+  "additions": [
+    {
+      "domain": "hotmaals.art",
+      "added_utc": "2026-12-22",
+      "scope": "host and all subdomains (requestDomains / subdomain-inclusive regex generated from the curated list)",
+      "reason": "Reported website blocking failure in Sprint 32.2. The exact-ZIP browser test showed no packaged rule matched hotmaals.art or www.hotmaals.art.",
+      "third_party_snapshots_checked": {
+        "oisd_nsfw_domainswild_sha256": "c2feab310ee0ebf09cf1895763fb7b761a5790e64ca7e3f7f838388b413cf793",
+        "stevenblack_porn_only_sha256": "87111b33d4bb86f4d61914ad79436d46ddff52840db455aad1c16afe10a96fe7",
+        "listed_in_snapshots": false
+      },
+      "evidence": "evidence/sprint32_3/product_edge.json and evidence/sprint32_3/product_chrome.json",
+      "review_status": "Project owner reported the hostname. No independent legal review is claimed."
+    }
+  ]
+}

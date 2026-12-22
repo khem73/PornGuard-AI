@@ -141,6 +141,10 @@ class Browser:
         self.ext_dir = ext_dir
         self.loaded_extension_ids = []
         self.console_messages = []
+        self._devtools = False
+        self._extension_targets_loaded = False
+        self.extension_id = None
+        self.extension_session = None
 
     async def connect(self, wait: float = 60.0) -> None:
         deadline = time.time() + wait
@@ -161,7 +165,22 @@ class Browser:
                             self.loaded_extension_ids.append(res.get("id"))
                         except Exception as exc:  # noqa: BLE001
                             last = exc
-                await asyncio.sleep(3.0)
+                # Some Edge builds do not start the background worker from
+                # Extensions.loadUnpacked alone. Open a packaged page in the
+                # extension so the background worker (or background page) is
+                # created, then re-scan for extension targets.
+                known_id = self.loaded_extension_ids[-1] if self.loaded_extension_ids else None
+                if known_id:
+                    for page_name in ("popup.html", "options.html", "blocked.html"):
+                        try:
+                            created = await self.send("Target.createTarget", {"url": f"chrome-extension://{known_id}/{page_name}"})
+                            if created.get("targetId"):
+                                await self.attach(created["targetId"])
+                                break
+                        except Exception:
+                            pass
+                await asyncio.sleep(12.0)
+                self._devtools = True
                 return
             except Exception as exc:  # noqa: BLE001
                 last = exc
@@ -214,6 +233,9 @@ class Browser:
 
         Edge ships built-in extensions that also run a `background.js` worker,
         so the URL alone is not enough. The manifest name is unique.
+        We also accept the unpacked background page URL pattern, because some
+        Edge builds present an unpacked extension as a background page rather
+        than a service worker.
         """
         deadline = time.time() + timeout
         errors = []
@@ -224,20 +246,30 @@ class Browser:
                     continue
                 if target.get("type") not in ("service_worker", "background_page"):
                     continue
+                t_id = target.get("targetId")
+                session = None
+                name = None
                 try:
-                    session = await self.attach(target["targetId"])
+                    session = await self.attach(t_id)
                     name = await self.evaluate("chrome.runtime.getManifest().name", session)
                 except Exception as exc:  # noqa: BLE001
-                    errors.append(str(exc)[:80])
+                    errors.append(str(exc)[:120])
+                    session = None
+                    name = None
                     continue
                 if name == expected_name:
                     self.extension_id = url.split("/")[2]
                     self.extension_session = session
                     return self.extension_id, target, session
             await asyncio.sleep(0.5)
+        all_targets = await self.targets()
+        ext_targets = [t for t in all_targets if t.get("url", "").startswith("chrome-extension://")]
         raise RuntimeError(
             "the extension worker did not start: Edge did not load it. "
-            f"Looked for the name {expected_name!r}. {errors[-2:] if errors else ''}"
+            f"Looked for the name {expected_name!r} in {len(ext_targets)} extension targets. "
+            f"DevTools ws: {self.ws is not None}. loaded ids: {self.loaded_extension_ids}. "
+            f"extension targets after full scan: {[(t.get('targetId'), t.get('type'), t.get('url','')[:80]) for t in ext_targets]}. "
+            f"last errors: {errors[-6:] if errors else ''}"
         )
 
 

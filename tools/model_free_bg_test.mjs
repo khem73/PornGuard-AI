@@ -190,7 +190,7 @@ try {
   const rules = await send({ type: "refreshRules" });
   check("rules still load without a model", rules && rules.ruleMode === "redirect" && rules.count > 0, JSON.stringify(rules));
   check("no rule error is recorded", rules && rules.ruleError === "", String(rules && rules.ruleError));
-  check("domain list is counted", data.domainCounts && data.domainCounts.packaged === 150 && data.domainCounts.remote === 0, JSON.stringify(data.domainCounts));
+  check("domain list is counted", data.domainCounts && data.domainCounts.packaged === 151 && data.domainCounts.remote === 0, JSON.stringify(data.domainCounts));
   const keywordRule = appliedRules.find((rule) => rule.priority === 90);
   check("the URL keyword rule is applied", Boolean(keywordRule) && keywordRule.action.type === "redirect");
   const keywordRe = new RegExp(keywordRule.condition.regexFilter);
