@@ -18,8 +18,6 @@ import { BACKUP_SCHEMA_VERSION, approvedKeys, validateBackup } from "./backup.js
 import { authorizeMutation, confirmationMatches } from "./commitment.js";
 import { serializeSiteList, parseSiteListText } from "./site_export.js";
 import { buildDiagnostic as buildDiagnosticReport } from "./diagnostics.js";
-import { verifyAndStore, loadModelBytes, clearModel } from "./local_model_loader.js";
-import { NOTSOSAFETY_EXPECTED_SHA256, NOTSOSAFETY_REVISION, NOTSOSAFETY_EXPECTED_SIZE } from "./notsosafety_manifest.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -802,55 +800,73 @@ $("backupApply").addEventListener("click", async () => {
   $("backupApply").disabled = true;
 });
 
-// ---------------------------------------------------------------- AI model
+// ---------------------------------------------------------------- AI engine
 async function refreshModelStatus() {
   const out = $("modelStatus");
   if (!out) return;
+  const button = $("modelWarmBtn");
+  out.textContent = "Checking the packaged AI engine…";
   try {
-    const rec = await loadModelBytes();
-    if (!rec || !rec.bytes) {
-      out.textContent = "Model not installed.";
+    const engine = await chrome.runtime.sendMessage({ type: "engineStatus" });
+    if (!engine || engine.modelFree || engine.provider === "none") {
+      out.textContent = "This is a model-free build. Image and video AI are unavailable.";
+      if (button) {
+        button.disabled = true;
+        button.textContent = "AI model unavailable";
+      }
       return;
     }
-    const size = rec.bytes instanceof Uint8Array ? rec.bytes.length : (rec.bytes.length || 0);
-    const sha = rec.sha256 || "unknown";
-    const verified = String(sha).toLowerCase() === NOTSOSAFETY_EXPECTED_SHA256;
-    out.textContent = `Installed: ${size} bytes\nSHA-256: ${sha}\nVerified: ${verified ? "yes" : "no"}\nExpected revision: ${NOTSOSAFETY_REVISION}\nExpected size: ${NOTSOSAFETY_EXPECTED_SIZE}`;
+
+    const runtime = engine.runtime && typeof engine.runtime === "object" ? engine.runtime : {};
+    const init = runtime.initialization && typeof runtime.initialization === "object" ? runtime.initialization : {};
+    const ready = engine.ready === true && init.outcome === "success";
+    const state = ready
+      ? "Ready — packaged model loaded and integrity check passed"
+      : engine.unavailable
+        ? `Unavailable — ${String(engine.unavailable)}`
+        : engine.loading || init.outcome === "pending"
+          ? "Starting — model initialization is in progress"
+          : "Packaged — model will load when initialized";
+
+    const lines = [
+      `Model: ${engine.modelVersion || "NotSoSafety Vision Nano v0.10-preview"}`,
+      `Status: ${state}`,
+      `Provider: ${engine.provider || "Not reported"}`,
+      `Execution provider: ${engine.executionProvider || runtime.executionProvider || "Not initialized"}`,
+      `Pinned model SHA-256: ${engine.modelSha256 || "Not reported"}`,
+      `Initialization: ${init.outcome || "not started"}${Number.isFinite(init.ms) ? ` (${init.ms} ms)` : ""}`,
+      `Inference completed: ${Number(runtime.inferenceCompleted || 0)}`,
+      `Inference failed: ${Number(runtime.inferenceFailed || 0)}`,
+      `Average inference: ${Number.isFinite(runtime.avgInferenceMs) ? `${runtime.avgInferenceMs} ms` : "No scans yet"}`,
+      `Video frames supported: ${engine.videoCapabilities && engine.videoCapabilities.frameSampling ? "Yes" : "Not yet verified by runtime"}`,
+    ];
+    out.textContent = lines.join("\n");
+    if (button) {
+      button.disabled = engine.loading === true;
+      button.textContent = ready ? "AI engine ready" : "Initialize / retry AI";
+    }
   } catch (err) {
-    out.textContent = `Model status error: ${String(err && err.message ? err.message : err)}`;
+    out.textContent = `Could not read AI engine status: ${String(err && err.message ? err.message : err)}`;
+    if (button) {
+      button.disabled = false;
+      button.textContent = "Retry AI status";
+    }
   }
 }
 
-const modelInstallBtn = $("modelInstallBtn");
-if (modelInstallBtn) {
-  modelInstallBtn.addEventListener("click", async () => {
-    const input = $("modelFileInput");
-    const file = input && input.files && input.files[0];
-    if (!file) {
-      toast("Select a model file first.");
-      return;
-    }
+const modelWarmBtn = $("modelWarmBtn");
+if (modelWarmBtn) {
+  modelWarmBtn.addEventListener("click", async () => {
+    modelWarmBtn.disabled = true;
+    modelWarmBtn.textContent = "Starting AI engine…";
     try {
-      const result = await verifyAndStore(file, NOTSOSAFETY_EXPECTED_SHA256);
-      toast("Model verified and stored.");
-      await refreshModelStatus();
+      const result = await chrome.runtime.sendMessage({ type: "warmUp" });
+      if (result && result.error) toast(`AI initialization failed: ${result.reason || result.error}`);
+      else toast("Local AI engine initialized.");
     } catch (err) {
-      toast(`Model verification failed: ${String(err && err.message ? err.message : err)}`);
-      await refreshModelStatus();
+      toast("Could not start the AI engine. Reload the extension and retry.");
     }
-  });
-}
-
-const modelClearBtn = $("modelClearBtn");
-if (modelClearBtn) {
-  modelClearBtn.addEventListener("click", async () => {
-    try {
-      await clearModel();
-      toast("Installed model cleared.");
-      await refreshModelStatus();
-    } catch (err) {
-      toast(`Clear failed: ${String(err && err.message ? err.message : err)}`);
-    }
+    await refreshModelStatus();
   });
 }
 
