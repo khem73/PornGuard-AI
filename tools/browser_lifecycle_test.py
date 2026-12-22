@@ -292,8 +292,8 @@ async def run_main(report: dict, root: str, headless: bool):
               await chrome.storage.local.set({{
                 settings: {{ ...(settings || {{}}), sensitivity: 'high', customMessage: 'restart check' }},
                 mediaMemory: {{
-                  {json.dumps(seed_valid)}: {{ schemaVersion: 1, provider: 'nudenet-320n', model: 'nudenet-320n', modelVersion: 'v0.14.1', explicit_score: 0.91, suggestive_score: 0.12, verdict: 'explicit', ts: Date.now() }},
-                  {json.dumps(seed_bad)}: {{ schemaVersion: 1, provider: 'nudenet-320n', model: 'nudenet-320n', modelVersion: 'v0.14.1', explicit_score: null, suggestive_score: 0.12, verdict: 'explicit', ts: Date.now() }},
+                  {json.dumps(seed_valid)}: {{ schemaVersion: 1, provider: 'notsosafety-nano-experimental', model: 'notsosafety-nano', modelVersion: 'v0.10-preview', explicit_score: 0.91, suggestive_score: 0.12, verdict: 'explicit', photo_score: 0.5, ts: Date.now() }},
+                  {json.dumps(seed_bad)}: {{ schemaVersion: 1, provider: 'notsosafety-nano-experimental', model: 'notsosafety-nano', modelVersion: 'v0.10-preview', explicit_score: null, suggestive_score: 0.12, verdict: 'explicit', photo_score: 0.5, ts: Date.now() }},
                 }},
               }});
             }})()
@@ -492,8 +492,8 @@ async def run_missing_model(report: dict, root: str, headless: bool):
             json.dumps(popup),
         )
 
-        source_model = os.path.join(bs.EXT, "models", "nudenet-320n.onnx")
-        target_model = os.path.join(ext_dir, "models", "nudenet-320n.onnx")
+        source_model = os.path.join(bs.EXT, "models", "notsosafety-nano.onnx")
+        target_model = os.path.join(ext_dir, "models", "notsosafety-nano.onnx")
         os.makedirs(os.path.dirname(target_model), exist_ok=True)
         shutil.copyfile(source_model, target_model)
         await reload_extension(browser, ext_id)

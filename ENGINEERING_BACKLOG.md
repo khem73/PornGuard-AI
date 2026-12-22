@@ -26,7 +26,8 @@
 
 ## P1 — High priority
 
-### P1-1: Timeout recovery test harness broken
+### P1-1: Timeout recovery test harness broken (still open)
+**Sprint 36 status:** Unresolved. Dynamic provider injection fails. 4/14 pass.
 - Description: Dynamic import injection fails; 4/14 pass.
 - Technical impact: Timeout recovery not verified.
 - Affected files: tools/browser_timeout_recovery_test.py.
