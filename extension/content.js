@@ -25,6 +25,7 @@
   const MAX_RETRY = 2; // a failed check is tried again, but not forever
   const MIN_SIZE = 96;
   const MAX_BACKGROUNDS = 60;
+  const MAX_MUTATION_MEDIA_MARKS = 500;
   // Sprint 6 bounded per-page image scheduler. Four local in-flight image
   // requests leave room in the shared offscreen queue (max 8) for video frames.
   const MAX_IMAGE_IN_FLIGHT = 4;
@@ -238,6 +239,9 @@
         resultLatencyTotalMs: 0,
         resultLatencyMaxMs: 0,
         resultLatencyLastMs: null,
+        resultLatencySamples: [],
+        resultLatencyMedianMs: null,
+        resultLatencyP95Ms: null,
       },
       videos: [],
     };
@@ -818,12 +822,31 @@
         frameLatencyCount: 0,
         frameLatencyTotalMs: 0,
         frameLatencyMaxMs: 0,
+        frameLatencySamples: [],
+        frameLatencyMedianMs: null,
+        frameLatencyP95Ms: null,
         removed: false,
       };
       videoTelemetry.set(video, rec);
       workload.videos.push(rec);
       if (workload.videos.length > 120) workload.videos.shift();
     }
+
+    const recordFrameLatency = (startedAt) => {
+      const elapsed = Math.max(0, performance.now() - startedAt);
+      rec.frameLatencyCount += 1;
+      rec.frameLatencyTotalMs += elapsed;
+      rec.frameLatencyMaxMs = Math.max(rec.frameLatencyMaxMs, elapsed);
+      rec.frameLatencySamples.push(elapsed);
+      if (rec.frameLatencySamples.length > 50) rec.frameLatencySamples.shift();
+      const sorted = [...rec.frameLatencySamples].sort((a, b) => a - b);
+      const mid = Math.floor(sorted.length / 2);
+      rec.frameLatencyMedianMs = Math.round(sorted.length % 2
+        ? sorted[mid]
+        : (sorted[mid - 1] + sorted[mid]) / 2);
+      rec.frameLatencyP95Ms = Math.round(sorted[Math.max(0, Math.ceil(sorted.length * 0.95) - 1)]);
+      saveWorkload();
+    };
 
     const tick = async () => {
       // A single real frame is processed at a time. Extra display callbacks
@@ -892,10 +915,7 @@
         result = await chrome.runtime.sendMessage({ type: "classifyData", dataUrl: frame, mediaKind: "video_frame" });
       } catch (err) {
         if (generation === scanGeneration && settings.enabled) {
-          const elapsed = Math.max(0, performance.now() - frameStartedAt);
-          rec.frameLatencyCount += 1;
-          rec.frameLatencyTotalMs += elapsed;
-          rec.frameLatencyMaxMs = Math.max(rec.frameLatencyMaxMs, elapsed);
+          recordFrameLatency(frameStartedAt);
           rec.failures += 1;
           noteFailure();
           saveWorkload();
@@ -905,10 +925,7 @@
         inFlight = false;
       }
       if (generation !== scanGeneration || !settings.enabled || siteAllowed()) return;
-      const frameLatency = Math.max(0, performance.now() - frameStartedAt);
-      rec.frameLatencyCount += 1;
-      rec.frameLatencyTotalMs += frameLatency;
-      rec.frameLatencyMaxMs = Math.max(rec.frameLatencyMaxMs, frameLatency);
+      recordFrameLatency(frameStartedAt);
       if (isUnavailableResult(result)) {
         markAiUnavailable();
         return;
@@ -983,7 +1000,7 @@
     if (el.tagName !== "VIDEO") {
       if (!discoveredImages.has(el)) {
         discoveredImages.add(el);
-        discoveryTimes.set(el, performance.now());
+        if (!discoveryTimes.has(el)) discoveryTimes.set(el, performance.now());
         workload.images.discovered += 1;
         saveWorkload();
       }
@@ -1004,7 +1021,7 @@
     if (lastUrl.get(el) === url) return; // already done, or sampling runs
     const previousUrl = lastUrl.get(el);
     lastUrl.set(el, url);
-    if (el.tagName !== "VIDEO") discoveryTimes.set(el, performance.now());
+    if (el.tagName !== "VIDEO" && previousUrl) discoveryTimes.set(el, performance.now());
     scans += 1;
     const generation = scanGeneration;
 
@@ -1045,6 +1062,14 @@
     metrics.resultLatencyTotalMs += elapsed;
     metrics.resultLatencyMaxMs = Math.max(metrics.resultLatencyMaxMs, elapsed);
     metrics.resultLatencyLastMs = Math.round(elapsed);
+    metrics.resultLatencySamples.push(elapsed);
+    if (metrics.resultLatencySamples.length > 50) metrics.resultLatencySamples.shift();
+    const sorted = [...metrics.resultLatencySamples].sort((a, b) => a - b);
+    const mid = Math.floor(sorted.length / 2);
+    metrics.resultLatencyMedianMs = Math.round(sorted.length % 2
+      ? sorted[mid]
+      : (sorted[mid - 1] + sorted[mid]) / 2);
+    metrics.resultLatencyP95Ms = Math.round(sorted[Math.max(0, Math.ceil(sorted.length * 0.95) - 1)]);
   }
 
   function handleImageResult(job, result) {
@@ -1379,6 +1404,29 @@
 
   // ----------------------------------------------------------------- init
 
+  function markInsertedImages(records) {
+    const insertedAt = performance.now();
+    let budget = MAX_MUTATION_MEDIA_MARKS;
+    for (const record of records || []) {
+      for (const node of record.addedNodes || []) {
+        if (budget <= 0) return;
+        if (!node || node.nodeType !== 1) continue;
+        if (node.tagName === "IMG" && !discoveryTimes.has(node)) {
+          discoveryTimes.set(node, insertedAt);
+          budget -= 1;
+        }
+        if (budget <= 0 || typeof node.querySelectorAll !== "function") continue;
+        for (const image of node.querySelectorAll("img")) {
+          if (budget <= 0) break;
+          if (!discoveryTimes.has(image)) {
+            discoveryTimes.set(image, insertedAt);
+            budget -= 1;
+          }
+        }
+      }
+    }
+  }
+
   function start() {
     loadSettings().then(() => {
       if (settings.enabled) {
@@ -1386,7 +1434,10 @@
         sweep();
         startSweepTimer();
       }
-      const observer = new MutationObserver(scheduleSweep);
+      const observer = new MutationObserver((records) => {
+        markInsertedImages(records);
+        scheduleSweep();
+      });
       observer.observe(document.documentElement, { childList: true, subtree: true });
       window.addEventListener("scroll", scheduleSweep, { passive: true });
       window.addEventListener("popstate", scheduleSweep);
