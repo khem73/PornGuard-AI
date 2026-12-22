@@ -14,6 +14,9 @@ export const DEFAULTS = {
   mode: "blur",
   sensitivity: "medium",
   revealSuggestive: true,
+  // Leave the current tab and show the PornGuard block page after a valid
+  // AI-positive result. Supported values: off, explicit_only, explicit_and_suggestive.
+  aiSiteExitMode: "explicit_and_suggestive",
 
   // Feature cards
   blockAdult: true, // adult websites + the AI that finds new ones
@@ -115,6 +118,10 @@ export async function saveSettings(patch) {
     normalizedPatch.moderationProfile = normalizedPatch.profile;
   }
   patch = normalizedPatch;
+  if (patch && Object.prototype.hasOwnProperty.call(patch, "aiSiteExitMode") &&
+      !["off", "explicit_only", "explicit_and_suggestive"].includes(patch.aiSiteExitMode)) {
+    throw new Error("Invalid automatic site-exit setting.");
+  }
   if (patch && Object.prototype.hasOwnProperty.call(patch, "customKeywords")) {
     const checked = validateCustomKeywordsList(patch.customKeywords);
     if (!checked.ok) throw new Error(checked.errors[0] || "Invalid custom keyword list.");
@@ -326,6 +333,9 @@ export function normalizeSettings(saved) {
     categories: { ...DEFAULTS.categories, ...(s.categories || {}) },
     shortsPlatforms: normalizeShortsPlatforms(s.shortsPlatforms),
     settingsVersion: SETTINGS_VERSION,
+    aiSiteExitMode: ["off", "explicit_only", "explicit_and_suggestive"].includes(s.aiSiteExitMode)
+      ? s.aiSiteExitMode
+      : DEFAULTS.aiSiteExitMode,
     moderationProfile: mod.profile,
     moderationSuggestiveAction: mod.suggestiveAction,
     moderationUncertainAction: mod.uncertainAction,
