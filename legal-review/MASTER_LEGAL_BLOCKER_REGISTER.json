@@ -1,6 +1,6 @@
 {
   "project": "PornGuard AI",
-  "sprint": 31.1,
+  "sprint": 32,
   "date": "2026-12-22",
   "status": "NO-GO for public distribution",
   "legal_flags": {
@@ -11,14 +11,19 @@
   "blockers": [
     {
       "id": "LB-01",
-      "title": "Model rights not independently cleared",
+      "title": "Model commercial redistribution permission",
       "area": "Model (NotSoSafety nano)",
-      "classification": "Rights-holder confirmation required",
+      "classification": "Publisher written confirmation received; scope-limited evidence",
       "severity": "P0",
-      "evidence": "MODEL_RIGHTS_FINAL_EVIDENCE_REPORT.md",
-      "action": "Obtain publisher clarification and independent legal review",
-      "status": "EXCLUDED_FROM_CURRENT_CANDIDATE_OPEN_FOR_MODEL_BACKED",
-      "status_note": "NotSoSafety weights and model-only notices are absent from the single-source model-free candidate; exact artifact licensing remains open for future model-backed distribution."
+      "evidence": [
+        "legal-review/NOTSOSAFETY_PUBLISHER_REDISTRIBUTION_CONFIRMATION.md",
+        "model_approval.json",
+        "extension/model_provenance.json",
+        "https://huggingface.co/NotSoCompany/notsosafety-vision-nano/discussions/1#6b2a6eb37fbb459844516feb"
+      ],
+      "action": "Retain the exact publisher comment and include the pinned LICENSE and NOTICE in any model-backed package. Keep training-data provenance under LB-02 and combined-project review under LB-07.",
+      "status": "CLOSED_WITH_PUBLISHER_WRITTEN_CONFIRMATION_FOR_MODEL_REDISTRIBUTION_SCOPE",
+      "status_note": "On 2026-12-22 the publisher account replied in the pinned Hugging Face discussion confirming that v0.10-preview ONNX exports are Apache-2.0 and may be redistributed in a public browser extension, including a paid extension, without royalties or separate approval. The reply explicitly states the same terms apply to the project's exact pinned FP32 artifact (19,870,256 bytes; SHA-256 286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675). Publisher packaging instructions: include full LICENSE and matching NOTICE; CREDITS.jsonl.gz is not mandatory for model-only redistribution. This closes only the narrow model-weight commercial redistribution clarification. It is not an independent legal opinion, does not grant rights to underlying training images, and does not authorize the complete PornGuard AI package."
     },
     {
       "id": "LB-02",
@@ -27,9 +32,9 @@
       "classification": "Independent legal review required",
       "severity": "P0",
       "evidence": "MODEL_RIGHTS_FINAL_EVIDENCE_REPORT.md",
-      "action": "Independent audit of CREDITS and upstream datasets",
-      "status": "EXCLUDED_FROM_CURRENT_CANDIDATE_OPEN_FOR_MODEL_BACKED",
-      "status_note": "Training data is not included in the single-source model-free candidate; the NotSoSafety publisher's training-data attribution and rights chain remain unaudited."
+      "action": "Qualified reviewer to assess the publisher's disclosed training sources and the remaining third-party-rights caveat for the intended product/distribution context. Do not treat model-only redistribution permission as clearance of every training image.",
+      "status": "OPEN_INDEPENDENT_TRAINING_DATA_PROVENANCE_AND_THIRD_PARTY_RIGHTS_REVIEW",
+      "status_note": "Training data is not included in the single-source model-free candidate; the NotSoSafety publisher's training-data attribution and rights chain remain unaudited. Publisher's 2026-12-22 reply confirms no additional training-data terms are imposed on redistribution of the model weights, but expressly states that the model licence does not grant rights to the underlying images and the publisher cannot guarantee clearance of third-party rights for every use. The upstream data/rights question remains separate and has not been independently audited; training_data_cleared remains false."
     },
     {
       "id": "LB-03",
@@ -96,7 +101,7 @@
       "evidence": "AGPL_DISTRIBUTION_COMPLIANCE_REPORT.md",
       "action": "Qualified review of combined work",
       "status": "EXCLUDED_FROM_CURRENT_CANDIDATE_OPEN_FOR_MODEL_BACKED",
-      "status_note": "NotSoSafety is absent from this model-free candidate; combined AGPL/Apache model-package analysis remains open for model-backed profiles."
+      "status_note": "NotSoSafety is absent from this model-free candidate; combined AGPL/Apache model-package analysis remains open for model-backed profiles. The publisher has now provided written confirmation of Apache-2.0 commercial redistribution for the exact model artifact. This resolves the model-specific permission question, not the independent review of the complete AGPL-3.0 project plus model-backed package and its exact distribution obligations."
     },
     {
       "id": "LB-08",
