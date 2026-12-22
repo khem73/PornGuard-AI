@@ -244,6 +244,15 @@
             <label for="fReveal">Click to reveal soft content</label>
             <label class="switch"><input type="checkbox" id="fReveal" aria-label="Click to reveal soft content" /><span></span></label>
           </div>
+          <div class="field">
+            <label for="fAiSiteExit">When AI detects inappropriate content</label>
+            <select id="fAiSiteExit">
+              <option value="off">Keep using Blur / Hide only</option>
+              <option value="explicit_only">Leave this website on explicit detection</option>
+              <option value="explicit_and_suggestive">Leave this website on explicit or suggestive detection</option>
+            </select>
+          </div>
+          <p class="muted">When enabled, a valid AI-positive result takes this tab to the PornGuard block page. Uncertain or failed scans never trigger a site exit.</p>
           <p id="aiOnlyNote">These settings apply only when image detection is available.</p>
         </div>
       </div>
