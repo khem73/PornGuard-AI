@@ -295,7 +295,7 @@ is not a legal opinion on whether any particular third-party modification
 notice is required. The exact third-party attributions are in
 THIRD_PARTY_NOTICES.md. Public distribution remains unauthorized.
 """
-    (target_ext / "MODIFICATIONS.md").write_text(modifications, encoding="utf-8", newline="\\n")
+    (target_ext / "MODIFICATIONS.md").write_text(modifications, encoding="utf-8", newline="\n")
 
     asset_record = {
         "schema_version": 1,
@@ -315,7 +315,7 @@ THIRD_PARTY_NOTICES.md. Public distribution remains unauthorized.
         "note": "Generated icon set applies only to this candidate package. It does not establish provenance of historical assets in the source repository or store-listing artwork."
     }
     (target_ext / "CANDIDATE_ASSET_PROVENANCE.json").write_text(
-        json.dumps(asset_record, indent=2) + "\\n", encoding="utf-8"
+        json.dumps(asset_record, indent=2) + "\n", encoding="utf-8"
     )
 
     # Fail closed on required files and model/runtime exclusions.
