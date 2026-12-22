@@ -4,37 +4,43 @@
       "component": "NotSoSafety model weights (notsosafety-nano.onnx)",
       "revision": "2b91a4a71e722fd2029d9a6d06f63022a8750fe5",
       "hash": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
-      "rightsEvidence": "Publisher declares Apache-2.0; publisher clarification email not sent (draft only)",
-      "established": "Model runs, checksum verified, browser acceptance 27/27",
-      "unknown": "Redistribution permission not confirmed; training data provenance unresolved",
-      "retainAfterConditions": "Yes if publisher grants written redistribution permission and training-data audit passes",
-      "writtenPermissionRequired": true,
+      "rightsEvidence": "Publisher model card declares Apache-2.0 and commercial use; exact binary hash/size and bundled LICENSE/NOTICE/CREDITS are recorded. Independent rights-chain audit is incomplete.",
+      "established": "Pinned model artifact hash and size verified; LICENSE, NOTICE and CREDITS files present and hash-recorded; Chrome/Edge model-backed acceptance reported 27/27.",
+      "unknown": "Whether the publisher declaration and Apache-2.0 licence cover the exact pinned ONNX export and all embedded materials; completeness of NOTICE and training-data attribution/rights remains unaudited.",
+      "retainAfterConditions": "May be retained if Apache-2.0 covers the exact artifact, all Section 4 conditions are fulfilled, and training-data/attribution review is satisfactory.",
+      "writtenPermissionRequired": "Not inherently if a valid Apache-2.0 grant covers the exact artifact; publisher clarification is useful for scope ambiguity but does not replace licence analysis.",
       "independentReplacementFeasible": "Yes, but requires training data and compute (not in scope)",
-      "evidenceNeeded": "Signed publisher permission, training-data provenance, dataset licences"
+      "evidenceNeeded": "Exact artifact-to-licence mapping; Apache-2.0 Section 4 checklist; NOTICE/CREDITS audit; publisher clarification for scope ambiguity; independent training-data rights review.",
+      "legalReviewRequired": true,
+      "currentSingleSourceCandidate": "EXCLUDED — profile contains no model weights or model-specific notices; this does not clear the model-backed profile."
     },
     {
       "component": "OISD blocklist",
       "revision": "202612211655",
       "hash": "c2feab310ee0ebf09cf1895763fb7b761a5790e64ca7e3f7f838388b413cf793",
-      "rightsEvidence": "OISD licence terms reviewed; distribution review pending",
+      "rightsEvidence": "Exact pinned snapshot and GPL-3.0 notice are recorded. GPL-3.0 does not prohibit commercial redistribution; it allows redistribution subject to licence conditions.",
       "established": "Snapshot captured, hash verified",
-      "unknown": "Whether OISD permits redistribution in a commercial extension",
-      "retainAfterConditions": "Yes if licence permits; otherwise use OISD-excluded profile",
-      "writtenPermissionRequired": "Possibly",
+      "unknown": "Whether this exact aggregated domain dataset is a copyrightable/derivative compilation and how GPL-3.0 interacts with the project's AGPL-3.0 obligations for a combined distribution; exact snapshot attribution and source obligations require review.",
+      "retainAfterConditions": "Retain only if qualified review confirms applicable GPL-3.0 conditions can be met for the exact combined data/package; otherwise exclude it.",
+      "writtenPermissionRequired": "Not inherently under GPL-3.0 if the data is covered by that licence and all conditions are met; clarification only if licence scope or ownership is unclear.",
       "independentReplacementFeasible": "Yes (StevenBlack-only profile already built)",
-      "evidenceNeeded": "OISD licence text confirmation, author contact"
+      "evidenceNeeded": "Exact snapshot licence evidence; analysis of dataset/compilation rights; GPL-3.0/AGPL-3.0 interaction; notice and source obligations for the precise packaged data.",
+      "legalReviewRequired": true,
+      "currentSingleSourceCandidate": "EXCLUDED — CI single-source candidate excludes OISD data and its licence file."
     },
     {
       "component": "StevenBlack hosts (porn-only)",
       "revision": "8f043bbc6051809afd4507ccf145aa1e04a56695",
       "hash": "87111b33d4bb86f4d61914ad79436d46ddff52840db455aad1c16afe10a96fe7",
-      "rightsEvidence": "MIT licence (verified)",
-      "established": "Licence verified, attribution present",
-      "unknown": "None significant",
-      "retainAfterConditions": "Yes",
-      "writtenPermissionRequired": false,
+      "rightsEvidence": "Pinned generated snapshot and MIT licence text are recorded. Upstream project documentation describes the repository as an aggregator of separately maintained source lists and category extensions.",
+      "established": "Pinned repository commit and snapshot hash verified; MIT licence file included; CI candidate contains the pinned single-source output and its MIT notice.",
+      "unknown": "The root MIT licence does not by itself establish that every upstream source aggregated into the pinned output is also under MIT or that all applicable attributions were retained. The exact input composition/contributor terms remain unaudited.",
+      "retainAfterConditions": "Retain if a pinned-revision source inventory confirms rights and notice coverage for every included input, or replace with an independently documented data source.",
+      "writtenPermissionRequired": "Not inherently if every included input's applicable licence grants redistribution; specific upstream inputs may have separate terms.",
       "independentReplacementFeasible": "N/A (already permitted)",
-      "evidenceNeeded": "None"
+      "evidenceNeeded": "Pinned-revision inventory of each upstream input used in this exact variant, applicable licence per input, required notices/attributions, and qualified review.",
+      "legalReviewRequired": true,
+      "currentSingleSourceCandidate": "INCLUDED — current first candidate profile; aggregated upstream source review remains open."
     },
     {
       "component": "Freebuff-authored commits (8 commits)",
@@ -42,36 +48,51 @@
       "hash": "n/a",
       "rightsEvidence": "Freebuff contribution rights unresolved",
       "established": "Commit SHAs identified, files affected catalogued",
-      "unknown": "Whether Freebuff grants distribution rights or assignment",
+      "unknown": "No written evidence establishes account control, authorization for these repository contributions, or project rights to commercially redistribute the affected code.",
       "retainAfterConditions": "Yes if CLA/assignment obtained; otherwise clean-room replacement",
       "writtenPermissionRequired": true,
       "independentReplacementFeasible": "Yes (clean-room rewrite plan prepared)",
-      "evidenceNeeded": "CLAs, invoices, written rights confirmation, or clean-room rewrite approval"
+      "evidenceNeeded": "Authorized written rights confirmation/assignment tied to all eight commits, or clean-room reimplementation by an independent developer who has not inspected the original implementation/diffs, with a functional specification and independent provenance.",
+      "currentSingleSourceCandidate": "INCLUDED — model-free single-source package still includes extension code affected by these commits; rights gate remains material."
     },
     {
       "component": "ONNX Runtime Web",
       "revision": "1.31.1",
       "hash": "see tools/onnx_runtime_integrity.json",
       "rightsEvidence": "MIT licence (verified)",
-      "established": "Hashes pinned, licence present",
-      "unknown": "None significant",
+      "established": "Version 1.31.1 pinned; build.py pins SHA-256 and size for all three runtime assets and verifies cached/new files; tools/onnx_runtime_integrity.json records the hashes; Path A reports source/ZIP matches.",
+      "unknown": "Transitive Emscripten/musl identities and licence-notice linkage need supply-chain review; exact final candidate ZIP should be rehashed per build.",
       "retainAfterConditions": "Yes",
       "writtenPermissionRequired": false,
       "independentReplacementFeasible": "N/A",
-      "evidenceNeeded": "None"
+      "evidenceNeeded": "Clean CI build manifest and final ZIP integrity report; Emscripten/musl component identities and notice mapping."
+    },
+    {
+      "component": "AGPL-3.0 project source and corresponding source",
+      "revision": "repository licence and exact candidate commit",
+      "hash": "candidate-specific source archive hash pending",
+      "rightsEvidence": "Root and extension AGPL-3.0 licence files are present; current corresponding-source report is a plan only.",
+      "established": "Project licence identified; source plan and third-party inventory exist.",
+      "unknown": "Exact source/ZIP correspondence and applicable source-availability mechanism for browser-extension distribution; legal interpretation of applicable AGPL sections and third-party components remains outstanding.",
+      "retainAfterConditions": "Yes if source and notice obligations are accurately fulfilled for the exact profile and qualified review confirms the implementation.",
+      "writtenPermissionRequired": false,
+      "legalReviewRequired": true,
+      "independentReplacementFeasible": "N/A — project licence obligation, not a third-party component",
+      "evidenceNeeded": "Candidate source archive, reproducible build evidence, modification/notice inventory, third-party licence bundle and independent AGPL review.",
+      "currentSingleSourceCandidate": "INCLUDED — material gate for the current model-free candidate."
     }
   ],
   "salvageRoutes": {
-    "A_modelBackedNotSoSafety": "Blocked on publisher permission and training-data audit. Highest capability, highest risk.",
-    "B_modelFree": "No NotSoSafety; lowest risk. Requires Freebuff rights or clean-room replacement of Freebuff commits. Most feasible near-term.",
-    "C_oisdExcluded": "Removes OISD; uses StevenBlack only. Reduces blocklist rights risk. Combine with B for lowest-risk profile.",
-    "D_futureIndependentModel": "Longest timeline; requires training data and compute. Not in scope for this sprint."
+    "A_modelBackedNotSoSafety": "NotSoSafety-specific scope and training-data questions remain open; model and its notices are excluded from the single-source model-free candidate.",
+    "B_modelFreeCombined": "Existing public model-free profile still includes the combined rules and OISD notice; not preferred for the first profile.",
+    "C_modelFreeSingleSource": "CI build passed for model-free single-source rules, with OISD and NotSoSafety components removed. Review candidate only, not distribution-cleared. Remaining material blockers include StevenBlack aggregated source rights, Freebuff ownership, AGPL source/notice review, AI-code/assets provenance, privacy/security and store review.",
+    "D_futureIndependentModel": "Longer-term option requiring lawfully authorized training data, training/evaluation and full qualification."
   },
   "rankedPlan": [
-    "1. Model-free + StevenBlack-only profile (B+C) as first publishable candidate after Freebuff rights or clean-room replacement.",
-    "2. Add OISD only after licence confirmation.",
-    "3. Add NotSoSafety only after publisher permission and training-data audit.",
-    "4. Independent model only as long-term alternative."
+    "1. Continue qualifying the model-free single-source CI candidate; do not publish until StevenBlack source rights, Freebuff ownership, AGPL source obligations, AI-code/assets provenance, privacy/security and store requirements are resolved.",
+    "2. Keep OISD out of the first profile; evaluate it later after GPL-3.0/AGPL review.",
+    "3. Keep NotSoSafety out of the first profile; Apache-2.0 may permit object-form redistribution if the exact artifact is covered and Section 4 is fulfilled, but publisher scope and training-data provenance remain under review.",
+    "4. Continue independent-model work as a separate long-term option."
   ],
   "agpl": {
     "correspondingSource": "Extension source, build scripts, blocklist build tools, third-party notices",
@@ -81,12 +102,13 @@
     "legalInterpretation": "Refer to qualified reviewer"
   },
   "blockerSummary": {
-    "p0": 6,
-    "engineeringComplete": "Chrome/Edge acceptance 27/27, memory tests all pass, model checksum guards verified, ONNX pinned",
-    "ownerActionRequired": "Private records, contracts, CLAs",
-    "rightsHolderResponseRequired": "NotSoCompany, Freebuff",
-    "independentReviewRequired": "Legal, security, privacy"
+    "p0": 7,
+    "engineeringEvidence": "Single-source model-free CI candidate: 68 files, 638421 bytes, SHA-256 bfdc19a818114708968925d21a797bd6d4fb6f6c0c3a619d6feeaef9a001115b; authorization false.",
+    "rightsHolderResponseRequired": "NotSoCompany for any unresolved exact-artifact scope/provenance questions; Freebuff for eight commits unless independently replaced.",
+    "independentReviewRequired": "StevenBlack aggregated source terms; AGPL; AI code/asset provenance; privacy/security; platform policy.",
+    "ownerActionRequired": "Private tool-account/repository connection and contractor/contribution records need appropriate adult/qualified review; do not publish sensitive documents.",
+    "profileExclusions": "NotSoSafety/training-data and OISD are excluded from the single-source model-free candidate, but remain open for other profiles.",
+    "resolvedTechnical": "ONNX Runtime Web 1.31.1 version/hash/size build-time verification."
   },
-  "goNoGo": "NO-GO: rights-holder responses and independent reviews not received; legal flags unchanged"
+  "goNoGo": "NO-GO: the model-free single-source review package builds in CI but has not received complete rights, ownership, source-availability, privacy/security and browser-store review. No distribution authorized."
 }
-EOF
