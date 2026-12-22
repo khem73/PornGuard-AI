@@ -797,6 +797,32 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     return true;
   }
 
+  if (msg.type === "closeBlockTab") {
+    (async () => {
+      const tabId = sender && sender.tab && sender.tab.id;
+      if (!Number.isInteger(tabId) || tabId < 0) return { closed: false, reason: "missing-origin-tab" };
+      let tab;
+      try {
+        tab = await chrome.tabs.get(tabId);
+      } catch (err) {
+        return { closed: false, reason: "origin-tab-unavailable" };
+      }
+      const blockPage = chrome.runtime.getURL("blocked.html");
+      if (typeof tab.url !== "string" || !tab.url.startsWith(blockPage)) {
+        return { closed: false, reason: "not-a-block-page-tab" };
+      }
+      try {
+        await chrome.tabs.remove(tabId);
+        return { closed: true };
+      } catch (err) {
+        return { closed: false, reason: "tab-close-failed" };
+      }
+    })()
+      .then(sendResponse)
+      .catch(() => sendResponse({ closed: false, reason: "tab-close-failed" }));
+    return true;
+  }
+
   if (msg.type === "classify") {
     if (typeof msg.url !== "string" || msg.url.length === 0 || msg.url.length > 8192) {
       sendResponse({ error: "invalid-request" });
