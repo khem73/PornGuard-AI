@@ -237,10 +237,10 @@
   ],
   "total_blockers": 20,
   "p0_count": 7,
-  "note": "Reconciled against Path A d80edaf handover and source/CI evidence on work/no-go-remediation-20261222. Seven individual entries are P0 (prior declared count of six was incorrect). LB-18 is resolved as build-time integrity; 19 project-level blockers remain open or excluded only for this specific profile. Exclusion from the model-free single-source candidate is not global rights clearance. Legal flags remain unchanged.",
+  "note": "Reconciled against Path A d80edaf handover and current single-source CI evidence. Seven individual entries are P0 (prior declared count of six was incorrect). LB-18 is resolved as build-time integrity; four blockers are excluded only for the current model-free profile and 15 remain open against this candidate. Exclusion from this profile is not global rights clearance. Legal flags remain unchanged.",
   "resolved_technical_count": 1,
   "project_open_count": 19,
-  "candidate_profile": "model-free + single-source blocklist; CI build only; no AI image/video inference; public_distribution_authorized=false",
+  "candidate_profile": "model-free + single-source blocklist; no AI image/video inference; OISD excluded; no model upload UI or IndexedDB model store; public_distribution_authorized=false",
   "candidate_specific_exclusions": [
     "LB-01",
     "LB-02",
@@ -248,12 +248,30 @@
     "LB-07"
   ],
   "candidate_build_evidence": {
-    "workflow_run_id": 50994153934,
-    "source_commit": "cc325f21344d1d08bc059b653a31051750063e07",
-    "package_file_count": 68,
-    "package_size_bytes": 638421,
-    "package_sha256": "bfdc19a818114708968925d21a797bd6d4fb6f6c0c3a619d6feeaef9a001115b",
+    "workflow_run_id": 51004413477,
+    "workflow_url": "https://github.com/khem73/PornGuard-AI/actions/runs/51004413477",
+    "source_commit": "16ca363717e4b1cb82cc25cf23a83c08e2f7e8cf",
+    "package_file_count": 63,
+    "package_size_bytes": 625589,
+    "package_sha256": "f90bf39cec58fa16e88cc0a2dd81d1c71f914b005d336fb79c3c1c680b0b8a58",
     "public_distribution_authorized": false,
-    "note": "Initial CI run built and inspected the ZIP. A second run is retaining the archive and sidecars as an Actions artifact."
-  }
+    "artifact_id": 17524126542,
+    "exact_package_scan": {
+      "source_files_scanned": 54,
+      "chrome_storage_local_references": 36,
+      "chrome_storage_sync_references": 0,
+      "indexeddb_references": 0,
+      "fetch_call_sites": 5,
+      "xmlhttprequest_references": 0,
+      "websocket_references": 0,
+      "send_beacon_references": 0,
+      "event_source_references": 0,
+      "all_urls_host_permission": true,
+      "status": "STATIC_EXACT_PACKAGE_SCAN_ONLY_NOT_RUNTIME_PRIVACY_APPROVAL"
+    },
+    "note": "CI build and exact-ZIP static scan passed. Build is model-free, OISD-excluded, and strips model-upload UI, IndexedDB model store and model demo files. No exact-package Chrome/Edge browser acceptance or runtime network capture has been performed."
+  },
+  "candidate_open_count": 15,
+  "candidate_excluded_count": 4,
+  "candidate_p0_open_count": 4
 }
