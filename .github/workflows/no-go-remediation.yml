@@ -52,3 +52,14 @@ jobs:
           print(f"archive_sha256={data.get('archive_sha256')}")
           print(f"archive_file_count={data.get('archive_file_count')}")
           PY
+
+      - name: Upload review-only package and build evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: pornguard-ai-single-source-review-candidate
+          path: |
+            dist/pornguard-ai-0.14.2-public-beta-single-source.zip
+            dist/pornguard-ai-0.14.2-public-beta-single-source.zip.sha256
+            dist/pornguard-ai-0.14.2-public-beta-single-source-build-manifest.json
+          if-no-files-found: error
+          retention-days: 30
