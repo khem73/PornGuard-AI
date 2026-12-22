@@ -27,6 +27,11 @@ const COPY_FILES = [
   "ai_config.js",
   "queue.js",
   "provider_factory.js",
+  "message_validation.js",
+  "model_capabilities.js",
+  "context_fusion.js",
+  "moderation_policy.js",
+  "notsosafety_policy.js",
   "signed_update.js",
   "offscreen.js",
   "offscreen.html",
@@ -275,7 +280,7 @@ export async function createPipelineHarness(options = {}) {
       };
       let async = false;
       for (const entry of [...state.listeners]) {
-        async = entry.fn(msg, {}, answer) === true || async;
+        async = entry.fn(msg, { url: "chrome-extension://test" }, answer) === true || async;
       }
       if (!async) {
         clearTimeout(timer);
