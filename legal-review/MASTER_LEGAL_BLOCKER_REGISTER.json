@@ -48,10 +48,14 @@
       "area": "Blocklist",
       "classification": "Rights-holder confirmation required",
       "severity": "P1",
-      "evidence": "BLOCKLIST_LICENSING_FINAL_REPORT.md",
-      "action": "Verify exact revision and upstream terms",
-      "status": "OPEN_CANDIDATE_BLOCKER",
-      "status_note": "Pinned StevenBlack snapshot is included; its upstream repository is an aggregator and the terms/attributions for all source inputs in the exact pinned output remain to be inventoried and reviewed."
+      "evidence": [
+        "legal-review/STEVENBLACK_UPSTREAM_LICENSE_AUDIT.md",
+        "tools/alt_build_stevenblack_only/blocklist_provenance.json",
+        "candidate THIRD_PARTY_NOTICES.md in CI artifact"
+      ],
+      "action": "Qualified reviewer to verify source authority, attribution and licence coverage for the six exact inputs. Replace any input whose rights chain is insufficient.",
+      "status": "ENGINEERING_SOURCE_INVENTORY_COMPLETE_REVIEW_OPEN",
+      "status_note": "Pinned porn-only variant enumerated at commit 8f043bbc6051809afd4507ccf145aa1e04a56695. Six input metadata records found: four declare MIT and two declare CC BY 4.0. A source-specific attribution table and notice were added to the candidate, and CI checks those attributions exist. Upstream metadata is not independent proof of licensor authority; qualified review remains open."
     },
     {
       "id": "LB-05",
@@ -59,10 +63,14 @@
       "area": "AGPL-3.0",
       "classification": "Independent legal review required",
       "severity": "P0",
-      "evidence": "AGPL_DISTRIBUTION_COMPLIANCE_REPORT.md",
-      "action": "Prepare and review corresponding source package",
-      "status": "OPEN_CANDIDATE_BLOCKER",
-      "status_note": "Corresponding-source plan exists, but exact candidate source archive and source-to-ZIP correspondence are not complete or independently reviewed."
+      "evidence": [
+        "tools/create_source_evidence.py",
+        "CI run 51007954446",
+        "CI artifact 17524767760: dist/source-evidence/corresponding-source-manifest.json and exact-commit source tar.gz"
+      ],
+      "action": "Qualified AGPL reviewer to validate the correspondence map, generated-file mapping, source archive scope and the proposed public source-delivery mechanism before distribution.",
+      "status": "ENGINEERING_SOURCE_ARCHIVE_AND_FILE_MAP_COMPLETE_REVIEW_OPEN",
+      "status_note": "CI passed exact-commit git archive generation, SHA-256 sidecar and a package-to-source map for the 65-file candidate ZIP. The report separates 48 byte-identical source copies from 17 generated/transformed package files and maps those to their scripts/inputs. This is evidence preparation; it does not establish which AGPL source-delivery method and duration are legally sufficient."
     },
     {
       "id": "LB-06",
@@ -70,10 +78,14 @@
       "area": "AGPL-3.0",
       "classification": "Owner confirmation required",
       "severity": "P1",
-      "evidence": "AGPL_DISTRIBUTION_COMPLIANCE_REPORT.md",
-      "action": "Add modification notices for modified third-party material",
-      "status": "OPEN_CANDIDATE_BLOCKER",
-      "status_note": "Modification notices must be assessed file-by-file under each applicable licence; no completed inventory/reviewer decision exists."
+      "evidence": [
+        "tools/build_stevenblack_only_public.py",
+        "MODIFICATIONS.md inside CI-built candidate",
+        "candidate THIRD_PARTY_NOTICES.md inside CI-built candidate"
+      ],
+      "action": "Qualified reviewer to assess the exact candidate package against AGPLv3, MIT and CC BY 4.0 notice/change requirements; do not claim the generic modification notice alone satisfies every licence.",
+      "status": "ENGINEERING_MODIFICATION_NOTICE_ADDED_REVIEW_OPEN",
+      "status_note": "Candidate now contains MODIFICATIONS.md describing profile-specific source/data transformations, removal of model controls, rule-list transformation and replacement of extension icons. THIRD_PARTY_NOTICES.md now enumerates six blocklist inputs and their declared licences. The legal requirement and sufficiency of per-component notices still require qualified assessment."
     },
     {
       "id": "LB-07",
@@ -158,10 +170,14 @@
       "area": "AI provenance",
       "classification": "Unresolved",
       "severity": "P2",
-      "evidence": "AI_GENERATED_ASSET_REGISTER.md",
-      "action": "Record provenance going forward",
-      "status": "OPEN_PROVENANCE_AUDIT",
-      "status_note": "Historical origin is only commit-level for known AI-marked work; per-file/block provenance is incomplete."
+      "evidence": [
+        "tools/create_source_evidence.py",
+        "CI artifact 17524767760: corresponding-source-manifest.json",
+        "legal-review/ai_marked_commits.json"
+      ],
+      "action": "Keep the existing historical marker register; add prospective per-file and per-change provenance. Independent review or clean-room replacement remains necessary for opaque historical portions.",
+      "status": "PARTIAL_COMMIT_LEVEL_PROVENANCE_MAP_REVIEW_OPEN",
+      "status_note": "A CI-generated correspondence report maps all 65 package files to source candidates or generators and records commit-message tool markers for mapped source histories. This remains commit-level evidence only; it cannot identify AI-generated lines/blocks or prove unmarked code was human-written."
     },
     {
       "id": "LB-15",
@@ -169,10 +185,12 @@
       "area": "AI provenance",
       "classification": "Independent legal review required",
       "severity": "P1",
-      "evidence": "AI_GENERATED_ASSET_REGISTER.md",
-      "action": "Review for third-party code reproduction",
+      "evidence": [
+        "CI artifact 17524767760 package-to-source map; review still pending"
+      ],
+      "action": "Independent reviewer to inspect source matches, suspicious copied headers and any flagged blocks; record tool/version, matching source, licence and disposition.",
       "status": "OPEN_INDEPENDENT_CODE_ORIGIN_REVIEW",
-      "status_note": "No specific infringement finding is established, but possible third-party code reproduction remains unreviewed."
+      "status_note": "No source-level similarity or code-origin review has been completed. The new file map is provenance metadata, not a plagiarism or third-party licence scan. No specific infringement finding is established."
     },
     {
       "id": "LB-16",
@@ -180,10 +198,14 @@
       "area": "AI-generated assets",
       "classification": "Owner confirmation required",
       "severity": "P2",
-      "evidence": "AI_GENERATED_ASSET_REGISTER.md",
-      "action": "Owner provides creation records",
-      "status": "OPEN_ASSET_RIGHTS_REVIEW",
-      "status_note": "Asset hashes exist; creation records and review of third-party marks/likeness/material are missing."
+      "evidence": [
+        "tools/generate_candidate_icons.py",
+        "CANDIDATE_ASSET_PROVENANCE.json in candidate ZIP",
+        "CI run 51007954446"
+      ],
+      "action": "Reviewer/owner to confirm candidate artwork and inspect store-listing artwork separately; replace any remaining asset whose provenance is unclear.",
+      "status": "CANDIDATE_EXTENSION_ICONS_REGENERATED_PROVENANCE_RECORDED_REVIEW_OPEN",
+      "status_note": "The four extension icons in this candidate are regenerated by tools/generate_candidate_icons.py using geometric shapes and the Python standard library, without external images/fonts/templates/logos. Per-file hashes are packaged in CANDIDATE_ASSET_PROVENANCE.json and checked by CI. Historical repository artwork and store-listing assets remain outside this replacement and are not cleared."
     },
     {
       "id": "LB-17",
@@ -218,10 +240,14 @@
       "area": "Privacy",
       "classification": "Independent legal review required",
       "severity": "P1",
-      "evidence": "PRIVACY_POLICY_DRAFT.md",
-      "action": "Review and publish with real contact details",
-      "status": "OPEN_CANDIDATE_BLOCKER",
-      "status_note": "Privacy policy has placeholders and an unsupported chrome.storage.sync statement; full source/package scan, retention decision, real operator contact and independent privacy/security review remain open."
+      "evidence": [
+        "tools/privacy_package_scan.py",
+        "reports/privacy_package_scan.json in CI artifact 17524767760",
+        "legal-review/PRIVACY_POLICY_DRAFT.md"
+      ],
+      "action": "Perform live Chrome and Edge network/permission acceptance; decide and implement actual retention; provide accurate operator/contact fields; independently review permission breadth and final store declarations.",
+      "status": "STATIC_CANDIDATE_PRIVACY_SCAN_COMPLETE_RUNTIME_AND_REVIEW_OPEN",
+      "status_note": "Exact candidate ZIP scanned: 55 source files; chrome.storage.local 36 references; chrome.storage.sync 0; IndexedDB 0; fetch call sites 5; XMLHttpRequest/WebSocket/sendBeacon/EventSource 0. Three fetch sites read packaged extension resources; two inference paths early-return in model-free mode. Host permission <all_urls> remains. The draft privacy policy has placeholders for the real operator/contact and final retention commitment. No live Chrome/Edge packet capture or independent privacy/security approval exists."
     },
     {
       "id": "LB-20",
@@ -237,7 +263,7 @@
   ],
   "total_blockers": 20,
   "p0_count": 7,
-  "note": "Reconciled against Path A d80edaf handover and current single-source CI evidence. Seven individual entries are P0 (prior declared count of six was incorrect). LB-18 is resolved as build-time integrity; four blockers are excluded only for the current model-free profile and 15 remain open against this candidate. Exclusion from this profile is not global rights clearance. Legal flags remain unchanged.",
+  "note": "Engineering progress reconciled to latest successful CI run 51007954446. No legal flag or public authorization changed. LB-04/LB-05/LB-06 have their engineering evidence substantially prepared but remain reviewer-open. LB-14/15 and LB-16 are partial or profile-specific only. Rights, ownership, eligibility and independent-review decisions are not closed by repo commits.",
   "resolved_technical_count": 1,
   "project_open_count": 19,
   "candidate_profile": "model-free + single-source blocklist; no AI image/video inference; OISD excluded; no model upload UI or IndexedDB model store; public_distribution_authorized=false",
@@ -248,16 +274,26 @@
     "LB-07"
   ],
   "candidate_build_evidence": {
-    "workflow_run_id": 51004645617,
-    "workflow_url": "https://github.com/khem73/PornGuard-AI/actions/runs/51004645617",
-    "source_commit": "9439588a10f1c9e0113b988ce7c99f13501b34c2",
-    "package_file_count": 63,
-    "package_size_bytes": 625589,
-    "package_sha256": "f90bf39cec58fa16e88cc0a2dd81d1c71f914b005d336fb79c3c1c680b0b8a58",
+    "workflow_run_id": 51007954446,
+    "workflow_url": "https://github.com/khem73/PornGuard-AI/actions/runs/51007954446",
+    "source_commit": "c78cc3e8629b97849c1eda897bc91fd65e092008",
+    "package_file_count": 65,
+    "package_size_bytes": 589374,
+    "package_sha256": "7514e52af96a7432bf0295f00c89c069326c6884b6ee3c45512820662ea75161",
     "public_distribution_authorized": false,
-    "artifact_id": 17524126761,
+    "artifact_id": 17524767760,
+    "source_archive": {
+      "name": "pornguard-ai-0.14.2-single-source-corresponding-source.tar.gz",
+      "size_bytes": 24767608,
+      "sha256": "1e6ed9e2ae550cf7633893af22f07de7f10ffca3b5d62f3b26253fe3d7ea12bf",
+      "tracked_file_count": 1089
+    },
+    "package_file_map": {
+      "exact_source_copies": 48,
+      "generated_or_transformed": 17
+    },
     "exact_package_scan": {
-      "source_files_scanned": 54,
+      "source_files_scanned": 55,
       "chrome_storage_local_references": 36,
       "chrome_storage_sync_references": 0,
       "indexeddb_references": 0,
@@ -269,9 +305,11 @@
       "all_urls_host_permission": true,
       "status": "STATIC_EXACT_PACKAGE_SCAN_ONLY_NOT_RUNTIME_PRIVACY_APPROVAL"
     },
-    "note": "Latest successful CI run 51004645617 retained the candidate ZIP, checksum, source build manifest and exact-package privacy scan. The package hash matches the scan report and sidecar. No exact-package Chrome/Edge browser acceptance or runtime network capture has been performed."
+    "note": "CI run 51007954446 passed the candidate build, exact-ZIP scan, source-commit check, exact-commit source archive generation, file map and artifact upload. No exact-package Chrome/Edge browser acceptance, live network capture, external rights-holder confirmations or independent legal/privacy review has occurred."
   },
   "candidate_open_count": 15,
   "candidate_excluded_count": 4,
-  "candidate_p0_open_count": 4
+  "candidate_p0_open_count": 4,
+  "last_reconciled_commit": "c78cc3e8629b97849c1eda897bc91fd65e092008",
+  "last_reconciled_at": "2026-12-22"
 }
