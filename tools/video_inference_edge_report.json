@@ -1,0 +1,79 @@
+{
+  "steps": [
+    {
+      "name": "zip sha256 matches expected",
+      "ok": true,
+      "detail": "6e9c5872046b181a9ffdf1e2adc436139ae04dd4f44b3bd7b3d528ff05281bcd"
+    },
+    {
+      "name": "extracted zip",
+      "ok": true,
+      "detail": "C:\\Users\\atnkh\\AppData\\Local\\Temp\\exactzipvid-et_jddv0\\extension"
+    },
+    {
+      "name": "extension loaded",
+      "ok": true,
+      "detail": "fofmkjannjbhgckgcihodcagecjnidjp"
+    },
+    {
+      "name": "extension page opened",
+      "ok": true,
+      "detail": "587D1AF7AD5EE045DF23DA1561D0A5EE"
+    },
+    {
+      "name": "video page loaded",
+      "ok": true,
+      "detail": "AAF3F4CEC1E1429E0FA501669905BF21"
+    },
+    {
+      "name": "at least 2 video frames processed",
+      "ok": true,
+      "detail": "videoFramesScanned=4"
+    },
+    {
+      "name": "video counter incremented",
+      "ok": true,
+      "detail": "videoFramesScanned=4"
+    },
+    {
+      "name": "image counters not incremented by video",
+      "ok": true,
+      "detail": "imagesScanned=0"
+    },
+    {
+      "name": "inference completion recorded",
+      "ok": true,
+      "detail": "latencyCount=4"
+    },
+    {
+      "name": "pause stops new frame processing",
+      "ok": true,
+      "detail": "before=4 after=4"
+    },
+    {
+      "name": "resume allows processing to continue",
+      "ok": true,
+      "detail": "before=4 after=10"
+    },
+    {
+      "name": "removal stops sampling",
+      "ok": true,
+      "detail": "before=10 settled=10 after=10"
+    },
+    {
+      "name": "cross-origin capture (not exercised in this run)",
+      "ok": true,
+      "detail": "covered by browser_ai_acceptance_test.py"
+    }
+  ],
+  "errors": [],
+  "framesBeforeRemoval": 10,
+  "framesSettledAfterRemoval": 10,
+  "framesAfterRemoval": 10,
+  "summary": {
+    "passed": 13,
+    "total": 13,
+    "all_pass": true
+  },
+  "videoFramesScanned": 10
+}

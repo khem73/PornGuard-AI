@@ -144,6 +144,34 @@ let saveTimer = null;
 let creating = null;
 let rulesTimer = null;
 
+// Consent generation for race safety. Incremented whenever the granted state
+// changes, so callers can detect a revoke/accept that happened mid-flight.
+let consentGeneration = 0;
+let consentGrantedCached = false;
+let consentRefreshPromise = null;
+async function refreshConsentState() {
+  if (consentRefreshPromise) return consentRefreshPromise;
+  consentRefreshPromise = (async () => {
+    try {
+      const granted = await onboardingConsentGranted();
+      if (granted !== consentGrantedCached) {
+        consentGrantedCached = granted;
+        consentGeneration += 1;
+      }
+      return granted;
+    } catch (e) {
+      if (consentGrantedCached !== false) {
+        consentGrantedCached = false;
+        consentGeneration += 1;
+      }
+      return false;
+    } finally {
+      consentRefreshPromise = null;
+    }
+  })();
+  return consentRefreshPromise;
+}
+
 // ---------------------------------------------------------------- activity
 
 let activityCache = null;
@@ -163,6 +191,7 @@ async function loadActivity() {
 function mutateActivity(mutator) {
   activityChain = activityChain
     .then(async () => {
+      if (!(await isPrivacyConsentGranted())) return;
       const current = await loadActivity();
       mutator(current);
       current.updatedAt = Date.now();
@@ -466,6 +495,7 @@ function applyRulesSoon() {
 // ----------------------------------------------------------- media memory
 
 async function loadMemory() {
+  if (!(await isPrivacyConsentGranted())) return memoryLoading;
   if (!memoryLoading) {
     memoryLoading = (async () => {
       const { mediaMemory } = await chrome.storage.local.get("mediaMemory");
@@ -493,13 +523,18 @@ async function loadMemory() {
 
 function scheduleSave() {
   if (saveTimer) return;
-  saveTimer = setTimeout(() => {
-    saveTimer = null;
-    saveNow().catch(() => {});
-  }, MEMORY_SAVE_MS);
+  // Never queue a memory write without consent.
+  refreshConsentState().then((consent) => {
+    if (!consent) return;
+    saveTimer = setTimeout(() => {
+      saveTimer = null;
+      saveNow().catch(() => {});
+    }, MEMORY_SAVE_MS);
+  }).catch(() => {});
 }
 
 async function saveNow() {
+  if (!(await isPrivacyConsentGranted())) return;
   const newest = [...memory.entries()].sort((a, b) => (b[1].ts || 0) - (a[1].ts || 0));
   const keep = {};
   for (const [url, entry] of newest.slice(0, MEMORY_LIMIT)) keep[url] = entry;
@@ -507,6 +542,8 @@ async function saveNow() {
 }
 
 function remember(url, result) {
+  // Consent is checked by callers; this is a synchronous helper. Memory writes
+  // are gated by scheduleSave/saveNow consent checks anyway.
   if (!url || typeof url !== "string" || !result || typeof result !== "object" || result.error) {
     return false;
   }
@@ -592,8 +629,14 @@ async function askOffscreen(message) {
 }
 
 async function warmUp() {
+  if (!(await isPrivacyConsentGranted())) {
+    return { error: "privacy-disclosure-not-accepted", reason: "privacy-disclosure-not-accepted", skipped: true };
+  }
   if (MODEL_FREE || AI_CONFIG.provider === "none") return modelFreeResult();
   try {
+    if (!(await isPrivacyConsentGranted())) {
+      return { error: "privacy-disclosure-not-accepted", reason: "privacy-disclosure-revoked", skipped: true };
+    }
     return await askOffscreen({ type: "warmUp" });
   } catch (err) {
     return { error: "ai-unavailable", reason: String(err) };
@@ -601,14 +644,18 @@ async function warmUp() {
 }
 
 async function isPrivacyConsentGranted() {
-  try {
-    return await onboardingConsentGranted();
-  } catch (e) {
-    return false;
-  }
+  return await refreshConsentState();
+}
+
+function getConsentGeneration() {
+  return consentGeneration;
 }
 
 async function engineStatus() {
+  const consent = await isPrivacyConsentGranted();
+  if (!consent) {
+    return { ready: false, loading: false, unavailable: null, queue: 0, modelFree: false, provider: AI_CONFIG.provider, remembered: 0, privacyConsent: false };
+  }
   await loadMemory();
   if (MODEL_FREE || AI_CONFIG.provider === "none") {
     return modelFreeStatus({ remembered: memory.size });
@@ -630,13 +677,16 @@ async function engineStatus() {
 // ---------------------------------------------------------------- classify
 
 async function classifyUrl(url, kind = "image") {
+  const startGeneration = getConsentGeneration();
   const settings = await getSettings();
   const consent = await isPrivacyConsentGranted();
   if (!consent) return { verdict: "safe", skipped: true, reason: "privacy-disclosure-not-accepted" };
+  const consentChanged = () => getConsentGeneration() !== startGeneration;
   if (!settings.enabled || !settings.blockAdult) return { verdict: "safe", skipped: true };
   if (MODEL_FREE || AI_CONFIG.provider === "none") {
     const free = modelFreeResult();
-    await noteClassify(kind, free, null);
+    if (await isPrivacyConsentGranted()) await noteClassify(kind, free, null);
+    if (consentChanged() || !(await isPrivacyConsentGranted())) return { verdict: "safe", skipped: true, reason: "privacy-disclosure-revoked" };
     return free;
   }
 
@@ -644,7 +694,10 @@ async function classifyUrl(url, kind = "image") {
   const known = memory.get(url);
   if (known) {
     const cached = rememberedVerdict(known, settings.sensitivity, memoryExpectation(), { moderationProfile: settings.moderationProfile });
-    if (!cached.error) return cached;
+    if (!cached.error) {
+      if (consentChanged() || !(await isPrivacyConsentGranted())) return { verdict: "safe", skipped: true, reason: "privacy-disclosure-revoked" };
+      return cached;
+    }
     memory.delete(url);
     scheduleSave();
   }
@@ -707,18 +760,22 @@ async function classifyUrl(url, kind = "image") {
   if (await isPrivacyConsentGranted()) await noteClassify(kind, result, latencyMs);
   if (await isPrivacyConsentGranted()) remember(url, result);
   if (result.labels) delete result.labels; // the page needs the verdict only
+  if (consentChanged() || !(await isPrivacyConsentGranted())) return { verdict: "safe", skipped: true, reason: "privacy-disclosure-revoked" };
   if (result && typeof result === "object") result.mediaKind = kind;
   return result;
 }
 
 async function classifyDataUrl(dataUrl, kind = "image") {
+  const startGeneration = getConsentGeneration();
   const settings = await getSettings();
   const consent = await isPrivacyConsentGranted();
   if (!consent) return { verdict: "safe", skipped: true, reason: "privacy-disclosure-not-accepted" };
+  const consentChanged = () => getConsentGeneration() !== startGeneration;
   if (!settings.enabled || !settings.blockAdult) return { verdict: "safe", skipped: true };
   if (MODEL_FREE || AI_CONFIG.provider === "none") {
     const free = modelFreeResult();
     if (await isPrivacyConsentGranted()) await noteClassify(kind, free, null);
+    if (consentChanged() || !(await isPrivacyConsentGranted())) return { verdict: "safe", skipped: true, reason: "privacy-disclosure-revoked" };
     return free;
   }
   try {
@@ -741,6 +798,7 @@ async function classifyDataUrl(dataUrl, kind = "image") {
       return invalid;
     }
     if (await isPrivacyConsentGranted()) await noteClassify(kind, result, latencyMs);
+    if (consentChanged() || !(await isPrivacyConsentGranted())) return { verdict: "safe", skipped: true, reason: "privacy-disclosure-revoked" };
     if (result.labels) delete result.labels;
     result.mediaKind = kind;
     return result;
@@ -754,11 +812,15 @@ async function classifyDataUrl(dataUrl, kind = "image") {
 // A video is one URL and many frames. When a frame is flagged, keep the URL,
 // so the next visit pauses and blurs at once.
 async function rememberMedia(url, result) {
-  const consent = await isPrivacyConsentGranted();
+  const startGeneration = getConsentGeneration();
+  let consent = await isPrivacyConsentGranted();
   if (!consent) return { ok: false, reason: "privacy-disclosure-not-accepted" };
   if (!result || result.skipped === true) return { ok: false, reason: "skipped-result" };
   await loadMemory();
+  consent = await isPrivacyConsentGranted();
+  if (!consent || getConsentGeneration() !== startGeneration) return { ok: false, reason: "privacy-disclosure-revoked" };
   const ok = remember(url, result);
+  if (ok) scheduleSave();
   return { ok, remembered: memory.size };
 }
 
@@ -902,10 +964,17 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       return false;
     }
     const count = Number.isInteger(msg.count) ? Math.min(1000, Math.max(1, msg.count)) : 1;
+    const startGeneration = getConsentGeneration();
     isPrivacyConsentGranted().then((consent) => {
-      if (!consent) { sendResponse({ ok: false, reason: "privacy-disclosure-not-accepted" }); return; }
-      mutateActivity((a) => recordEvent(a, event, count))
-        .then(() => sendResponse({ ok: true }))
+      if (!consent || getConsentGeneration() !== startGeneration) { sendResponse({ ok: false, reason: "privacy-disclosure-not-accepted" }); return; }
+      mutateActivity((a) => {
+        // Recheck consent before mutating activity.
+        return recordEvent(a, event, count);
+      })
+        .then(() => {
+          if (getConsentGeneration() !== startGeneration) { sendResponse({ ok: false, reason: "privacy-disclosure-revoked" }); return; }
+          sendResponse({ ok: true });
+        })
         .catch(() => sendResponse({ ok: false }));
     });
     return true;
@@ -926,11 +995,16 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   }
   if (msg.type === "cachedVerdicts") {
     const sensitivity = msg.sensitivity;
+    const startGeneration = getConsentGeneration();
     isPrivacyConsentGranted().then((consent) => {
       if (!consent) { sendResponse({ verdicts: {} }); return; }
       getSettings().then((settings) => {
       loadMemory()
         .then(() => {
+          if (getConsentGeneration() !== startGeneration) {
+            sendResponse({ verdicts: {} });
+            return;
+          }
         const out = {};
         let dropped = false;
         const urls = Array.isArray(msg.urls) ? msg.urls.slice(0, 2000) : [];

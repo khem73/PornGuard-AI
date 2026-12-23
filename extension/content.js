@@ -261,9 +261,19 @@
   }
 
   function saveWorkload() {
+    // Never persist workload data without privacy consent.
+    if (!privacyConsent) {
+      if (workloadSaveTimer) {
+        clearTimeout(workloadSaveTimer);
+        workloadSaveTimer = null;
+      }
+      return;
+    }
     if (workloadSaveTimer) return;
     workloadSaveTimer = setTimeout(() => {
       workloadSaveTimer = null;
+      // Recheck consent inside the delayed callback.
+      if (!privacyConsent) return;
       try {
         const saved = chrome.storage.local.set({ pageWorkload: snapshotWorkload() });
         if (saved && typeof saved.catch === "function") saved.catch(() => {});
@@ -1412,6 +1422,11 @@
 
   function clearAll() {
     scanGeneration += 1;
+    // Cancel any pending workload save so cleanup cannot persist stale data.
+    if (workloadSaveTimer) {
+      clearTimeout(workloadSaveTimer);
+      workloadSaveTimer = null;
+    }
     stopAllVideos();
     clearShorts();
     document.querySelectorAll("[data-guardian]").forEach((el) => {
@@ -1436,7 +1451,7 @@
     scans = 0;
     failures = 0;
     blocked = 0;
-    saveWorkload();
+    if (privacyConsent) saveWorkload();
   }
 
   // ----------------------------------------------------------------- init
@@ -1481,6 +1496,12 @@
   function startProtection() {
     if (protectionStarted) return;
     if (!privacyConsent) return;
+    // Reset workload tracking on (re)acceptance.
+    if (workloadSaveTimer) {
+      clearTimeout(workloadSaveTimer);
+      workloadSaveTimer = null;
+    }
+    workload = emptyWorkload();
     protectionStarted = true;
     if (settings.enabled) {
       enforceUrlKeywords();
@@ -1508,6 +1529,10 @@
     if (!protectionStarted) return;
     protectionStarted = false;
     scanGeneration += 1; // invalidate stale async results
+    if (workloadSaveTimer) {
+      clearTimeout(workloadSaveTimer);
+      workloadSaveTimer = null;
+    }
     try { clearAll(); } catch (e) {}
     stopSweepTimer();
     try { hideKeywordOverlay(); } catch (e) {}

@@ -8,7 +8,7 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SOURCE_COMMIT = "94cd1919de4befc07544f425fe20cd240280bc00"
+SOURCE_COMMIT = "57af3093634d61dd867e140d264cf8a797792fc8"
 # Implementation source commit (application code) and package build-input commit are tracked separately.
 IMPLEMENTATION_COMMIT = SOURCE_COMMIT
 BUILD_INPUT_COMMIT = SOURCE_COMMIT

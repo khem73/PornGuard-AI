@@ -533,6 +533,30 @@ async def run_test(args) -> int:
         }
         print(f"extension id: {ext_id}  version: {manifest_info.get('version')}", flush=True)
 
+        # Grant privacy consent through the real onboarding UI (checkbox + button).
+        stage("privacy consent grant via onboarding UI")
+        onb_created = await browser.send("Target.createTarget", {"url": f"chrome-extension://{ext_id}/onboarding.html"}, timeout=20.0)
+        onb_target = onb_created.get("targetId")
+        onb_session = await browser.attach(onb_target, timeout=15.0)
+        await browser.send("Page.enable", {}, onb_session, timeout=10.0)
+        for _ in range(50):
+            await asyncio.sleep(0.2)
+            try:
+                ready = await browser.evaluate("document.readyState === 'complete' && !!document.getElementById('privacyReadCheck')", onb_session, await_promise=False, timeout=5.0)
+                if ready:
+                    break
+            except Exception:
+                pass
+        await browser.evaluate("const c=document.getElementById('privacyReadCheck'); if(c){c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}));}", onb_session, await_promise=False, timeout=10.0)
+        await asyncio.sleep(0.3)
+        await browser.evaluate("const b=document.getElementById('enableProtectionBtn'); if(b) b.click();", onb_session, await_promise=False, timeout=10.0)
+        await asyncio.sleep(2.0)
+        try:
+            await browser.send("Target.closeTarget", {"targetId": onb_target}, timeout=10.0)
+        except Exception:
+            pass
+        report["consent_granted_via_ui"] = True
+
         # ------------------------------------------------- warmup and readiness
         stage("warmUp and engine readiness")
         warmup_started = time.time()

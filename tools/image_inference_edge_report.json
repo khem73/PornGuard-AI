@@ -1,0 +1,1325 @@
+{
+  "test": "exact_zip_image_inference_test",
+  "purpose": "Technical execution test of packaged image inference. Not an accuracy benchmark.",
+  "started_at": "2026-12-23T19:21:47Z",
+  "browser": "edge",
+  "browser_version": "Microsoft Edge 159.0.4402.78",
+  "zip": {
+    "path": "dist/pornguard-ai-0.14.2-model-backed.zip",
+    "expected_sha256": "6e9c5872046b181a9ffdf1e2adc436139ae04dd4f44b3bd7b3d528ff05281bcd",
+    "expected_model_sha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+    "expected_model_size": 19870256,
+    "sha256": "6e9c5872046b181a9ffdf1e2adc436139ae04dd4f44b3bd7b3d528ff05281bcd",
+    "size_bytes": 27438442,
+    "file_count": 90,
+    "sha_matches_expected": true
+  },
+  "stages": [
+    {
+      "stage": "package verification",
+      "at": 1798053707.891
+    },
+    {
+      "stage": "synthetic fixture generation",
+      "at": 1798053708.378
+    },
+    {
+      "stage": "browser launch and extension load",
+      "at": 1798053708.513
+    },
+    {
+      "stage": "privacy consent grant via onboarding UI",
+      "at": 1798053711.912
+    },
+    {
+      "stage": "warmUp and engine readiness",
+      "at": 1798053714.474
+    },
+    {
+      "stage": "direct classifyData request",
+      "at": 1798053714.955
+    },
+    {
+      "stage": "content-script image page",
+      "at": 1798053715.719
+    }
+  ],
+  "errors": [],
+  "alerts": [],
+  "checks": [
+    {
+      "name": "exact ZIP SHA-256 matches expected",
+      "ok": true,
+      "detail": "6e9c5872046b181a9ffdf1e2adc436139ae04dd4f44b3bd7b3d528ff05281bcd"
+    },
+    {
+      "name": "extracted model SHA-256 and size match expected",
+      "ok": true,
+      "detail": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675 / 19870256 bytes"
+    },
+    {
+      "name": "extension loaded from extracted exact ZIP in clean profile and identity verified",
+      "ok": true,
+      "detail": "nngiikbnahipdphpgdmcdejegnlpghcl"
+    },
+    {
+      "name": "model initialized successfully",
+      "ok": true,
+      "detail": "ready=True outcome=success init_ms=421"
+    },
+    {
+      "name": "direct classifyData returned structured verdict without transport error or timeout",
+      "ok": true,
+      "detail": "verdict='safe' error=None"
+    },
+    {
+      "name": "direct request inferenceCompleted increased by at least 1",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "name": "modelInferenceCompleted exposed and increased by at least 1 for direct request",
+      "ok": true,
+      "detail": "exposed=True delta=1"
+    },
+    {
+      "name": "content-script image path processed all local fixtures and recorded image activity",
+      "ok": true,
+      "detail": "activity_imagesScanned_delta=3 stats_scanned_delta=3"
+    },
+    {
+      "name": "no inference failures or timeouts",
+      "ok": true,
+      "detail": "runtime_inferenceFailed=0 runtime_timeouts=0 activity_failedInference=0 activity_timeouts=0"
+    }
+  ],
+  "model": {
+    "path": "models/notsosafety-nano.onnx",
+    "sha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+    "size_bytes": 19870256,
+    "expected_sha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+    "expected_size_bytes": 19870256,
+    "matches_expected": true
+  },
+  "extension_source": "extracted exact verified ZIP (not the repository extension folder)",
+  "fixtures": [
+    {
+      "name": "cool_gradient_shapes",
+      "filename": "cool_gradient_shapes.png",
+      "width": 160,
+      "height": 120,
+      "bytes": 985,
+      "sha256": "4512b11e6f4dfd8ab82f3c8a996fb0bc1c76807c651103908335e7b031b38520"
+    },
+    {
+      "name": "warm_gradient_triangle",
+      "filename": "warm_gradient_triangle.png",
+      "width": 180,
+      "height": 140,
+      "bytes": 3187,
+      "sha256": "ea15dd4c25bcb365a59b6c3328d9ceedd4dbadd05680f36c0e3ad5259cdc9ab6"
+    },
+    {
+      "name": "green_purple_band",
+      "filename": "green_purple_band.png",
+      "width": 140,
+      "height": 160,
+      "bytes": 1565,
+      "sha256": "e07a6f96260db4a6abd7b186827e76573b5cdfc3e2e2b726c267756710e04fb7"
+    }
+  ],
+  "local_server": {
+    "base_url": "http://127.0.0.1:60570",
+    "page_url": "http://127.0.0.1:60570/fixtures.html",
+    "loopback_only": true,
+    "requests": [
+      {
+        "path": "/fixtures.html",
+        "at": 1798053715.743
+      },
+      {
+        "path": "/cool_gradient_shapes.png",
+        "at": 1798053715.769
+      },
+      {
+        "path": "/green_purple_band.png",
+        "at": 1798053715.772
+      },
+      {
+        "path": "/warm_gradient_triangle.png",
+        "at": 1798053715.772
+      },
+      {
+        "path": "/favicon.ico",
+        "at": 1798053715.799
+      },
+      {
+        "path": "/cool_gradient_shapes.png",
+        "at": 1798053715.81
+      },
+      {
+        "path": "/warm_gradient_triangle.png",
+        "at": 1798053715.811
+      },
+      {
+        "path": "/green_purple_band.png",
+        "at": 1798053715.813
+      }
+    ],
+    "request_counts": {
+      "/fixtures.html": 1,
+      "/cool_gradient_shapes.png": 2,
+      "/green_purple_band.png": 2,
+      "/warm_gradient_triangle.png": 2,
+      "/favicon.ico": 1
+    }
+  },
+  "extension": {
+    "extension_id": "nngiikbnahipdphpgdmcdejegnlpghcl",
+    "extension_page": "chrome-extension://nngiikbnahipdphpgdmcdejegnlpghcl/options.html",
+    "identity_verified_from_origin_page": true,
+    "manifest": {
+      "id": "nngiikbnahipdphpgdmcdejegnlpghcl",
+      "name": "PornGuard AI - Content Blocker",
+      "version": "0.14.2",
+      "permissions": [
+        "storage",
+        "declarativeNetRequest",
+        "alarms",
+        "offscreen"
+      ],
+      "hostPermissions": [
+        "<all_urls>"
+      ]
+    },
+    "test_only_manifest_permission_added": false
+  },
+  "consent_granted_via_ui": true,
+  "warmup": {
+    "response": {
+      "ready": true,
+      "ms": 421
+    },
+    "elapsed_ms": 465
+  },
+  "ready_poll": {
+    "attempts": 1,
+    "ready": true,
+    "elapsed_ms": 8,
+    "last_status": {
+      "ready": true,
+      "loading": false,
+      "unavailable": null,
+      "modelFree": false,
+      "provider": "notsosafety-nano-experimental",
+      "providerAllowlisted": true,
+      "model": "notsosafety-nano",
+      "modelVersion": "v0.10-preview",
+      "modelSha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+      "evidenceSchema": "pornguard-evidence/1",
+      "queue": 0,
+      "labels": 4,
+      "threads": 1,
+      "executionProvider": "wasm",
+      "runtime": {
+        "executionProvider": "wasm",
+        "configuredExecutionProvider": "wasm",
+        "confirmedExecutionProvider": null,
+        "initialization": {
+          "startedAt": 1798053714516,
+          "ms": 421,
+          "outcome": "success",
+          "error": ""
+        },
+        "inferenceCompleted": 0,
+        "inferenceFailed": 0,
+        "avgInferenceMs": null,
+        "maxInferenceMs": null,
+        "timeouts": 0,
+        "queueFailures": 0,
+        "queueMax": 8,
+        "queueWaitCount": 0,
+        "queueWaitAvgMs": null,
+        "queueWaitMaxMs": null,
+        "latencySamplesMs": [],
+        "rejectedLateResults": 0,
+        "stalledProviders": 0,
+        "providerRecreations": 0,
+        "preprocessingCompleted": 0,
+        "avgPreprocessingMs": null,
+        "modelInferenceCompleted": 0,
+        "avgModelInferenceMs": null
+      },
+      "videoCapabilities": {
+        "poster": true,
+        "frameSampling": true
+      },
+      "remembered": 0
+    }
+  },
+  "before_test": {
+    "engine_status": {
+      "ready": true,
+      "loading": false,
+      "unavailable": null,
+      "modelFree": false,
+      "provider": "notsosafety-nano-experimental",
+      "providerAllowlisted": true,
+      "model": "notsosafety-nano",
+      "modelVersion": "v0.10-preview",
+      "modelSha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+      "evidenceSchema": "pornguard-evidence/1",
+      "queue": 0,
+      "labels": 4,
+      "threads": 1,
+      "executionProvider": "wasm",
+      "runtime": {
+        "executionProvider": "wasm",
+        "configuredExecutionProvider": "wasm",
+        "confirmedExecutionProvider": null,
+        "initialization": {
+          "startedAt": 1798053714516,
+          "ms": 421,
+          "outcome": "success",
+          "error": ""
+        },
+        "inferenceCompleted": 0,
+        "inferenceFailed": 0,
+        "avgInferenceMs": null,
+        "maxInferenceMs": null,
+        "timeouts": 0,
+        "queueFailures": 0,
+        "queueMax": 8,
+        "queueWaitCount": 0,
+        "queueWaitAvgMs": null,
+        "queueWaitMaxMs": null,
+        "latencySamplesMs": [],
+        "rejectedLateResults": 0,
+        "stalledProviders": 0,
+        "providerRecreations": 0,
+        "preprocessingCompleted": 0,
+        "avgPreprocessingMs": null,
+        "modelInferenceCompleted": 0,
+        "avgModelInferenceMs": null
+      },
+      "videoCapabilities": {
+        "poster": true,
+        "frameSampling": true
+      },
+      "remembered": 0
+    },
+    "runtime_counters": {
+      "inferenceCompleted": 0,
+      "inferenceFailed": 0,
+      "timeouts": 0,
+      "queueFailures": 0,
+      "queueWaitCount": 0,
+      "preprocessingCompleted": 0,
+      "modelInferenceCompleted": 0,
+      "rejectedLateResults": 0,
+      "stalledProviders": 0,
+      "providerRecreations": 0,
+      "avgInferenceMs": null,
+      "maxInferenceMs": null,
+      "avgPreprocessingMs": null,
+      "avgModelInferenceMs": null,
+      "queueWaitAvgMs": null,
+      "queueWaitMaxMs": null,
+      "latencySamplesCount": 0,
+      "executionProvider": "wasm",
+      "configuredExecutionProvider": "wasm",
+      "confirmedExecutionProvider": null,
+      "initialization": {
+        "startedAt": 1798053714516,
+        "ms": 421,
+        "outcome": "success",
+        "error": ""
+      },
+      "exposedKeys": [
+        "avgInferenceMs",
+        "avgModelInferenceMs",
+        "avgPreprocessingMs",
+        "configuredExecutionProvider",
+        "confirmedExecutionProvider",
+        "executionProvider",
+        "inferenceCompleted",
+        "inferenceFailed",
+        "initialization",
+        "latencySamplesMs",
+        "maxInferenceMs",
+        "modelInferenceCompleted",
+        "preprocessingCompleted",
+        "providerRecreations",
+        "queueFailures",
+        "queueMax",
+        "queueWaitAvgMs",
+        "queueWaitCount",
+        "queueWaitMaxMs",
+        "rejectedLateResults",
+        "stalledProviders",
+        "timeouts"
+      ]
+    },
+    "activity_raw": {},
+    "activity": {
+      "imagesScanned": 0,
+      "imagesFlagged": 0,
+      "videoFramesScanned": 0,
+      "videoFramesFlagged": 0,
+      "failedInference": 0,
+      "unavailableCaptures": 0,
+      "notScanned": 0,
+      "unavailableBuild": 0,
+      "queueFailures": 0,
+      "timeouts": 0,
+      "latencyCount": 0,
+      "latencyTotalMs": 0,
+      "latencyMaxMs": 0,
+      "latencyLastMs": 0,
+      "failureCodes": {}
+    }
+  },
+  "engine_initialization": {
+    "warmup_response": {
+      "ready": true,
+      "ms": 421
+    },
+    "ready_poll_attempts": 1,
+    "ready_poll_ms": 8,
+    "runtime_initialization": {
+      "startedAt": 1798053714516,
+      "ms": 421,
+      "outcome": "success",
+      "error": ""
+    },
+    "provider": "notsosafety-nano-experimental",
+    "model": "notsosafety-nano",
+    "model_version": "v0.10-preview",
+    "model_sha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+    "execution_provider": "wasm"
+  },
+  "direct_classification": {
+    "fixture": "cool_gradient_shapes",
+    "fixture_sha256": "4512b11e6f4dfd8ab82f3c8a996fb0bc1c76807c651103908335e7b031b38520",
+    "message_type": "classifyData",
+    "media_kind": "image",
+    "data_url_length": 1338,
+    "elapsed_ms": 151,
+    "transport_error": null,
+    "response": {
+      "verdict": "safe",
+      "explicit_score": 0.007764726877212524,
+      "suggestive_score": 0.009650826454162598,
+      "sensitivity": "medium",
+      "modelVersion": "v0.10-preview",
+      "evidence": {
+        "schema": "pornguard-evidence/1",
+        "provider": "notsosafety-nano-experimental",
+        "model": "notsosafety-nano",
+        "modelVersion": "v0.10-preview",
+        "status": "ok",
+        "type": "multilabel",
+        "category": "safe",
+        "explicitScore": 0.007764726877212524,
+        "suggestiveScore": 0.009650826454162598,
+        "score": 0.009650826454162598,
+        "classes": [
+          {
+            "label": "vision/sexual/explicit",
+            "score": 0.007764726877212524
+          },
+          {
+            "label": "vision/violence/gore",
+            "score": 0.00024121999740600586
+          },
+          {
+            "label": "vision/sexual/suggestive",
+            "score": 0.009650826454162598
+          },
+          {
+            "label": "vision/medium/photo",
+            "score": 0.021019160747528076
+          }
+        ],
+        "regions": [],
+        "inputDims": [
+          256,
+          256
+        ],
+        "provenance": {
+          "adapter": "classification_contract_v2",
+          "kind": "multilabel",
+          "labels": [
+            "vision/sexual/explicit",
+            "vision/violence/gore",
+            "vision/sexual/suggestive",
+            "vision/medium/photo"
+          ],
+          "approvedMappingVersion": "notsosafety-nano-experimental-policy-v1",
+          "mappingValidated": true,
+          "policyMappingVersion": "notsosafety-nano-experimental-policy-v1",
+          "thresholdProfile": "block",
+          "styleCut": 0.5,
+          "isPhoto": false,
+          "photoScore": 0.021019160747528076,
+          "explicitThreshold": 0.9389947652816772,
+          "suggestiveThreshold": 0.9313977360725403,
+          "revision": "2b91a4a71e722fd2029d9a6d06f63022a8750fe5",
+          "executionProvider": "wasm"
+        },
+        "error": null
+      },
+      "forceUncertain": false,
+      "orchestration": {
+        "version": "pornguard-ai-orchestrator/1",
+        "stages": [
+          "primary",
+          "fusion"
+        ],
+        "secondaryInvoked": false,
+        "fusedCategory": "safe",
+        "fusedReasonCode": "model-agreement",
+        "contributors": [
+          "notsosafety-nano"
+        ]
+      },
+      "moderationDecision": "allow",
+      "moderationReasonCode": "ordinary-content",
+      "moderationPolicyVersion": "pornguard-moderation-policy/2",
+      "moderationCategory": "ordinary",
+      "moderationProfile": "balanced",
+      "mediaKind": "image"
+    },
+    "verdict": "safe",
+    "error": null,
+    "engine_status_before": {
+      "ready": true,
+      "loading": false,
+      "unavailable": null,
+      "modelFree": false,
+      "provider": "notsosafety-nano-experimental",
+      "providerAllowlisted": true,
+      "model": "notsosafety-nano",
+      "modelVersion": "v0.10-preview",
+      "modelSha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+      "evidenceSchema": "pornguard-evidence/1",
+      "queue": 0,
+      "labels": 4,
+      "threads": 1,
+      "executionProvider": "wasm",
+      "runtime": {
+        "executionProvider": "wasm",
+        "configuredExecutionProvider": "wasm",
+        "confirmedExecutionProvider": null,
+        "initialization": {
+          "startedAt": 1798053714516,
+          "ms": 421,
+          "outcome": "success",
+          "error": ""
+        },
+        "inferenceCompleted": 0,
+        "inferenceFailed": 0,
+        "avgInferenceMs": null,
+        "maxInferenceMs": null,
+        "timeouts": 0,
+        "queueFailures": 0,
+        "queueMax": 8,
+        "queueWaitCount": 0,
+        "queueWaitAvgMs": null,
+        "queueWaitMaxMs": null,
+        "latencySamplesMs": [],
+        "rejectedLateResults": 0,
+        "stalledProviders": 0,
+        "providerRecreations": 0,
+        "preprocessingCompleted": 0,
+        "avgPreprocessingMs": null,
+        "modelInferenceCompleted": 0,
+        "avgModelInferenceMs": null
+      },
+      "videoCapabilities": {
+        "poster": true,
+        "frameSampling": true
+      },
+      "remembered": 0
+    },
+    "runtime_counters_before": {
+      "inferenceCompleted": 0,
+      "inferenceFailed": 0,
+      "timeouts": 0,
+      "queueFailures": 0,
+      "queueWaitCount": 0,
+      "preprocessingCompleted": 0,
+      "modelInferenceCompleted": 0,
+      "rejectedLateResults": 0,
+      "stalledProviders": 0,
+      "providerRecreations": 0,
+      "avgInferenceMs": null,
+      "maxInferenceMs": null,
+      "avgPreprocessingMs": null,
+      "avgModelInferenceMs": null,
+      "queueWaitAvgMs": null,
+      "queueWaitMaxMs": null,
+      "latencySamplesCount": 0,
+      "executionProvider": "wasm",
+      "configuredExecutionProvider": "wasm",
+      "confirmedExecutionProvider": null,
+      "initialization": {
+        "startedAt": 1798053714516,
+        "ms": 421,
+        "outcome": "success",
+        "error": ""
+      },
+      "exposedKeys": [
+        "avgInferenceMs",
+        "avgModelInferenceMs",
+        "avgPreprocessingMs",
+        "configuredExecutionProvider",
+        "confirmedExecutionProvider",
+        "executionProvider",
+        "inferenceCompleted",
+        "inferenceFailed",
+        "initialization",
+        "latencySamplesMs",
+        "maxInferenceMs",
+        "modelInferenceCompleted",
+        "preprocessingCompleted",
+        "providerRecreations",
+        "queueFailures",
+        "queueMax",
+        "queueWaitAvgMs",
+        "queueWaitCount",
+        "queueWaitMaxMs",
+        "rejectedLateResults",
+        "stalledProviders",
+        "timeouts"
+      ]
+    },
+    "engine_status_after": {
+      "ready": true,
+      "loading": false,
+      "unavailable": null,
+      "modelFree": false,
+      "provider": "notsosafety-nano-experimental",
+      "providerAllowlisted": true,
+      "model": "notsosafety-nano",
+      "modelVersion": "v0.10-preview",
+      "modelSha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+      "evidenceSchema": "pornguard-evidence/1",
+      "queue": 0,
+      "labels": 4,
+      "threads": 1,
+      "executionProvider": "wasm",
+      "runtime": {
+        "executionProvider": "wasm",
+        "configuredExecutionProvider": "wasm",
+        "confirmedExecutionProvider": "wasm",
+        "initialization": {
+          "startedAt": 1798053714516,
+          "ms": 421,
+          "outcome": "success",
+          "error": ""
+        },
+        "inferenceCompleted": 1,
+        "inferenceFailed": 0,
+        "avgInferenceMs": 135,
+        "maxInferenceMs": 135,
+        "timeouts": 0,
+        "queueFailures": 0,
+        "queueMax": 8,
+        "queueWaitCount": 1,
+        "queueWaitAvgMs": 0,
+        "queueWaitMaxMs": 0,
+        "latencySamplesMs": [
+          135
+        ],
+        "rejectedLateResults": 0,
+        "stalledProviders": 0,
+        "providerRecreations": 0,
+        "preprocessingCompleted": 1,
+        "avgPreprocessingMs": 5,
+        "modelInferenceCompleted": 1,
+        "avgModelInferenceMs": 128
+      },
+      "videoCapabilities": {
+        "poster": true,
+        "frameSampling": true
+      },
+      "remembered": 0
+    },
+    "runtime_counters_after": {
+      "inferenceCompleted": 1,
+      "inferenceFailed": 0,
+      "timeouts": 0,
+      "queueFailures": 0,
+      "queueWaitCount": 1,
+      "preprocessingCompleted": 1,
+      "modelInferenceCompleted": 1,
+      "rejectedLateResults": 0,
+      "stalledProviders": 0,
+      "providerRecreations": 0,
+      "avgInferenceMs": 135,
+      "maxInferenceMs": 135,
+      "avgPreprocessingMs": 5,
+      "avgModelInferenceMs": 128,
+      "queueWaitAvgMs": 0,
+      "queueWaitMaxMs": 0,
+      "latencySamplesCount": 1,
+      "executionProvider": "wasm",
+      "configuredExecutionProvider": "wasm",
+      "confirmedExecutionProvider": "wasm",
+      "initialization": {
+        "startedAt": 1798053714516,
+        "ms": 421,
+        "outcome": "success",
+        "error": ""
+      },
+      "exposedKeys": [
+        "avgInferenceMs",
+        "avgModelInferenceMs",
+        "avgPreprocessingMs",
+        "configuredExecutionProvider",
+        "confirmedExecutionProvider",
+        "executionProvider",
+        "inferenceCompleted",
+        "inferenceFailed",
+        "initialization",
+        "latencySamplesMs",
+        "maxInferenceMs",
+        "modelInferenceCompleted",
+        "preprocessingCompleted",
+        "providerRecreations",
+        "queueFailures",
+        "queueMax",
+        "queueWaitAvgMs",
+        "queueWaitCount",
+        "queueWaitMaxMs",
+        "rejectedLateResults",
+        "stalledProviders",
+        "timeouts"
+      ]
+    },
+    "runtime_counter_delta": {
+      "inferenceCompleted": 1,
+      "inferenceFailed": 0,
+      "timeouts": 0,
+      "queueFailures": 0,
+      "queueWaitCount": 1,
+      "preprocessingCompleted": 1,
+      "modelInferenceCompleted": 1,
+      "rejectedLateResults": 0,
+      "stalledProviders": 0,
+      "providerRecreations": 0,
+      "latencySamplesCount": 1,
+      "avgInferenceMsAfter": 135,
+      "maxInferenceMsAfter": 135,
+      "avgModelInferenceMsAfter": 128,
+      "avgPreprocessingMsAfter": 5
+    },
+    "activity_before": {
+      "imagesScanned": 0,
+      "imagesFlagged": 0,
+      "videoFramesScanned": 0,
+      "videoFramesFlagged": 0,
+      "failedInference": 0,
+      "unavailableCaptures": 0,
+      "notScanned": 0,
+      "unavailableBuild": 0,
+      "queueFailures": 0,
+      "timeouts": 0,
+      "latencyCount": 0,
+      "latencyTotalMs": 0,
+      "latencyMaxMs": 0,
+      "latencyLastMs": 0,
+      "failureCodes": {}
+    },
+    "activity_after": {
+      "imagesScanned": 1,
+      "imagesFlagged": 0,
+      "videoFramesScanned": 0,
+      "videoFramesFlagged": 0,
+      "failedInference": 0,
+      "unavailableCaptures": 0,
+      "notScanned": 0,
+      "unavailableBuild": 0,
+      "queueFailures": 0,
+      "timeouts": 0,
+      "latencyCount": 1,
+      "latencyTotalMs": 138,
+      "latencyMaxMs": 138,
+      "latencyLastMs": 138,
+      "failureCodes": {}
+    },
+    "activity_delta": {
+      "imagesScanned": 1,
+      "imagesFlagged": 0,
+      "videoFramesScanned": 0,
+      "videoFramesFlagged": 0,
+      "failedInference": 0,
+      "unavailableCaptures": 0,
+      "notScanned": 0,
+      "unavailableBuild": 0,
+      "queueFailures": 0,
+      "timeouts": 0,
+      "latencyCount": 1,
+      "latencyTotalMs": 138,
+      "latencyMaxMs": 138,
+      "latencyLastMs": 138,
+      "failureCodes": {},
+      "avgLatencyMsDelta": 138.0
+    }
+  },
+  "content_script_poll": {
+    "attempts": 1,
+    "elapsed_ms": 507,
+    "target_scanned_delta": 3,
+    "samples": [
+      {
+        "t_ms": 507,
+        "imagesScannedDelta": 3,
+        "failedInference": 0,
+        "pageUrl": "http://127.0.0.1:60570/fixtures.html"
+      }
+    ]
+  },
+  "content_script": {
+    "page_url": "http://127.0.0.1:60570/fixtures.html",
+    "target_id": "03567B8C1A92597CAC769DC784C777EF",
+    "page_ready": true,
+    "page_ready_attempts": 1,
+    "final_url": "http://127.0.0.1:60570/fixtures.html",
+    "page_redirected": false,
+    "dom": {
+      "url": "http://127.0.0.1:60570/fixtures.html",
+      "title": "Local abstract colour fixtures",
+      "visibility": "visible",
+      "readyState": "complete",
+      "images": [
+        {
+          "srcAttribute": "/cool_gradient_shapes.png",
+          "currentSrc": "http://127.0.0.1:60570/cool_gradient_shapes.png",
+          "complete": true,
+          "naturalWidth": 160,
+          "naturalHeight": 120,
+          "displayWidth": 160,
+          "displayHeight": 120,
+          "guardian": null,
+          "guardianRevealed": null,
+          "className": ""
+        },
+        {
+          "srcAttribute": "/warm_gradient_triangle.png",
+          "currentSrc": "http://127.0.0.1:60570/warm_gradient_triangle.png",
+          "complete": true,
+          "naturalWidth": 180,
+          "naturalHeight": 140,
+          "displayWidth": 180,
+          "displayHeight": 140,
+          "guardian": null,
+          "guardianRevealed": null,
+          "className": ""
+        },
+        {
+          "srcAttribute": "/green_purple_band.png",
+          "currentSrc": "http://127.0.0.1:60570/green_purple_band.png",
+          "complete": true,
+          "naturalWidth": 140,
+          "naturalHeight": 160,
+          "displayWidth": 140,
+          "displayHeight": 160,
+          "guardian": null,
+          "guardianRevealed": null,
+          "className": ""
+        }
+      ],
+      "markedElements": [],
+      "chipText": null,
+      "chipVisible": false
+    },
+    "stats_before": {},
+    "stats_after": {
+      "blocked": 0,
+      "scanned": 3
+    },
+    "stats_delta": {
+      "scanned": 3,
+      "blocked": 0
+    },
+    "page_workload_before": null,
+    "page_workload_after": {
+      "images": {
+        "busy": 0,
+        "completed": 3,
+        "deduped": 0,
+        "discovered": 3,
+        "eligible": 3,
+        "failed": 0,
+        "inFlight": 0,
+        "pending": 0,
+        "removedBeforeDispatch": 0,
+        "removedDuringProcessing": 0,
+        "resultLatencyCount": 3,
+        "resultLatencyLastMs": 368,
+        "resultLatencyMaxMs": 368.39999997615814,
+        "resultLatencyMedianMs": 259,
+        "resultLatencyP95Ms": 368,
+        "resultLatencySamples": [
+          148.30000001192093,
+          259.19999998807907,
+          368.39999997615814
+        ],
+        "resultLatencyTotalMs": 775.8999999761581,
+        "retries": 0,
+        "scheduled": 3,
+        "terminalFailures": 0
+      },
+      "startedAt": 1798053715792,
+      "updatedAt": 1798053716193,
+      "videos": []
+    },
+    "engine_status_after": {
+      "ready": true,
+      "loading": false,
+      "unavailable": null,
+      "modelFree": false,
+      "provider": "notsosafety-nano-experimental",
+      "providerAllowlisted": true,
+      "model": "notsosafety-nano",
+      "modelVersion": "v0.10-preview",
+      "modelSha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+      "evidenceSchema": "pornguard-evidence/1",
+      "queue": 0,
+      "labels": 4,
+      "threads": 1,
+      "executionProvider": "wasm",
+      "runtime": {
+        "executionProvider": "wasm",
+        "configuredExecutionProvider": "wasm",
+        "confirmedExecutionProvider": "wasm",
+        "initialization": {
+          "startedAt": 1798053714516,
+          "ms": 421,
+          "outcome": "success",
+          "error": ""
+        },
+        "inferenceCompleted": 4,
+        "inferenceFailed": 0,
+        "avgInferenceMs": 118,
+        "maxInferenceMs": 135,
+        "timeouts": 0,
+        "queueFailures": 0,
+        "queueMax": 8,
+        "queueWaitCount": 4,
+        "queueWaitAvgMs": 84,
+        "queueWaitMaxMs": 226,
+        "latencySamplesMs": [
+          135,
+          112,
+          115,
+          111
+        ],
+        "rejectedLateResults": 0,
+        "stalledProviders": 0,
+        "providerRecreations": 0,
+        "preprocessingCompleted": 4,
+        "avgPreprocessingMs": 2,
+        "modelInferenceCompleted": 4,
+        "avgModelInferenceMs": 114
+      },
+      "videoCapabilities": {
+        "poster": true,
+        "frameSampling": true
+      },
+      "remembered": 0
+    },
+    "runtime_counters_after": {
+      "inferenceCompleted": 4,
+      "inferenceFailed": 0,
+      "timeouts": 0,
+      "queueFailures": 0,
+      "queueWaitCount": 4,
+      "preprocessingCompleted": 4,
+      "modelInferenceCompleted": 4,
+      "rejectedLateResults": 0,
+      "stalledProviders": 0,
+      "providerRecreations": 0,
+      "avgInferenceMs": 118,
+      "maxInferenceMs": 135,
+      "avgPreprocessingMs": 2,
+      "avgModelInferenceMs": 114,
+      "queueWaitAvgMs": 84,
+      "queueWaitMaxMs": 226,
+      "latencySamplesCount": 4,
+      "executionProvider": "wasm",
+      "configuredExecutionProvider": "wasm",
+      "confirmedExecutionProvider": "wasm",
+      "initialization": {
+        "startedAt": 1798053714516,
+        "ms": 421,
+        "outcome": "success",
+        "error": ""
+      },
+      "exposedKeys": [
+        "avgInferenceMs",
+        "avgModelInferenceMs",
+        "avgPreprocessingMs",
+        "configuredExecutionProvider",
+        "confirmedExecutionProvider",
+        "executionProvider",
+        "inferenceCompleted",
+        "inferenceFailed",
+        "initialization",
+        "latencySamplesMs",
+        "maxInferenceMs",
+        "modelInferenceCompleted",
+        "preprocessingCompleted",
+        "providerRecreations",
+        "queueFailures",
+        "queueMax",
+        "queueWaitAvgMs",
+        "queueWaitCount",
+        "queueWaitMaxMs",
+        "rejectedLateResults",
+        "stalledProviders",
+        "timeouts"
+      ]
+    },
+    "activity_before": {
+      "imagesScanned": 1,
+      "imagesFlagged": 0,
+      "videoFramesScanned": 0,
+      "videoFramesFlagged": 0,
+      "failedInference": 0,
+      "unavailableCaptures": 0,
+      "notScanned": 0,
+      "unavailableBuild": 0,
+      "queueFailures": 0,
+      "timeouts": 0,
+      "latencyCount": 1,
+      "latencyTotalMs": 138,
+      "latencyMaxMs": 138,
+      "latencyLastMs": 138,
+      "failureCodes": {}
+    },
+    "activity_after": {
+      "imagesScanned": 4,
+      "imagesFlagged": 0,
+      "videoFramesScanned": 0,
+      "videoFramesFlagged": 0,
+      "failedInference": 0,
+      "unavailableCaptures": 0,
+      "notScanned": 0,
+      "unavailableBuild": 0,
+      "queueFailures": 0,
+      "timeouts": 0,
+      "latencyCount": 4,
+      "latencyTotalMs": 829,
+      "latencyMaxMs": 342,
+      "latencyLastMs": 342,
+      "failureCodes": {}
+    },
+    "activity_delta": {
+      "imagesScanned": 3,
+      "imagesFlagged": 0,
+      "videoFramesScanned": 0,
+      "videoFramesFlagged": 0,
+      "failedInference": 0,
+      "unavailableCaptures": 0,
+      "notScanned": 0,
+      "unavailableBuild": 0,
+      "queueFailures": 0,
+      "timeouts": 0,
+      "latencyCount": 3,
+      "latencyTotalMs": 691,
+      "latencyMaxMs": 204,
+      "latencyLastMs": 204,
+      "failureCodes": {},
+      "avgLatencyMsDelta": 230.33
+    }
+  },
+  "final": {
+    "engine_status": {
+      "ready": true,
+      "loading": false,
+      "unavailable": null,
+      "modelFree": false,
+      "provider": "notsosafety-nano-experimental",
+      "providerAllowlisted": true,
+      "model": "notsosafety-nano",
+      "modelVersion": "v0.10-preview",
+      "modelSha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+      "evidenceSchema": "pornguard-evidence/1",
+      "queue": 0,
+      "labels": 4,
+      "threads": 1,
+      "executionProvider": "wasm",
+      "runtime": {
+        "executionProvider": "wasm",
+        "configuredExecutionProvider": "wasm",
+        "confirmedExecutionProvider": "wasm",
+        "initialization": {
+          "startedAt": 1798053714516,
+          "ms": 421,
+          "outcome": "success",
+          "error": ""
+        },
+        "inferenceCompleted": 4,
+        "inferenceFailed": 0,
+        "avgInferenceMs": 118,
+        "maxInferenceMs": 135,
+        "timeouts": 0,
+        "queueFailures": 0,
+        "queueMax": 8,
+        "queueWaitCount": 4,
+        "queueWaitAvgMs": 84,
+        "queueWaitMaxMs": 226,
+        "latencySamplesMs": [
+          135,
+          112,
+          115,
+          111
+        ],
+        "rejectedLateResults": 0,
+        "stalledProviders": 0,
+        "providerRecreations": 0,
+        "preprocessingCompleted": 4,
+        "avgPreprocessingMs": 2,
+        "modelInferenceCompleted": 4,
+        "avgModelInferenceMs": 114
+      },
+      "videoCapabilities": {
+        "poster": true,
+        "frameSampling": true
+      },
+      "remembered": 0
+    },
+    "runtime_counters": {
+      "inferenceCompleted": 4,
+      "inferenceFailed": 0,
+      "timeouts": 0,
+      "queueFailures": 0,
+      "queueWaitCount": 4,
+      "preprocessingCompleted": 4,
+      "modelInferenceCompleted": 4,
+      "rejectedLateResults": 0,
+      "stalledProviders": 0,
+      "providerRecreations": 0,
+      "avgInferenceMs": 118,
+      "maxInferenceMs": 135,
+      "avgPreprocessingMs": 2,
+      "avgModelInferenceMs": 114,
+      "queueWaitAvgMs": 84,
+      "queueWaitMaxMs": 226,
+      "latencySamplesCount": 4,
+      "executionProvider": "wasm",
+      "configuredExecutionProvider": "wasm",
+      "confirmedExecutionProvider": "wasm",
+      "initialization": {
+        "startedAt": 1798053714516,
+        "ms": 421,
+        "outcome": "success",
+        "error": ""
+      },
+      "exposedKeys": [
+        "avgInferenceMs",
+        "avgModelInferenceMs",
+        "avgPreprocessingMs",
+        "configuredExecutionProvider",
+        "confirmedExecutionProvider",
+        "executionProvider",
+        "inferenceCompleted",
+        "inferenceFailed",
+        "initialization",
+        "latencySamplesMs",
+        "maxInferenceMs",
+        "modelInferenceCompleted",
+        "preprocessingCompleted",
+        "providerRecreations",
+        "queueFailures",
+        "queueMax",
+        "queueWaitAvgMs",
+        "queueWaitCount",
+        "queueWaitMaxMs",
+        "rejectedLateResults",
+        "stalledProviders",
+        "timeouts"
+      ]
+    },
+    "activity": {
+      "imagesScanned": 4,
+      "imagesFlagged": 0,
+      "videoFramesScanned": 0,
+      "videoFramesFlagged": 0,
+      "failedInference": 0,
+      "unavailableCaptures": 0,
+      "notScanned": 0,
+      "unavailableBuild": 0,
+      "queueFailures": 0,
+      "timeouts": 0,
+      "latencyCount": 4,
+      "latencyTotalMs": 829,
+      "latencyMaxMs": 342,
+      "latencyLastMs": 342,
+      "failureCodes": {}
+    }
+  },
+  "totals": {
+    "runtime_counter_delta_before_test_to_final": {
+      "inferenceCompleted": 4,
+      "inferenceFailed": 0,
+      "timeouts": 0,
+      "queueFailures": 0,
+      "queueWaitCount": 4,
+      "preprocessingCompleted": 4,
+      "modelInferenceCompleted": 4,
+      "rejectedLateResults": 0,
+      "stalledProviders": 0,
+      "providerRecreations": 0,
+      "latencySamplesCount": 4,
+      "avgInferenceMsAfter": 118,
+      "maxInferenceMsAfter": 135,
+      "avgModelInferenceMsAfter": 114,
+      "avgPreprocessingMsAfter": 2
+    },
+    "activity_delta_before_test_to_final": {
+      "imagesScanned": 4,
+      "imagesFlagged": 0,
+      "videoFramesScanned": 0,
+      "videoFramesFlagged": 0,
+      "failedInference": 0,
+      "unavailableCaptures": 0,
+      "notScanned": 0,
+      "unavailableBuild": 0,
+      "queueFailures": 0,
+      "timeouts": 0,
+      "latencyCount": 4,
+      "latencyTotalMs": 829,
+      "latencyMaxMs": 342,
+      "latencyLastMs": 342,
+      "failureCodes": {},
+      "avgLatencyMsDelta": 207.25
+    },
+    "activity_delta_content_path_only": {
+      "imagesScanned": 3,
+      "imagesFlagged": 0,
+      "videoFramesScanned": 0,
+      "videoFramesFlagged": 0,
+      "failedInference": 0,
+      "unavailableCaptures": 0,
+      "notScanned": 0,
+      "unavailableBuild": 0,
+      "queueFailures": 0,
+      "timeouts": 0,
+      "latencyCount": 3,
+      "latencyTotalMs": 691,
+      "latencyMaxMs": 204,
+      "latencyLastMs": 204,
+      "failureCodes": {},
+      "avgLatencyMsDelta": 230.33
+    },
+    "engine_runtime_counter_delta_before_test_to_final": {
+      "inferenceCompleted": 4,
+      "inferenceFailed": 0,
+      "timeouts": 0,
+      "queueFailures": 0,
+      "queueWaitCount": 4,
+      "preprocessingCompleted": 4,
+      "modelInferenceCompleted": 4,
+      "rejectedLateResults": 0,
+      "stalledProviders": 0,
+      "providerRecreations": 0,
+      "latencySamplesCount": 4,
+      "avgInferenceMsAfter": 118,
+      "maxInferenceMsAfter": 135,
+      "avgModelInferenceMsAfter": 114,
+      "avgPreprocessingMsAfter": 2
+    },
+    "direct_engine_runtime_counter_delta": {
+      "inferenceCompleted": 1,
+      "inferenceFailed": 0,
+      "timeouts": 0,
+      "queueFailures": 0,
+      "queueWaitCount": 1,
+      "preprocessingCompleted": 1,
+      "modelInferenceCompleted": 1,
+      "rejectedLateResults": 0,
+      "stalledProviders": 0,
+      "providerRecreations": 0,
+      "latencySamplesCount": 1,
+      "avgInferenceMsAfter": 135,
+      "maxInferenceMsAfter": 135,
+      "avgModelInferenceMsAfter": 128,
+      "avgPreprocessingMsAfter": 5
+    }
+  },
+  "verdicts": {
+    "direct": {
+      "cool_gradient_shapes": {
+        "verdict": "safe",
+        "error": null,
+        "response_verdict": "safe"
+      }
+    },
+    "content_script": {
+      "cool_gradient_shapes": {
+        "verdict": "safe",
+        "basis": "unmarked after processed; the safe path adds no data-guardian attribute",
+        "dom": {
+          "srcAttribute": "/cool_gradient_shapes.png",
+          "currentSrc": "http://127.0.0.1:60570/cool_gradient_shapes.png",
+          "complete": true,
+          "naturalWidth": 160,
+          "naturalHeight": 120,
+          "displayWidth": 160,
+          "displayHeight": 120,
+          "guardian": null,
+          "guardianRevealed": null,
+          "className": ""
+        },
+        "server_request_count": 2
+      },
+      "warm_gradient_triangle": {
+        "verdict": "safe",
+        "basis": "unmarked after processed; the safe path adds no data-guardian attribute",
+        "dom": {
+          "srcAttribute": "/warm_gradient_triangle.png",
+          "currentSrc": "http://127.0.0.1:60570/warm_gradient_triangle.png",
+          "complete": true,
+          "naturalWidth": 180,
+          "naturalHeight": 140,
+          "displayWidth": 180,
+          "displayHeight": 140,
+          "guardian": null,
+          "guardianRevealed": null,
+          "className": ""
+        },
+        "server_request_count": 2
+      },
+      "green_purple_band": {
+        "verdict": "safe",
+        "basis": "unmarked after processed; the safe path adds no data-guardian attribute",
+        "dom": {
+          "srcAttribute": "/green_purple_band.png",
+          "currentSrc": "http://127.0.0.1:60570/green_purple_band.png",
+          "complete": true,
+          "naturalWidth": 140,
+          "naturalHeight": 160,
+          "displayWidth": 140,
+          "displayHeight": 160,
+          "guardian": null,
+          "guardianRevealed": null,
+          "className": ""
+        },
+        "server_request_count": 2
+      }
+    },
+    "note": "Verdicts are the model's actual outputs for harmless synthetic geometric fixtures. They are recorded as-is, not forced."
+  },
+  "summary": {
+    "passed": 9,
+    "total": 9,
+    "all_pass": true
+  },
+  "browser_log": "C:\\Users\\atnkh\\.config\\freebuff-desktop\\local-projects\\2fd8040e-954e-490d-9e28-c12da5c22d97\\guardian-phase3b-20261223\\tools\\image_inference_edge_report_browser.log",
+  "ended_at": "2026-12-23T19:21:57Z",
+  "elapsed_s": 9.94
+}

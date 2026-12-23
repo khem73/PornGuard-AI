@@ -4,11 +4,11 @@
   "version": 1,
   "metadata": {
     "component": {
-      "bom-ref": "pkg:github/khem73/pornguard-ai@94cd1919de4befc07544f425fe20cd240280bc00",
+      "bom-ref": "pkg:github/khem73/pornguard-ai@57af3093634d61dd867e140d264cf8a797792fc8",
       "name": "PornGuard AI",
       "version": "0.14.1",
       "type": "application",
-      "purl": "pkg:github/khem73/pornguard-ai@94cd1919de4befc07544f425fe20cd240280bc00"
+      "purl": "pkg:github/khem73/pornguard-ai@57af3093634d61dd867e140d264cf8a797792fc8"
     },
     "properties": [
       {
@@ -21,25 +21,25 @@
       },
       {
         "name": "sourceCommit",
-        "value": "94cd1919de4befc07544f425fe20cd240280bc00"
+        "value": "57af3093634d61dd867e140d264cf8a797792fc8"
       },
       {
         "name": "implementationCommit",
-        "value": "94cd1919de4befc07544f425fe20cd240280bc00"
+        "value": "57af3093634d61dd867e140d264cf8a797792fc8"
       },
       {
         "name": "packageBuildCommit",
-        "value": "94cd1919de4befc07544f425fe20cd240280bc00"
+        "value": "57af3093634d61dd867e140d264cf8a797792fc8"
       }
     ]
   },
   "components": [
     {
-      "bom-ref": "pkg:github/khem73/pornguard-ai@94cd1919de4befc07544f425fe20cd240280bc00",
+      "bom-ref": "pkg:github/khem73/pornguard-ai@57af3093634d61dd867e140d264cf8a797792fc8",
       "name": "PornGuard AI",
       "version": "0.14.1",
       "type": "application",
-      "purl": "pkg:github/khem73/pornguard-ai@94cd1919de4befc07544f425fe20cd240280bc00",
+      "purl": "pkg:github/khem73/pornguard-ai@57af3093634d61dd867e140d264cf8a797792fc8",
       "licenses": [
         {
           "license": {
@@ -53,7 +53,7 @@
       "properties": [
         {
           "name": "sourceCommit",
-          "value": "94cd1919de4befc07544f425fe20cd240280bc00"
+          "value": "57af3093634d61dd867e140d264cf8a797792fc8"
         }
       ]
     },
@@ -317,7 +317,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/khem73/pornguard-ai@94cd1919de4befc07544f425fe20cd240280bc00",
+      "ref": "pkg:github/khem73/pornguard-ai@57af3093634d61dd867e140d264cf8a797792fc8",
       "dependsOn": [
         "pkg:github/publicsuffix/list@d55ac0cfb7319178f9a0fa26a12a5d259a553226"
       ]

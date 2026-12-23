@@ -91,6 +91,28 @@ async def main():
     step("extension page opened", page_session is not None, str(page_session))
     page_tab = target.get("targetId") if target else None
 
+    # Grant privacy consent through the real onboarding UI.
+    onb_created = await browser.send("Target.createTarget", {"url": f"chrome-extension://{ext_id}/onboarding.html"})
+    onb_target = onb_created["targetId"]
+    onb_session = await browser.attach(onb_target)
+    await browser.send("Page.enable", {}, onb_session)
+    for _ in range(50):
+        await asyncio.sleep(0.2)
+        try:
+            ready = await browser.evaluate("document.readyState === 'complete' && !!document.getElementById('privacyReadCheck')", onb_session, await_promise=False, timeout=5.0)
+            if ready:
+                break
+        except Exception:
+            pass
+    await browser.evaluate("const c=document.getElementById('privacyReadCheck'); if(c){c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}));}", onb_session, await_promise=False, timeout=10.0)
+    await asyncio.sleep(0.3)
+    await browser.evaluate("const b=document.getElementById('enableProtectionBtn'); if(b) b.click();", onb_session, await_promise=False, timeout=10.0)
+    await asyncio.sleep(2.0)
+    try:
+        await browser.send("Target.closeTarget", {"targetId": onb_target}, timeout=10.0)
+    except Exception:
+        pass
+
     # Clear activity before test
     await browser.evaluate('chrome.storage.local.set({activity: null})', page_session, await_promise=True)
     await asyncio.sleep(1)

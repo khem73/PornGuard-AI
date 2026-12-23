@@ -4,7 +4,7 @@
   "version": 1,
   "metadata": {
     "component": {
-      "bom-ref": "pkg:github/khem73/pornguard-ai@94cd1919de4befc07544f425fe20cd240280bc00",
+      "bom-ref": "pkg:github/khem73/pornguard-ai@57af3093634d61dd867e140d264cf8a797792fc8",
       "name": "PornGuard AI development dependencies",
       "version": "0.14.2",
       "type": "application"
@@ -16,15 +16,15 @@
       },
       {
         "name": "sourceCommit",
-        "value": "94cd1919de4befc07544f425fe20cd240280bc00"
+        "value": "57af3093634d61dd867e140d264cf8a797792fc8"
       },
       {
         "name": "implementationCommit",
-        "value": "94cd1919de4befc07544f425fe20cd240280bc00"
+        "value": "57af3093634d61dd867e140d264cf8a797792fc8"
       },
       {
         "name": "packageBuildCommit",
-        "value": "94cd1919de4befc07544f425fe20cd240280bc00"
+        "value": "57af3093634d61dd867e140d264cf8a797792fc8"
       }
     ]
   },

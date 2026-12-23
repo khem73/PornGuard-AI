@@ -4,11 +4,11 @@
   "version": 1,
   "metadata": {
     "component": {
-      "bom-ref": "pkg:github/khem73/pornguard-ai@94cd1919de4befc07544f425fe20cd240280bc00",
+      "bom-ref": "pkg:github/khem73/pornguard-ai@57af3093634d61dd867e140d264cf8a797792fc8",
       "name": "PornGuard AI",
       "version": "0.14.2",
       "type": "application",
-      "purl": "pkg:github/khem73/pornguard-ai@94cd1919de4befc07544f425fe20cd240280bc00"
+      "purl": "pkg:github/khem73/pornguard-ai@57af3093634d61dd867e140d264cf8a797792fc8"
     },
     "properties": [
       {
@@ -17,29 +17,29 @@
       },
       {
         "name": "package_sha256",
-        "value": "23488beebb79c27326e0f7f48ffe44f10f93af0cbb8f9576e0df6f7ea68724b7"
+        "value": "6e9c5872046b181a9ffdf1e2adc436139ae04dd4f44b3bd7b3d528ff05281bcd"
       },
       {
         "name": "sourceCommit",
-        "value": "94cd1919de4befc07544f425fe20cd240280bc00"
+        "value": "57af3093634d61dd867e140d264cf8a797792fc8"
       },
       {
         "name": "implementationCommit",
-        "value": "94cd1919de4befc07544f425fe20cd240280bc00"
+        "value": "57af3093634d61dd867e140d264cf8a797792fc8"
       },
       {
         "name": "packageBuildCommit",
-        "value": "94cd1919de4befc07544f425fe20cd240280bc00"
+        "value": "57af3093634d61dd867e140d264cf8a797792fc8"
       }
     ]
   },
   "components": [
     {
-      "bom-ref": "pkg:github/khem73/pornguard-ai@94cd1919de4befc07544f425fe20cd240280bc00",
+      "bom-ref": "pkg:github/khem73/pornguard-ai@57af3093634d61dd867e140d264cf8a797792fc8",
       "name": "PornGuard AI",
       "version": "0.14.2",
       "type": "application",
-      "purl": "pkg:github/khem73/pornguard-ai@94cd1919de4befc07544f425fe20cd240280bc00",
+      "purl": "pkg:github/khem73/pornguard-ai@57af3093634d61dd867e140d264cf8a797792fc8",
       "licenses": [
         {
           "license": {
@@ -53,7 +53,7 @@
       "properties": [
         {
           "name": "sourceCommit",
-          "value": "94cd1919de4befc07544f425fe20cd240280bc00"
+          "value": "57af3093634d61dd867e140d264cf8a797792fc8"
         }
       ]
     },
@@ -450,7 +450,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "0fed4c10085851a9287cb9338b3ddd0e414ba98ea5c1a5ae1edcced1628cf73a"
+          "content": "1f7674226d2fa7bfc30d792c63914058e267918eb5b74369f687651cdd00b523"
         }
       ],
       "properties": [
@@ -548,7 +548,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/khem73/pornguard-ai@94cd1919de4befc07544f425fe20cd240280bc00",
+      "ref": "pkg:github/khem73/pornguard-ai@57af3093634d61dd867e140d264cf8a797792fc8",
       "dependsOn": [
         "pkg:npm/onnxruntime-web@1.31.1",
         "pkg:huggingface/NotSoCompany/notsosafety-vision-nano@2b91a4a71e722fd2029d9a6d06f63022a8750fe5",
