@@ -5,7 +5,7 @@ PUBLIC DISTRIBUTION = NO-GO
 
 ## Final commit
 - Branch: `work/sprint32-product-remediation-20261222`
-- Final HEAD: `10813e2` (see latest push for exact SHA)
+- Final HEAD: `6f7339461118f5dc5306831bb47fc11bad2b0a44`
 
 ## Package
 - ZIP: `dist/pornguard-ai-0.14.2-model-backed.zip`
