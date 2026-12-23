@@ -16,6 +16,8 @@ CANDIDATE = ACCEPTED for exact-package Chrome and Edge acceptance.
 - e369565 docs: phase 3B.2A security scan report
 - dd91ce2 build: freeze model-backed candidate identity
 - 9066fc4 test: Chrome exact-package acceptance with consent
+- 101a85f test: Edge exact-package acceptance and final closure
+- 69f9095 docs: update final closure HEAD
 
 ## Package
 - ZIP: `dist/pornguard-ai-0.14.2-model-backed.zip`
