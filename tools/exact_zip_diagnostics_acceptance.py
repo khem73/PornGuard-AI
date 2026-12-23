@@ -35,9 +35,9 @@ BASE = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import browser_smoke as bs
 
-EXPECTED_ZIP_SHA = "5ccd83f637f28530ae410599248a32fb21a5e51f6fc41c17771658c9ea1fbea0"
-EXPECTED_ZIP_SIZE = 27432154
-EXPECTED_ZIP_FILES = 89
+EXPECTED_ZIP_SHA = "0cde42eaa815ae0cef78dce45788e896759c7ca310dd1c22bd5808db39ca94fb"
+EXPECTED_ZIP_SIZE = 27438442
+EXPECTED_ZIP_FILES = 90
 EXPECTED_MODEL_SHA = "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675"
 EXPECTED_MODEL_SIZE = 19870256
 MODEL_PATH = "models/notsosafety-nano.onnx"
@@ -525,6 +525,28 @@ async def run(args) -> int:
             "all four diagnostic canaries stored in temporary profile settings",
             report["canaries"]["stored_in_temporary_profile_only"],
         )
+
+        # Grant privacy consent through the real onboarding UI before warmup.
+        onb_created = await browser.send("Target.createTarget", {"url": f"chrome-extension://{ext_id}/onboarding.html"}, timeout=20.0)
+        onb_target = onb_created.get("targetId")
+        onb_session = await browser.attach(onb_target, timeout=15.0)
+        await browser.send("Page.enable", {}, onb_session, timeout=10.0)
+        for _ in range(50):
+            await asyncio.sleep(0.2)
+            try:
+                ready = await browser.evaluate("document.readyState === 'complete' && !!document.getElementById('privacyReadCheck')", onb_session, await_promise=False, timeout=5.0)
+                if ready:
+                    break
+            except Exception:
+                pass
+        await browser.evaluate("const c=document.getElementById('privacyReadCheck'); if(c){c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}));}", onb_session, await_promise=False, timeout=10.0)
+        await asyncio.sleep(0.3)
+        await browser.evaluate("const b=document.getElementById('enableProtectionBtn'); if(b) b.click();", onb_session, await_promise=False, timeout=10.0)
+        await asyncio.sleep(2.0)
+        try:
+            await browser.send("Target.closeTarget", {"targetId": onb_target}, timeout=10.0)
+        except Exception:
+            pass
 
         # ------------------------------------------------ engine readiness
         print("[stage] warm up packaged engine before preview", flush=True)
