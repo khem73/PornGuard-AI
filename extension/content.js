@@ -291,8 +291,13 @@
       settings = { ...DEFAULTS };
       privacyConsent = false;
     }
-    if (!privacyConsent || !settings.enabled) clearAll();
-    else updateChip();
+    if (!privacyConsent) {
+      // No DOM cleanup or chip before consent.
+    } else if (!settings.enabled) {
+      clearAll();
+    } else {
+      updateChip();
+    }
   }
 
   // Serialize updates so two pictures that finish together do not overwrite
@@ -1459,29 +1464,64 @@
     }
   }
 
+  // Protection lifecycle. Observers/listeners are installed only after consent.
+  let protectionStarted = false;
+  let mutationObserver = null;
+  const pageListeners = [];
+  function addPageListener(target, event, handler, options) {
+    target.addEventListener(event, handler, options);
+    pageListeners.push({ target, event, handler, options });
+  }
+  function removeAllPageListeners() {
+    for (const l of pageListeners) {
+      try { l.target.removeEventListener(l.event, l.handler, l.options); } catch (e) {}
+    }
+    pageListeners.length = 0;
+  }
+  function startProtection() {
+    if (protectionStarted) return;
+    if (!privacyConsent) return;
+    protectionStarted = true;
+    if (settings.enabled) {
+      enforceUrlKeywords();
+      sweep();
+      startSweepTimer();
+    }
+    mutationObserver = new MutationObserver((records) => {
+      markInsertedImages(records);
+      scheduleSweep();
+    });
+    try { mutationObserver.observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+    addPageListener(window, "scroll", scheduleSweep, { passive: true });
+    addPageListener(window, "popstate", scheduleSweep);
+    addPageListener(window, "hashchange", scheduleSweep);
+    addPageListener(window, "pageshow", (event) => {
+      if (event.persisted) {
+        clearAll();
+        sweep();
+      }
+    });
+    addPageListener(document, "visibilitychange", handleVisibility);
+    updateChip();
+  }
+  function stopProtection() {
+    if (!protectionStarted) return;
+    protectionStarted = false;
+    scanGeneration += 1; // invalidate stale async results
+    try { clearAll(); } catch (e) {}
+    stopSweepTimer();
+    try { hideKeywordOverlay(); } catch (e) {}
+    if (mutationObserver) {
+      try { mutationObserver.disconnect(); } catch (e) {}
+      mutationObserver = null;
+    }
+    removeAllPageListeners();
+    try { updateChip(); } catch (e) {}
+  }
+
   function start() {
     loadSettings().then(() => {
-      if (privacyConsent && settings.enabled) {
-        enforceUrlKeywords();
-        sweep();
-        startSweepTimer();
-      }
-      const observer = new MutationObserver((records) => {
-        markInsertedImages(records);
-        scheduleSweep();
-      });
-      observer.observe(document.documentElement, { childList: true, subtree: true });
-      window.addEventListener("scroll", scheduleSweep, { passive: true });
-      window.addEventListener("popstate", scheduleSweep);
-      window.addEventListener("hashchange", scheduleSweep);
-      window.addEventListener("pageshow", (event) => {
-        if (event.persisted) {
-          // Recover from the back/forward cache: reset scan state and resweep.
-          clearAll();
-          sweep();
-        }
-      });
-      document.addEventListener("visibilitychange", handleVisibility);
+      if (privacyConsent) startProtection();
     });
   }
 
@@ -1512,19 +1552,31 @@
     if (hasOnboarding) {
       privacyConsent = consentGrantedFromState(changes.onboarding.newValue);
     }
-    if (!privacyConsent || !settings.enabled) {
-      clearAll();
-      stopSweepTimer();
-      hideKeywordOverlay();
+    if (!privacyConsent) {
+      if (wasConsent) stopProtection();
+      else {
+        stopSweepTimer();
+        hideKeywordOverlay();
+      }
+      return;
+    }
+    if (!settings.enabled) {
+      if (protectionStarted) {
+        clearAll();
+        stopSweepTimer();
+        hideKeywordOverlay();
+      }
       updateChip();
       return;
     }
-    // Consent just granted (or re-granted): resume scanning.
-    if (!wasConsent) {
-      clearAll();
+    if (!protectionStarted) {
+      startProtection();
+      return;
     }
+    // consent present and enabled
     enforceUrlKeywords();
-    if (!wasEnabled || !wasConsent) {
+    if (!wasEnabled) {
+      clearAll();
       startSweepTimer();
     }
     updateChip();

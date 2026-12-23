@@ -658,9 +658,10 @@ async function classifyUrl(url, kind = "image") {
     const res = await fetch(url, { credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store" });
     if (!res.ok) {
       const failed = { error: "fetch-failed" };
-      await noteClassify(kind, failed, null);
+      if (await isPrivacyConsentGranted()) await noteClassify(kind, failed, null);
       return failed;
     }
+    if (!(await isPrivacyConsentGranted())) return { verdict: "safe", skipped: true, reason: "privacy-disclosure-revoked" };
     blob = await res.blob();
   } catch (err) {
     const failed = { error: "fetch-failed" };
@@ -669,18 +670,19 @@ async function classifyUrl(url, kind = "image") {
   }
   if (!blob.size) {
     const failed = { error: "empty" };
-    await noteClassify(kind, failed, null);
+    if (await isPrivacyConsentGranted()) await noteClassify(kind, failed, null);
     return failed;
   }
   if (blob.size > MAX_IMAGE_BYTES) {
     const failed = { error: "too-large" };
-    await noteClassify(kind, failed, null);
+    if (await isPrivacyConsentGranted()) await noteClassify(kind, failed, null);
     return failed;
   }
 
   let result;
   let latencyMs = null;
   try {
+    if (!(await isPrivacyConsentGranted())) return { verdict: "safe", skipped: true, reason: "privacy-disclosure-revoked" };
     const bytes = new Uint8Array(await blob.arrayBuffer());
     const started = performance.now();
     result = await askOffscreen({
@@ -692,17 +694,18 @@ async function classifyUrl(url, kind = "image") {
     latencyMs = performance.now() - started;
   } catch (err) {
     const failed = { error: "ai-unavailable" };
-    await noteClassify(kind, failed, null);
+    if (await isPrivacyConsentGranted()) await noteClassify(kind, failed, null);
     return failed;
   }
 
   const invalid = validateProviderResult(result, settings.sensitivity, settings);
   if (invalid) {
-    await noteClassify(kind, invalid, latencyMs);
+    if (await isPrivacyConsentGranted()) await noteClassify(kind, invalid, latencyMs);
     return invalid;
   }
-  await noteClassify(kind, result, latencyMs);
-  remember(url, result);
+  if (!(await isPrivacyConsentGranted())) return { verdict: "safe", skipped: true, reason: "privacy-disclosure-revoked" };
+  if (await isPrivacyConsentGranted()) await noteClassify(kind, result, latencyMs);
+  if (await isPrivacyConsentGranted()) remember(url, result);
   if (result.labels) delete result.labels; // the page needs the verdict only
   if (result && typeof result === "object") result.mediaKind = kind;
   return result;
@@ -715,11 +718,13 @@ async function classifyDataUrl(dataUrl, kind = "image") {
   if (!settings.enabled || !settings.blockAdult) return { verdict: "safe", skipped: true };
   if (MODEL_FREE || AI_CONFIG.provider === "none") {
     const free = modelFreeResult();
-    await noteClassify(kind, free, null);
+    if (await isPrivacyConsentGranted()) await noteClassify(kind, free, null);
     return free;
   }
   try {
+    if (!(await isPrivacyConsentGranted())) return { verdict: "safe", skipped: true, reason: "privacy-disclosure-revoked" };
     const blob = await (await fetch(dataUrl, { referrerPolicy: "no-referrer", cache: "no-store" })).blob();
+    if (!(await isPrivacyConsentGranted())) return { verdict: "safe", skipped: true, reason: "privacy-disclosure-revoked" };
     const bytes = new Uint8Array(await blob.arrayBuffer());
     const started = performance.now();
     const result = await askOffscreen({
@@ -729,18 +734,19 @@ async function classifyDataUrl(dataUrl, kind = "image") {
       sensitivity: settings.sensitivity,
     });
     const latencyMs = performance.now() - started;
+    if (!(await isPrivacyConsentGranted())) return { verdict: "safe", skipped: true, reason: "privacy-disclosure-revoked" };
     const invalid = validateProviderResult(result, settings.sensitivity, settings);
     if (invalid) {
-      await noteClassify(kind, invalid, latencyMs);
+      if (await isPrivacyConsentGranted()) await noteClassify(kind, invalid, latencyMs);
       return invalid;
     }
-    await noteClassify(kind, result, latencyMs);
+    if (await isPrivacyConsentGranted()) await noteClassify(kind, result, latencyMs);
     if (result.labels) delete result.labels;
     result.mediaKind = kind;
     return result;
   } catch (err) {
     const failed = { error: "ai-unavailable" };
-    await noteClassify(kind, failed, null);
+    if (await isPrivacyConsentGranted()) await noteClassify(kind, failed, null);
     return failed;
   }
 }
@@ -748,6 +754,9 @@ async function classifyDataUrl(dataUrl, kind = "image") {
 // A video is one URL and many frames. When a frame is flagged, keep the URL,
 // so the next visit pauses and blurs at once.
 async function rememberMedia(url, result) {
+  const consent = await isPrivacyConsentGranted();
+  if (!consent) return { ok: false, reason: "privacy-disclosure-not-accepted" };
+  if (!result || result.skipped === true) return { ok: false, reason: "skipped-result" };
   await loadMemory();
   const ok = remember(url, result);
   return { ok, remembered: memory.size };
@@ -893,9 +902,12 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       return false;
     }
     const count = Number.isInteger(msg.count) ? Math.min(1000, Math.max(1, msg.count)) : 1;
-    mutateActivity((a) => recordEvent(a, event, count))
-      .then(() => sendResponse({ ok: true }))
-      .catch(() => sendResponse({ ok: false }));
+    isPrivacyConsentGranted().then((consent) => {
+      if (!consent) { sendResponse({ ok: false, reason: "privacy-disclosure-not-accepted" }); return; }
+      mutateActivity((a) => recordEvent(a, event, count))
+        .then(() => sendResponse({ ok: true }))
+        .catch(() => sendResponse({ ok: false }));
+    });
     return true;
   }
   if (msg.type === "resetActivity") {
@@ -914,7 +926,9 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   }
   if (msg.type === "cachedVerdicts") {
     const sensitivity = msg.sensitivity;
-    getSettings().then((settings) => {
+    isPrivacyConsentGranted().then((consent) => {
+      if (!consent) { sendResponse({ verdicts: {} }); return; }
+      getSettings().then((settings) => {
       loadMemory()
         .then(() => {
         const out = {};
@@ -935,6 +949,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         sendResponse({ verdicts: out });
       })
       .catch(() => sendResponse({ verdicts: {} }));
+    });
     });
     return true;
   }
@@ -1051,6 +1066,6 @@ chrome.alarms.onAlarm.addListener((alarm) => {
 // The options page and the popup write one settings object. Rebuild the rules
 // when it changes, so a switch works without a restart.
 chrome.storage.onChanged.addListener((changes, area) => {
-  if (area !== "local" || !changes.settings) return;
-  applyRulesSoon();
+  if (area !== "local") return;
+  if (changes.settings || changes.onboarding) applyRulesSoon();
 });
