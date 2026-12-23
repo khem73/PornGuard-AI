@@ -90,6 +90,43 @@ third_party_licenses/onnx-LICENSE.txt.
 - Verify the exact upstream revision and preserve all applicable source
   headers/attribution in the generated domain data.
 
+#### 2.6.1 Six upstream inputs merged by StevenBlack/hosts (pinned revision)
+
+All six inputs below are recorded in the pinned upstream revision
+`8f043bbc6051809afd4507ccf145aa1e04a56695` of StevenBlack/hosts
+(alternates/porn-only). Each row is verified against the upstream
+`extensions/porn/<source>/update.json` file at that revision (and, for
+BigDargon, `extensions/porn/bigdargon/update.json`). The upstream
+`license.txt` at that revision has SHA-256
+`8fea4b3d2ea66f1186ab6a029231441d6f3a9b4a36648d63711eb25f9eb72aa5`
+and is byte-identical to the packaged
+`third_party_licenses/StevenBlack-hosts-license.txt`.
+
+| # | Creator / contributor (upstream) | Upstream source name | Exact source URL (raw hosts) | Licence | Required attribution / notice |
+|---|---|---|---|---|---|
+| 1 | BigDargon (bigdargon) | BigDargon's adult domain blocking hosts file | https://raw.githubusercontent.com/bigdargon/hostsVN/master/extensions/adult/hosts-VN | MIT | Retain copyright notice and permission notice; credit BigDargon/hostsVN (https://github.com/bigdargon/hostsVN/). |
+| 2 | brijrajparmar27 | brijrajparmar27 - pornography | https://raw.githubusercontent.com/brijrajparmar27/host-sources/master/Porn/hosts | CC BY 4.0 | Credit brijrajparmar27 (https://github.com/brijrajparmar27/host-sources); link to CC BY 4.0; indicate changes made. |
+| 3 | Clefspeare13 | pornhosts -- a consolidated anti porn hosts file | https://raw.githubusercontent.com/StevenBlack/hosts/master/extensions/porn/clefspeare13/hosts | MIT | Retain copyright notice and permission notice; credit Clefspeare13/pornhosts (https://github.com/Clefspeare13/pornhosts). |
+| 4 | Sinfonietta | Sinfonietta's porn blocking hosts file | https://raw.githubusercontent.com/Sinfonietta/hostfiles/master/pornography-hosts | MIT | Retain copyright notice and permission notice; credit Sinfonietta/hostfiles (https://github.com/Sinfonietta/hostfiles). |
+| 5 | Sinfonietta | Sinfonietta's snuff-site blocking hosts file | https://raw.githubusercontent.com/Sinfonietta/hostfiles/master/snuff-hosts | MIT | Retain copyright notice and permission notice; credit Sinfonietta/hostfiles (https://github.com/Sinfonietta/hostfiles). |
+| 6 | tiuxo | Tiuxo hostlist - pornography | https://raw.githubusercontent.com/tiuxo/hosts/master/porn | CC BY 4.0 | Credit tiuxo (https://github.com/tiuxo/hosts); link to CC BY 4.0; indicate changes made. |
+
+Notes:
+- Counts: 4 MIT inputs (BigDargon, Clefspeare13, Sinfonietta x2) and 2 CC BY 4.0
+  inputs (brijrajparmar27, tiuxo), as verified by the upstream `readme.md`
+  "Sources of hosts data unified in this variant" table and the six
+  `update.json` records.
+- The packaged `StevenBlack-hosts-license.txt` reproduces the upstream MIT
+  licence text byte-for-byte (SHA-256 `8fea4b3d...`). The two CC BY 4.0
+  inputs require their own attribution; this notice records them. Full CC BY
+  4.0 licence texts for those two inputs are not bundled as separate files;
+  attribution is provided here and the upstream licence terms apply.
+- The merged output is `extension/rules/adult.json` (539,312 domains, 540
+  rules). The curated 151-domain `extension/blocklist.txt` is a separate
+  project file and is not merged into `rules/adult.json`.
+- Upstream metadata does not independently prove each upstream publisher's
+  authority for every entry; this remains a residual uncertainty (LB-04).
+
 ### 2.7 oisd domain data
 
 - Source: https://nsfw.oisd.nl/domainswild

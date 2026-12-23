@@ -64,3 +64,17 @@ NO-GO. Public distribution remains disabled.
 
 - Model redistribution permission question resolved: publisher confirmation `PUBLISHER_COMMERCIAL_REDISTRIBUTION_PERMISSION_CONFIRMED`; exact packaging checks resolved.
 - All other gate conditions remain open or conditional; `public_distribution_authorized=false`. See `LEGAL_BLOCKER_CLOSURE_REPORT.md`.
+
+## Phase 2 package compliance update (23 December 2026)
+
+- New private candidate ZIP built: `dist/pornguard-ai-0.14.2-model-backed.zip`,
+  SHA-256 `e1d44b1cddf84bde29e5f633b8586883c602dc621284726fd802ba44d7359492`,
+  90 files, 26.2 MB. Model SHA-256 unchanged:
+  `286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675`.
+- Packaged six-input StevenBlack attribution added to `THIRD_PARTY_NOTICES.md` (LB-04).
+- `MODIFICATIONS.md` added and included in the ZIP (LB-06).
+- Corresponding source archive prepared: `dist/pornguard-ai-0.14.2-model-backed-corresponding-source.zip`,
+  SHA-256 `828c973c72c1d43c6ef88490f86fdc0c91990943a6865580ddf0a7d23ec9f493` (LB-05).
+- LB-01 confirmed; LB-18 resolved; LB-02 and contributor/AI-tool ownership blockers remain unresolved.
+- `public_distribution_authorized` remains false; no public release or store submission.
+- See `PHASE2_PACKAGE_COMPLIANCE_REPORT.md`.

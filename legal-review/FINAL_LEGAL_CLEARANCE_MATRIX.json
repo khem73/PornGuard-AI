@@ -1,6 +1,6 @@
 {
   "project": "PornGuard AI",
-  "phase": "legal and licensing closure",
+  "phase": "legal and licensing closure + phase 2 package compliance",
   "date": "2026-12-23",
   "status": "NO-GO for public distribution",
   "legal_flags": {
@@ -41,22 +41,22 @@
       "area": "Blocklists",
       "requirement": "Exact selected blocklist configuration, attribution and licence obligations",
       "blockers": "LB-03, LB-04",
-      "evidence": "STEVENBLACK_*; OISD_DISTRIBUTION_REVIEW.md; BLOCKLIST_SOURCE_AND_LICENCE_AUDIT.md",
-      "status": "CONDITIONAL"
+      "evidence": "STEVENBLACK_*; OISD_DISTRIBUTION_REVIEW.md; BLOCKLIST_SOURCE_AND_LICENCE_AUDIT.md; THIRD_PARTY_NOTICES.md (six-input attribution added 2026-12-23)",
+      "status": "CONDITIONAL (packaged six-input attribution added; upstream authority residual)"
     },
     {
       "area": "AGPL",
       "requirement": "Project licensing, modification notices, corresponding source, combined work conditions",
       "blockers": "LB-05, LB-06, LB-07",
-      "evidence": "AGPL_*; LEGAL_CLOSURE_PACKAGE_COMPLIANCE.json",
-      "status": "CONDITIONAL"
+      "evidence": "AGPL_*; LEGAL_CLOSURE_PACKAGE_COMPLIANCE.json; MODIFICATIONS.md; corresponding source archive",
+      "status": "CONDITIONAL (source archive + MODIFICATIONS.md prepared 2026-12-23; not published)"
     },
     {
       "area": "Model packaging",
       "requirement": "Exact ZIP contains official unmodified LICENSE/NOTICE/CREDITS and approved model",
       "blockers": "packaging checks",
-      "evidence": "LEGAL_CLOSURE_PACKAGE_COMPLIANCE.json",
-      "status": "RESOLVED"
+      "evidence": "LEGAL_CLOSURE_PACKAGE_COMPLIANCE.json; new candidate ZIP e1d44b1c... (90 files)",
+      "status": "RESOLVED (new candidate built 2026-12-23)"
     },
     {
       "area": "Supply chain",

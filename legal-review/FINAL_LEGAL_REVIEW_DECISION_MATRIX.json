@@ -1,6 +1,6 @@
 {
   "project": "PornGuard AI",
-  "sprint": 42,
+  "sprint": 43,
   "date": "2026-12-23",
   "status": "NO-GO for public distribution",
   "legal_flags": {
@@ -55,7 +55,7 @@
       "reviewer_decision": "RIGHTS-HOLDER CONFIRMATION REQUIRED",
       "supporting_written_evidence": "StevenBlack snapshot hash verified",
       "final_status": "CONDITIONAL",
-      "closure_phase_note": "Pinned upstream metadata/licence verified; packaged per-input attribution table missing."
+      "closure_phase_note": "Pinned upstream metadata/licence verified; packaged six-input attribution table added to THIRD_PARTY_NOTICES.md 2026-12-23; upstream authority residual."
     },
     {
       "blocker_id": "LB-05",
@@ -67,7 +67,7 @@
       "reviewer_decision": "INDEPENDENT LEGAL REVIEW REQUIRED",
       "supporting_written_evidence": "Source plan prepared; no archive uploaded",
       "final_status": "CONDITIONAL",
-      "closure_phase_note": "Exact source map and compliant delivery solution prepared; not executed."
+      "closure_phase_note": "Corresponding source archive prepared 2026-12-23 (SHA-256 828c973c...); not published. See AGPL_CORRESPONDING_SOURCE_PLAN.md."
     },
     {
       "blocker_id": "LB-06",
@@ -79,7 +79,7 @@
       "reviewer_decision": "OWNER ACTION REQUIRED",
       "supporting_written_evidence": "Gap identified",
       "final_status": "CONDITIONAL",
-      "closure_phase_note": "MODIFICATIONS.md absent from exact ZIP; defined for next build."
+      "closure_phase_note": "MODIFICATIONS.md created and included in candidate ZIP 2026-12-23."
     },
     {
       "blocker_id": "LB-07",
@@ -239,7 +239,7 @@
       "final_status": "UNRESOLVED"
     }
   ],
-  "note": "Updated in legal and licensing closure phase 2026-12-23. LB-01 corrected to PUBLISHER_COMMERCIAL_REDISTRIBUTION_PERMISSION_CONFIRMED. Public distribution remains NO-GO. See MASTER_LEGAL_BLOCKER_REGISTER.json.",
-  "phase": "legal and licensing closure",
+  "note": "Phase 2 update 2026-12-23: six-input attribution added; MODIFICATIONS.md added; corresponding source archive prepared; new candidate ZIP built. Public distribution remains NO-GO. See PHASE2_PACKAGE_COMPLIANCE_REPORT.md.",
+  "phase": "legal and licensing closure + phase 2 package compliance",
   "closure_report": "LEGAL_BLOCKER_CLOSURE_REPORT.md"
 }

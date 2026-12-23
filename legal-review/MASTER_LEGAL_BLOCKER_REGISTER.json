@@ -2,7 +2,7 @@
   "project": "PornGuard AI",
   "phase": "legal and licensing closure",
   "date": "2026-12-23",
-  "starting_remote_head": "ebf399117e154cf6ff6cfc1a8f6daab5a83a2a23",
+  "starting_remote_head": "32121bc63db5191de4e6c086e5986ca85c845246",
   "status": "NO-GO for public distribution",
   "legal_flags": {
     "training_data_cleared": false,
@@ -18,8 +18,8 @@
     "model_size_bytes": 19870256,
     "evidence": "https://huggingface.co/NotSoCompany/notsosafety-vision-nano/discussions/1#6b2a6eb37fbb459844516feb"
   },
-  "package_compliance_evidence": "legal-review/LEGAL_CLOSURE_PACKAGE_COMPLIANCE.json",
-  "closure_report": "LEGAL_BLOCKER_CLOSURE_REPORT.md",
+  "package_compliance_evidence": "legal-review/LEGAL_CLOSURE_PACKAGE_COMPLIANCE.json; Phase 2 candidate ZIP dist/pornguard-ai-0.14.2-model-backed.zip (e1d44b1c...)",
+  "closure_report": "LEGAL_BLOCKER_CLOSURE_REPORT.md; PHASE2_PACKAGE_COMPLIANCE_REPORT.md",
   "blockers": [
     {
       "id": "LB-01",
@@ -27,7 +27,13 @@
       "area": "Model (NotSoSafety nano)",
       "original_issue": "No written confirmation that the exact ONNX model artifact may be redistributed commercially.",
       "primary_evidence": "Official HF discussion comment #6b2a6eb37fbb459844516feb by Dan Soul (@cakedan, NotSoCompany org member), 2026-12-22; official release files and FP32 model re-verified 2026-12-23.",
-      "affected_files": ["models/notsosafety-nano.onnx", "third_party_licenses/notsosafety/LICENSE", "third_party_licenses/notsosafety/NOTICE", "third_party_licenses/notsosafety/CREDITS.jsonl.gz", "model_provenance.json"],
+      "affected_files": [
+        "models/notsosafety-nano.onnx",
+        "third_party_licenses/notsosafety/LICENSE",
+        "third_party_licenses/notsosafety/NOTICE",
+        "third_party_licenses/notsosafety/CREDITS.jsonl.gz",
+        "model_provenance.json"
+      ],
       "remediation": "Recorded publisher confirmation; verified exact official LICENSE/NOTICE/CREDITS and model SHA-256 in ZIP; corrected status.",
       "remaining_uncertainty": "None for model-weight commercial redistribution permission itself. Training images are a separate item (LB-02).",
       "final_status": "PUBLISHER_COMMERCIAL_REDISTRIBUTION_PERMISSION_CONFIRMED",
@@ -39,7 +45,10 @@
       "area": "Model (NotSoSafety nano)",
       "original_issue": "Training-data and underlying-image rights chain not independently audited.",
       "primary_evidence": "Publisher comment #6b2a6eb37fbb459844516feb; CREDITS.jsonl.gz parsed inventory; manifests/notsosafety-nano-v5.1.json.",
-      "affected_files": ["third_party_licenses/notsosafety/CREDITS.jsonl.gz", "models/notsosafety-nano.onnx"],
+      "affected_files": [
+        "third_party_licenses/notsosafety/CREDITS.jsonl.gz",
+        "models/notsosafety-nano.onnx"
+      ],
       "remediation": "Recorded publisher qualification exactly: CREDITS documents attributions; not required to bundle for model-only redistribution; licence grants no rights to underlying images; no guarantee of third-party clearance. Preserved all provenance gaps; no clearance claimed.",
       "remaining_uncertainty": "e621/Danbooru terms; synthetic-data provenance; CC BY-SA implication for weights; possible ISIC CC-BY-NC; per-image consent; completeness/accuracy of CREDITS.",
       "final_status": "UNRESOLVED"
@@ -49,8 +58,12 @@
       "title": "OISD GPL-3.0 compatibility unresolved",
       "area": "Blocklist",
       "original_issue": "Compatibility of combining OISD GPL-3.0 data with AGPL-3.0 project unreviewed.",
-      "primary_evidence": "GNU AGPLv3 §13; FSF AGPLv3 fundamentals; GNU license list; OISD snapshot 202612211655 SHA-256 c2feab31...; oisd-LICENSE.txt present.",
-      "affected_files": ["extension/rules/adult.json", "extension/third_party_licenses/oisd-LICENSE.txt", "third_party_data/oisd_nsfw_domainswild.txt"],
+      "primary_evidence": "GNU AGPLv3 \u00c2\u00a713; FSF AGPLv3 fundamentals; GNU license list; OISD snapshot 202612211655 SHA-256 c2feab31...; oisd-LICENSE.txt present.",
+      "affected_files": [
+        "extension/rules/adult.json",
+        "extension/third_party_licenses/oisd-LICENSE.txt",
+        "third_party_data/oisd_nsfw_domainswild.txt"
+      ],
       "remediation": "Recorded primary licence-combination evidence; documented compliant path (retain GPL-3.0 notice, comply with AGPL source terms) or exclude OISD via existing StevenBlack-only alternative build.",
       "remaining_uncertainty": "Derivative-work scope and attribution sufficiency; current exact ZIP contains OISD-derived data; independent legal opinion not obtained.",
       "final_status": "CONDITIONAL"
@@ -61,9 +74,14 @@
       "area": "Blocklist",
       "original_issue": "Upstream contributor terms beyond MIT unverified.",
       "primary_evidence": "StevenBlack/hosts pinned commit 8f043bbc6051809afd4507ccf145aa1e04a56695: license.txt SHA-256 8fea4b3d...; alternates/porn-only/readme.md SHA-256 fe06bf3c...; six extensions/porn/*/update.json records (4 MIT, 2 CC BY 4.0); local snapshot SHA-256 87111b33...",
-      "affected_files": ["extension/rules/adult.json", "extension/blocklist.txt", "extension/third_party_licenses/StevenBlack-hosts-license.txt", "extension/THIRD_PARTY_NOTICES.md"],
-      "remediation": "Verified exact source/revision/upstream metadata and byte-match of MIT licence; recorded six-input attribution obligations; verified curated domains separated from imported rules.",
-      "remaining_uncertainty": "Packaged THIRD_PARTY_NOTICES.md lacks six-input creator/source/link/licence attribution table (must be added in future build); upstream metadata does not independently prove each entry's authority.",
+      "affected_files": [
+        "extension/rules/adult.json",
+        "extension/blocklist.txt",
+        "extension/third_party_licenses/StevenBlack-hosts-license.txt",
+        "extension/THIRD_PARTY_NOTICES.md"
+      ],
+      "remediation": "Verified exact source/revision/upstream metadata and byte-match of MIT licence; recorded six-input attribution obligations; verified curated domains separated from imported rules; added six-input attribution table to extension/THIRD_PARTY_NOTICES.md (Phase 2, 2026-12-23).",
+      "remaining_uncertainty": "Upstream metadata does not independently prove each upstream publisher's authority for every entry (residual). Packaged attribution now present.",
       "final_status": "CONDITIONAL"
     },
     {
@@ -71,10 +89,16 @@
       "title": "AGPL corresponding-source obligations",
       "area": "AGPL-3.0",
       "original_issue": "Corresponding-source obligations unverified for distribution.",
-      "primary_evidence": "Exact ZIP source map in LEGAL_CLOSURE_PACKAGE_COMPLIANCE.json (86/89 repo matches, model official, 2 generated); AGPLv3 §6/§13; AGPL_CORRESPONDING_SOURCE_PLAN.md.",
-      "affected_files": ["extension/** project source", "LICENSE", "build scripts", "rules/adult.json", "psl_data.js"],
-      "remediation": "Established compliant source-delivery solution and exact package-to-source map; plan prepared but not executed because no public distribution authorized.",
-      "remaining_uncertainty": "Public corresponding-source archive or written offer not published with release.",
+      "primary_evidence": "Exact ZIP source map in LEGAL_CLOSURE_PACKAGE_COMPLIANCE.json (86/89 repo matches, model official, 2 generated); AGPLv3 \u00c2\u00a76/\u00c2\u00a713; AGPL_CORRESPONDING_SOURCE_PLAN.md.",
+      "affected_files": [
+        "extension/** project source",
+        "LICENSE",
+        "build scripts",
+        "rules/adult.json",
+        "psl_data.js"
+      ],
+      "remediation": "Exact package-to-source map generated; corresponding source archive prepared in Phase 2 (SHA-256 828c973c...) but not published.",
+      "remaining_uncertainty": "Source offer not yet published; legal review of AGPL s.6/s.13 obligations pending.",
       "final_status": "CONDITIONAL"
     },
     {
@@ -83,9 +107,14 @@
       "area": "AGPL-3.0",
       "original_issue": "Modification notices for generated/transformed files missing.",
       "primary_evidence": "Exact ZIP has no MODIFICATIONS.md; build transforms merge blocklist and generate data.",
-      "affected_files": ["rules/adult.json", "psl_data.js", "status JSON", "extension/THIRD_PARTY_NOTICES.md"],
-      "remediation": "Defined modification notice content and placement for next build; frozen ZIP unchanged.",
-      "remaining_uncertainty": "Notice not yet present in package.",
+      "affected_files": [
+        "rules/adult.json",
+        "psl_data.js",
+        "status JSON",
+        "extension/THIRD_PARTY_NOTICES.md"
+      ],
+      "remediation": "MODIFICATIONS.md created and included in candidate ZIP in Phase 2 (2026-12-23).",
+      "remaining_uncertainty": "Legal sufficiency of modification notice form/content pending review.",
       "final_status": "CONDITIONAL"
     },
     {
@@ -93,9 +122,13 @@
       "title": "Combined work obligations (Apache-2.0 model + AGPL project)",
       "area": "AGPL-3.0",
       "original_issue": "Interaction of Apache-2.0 model with AGPL-3.0 project unreviewed.",
-      "primary_evidence": "https://www.apache.org/licenses/GPL-compatibility.html; GNU AGPLv3 §13; FSF AGPLv3 fundamentals; Apache LICENSE/NOTICE in ZIP.",
-      "affected_files": ["models/notsosafety-nano.onnx", "LICENSE", "third_party_licenses/notsosafety/*"],
-      "remediation": "Recorded primary licence compatibility evidence; verified Apache §4 files present and unmodified; conditions defined.",
+      "primary_evidence": "https://www.apache.org/licenses/GPL-compatibility.html; GNU AGPLv3 \u00c2\u00a713; FSF AGPLv3 fundamentals; Apache LICENSE/NOTICE in ZIP.",
+      "affected_files": [
+        "models/notsosafety-nano.onnx",
+        "LICENSE",
+        "third_party_licenses/notsosafety/*"
+      ],
+      "remediation": "Recorded primary licence compatibility evidence; verified Apache \u00c2\u00a74 files present and unmodified; conditions defined.",
       "remaining_uncertainty": "Independent legal opinion not obtained; notice and corresponding-source conditions must be met at release.",
       "final_status": "CONDITIONAL"
     },
@@ -105,7 +138,10 @@
       "area": "AI tool terms",
       "original_issue": "Entity continuity between Codebuff, Inc. and Freebuff, Inc. not registry-verified.",
       "primary_evidence": "Official Freebuff/Codebuff pages, archived terms, Y Combinator pages recorded in AI_TOOL_TERMS_AND_CODE_PROVENANCE.md.",
-      "affected_files": ["legal-review/AI_TOOL_TERMS_FINAL_REPORT.md", "AI tool provenance register"],
+      "affected_files": [
+        "legal-review/AI_TOOL_TERMS_FINAL_REPORT.md",
+        "AI tool provenance register"
+      ],
       "remediation": "Reconciled official sources and history; no registry fee spent.",
       "remaining_uncertainty": "No Delaware registry primary record in this phase.",
       "final_status": "UNRESOLVED"
@@ -116,7 +152,9 @@
       "area": "AI tool terms",
       "original_issue": "Applicable Freebuff terms require 18+; owner described as minor.",
       "primary_evidence": "Applicable Freebuff Terms (effective 2026-11-12); repository owner-described status.",
-      "affected_files": ["AI tool provenance register"],
+      "affected_files": [
+        "AI tool provenance register"
+      ],
       "remediation": "Preserved confidential flag; no invented eligibility or records.",
       "remaining_uncertainty": "Requires parent/guardian and qualified reviewer; no personal records published.",
       "final_status": "UNRESOLVED"
@@ -127,7 +165,9 @@
       "area": "AI tool terms",
       "original_issue": "Effect of output-ownership clause under local law unresolved.",
       "primary_evidence": "Applicable Freebuff Terms output clause recorded in AI_TOOL_TERMS_AND_CODE_PROVENANCE.md.",
-      "affected_files": ["project source contributed under Freebuff terms"],
+      "affected_files": [
+        "project source contributed under Freebuff terms"
+      ],
       "remediation": "Distinguished contractual terms from copyright ownership conclusions.",
       "remaining_uncertainty": "Local-law effect and AI copyright status unresolved.",
       "final_status": "UNRESOLVED"
@@ -138,7 +178,9 @@
       "area": "AI tool terms",
       "original_issue": "Whether repository was connected to Freebuff Cloud and contribution terms applied.",
       "primary_evidence": "No connection evidence found in repository.",
-      "affected_files": ["repository contribution terms record"],
+      "affected_files": [
+        "repository contribution terms record"
+      ],
       "remediation": "Recorded as unverified; no assumption made.",
       "remaining_uncertainty": "Connection dates and terms acceptance unknown.",
       "final_status": "UNRESOLVED"
@@ -149,7 +191,20 @@
       "area": "Contributor rights",
       "original_issue": "Identity and authorization behind Freebuff <dev@freebuff.com> commits unverified.",
       "primary_evidence": "Git history: 8 commits by Freebuff <dev@freebuff.com> on 2026-12-20, 62 changed-file entries; clarification draft not sent.",
-      "affected_files": ["extension/ai_orchestrator.js", "extension/background.js", "extension/content.css", "extension/content.js", "extension/model_capabilities.js", "extension/model_consensus.js", "extension/moderation_policy.js", "extension/offscreen.js", "extension/policy.js", "extension/settings.js", "extension/temporal_moderation.js", "tools/*"],
+      "affected_files": [
+        "extension/ai_orchestrator.js",
+        "extension/background.js",
+        "extension/content.css",
+        "extension/content.js",
+        "extension/model_capabilities.js",
+        "extension/model_consensus.js",
+        "extension/moderation_policy.js",
+        "extension/offscreen.js",
+        "extension/policy.js",
+        "extension/settings.js",
+        "extension/temporal_moderation.js",
+        "tools/*"
+      ],
       "remediation": "Reconciled at starting HEAD; updated counts; preserved clean-room contingency plan.",
       "remaining_uncertainty": "Account identity, authorization, and Freebuff response absent.",
       "final_status": "UNRESOLVED"
@@ -160,7 +215,9 @@
       "area": "Contributor rights",
       "original_issue": "No contributor agreements, contractor agreements, invoices, or written permissions found.",
       "primary_evidence": "Repository search found none; absence recorded in contributor reports.",
-      "affected_files": ["contributor documentation"],
+      "affected_files": [
+        "contributor documentation"
+      ],
       "remediation": "Recorded absence and private-document request list; no ownership invented.",
       "remaining_uncertainty": "Private records not examined.",
       "final_status": "UNRESOLVED"
@@ -171,7 +228,10 @@
       "area": "AI provenance",
       "original_issue": "Commit-level markers only; line-level origin unknown.",
       "primary_evidence": "Git history at starting HEAD: 372 commits, 84 unique AI-marked commits (79 khem73, 5 Freebuff dev), marker counts recorded in closure report.",
-      "affected_files": ["AI_GENERATED_CODE_PROVENANCE_REGISTER.json", "source files touched by AI-marked commits"],
+      "affected_files": [
+        "AI_GENERATED_CODE_PROVENANCE_REGISTER.json",
+        "source files touched by AI-marked commits"
+      ],
       "remediation": "Reconciled current commit-level markers; recorded limitation.",
       "remaining_uncertainty": "Line/block origin not recoverable; no human review record.",
       "final_status": "UNRESOLVED"
@@ -182,7 +242,9 @@
       "area": "AI provenance",
       "original_issue": "AI output may reproduce third-party code.",
       "primary_evidence": "OpenAI Codex terms warning recorded in CHATGPT_OUTPUT_RIGHTS_REPORT.md.",
-      "affected_files": ["AI-assisted source files"],
+      "affected_files": [
+        "AI-assisted source files"
+      ],
       "remediation": "Recorded warning; no specific infringement finding established.",
       "remaining_uncertainty": "No source-level similarity review completed.",
       "final_status": "UNRESOLVED"
@@ -193,7 +255,16 @@
       "area": "AI-generated assets",
       "original_issue": "Icons/logos creation records missing.",
       "primary_evidence": "ZIP icon hashes recorded in LEGAL_CLOSURE_PACKAGE_COMPLIANCE.json; AI_GENERATED_ASSET_REGISTER.json; tools/generate_candidate_icons.py.",
-      "affected_files": ["icons/icon16.png", "icons/icon32.png", "icons/icon48.png", "icons/icon128.png", "assets/icon512.png", "assets/icon-crops.png", "assets/icon-preview.png", "assets/logo.png"],
+      "affected_files": [
+        "icons/icon16.png",
+        "icons/icon32.png",
+        "icons/icon48.png",
+        "icons/icon128.png",
+        "assets/icon512.png",
+        "assets/icon-crops.png",
+        "assets/icon-preview.png",
+        "assets/logo.png"
+      ],
       "remediation": "Recorded package icon hashes; separated package icons from historical/store artwork.",
       "remaining_uncertainty": "Creation records not supplied; historical/store artwork not cleared.",
       "final_status": "CONDITIONAL"
@@ -204,7 +275,9 @@
       "area": "AI tool terms",
       "original_issue": "AI disclosure applicability to release materials unreviewed.",
       "primary_evidence": "OpenAI Sharing and Publication Policy; freebuff terms recorded.",
-      "affected_files": ["release materials/disclosures"],
+      "affected_files": [
+        "release materials/disclosures"
+      ],
       "remediation": "Recorded policy terms and evidence gap.",
       "remaining_uncertainty": "Applicability to actual uses/release materials unresolved.",
       "final_status": "UNRESOLVED"
@@ -215,7 +288,11 @@
       "area": "Supply chain",
       "original_issue": "Vendored ORT assets not checksum-pinned.",
       "primary_evidence": "build.py ORT_VERSION=1.31.1 and ORT_EXPECTED SHA-256/size pins; tools/onnx_runtime_integrity.json; ZIP asset hashes match pins.",
-      "affected_files": ["extension/vendor/ort/ort.wasm.min.mjs", "extension/vendor/ort/ort-wasm-simd-threaded.mjs", "extension/vendor/ort/ort-wasm-simd-threaded.wasm"],
+      "affected_files": [
+        "extension/vendor/ort/ort.wasm.min.mjs",
+        "extension/vendor/ort/ort-wasm-simd-threaded.mjs",
+        "extension/vendor/ort/ort-wasm-simd-threaded.wasm"
+      ],
       "remediation": "Verified all three asset hashes match build pins and exact ZIP.",
       "remaining_uncertainty": "Emscripten/musl exact bundled revisions remain unversioned.",
       "final_status": "RESOLVED"
@@ -226,7 +303,11 @@
       "area": "Privacy",
       "original_issue": "Final privacy policy and store declarations not approved/published.",
       "primary_evidence": "FINAL_PRIVACY_POLICY_DRAFT.md; Sprint 32.3 diagnostics evidence preserved.",
-      "affected_files": ["privacy policy draft", "store disclosure drafts", "manifest permissions"],
+      "affected_files": [
+        "privacy policy draft",
+        "store disclosure drafts",
+        "manifest permissions"
+      ],
       "remediation": "Not changed in licensing closure phase; prior acceptance evidence preserved.",
       "remaining_uncertainty": "Independent privacy review, operator/contact fields, final policy and declarations pending.",
       "final_status": "UNRESOLVED"
@@ -237,7 +318,9 @@
       "area": "Distribution",
       "original_issue": "Public distribution authorization flag false.",
       "primary_evidence": "DISTRIBUTION_STATUS.json, MODEL_DISTRIBUTION_STATUS.json, model_approval.json, extension/model_provenance.json.",
-      "affected_files": ["entire package"],
+      "affected_files": [
+        "entire package"
+      ],
       "remediation": "Confirmed flags false in exact ZIP and records; no release performed.",
       "remaining_uncertainty": "Remains false until all gates close.",
       "final_status": "UNRESOLVED"
@@ -250,9 +333,33 @@
     "CONDITIONAL": 6,
     "UNRESOLVED": 12
   },
-  "conditional_ids": ["LB-03", "LB-04", "LB-05", "LB-06", "LB-07", "LB-16"],
-  "unresolved_ids": ["LB-02", "LB-08", "LB-09", "LB-10", "LB-11", "LB-12", "LB-13", "LB-14", "LB-15", "LB-17", "LB-19", "LB-20"],
-  "resolved_ids": ["LB-18"],
-  "publisher_permission_confirmed_ids": ["LB-01"],
-  "note": "Updated in legal and licensing closure phase 2026-12-23. Not legal approval. Public distribution remains NO-GO. See LEGAL_BLOCKER_CLOSURE_REPORT.md."
+  "conditional_ids": [
+    "LB-03",
+    "LB-04",
+    "LB-05",
+    "LB-06",
+    "LB-07",
+    "LB-16"
+  ],
+  "unresolved_ids": [
+    "LB-02",
+    "LB-08",
+    "LB-09",
+    "LB-10",
+    "LB-11",
+    "LB-12",
+    "LB-13",
+    "LB-14",
+    "LB-15",
+    "LB-17",
+    "LB-19",
+    "LB-20"
+  ],
+  "resolved_ids": [
+    "LB-18"
+  ],
+  "publisher_permission_confirmed_ids": [
+    "LB-01"
+  ],
+  "note": "Phase 2 update 2026-12-23: six-input attribution added; MODIFICATIONS.md added; corresponding source archive prepared; new candidate ZIP built. Public distribution remains NO-GO. See PHASE2_PACKAGE_COMPLIANCE_REPORT.md."
 }
