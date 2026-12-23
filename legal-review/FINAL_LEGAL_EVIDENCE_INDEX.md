@@ -45,12 +45,12 @@ This index lists every legal and privacy evidence artifact produced in Sprints 3
 | Artifact | Path | Status |
 |---|---|---|
 | Model artifact verification | legal-review/MODEL_ARTIFACT_VERIFICATION.md | VERIFIED |
-| Model redistribution rights report | legal-review/MODEL_REDISTRIBUTION_RIGHTS_REPORT.md | VERIFIED (unresolved) |
+| Model redistribution rights report | legal-review/MODEL_REDISTRIBUTION_RIGHTS_REPORT.md | VERIFIED (closure phase: model permission confirmed; training data unresolved) |
 | Model attribution compliance matrix | legal-review/MODEL_ATTRIBUTION_COMPLIANCE_MATRIX.md | VERIFIED |
 | Training-data provenance reconciliation | legal-review/TRAINING_DATA_PROVENANCE_RECONCILIATION.md | VERIFIED (e621/Danbooru absent from CREDITS) |
 | Publisher clarification email (14 questions) | legal-review/PUBLISHER_CLARIFICATION_EMAIL.md | Draft only, not sent |
 | Model rights contingency plan | legal-review/MODEL_RIGHTS_CONTINGENCY_PLAN.md | VERIFIED |
-| Machine-readable model rights status | legal-review/MACHINE_READABLE_MODEL_RIGHTS_STATUS.json | VERIFIED (UNRESOLVED) |
+| Machine-readable model rights status | legal-review/MACHINE_READABLE_MODEL_RIGHTS_STATUS.json | VERIFIED (closure phase: PUBLISHER_COMMERCIAL_REDISTRIBUTION_PERMISSION_CONFIRMED; training data UNRESOLVED) |
 
 ## 5. Sprint 39 evidence
 
@@ -87,7 +87,7 @@ This index lists every legal and privacy evidence artifact produced in Sprints 3
 |---|---|---|
 | Model artifact | extension/models/notsosafety-nano.onnx | SHA-256 286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675, 19,870,256 bytes, rev 2b91a4a71e722fd2029d9a6d06f63022a8750fe5 |
 | Model licence materials | extension/third_party_licenses/notsosafety/{LICENSE,NOTICE,CREDITS.jsonl.gz} | VERIFIED (presence) |
-| ONNX Runtime Web | extension/vendor/ort/* | v1.31.1, MIT, checksum NOT pinned (P2) |
+| ONNX Runtime Web | extension/vendor/ort/* | v1.31.1, MIT, checksum pinned and matched exact ZIP (LB-18 RESOLVED) |
 | Blocklist combined | extension/rules/adult.json | SHA-256 6d8a1e24f923cde3a4c9b352d5e8bb15a40479f4a177e04aa2414489a0b41f17, 539,312 domains, 540 rules |
 | Blocklist alternative | tools/alt_build_stevenblack_only/adult.json | SHA-256 fe8babf088da9b55cfd34c655ff183f7e388607de2c922100c961dfed8af1de0, 76,702 domains, 77 rules |
 | StevenBlack snapshot | third_party_data/stevenblack_hosts_porn-only.txt | SHA-256 87111b33d4bb86f4d61914ad79436d46ddff52840db455aad1c16afe10a96fe7 |
@@ -100,12 +100,13 @@ This index lists every legal and privacy evidence artifact produced in Sprints 3
 | SBOM development | tools/sbom_development.json | SHA-256 fd4180b68676f6017f32176099f5af0d3a8b5739676f0d5013eb335f664630fa |
 | Final release manifest | tools/final_release_manifest.json | VERIFIED |
 | Model-free package | dist/pornguard-ai-0.14.1-public-beta.zip | SHA-256 0a667fa0549f5d1009a06e7be35d376133818473e7db0646a5c5e494e1ee347c, 5,352,569 bytes, 72 files |
-| Model-backed package | dist/pornguard-ai-0.14.2-model-backed.zip | SHA-256 23488beebb79c27326e0f7f48ffe44f10f93af0cbb8f9576e0df6f7ea68724b7, 27,424,869 bytes, 88 files |
+| Model-backed package | dist/pornguard-ai-0.14.2-model-backed.zip | SHA-256 23488beebb79c27326e0f7f48ffe44f10f93af0cbb8f9576e0df6f7ea68724b7, 27,424,869 bytes, 88 files (historical; exact reviewed ZIP is VERIFIED-5ccd83f6 below) |
+| Exact model-backed package | dist/pornguard-ai-0.14.2-model-backed.VERIFIED-5ccd83f6.zip | SHA-256 5ccd83f637f28530ae410599248a32fb21a5e51f6fc41c17771658c9ea1fbea0, 27,432,154 bytes, 89 files |
 
 ## 8. Outdated conclusions not carried forward
 
 - Sprint 37 provisional model rights conclusions are superseded by Sprint 38 unresolved findings.
-- Any earlier claim that the model is cleared is not carried forward; status remains UNRESOLVED.
+- Any earlier claim that the model is cleared is not carried forward. Closure phase confirms model commercial redistribution permission (LB-01) for the exact artifact; training-data rights remain UNRESOLVED (LB-02) and public distribution remains NO-GO.
 - The alternative blocklist build is not treated as a legal clearance.
 - No earlier conclusion implying public distribution readiness is carried forward.
 
@@ -116,5 +117,21 @@ This index lists every legal and privacy evidence artifact produced in Sprints 3
 - public_distribution_authorized = false
 
 No distribution authorized.
-EOF
-echo done
+
+---
+
+## 10. Closure-phase evidence (23 December 2026)
+
+- `LEGAL_BLOCKER_CLOSURE_REPORT.md` — main closure report, evidence register, blocker matrix, remaining public-distribution blockers.
+- `legal-review/NOTSOSAFETY_PUBLISHER_REDISTRIBUTION_CONFIRMATION.md` — publisher confirmation verified; status `PUBLISHER_COMMERCIAL_REDISTRIBUTION_PERMISSION_CONFIRMED`.
+- `legal-review/LEGAL_CLOSURE_PACKAGE_COMPLIANCE.json` — 89-file exact ZIP hash/compliance inventory.
+- `legal-review/LEGAL_CLOSURE_PACKAGE_FILE_TABLE.md` — human-readable file-by-file table.
+- `tools/legal_closure_package_audit.py` — reproducible evidence-only audit script.
+- Updated model rights evidence: `MODEL_RIGHTS_EVIDENCE.md`, `MODEL_RIGHTS_FINAL_EVIDENCE_REPORT.md`, `MODEL_REDISTRIBUTION_RIGHTS_REPORT.md`, `MODEL_RIGHTS_CLOSURE_REPORT.md`, `MACHINE_READABLE_MODEL_RIGHTS_STATUS.json`.
+- Updated training-data provenance: `TRAINING_DATA_PROVENANCE_RECONCILIATION.md`.
+- Updated third-party inventory: `THIRD_PARTY_COMPONENT_COMPLIANCE_MATRIX.md`, `PACKAGE_PROFILE_LICENCE_INVENTORY.json`, root `THIRD_PARTY_LICENSE_INVENTORY.md`.
+- Updated contributor/AI-tool register: `CONTRIBUTOR_OWNERSHIP_REGISTER.md`, `AI_TOOL_TERMS_FINAL_REPORT.md`, `FREEBUFF_CONTRIBUTION_RIGHTS_DECISION.md`, `CHATGPT_OUTPUT_RIGHTS_REPORT.md`, `AI_TOOL_OWNERSHIP_CLOSURE_REPORT.md`.
+- Updated blocklist/AGPL records: `STEVENBLACK_*`, `BLOCKLIST_SOURCE_AND_LICENCE_AUDIT.md`, `OISD_DISTRIBUTION_REVIEW.md`, `AGPL_*`.
+- Final blocker registers: `MASTER_LEGAL_BLOCKER_REGISTER.json`, `LEGAL_BLOCKER_REGISTER.json`, `FINAL_LEGAL_CLEARANCE_MATRIX.json`.
+
+Legal flags unchanged.

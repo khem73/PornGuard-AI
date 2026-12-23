@@ -58,5 +58,19 @@ Status: Evidence preparation only. Not legal advice. No legal clearance claimed.
 These questions are for the qualified independent reviewer. No incompatibility is asserted here.
 
 Legal flags unchanged. No distribution authorized.
-EOF
-echo done
+
+---
+
+## 8. Closure-phase update (23 December 2026)
+
+Primary upstream records verified at pinned revision `8f043bbc6051809afd4507ccf145aa1e04a56695`:
+
+- Upstream `license.txt` SHA-256 `8fea4b3d2ea66f1186ab6a029231441d6f3a9b4a36648d63711eb25f9eb72aa5` is byte-identical to packaged `third_party_licenses/StevenBlack-hosts-license.txt`.
+- `alternates/porn-only/readme.md` SHA-256 `fe06bf3cf2d04b6651c19db79fb108c0f4177ffebfa1022375b5cc019043d707` lists six inputs: 4 MIT (BigDargon, Clefspeare13, Sinfonietta, Sinfonietta snuff) and 2 CC BY 4.0 (brijrajparmar27, Tiuxo).
+- Pinned `update.json` files for all six inputs verified with those licence declarations.
+- Local snapshot SHA-256 `87111b33d4bb86f4d61914ad79436d46ddff52840db455aad1c16afe10a96fe7` matches provenance.
+
+Attribution finding: the exact model-backed ZIP's `THIRD_PARTY_NOTICES.md` does not contain the six-input creator/source/link/licence attribution table. Adding it to package notices is required before public distribution. The curated 151-domain `blocklist.txt` is separated from imported rules and is not merged into `rules/adult.json`.
+
+- LB-04 final status: **CONDITIONAL** (source/revision/licence verified; packaged per-input attribution remediation required).
+- Residual uncertainty: upstream metadata does not independently prove each upstream publisher's authority for every entry.

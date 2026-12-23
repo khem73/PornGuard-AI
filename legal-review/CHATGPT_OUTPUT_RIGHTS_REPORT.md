@@ -68,3 +68,9 @@ See AI_GENERATED_ASSET_REGISTER.json (Sprint 39 deliverable 6) for the machine-r
 ## 9. Conclusion
 
 ChatGPT output ownership under the tool's terms is recorded but not independently verified. The Codex third-party-licence warning creates an unresolved risk. No per-file or per-block origin tracking exists. No clearance is claimed. Legal flags unchanged. Public distribution remains NO-GO.
+
+---
+
+## Closure-phase update (23 December 2026)
+
+Re-verified Git metadata at starting remote HEAD `ebf39911...` (372 commits): no commit subject or trailer names ChatGPT/OpenAI/Copilot/Claude/GPT. ChatGPT use remains owner-reported only; no account records or prompt logs. OpenAI Terms output assignment ("if any") is a contractual term, not a copyright ownership conclusion. Codex third-party licence warning remains unresolved (LB-15). Sharing/Publication policy applicability remains unresolved (LB-17).

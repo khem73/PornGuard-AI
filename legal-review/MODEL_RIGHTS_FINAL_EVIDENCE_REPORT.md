@@ -1,88 +1,63 @@
 # Model Rights Final Evidence Report
 
-Date: 22 December 2026
-Sprint: 37
-Model: notsosafety-vision-nano v0.10-preview
-Status: NOT CLEARED — REQUIRES INDEPENDENT LEGAL REVIEW. No public distribution authorized.
+Date: 23 December 2026 (legal and licensing closure update)  
+Model: notsosafety-vision-nano v0.10-preview  
+Status: **`PUBLISHER_COMMERCIAL_REDISTRIBUTION_PERMISSION_CONFIRMED`** for model redistribution; training-data rights remain unresolved; public distribution remains NO-GO.
 
 ## 1. Pinned artifact verification
 
 | Field | Value | Verification |
 |---|---|---|
-| Publisher | NotSoCompany | Publisher-declared (NOT VERIFIED as legal entity) |
-| Repository | NotSoCompany/notsosafety-vision-nano | Publisher-declared |
-| Release | v0.10-preview | Publisher-declared |
+| Publisher | NotSoCompany | Publisher-declared; official repo/discussion |
+| Repository | NotSoCompany/notsosafety-vision-nano | Official Hugging Face repository |
+| Release | v0.10-preview | Official pinned tree fetched |
 | Training run | s1-v5.1-nano | Publisher-declared |
-| Immutable revision | 2b91a4a71e722fd2029d9a6d06f63022a8750fe5 | Publisher-declared; not independently verified as immutable |
-| Artifact path | onnx/notsosafety-vision-nano.fp32.onnx | Publisher-declared |
-| SHA-256 | 286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675 | VERIFIED (both repo and staged copy identical) |
+| Immutable revision | `2b91a4a71e722fd2029d9a6d06f63022a8750fe5` | Official release files fetched at this revision |
+| Artifact path | `onnx/notsosafety-vision-nano.fp32.onnx` | Official HF tree and re-download |
+| SHA-256 | `286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675` | VERIFIED: official FP32 download, official LFS oid, repo record, and ZIP member all match |
 | Size | 19,870,256 bytes | VERIFIED |
-| Declared licence | Apache-2.0 | Publisher-declared |
+| Declared licence | Apache-2.0 | Publisher declaration; official LICENSE text |
 
-The SHA-256 and size are independently verified. The revision, release, and training run are publisher-declared and not independently verified. Whether the revision is truly immutable (cannot be rewritten by the publisher) is NOT VERIFIED.
+## 2. Required materials in exact ZIP
 
-## 2. Required materials shipped in the package
-
-| Material | Path | SHA-256 | Size (bytes) | Status |
+| Material | ZIP path | SHA-256 | Size (bytes) | Status |
 |---|---|---|---|---|
-| LICENSE | extension/third_party_licenses/notsosafety/LICENSE | ae9a9240cf7e39f2e71c5127f4e7b74469b8bf6145aaadfcde8e006fa23ca56d | 11284 | VERIFIED (Apache-2.0 text) |
-| NOTICE | extension/third_party_licenses/notsosafety/NOTICE | 16863a9c8d91ef60ff8313d72cd64af56695834a9e1b7e5265c0b45c754ac307 | 602 | VERIFIED |
-| CREDITS.jsonl.gz | extension/third_party_licenses/notsosafety/CREDITS.jsonl.gz | 0bcfa6cd0e32cf296d7902d4d62450b60d7644369f375124665d0e66e3288cec | 2558118 | VERIFIED (present; contents not audited) |
+| LICENSE | `third_party_licenses/notsosafety/LICENSE` | `ae9a9240cf7e39f2e71c5127f4e7b74469b8bf6145aaadfcde8e006fa23ca56d` | 11,284 | VERIFIED; byte-identical to official release |
+| NOTICE | `third_party_licenses/notsosafety/NOTICE` | `16863a9c8d91ef60ff8313d72cd64af56695834a9e1b7e5265c0b45c754ac307` | 602 | VERIFIED; unmodified official NOTICE |
+| CREDITS.jsonl.gz | `third_party_licenses/notsosafety/CREDITS.jsonl.gz` | `0bcfa6cd0e32cf296d7902d4d62450b60d7644369f375124665d0e66e3288cec` | 2,558,118 | VERIFIED; bundled and byte-identical to official release; release reference accessible |
 
-All three materials are present in both the source tree and the staged model-backed package. The actual packaged ZIP must be re-inspected before any distribution; source-tree inventory alone is not proof of ZIP contents.
+Exact package inspected: `dist/pornguard-ai-0.14.2-model-backed.VERIFIED-5ccd83f6.zip`, SHA-256 `5ccd83f637f28530ae410599248a32fb21a5e51f6fc41c17771658c9ea1fbea0`, 89 files. File-by-file evidence: `LEGAL_CLOSURE_PACKAGE_COMPLIANCE.json`.
 
-## 3. Attribution content (NOTICE)
+## 3. Publisher written confirmation
 
-- NotSoSafety Vision (Nano), Copyright 2026 NotSoCompany.
-- Distilled from NotSoCompany/notsosafety-vision-large (Apache-2.0).
-- Fine-tuned on ConvNeXt-Femto backbone (timm/convnext_femto.d1_in1k, Apache-2.0).
-- Training dataset attributions in CREDITS.jsonl.gz (CC BY / CC BY-SA / CC0).
+Verified 23 December 2026 from the official pinned Hugging Face discussion comment by Dan Soul (`@cakedan`, NotSoCompany org member), comment id `6b2a6eb37fbb459844516feb`:
 
-Status: EVIDENCE FOUND (publisher-declared). The upstream backbone licence (Apache-2.0) and the distillation source (Apache-2.0) are publisher-declared and not independently verified.
+- Public redistribution in a publicly distributed browser extension, including a paid extension, is permitted.
+- ONNX exports are Apache-2.0.
+- No royalties, separate approval, or extra commercial restrictions on scores and labels.
+- Same terms apply to the project's exact FP32 artifact and SHA-256.
+- Include full pinned LICENSE and matching NOTICE; CREDITS is not required for model-only redistribution.
+- Model licence does not grant rights to underlying images; publisher cannot guarantee third-party clearance for every use.
 
-## 4. Licence and attribution audit
+Status: **`PUBLISHER_COMMERCIAL_REDISTRIBUTION_PERMISSION_CONFIRMED`**. This permission is no longer listed as unresolved.
 
-- The shipped LICENSE is the standard Apache-2.0 text. VERIFIED.
-- The NOTICE contains the required attribution elements stated by the publisher. VERIFIED (presence only).
-- CREDITS.jsonl.gz is present and large (2.56 MB). Its contents (individual attribution records) have not been audited line by line. NOT VERIFIED.
-- Whether the NOTICE is complete and accurate relative to Apache-2.0 Section 4 is a question for the independent reviewer. INDEPENDENT LEGAL REVIEW REQUIRED.
+## 4. Training data and upstream provenance
 
-## 5. Upstream model and training-data provenance
+- Publisher declares 514,070 training images (248,517 synthetic + 265,553 real).
+- CREDITS has 62,391 records (62,376 image + 15 dataset).
+- Declared gaps preserved: e621/Danbooru absent from CREDITS, synthetic-data provenance undocumented, ~10,715 CC BY-SA records, possible ISIC CC-BY-NC per dataset record, dataset-level-only sources lack per-image records.
+- The publisher expressly states the licence does not grant rights to underlying images and cannot guarantee clearance of third-party rights.
+- Independent training-data audit: NOT DONE. `training_data_cleared=false`.
 
-- Publisher states the model is distilled from notsosafety-vision-large (Apache-2.0) and fine-tuned on ConvNeXt-Femto (Apache-2.0).
-- Training dataset attributions are shipped in CREDITS.jsonl.gz (CC BY / CC BY-SA / CC0).
-- This project has not independently audited every upstream training-data right. NOT VERIFIED.
-- The publisher's model card is the only source of training-data provenance. PUBLISHER-DECLARED.
+## 5. Remaining open questions (not model redistribution permission)
 
-## 6. Restrictions, exclusions and unresolved rights questions
+1. Independent audit of training-data provenance and third-party rights (LB-02).
+2. Independent review of Apache-2.0 NOTICE/attribution sufficiency and combined-work obligations (LB-07).
+3. AGPL corresponding-source publication and modification notices (LB-05, LB-06).
+4. Contributor/AI ownership, blocklist attribution, privacy/security/platform gates (other blockers).
 
-1. Whether the exact ONNX artifact may be redistributed in binary form. ACTION REQUIRED (publisher clarification).
-2. Whether commercial distribution is permitted. ACTION REQUIRED (publisher clarification).
-3. Whether advertising-supported distribution is permitted. ACTION REQUIRED (publisher clarification).
-4. Whether all required attribution notices are complete. INDEPENDENT LEGAL REVIEW REQUIRED.
-5. Whether all upstream training-data licences (CC BY / CC BY-SA / CC0) permit the intended use and redistribution. INDEPENDENT LEGAL REVIEW REQUIRED.
-6. Whether the ONNX export is subject to separate or additional conditions beyond Apache-2.0. ACTION REQUIRED (publisher clarification).
-7. Whether the publisher's declared licence matches the actual rights held in the training data. NOT VERIFIED.
+## 6. Conclusion
 
-## 7. Package retention of required materials
+The exact model artifact is verified, the publisher's commercial redistribution permission is confirmed for the exact pinned FP32 artifact, and the required official LICENSE, NOTICE and CREDITS are present and unmodified in the exact ZIP. The model is not cleared as part of a publicly distributable project because training-data rights and project-level blockers remain unresolved.
 
-The actual package retains LICENSE, NOTICE, and CREDITS.jsonl.gz at `extension/third_party_licenses/notsosafety/`. VERIFIED in source tree and staged copy. The final ZIP must be inspected before any distribution.
-
-## 8. Publisher clarification request (draft, not sent)
-
-The following request is prepared for the publisher (NotSoCompany). It is a draft only. It must not be posted or sent without owner/guardian authorization. See also `PUBLISHER_CLARIFICATION_REQUESTS.md`.
-
-1. Does the exact v0.10-preview artifact at revision 2b91a4a71e722fd2029d9a6d06f63022a8750fe5 permit redistribution in binary (ONNX) form?
-2. Does the licence permit commercial distribution?
-3. Does the licence permit advertising-supported distribution?
-4. What notices and attributions must be retained, and in what form?
-5. What is the publisher's stated training-data provenance, and what are its limits?
-6. Are there any additional conditions or separate terms applying to the ONNX export?
-7. Does the publisher confirm that the immutable revision cannot be rewritten or replaced?
-8. Does the publisher confirm that all upstream training-data licences permit redistribution in a browser extension?
-
-## 9. Conclusion
-
-The model artifact hash and size are verified. The licence materials are present and their hashes verified. The licence itself is publisher-declared (Apache-2.0) and is NOT independently cleared. Training-data provenance is publisher-declared and not audited. The model-backed package remains private pending publisher clarification and independent legal review. The model and its weights are not removed or changed; only the legal status is recorded.
-
-Legal flags unchanged: training_data_cleared=false, training_data_review_status=not_independently_audited, public_distribution_authorized=false.
+Legal flags unchanged: `training_data_cleared=false`, `training_data_review_status=not_independently_audited`, `public_distribution_authorized=false`.

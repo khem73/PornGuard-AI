@@ -33,5 +33,11 @@ The project cannot proceed to production because mandatory legal, ownership, pri
 ## 4. Conclusion
 
 Public distribution remains NO-GO. Legal flags unchanged. No archive published. No store submission. No distribution authorized.
-EOF
-echo done
+
+---
+
+## Closure-phase update (23 December 2026)
+
+- NotSoSafety model commercial redistribution permission: **PUBLISHER_COMMERCIAL_REDISTRIBUTION_PERMISSION_CONFIRMED**; exact model packaging verified against official release files.
+- Training-data rights, contributor/AI ownership, notice remediation, AGPL source-offer execution, modification notice, privacy/platform gates remain open.
+- Decision remains **RELEASE NO-GO**. See `LEGAL_BLOCKER_CLOSURE_REPORT.md`.

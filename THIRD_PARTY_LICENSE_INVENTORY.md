@@ -71,3 +71,28 @@ repository state at starting SHA `78021db9391a9b6186b968f19d2f49793ad784c6`.
 6. The extension UI has no visible source-offer or licence link.
 7. The project's AGPL-3.0 declaration does not by itself clear third-party
    component rights.
+
+---
+
+## 7. Closure-phase third-party licence inventory — exact ZIP (23 December 2026)
+
+Exact package inspected: `dist/pornguard-ai-0.14.2-model-backed.VERIFIED-5ccd83f6.zip`, SHA-256 `5ccd83f637f28530ae410599248a32fb21a5e51f6fc41c17771658c9ea1fbea0`, 89 files. Full file-by-file hashes: `legal-review/LEGAL_CLOSURE_PACKAGE_COMPLIANCE.json`.
+
+| Component | Version / identity | Licence | Licence text / notice in ZIP | Closure status |
+|---|---|---|---|---|
+| PornGuard AI source | extension v0.14.2 | AGPL-3.0 | `LICENSE` `0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0` | CONDITIONAL — source offer + modification notice (LB-05, LB-06) |
+| NotSoSafety vision nano | v0.10-preview; rev `2b91a4a7...`; model `28618498...` | Apache-2.0 | `third_party_licenses/notsosafety/{LICENSE ae9a9240..., NOTICE 16863a9c..., CREDITS 0bcfa6cd...}`; official byte matches | Permission `PUBLISHER_COMMERCIAL_REDISTRIBUTION_PERMISSION_CONFIRMED`; packaging RESOLVED; training data UNRESOLVED |
+| ONNX Runtime Web | 1.31.1 | MIT | `onnxruntime-LICENSE.txt` `2f07c727...`, `onnxruntime-ThirdPartyNotices.txt` `143764b9...`; asset hashes match pins | RESOLVED (LB-18) |
+| Emscripten | bundled in ORT WASM | MIT/NCSA-style | `emscripten-LICENSE.txt` `620a7808...` | Notice present; exact revision unversioned |
+| musl | bundled in ORT WASM | MIT | `musl-COPYRIGHT.txt` `b870108e...` | Notice present; exact revision unversioned |
+| ONNX format | reference only | Apache-2.0 | `onnx-LICENSE.txt` `cfc7749b...` | No ONNX library code shipped |
+| Public Suffix List | commit `d55ac0cf...` | MPL-2.0 | `vendor/public_suffix_list/LICENSE` `66a3107d...`; `psl_data.js` present | Present; MPL notice retained |
+| StevenBlack/hosts porn-only | commit `8f043bbc...`; snapshot `87111b33...` | MIT; six inputs 4 MIT + 2 CC BY 4.0 | `StevenBlack-hosts-license.txt` `8fea4b3d...` matches upstream byte-for-byte | CONDITIONAL — add six-input attribution table to packaged notices (LB-04) |
+| OISD nsfw | snapshot `202612211655`; snapshot `c2feab31...` | GPL-3.0 | `oisd-LICENSE.txt` `3972dc97...` | CONDITIONAL — AGPLv3 §13/FSF primary compatibility evidence; retain notices + source or exclude OISD (LB-03) |
+| Curated blocklist | `blocklist.txt` 151 domains; `b3737119...` | Project (AGPL-3.0) | Delivered separately from imported `rules/adult.json` (539,312 domains) | Separation verified |
+| Icons (package) | 4 PNGs | Project package assets | `icons/icon{16,32,48,128}.png` hashes recorded | CONDITIONAL — historical/store artwork not cleared (LB-16) |
+| NudeNet 320n | excluded | AGPL-3.0 per metadata, blocked | Not in ZIP; `models/` has only `notsosafety-nano.onnx` | Excluded |
+| Owen image-safety XS | excluded | unknown, blocked | No model weights in ZIP | Excluded |
+| Dev Python deps (`requirements.txt`) | flask/pillow/requests/numpy | not shipped in extension ZIP | Not present in ZIP | Out of package scope |
+
+Legal flags unchanged: `training_data_cleared=false`, `training_data_review_status=not_independently_audited`, `public_distribution_authorized=false`.

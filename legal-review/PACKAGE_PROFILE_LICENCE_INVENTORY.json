@@ -1,9 +1,14 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "project": "PornGuard AI",
-  "sprint": 40,
-  "date": "2026-12-22",
-  "description": "Private package profile licence inventories. No profile is approved for distribution.",
+  "phase": "legal and licensing closure",
+  "date": "2026-12-23",
+  "description": "Private package profile licence inventories. No profile is approved for distribution. Exact package compliance evidence is in LEGAL_CLOSURE_PACKAGE_COMPLIANCE.json.",
+  "legal_flags": {
+    "training_data_cleared": false,
+    "training_data_review_status": "not_independently_audited",
+    "public_distribution_authorized": false
+  },
   "profiles": {
     "model_free": {
       "name": "Model-free public beta",
@@ -26,6 +31,7 @@
       "source_availability_reference": "AGPL_CORRESPONDING_SOURCE_PLAN.md",
       "known_legal_blockers": [
         "LB-03",
+        "LB-04",
         "LB-05",
         "LB-06",
         "LB-07",
@@ -36,36 +42,80 @@
       "approved_for_distribution": false
     },
     "model_backed_combined": {
-      "name": "Model-backed (combined blocklist)",
-      "build_artifact": "dist/pornguard-ai-0.14.2-model-backed.zip",
-      "build_artifact_sha256": "23488beebb79c27326e0f7f48ffe44f10f93af0cbb8f9576e0df6f7ea68724b7",
-      "build_artifact_size_bytes": 27424869,
-      "file_count": 88,
-      "staging_dir": "dist/staging/model-backed",
+      "name": "Model-backed (combined blocklist) — exact verified review package",
+      "build_artifact": "dist/pornguard-ai-0.14.2-model-backed.VERIFIED-5ccd83f6.zip",
+      "build_artifact_sha256": "5ccd83f637f28530ae410599248a32fb21a5e51f6fc41c17771658c9ea1fbea0",
+      "build_artifact_size_bytes": 27432154,
+      "file_count": 89,
+      "staging_dir": "not stored in this worktree; exact ZIP inspected read-only",
       "model_included": true,
       "model_sha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
       "model_size_bytes": 19870256,
+      "model_revision": "2b91a4a71e722fd2029d9a6d06f63022a8750fe5",
+      "model_licence": "Apache-2.0; publisher commercial redistribution permission confirmed",
+      "model_licence_status": "PUBLISHER_COMMERCIAL_REDISTRIBUTION_PERMISSION_CONFIRMED",
       "blocklist": "combined (StevenBlack + OISD)",
       "root_licence": "AGPL-3.0",
-      "model_licence": "Apache-2.0 (publisher-declared)",
       "licence_files": [
         "LICENSE",
-        "extension/LICENSE",
-        "extension/THIRD_PARTY_NOTICES.md",
-        "extension/third_party_licenses/*",
-        "extension/third_party_licenses/notsosafety/{LICENSE,NOTICE,CREDITS.jsonl.gz}"
+        "THIRD_PARTY_NOTICES.md",
+        "third_party_licenses/StevenBlack-hosts-license.txt",
+        "third_party_licenses/emscripten-LICENSE.txt",
+        "third_party_licenses/musl-COPYRIGHT.txt",
+        "third_party_licenses/oisd-LICENSE.txt",
+        "third_party_licenses/onnx-LICENSE.txt",
+        "third_party_licenses/onnxruntime-LICENSE.txt",
+        "third_party_licenses/onnxruntime-ThirdPartyNotices.txt",
+        "third_party_licenses/notsosafety/LICENSE",
+        "third_party_licenses/notsosafety/NOTICE",
+        "third_party_licenses/notsosafety/CREDITS.jsonl.gz",
+        "vendor/public_suffix_list/LICENSE"
       ],
-      "sbom": "tools/sbom_model_backed.json",
-      "sbom_sha256": "d934d7abd5d5c9ed9d9d5593af86385c7ae2ef6905337dfeb4b19283c1b83eb7",
-      "source_availability_reference": "AGPL_CORRESPONDING_SOURCE_PLAN.md",
+      "package_compliance_evidence": "legal-review/LEGAL_CLOSURE_PACKAGE_COMPLIANCE.json",
+      "model_packaging_status": "RESOLVED_OFFICIAL_RELEASE_FILES_VERIFIED",
       "known_legal_blockers": [
-        "LB-01",
         "LB-02",
         "LB-03",
+        "LB-04",
         "LB-05",
         "LB-06",
         "LB-07",
-        "LB-18",
+        "LB-08",
+        "LB-09",
+        "LB-10",
+        "LB-11",
+        "LB-12",
+        "LB-13",
+        "LB-14",
+        "LB-15",
+        "LB-16",
+        "LB-17",
+        "LB-19",
+        "LB-20"
+      ],
+      "resolved_blockers": [
+        "LB-01",
+        "LB-18"
+      ],
+      "conditional_blockers": [
+        "LB-03",
+        "LB-04",
+        "LB-05",
+        "LB-06",
+        "LB-07",
+        "LB-16"
+      ],
+      "unresolved_blockers": [
+        "LB-02",
+        "LB-08",
+        "LB-09",
+        "LB-10",
+        "LB-11",
+        "LB-12",
+        "LB-13",
+        "LB-14",
+        "LB-15",
+        "LB-17",
         "LB-19",
         "LB-20"
       ],
@@ -82,30 +132,29 @@
       "model_sha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
       "blocklist": "StevenBlack only (OISD excluded)",
       "root_licence": "AGPL-3.0",
-      "model_licence": "Apache-2.0 (publisher-declared)",
-      "licence_files": [
-        "same as model_backed_combined"
-      ],
-      "sbom": "not generated for this profile",
+      "model_licence": "Apache-2.0; publisher commercial redistribution permission confirmed",
       "source_availability_reference": "AGPL_CORRESPONDING_SOURCE_PLAN.md",
       "known_legal_blockers": [
-        "LB-01",
         "LB-02",
         "LB-04",
         "LB-05",
         "LB-06",
         "LB-07",
-        "LB-18",
+        "LB-08",
+        "LB-09",
+        "LB-10",
+        "LB-11",
+        "LB-12",
+        "LB-13",
+        "LB-14",
+        "LB-15",
+        "LB-16",
+        "LB-17",
         "LB-19",
         "LB-20"
       ],
       "approved_for_distribution": false,
-      "note": "Technical mitigation only; not a legal clearance."
+      "note": "Technical mitigation only; not a legal clearance. Excludes OISD GPL-3.0 data condition LB-03 if selected."
     }
-  },
-  "legal_flags": {
-    "training_data_cleared": false,
-    "training_data_review_status": "not_independently_audited",
-    "public_distribution_authorized": false
   }
 }

@@ -88,3 +88,18 @@ The generated output hash and input snapshot hash are recorded in `tools/alt_bui
 - Whether the database output is subject to any additional database rights or other rights outside copyright.
 
 Conclusion: the old blanket uncertainty “unknown whether anything within the entire StevenBlack repository is MIT” is narrowed to a six-source, per-input evidence record. LB-04 is not legally closed until a qualified reviewer accepts the authority and sufficiency of the six licences and notices. The candidate's source notice is updated to carry the recorded attributions.
+
+---
+
+## Closure-phase verification (23 December 2026)
+
+Re-fetched primary upstream evidence at commit `8f043bbc6051809afd4507ccf145aa1e04a56695`:
+
+- `license.txt` SHA-256 `8fea4b3d2ea66f1186ab6a029231441d6f3a9b4a36648d63711eb25f9eb72aa5`; byte-identical to packaged StevenBlack MIT licence file.
+- `alternates/porn-only/readme.md` SHA-256 `fe06bf3cf2d04b6651c19db79fb108c0f4177ffebfa1022375b5cc019043d707`; lists the same six inputs and declared licences.
+- Six pinned `update.json` records re-fetched and verified: SB-P01 MIT, SB-P02 CC BY 4.0, SB-P03 MIT, SB-P04 MIT, SB-P05 MIT, SB-P06 CC BY 4.0.
+
+Exact model-backed ZIP finding: its `THIRD_PARTY_NOTICES.md` does not contain the six-input attribution table. The frozen ZIP must not be altered; a future build must add per-input attribution before distribution.
+
+- LB-04 final status: **CONDITIONAL**.
+- Curated domains separated from imported third-party lists: `blocklist.txt` = 151 curated domains; `rules/adult.json` = 539,312 imported domains (curated subtracted).

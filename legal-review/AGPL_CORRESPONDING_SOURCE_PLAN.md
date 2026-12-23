@@ -72,5 +72,18 @@ From tools/final_release_manifest.json:
 - Legal flags unchanged. VERIFIED.
 
 Legal flags unchanged. No distribution authorized.
-EOF
-echo done
+
+---
+
+## 10. Closure-phase update (23 December 2026)
+
+Exact package-to-source map generated for `pornguard-ai-0.14.2-model-backed.VERIFIED-5ccd83f6.zip` in `LEGAL_CLOSURE_PACKAGE_COMPLIANCE.json`:
+
+- 89 ZIP members; 86 match repository source bytes at starting remote HEAD `ebf399117e154cf6ff6cfc1a8f6daab5a83a2a23`.
+- 1 model member (`models/notsosafety-nano.onnx`) matches official pinned Hugging Face FP32 artifact (`28618498...`).
+- 2 generated status members (`DISTRIBUTION_STATUS.json`, `MODEL_DISTRIBUTION_STATUS.json`) come from `build.py`.
+- 0 source mismatches.
+
+Plan remains prepared, not executed. Required at distribution: publish corresponding source archive or written offer; include `MODIFICATIONS.md` for generated/transformed files; retain all licence/notice files; make source available under AGPLv3 §6/§13. This is a compliant engineering solution; publication is not authorized now.
+
+LB-05 final status: **CONDITIONAL**.

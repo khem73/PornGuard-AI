@@ -92,3 +92,24 @@ Sprint: 39
 - AI_GENERATED_ASSET_REGISTER.json
 - RECONSTRUCTED_BASELINE_PROVENANCE_REPORT.md
 - OWNERSHIP_REMEDIATION_PLAN.md
+
+---
+
+# Closure-phase reconciliation (23 December 2026)
+
+Reconciled at starting remote HEAD `ebf399117e154cf6ff6cfc1a8f6daab5a83a2a23` (372 commits; 0 merge commits; 0 pull-request records):
+
+| Identity | Evidence | Commits |
+|---|---|---:|
+| khem73 `<atnkhem73@gmail.com>` | Git author and committer | 364 |
+| Freebuff `<dev@freebuff.com>` | Git author and committer; identity NOT VERIFIED | 8 |
+
+AI markers at same HEAD: Codebuff co-author 33; Freebuff co-author 50; Buffy co-author 1; "Generated with Codebuff" 33; "Generated with Freebuff" 42. Unique AI-marked commits (union, counted once): 84 of 372 (22.6%) — 79 authored by khem73, 5 by the Freebuff dev account. Earlier 75-of-229 counts were from an earlier snapshot.
+
+No commit subject mentions ChatGPT/OpenAI/Copilot/Claude/GPT at starting HEAD. ChatGPT assistance remains owner-reported only.
+
+The eight Freebuff-authored commits (2026-12-20): `0ff40e1b...`, `73a0ef6c...`, `76764360...`, `ad6225a9...`, `c13a3e74...`, `c3f337b6...`, `c46f0eff...`, `fd1956bf...`; 62 changed-file entries. Extension files touched: `ai_orchestrator.js`, `background.js`, `content.css`, `content.js`, `model_capabilities.js`, `model_consensus.js`, `moderation_policy.js`, `offscreen.js`, `policy.js`, `settings.js`, `temporal_moderation.js`.
+
+No CLAs, contractor agreements, invoices, delivery records, written permissions, or human review records found. Reconstructed baseline `8e3b933...` has unknown individual provenance. No ownership declaration or agreement was invented.
+
+Final status: contributor inventory **CONFIRMED** at commit-metadata level; ownership rights **UNRESOLVED** (LB-12, LB-13).

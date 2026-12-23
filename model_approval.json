@@ -4,6 +4,7 @@
   "checked_on": "2026-12-22",
   "model_spdx": "Apache-2.0",
   "model_licence_verified": true,
+  "model_redistribution_status": "PUBLISHER_COMMERCIAL_REDISTRIBUTION_PERMISSION_CONFIRMED",
   "publisher_declared_commercial_use": true,
   "licence_verification_scope": "Checked the publisher's public model-card declaration, the exact pinned Apache-2.0 LICENSE/NOTICE files, and the publisher's written Hugging Face clarification dated 2026-12-22. This records publisher confirmation, not an independent legal opinion.",
   "model_release": "v0.10-preview",

@@ -94,5 +94,16 @@ The alternative build excludes 462,610 domains contributed by OISD. This is a co
 4. Are StevenBlack upstream contributor terms limited to MIT?
 
 Legal flags unchanged. No distribution authorized.
-EOF
-echo done
+
+---
+
+## Closure-phase update (23 December 2026)
+
+- StevenBlack source and version verified: commit `8f043bbc6051809afd4507ccf145aa1e04a56695`, `alternates/porn-only/hosts`, snapshot SHA-256 `87111b33d4bb86f4d61914ad79436d46ddff52840db455aad1c16afe10a96fe7`, 76,838 parsed domains.
+- StevenBlack upstream `license.txt` SHA-256 `8fea4b3d2ea66f1186ab6a029231441d6f3a9b4a36648d63711eb25f9eb72aa5` matches packaged MIT licence byte-for-byte.
+- Six pinned upstream inputs verified from upstream readme/update.json: 4 MIT + 2 CC BY 4.0.
+- Curated list separated: `extension/blocklist.txt` = 151 domains (canonical `blocklist.txt` SHA-256 `b373711998fc69ee0b397ca446aff8ad0ef167ea970d612650dcd791f8cea20a`; `hotmaals.art` line 170); imported lists merged into `rules/adult.json` = 539,312 domains after subtracting curated domains. Verified curated domains are not in `rules/adult.json`.
+- OISD snapshot version `202612211655`; SHA-256 `c2feab310ee0ebf09cf1895763fb7b761a5790e64ca7e3f7f838388b413cf793`; GPL-3.0 text present.
+- OISD compatibility evidence: GNU AGPLv3 §13 and FSF explain GPLv3/AGPLv3 combination permission; retain notices and comply with AGPL source terms, or use the existing StevenBlack-only alternative build excluding OISD.
+- Packaged `THIRD_PARTY_NOTICES.md` lacks the six-input StevenBlack attribution table; remediation required in a future build.
+- LB-03: **CONDITIONAL**; LB-04: **CONDITIONAL**.

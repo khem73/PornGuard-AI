@@ -41,5 +41,24 @@ This matrix lists every third-party component in the PornGuard AI package, its d
 6. Are the vendored runtime components' licences satisfied by the shipped texts?
 
 Legal flags unchanged. No distribution authorized.
-EOF
-echo done
+
+---
+
+## 5. Closure-phase update (23 December 2026)
+
+Exact package inspected: `dist/pornguard-ai-0.14.2-model-backed.VERIFIED-5ccd83f6.zip`, SHA-256 `5ccd83f637f28530ae410599248a32fb21a5e51f6fc41c17771658c9ea1fbea0`, 89 files. Full file-by-file hashes: `LEGAL_CLOSURE_PACKAGE_COMPLIANCE.json` and `LEGAL_CLOSURE_PACKAGE_FILE_TABLE.md`.
+
+| Component | Exact package evidence | Closure status |
+|---|---|---|
+| Project code | AGPL-3.0 `LICENSE` `0d96a4ff...` present; 86 ZIP members match repository source | CONDITIONAL — source offer + modification notice required (LB-05, LB-06) |
+| NotSoSafety nano | Official LICENSE/NOTICE/CREDITS byte-identical in ZIP; model `28618498...` matches official FP32 and approved artifact | Permission `PUBLISHER_COMMERCIAL_REDISTRIBUTION_PERMISSION_CONFIRMED`; packaging RESOLVED; training-data rights UNRESOLVED (LB-02) |
+| ONNX Runtime Web 1.31.1 | Three asset hashes match build.py pins and ZIP; MIT licence and ThirdPartyNotices present | RESOLVED (LB-18); Emscripten/musl exact bundled revisions remain unversioned |
+| Emscripten / musl | Licence texts present in ZIP (`620a7808...`, `b870108e...`) | Notices present; exact bundled revision not recorded |
+| Public Suffix List | MPL-2.0 LICENSE present `66a3107d...`; `psl_data.js` present | Present; MPL notice retained |
+| StevenBlack/hosts | Snapshot `87111b33...`; upstream licence `8fea4b3d...` matches packaged MIT licence byte-for-byte; six pinned inputs: 4 MIT + 2 CC BY 4.0 | CONDITIONAL — per-input attribution table missing from packaged THIRD_PARTY_NOTICES.md; add before distribution (LB-04) |
+| OISD | Snapshot `c2feab31...`; GPL-3.0 text present | CONDITIONAL — AGPLv3 §13/FSF primary compatibility evidence recorded; retain notices + AGPL source or exclude via alternative build (LB-03) |
+| Merged blocklist | `rules/adult.json` `6d8a1e24...`; curated 151 domains separated in `blocklist.txt` and subtracted from imported rules | Separation verified |
+| Curated blocklist | `blocklist.txt` `b3737119...`, 151 domains, `hotmaals.art` line 170 | Separate project-owned list verified |
+| No NudeNet / no Owen model | ZIP `models/` contains only `notsosafety-nano.onnx`; no NudeNet/Owen files | Excluded third-party models confirmed absent |
+
+Legal flags unchanged: `training_data_cleared=false`, `training_data_review_status=not_independently_audited`, `public_distribution_authorized=false`.

@@ -154,3 +154,22 @@ Approximate CC BY-SA records (share-alike): wikimedia_commons subset (~5,505) + 
 - Legal flags unchanged. VERIFIED.
 
 Legal flags unchanged: training_data_cleared=false, training_data_review_status=not_independently_audited, public_distribution_authorized=false.
+
+---
+
+## 11. Closure-phase update (23 December 2026)
+
+The publisher's exact qualification was verified from the official pinned Hugging Face discussion comment (#6b2a6eb37fbb459844516feb, Dan Soul @cakedan, NotSoCompany org member, 2026-12-22):
+
+- `CREDITS.jsonl.gz` documents training-data attributions.
+- The publisher does not require the archive to be bundled when distributing only the model; it may be linked from the pinned release files.
+- "We don’t impose additional training data terms on redistribution of the weights."
+- "The model licence doesn’t grant rights to the underlying images."
+- "We can’t guarantee clearance of third-party rights for every use."
+
+This qualification is not a prohibition on commercial model redistribution. Model commercial redistribution permission is confirmed separately (`PUBLISHER_COMMERCIAL_REDISTRIBUTION_PERMISSION_CONFIRMED`, LB-01).
+
+This qualification is not training-data clearance. The project does not claim that every training image is licensed or rights-cleared. The gaps in Sections 4–8 remain, including e621/Danbooru absence from CREDITS, synthetic-data provenance, CC BY-SA implications, possible ISIC NC material, and missing per-image records for dataset-level-only sources.
+
+- LB-02 final status: **UNRESOLVED**.
+- `training_data_cleared=false`; `training_data_review_status=not_independently_audited`.

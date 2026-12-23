@@ -1,70 +1,72 @@
 # Model Redistribution Rights Report — NotSoSafety Nano v0.10-preview
 
-Date: 22 December 2026
-Sprint: 38
-Status: EVIDENCE PREPARATION ONLY. Not legal advice. No redistribution permission established. Public distribution remains NO-GO.
+Date: 23 December 2026 (legal and licensing closure update)  
+Status: **`PUBLISHER_COMMERCIAL_REDISTRIBUTION_PERMISSION_CONFIRMED`**; project public distribution remains NO-GO.
 
 ## 1. Scope
 
-This report examines whether the exact NotSoSafety model artifact (v0.10-preview, revision 2b91a4a71e722fd2029d9a6d06f63022a8750fe5, SHA-256 286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675) may be included in a commercial and advertising-supported Chrome and Edge browser extension distributed to end users.
+This report records the redistribution-rights evidence for the exact NotSoSafety model artifact (v0.10-preview, revision `2b91a4a71e722fd2029d9a6d06f63022a8750fe5`, SHA-256 `286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675`, size 19,870,256 bytes) when bundled in the PornGuard AI Chrome/Edge extension.
 
-It does not assume that the presence of an Apache-2.0 declaration establishes every necessary redistribution right. It does not change the model or its evidence.
+## 2. Publisher confirmation (primary evidence)
 
-## 2. Licence evidence in hand (publisher-declared)
+Official Hugging Face discussion comment:
+https://huggingface.co/NotSoCompany/notsosafety-vision-nano/discussions/1#6b2a6eb37fbb459844516feb
 
-- Publisher-declared licence: Apache-2.0 (model card and LICENSE file).
-- Publisher-declared commercial use: free for commercial use under Apache-2.0.
-- Licence text shipped: extension/third_party_licenses/notsosafety/LICENSE (SHA-256 ae9a9240cf7e39f2e71c5127f4e7b74469b8bf6145aaadfcde8e006fa23ca56d, 11,284 bytes) — standard Apache-2.0 text. VERIFIED (presence and hash).
-- NOTICE shipped: extension/third_party_licenses/notsosafety/NOTICE (SHA-256 16863a9c8d91ef60ff8313d72cd64af56695834a9e1b7e5265c0b45c754ac307, 602 bytes). VERIFIED (presence and hash).
-- CREDITS shipped: extension/third_party_licenses/notsosafety/CREDITS.jsonl.gz (SHA-256 0bcfa6cd0e32cf296d7902d4d62450b60d7644369f375124665d0e66e3288cec, 2,558,118 bytes). VERIFIED (presence and hash).
+- Author: Dan Soul (`@cakedan`), NotSoCompany org member.
+- Date in page data: 2026-12-22T12:36:03Z.
+- Verified from live page: 23 December 2026.
 
-Status of all licence evidence: PUBLISHER-DECLARED. Not independently verified as accurate or complete.
+Publisher statements:
 
-## 3. Redistribution questions and evidence status
+- Public redistribution in a publicly distributed browser extension, including a paid extension, is permitted.
+- ONNX exports are licensed under Apache-2.0, same as original weights.
+- No royalties, separate approval, or additional commercial restrictions on scores and labels.
+- Same terms apply to the exact FP32 artifact and SHA-256.
+- Include full pinned LICENSE and matching NOTICE.
+- CREDITS.jsonl.gz need not be bundled for model-only redistribution; link to pinned release files is suggested.
+- Bundled libraries such as ONNX Runtime keep their own licences.
+- The model licence does not grant rights to underlying training images; publisher cannot guarantee third-party clearance for every use.
+
+## 3. Redistribution questions — updated answers
 
 | # | Question | Evidence status | Answer |
 |---|---|---|---|
-| 1 | Does the publisher declare the exact ONNX export redistributable? | PUBLISHER-DECLARED (Apache-2.0 Section 2 grants reproduction, Derivative Works, public display, public performance, sublicense, and distribution of the Work and Derivative Works in Source or Object form, subject to Section 4 conditions) | Partially. The licence text grants distribution rights subject to conditions. Whether the publisher intends the ONNX export to be covered by that grant is not separately confirmed. ACTION REQUIRED (publisher clarification, question 1). |
-| 2 | Is commercial distribution permitted? | PUBLISHER-DECLARED (Apache-2.0 has no non-commercial restriction; publisher's model card states free commercial use) | Partially. Apache-2.0 does not restrict commercial use. Publisher also states free commercial use. Neither is an independent legal opinion. ACTION REQUIRED (publisher clarification, question 2). |
-| 3 | Is advertising-supported distribution permitted? | NOT ADDRESSED by the licence text or publisher statements found | Unresolved. Apache-2.0 does not mention advertising. The publisher's statements do not address advertising-supported distribution. ACTION REQUIRED (publisher clarification, question 3). |
-| 4 | Is redistribution inside a Chrome and Edge extension permitted? | NOT ADDRESSED specifically | Unresolved. Apache-2.0 permits distribution in any medium, subject to Section 4. Whether browser-extension distribution triggers additional conditions (combined work with AGPL-3.0 project, store terms) is open. INDEPENDENT LEGAL REVIEW REQUIRED. |
-| 5 | What notices must accompany the binary? | Apache-2.0 Section 4(a)-(d) require: (a) copy of the License; (b) prominent notice on modified files; (c) retention of copyright, patent, trademark, attribution notices; (d) readable copy of NOTICE contents. NOTICE file present and shipped. | Partially established. The required materials are present. Whether they are complete and accurate relative to Section 4 is an open question for the independent reviewer. See MODEL_ATTRIBUTION_COMPLIANCE_MATRIX.md. |
-| 6 | Are any separate model-card or metadata conditions applicable? | Publisher model card and metadata (manifests/notsosafety-nano-v5.1.json) describe the model. No separate licence conditions found in the metadata beyond Apache-2.0. | Partially. The metadata does not add licence conditions. Whether the model card contains terms beyond the licence text is not verified. ACTION REQUIRED (publisher clarification, question 6). |
-| 7 | Are there restrictions arising from underlying training datasets? | CREDITS.jsonl.gz records CC BY / CC BY-SA / CC0 / Apache-2.0 / MIT / Public Domain material. CC BY-SA material is present (see TRAINING_DATA_PROVENANCE_RECONCILIATION.md). | Unresolved. Whether a trained model is a derivative work of CC BY-SA training data, and whether redistribution of the model therefore requires share-alike, is an open legal question. INDEPENDENT LEGAL REVIEW REQUIRED. |
-| 8 | Does the publisher identify any excluded or specially restricted training data? | Publisher manifest lists excluded: NudeNet dataset, Re-LAION-5B, user images sent to NotSoBot. Dataset record for ISIC declares CC-0 / CC-BY / CC-BY-NC per image; image records show only CC-BY and CC-0. | Partially. Exclusions are publisher-declared. The ISIC NC question is not resolved by the image records alone; publisher clarification needed. ACTION REQUIRED (publisher clarification). |
-| 9 | Are there additional terms beyond Apache-2.0? | No additional terms found in the shipped LICENSE or NOTICE. Publisher model card not re-read this sprint beyond recorded evidence. | Unresolved. Whether the publisher imposes conditions beyond the licence text is not verified. ACTION REQUIRED (publisher clarification, question 6). |
+| 1 | Is the exact ONNX export redistributable? | CONFIRMED by publisher written comment | YES — public browser extension, including paid extension |
+| 2 | Is commercial distribution permitted? | CONFIRMED | YES — Apache-2.0 and publisher explicit confirmation; no royalties or separate approval |
+| 3 | Is advertising-supported/paid distribution permitted? | CONFIRMED for paid extensions; publisher states no additional commercial restrictions on scores/labels | YES for paid extension model use; no separate advertising restriction stated |
+| 4 | Is browser-extension distribution permitted? | CONFIRMED | YES — publisher explicitly names publicly distributed browser extension |
+| 5 | What notices must accompany the binary? | Apache-2.0 §4 + publisher instructions; exact ZIP verified | Full LICENSE, matching NOTICE, retain copyright/attribution notices; CREDITS optional for model-only and currently bundled |
+| 6 | Are there separate model-card/metadata conditions? | None found; publisher comment is the clarification | No additional terms identified beyond Apache-2.0 and publisher packaging instructions |
+| 7 | Restrictions from underlying training-data rights? | Publisher qualification recorded; independent audit not done | Model licence grants no rights to underlying images; publisher cannot guarantee third-party clearance; not a prohibition on model redistribution; training data rights UNRESOLVED |
+| 8 | Excluded/restricted training data? | Publisher manifest: excluded NudeNet, Re-LAION-5B, NotSoBot user images; ISIC NC image-record question remains | Preserved as training-data provenance uncertainty |
+| 9 | Additional terms beyond Apache-2.0? | Publisher comment: no extra restrictions on commercial use of scores/labels; no royalties/approval | No additional terms identified for model redistribution |
 
-## 4. Apache-2.0 obligations that would apply if redistribution is confirmed
+## 4. Exact packaging verification
 
-If redistribution is ultimately confirmed, the following Apache-2.0 conditions must be met (Section 4):
+Exact ZIP `pornguard-ai-0.14.2-model-backed.VERIFIED-5ccd83f6.zip` (SHA-256 `5ccd83f637f28530ae410599248a32fb21a5e51f6fc41c17771658c9ea1fbea0`):
 
-1. Give any other recipients a copy of the License.
-2. Cause any modified files to carry prominent notices stating that they were changed. (No modification of the model weights is made by this project; this applies only if the model is modified.)
-3. Retain, in the Source form of any Derivative Works distributed, all copyright, patent, trademark, and attribution notices from the Source form of the Work, excluding those that do not pertain.
-4. If the Work includes a NOTICE text file, include a readable copy of the attribution notices contained within it, in at least one of: a NOTICE text file distributed as part of the Derivative Works; the Source form or documentation; or a display generated by the Derivative Works where such notices normally appear.
+- `third_party_licenses/notsosafety/LICENSE` = official `ae9a9240...` (byte match).
+- `third_party_licenses/notsosafety/NOTICE` = official `16863a9c...` (byte match, unmodified).
+- `third_party_licenses/notsosafety/CREDITS.jsonl.gz` = official `0bcfa6cd...` (byte match, bundled; release reference accessible).
+- `models/notsosafety-nano.onnx` = official FP32 `28618498...`, 19,870,256 bytes; no modification.
 
-Trademark restriction (Section 6): the licence does not grant permission to use the Licensor's trade names, trademarks, service marks, or product names, except as required for reasonable and customary use in describing the origin of the Work and reproducing the content of the NOTICE file.
+Full table: `LEGAL_CLOSURE_PACKAGE_COMPLIANCE.json`.
 
-## 5. Combined work with the AGPL-3.0 project
+## 5. Combined work with AGPL-3.0 project
 
-The model weights are shipped inside an AGPL-3.0 browser extension. Whether this creates a combined work with additional obligations is an open question. See AGPL_DISTRIBUTION_COMPLIANCE_REPORT.md (Section 6) and LEGAL_QUESTIONS_FOR_REVIEWER.md (questions 10-11). INDEPENDENT LEGAL REVIEW REQUIRED.
+- Apache Software Foundation: Apache-2.0 is GPLv3-compatible; https://www.apache.org/licenses/GPL-compatibility.html.
+- GNU AGPLv3 §13 permits linking or combining any covered work with a GPLv3 work; https://www.gnu.org/licenses/agpl-3.0.en.html.
+- Condition: retain Apache-2.0 LICENSE/NOTICE and satisfy AGPL corresponding-source and network-use obligations. No licence incompatibility identified from primary texts; independent legal opinion not obtained. LB-07 = CONDITIONAL.
 
-## 6. Advertising-supported distribution
+## 6. Restrictions applied
 
-Apache-2.0 does not address advertising. The publisher's statements do not address advertising-supported distribution. This is a specific gap not covered by either the licence text or the publisher's recorded statements. It must be resolved by the publisher clarification request before any advertising-supported distribution is considered.
+- No model weights changed or replaced.
+- No attribution removed.
+- No package published.
+- Legal flags unchanged: `training_data_cleared=false`, `training_data_review_status=not_independently_audited`, `public_distribution_authorized=false`.
 
-## 7. What would change the status
+## 7. Status
 
-- A written publisher response confirming redistribution, commercial use, and advertising-supported use, with no additional conditions, would reduce the publisher-side questions but would not by itself clear the training-data or combined-work questions.
-- An independent legal review confirming the completeness of the attribution materials and the absence of blocking training-data restrictions would be required before the model-backed package could leave private status.
-- No publisher response or review has been received. Status remains unresolved.
-
-## 8. Restrictions applied
-
-- No model weights changed. VERIFIED.
-- No model replaced. VERIFIED.
-- No attribution removed. VERIFIED.
-- No legal flags changed. VERIFIED.
-- No package published. VERIFIED.
-
-Legal flags unchanged: training_data_cleared=false, training_data_review_status=not_independently_audited, public_distribution_authorized=false.
+- Model commercial redistribution permission: **`PUBLISHER_COMMERCIAL_REDISTRIBUTION_PERMISSION_CONFIRMED`**.
+- Training-data/underlying-image rights: **UNRESOLVED** (LB-02); not independently audited.
+- Complete project public distribution: NO-GO.

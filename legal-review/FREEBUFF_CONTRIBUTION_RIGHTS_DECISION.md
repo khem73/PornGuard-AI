@@ -51,5 +51,13 @@ If rights cannot be established:
 - LB-12: RIGHTS-HOLDER CONFIRMATION PENDING.
 - LB-13: OWNER ACTION REQUIRED.
 - Freebuff contribution rights: NOT ESTABLISHED.
-EOF
-echo done
+
+---
+
+## Closure-phase update (23 December 2026)
+
+- Freebuff response: still NOT RECEIVED; clarification draft not sent.
+- Starting remote HEAD `ebf39911...`: 372 commits; 8 commits by `Freebuff <dev@freebuff.com>` (62 changed-file entries affecting 11 extension JS files and tools/reports).
+- 84 unique AI-marked commits at this HEAD (79 khem73, 5 Freebuff dev); tool markers remain metadata, not ownership.
+- No written rights established. No clean-room replacement executed.
+- LB-12: **UNRESOLVED**; LB-13: **UNRESOLVED**.

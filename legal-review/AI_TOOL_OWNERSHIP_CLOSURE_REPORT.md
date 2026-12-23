@@ -62,5 +62,12 @@ Status: Unresolved. No distribution authorized.
 - LB-16: OWNER ACTION REQUIRED.
 - LB-17: INDEPENDENT LEGAL REVIEW PENDING.
 - AI tool ownership: NOT ESTABLISHED.
-EOF
-echo done
+
+---
+
+## Closure-phase update (23 December 2026)
+
+- Reconciled at starting remote HEAD `ebf39911...`: 372 commits, 84 unique AI-marked commits (79 khem73, 5 Freebuff dev), 8 Freebuff-dev commits, 0 ChatGPT Git markers.
+- Freebuff/Codebuff and ChatGPT terms recorded; output ownership clauses treated as contractual terms only, not copyright ownership conclusions.
+- Account eligibility (owner described as minor vs 18+ terms), entity continuity, Cloud connection, output-clause local-law effect, Codex third-party-code risk, and AI disclosure obligations remain **UNRESOLVED** (LB-08, LB-09, LB-10, LB-11, LB-15, LB-17).
+- Asset creation records not supplied (LB-16 CONDITIONAL for package icons; historical/store artwork unresolved).

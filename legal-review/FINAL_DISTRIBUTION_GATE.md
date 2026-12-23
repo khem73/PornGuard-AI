@@ -57,5 +57,10 @@ Public distribution must remain disabled unless ALL of the following are satisfi
 ## 6. Outcome
 
 NO-GO. Public distribution remains disabled.
-EOF
-echo done
+
+---
+
+## Closure-phase update (23 December 2026)
+
+- Model redistribution permission question resolved: publisher confirmation `PUBLISHER_COMMERCIAL_REDISTRIBUTION_PERMISSION_CONFIRMED`; exact packaging checks resolved.
+- All other gate conditions remain open or conditional; `public_distribution_authorized=false`. See `LEGAL_BLOCKER_CLOSURE_REPORT.md`.

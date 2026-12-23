@@ -68,5 +68,18 @@ Status: Evidence preparation only. Not legal advice. No legal clearance claimed.
 No incompatibility is declared here. The relationship between GPL-3.0 data and the AGPL-3.0 project is an open legal question for the reviewer.
 
 Legal flags unchanged. No distribution authorized.
-EOF
-echo done
+
+---
+
+## Closure-phase update (23 December 2026)
+
+Primary licence-combination evidence recorded:
+
+- GNU AGPLv3 §13: permission to link or combine any covered work with a GPLv3 work into a single combined work and convey the result; AGPLv3 terms continue to apply to the AGPL-covered part. https://www.gnu.org/licenses/agpl-3.0.en.html
+- FSF: GPLv3 and AGPLv3 include explicit permission to combine covered works. https://www.fsf.org/bulletin/2021/fall/the-fundamentals-of-the-agplv3
+- GNU license list: AGPLv3 and GPLv3 may be combined in separate modules/source files; AGPLv3 terms apply to the combined work. https://www.gnu.org/licenses/license-list.en.html
+
+No incompatibility is declared; OISD GPL-3.0 data is combined with an AGPL-3.0 project. Conditions: retain the OISD GPL-3.0 licence text and satisfy AGPL corresponding-source obligations. Alternative mitigation already exists: the StevenBlack-only build excludes OISD (`tools/alt_build_stevenblack_only/adult.json`, SHA-256 `fe8babf0...`, 76,702 domains, 77 rules).
+
+- LB-03 final status: **CONDITIONAL** (retain notices + AGPL source compliance, or select OISD-excluded build and re-test).
+- Exact verified ZIP still contains OISD-derived data in `rules/adult.json`; not changed.

@@ -84,3 +84,15 @@ See LEGAL_QUESTIONS_FOR_REVIEWER.md (questions 18-27) and AI_TOOL_TERMS_AND_CODE
 8. What is the legal status of the 8 commits authored by Freebuff <dev@freebuff.com>?
 
 No legal clearance claimed. Legal flags unchanged.
+
+---
+
+## Closure-phase update (23 December 2026)
+
+Reconciled at starting remote HEAD `ebf399117e154cf6ff6cfc1a8f6daab5a83a2a23`: 372 commits; 2 author identities (khem73 364, Freebuff dev 8); 84 unique AI-marked commits (Union; 79 khem73, 5 Freebuff dev); marker counts: Codebuff co-author 33, Freebuff co-author 50, Buffy 1, Generated with Codebuff 33, Generated with Freebuff 42; 0 merge commits; no ChatGPT/OpenAI/Copilot/Claude/GPT commit subjects.
+
+Freebuff/Codebuff: official terms archived in AI_TOOL_TERMS_AND_CODE_PROVENANCE.md (applicable version 2026-10-13/effective 2026-11-12 during marked commit period); output clause says user owns output "to the extent permitted by applicable law"; 18+ age requirement; owner described as minor; entity continuity not registry-verified; repository Cloud connection unverified; `dev@freebuff.com` identity unverified; clarification draft not sent.
+
+ChatGPT: individual Terms effective 2026-01-01; output assigned to user "if any" to extent permitted by law; Codex warning that output may be subject to third-party licences; owner-reported only, no Git markers or account records.
+
+Tool usage versus ownership: commit trailers/markers establish tool acknowledgement only; they do not establish line-level authorship, human review, or copyright ownership. Copyright ownership conclusions are UNRESOLVED. LB-08 through LB-11, LB-14, LB-15, LB-17 remain **UNRESOLVED**.

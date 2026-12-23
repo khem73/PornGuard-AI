@@ -37,5 +37,13 @@ Status: Unresolved. No distribution authorized.
 - LB-06: OWNER ACTION REQUIRED.
 - LB-07: INDEPENDENT LEGAL REVIEW PENDING.
 - AGPL compliance: NOT VERIFIED.
-EOF
-echo done
+
+---
+
+## 6. Closure-phase update (23 December 2026)
+
+- Exact ZIP source map complete: 86/89 members match repository source, 1 model matches official upstream artifact, 2 status JSON are build-generated; 0 mismatches.
+- No third-party AGPL code or model in ZIP; only project code is AGPL-3.0. NudeNet and Owen weights excluded.
+- Combined-work primary licence evidence recorded (Apache-2.0 GPLv3 compatibility; AGPLv3 §13; GPLv3/AGPLv3 combination).
+- Remaining conditions: publish corresponding source/offer, add modification notice file, retain notices. Not executed in frozen ZIP.
+- LB-05, LB-06, LB-07: **CONDITIONAL**.

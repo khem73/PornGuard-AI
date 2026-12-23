@@ -95,3 +95,21 @@ Status: PLAN PREPARED. Not executed. No distribution authorized.
 5. Does the merged blocklist create a derivative work under GPL-3.0? INDEPENDENT LEGAL REVIEW REQUIRED.
 
 Legal flags unchanged. No licence changed.
+
+---
+
+## 14. Closure-phase update (23 December 2026)
+
+Exact package inspected: `pornguard-ai-0.14.2-model-backed.VERIFIED-5ccd83f6.zip` (89 files; SHA-256 `5ccd83f6...`).
+
+AGPL-covered code in package: project source code only (AGPL-3.0 `LICENSE` present, hash `0d96a4ff...`). No third-party AGPL code or model is included: NudeNet is excluded and no NudeNet weights/files exist in the ZIP (`models/` has only `notsosafety-nano.onnx`); Owen model weights are excluded (adapter JS files are project code).
+
+Affected files/obligations: all project extension source and generated files; `LICENSE`; build scripts; generated `rules/adult.json`, `psl_data.js`, status JSON. 86 of 89 ZIP members match repository source; model matches official HF artifact; 2 status JSON are build-generated. Mapping: `LEGAL_CLOSURE_PACKAGE_COMPLIANCE.json`.
+
+Compliant solution established: publish exact corresponding source archive (repository at release commit + build scripts + generated-file mapping) or written source offer with the release; keep source available to network users as applicable under AGPLv3 §13; add a modification notice file for transformed/generated files; retain GPL-3.0/Apache/MIT/MPL notices.
+
+Combined work primary evidence: Apache-2.0 is GPLv3-compatible per Apache/FSF (https://www.apache.org/licenses/GPL-compatibility.html); AGPLv3 §13 permits combination with GPLv3 works (https://www.gnu.org/licenses/agpl-3.0.en.html). No licence incompatibility identified from primary texts; conditions must be satisfied and independent legal opinion is not obtained.
+
+Gaps in exact ZIP: no `MODIFICATIONS.md`; no public corresponding-source archive/offer executed. Not changed in frozen ZIP.
+
+- LB-03: **CONDITIONAL**; LB-05: **CONDITIONAL**; LB-06: **CONDITIONAL**; LB-07: **CONDITIONAL**.

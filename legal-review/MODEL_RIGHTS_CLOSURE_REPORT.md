@@ -1,64 +1,46 @@
 # Model Rights Closure Report
 
-Date: 22 December 2026
-Sprint: 42
-Status: Unresolved. No distribution authorized.
+Date: 23 December 2026 (legal and licensing closure update)  
+Status: **`PUBLISHER_COMMERCIAL_REDISTRIBUTION_PERMISSION_CONFIRMED`**; project public distribution NO-GO.
 
-## 1. Publisher clarification responses
+## 1. Publisher clarification response
 
-- Status: NOT RECEIVED. The clarification email (legal-review/PUBLISHER_CLARIFICATION_EMAIL.md, 14 questions) is a draft and has not been sent. No written response from NotSoCompany exists.
+- Status: **RECEIVED**.
+- Source: official Hugging Face discussion comment by Dan Soul (`@cakedan`, NotSoCompany org member), id `6b2a6eb37fbb459844516feb`, https://huggingface.co/NotSoCompany/notsosafety-vision-nano/discussions/1#6b2a6eb37fbb459844516feb.
+- Verified from live official page on 23 December 2026.
+
+Publisher confirms public browser-extension redistribution (including paid extensions) under Apache-2.0, no royalties or separate approval, no extra commercial restrictions on scores/labels, same terms for FP32, include full LICENSE and matching NOTICE, CREDITS may be linked rather than bundled for model-only redistribution. Publisher states the licence does not grant rights to underlying images and cannot guarantee third-party clearance.
 
 ## 2. Exact model artifact
 
-- Model: notsosafety-nano v0.10-preview.
-- Revision: 2b91a4a71e722fd2029d9a6d06f63022a8750fe5.
-- Artifact SHA-256: 286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675.
+- Model: notsosafety-nano v0.10-preview, training run s1-v5.1-nano.
+- Revision: `2b91a4a71e722fd2029d9a6d06f63022a8750fe5`.
+- Artifact SHA-256: `286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675`.
 - Size: 19,870,256 bytes.
-- Hash verified: yes.
+- Hash verified: YES (official FP32 re-download, official LFS oid, ZIP member, repository record).
 
-## 3. Apache-2.0 declaration
+## 3. Apache-2.0 and packaging compliance
 
-- Publisher-declared. Not independently verified.
-- LICENSE, NOTICE, CREDITS shipped in extension/third_party_licenses/notsosafety/.
+- Publisher-declared licence: Apache-2.0.
+- Official pinned LICENSE present in ZIP and byte-identical: `ae9a9240...`.
+- Official NOTICE present in ZIP, unmodified, byte-identical: `16863a9c...`.
+- CREDITS archive included and official release reference accessible: `0bcfa6cd...`.
+- Model unmodified; no weight replacement.
 
-## 4. Training-data provenance
+## 4. Status correction
 
-- Not independently audited.
-- e621 and Danbooru absent from CREDITS.
-- 514,070 declared sources vs 62,376 credits records.
-- ~10,715 CC BY-SA records.
-- NotSoSafety credit missing from CREDITS.
+- LB-01: **`PUBLISHER_COMMERCIAL_REDISTRIBUTION_PERMISSION_CONFIRMED`**. Commercial redistribution permission is closed as a permission question for this exact artifact and is not unresolved.
+- LB-02: **UNRESOLVED** — training-data provable rights chain not independently audited; `training_data_cleared=false`.
 
-## 5. Redistribution conditions
+## 5. Remaining project-level blockers
 
-- No written permission to redistribute the binary has been obtained.
-- Permission to use a model is not the same as permission to redistribute it.
-- No clearance has been established.
+- Packaged notices lack StevenBlack six-input attribution table (LB-04 condition).
+- AGPL corresponding source and modification notice not yet executed in package (LB-05, LB-06).
+- Combined-work/notice conditions and OISD data (LB-03, LB-07).
+- Contributor/Freebuff commit rights (LB-12, LB-13), AI terms/provenance (LB-08–11, LB-14–17), assets (LB-16), privacy/platform gates (LB-19), public authorization (LB-20).
 
-## 6. Actions taken
+## 6. Status
 
-- Private model-backed package preserved (dist/pornguard-ai-0.14.2-model-backed.zip).
-- No model distributed.
-- No changes made to model files or notices.
-
-## 7. Missing permissions
-
-- Written confirmation that redistribution of the binary is permitted.
-- Complete and audited CREDITS covering all training sources.
-- Resolution of e621/Danbooru usage.
-- Resolution of CC BY-SA obligations.
-- Independent legal review of the Apache-2.0 declaration.
-
-## 8. Contingency plan
-
-- If redistribution is not cleared, ship a model-free build only (combined blocklist, no model).
-- Prepare clean-room replacement specification if needed (separate implementation, tested and documented).
-- Do not distribute the model until clearance is documented.
-
-## 9. Status
-
-- LB-01: RIGHTS-HOLDER CONFIRMATION PENDING.
-- LB-02: INDEPENDENT LEGAL REVIEW PENDING.
-- Model rights: NOT CLEARED.
-EOF
-echo done
+- LB-01: `PUBLISHER_COMMERCIAL_REDISTRIBUTION_PERMISSION_CONFIRMED`
+- LB-02: `UNRESOLVED`
+- Public distribution: NO-GO; legal flags unchanged.

@@ -1,14 +1,29 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "project": "PornGuard AI",
-  "sprint": 38,
-  "date": "2026-12-22",
-  "status": "UNRESOLVED",
-  "summary": "Model rights are partially established at the technical level (artifact hash and size verified, licence materials present and hash-verified) and unresolved at the rights level (publisher-declared licence, training-data provenance, redistribution permission, combined-work obligations). No public distribution authorized.",
+  "phase": "legal and licensing closure",
+  "date": "2026-12-23",
+  "status": "PUBLISHER_COMMERCIAL_REDISTRIBUTION_PERMISSION_CONFIRMED",
+  "summary": "The NotSoCompany publisher confirmed commercial redistribution permission for the exact pinned FP32 ONNX model in public browser extensions, including paid extensions, under Apache-2.0 with no royalties or separate approval. Exact ZIP packaging was verified against official release files. Training-data rights remain not independently audited and project-level distribution blockers remain.",
   "legal_flags": {
     "training_data_cleared": false,
     "training_data_review_status": "not_independently_audited",
     "public_distribution_authorized": false
+  },
+  "publisher_commercial_redistribution_permission": {
+    "status": "PUBLISHER_COMMERCIAL_REDISTRIBUTION_PERMISSION_CONFIRMED",
+    "confirmed_date": "2026-12-22",
+    "verified_date": "2026-12-23",
+    "reply_by": "Dan Soul (@cakedan)",
+    "author_is_org_member": true,
+    "source_url": "https://huggingface.co/NotSoCompany/notsosafety-vision-nano/discussions/1#6b2a6eb37fbb459844516feb",
+    "comment_id": "6b2a6eb37fbb459844516feb",
+    "public_browser_extension_redistribution": true,
+    "paid_extension_redistribution": true,
+    "fp32_same_terms": true,
+    "royalties_or_separate_approval_required": false,
+    "additional_commercial_restrictions_on_scores_and_labels": false,
+    "licence": "Apache-2.0"
   },
   "model": {
     "id": "notsosafety-nano",
@@ -18,69 +33,58 @@
     "training_run": "s1-v5.1-nano",
     "revision": "2b91a4a71e722fd2029d9a6d06f63022a8750fe5",
     "artifact_path_upstream": "onnx/notsosafety-vision-nano.fp32.onnx",
-    "local_path": "extension/models/notsosafety-nano.onnx",
+    "package_path": "models/notsosafety-nano.onnx",
     "sha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
     "size_bytes": 19870256,
     "declared_licence": "Apache-2.0",
-    "publisher_declared_commercial_use": true,
-    "rights_status": "UNRESOLVED"
+    "rights_status": "PUBLISHER_COMMERCIAL_REDISTRIBUTION_PERMISSION_CONFIRMED",
+    "training_data_rights_status": "UNRESOLVED"
   },
-  "artifact_verification": {
-    "sha256_verified": true,
-    "size_verified": true,
-    "source_tree_and_staged_copy_identical": true,
-    "licence_materials_present": true,
-    "licence_materials_hash_verified": true,
-    "publisher_identity_verified": false,
-    "revision_immutability_verified": false,
-    "method": "recomputed_hashes_on_2026-12-22"
+  "package_verification": {
+    "exact_zip": "dist/pornguard-ai-0.14.2-model-backed.VERIFIED-5ccd83f6.zip",
+    "exact_zip_sha256": "5ccd83f637f28530ae410599248a32fb21a5e51f6fc41c17771658c9ea1fbea0",
+    "exact_zip_size_bytes": 27432154,
+    "exact_zip_file_count": 89,
+    "model_matches_official_fp32_download": true,
+    "model_sha256_matches_approved_artifact": true,
+    "model_unmodified": true,
+    "official_license_sha256": "ae9a9240cf7e39f2e71c5127f4e7b74469b8bf6145aaadfcde8e006fa23ca56d",
+    "official_notice_sha256": "16863a9c8d91ef60ff8313d72cd64af56695834a9e1b7e5265c0b45c754ac307",
+    "official_credits_sha256": "0bcfa6cd0e32cf296d7902d4d62450b60d7644369f375124665d0e66e3288cec",
+    "license_in_zip_matches_official": true,
+    "notice_in_zip_matches_official": true,
+    "credits_in_zip_matches_official": true,
+    "credits_bundled": true,
+    "release_reference_accessible": true,
+    "all_required_notice_groups_present": true,
+    "evidence": "legal-review/LEGAL_CLOSURE_PACKAGE_COMPLIANCE.json"
   },
   "licence_materials": {
     "license": {
-      "path": "extension/third_party_licenses/notsosafety/LICENSE",
+      "path": "third_party_licenses/notsosafety/LICENSE",
       "sha256": "ae9a9240cf7e39f2e71c5127f4e7b74469b8bf6145aaadfcde8e006fa23ca56d",
       "size_bytes": 11284,
       "present": true,
-      "hash_verified": true
+      "matches_official_release": true
     },
     "notice": {
-      "path": "extension/third_party_licenses/notsosafety/NOTICE",
+      "path": "third_party_licenses/notsosafety/NOTICE",
       "sha256": "16863a9c8d91ef60ff8313d72cd64af56695834a9e1b7e5265c0b45c754ac307",
       "size_bytes": 602,
       "present": true,
-      "hash_verified": true
+      "matches_official_release": true,
+      "unmodified": true
     },
     "credits": {
-      "path": "extension/third_party_licenses/notsosafety/CREDITS.jsonl.gz",
+      "path": "third_party_licenses/notsosafety/CREDITS.jsonl.gz",
       "sha256": "0bcfa6cd0e32cf296d7902d4d62450b60d7644369f375124665d0e66e3288cec",
       "size_bytes": 2558118,
       "present": true,
-      "hash_verified": true,
+      "matches_official_release": true,
       "record_count": 62391,
       "image_records": 62376,
       "dataset_records": 15
     }
-  },
-  "redistribution": {
-    "binary_redistribution_declared": "PARTIALLY_ESTABLISHED",
-    "commercial_use_declared": "PARTIALLY_ESTABLISHED",
-    "advertising_supported_use_declared": "UNRESOLVED",
-    "chrome_edge_extension_permitted": "UNRESOLVED",
-    "notices_complete": "PARTIALLY_ESTABLISHED",
-    "additional_terms_beyond_apache2": "UNRESOLVED",
-    "combined_work_with_agpl_project": "UNRESOLVED",
-    "status": "UNRESOLVED"
-  },
-  "attribution": {
-    "license_file_present": true,
-    "notice_file_present": true,
-    "credits_file_present": true,
-    "apache2_section_4a": "PARTIALLY_ESTABLISHED",
-    "apache2_section_4b": "NOT_APPLICABLE_NO_MODIFICATION",
-    "apache2_section_4c": "PARTIALLY_ESTABLISHED",
-    "apache2_section_4d": "PARTIALLY_ESTABLISHED",
-    "trademark_restriction_acknowledged": "REQUIRES_REVIEW",
-    "completeness_verified": false
   },
   "training_data": {
     "total_images_declared": 514070,
@@ -91,43 +95,51 @@
     "credits_dataset_records": 15,
     "cc_by_sa_records_approx": 10715,
     "excluded_datasets": ["NudeNet dataset", "Re-LAION-5B", "user images sent to NotSoBot"],
+    "publisher_qualification": [
+      "CREDITS.jsonl.gz documents training-data attributions.",
+      "The publisher does not require bundling CREDITS when distributing only the model.",
+      "The model licence does not grant rights to underlying images.",
+      "The publisher cannot guarantee clearance of third-party rights for every use.",
+      "The publisher does not impose additional training-data terms on redistribution of the weights."
+    ],
     "gaps": [
-      "e621 and Danbooru listed in manifest but absent from CREDITS",
-      "image count discrepancy (514070 declared vs 62376 credits records)",
-      "synthetic data provenance not documented",
+      "e621 and Danbooru listed as training sources but absent from CREDITS",
+      "image count discrepancy (514070 declared vs 62376 CREDITS image records)",
+      "synthetic data provenance documented as first-party synthetic/rendered but not independently audited",
       "ISIC CC-BY-NC possibility not resolved by image records",
       "dataset-level-only sources lack per-image records",
-      "CC BY-SA share-alike implication unresolved"
+      "CC BY-SA share-alike implication for trained weights unresolved"
     ],
     "cleared": false,
     "review_status": "not_independently_audited"
   },
-  "publisher_clarification": {
-    "email_drafted": true,
-    "email_sent": false,
-    "authorization_required": true,
-    "questions_count": 14,
-    "response_received": false,
-    "response_preserved_verbatim": false
-  },
-  "contingency": {
-    "plan_prepared": true,
-    "scenarios": ["redistribution_confirmed", "additional_conditions", "no_response", "artifact_not_clearable"],
-    "model_replaced": false,
-    "model_modified": false,
-    "evidence_preserved": true,
-    "model_backed_package_public": false
-  },
   "blockers": {
-    "total": 20,
-    "p0": 6,
-    "model_rights_related": ["LB-01", "LB-02"]
+    "LB-01": "PUBLISHER_COMMERCIAL_REDISTRIBUTION_PERMISSION_CONFIRMED",
+    "LB-02": "UNRESOLVED",
+    "LB-03": "CONDITIONAL",
+    "LB-04": "CONDITIONAL",
+    "LB-05": "CONDITIONAL",
+    "LB-06": "CONDITIONAL",
+    "LB-07": "CONDITIONAL",
+    "LB-08": "UNRESOLVED",
+    "LB-09": "UNRESOLVED",
+    "LB-10": "UNRESOLVED",
+    "LB-11": "UNRESOLVED",
+    "LB-12": "UNRESOLVED",
+    "LB-13": "UNRESOLVED",
+    "LB-14": "UNRESOLVED",
+    "LB-15": "UNRESOLVED",
+    "LB-16": "CONDITIONAL",
+    "LB-17": "UNRESOLVED",
+    "LB-18": "RESOLVED",
+    "LB-19": "UNRESOLVED",
+    "LB-20": "UNRESOLVED"
   },
   "public_distribution_authorized": false,
   "notes": [
-    "No legal clearance claimed.",
-    "Publisher declarations are not independent verification.",
-    "Legal flags unchanged by Sprint 38.",
-    "Model and weights unchanged by Sprint 38."
+    "No legal approval claimed.",
+    "Publisher confirmation is specific to model-weight commercial redistribution and does not clear underlying training images or the complete project.",
+    "Model and weights unchanged.",
+    "See LEGAL_BLOCKER_CLOSURE_REPORT.md for full evidence register."
   ]
 }

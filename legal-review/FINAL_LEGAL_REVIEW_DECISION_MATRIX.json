@@ -1,7 +1,7 @@
 {
   "project": "PornGuard AI",
   "sprint": 42,
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "status": "NO-GO for public distribution",
   "legal_flags": {
     "training_data_cleared": false,
@@ -18,7 +18,8 @@
       "proposed_technical_mitigation": "Independent legal review of publisher licence and terms",
       "reviewer_decision": "INDEPENDENT LEGAL REVIEW REQUIRED",
       "supporting_written_evidence": "Publisher clarification email (draft, not sent)",
-      "final_status": "INDEPENDENT LEGAL REVIEW REQUIRED"
+      "final_status": "PUBLISHER_COMMERCIAL_REDISTRIBUTION_PERMISSION_CONFIRMED",
+      "closure_phase_note": "Publisher written confirmation verified 2026-12-23; exact packaging verified."
     },
     {
       "blocker_id": "LB-02",
@@ -29,7 +30,8 @@
       "proposed_technical_mitigation": "Publisher clarification; independent audit",
       "reviewer_decision": "RIGHTS-HOLDER CONFIRMATION REQUIRED",
       "supporting_written_evidence": "Publisher clarification email (draft, not sent)",
-      "final_status": "RIGHTS-HOLDER CONFIRMATION REQUIRED"
+      "final_status": "UNRESOLVED",
+      "closure_phase_note": "Publisher qualification recorded; independent training-data rights audit not done."
     },
     {
       "blocker_id": "LB-03",
@@ -40,7 +42,8 @@
       "proposed_technical_mitigation": "Qualified legal review",
       "reviewer_decision": "INDEPENDENT LEGAL REVIEW REQUIRED",
       "supporting_written_evidence": "OISD licence text shipped",
-      "final_status": "INDEPENDENT LEGAL REVIEW REQUIRED"
+      "final_status": "CONDITIONAL",
+      "closure_phase_note": "Primary AGPLv3/FSF compatibility evidence recorded; retain notices + source or exclude OISD."
     },
     {
       "blocker_id": "LB-04",
@@ -51,7 +54,8 @@
       "proposed_technical_mitigation": "Verify exact revision and upstream terms",
       "reviewer_decision": "RIGHTS-HOLDER CONFIRMATION REQUIRED",
       "supporting_written_evidence": "StevenBlack snapshot hash verified",
-      "final_status": "RIGHTS-HOLDER CONFIRMATION REQUIRED"
+      "final_status": "CONDITIONAL",
+      "closure_phase_note": "Pinned upstream metadata/licence verified; packaged per-input attribution table missing."
     },
     {
       "blocker_id": "LB-05",
@@ -62,7 +66,8 @@
       "proposed_technical_mitigation": "Prepare and review source package",
       "reviewer_decision": "INDEPENDENT LEGAL REVIEW REQUIRED",
       "supporting_written_evidence": "Source plan prepared; no archive uploaded",
-      "final_status": "INDEPENDENT LEGAL REVIEW REQUIRED"
+      "final_status": "CONDITIONAL",
+      "closure_phase_note": "Exact source map and compliant delivery solution prepared; not executed."
     },
     {
       "blocker_id": "LB-06",
@@ -73,7 +78,8 @@
       "proposed_technical_mitigation": "Add modification notices",
       "reviewer_decision": "OWNER ACTION REQUIRED",
       "supporting_written_evidence": "Gap identified",
-      "final_status": "OWNER ACTION REQUIRED"
+      "final_status": "CONDITIONAL",
+      "closure_phase_note": "MODIFICATIONS.md absent from exact ZIP; defined for next build."
     },
     {
       "blocker_id": "LB-07",
@@ -84,7 +90,8 @@
       "proposed_technical_mitigation": "Qualified review of combined work",
       "reviewer_decision": "INDEPENDENT LEGAL REVIEW REQUIRED",
       "supporting_written_evidence": "Component matrix",
-      "final_status": "INDEPENDENT LEGAL REVIEW REQUIRED"
+      "final_status": "CONDITIONAL",
+      "closure_phase_note": "Apache-2.0 GPLv3 compatibility and AGPLv3 \u00a713 evidence recorded; conditions apply."
     },
     {
       "blocker_id": "LB-08",
@@ -95,7 +102,7 @@
       "proposed_technical_mitigation": "Delaware registry verification (budget 0)",
       "reviewer_decision": "INDEPENDENT LEGAL REVIEW REQUIRED",
       "supporting_written_evidence": "Draft clarification email",
-      "final_status": "INDEPENDENT LEGAL REVIEW REQUIRED"
+      "final_status": "UNRESOLVED"
     },
     {
       "blocker_id": "LB-09",
@@ -106,7 +113,7 @@
       "proposed_technical_mitigation": "Confidential review",
       "reviewer_decision": "INDEPENDENT LEGAL REVIEW REQUIRED",
       "supporting_written_evidence": "Draft clarification email",
-      "final_status": "INDEPENDENT LEGAL REVIEW REQUIRED"
+      "final_status": "UNRESOLVED"
     },
     {
       "blocker_id": "LB-10",
@@ -117,7 +124,7 @@
       "proposed_technical_mitigation": "Qualified review",
       "reviewer_decision": "INDEPENDENT LEGAL REVIEW REQUIRED",
       "supporting_written_evidence": "Draft clarification email",
-      "final_status": "INDEPENDENT LEGAL REVIEW REQUIRED"
+      "final_status": "UNRESOLVED"
     },
     {
       "blocker_id": "LB-11",
@@ -128,7 +135,7 @@
       "proposed_technical_mitigation": "Owner confirmation",
       "reviewer_decision": "OWNER ACTION REQUIRED",
       "supporting_written_evidence": "No evidence of connection found",
-      "final_status": "OWNER ACTION REQUIRED"
+      "final_status": "UNRESOLVED"
     },
     {
       "blocker_id": "LB-12",
@@ -139,7 +146,7 @@
       "proposed_technical_mitigation": "Send clarification request",
       "reviewer_decision": "RIGHTS-HOLDER CONFIRMATION REQUIRED",
       "supporting_written_evidence": "Freebuff clarification email (draft, not sent)",
-      "final_status": "RIGHTS-HOLDER CONFIRMATION REQUIRED"
+      "final_status": "UNRESOLVED"
     },
     {
       "blocker_id": "LB-13",
@@ -150,7 +157,7 @@
       "proposed_technical_mitigation": "Owner provides private documents",
       "reviewer_decision": "OWNER ACTION REQUIRED",
       "supporting_written_evidence": "No records found",
-      "final_status": "OWNER ACTION REQUIRED"
+      "final_status": "UNRESOLVED"
     },
     {
       "blocker_id": "LB-14",
@@ -172,7 +179,7 @@
       "proposed_technical_mitigation": "Review for third-party code reproduction",
       "reviewer_decision": "INDEPENDENT LEGAL REVIEW REQUIRED",
       "supporting_written_evidence": "Warning present in tool output",
-      "final_status": "INDEPENDENT LEGAL REVIEW REQUIRED"
+      "final_status": "UNRESOLVED"
     },
     {
       "blocker_id": "LB-16",
@@ -183,7 +190,8 @@
       "proposed_technical_mitigation": "Owner provides creation records",
       "reviewer_decision": "OWNER ACTION REQUIRED",
       "supporting_written_evidence": "8 assets registered with SHA-256",
-      "final_status": "OWNER ACTION REQUIRED"
+      "final_status": "CONDITIONAL",
+      "closure_phase_note": "Package icon hashes recorded; historical/store artwork not cleared."
     },
     {
       "blocker_id": "LB-17",
@@ -194,7 +202,7 @@
       "proposed_technical_mitigation": "Qualified review",
       "reviewer_decision": "INDEPENDENT LEGAL REVIEW REQUIRED",
       "supporting_written_evidence": "Tool terms reviewed",
-      "final_status": "INDEPENDENT LEGAL REVIEW REQUIRED"
+      "final_status": "UNRESOLVED"
     },
     {
       "blocker_id": "LB-18",
@@ -205,7 +213,8 @@
       "proposed_technical_mitigation": "Document version, checksums, provenance",
       "reviewer_decision": "OWNER ACTION REQUIRED",
       "supporting_written_evidence": "v1.31.1 string only",
-      "final_status": "OWNER ACTION REQUIRED"
+      "final_status": "RESOLVED",
+      "closure_phase_note": "ORT 1.31.1 hashes match build pins and exact ZIP."
     },
     {
       "blocker_id": "LB-19",
@@ -216,7 +225,7 @@
       "proposed_technical_mitigation": "Review and publish with real contact details",
       "reviewer_decision": "INDEPENDENT LEGAL REVIEW REQUIRED",
       "supporting_written_evidence": "Drafts prepared",
-      "final_status": "INDEPENDENT LEGAL REVIEW REQUIRED"
+      "final_status": "UNRESOLVED"
     },
     {
       "blocker_id": "LB-20",
@@ -227,8 +236,10 @@
       "proposed_technical_mitigation": "Remains false until all blockers close",
       "reviewer_decision": "NOT APPLICABLE WITH REASON",
       "supporting_written_evidence": "Flag preserved false",
-      "final_status": "NOT APPLICABLE WITH REASON"
+      "final_status": "UNRESOLVED"
     }
   ],
-  "note": "Updated in Sprint 42. No reviewer findings received. All 20 rows remain pending. See SPRINT42_REMEDIATION_RESULTS.json."
+  "note": "Updated in legal and licensing closure phase 2026-12-23. LB-01 corrected to PUBLISHER_COMMERCIAL_REDISTRIBUTION_PERMISSION_CONFIRMED. Public distribution remains NO-GO. See MASTER_LEGAL_BLOCKER_REGISTER.json.",
+  "phase": "legal and licensing closure",
+  "closure_report": "LEGAL_BLOCKER_CLOSURE_REPORT.md"
 }
