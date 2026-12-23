@@ -5,7 +5,7 @@ CANDIDATE = ACCEPTED for exact-package Chrome and Edge acceptance.
 
 ## Branch and HEAD
 - Branch: `work/sprint32-product-remediation-20261222`
-- Final HEAD: `101a85f8c1540ed91d7879bc5d981d0016e14192`
+- Final HEAD: c6e61c22af78cbdc3be5ae95008455298ea51ce3
 
 ## Commit history (since baseline 57af309)
 - 674f1a0 fix(consent): phase 3B.2A revocation races, background consent, browser acceptance
