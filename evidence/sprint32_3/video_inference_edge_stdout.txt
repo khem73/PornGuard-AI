@@ -1,0 +1,54 @@
+[stage] package verification
+zip sha256=5ccd83f637f28530ae410599248a32fb21a5e51f6fc41c17771658c9ea1fbea0 size=27432154 files=89
+model sha256=286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675 size=19870256 match=True
+[stage] synthetic video fixture generation
+fixture abstract_colour_test_pattern.webm 320x240 10.0s 72944 bytes sha256=a3d0ef2007327be79e58004e873766354d6ff59025c472fc965981d249bcb8da
+[stage] loopback fixture servers
+origins: page=http://127.0.0.1:55417 no-cors-video=http://127.0.0.1:55418 cors-video=http://127.0.0.1:55419
+[stage] browser launch and extension load
+browser: Microsoft Edge 159.0.4402.78
+extension id=depomaoampjldekljficpiodoghmomba version=0.14.2
+[stage] warmUp and engine readiness
+engine ready=True attempts=1 elapsed=20ms
+init: success 2123ms provider=wasm
+[stage] scenario A: same-origin video playback and inference
+same-origin page ready=True
+playing=True decoded=True wait=541ms
+same-origin deltas: videoFramesScanned=4 inferenceCompleted=4 modelInferenceCompleted=4
+[stage] scenario B: pause, resume and removal
+paused: window videoFramesScannedDelta=0 inferenceCompletedDelta=0
+resumed=True videoFramesScannedDelta=2 inferenceCompletedDelta=2
+removed: window videoFramesScannedDelta=0 inferenceCompletedDelta=0 removedMarked=True
+[stage] scenario C1: cross-origin video without CORS
+no-cors video playing=True decoded=True
+no-cors deltas: unavailableCaptures=1 videoFramesScanned=0 inferenceCompleted=0
+[stage] scenario C2: cross-origin video with CORS and crossOrigin=anonymous
+cors video playing=True decoded=True
+cors deltas: videoFramesScanned=3 inferenceCompleted=3 unavailableCaptures=0
+[stage] scenario D: multi-video fairness
+multi playing: v1=True v2=True v3=True
+multi initial: scannedDelta=4 videos=3 framesCompleted=[2, 2, 2]
+multi pause deltas: rec0:sent+0/pausedTicks+3, rec1:sent+3/pausedTicks+0, rec2:sent+2/pausedTicks+0
+multi remove deltas: rec0:sent+0/removed=False, rec1:sent+0/removed=True, rec2:sent+5/removed=False
+PASS exact ZIP SHA-256 matches expected  (5ccd83f637f28530ae410599248a32fb21a5e51f6fc41c17771658c9ea1fbea0)
+PASS ZIP size and file count match expected  (size=27432154 files=89)
+PASS extracted model SHA-256 and size match expected  (286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675 / 19870256 bytes)
+PASS extension loaded from extracted exact ZIP in clean profile and identity verified  (depomaoampjldekljficpiodoghmomba)
+PASS model initialized successfully  (ready=True outcome=success init_ms=2123)
+PASS same-origin video is playing and decoded frames are observed  (playing=True readyState=4 currentTime=0.8049 totalVideoFrames=11)
+PASS same-origin video: at least 3 independently sampled frames scanned  (videoFramesScannedDelta=4 frameTimes=3 gaps_ms=[1379, 1112])
+PASS same-origin video: actual model inference counters increased (inferenceCompleted and modelInferenceCompleted >= 3)  (inferenceCompleted=4 modelInferenceCompleted=4 preprocessingCompleted=4)
+PASS same-origin video: no inference failure, timeout, queue failure or unavailable capture  (failedInference=0 timeouts=0 queueFailures=0 unavailableCaptures=0)
+PASS pause: new frame sampling stops after in-flight work settles  (window_videoFramesScannedDelta=0 window_inferenceCompletedDelta=0 pausedTicksObserved=[2])
+PASS resume: sampling resumes after play()  (videoFramesScannedDelta=2 inferenceCompletedDelta=2 paused_after=False)
+PASS removal: sampling stops after the video element is removed  (window_videoFramesScannedDelta=0 window_inferenceCompletedDelta=0 removedMarked=1)
+PASS cross-origin without CORS: unavailable capture recorded, never counted as successful inference  (unavailableCapturesDelta=1 videoFramesScannedDelta=0 inferenceCompletedDelta=0 unusableCaptures=[2])
+PASS cross-origin with CORS and crossOrigin=anonymous: frames captured and inference counters increased  (videoFramesScannedDelta=3 inferenceCompletedDelta=3 modelInferenceCompletedDelta=3 unavailableCapturesDelta=0)
+PASS multi-video: all three videos received sampling opportunities  (videosTracked=3 framesCompleted=[2, 2, 2] videoFramesScannedDelta=24)
+PASS multi-video: pausing one video stops it while the other two continue  (pausedRecords=[0] pausedSentDelta=[0] continuingRecords=[1, 2] continuingSentDelta=[3, 2])
+PASS multi-video: removing one video stops it while a remaining video continues  (removedRecords=[1] removedSentDelta=[0] activeRecords=[2] activeSentDelta=[5])
+PASS multi-video: inference counters increase with no failure, timeout or queue failure  (videoFramesScannedDelta=24 inferenceCompletedDelta=24 modelInferenceCompletedDelta=24 inferenceFailed=0 timeouts=0 queueFailures=0)
+PASS no failure, timeout or unavailable capture is silently counted as successful inference  (total_videoFramesScannedDelta=24 total_inferenceCompletedDelta=33 total_unavailableCapturesDelta=0 total_failedInferenceDelta=0)
+TOTAL: 19/19 passed
+ALERTS: 0
+Report: C:\Users\atnkh\.config\freebuff-desktop\local-projects\2fd8040e-954e-490d-9e28-c12da5c22d97\guardian-sprint33-instr4-20261223\evidence\sprint32_3\video_inference_edge.json

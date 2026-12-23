@@ -1,10 +1,10 @@
 {
   "branch": "work/sprint32-product-remediation-20261222",
-  "local_head": "14e5195758ea77aef53cd2a7a44ba7fd6f8ba0af",
-  "parent": "14e5195758ea77aef53cd2a7a44ba7fd6f8ba0af",
-  "previous_remote_head": "14e5195758ea77aef53cd2a7a44ba7fd6f8ba0af",
-  "remote_head_observed_at_test_start": "14e5195758ea77aef53cd2a7a44ba7fd6f8ba0af",
-  "test_worktree_commit": "14e5195758ea77aef53cd2a7a44ba7fd6f8ba0af",
+  "local_head": "ee59a587f05083f656142ea82e0a848d4942f055",
+  "parent": "ee59a587f05083f656142ea82e0a848d4942f055",
+  "previous_remote_head": "ee59a587f05083f656142ea82e0a848d4942f055",
+  "remote_head_observed_at_test_start": "ee59a587f05083f656142ea82e0a848d4942f055",
+  "test_worktree_commit": "ee59a587f05083f656142ea82e0a848d4942f055",
   "zip_filename": "pornguard-ai-0.14.2-model-backed.zip",
   "zip_sha256": "5ccd83f637f28530ae410599248a32fb21a5e51f6fc41c17771658c9ea1fbea0",
   "zip_size_bytes": 27432154,
@@ -74,23 +74,23 @@
   "oisd_snapshot_version": "202612211655",
   "oisd_snapshot_source_url": "https://nsfw.oisd.nl/domainswild",
   "stevenblack_snapshot_source_url": "https://raw.githubusercontent.com/StevenBlack/hosts/8f043bbc6051809afd4507ccf145aa1e04a56695/alternates/porn-only/hosts",
-  "evidence_parent_commit": "14e5195758ea77aef53cd2a7a44ba7fd6f8ba0af",
+  "evidence_parent_commit": "ee59a587f05083f656142ea82e0a848d4942f055",
   "code_package_commit": "9749f64866a877147a5a2e840eab3124a7a06b25",
   "source_commit": "9749f64866a877147a5a2e840eab3124a7a06b25",
-  "branch_head": "14e5195758ea77aef53cd2a7a44ba7fd6f8ba0af",
-  "remote_head": "14e5195758ea77aef53cd2a7a44ba7fd6f8ba0af",
+  "branch_head": "ee59a587f05083f656142ea82e0a848d4942f055",
+  "remote_head": "ee59a587f05083f656142ea82e0a848d4942f055",
   "remote_head_note": "14e5195758ea77aef53cd2a7a44ba7fd6f8ba0af is the remote HEAD observed at image-inference test start and the evidence parent commit. The final pushed branch HEAD is verified separately with git ls-remote after commit; this file does not claim its own commit SHA.",
-  "instruction3_live_acceptance_pending": true,
+  "instruction3_live_acceptance_pending": false,
   "live_browser_acceptance_done": false,
   "provisional_status": "CONDITIONALLY ACCEPTED",
-  "provisional_status_reason": "Canonical blocklist source is synchronised with the packaged copy (151 curated domains, hotmaals.art once as a curated domain), all source-level tests and the build check pass, the rebuilt ZIP identity is unchanged at 5ccd83f6, Chrome and Edge exact-package product acceptance both passed 29/29, and real image inference executed in both browsers (9/9 checks each, zero alerts, zero failures). The remaining video/site-exit/diagnostics/failure-probe suites remain outstanding.",
+  "provisional_status_reason": "Canonical blocklist source is synchronised with the packaged copy (151 curated domains, hotmaals.art once as a curated domain), all source-level tests and the build check pass, and the rebuilt ZIP identity is unchanged at 5ccd83f6. Chrome and Edge exact-package product acceptance passed 29/29; real image inference passed in both browsers (9/9 each, zero alerts); real video-frame inference on harmless synthetic video passed in both browsers (19/19 each, zero alerts); site-exit policy/navigation acceptance with synthetic verdict injection passed in both browsers (21/21 each); source-level site-exit/video checks pass (12/12 and 19/19). Diagnostics and failure-probe suites remain outstanding.",
   "final_decision": "CONDITIONALLY ACCEPTED",
-  "final_decision_reason": "Canonical root blocklist.txt holds the curated hotmaals.art entry and is byte-for-byte identical to the packaged extension/blocklist.txt. The rebuilt exact ZIP 5ccd83f6 matches staging and the build manifest, has no conflict markers, and all 52 packaged JS files parse. Chrome and Edge exact-package product acceptance both passed 29/29 against this exact ZIP SHA, and real image inference on harmless synthetic fixtures executed in both browsers (9/9 checks each, inferenceCompleted +4 and modelInferenceCompleted +4 per browser, zero failures, zero timeouts, zero alerts). The remaining video/site-exit/diagnostics/failure-probe suites for this ZIP remain outstanding.",
+  "final_decision_reason": "Exact ZIP 5ccd83f6 identity and packaged model 28618498... verified in all runs; no runtime code, model, threshold or configuration changes. Chrome and Edge product acceptance 29/29 each; image inference 9/9 each; video-frame inference 19/19 each (same-origin frames, pause/resume/removal, no-CORS unavailable capture, CORS capture, multi-video fairness; zero failures/timeouts/queue failures); site-exit policy/navigation acceptance with synthetic verdict injection 21/21 each. Diagnostics and failure-probe suites for this ZIP remain outstanding. AI accuracy remains unestablished. public_distribution_authorized=false; training_data_cleared=false.",
   "not_accepted": false,
   "defect_found": false,
   "ai_accuracy_established": false,
   "ai_accuracy_reason": "No independent AI accuracy dataset or audit exists yet. Synthetic smoke results are recorded as smoke, not as an accuracy benchmark.",
-  "date_validated": "2026-12-23T04:51:15Z",
+  "date_validated": "2026-12-23T09:59:39Z",
   "final_report_path": "evidence/sprint32_3/SPRINT32_3_FINAL_REPORT.md",
   "canonical_blocklist_report_path": "evidence/sprint32_3/BLOCKLIST_CANONICAL_SOURCE_REPORT.md",
   "canonical_blocklist_audit_json": "evidence/sprint32_3/canonical_blocklist_zip_audit.json",
@@ -134,7 +134,7 @@
   },
   "chrome_product_browser": "Chrome/159.0.8154.113",
   "chrome_evidence_applicability": "ZIP SHA-256 is unchanged at 5ccd83f637f28530ae410599248a32fb21a5e51f6fc41c17771658c9ea1fbea0, so the existing Chrome exact-package product acceptance (29/29) remains applicable to the identical archive bytes. Chrome was not rerun for this instruction.",
-  "live_browser_acceptance_note": "Chrome and Edge exact-package product acceptance both passed 29/29 for ZIP 5ccd83f6. Real image inference on the exact ZIP also passed in both browsers (9/9 each). Video, site-exit, diagnostics and failure-probe suites were not run, as instructed.",
+  "live_browser_acceptance_note": "Chrome and Edge exact-package product acceptance both passed 29/29 for ZIP 5ccd83f6. Real image inference (9/9 each), video-frame inference (19/19 each) and site-exit policy/navigation acceptance with synthetic verdict injection (21/21 each) all passed in both browsers. Diagnostics and failure-probe suites remain outstanding, as instructed, so live_browser_acceptance_done stays false.",
   "edge_test_worktree": "../guardian-sprint33-instr2-20261223 (fresh detached HEAD e4e2453696611fda9de963ce10f498a45f89c8fc, status clean before test)",
   "edge_zip_path": "dist/pornguard-ai-0.14.2-model-backed.VERIFIED-5ccd83f6.zip (copied byte-for-byte into fresh worktree; not rebuilt or modified)",
   "edge_product_passed": true,
@@ -293,5 +293,549 @@
   "clean_rebuild_report_path": "evidence/sprint32_3/CLEAN_REBUILD_CHROME_REPORT.md",
   "clean_rebuild_commit": "0611998f087fdf33aa2cae81312f95e10e999cdd",
   "canonical_blocklist_commit": "9749f64866a877147a5a2e840eab3124a7a06b25",
-  "branch_head_note": "branch_head and remote_head record 14e5195758ea77aef53cd2a7a44ba7fd6f8ba0af, the HEAD observed at image-inference test start before this evidence commit. The final pushed branch HEAD is verified separately with git ls-remote after commit and push."
+  "branch_head_note": "branch_head and remote_head record ee59a587f05083f656142ea82e0a848d4942f055, the remote HEAD observed at Instruction 4 test start before this evidence commit. The final pushed branch HEAD is verified separately with git ls-remote after commit and push; this file does not claim its own commit SHA.",
+  "instruction3_completed": true,
+  "instruction3_completed_note": "Exact-ZIP real image inference completed in both Chrome and Edge (9/9 checks each, zero alerts) against ZIP SHA 5ccd83f6. Recorded in AI_IMAGE_INFERENCE_ACCEPTANCE_REPORT.md.",
+  "instruction3_report_path": "evidence/sprint32_3/AI_IMAGE_INFERENCE_ACCEPTANCE_REPORT.md",
+  "video_test_worktree": "../guardian-sprint33-instr4-20261223 (fresh detached HEAD ee59a587f05083f656142ea82e0a848d4942f055, status clean before test; archived verified ZIP copied byte-for-byte, not rebuilt or modified)",
+  "instruction4_worktree": "../guardian-sprint33-instr4-20261223 (fresh detached HEAD ee59a587f05083f656142ea82e0a848d4942f055, status clean before test; archived verified ZIP copied byte-for-byte, not rebuilt or modified)",
+  "instruction4_completed": true,
+  "instruction4_video_harness": "tools/exact_zip_video_acceptance.py",
+  "instruction4_report_path": "evidence/sprint32_3/VIDEO_AND_SITE_EXIT_ACCEPTANCE_REPORT.md",
+  "video_inference_chrome_json": "evidence/sprint32_3/video_inference_chrome.json",
+  "video_inference_edge_json": "evidence/sprint32_3/video_inference_edge.json",
+  "video_inference_chrome_stdout_log": "evidence/sprint32_3/video_inference_chrome_stdout.txt",
+  "video_inference_edge_stdout_log": "evidence/sprint32_3/video_inference_edge_stdout.txt",
+  "video_inference_chrome_browser_log": "evidence/sprint32_3/video_inference_chrome_browser.log",
+  "video_inference_edge_browser_log": "evidence/sprint32_3/video_inference_edge_browser.log",
+  "video_inference_chrome_browser": "Google Chrome 159.0.8154.113",
+  "video_inference_edge_browser": "Microsoft Edge 159.0.4402.78",
+  "video_inference_fixture": {
+    "name": "abstract_colour_test_pattern",
+    "filename": "abstract_colour_test_pattern.webm",
+    "width": 320,
+    "height": 240,
+    "fps": 8,
+    "frame_count": 80,
+    "duration_s": 10.0,
+    "codec": "VP8 (libvpx) in WebM, yuv420p, no audio",
+    "bytes": 72944,
+    "sha256_chrome_run": "4a66cb51b96779c6547a89959c26751d9b4d76d373b2fdea56f9716687a19e1b",
+    "sha256_edge_run": "a3d0ef2007327be79e58004e873766354d6ff59025c472fc965981d249bcb8da",
+    "note": "Same abstract frame content and byte length in both runs; WebM container embeds a creation timestamp, so encoded bytes differ per run. No people, no sexual imagery, no third-party media."
+  },
+  "video_inference_servers": {
+    "chrome": {
+      "page_origin": "http://127.0.0.1:64259",
+      "cross_origin_no_cors": "http://127.0.0.1:64260",
+      "cross_origin_cors": "http://127.0.0.1:64261",
+      "loopback_only": true,
+      "distinct_origins_for_cross_origin_tests": true,
+      "cors_headers_on_cors_server": "Access-Control-Allow-Origin: *",
+      "cors_headers_on_no_cors_server": "none"
+    },
+    "edge": {
+      "page_origin": "http://127.0.0.1:55417",
+      "cross_origin_no_cors": "http://127.0.0.1:55418",
+      "cross_origin_cors": "http://127.0.0.1:55419",
+      "loopback_only": true,
+      "distinct_origins_for_cross_origin_tests": true,
+      "cors_headers_on_cors_server": "Access-Control-Allow-Origin: *",
+      "cors_headers_on_no_cors_server": "none"
+    },
+    "note": "Three loopback 127.0.0.1 origins with dynamically allocated ports; CORS video server sends Access-Control-Allow-Origin: *; no-CORS server sends no CORS headers."
+  },
+  "video_inference_chrome_passed": true,
+  "video_inference_edge_passed": true,
+  "video_inference_summary": {
+    "chrome": {
+      "passed": 19,
+      "total": 19,
+      "all_pass": true,
+      "alerts": 0,
+      "errors": 0
+    },
+    "edge": {
+      "passed": 19,
+      "total": 19,
+      "all_pass": true,
+      "alerts": 0,
+      "errors": 0
+    }
+  },
+  "video_inference_chrome_results": {
+    "init_ms": 1740,
+    "execution_provider": "wasm",
+    "same_origin_playing": true,
+    "same_origin_decoded_frames": true,
+    "same_origin_videoFramesScanned": 4,
+    "same_origin_videoFramesFlagged": 0,
+    "same_origin_inferenceCompleted": 4,
+    "same_origin_modelInferenceCompleted": 4,
+    "same_origin_preprocessingCompleted": 4,
+    "same_origin_unavailableCaptures": 0,
+    "same_origin_avg_latency_ms": 597.75,
+    "same_origin_max_latency_ms": 1240,
+    "same_origin_failures": 0,
+    "same_origin_timeouts": 0,
+    "same_origin_queueFailures": 0,
+    "pause_window_videoFramesScanned": 0,
+    "pause_window_inferenceCompleted": 0,
+    "pause_window_pausedTicks": [
+      2
+    ],
+    "resume_videoFramesScanned": 2,
+    "resume_inferenceCompleted": 2,
+    "resume_time_ms": 1404,
+    "removal_window_videoFramesScanned": 0,
+    "removal_window_inferenceCompleted": 0,
+    "removal_marked": true,
+    "no_cors_playing": true,
+    "no_cors_unavailableCaptures": 1,
+    "no_cors_videoFramesScanned": 0,
+    "no_cors_inferenceCompleted": 0,
+    "no_cors_unusableCaptures": [
+      2
+    ],
+    "cors_videoFramesScanned": 2,
+    "cors_inferenceCompleted": 2,
+    "cors_modelInferenceCompleted": 2,
+    "cors_unavailableCaptures": 0,
+    "multi_initial_framesCompleted": [
+      1,
+      1,
+      2
+    ],
+    "multi_videoFramesScanned": 24,
+    "multi_inferenceCompleted": 24,
+    "multi_modelInferenceCompleted": 24,
+    "multi_pause_deltas": [
+      {
+        "index": 0,
+        "framesSentDelta": 0,
+        "pausedTicksDelta": 3
+      },
+      {
+        "index": 1,
+        "framesSentDelta": 4,
+        "pausedTicksDelta": 0
+      },
+      {
+        "index": 2,
+        "framesSentDelta": 4,
+        "pausedTicksDelta": 0
+      }
+    ],
+    "multi_remove_deltas": [
+      {
+        "index": 0,
+        "framesSentDelta": 0,
+        "removed": false
+      },
+      {
+        "index": 1,
+        "framesSentDelta": 0,
+        "removed": true
+      },
+      {
+        "index": 2,
+        "framesSentDelta": 4,
+        "removed": false
+      }
+    ],
+    "multi_failures": 0,
+    "multi_timeouts": 0,
+    "multi_queueFailures": 0,
+    "total_runtime_delta": {
+      "inferenceCompleted": 33,
+      "inferenceFailed": 0,
+      "timeouts": 0,
+      "queueFailures": 0,
+      "queueWaitCount": 33,
+      "preprocessingCompleted": 33,
+      "modelInferenceCompleted": 33,
+      "rejectedLateResults": 0,
+      "stalledProviders": 0,
+      "providerRecreations": 0,
+      "latencySamplesCount": 33,
+      "avgInferenceMsAfter": 320,
+      "maxInferenceMsAfter": 1225,
+      "avgModelInferenceMsAfter": 312,
+      "avgPreprocessingMsAfter": 6
+    },
+    "verdicts": {
+      "same_origin_video_marks": {
+        "v1": {
+          "same_origin_after": null
+        },
+        "v2": {
+          "same_origin_after": null
+        },
+        "v3": {
+          "same_origin_after": null
+        }
+      },
+      "videoFramesFlagged_total_delta": 0,
+      "videoFramesScanned_total_delta": 24,
+      "note": "Verdicts are the model's actual outputs for harmless synthetic abstract frames. They are recorded as-is, not forced."
+    },
+    "alerts": []
+  },
+  "video_inference_edge_results": {
+    "init_ms": 2123,
+    "execution_provider": "wasm",
+    "same_origin_playing": true,
+    "same_origin_decoded_frames": true,
+    "same_origin_videoFramesScanned": 4,
+    "same_origin_videoFramesFlagged": 0,
+    "same_origin_inferenceCompleted": 4,
+    "same_origin_modelInferenceCompleted": 4,
+    "same_origin_preprocessingCompleted": 4,
+    "same_origin_unavailableCaptures": 0,
+    "same_origin_avg_latency_ms": 525.0,
+    "same_origin_max_latency_ms": 1040,
+    "same_origin_failures": 0,
+    "same_origin_timeouts": 0,
+    "same_origin_queueFailures": 0,
+    "pause_window_videoFramesScanned": 0,
+    "pause_window_inferenceCompleted": 0,
+    "pause_window_pausedTicks": [
+      2
+    ],
+    "resume_videoFramesScanned": 2,
+    "resume_inferenceCompleted": 2,
+    "resume_time_ms": 2621,
+    "removal_window_videoFramesScanned": 0,
+    "removal_window_inferenceCompleted": 0,
+    "removal_marked": true,
+    "no_cors_playing": true,
+    "no_cors_unavailableCaptures": 1,
+    "no_cors_videoFramesScanned": 0,
+    "no_cors_inferenceCompleted": 0,
+    "no_cors_unusableCaptures": [
+      2
+    ],
+    "cors_videoFramesScanned": 3,
+    "cors_inferenceCompleted": 3,
+    "cors_modelInferenceCompleted": 3,
+    "cors_unavailableCaptures": 0,
+    "multi_initial_framesCompleted": [
+      2,
+      2,
+      2
+    ],
+    "multi_videoFramesScanned": 24,
+    "multi_inferenceCompleted": 24,
+    "multi_modelInferenceCompleted": 24,
+    "multi_pause_deltas": [
+      {
+        "index": 0,
+        "framesSentDelta": 0,
+        "pausedTicksDelta": 3
+      },
+      {
+        "index": 1,
+        "framesSentDelta": 3,
+        "pausedTicksDelta": 0
+      },
+      {
+        "index": 2,
+        "framesSentDelta": 2,
+        "pausedTicksDelta": 0
+      }
+    ],
+    "multi_remove_deltas": [
+      {
+        "index": 0,
+        "framesSentDelta": 0,
+        "removed": false
+      },
+      {
+        "index": 1,
+        "framesSentDelta": 0,
+        "removed": true
+      },
+      {
+        "index": 2,
+        "framesSentDelta": 5,
+        "removed": false
+      }
+    ],
+    "multi_failures": 0,
+    "multi_timeouts": 0,
+    "multi_queueFailures": 0,
+    "total_runtime_delta": {
+      "inferenceCompleted": 33,
+      "inferenceFailed": 0,
+      "timeouts": 0,
+      "queueFailures": 0,
+      "queueWaitCount": 33,
+      "preprocessingCompleted": 33,
+      "modelInferenceCompleted": 33,
+      "rejectedLateResults": 0,
+      "stalledProviders": 0,
+      "providerRecreations": 0,
+      "latencySamplesCount": 33,
+      "avgInferenceMsAfter": 537,
+      "maxInferenceMsAfter": 1035,
+      "avgModelInferenceMsAfter": 520,
+      "avgPreprocessingMsAfter": 10
+    },
+    "verdicts": {
+      "same_origin_video_marks": {
+        "v1": {
+          "same_origin_after": null
+        },
+        "v2": {
+          "same_origin_after": null
+        },
+        "v3": {
+          "same_origin_after": null
+        }
+      },
+      "videoFramesFlagged_total_delta": 0,
+      "videoFramesScanned_total_delta": 24,
+      "note": "Verdicts are the model's actual outputs for harmless synthetic abstract frames. They are recorded as-is, not forced."
+    },
+    "alerts": []
+  },
+  "video_inference_verdict_note": "All harmless synthetic abstract video frames returned safe/unmarked results in both browsers (videoFramesFlagged delta 0, alerts 0). No verdicts were forced. Technical execution evidence only; AI accuracy is not established.",
+  "video_screenshots": {
+    "chrome": [
+      "evidence/sprint32_3/screenshots/video_same_origin_chrome.png",
+      "evidence/sprint32_3/screenshots/video_cross_origin_no_cors_chrome.png",
+      "evidence/sprint32_3/screenshots/video_cross_origin_cors_chrome.png",
+      "evidence/sprint32_3/screenshots/video_multi_before_chrome.png",
+      "evidence/sprint32_3/screenshots/video_multi_after_chrome.png"
+    ],
+    "edge": [
+      "evidence/sprint32_3/screenshots/video_same_origin_edge.png",
+      "evidence/sprint32_3/screenshots/video_cross_origin_no_cors_edge.png",
+      "evidence/sprint32_3/screenshots/video_cross_origin_cors_edge.png",
+      "evidence/sprint32_3/screenshots/video_multi_before_edge.png",
+      "evidence/sprint32_3/screenshots/video_multi_after_edge.png"
+    ]
+  },
+  "video_initial_harness_run_note": "First Chrome video harness run was 18/19: pageWorkload was read before the 400 ms debounced write included the third frameTimes entry. Harness-only fix added a wait for the debounced write; no runtime code changed. Final Chrome and Edge runs each passed 19/19.",
+  "site_exit_method_note": "Site-exit results are policy/navigation acceptance using synthetic verdict injection via a test-only hook in a temporary copy of the extracted ZIP. They do not prove AI classification correctness and are not AI inference evidence.",
+  "site_exit_harness": "tools/site_exit_acceptance_test.py",
+  "site_exit_chrome_json": "evidence/sprint32_3/site_exit_chrome.json",
+  "site_exit_edge_json": "evidence/sprint32_3/site_exit_edge.json",
+  "site_exit_chrome_stdout_log": "evidence/sprint32_3/site_exit_chrome_stdout.txt",
+  "site_exit_edge_stdout_log": "evidence/sprint32_3/site_exit_edge_stdout.txt",
+  "site_exit_zip_sha256": "5ccd83f637f28530ae410599248a32fb21a5e51f6fc41c17771658c9ea1fbea0",
+  "site_exit_chrome_results": {
+    "summary": {
+      "passed": 21,
+      "total": 21,
+      "all_pass": true
+    },
+    "errors": [],
+    "extension_id": "inhkagdoakoinckdomonbeglipmblfml",
+    "steps": [
+      {
+        "name": "zip sha256 matches expected",
+        "ok": true
+      },
+      {
+        "name": "extension loaded",
+        "ok": true
+      },
+      {
+        "name": "extension page opened",
+        "ok": true
+      },
+      {
+        "name": "mode off: explicit verdict does not redirect",
+        "ok": true
+      },
+      {
+        "name": "explicit_only: suggestive verdict does not redirect",
+        "ok": true
+      },
+      {
+        "name": "explicit_only: explicit verdict redirects to AI block page",
+        "ok": true
+      },
+      {
+        "name": "block page explains the AI redirect",
+        "ok": true
+      },
+      {
+        "name": "block page shows the explicit category",
+        "ok": true
+      },
+      {
+        "name": "AI block page close action closes the block-page tab",
+        "ok": true
+      },
+      {
+        "name": "explicit_and_suggestive: suggestive verdict redirects",
+        "ok": true
+      },
+      {
+        "name": "block page shows the suggestive category",
+        "ok": true
+      },
+      {
+        "name": "no redirect on safe",
+        "ok": true
+      },
+      {
+        "name": "no redirect on uncertain",
+        "ok": true
+      },
+      {
+        "name": "no redirect on inference failure",
+        "ok": true
+      },
+      {
+        "name": "no redirect on invalid verdict",
+        "ok": true
+      },
+      {
+        "name": "no redirect on model unavailable",
+        "ok": true
+      },
+      {
+        "name": "allowlisted site is protected from automatic exit",
+        "ok": true
+      },
+      {
+        "name": "blockAdult off: no automatic exit",
+        "ok": true
+      },
+      {
+        "name": "nested frame positive redirects the originating top-level tab",
+        "ok": true
+      },
+      {
+        "name": "repeated detections redirect once and do not loop",
+        "ok": true
+      },
+      {
+        "name": "navigation race never redirects a tab that moved to another origin",
+        "ok": true
+      }
+    ]
+  },
+  "site_exit_edge_results": {
+    "summary": {
+      "passed": 21,
+      "total": 21,
+      "all_pass": true
+    },
+    "errors": [],
+    "extension_id": "fjeacnefpclmnppdkikiejlkikmhjdpp",
+    "steps": [
+      {
+        "name": "zip sha256 matches expected",
+        "ok": true
+      },
+      {
+        "name": "extension loaded",
+        "ok": true
+      },
+      {
+        "name": "extension page opened",
+        "ok": true
+      },
+      {
+        "name": "mode off: explicit verdict does not redirect",
+        "ok": true
+      },
+      {
+        "name": "explicit_only: suggestive verdict does not redirect",
+        "ok": true
+      },
+      {
+        "name": "explicit_only: explicit verdict redirects to AI block page",
+        "ok": true
+      },
+      {
+        "name": "block page explains the AI redirect",
+        "ok": true
+      },
+      {
+        "name": "block page shows the explicit category",
+        "ok": true
+      },
+      {
+        "name": "AI block page close action closes the block-page tab",
+        "ok": true
+      },
+      {
+        "name": "explicit_and_suggestive: suggestive verdict redirects",
+        "ok": true
+      },
+      {
+        "name": "block page shows the suggestive category",
+        "ok": true
+      },
+      {
+        "name": "no redirect on safe",
+        "ok": true
+      },
+      {
+        "name": "no redirect on uncertain",
+        "ok": true
+      },
+      {
+        "name": "no redirect on inference failure",
+        "ok": true
+      },
+      {
+        "name": "no redirect on invalid verdict",
+        "ok": true
+      },
+      {
+        "name": "no redirect on model unavailable",
+        "ok": true
+      },
+      {
+        "name": "allowlisted site is protected from automatic exit",
+        "ok": true
+      },
+      {
+        "name": "blockAdult off: no automatic exit",
+        "ok": true
+      },
+      {
+        "name": "nested frame positive redirects the originating top-level tab",
+        "ok": true
+      },
+      {
+        "name": "repeated detections redirect once and do not loop",
+        "ok": true
+      },
+      {
+        "name": "navigation race never redirects a tab that moved to another origin",
+        "ok": true
+      }
+    ]
+  },
+  "site_exit_chrome_passed": true,
+  "site_exit_edge_passed": true,
+  "source_level_site_exit_policy_test": {
+    "command": "bun tools/site_exit_policy_test.mjs",
+    "output": "passed=12 failed=0",
+    "exit_code": 0
+  },
+  "source_level_ai_site_exit_and_video_sampling_test": {
+    "command": "bun tools/ai_site_exit_and_video_sampling_source_test.mjs",
+    "output": "passed=19 failed=0",
+    "exit_code": 0
+  },
+  "instruction4_summary": {
+    "video_inference": {
+      "chrome": "19/19 pass",
+      "edge": "19/19 pass"
+    },
+    "site_exit_synthetic_verdict_injection": {
+      "chrome": "21/21 pass",
+      "edge": "21/21 pass"
+    },
+    "source_level_checks": "site_exit_policy_test 12/12; ai_site_exit_and_video_sampling_source_test 19/19",
+    "alerts": 0
+  }
 }

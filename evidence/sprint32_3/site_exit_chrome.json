@@ -1,0 +1,118 @@
+{
+  "steps": [
+    {
+      "name": "zip sha256 matches expected",
+      "ok": true,
+      "detail": "5ccd83f637f28530ae410599248a32fb21a5e51f6fc41c17771658c9ea1fbea0"
+    },
+    {
+      "name": "extension loaded",
+      "ok": true,
+      "detail": "inhkagdoakoinckdomonbeglipmblfml"
+    },
+    {
+      "name": "extension page opened",
+      "ok": true,
+      "detail": "F9750E699CBFAA4F5D59EA870ECA8D86"
+    },
+    {
+      "name": "mode off: explicit verdict does not redirect",
+      "ok": true,
+      "detail": "http://off-mode.test:58428/ -> http://off-mode.test:58428/"
+    },
+    {
+      "name": "explicit_only: suggestive verdict does not redirect",
+      "ok": true,
+      "detail": "http://explicit-only.test:58428/ -> http://explicit-only.test:58428/"
+    },
+    {
+      "name": "explicit_only: explicit verdict redirects to AI block page",
+      "ok": true,
+      "detail": "chrome-extension://inhkagdoakoinckdomonbeglipmblfml/blocked.html?reason=ai-explicit"
+    },
+    {
+      "name": "block page explains the AI redirect",
+      "ok": true,
+      "detail": "{'title': 'AI Protection Triggered', 'desc': 'PornGuard AI detected content matching your protection settings and left the website.', 'host': 'Detected category: Explicit content.', 'back': 'Close this tab', 'href': 'chrome-extension://inhkagdoakoinckdomonbeglipmblfml/blocked.html?reason=ai-explicit'}"
+    },
+    {
+      "name": "block page shows the explicit category",
+      "ok": true,
+      "detail": "Detected category: Explicit content."
+    },
+    {
+      "name": "AI block page close action closes the block-page tab",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "name": "explicit_and_suggestive: suggestive verdict redirects",
+      "ok": true,
+      "detail": "chrome-extension://inhkagdoakoinckdomonbeglipmblfml/blocked.html?reason=ai-suggestive"
+    },
+    {
+      "name": "block page shows the suggestive category",
+      "ok": true,
+      "detail": "Detected category: Suggestive content."
+    },
+    {
+      "name": "no redirect on safe",
+      "ok": true,
+      "detail": "http://negative.test:58428/?case=safe -> http://negative.test:58428/?case=safe"
+    },
+    {
+      "name": "no redirect on uncertain",
+      "ok": true,
+      "detail": "http://negative.test:58428/?case=uncertain -> http://negative.test:58428/?case=uncertain"
+    },
+    {
+      "name": "no redirect on inference failure",
+      "ok": true,
+      "detail": "http://negative.test:58428/?case=ai-failed -> http://negative.test:58428/?case=ai-failed"
+    },
+    {
+      "name": "no redirect on invalid verdict",
+      "ok": true,
+      "detail": "http://negative.test:58428/?case=not-a-verdict -> http://negative.test:58428/?case=not-a-verdict"
+    },
+    {
+      "name": "no redirect on model unavailable",
+      "ok": true,
+      "detail": "http://negative.test:58428/?case=unavailable -> http://negative.test:58428/?case=unavailable"
+    },
+    {
+      "name": "allowlisted site is protected from automatic exit",
+      "ok": true,
+      "detail": "http://allowed.test:58428/ -> http://allowed.test:58428/"
+    },
+    {
+      "name": "blockAdult off: no automatic exit",
+      "ok": true,
+      "detail": "http://adult-off.test:58428/ -> http://adult-off.test:58428/"
+    },
+    {
+      "name": "nested frame positive redirects the originating top-level tab",
+      "ok": true,
+      "detail": "chrome-extension://inhkagdoakoinckdomonbeglipmblfml/blocked.html?reason=ai-explicit"
+    },
+    {
+      "name": "repeated detections redirect once and do not loop",
+      "ok": true,
+      "detail": "after=chrome-extension://inhkagdoakoinckdomonbeglipmblfml/blocked.html?reason=ai-explicit blocked_tabs=1"
+    },
+    {
+      "name": "navigation race never redirects a tab that moved to another origin",
+      "ok": true,
+      "detail": "http://race-other.test:58428/"
+    }
+  ],
+  "errors": [],
+  "browser": "chrome",
+  "note": "Navigation-path test with a test-only verdict hook; no AI inference in this script.",
+  "zip_sha256": "5ccd83f637f28530ae410599248a32fb21a5e51f6fc41c17771658c9ea1fbea0",
+  "summary": {
+    "passed": 21,
+    "total": 21,
+    "all_pass": true
+  }
+}

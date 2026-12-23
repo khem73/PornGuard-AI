@@ -1,0 +1,4 @@
+[13576:5752:1223/152508.780:ERROR:chrome\browser\extensions\external_registry_loader_win.cc:147] Missing value path for key Software\Google\Chrome\Extensions\dngcpimnedloihjnnfngkgjoidhnaolf.
+
+DevTools listening on ws://127.0.0.1:64263/devtools/browser/4b51d1b3-b617-4bdb-87c4-b26017f3a3ed
+[13576:5752:1223/152508.796:ERROR:chrome\browser\extensions\external_registry_loader_win.cc:147] Missing value path for key Software\Google\Chrome\Extensions\fcoeoabgfenejglbffodgkkbkcdhcgfn.
