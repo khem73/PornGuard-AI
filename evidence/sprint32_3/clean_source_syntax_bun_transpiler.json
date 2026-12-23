@@ -1,0 +1,216 @@
+{
+  "commit": "de4dd91380c1a2b6d9384eea8f31017c63a6c922",
+  "total": 52,
+  "passed": 52,
+  "failed": 0,
+  "results": [
+    {
+      "file": "extension/activity.js",
+      "ok": true
+    },
+    {
+      "file": "extension/ai_config.js",
+      "ok": true
+    },
+    {
+      "file": "extension/ai_config_notsosafety_experimental.js",
+      "ok": true
+    },
+    {
+      "file": "extension/ai_config_owen_xs.js",
+      "ok": true
+    },
+    {
+      "file": "extension/ai_orchestrator.js",
+      "ok": true
+    },
+    {
+      "file": "extension/ai_status.js",
+      "ok": true
+    },
+    {
+      "file": "extension/background.js",
+      "ok": true
+    },
+    {
+      "file": "extension/backup.js",
+      "ok": true
+    },
+    {
+      "file": "extension/blocked.js",
+      "ok": true
+    },
+    {
+      "file": "extension/bulk_import.js",
+      "ok": true
+    },
+    {
+      "file": "extension/candidate_adapter_experimental.js",
+      "ok": true
+    },
+    {
+      "file": "extension/classification_contract_v2.js",
+      "ok": true
+    },
+    {
+      "file": "extension/commitment.js",
+      "ok": true
+    },
+    {
+      "file": "extension/content.js",
+      "ok": true
+    },
+    {
+      "file": "extension/context_fusion.js",
+      "ok": true
+    },
+    {
+      "file": "extension/context_intelligence.js",
+      "ok": true
+    },
+    {
+      "file": "extension/dashboard.js",
+      "ok": true
+    },
+    {
+      "file": "extension/demo.js",
+      "ok": true
+    },
+    {
+      "file": "extension/diagnostics.js",
+      "ok": true
+    },
+    {
+      "file": "extension/domains.js",
+      "ok": true
+    },
+    {
+      "file": "extension/engine.js",
+      "ok": true
+    },
+    {
+      "file": "extension/engine_owen_xs.js",
+      "ok": true
+    },
+    {
+      "file": "extension/evidence.js",
+      "ok": true
+    },
+    {
+      "file": "extension/keywords.js",
+      "ok": true
+    },
+    {
+      "file": "extension/local_model_loader.js",
+      "ok": true
+    },
+    {
+      "file": "extension/message_validation.js",
+      "ok": true
+    },
+    {
+      "file": "extension/model_capabilities.js",
+      "ok": true
+    },
+    {
+      "file": "extension/model_consensus.js",
+      "ok": true
+    },
+    {
+      "file": "extension/model_notsosafety.js",
+      "ok": true
+    },
+    {
+      "file": "extension/model_owen_xs.js",
+      "ok": true
+    },
+    {
+      "file": "extension/moderation_policy.js",
+      "ok": true
+    },
+    {
+      "file": "extension/notsosafety_manifest.js",
+      "ok": true
+    },
+    {
+      "file": "extension/notsosafety_policy.js",
+      "ok": true
+    },
+    {
+      "file": "extension/offscreen.js",
+      "ok": true
+    },
+    {
+      "file": "extension/onboarding.js",
+      "ok": true
+    },
+    {
+      "file": "extension/options.js",
+      "ok": true
+    },
+    {
+      "file": "extension/policy.js",
+      "ok": true
+    },
+    {
+      "file": "extension/popup.js",
+      "ok": true
+    },
+    {
+      "file": "extension/provider_factory.js",
+      "ok": true
+    },
+    {
+      "file": "extension/provider_factory_experimental.js",
+      "ok": true
+    },
+    {
+      "file": "extension/provider_factory_public.js",
+      "ok": true
+    },
+    {
+      "file": "extension/psl_data.js",
+      "ok": true
+    },
+    {
+      "file": "extension/queue.js",
+      "ok": true
+    },
+    {
+      "file": "extension/rules.js",
+      "ok": true
+    },
+    {
+      "file": "extension/settings.js",
+      "ok": true
+    },
+    {
+      "file": "extension/shorts_settings.js",
+      "ok": true
+    },
+    {
+      "file": "extension/signed_update.js",
+      "ok": true
+    },
+    {
+      "file": "extension/site_exit_policy.js",
+      "ok": true
+    },
+    {
+      "file": "extension/site_export.js",
+      "ok": true
+    },
+    {
+      "file": "extension/temporal_moderation.js",
+      "ok": true
+    },
+    {
+      "file": "extension/vendor/ort/ort-wasm-simd-threaded.mjs",
+      "ok": true
+    },
+    {
+      "file": "extension/vendor/ort/ort.wasm.min.mjs",
+      "ok": true
+    }
+  ]
+}

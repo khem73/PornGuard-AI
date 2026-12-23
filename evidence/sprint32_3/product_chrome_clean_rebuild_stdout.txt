@@ -1,0 +1,83 @@
+[stage] zip verify and extract ...
+PASS zip sha256 matches expected  (5ccd83f637f28530ae410599248a32fb21a5e51f6fc41c17771658c9ea1fbea0)
+[stage] done zip verify and extract (0.34s)
+[stage] browser connection (exact ZIP) ...
+[stage] done browser connection (exact ZIP) (2.85s)
+[stage] extension identification (exact ZIP) ...
+PASS exact ZIP extension loaded in clean profile  (nkoagjpaafnmkeglbigdnajpnenppabp)
+[stage] done extension identification (exact ZIP) (0.53s)
+[stage] options page loading ...
+[stage] done options page loading (1.28s)
+[stage] settings UI checks ...
+PASS obsolete model upload/install controls are absent
+PASS misleading no-model copy is absent
+PASS disabled desktop/partner placeholders are absent
+PASS automatic site-exit offers off, explicit_only and explicit_and_suggestive  (['off', 'explicit_only', 'explicit_and_suggestive'])
+PASS Blur and Hide options still exist  (['blur', 'hide'])
+PASS diagnostics and settings backup sit under Advanced tools  (True)
+PASS no horizontal overflow on desktop settings page
+[stage] done settings UI checks (0.01s)
+[stage] engine status before initialization ...
+PASS settings engine status is not a missing-model state  ({"ready": true, "loading": false, "unavailable": null, "modelFree": false, "provider": "notsosafety-nano-experimental", "providerAllowlisted": true, "model": "notsosafety-nano", "modelVersion": "v0.10-preview", "modelSha256": "286184983a33cbb99c53ca9)
+[stage] done engine status before initialization (0.0s)
+[stage] engine warm-up ...
+[stage] done engine warm-up (0.0s)
+[stage] engine ready-state polling ...
+[stage] done engine ready-state polling (0.52s)
+[stage] engine status after initialization ...
+PASS packaged AI engine initializes and the settings page reports ready  (Model: v0.10-preview
+Status: Ready — packaged model loaded and integrity check passed
+Provider: notsosafety-nano-experimental
+Execution provider: wasm
+Pinned model SHA-256: 286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675
+Initializati)
+PASS engine reports pinned model revision and SHA  ({"modelVersion": "v0.10-preview", "modelSha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675", "ready": true})
+[stage] done engine status after initialization (0.0s)
+[stage] screenshots and layout checks ...
+PASS no horizontal overflow on a narrow viewport
+[stage] done screenshots and layout checks (1.37s)
+[stage] site-exit setting persistence ...
+PASS automatic site-exit setting saves explicit_only  (saved)
+PASS automatic site-exit setting persists after reload  (explicit_only)
+[stage] done site-exit setting persistence (1.14s)
+[stage] console error check ...
+PASS no console errors on the settings page
+[stage] done console error check (0.0s)
+[stage] AI block page check ...
+PASS AI block page explains the AI redirect  (18+
+PornGuard AI
+
+Browse Safe. Stay Focused.
+
+AI Protection Triggered
+
+PornGuard AI detected content matching your protection settings and left the website.
+
+Detected category: Explicit content.
+
+🛡️
+A)
+[stage] done AI block page check (2.15s)
+[stage] browser connection (rules copy) ...
+[stage] done browser connection (rules copy) (2.94s)
+[stage] extension identification (rules copy) ...
+[stage] done extension identification (rules copy) (0.51s)
+[stage] DNR checks ...
+PASS adult static ruleset is enabled in the browser  (['adult'])
+PASS stored adult ruleset health is enabled with no error  ({'checkedAt': 1797999516609, 'enabled': True, 'error': '', 'id': 'adult', 'remainingStaticRuleCount': 329460, 'requested': True})
+PASS dynamic rules are active in redirect mode with no rule error  ({'ruleMode': 'redirect', 'ruleError': '', 'dynamic': 66})
+PASS xhamster.com root matches a block rule  ([{'id': 4, 'ruleset': '_dynamic', 'priority': None}])
+PASS www.xhamster.com matches the same block rule  ([{'id': 4, 'ruleset': '_dynamic', 'priority': None}])
+PASS media.xhamster.com subdomain matches the same block rule  ([{'id': 4, 'ruleset': '_dynamic', 'priority': None}])
+PASS clean domain example.org has no match
+PASS look-alike xhamster.com.evil.test does not match the adult domain-list rule
+PASS hotmaals.art root matches a packaged block rule  ([{'id': 64, 'ruleset': '_dynamic', 'priority': None}])
+PASS www.hotmaals.art matches the same packaged block rule  ({'root': [{'id': 64, 'ruleset': '_dynamic', 'priority': None}], 'www': [{'id': 64, 'ruleset': '_dynamic', 'priority': None}]})
+PASS look-alike hotmaals.art.evil.test does not match the adult domain-list rule
+[stage] done DNR checks (1.52s)
+[stage] allowlist check ...
+PASS allowlisted website is allowed by a priority-300 allow rule  ({'matched': [{'ruleId': 1, 'rulesetId': '_dynamic'}], 'top': {'ruleId': 1, 'rulesetId': '_dynamic'}, 'allowRuleId': 1})
+[stage] done allowlist check (0.34s)
+
+TOTAL: 29/29 passed
+Report: evidence/sprint32_3/product_chrome_clean_rebuild.json

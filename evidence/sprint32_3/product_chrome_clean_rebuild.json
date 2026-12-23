@@ -1,0 +1,475 @@
+{
+  "steps": [
+    {
+      "name": "zip sha256 matches expected",
+      "ok": true,
+      "detail": "5ccd83f637f28530ae410599248a32fb21a5e51f6fc41c17771658c9ea1fbea0"
+    },
+    {
+      "name": "exact ZIP extension loaded in clean profile",
+      "ok": true,
+      "detail": "nkoagjpaafnmkeglbigdnajpnenppabp"
+    },
+    {
+      "name": "obsolete model upload/install controls are absent",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "misleading no-model copy is absent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "disabled desktop/partner placeholders are absent",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "automatic site-exit offers off, explicit_only and explicit_and_suggestive",
+      "ok": true,
+      "detail": "['off', 'explicit_only', 'explicit_and_suggestive']"
+    },
+    {
+      "name": "Blur and Hide options still exist",
+      "ok": true,
+      "detail": "['blur', 'hide']"
+    },
+    {
+      "name": "diagnostics and settings backup sit under Advanced tools",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "name": "no horizontal overflow on desktop settings page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "settings engine status is not a missing-model state",
+      "ok": true,
+      "detail": "{\"ready\": true, \"loading\": false, \"unavailable\": null, \"modelFree\": false, \"provider\": \"notsosafety-nano-experimental\", \"providerAllowlisted\": true, \"model\": \"notsosafety-nano\", \"modelVersion\": \"v0.10-preview\", \"modelSha256\": \"286184983a33cbb99c53ca9"
+    },
+    {
+      "name": "packaged AI engine initializes and the settings page reports ready",
+      "ok": true,
+      "detail": "Model: v0.10-preview\nStatus: Ready \u2014 packaged model loaded and integrity check passed\nProvider: notsosafety-nano-experimental\nExecution provider: wasm\nPinned model SHA-256: 286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675\nInitialization: success (378 ms)\nInference completed: 0\nInfere"
+    },
+    {
+      "name": "engine reports pinned model revision and SHA",
+      "ok": true,
+      "detail": "{\"modelVersion\": \"v0.10-preview\", \"modelSha256\": \"286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675\", \"ready\": true}"
+    },
+    {
+      "name": "no horizontal overflow on a narrow viewport",
+      "ok": true,
+      "detail": "False"
+    },
+    {
+      "name": "automatic site-exit setting saves explicit_only",
+      "ok": true,
+      "detail": "saved"
+    },
+    {
+      "name": "automatic site-exit setting persists after reload",
+      "ok": true,
+      "detail": "explicit_only"
+    },
+    {
+      "name": "no console errors on the settings page",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "AI block page explains the AI redirect",
+      "ok": true,
+      "detail": "18+\nPornGuard AI\n\nBrowse Safe. Stay Focused.\n\nAI Protection Triggered\n\nPornGuard AI detected content matching your protection settings and left the website.\n\nDetected category: Explicit content.\n\n\ud83d\udee1\ufe0f\nA"
+    },
+    {
+      "name": "adult static ruleset is enabled in the browser",
+      "ok": true,
+      "detail": "['adult']"
+    },
+    {
+      "name": "stored adult ruleset health is enabled with no error",
+      "ok": true,
+      "detail": "{'checkedAt': 1797999516609, 'enabled': True, 'error': '', 'id': 'adult', 'remainingStaticRuleCount': 329460, 'requested': True}"
+    },
+    {
+      "name": "dynamic rules are active in redirect mode with no rule error",
+      "ok": true,
+      "detail": "{'ruleMode': 'redirect', 'ruleError': '', 'dynamic': 66}"
+    },
+    {
+      "name": "xhamster.com root matches a block rule",
+      "ok": true,
+      "detail": "[{'id': 4, 'ruleset': '_dynamic', 'priority': None}]"
+    },
+    {
+      "name": "www.xhamster.com matches the same block rule",
+      "ok": true,
+      "detail": "[{'id': 4, 'ruleset': '_dynamic', 'priority': None}]"
+    },
+    {
+      "name": "media.xhamster.com subdomain matches the same block rule",
+      "ok": true,
+      "detail": "[{'id': 4, 'ruleset': '_dynamic', 'priority': None}]"
+    },
+    {
+      "name": "clean domain example.org has no match",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "look-alike xhamster.com.evil.test does not match the adult domain-list rule",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "hotmaals.art root matches a packaged block rule",
+      "ok": true,
+      "detail": "[{'id': 64, 'ruleset': '_dynamic', 'priority': None}]"
+    },
+    {
+      "name": "www.hotmaals.art matches the same packaged block rule",
+      "ok": true,
+      "detail": "{'root': [{'id': 64, 'ruleset': '_dynamic', 'priority': None}], 'www': [{'id': 64, 'ruleset': '_dynamic', 'priority': None}]}"
+    },
+    {
+      "name": "look-alike hotmaals.art.evil.test does not match the adult domain-list rule",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "allowlisted website is allowed by a priority-300 allow rule",
+      "ok": true,
+      "detail": "{'matched': [{'ruleId': 1, 'rulesetId': '_dynamic'}], 'top': {'ruleId': 1, 'rulesetId': '_dynamic'}, 'allowRuleId': 1}"
+    }
+  ],
+  "screenshots": {
+    "settings_desktop": "evidence/sprint32_3/screenshots/settings_desktop_chrome.png",
+    "ai_engine": "evidence/sprint32_3/screenshots/ai_engine_chrome.png",
+    "settings_narrow": "evidence/sprint32_3/screenshots/settings_narrow_chrome.png",
+    "block_page": "evidence/sprint32_3/screenshots/block_page_chrome.png"
+  },
+  "browser": "chrome",
+  "started_at": "2026-12-23T04:18:24Z",
+  "partial": false,
+  "timeline": [
+    {
+      "stage": "zip verify and extract",
+      "ok": true,
+      "elapsed_s": 0.34
+    },
+    {
+      "stage": "browser connection (exact ZIP)",
+      "ok": true,
+      "elapsed_s": 2.85
+    },
+    {
+      "stage": "extension identification (exact ZIP)",
+      "ok": true,
+      "elapsed_s": 0.53,
+      "detail": "nkoagjpaafnmkeglbigdnajpnenppabp"
+    },
+    {
+      "stage": "options page loading",
+      "ok": true,
+      "elapsed_s": 1.28
+    },
+    {
+      "stage": "settings UI checks",
+      "ok": true,
+      "elapsed_s": 0.01
+    },
+    {
+      "stage": "engine status before initialization",
+      "ok": true,
+      "elapsed_s": 0.0
+    },
+    {
+      "stage": "engine warm-up",
+      "ok": true,
+      "elapsed_s": 0.0
+    },
+    {
+      "stage": "engine ready-state polling",
+      "ok": true,
+      "elapsed_s": 0.52,
+      "detail": "attempts=1"
+    },
+    {
+      "stage": "engine status after initialization",
+      "ok": true,
+      "elapsed_s": 0.0
+    },
+    {
+      "stage": "screenshots and layout checks",
+      "ok": true,
+      "elapsed_s": 1.37
+    },
+    {
+      "stage": "site-exit setting persistence",
+      "ok": true,
+      "elapsed_s": 1.14
+    },
+    {
+      "stage": "console error check",
+      "ok": true,
+      "elapsed_s": 0.0
+    },
+    {
+      "stage": "AI block page check",
+      "ok": true,
+      "elapsed_s": 2.15
+    },
+    {
+      "stage": "browser connection (rules copy)",
+      "ok": true,
+      "elapsed_s": 2.94
+    },
+    {
+      "stage": "extension identification (rules copy)",
+      "ok": true,
+      "elapsed_s": 0.51,
+      "detail": "gabiaggphiggpeciajofjegegcdboojn"
+    },
+    {
+      "stage": "DNR checks",
+      "ok": true,
+      "elapsed_s": 1.52
+    },
+    {
+      "stage": "allowlist check",
+      "ok": true,
+      "elapsed_s": 0.34
+    }
+  ],
+  "last_completed_stage": "allowlist check",
+  "failed_stage": null,
+  "browser_logs": {},
+  "current_stage": null,
+  "zip_sha256": "5ccd83f637f28530ae410599248a32fb21a5e51f6fc41c17771658c9ea1fbea0",
+  "zip_size": 27432154,
+  "zip_file_count": 89,
+  "connect_stage_exact": "connected",
+  "browser_version": "Chrome/159.0.8154.113",
+  "ui_dom": {
+    "uploadControls": [],
+    "modelFreeCopy": false,
+    "placeholders": [],
+    "siteExitOptions": [
+      "off",
+      "explicit_only",
+      "explicit_and_suggestive"
+    ],
+    "siteExitValue": "explicit_and_suggestive",
+    "modeOptions": [
+      "blur",
+      "hide"
+    ],
+    "advancedHasDiagnostics": true,
+    "advancedHasBackup": true,
+    "stateText": "AI ready \u00b7 0 flagged items remembered",
+    "ruleBannerHidden": true,
+    "overflowDesktop": false,
+    "engineHeading": "AI engine"
+  },
+  "engine_status_before": {
+    "ready": true,
+    "loading": false,
+    "unavailable": null,
+    "modelFree": false,
+    "provider": "notsosafety-nano-experimental",
+    "providerAllowlisted": true,
+    "model": "notsosafety-nano",
+    "modelVersion": "v0.10-preview",
+    "modelSha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+    "evidenceSchema": "pornguard-evidence/1",
+    "queue": 0,
+    "labels": 4,
+    "threads": 1,
+    "executionProvider": "wasm",
+    "runtime": {
+      "executionProvider": "wasm",
+      "configuredExecutionProvider": "wasm",
+      "confirmedExecutionProvider": null,
+      "initialization": {
+        "startedAt": 1797999508098,
+        "ms": 378,
+        "outcome": "success",
+        "error": ""
+      },
+      "inferenceCompleted": 0,
+      "inferenceFailed": 0,
+      "avgInferenceMs": null,
+      "maxInferenceMs": null,
+      "timeouts": 0,
+      "queueFailures": 0,
+      "queueMax": 8,
+      "queueWaitCount": 0,
+      "queueWaitAvgMs": null,
+      "queueWaitMaxMs": null,
+      "latencySamplesMs": [],
+      "rejectedLateResults": 0,
+      "stalledProviders": 0,
+      "providerRecreations": 0,
+      "preprocessingCompleted": 0,
+      "avgPreprocessingMs": null,
+      "modelInferenceCompleted": 0,
+      "avgModelInferenceMs": null
+    },
+    "videoCapabilities": {
+      "poster": true,
+      "frameSampling": true
+    },
+    "remembered": 0
+  },
+  "warm_button_clicked": true,
+  "ready_poll": {
+    "attempts": 1,
+    "ready": true,
+    "last_text": "AI engine ready",
+    "last_error": null
+  },
+  "engine_status_after": {
+    "ready": true,
+    "loading": false,
+    "unavailable": null,
+    "modelFree": false,
+    "provider": "notsosafety-nano-experimental",
+    "providerAllowlisted": true,
+    "model": "notsosafety-nano",
+    "modelVersion": "v0.10-preview",
+    "modelSha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+    "evidenceSchema": "pornguard-evidence/1",
+    "queue": 0,
+    "labels": 4,
+    "threads": 1,
+    "executionProvider": "wasm",
+    "runtime": {
+      "executionProvider": "wasm",
+      "configuredExecutionProvider": "wasm",
+      "confirmedExecutionProvider": null,
+      "initialization": {
+        "startedAt": 1797999508098,
+        "ms": 378,
+        "outcome": "success",
+        "error": ""
+      },
+      "inferenceCompleted": 0,
+      "inferenceFailed": 0,
+      "avgInferenceMs": null,
+      "maxInferenceMs": null,
+      "timeouts": 0,
+      "queueFailures": 0,
+      "queueMax": 8,
+      "queueWaitCount": 0,
+      "queueWaitAvgMs": null,
+      "queueWaitMaxMs": null,
+      "latencySamplesMs": [],
+      "rejectedLateResults": 0,
+      "stalledProviders": 0,
+      "providerRecreations": 0,
+      "preprocessingCompleted": 0,
+      "avgPreprocessingMs": null,
+      "modelInferenceCompleted": 0,
+      "avgModelInferenceMs": null
+    },
+    "videoCapabilities": {
+      "poster": true,
+      "frameSampling": true
+    },
+    "remembered": 0
+  },
+  "ui_diagnostics_text": "Model: v0.10-preview\nStatus: Ready \u2014 packaged model loaded and integrity check passed\nProvider: notsosafety-nano-experimental\nExecution provider: wasm\nPinned model SHA-256: 286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675\nInitialization: success (378 ms)\nInference completed: 0\nInference failed: 0\nAverage inference: No scans yet\nVideo frames supported: Yes",
+  "console_errors": [],
+  "block_page_text": "18+\nPornGuard AI\n\nBrowse Safe. Stay Focused.\n\nAI Protection Triggered\n\nPornGuard AI detected content matching your protection settings and left the website.\n\nDetected category: Explicit content.\n\n\ud83d\udee1\ufe0f\nAI-Powered Protection\n\ud83d\udd12\nPrivacy First\n\ud83e\udde0\nSmart Content Detection\n\ud83c\udfaf\nStay Focused\nOne minute of control now is one hour of calm later.\nClose this tab\nClose tab\n\nIf you believe this is a mistake, you can adjust your settings in the extension.",
+  "connect_stage_rules": "connected",
+  "rules_copy_extension_id": "gabiaggphiggpeciajofjegegcdboojn",
+  "dnr": {
+    "stored": {
+      "adultRulesetStatus": {
+        "checkedAt": 1797999516609,
+        "enabled": true,
+        "error": "",
+        "id": "adult",
+        "remainingStaticRuleCount": 329460,
+        "requested": true
+      },
+      "ruleCount": 66,
+      "ruleError": "",
+      "ruleMode": "redirect"
+    },
+    "enabledRulesets": [
+      "adult"
+    ],
+    "dynamicRuleCount": 66,
+    "matches": {
+      "https://xhamster.com/": [
+        {
+          "id": 4,
+          "ruleset": "_dynamic",
+          "priority": null
+        }
+      ],
+      "https://www.xhamster.com/": [
+        {
+          "id": 4,
+          "ruleset": "_dynamic",
+          "priority": null
+        }
+      ],
+      "https://media.xhamster.com/": [
+        {
+          "id": 4,
+          "ruleset": "_dynamic",
+          "priority": null
+        }
+      ],
+      "https://example.org/": [],
+      "https://xhamster.com.evil.test/": [],
+      "https://pornhub.com/": [
+        {
+          "id": 4,
+          "ruleset": "_dynamic",
+          "priority": null
+        }
+      ],
+      "https://hotmaals.art/": [
+        {
+          "id": 64,
+          "ruleset": "_dynamic",
+          "priority": null
+        }
+      ],
+      "https://www.hotmaals.art/": [
+        {
+          "id": 64,
+          "ruleset": "_dynamic",
+          "priority": null
+        }
+      ],
+      "https://hotmaals.art.evil.test/": []
+    }
+  },
+  "allowlist_match": {
+    "matched": [
+      {
+        "ruleId": 1,
+        "rulesetId": "_dynamic"
+      }
+    ],
+    "top": {
+      "ruleId": 1,
+      "rulesetId": "_dynamic"
+    },
+    "allowRuleId": 1
+  },
+  "elapsed_s": 15.66,
+  "summary": {
+    "passed": 29,
+    "total": 29,
+    "all_pass": true
+  }
+}

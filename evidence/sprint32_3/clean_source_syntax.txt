@@ -1,0 +1,62 @@
+OK extension/activity.js
+OK extension/ai_config.js
+OK extension/ai_config_notsosafety_experimental.js
+OK extension/ai_config_owen_xs.js
+OK extension/ai_orchestrator.js
+OK extension/ai_status.js
+OK extension/background.js
+OK extension/backup.js
+OK extension/blocked.js
+OK extension/bulk_import.js
+OK extension/candidate_adapter_experimental.js
+OK extension/classification_contract_v2.js
+OK extension/commitment.js
+OK extension/content.js
+OK extension/context_fusion.js
+OK extension/context_intelligence.js
+OK extension/dashboard.js
+OK extension/demo.js
+OK extension/diagnostics.js
+OK extension/domains.js
+OK extension/engine.js
+OK extension/engine_owen_xs.js
+OK extension/evidence.js
+OK extension/keywords.js
+OK extension/local_model_loader.js
+OK extension/message_validation.js
+OK extension/model_capabilities.js
+OK extension/model_consensus.js
+OK extension/model_notsosafety.js
+OK extension/model_owen_xs.js
+OK extension/moderation_policy.js
+OK extension/notsosafety_manifest.js
+OK extension/notsosafety_policy.js
+OK extension/offscreen.js
+OK extension/onboarding.js
+OK extension/options.js
+OK extension/policy.js
+OK extension/popup.js
+OK extension/provider_factory.js
+OK extension/provider_factory_experimental.js
+OK extension/provider_factory_public.js
+OK extension/psl_data.js
+OK extension/queue.js
+OK extension/rules.js
+OK extension/settings.js
+OK extension/shorts_settings.js
+OK extension/signed_update.js
+OK extension/site_exit_policy.js
+OK extension/site_export.js
+OK extension/temporal_moderation.js
+FAIL extension/vendor/ort/ort-wasm-simd-threaded.mjs
+60 | ;return moduleRtn}export default ortWasmThreaded;var isPthread=globalThis.self?.name?.startsWith("em-pthread");var isNode=globalThis.process?.versions?.node&&globalThis.process?.type!="renderer";if(isNode)isPthread=(await import("worker_threads")).workerData==="em-pthread";isPthread&&ortWasmThreaded();
+                                                                                                                                                                                                                                          ^
+error: Browser build cannot import() Node.js builtin: "worker_threads". To use Node.js builtins, set target to 'node' or 'bun'
+    at C:\Users\atnkh\.config\freebuff-desktop\local-projects\2fd8040e-954e-490d-9e28-c12da5c22d97\guardian-sprint27-clean-20261223\extension\vendor\ort\ort-wasm-simd-threaded.mjs:60:230
+OK extension/vendor/ort/ort.wasm.min.mjs
+
+NOTE: The browser-target Bun build check passed 51 of 52 files. The only rejection is
+third-party vendor/ort/ort-wasm-simd-threaded.mjs: Bun --target=browser rejects its
+Node detection branch `await import("worker_threads")` at bundle time. That is a
+bundle-target rule, not a syntax error. Bun.Transpiler parsed all 52 files with 0
+failures; see clean_source_syntax_bun_transpiler.json.
