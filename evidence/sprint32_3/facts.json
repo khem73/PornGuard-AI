@@ -58,8 +58,8 @@
   "stevenblack_snapshot_source_url": "https://raw.githubusercontent.com/StevenBlack/hosts/8f043bbc6051809afd4507ccf145aa1e04a56695/alternates/porn-only/hosts",
   "evidence_branch_head": "e095dfd73466...",
   "code_package_commit": "de4dd91380c1a2b6d9384eea8f31017c63a6c922",
-  "branch_head": "pending-commit",
-  "remote_head": "pending-commit",
+  "branch_head": "0611998f087fdf33aa2cae81312f95e10e999cdd",
+  "remote_head": "0611998f087fdf33aa2cae81312f95e10e999cdd",
   "instruction3_live_acceptance_pending": true,
   "live_browser_acceptance_done": false,
   "provisional_status": "CONDITIONALLY ACCEPTED",
@@ -112,5 +112,7 @@
   "chrome_product_browser": "Chrome/159.0.8154.113",
   "live_browser_acceptance_note": "Chrome exact-package product acceptance passed 29/29 for ZIP 5ccd83f6. Edge product acceptance and remaining suites were not run, as instructed.",
   "blocklist_canonical_source_note": "In commit de4dd91, extension/blocklist.txt contains hotmaals.art and is packaged, but canonical blocklist.txt does not. The rebuilt ZIP includes hotmaals.art because build.py zip packages extension/blocklist.txt.",
-  "clean_rebuild_report_path": "evidence/sprint32_3/CLEAN_REBUILD_CHROME_REPORT.md"
+  "clean_rebuild_report_path": "evidence/sprint32_3/CLEAN_REBUILD_CHROME_REPORT.md",
+  "clean_rebuild_commit": "0611998f087fdf33aa2cae81312f95e10e999cdd",
+  "branch_head_note": "Build/evidence commit. A small facts-sync commit follows on the same branch."
 }
