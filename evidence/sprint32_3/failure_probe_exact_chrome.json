@@ -1,0 +1,1175 @@
+{
+  "test": "exact_zip_failure_probe",
+  "purpose": "Exact-package inference failure classification probe. Not an AI accuracy test.",
+  "started_at": "2026-12-23T10:23:34Z",
+  "browser": "chrome",
+  "browser_version": "Google Chrome 159.0.8154.113",
+  "zip": {
+    "path": "dist/pornguard-ai-0.14.2-model-backed.VERIFIED-5ccd83f6.zip",
+    "expected_sha256": "5ccd83f637f28530ae410599248a32fb21a5e51f6fc41c17771658c9ea1fbea0",
+    "expected_model_sha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+    "expected_model_size_bytes": 19870256
+  },
+  "preflight": {
+    "zip": {
+      "path": "C:\\Users\\atnkh\\.config\\freebuff-desktop\\local-projects\\2fd8040e-954e-490d-9e28-c12da5c22d97\\guardian-sprint34-instr5-20261223\\dist\\pornguard-ai-0.14.2-model-backed.VERIFIED-5ccd83f6.zip",
+      "sha256": "5ccd83f637f28530ae410599248a32fb21a5e51f6fc41c17771658c9ea1fbea0",
+      "expected_sha256": "5ccd83f637f28530ae410599248a32fb21a5e51f6fc41c17771658c9ea1fbea0",
+      "size_bytes": 27432154,
+      "expected_size_bytes": 27432154,
+      "file_count": 89,
+      "expected_file_count": 89,
+      "matches_expected": true
+    },
+    "model": {
+      "path": "models/notsosafety-nano.onnx",
+      "exists": true,
+      "sha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+      "expected_sha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+      "size_bytes": 19870256,
+      "expected_size_bytes": 19870256,
+      "matches_expected": true
+    },
+    "manifest": {
+      "path": "manifest.json",
+      "sha256": "6b05d3977c67b1108cbb47b78dc9e20db5a856b30975bfb68fa1abb8eb27f289",
+      "name": "PornGuard AI - Content Blocker",
+      "version": "0.14.2",
+      "manifest_version": 3,
+      "permissions": [
+        "storage",
+        "declarativeNetRequest",
+        "alarms",
+        "offscreen"
+      ],
+      "expected_name": "PornGuard AI - Content Blocker",
+      "expected_version": "0.14.2",
+      "expected_manifest_version": 3,
+      "matches_expected": true
+    },
+    "ok": true
+  },
+  "baseline_case": {
+    "case": "baseline: valid harmless synthetic PNG URL",
+    "request": {
+      "type": "classify",
+      "mediaKind": "image",
+      "url": "http://127.0.0.1:65326/valid.png"
+    },
+    "response": {
+      "verdict": "safe",
+      "explicit_score": 0.007764726877212524,
+      "suggestive_score": 0.009650826454162598,
+      "sensitivity": "medium",
+      "modelVersion": "v0.10-preview",
+      "evidence_present": true,
+      "forceUncertain": false,
+      "orchestration_present": true,
+      "moderationDecision": "allow",
+      "moderationReasonCode": "ordinary-content",
+      "moderationPolicyVersion": "pornguard-moderation-policy/2",
+      "moderationCategory": "ordinary",
+      "moderationProfile": "balanced",
+      "mediaKind": "image"
+    },
+    "verdict": "safe",
+    "elapsed_ms": 500,
+    "activity_delta": {
+      "imagesScanned": 1,
+      "imagesFlagged": 0,
+      "videoFramesScanned": 0,
+      "videoFramesFlagged": 0,
+      "failedInference": 0,
+      "unavailableCaptures": 0,
+      "notScanned": 0,
+      "unavailableBuild": 0,
+      "queueFailures": 0,
+      "timeouts": 0,
+      "latencyCount": 1,
+      "latencyTotalMs": 466,
+      "latencyMaxMs": 466,
+      "latencyLastMs": 466,
+      "failureCodes": {},
+      "avgLatencyMsDelta": 466.0
+    },
+    "runtime_delta": {
+      "inferenceCompleted": 1,
+      "inferenceFailed": 0,
+      "timeouts": 0,
+      "queueFailures": 0,
+      "queueWaitCount": 1,
+      "preprocessingCompleted": 1,
+      "modelInferenceCompleted": 1,
+      "rejectedLateResults": 0,
+      "stalledProviders": 0,
+      "providerRecreations": 0,
+      "latencySamplesCount": 1,
+      "avgInferenceMsAfter": 460,
+      "maxInferenceMsAfter": 460,
+      "avgModelInferenceMsAfter": 442,
+      "avgPreprocessingMsAfter": 12
+    },
+    "pass": true
+  },
+  "cases": [
+    {
+      "case": "decode: corrupt data URL",
+      "request": {
+        "type": "classifyData",
+        "mediaKind": "image",
+        "dataUrl_length": 26,
+        "dataUrl_prefix": "data:image/png;base64,AAAA"
+      },
+      "response": {
+        "error": "ai-failed",
+        "reason": "The source image could not be decoded."
+      },
+      "expected_error_code": "decode-failed",
+      "actual_error_code": "decode-failed",
+      "failure_codes_observed": {
+        "decode-failed": 1
+      },
+      "verdict_if_present": null,
+      "returned_safe": false,
+      "elapsed_ms": 21,
+      "activity_delta": {
+        "imagesScanned": 0,
+        "imagesFlagged": 0,
+        "videoFramesScanned": 0,
+        "videoFramesFlagged": 0,
+        "failedInference": 1,
+        "unavailableCaptures": 0,
+        "notScanned": 0,
+        "unavailableBuild": 0,
+        "queueFailures": 0,
+        "timeouts": 0,
+        "latencyCount": 0,
+        "latencyTotalMs": 0,
+        "latencyMaxMs": 0,
+        "latencyLastMs": 0,
+        "failureCodes": {
+          "decode-failed": 1
+        },
+        "avgLatencyMsDelta": null
+      },
+      "runtime_delta": {
+        "inferenceCompleted": 0,
+        "inferenceFailed": 1,
+        "timeouts": 0,
+        "queueFailures": 0,
+        "queueWaitCount": 1,
+        "preprocessingCompleted": 0,
+        "modelInferenceCompleted": 0,
+        "rejectedLateResults": 0,
+        "stalledProviders": 0,
+        "providerRecreations": 0,
+        "latencySamplesCount": 0,
+        "avgInferenceMsAfter": 460,
+        "maxInferenceMsAfter": 460,
+        "avgModelInferenceMsAfter": 442,
+        "avgPreprocessingMsAfter": 12
+      },
+      "browser_log": "evidence/sprint32_3/failure_probe_exact_chrome_browser.log",
+      "pass": true
+    },
+    {
+      "case": "decode: invalid PNG header",
+      "request": {
+        "type": "classify",
+        "mediaKind": "image",
+        "url": "http://127.0.0.1:65326/junk.png"
+      },
+      "response": {
+        "error": "ai-failed",
+        "reason": "The source image could not be decoded."
+      },
+      "expected_error_code": "decode-failed",
+      "actual_error_code": "decode-failed",
+      "failure_codes_observed": {
+        "decode-failed": 1
+      },
+      "verdict_if_present": null,
+      "returned_safe": false,
+      "elapsed_ms": 24,
+      "activity_delta": {
+        "imagesScanned": 0,
+        "imagesFlagged": 0,
+        "videoFramesScanned": 0,
+        "videoFramesFlagged": 0,
+        "failedInference": 1,
+        "unavailableCaptures": 0,
+        "notScanned": 0,
+        "unavailableBuild": 0,
+        "queueFailures": 0,
+        "timeouts": 0,
+        "latencyCount": 0,
+        "latencyTotalMs": 0,
+        "latencyMaxMs": 0,
+        "latencyLastMs": 0,
+        "failureCodes": {
+          "decode-failed": 1
+        },
+        "avgLatencyMsDelta": null
+      },
+      "runtime_delta": {
+        "inferenceCompleted": 0,
+        "inferenceFailed": 1,
+        "timeouts": 0,
+        "queueFailures": 0,
+        "queueWaitCount": 1,
+        "preprocessingCompleted": 0,
+        "modelInferenceCompleted": 0,
+        "rejectedLateResults": 0,
+        "stalledProviders": 0,
+        "providerRecreations": 0,
+        "latencySamplesCount": 0,
+        "avgInferenceMsAfter": 460,
+        "maxInferenceMsAfter": 460,
+        "avgModelInferenceMsAfter": 442,
+        "avgPreprocessingMsAfter": 12
+      },
+      "browser_log": "evidence/sprint32_3/failure_probe_exact_chrome_browser.log",
+      "pass": true
+    },
+    {
+      "case": "decode: text response presented as an image",
+      "request": {
+        "type": "classify",
+        "mediaKind": "image",
+        "url": "http://127.0.0.1:65326/text.png"
+      },
+      "response": {
+        "error": "ai-failed",
+        "reason": "The source image could not be decoded."
+      },
+      "expected_error_code": "decode-failed",
+      "actual_error_code": "decode-failed",
+      "failure_codes_observed": {
+        "decode-failed": 1
+      },
+      "verdict_if_present": null,
+      "returned_safe": false,
+      "elapsed_ms": 32,
+      "activity_delta": {
+        "imagesScanned": 0,
+        "imagesFlagged": 0,
+        "videoFramesScanned": 0,
+        "videoFramesFlagged": 0,
+        "failedInference": 1,
+        "unavailableCaptures": 0,
+        "notScanned": 0,
+        "unavailableBuild": 0,
+        "queueFailures": 0,
+        "timeouts": 0,
+        "latencyCount": 0,
+        "latencyTotalMs": 0,
+        "latencyMaxMs": 0,
+        "latencyLastMs": 0,
+        "failureCodes": {
+          "decode-failed": 1
+        },
+        "avgLatencyMsDelta": null
+      },
+      "runtime_delta": {
+        "inferenceCompleted": 0,
+        "inferenceFailed": 1,
+        "timeouts": 0,
+        "queueFailures": 0,
+        "queueWaitCount": 1,
+        "preprocessingCompleted": 0,
+        "modelInferenceCompleted": 0,
+        "rejectedLateResults": 0,
+        "stalledProviders": 0,
+        "providerRecreations": 0,
+        "latencySamplesCount": 0,
+        "avgInferenceMsAfter": 460,
+        "maxInferenceMsAfter": 460,
+        "avgModelInferenceMsAfter": 442,
+        "avgPreprocessingMsAfter": 12
+      },
+      "browser_log": "evidence/sprint32_3/failure_probe_exact_chrome_browser.log",
+      "pass": true
+    },
+    {
+      "case": "fetch: HTTP 404",
+      "request": {
+        "type": "classify",
+        "mediaKind": "image",
+        "url": "http://127.0.0.1:65326/404.png"
+      },
+      "response": {
+        "error": "fetch-failed"
+      },
+      "expected_error_code": "fetch-failed",
+      "actual_error_code": "fetch-failed",
+      "failure_codes_observed": {
+        "fetch-failed": 1
+      },
+      "verdict_if_present": null,
+      "returned_safe": false,
+      "elapsed_ms": 13,
+      "activity_delta": {
+        "imagesScanned": 0,
+        "imagesFlagged": 0,
+        "videoFramesScanned": 0,
+        "videoFramesFlagged": 0,
+        "failedInference": 1,
+        "unavailableCaptures": 0,
+        "notScanned": 0,
+        "unavailableBuild": 0,
+        "queueFailures": 0,
+        "timeouts": 0,
+        "latencyCount": 0,
+        "latencyTotalMs": 0,
+        "latencyMaxMs": 0,
+        "latencyLastMs": 0,
+        "failureCodes": {
+          "fetch-failed": 1
+        },
+        "avgLatencyMsDelta": null
+      },
+      "runtime_delta": {
+        "inferenceCompleted": 0,
+        "inferenceFailed": 0,
+        "timeouts": 0,
+        "queueFailures": 0,
+        "queueWaitCount": 0,
+        "preprocessingCompleted": 0,
+        "modelInferenceCompleted": 0,
+        "rejectedLateResults": 0,
+        "stalledProviders": 0,
+        "providerRecreations": 0,
+        "latencySamplesCount": 0,
+        "avgInferenceMsAfter": 460,
+        "maxInferenceMsAfter": 460,
+        "avgModelInferenceMsAfter": 442,
+        "avgPreprocessingMsAfter": 12
+      },
+      "browser_log": "evidence/sprint32_3/failure_probe_exact_chrome_browser.log",
+      "pass": true
+    },
+    {
+      "case": "fetch: HTTP 500",
+      "request": {
+        "type": "classify",
+        "mediaKind": "image",
+        "url": "http://127.0.0.1:65326/500.png"
+      },
+      "response": {
+        "error": "fetch-failed"
+      },
+      "expected_error_code": "fetch-failed",
+      "actual_error_code": "fetch-failed",
+      "failure_codes_observed": {
+        "fetch-failed": 1
+      },
+      "verdict_if_present": null,
+      "returned_safe": false,
+      "elapsed_ms": 10,
+      "activity_delta": {
+        "imagesScanned": 0,
+        "imagesFlagged": 0,
+        "videoFramesScanned": 0,
+        "videoFramesFlagged": 0,
+        "failedInference": 1,
+        "unavailableCaptures": 0,
+        "notScanned": 0,
+        "unavailableBuild": 0,
+        "queueFailures": 0,
+        "timeouts": 0,
+        "latencyCount": 0,
+        "latencyTotalMs": 0,
+        "latencyMaxMs": 0,
+        "latencyLastMs": 0,
+        "failureCodes": {
+          "fetch-failed": 1
+        },
+        "avgLatencyMsDelta": null
+      },
+      "runtime_delta": {
+        "inferenceCompleted": 0,
+        "inferenceFailed": 0,
+        "timeouts": 0,
+        "queueFailures": 0,
+        "queueWaitCount": 0,
+        "preprocessingCompleted": 0,
+        "modelInferenceCompleted": 0,
+        "rejectedLateResults": 0,
+        "stalledProviders": 0,
+        "providerRecreations": 0,
+        "latencySamplesCount": 0,
+        "avgInferenceMsAfter": 460,
+        "maxInferenceMsAfter": 460,
+        "avgModelInferenceMsAfter": 442,
+        "avgPreprocessingMsAfter": 12
+      },
+      "browser_log": "evidence/sprint32_3/failure_probe_exact_chrome_browser.log",
+      "pass": true
+    },
+    {
+      "case": "fetch: unreachable loopback port",
+      "request": {
+        "type": "classify",
+        "mediaKind": "image",
+        "url": "http://127.0.0.1:65327/nope.png"
+      },
+      "response": {
+        "error": "fetch-failed"
+      },
+      "expected_error_code": "fetch-failed",
+      "actual_error_code": "fetch-failed",
+      "failure_codes_observed": {
+        "fetch-failed": 1
+      },
+      "verdict_if_present": null,
+      "returned_safe": false,
+      "elapsed_ms": 8,
+      "activity_delta": {
+        "imagesScanned": 0,
+        "imagesFlagged": 0,
+        "videoFramesScanned": 0,
+        "videoFramesFlagged": 0,
+        "failedInference": 1,
+        "unavailableCaptures": 0,
+        "notScanned": 0,
+        "unavailableBuild": 0,
+        "queueFailures": 0,
+        "timeouts": 0,
+        "latencyCount": 0,
+        "latencyTotalMs": 0,
+        "latencyMaxMs": 0,
+        "latencyLastMs": 0,
+        "failureCodes": {
+          "fetch-failed": 1
+        },
+        "avgLatencyMsDelta": null
+      },
+      "runtime_delta": {
+        "inferenceCompleted": 0,
+        "inferenceFailed": 0,
+        "timeouts": 0,
+        "queueFailures": 0,
+        "queueWaitCount": 0,
+        "preprocessingCompleted": 0,
+        "modelInferenceCompleted": 0,
+        "rejectedLateResults": 0,
+        "stalledProviders": 0,
+        "providerRecreations": 0,
+        "latencySamplesCount": 0,
+        "avgInferenceMsAfter": 460,
+        "maxInferenceMsAfter": 460,
+        "avgModelInferenceMsAfter": 442,
+        "avgPreprocessingMsAfter": 12
+      },
+      "browser_log": "evidence/sprint32_3/failure_probe_exact_chrome_browser.log",
+      "pass": true
+    },
+    {
+      "case": "empty: 0-byte image response",
+      "request": {
+        "type": "classify",
+        "mediaKind": "image",
+        "url": "http://127.0.0.1:65326/empty.png"
+      },
+      "response": {
+        "error": "empty"
+      },
+      "expected_error_code": "empty",
+      "actual_error_code": "empty",
+      "failure_codes_observed": {
+        "empty": 1
+      },
+      "verdict_if_present": null,
+      "returned_safe": false,
+      "elapsed_ms": 15,
+      "activity_delta": {
+        "imagesScanned": 0,
+        "imagesFlagged": 0,
+        "videoFramesScanned": 0,
+        "videoFramesFlagged": 0,
+        "failedInference": 1,
+        "unavailableCaptures": 0,
+        "notScanned": 0,
+        "unavailableBuild": 0,
+        "queueFailures": 0,
+        "timeouts": 0,
+        "latencyCount": 0,
+        "latencyTotalMs": 0,
+        "latencyMaxMs": 0,
+        "latencyLastMs": 0,
+        "failureCodes": {
+          "empty": 1
+        },
+        "avgLatencyMsDelta": null
+      },
+      "runtime_delta": {
+        "inferenceCompleted": 0,
+        "inferenceFailed": 0,
+        "timeouts": 0,
+        "queueFailures": 0,
+        "queueWaitCount": 0,
+        "preprocessingCompleted": 0,
+        "modelInferenceCompleted": 0,
+        "rejectedLateResults": 0,
+        "stalledProviders": 0,
+        "providerRecreations": 0,
+        "latencySamplesCount": 0,
+        "avgInferenceMsAfter": 460,
+        "maxInferenceMsAfter": 460,
+        "avgModelInferenceMsAfter": 442,
+        "avgPreprocessingMsAfter": 12
+      },
+      "browser_log": "evidence/sprint32_3/failure_probe_exact_chrome_browser.log",
+      "pass": true
+    },
+    {
+      "case": "too-large: 13 MiB image response",
+      "request": {
+        "type": "classify",
+        "mediaKind": "image",
+        "url": "http://127.0.0.1:65326/large.bin"
+      },
+      "response": {
+        "error": "too-large"
+      },
+      "expected_error_code": "too-large",
+      "actual_error_code": "too-large",
+      "failure_codes_observed": {
+        "too-large": 1
+      },
+      "verdict_if_present": null,
+      "returned_safe": false,
+      "elapsed_ms": 122,
+      "activity_delta": {
+        "imagesScanned": 0,
+        "imagesFlagged": 0,
+        "videoFramesScanned": 0,
+        "videoFramesFlagged": 0,
+        "failedInference": 1,
+        "unavailableCaptures": 0,
+        "notScanned": 0,
+        "unavailableBuild": 0,
+        "queueFailures": 0,
+        "timeouts": 0,
+        "latencyCount": 0,
+        "latencyTotalMs": 0,
+        "latencyMaxMs": 0,
+        "latencyLastMs": 0,
+        "failureCodes": {
+          "too-large": 1
+        },
+        "avgLatencyMsDelta": null
+      },
+      "runtime_delta": {
+        "inferenceCompleted": 0,
+        "inferenceFailed": 0,
+        "timeouts": 0,
+        "queueFailures": 0,
+        "queueWaitCount": 0,
+        "preprocessingCompleted": 0,
+        "modelInferenceCompleted": 0,
+        "rejectedLateResults": 0,
+        "stalledProviders": 0,
+        "providerRecreations": 0,
+        "latencySamplesCount": 0,
+        "avgInferenceMsAfter": 460,
+        "maxInferenceMsAfter": 460,
+        "avgModelInferenceMsAfter": 442,
+        "avgPreprocessingMsAfter": 12
+      },
+      "browser_log": "evidence/sprint32_3/failure_probe_exact_chrome_browser.log",
+      "pass": true
+    },
+    {
+      "case": "invalid request: oversized data URL (20 MiB + 64 bytes)",
+      "request": {
+        "type": "classifyData",
+        "mediaKind": "image",
+        "dataUrl_length": 20971606,
+        "dataUrl_prefix": "data:image/png;base64,AAAA...",
+        "note": "oversized data URL built in page context; not printed in full"
+      },
+      "response": {
+        "error": "invalid-request",
+        "reason": "payload-too-large"
+      },
+      "expected_error_code": "invalid-request",
+      "actual_error_code": "invalid-request",
+      "failure_codes_observed": {},
+      "verdict_if_present": null,
+      "returned_safe": false,
+      "elapsed_ms": 573,
+      "activity_delta": {
+        "imagesScanned": 0,
+        "imagesFlagged": 0,
+        "videoFramesScanned": 0,
+        "videoFramesFlagged": 0,
+        "failedInference": 0,
+        "unavailableCaptures": 0,
+        "notScanned": 0,
+        "unavailableBuild": 0,
+        "queueFailures": 0,
+        "timeouts": 0,
+        "latencyCount": 0,
+        "latencyTotalMs": 0,
+        "latencyMaxMs": 0,
+        "latencyLastMs": 0,
+        "failureCodes": {},
+        "avgLatencyMsDelta": null
+      },
+      "runtime_delta": {
+        "inferenceCompleted": 0,
+        "inferenceFailed": 0,
+        "timeouts": 0,
+        "queueFailures": 0,
+        "queueWaitCount": 0,
+        "preprocessingCompleted": 0,
+        "modelInferenceCompleted": 0,
+        "rejectedLateResults": 0,
+        "stalledProviders": 0,
+        "providerRecreations": 0,
+        "latencySamplesCount": 0,
+        "avgInferenceMsAfter": 460,
+        "maxInferenceMsAfter": 460,
+        "avgModelInferenceMsAfter": 442,
+        "avgPreprocessingMsAfter": 12
+      },
+      "browser_log": "evidence/sprint32_3/failure_probe_exact_chrome_browser.log",
+      "pass": true
+    },
+    {
+      "case": "queue: 24 concurrent classifyData requests (bounded queue cap 8)",
+      "request": {
+        "count": 24,
+        "message_type": "classifyData",
+        "mediaKind": "image",
+        "dataUrl_fixture": "harmless synthetic gradient PNG",
+        "dataUrl_length": 1338
+      },
+      "responses": [
+        {
+          "verdict": "safe"
+        },
+        {
+          "verdict": "safe"
+        },
+        {
+          "verdict": "safe"
+        },
+        {
+          "verdict": "safe"
+        },
+        {
+          "verdict": "safe"
+        },
+        {
+          "verdict": "safe"
+        },
+        {
+          "verdict": "safe"
+        },
+        {
+          "verdict": "safe"
+        },
+        {
+          "verdict": "safe"
+        },
+        {
+          "error": "busy"
+        },
+        {
+          "error": "busy"
+        },
+        {
+          "error": "busy"
+        },
+        {
+          "error": "busy"
+        },
+        {
+          "error": "busy"
+        },
+        {
+          "error": "busy"
+        },
+        {
+          "error": "busy"
+        },
+        {
+          "error": "busy"
+        },
+        {
+          "error": "busy"
+        },
+        {
+          "error": "busy"
+        },
+        {
+          "error": "busy"
+        },
+        {
+          "error": "busy"
+        },
+        {
+          "error": "busy"
+        },
+        {
+          "error": "busy"
+        },
+        {
+          "error": "busy"
+        }
+      ],
+      "requests": 24,
+      "busy_responses": 15,
+      "completed_responses": 9,
+      "completed_activity_responses": 9,
+      "completed_verdict_counts": {
+        "safe": 9
+      },
+      "other_responses": [],
+      "expected_error_code": "valid structured verdict or explicit busy",
+      "actual_error_code": {
+        "busy": 15,
+        "completed": 9,
+        "other": 0
+      },
+      "verdict_if_present": {
+        "busy_verdict_present": false
+      },
+      "elapsed_ms": 3248,
+      "activity_delta": {
+        "imagesScanned": 9,
+        "imagesFlagged": 0,
+        "videoFramesScanned": 0,
+        "videoFramesFlagged": 0,
+        "failedInference": 0,
+        "unavailableCaptures": 0,
+        "notScanned": 0,
+        "unavailableBuild": 0,
+        "queueFailures": 15,
+        "timeouts": 0,
+        "latencyCount": 9,
+        "latencyTotalMs": 15122,
+        "latencyMaxMs": 2735,
+        "latencyLastMs": 2735,
+        "failureCodes": {},
+        "avgLatencyMsDelta": 1680.22
+      },
+      "runtime_delta": {
+        "inferenceCompleted": 9,
+        "inferenceFailed": 0,
+        "timeouts": 0,
+        "queueFailures": 15,
+        "queueWaitCount": 9,
+        "preprocessingCompleted": 9,
+        "modelInferenceCompleted": 9,
+        "rejectedLateResults": 0,
+        "stalledProviders": 0,
+        "providerRecreations": 0,
+        "latencySamplesCount": 9,
+        "avgInferenceMsAfter": 365,
+        "maxInferenceMsAfter": 460,
+        "avgModelInferenceMsAfter": 355,
+        "avgPreprocessingMsAfter": 5
+      },
+      "accounted_all_24": true,
+      "activity_consistency": true,
+      "runtime_consistency": true,
+      "browser_log": "evidence/sprint32_3/failure_probe_exact_chrome_browser.log",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "extension_source": "extracted exact verified ZIP (not the repository extension folder); no modifications",
+  "local_server": {
+    "base_url": "http://127.0.0.1:65326",
+    "loopback_only": true,
+    "endpoints": {
+      "/valid.png": "200 image/png harmless synthetic gradient PNG",
+      "/junk.png": "200 image/png invalid PNG header bytes",
+      "/text.png": "200 image/png plain text bytes presented as an image",
+      "/404.png": "404 text/plain",
+      "/500.png": "500 text/plain",
+      "/empty.png": "200 image/png empty body",
+      "/large.bin": "200 image/png 13 MiB body (>12 MiB limit)"
+    }
+  },
+  "fixtures": {
+    "valid_png": {
+      "name": "harmless_synthetic_gradient_png",
+      "width": 160,
+      "height": 120,
+      "bytes": 985,
+      "sha256": "4512b11e6f4dfd8ab82f3c8a996fb0bc1c76807c651103908335e7b031b38520"
+    },
+    "large_png_like_body": {
+      "bytes": 13631496,
+      "note": "13 MiB synthetic body"
+    }
+  },
+  "unreachable_loopback": {
+    "host": "127.0.0.1",
+    "port": 65327,
+    "listening": false
+  },
+  "extension": {
+    "extension_id": "khnjmaheglejdnjdahmcpbfhgjmfdbnc",
+    "extension_page": "chrome-extension://khnjmaheglejdnjdahmcpbfhgjmfdbnc/options.html",
+    "loaded_manifest": {
+      "id": "khnjmaheglejdnjdahmcpbfhgjmfdbnc",
+      "name": "PornGuard AI - Content Blocker",
+      "version": "0.14.2",
+      "manifest_version": 3,
+      "permissions": [
+        "storage",
+        "declarativeNetRequest",
+        "alarms",
+        "offscreen"
+      ]
+    },
+    "identity_verified_from_origin_page": true,
+    "loaded_manifest_matches_preflight": true,
+    "test_only_manifest_permission_added": false
+  },
+  "default_settings": {
+    "protectionToggleChecked": true,
+    "adultBlockingToggleChecked": true,
+    "storedSettingsPresent": false,
+    "storedEnabled": null,
+    "storedBlockAdult": null
+  },
+  "warmup": {
+    "response": {
+      "ready": true,
+      "ms": 1564
+    },
+    "elapsed_ms": 1679
+  },
+  "ready_poll": {
+    "attempts": 1,
+    "ready": true,
+    "elapsed_ms": 23,
+    "last_status": {
+      "ready": true,
+      "loading": false,
+      "unavailable": null,
+      "modelFree": false,
+      "provider": "notsosafety-nano-experimental",
+      "providerAllowlisted": true,
+      "model": "notsosafety-nano",
+      "modelVersion": "v0.10-preview",
+      "modelSha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+      "evidenceSchema": "pornguard-evidence/1",
+      "queue": 0,
+      "labels": 4,
+      "threads": 1,
+      "executionProvider": "wasm",
+      "runtime": {
+        "executionProvider": "wasm",
+        "configuredExecutionProvider": "wasm",
+        "confirmedExecutionProvider": null,
+        "initialization": {
+          "startedAt": 1798021423815,
+          "ms": 1568,
+          "outcome": "success",
+          "error": ""
+        },
+        "inferenceCompleted": 0,
+        "inferenceFailed": 0,
+        "avgInferenceMs": null,
+        "maxInferenceMs": null,
+        "timeouts": 0,
+        "queueFailures": 0,
+        "queueMax": 8,
+        "queueWaitCount": 0,
+        "queueWaitAvgMs": null,
+        "queueWaitMaxMs": null,
+        "latencySamplesMs": [],
+        "rejectedLateResults": 0,
+        "stalledProviders": 0,
+        "providerRecreations": 0,
+        "preprocessingCompleted": 0,
+        "avgPreprocessingMs": null,
+        "modelInferenceCompleted": 0,
+        "avgModelInferenceMs": null
+      },
+      "videoCapabilities": {
+        "poster": true,
+        "frameSampling": true
+      },
+      "remembered": 0
+    }
+  },
+  "engine_initialization": {
+    "warmup_response": {
+      "ready": true,
+      "ms": 1564
+    },
+    "ready_poll_attempts": 1,
+    "ready_poll_ms": 23,
+    "runtime_initialization": {
+      "startedAt": 1798021423815,
+      "ms": 1568,
+      "outcome": "success",
+      "error": ""
+    },
+    "provider": "notsosafety-nano-experimental",
+    "model": "notsosafety-nano",
+    "model_version": "v0.10-preview",
+    "model_sha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+    "execution_provider": "wasm"
+  },
+  "before_test": {
+    "activity": {
+      "imagesScanned": 0,
+      "imagesFlagged": 0,
+      "videoFramesScanned": 0,
+      "videoFramesFlagged": 0,
+      "failedInference": 0,
+      "unavailableCaptures": 0,
+      "notScanned": 0,
+      "unavailableBuild": 0,
+      "queueFailures": 0,
+      "timeouts": 0,
+      "latencyCount": 0,
+      "latencyTotalMs": 0,
+      "latencyMaxMs": 0,
+      "latencyLastMs": 0,
+      "failureCodes": {}
+    },
+    "activity_raw": {},
+    "runtime_counters": {
+      "inferenceCompleted": 0,
+      "inferenceFailed": 0,
+      "timeouts": 0,
+      "queueFailures": 0,
+      "queueWaitCount": 0,
+      "preprocessingCompleted": 0,
+      "modelInferenceCompleted": 0,
+      "rejectedLateResults": 0,
+      "stalledProviders": 0,
+      "providerRecreations": 0,
+      "avgInferenceMs": null,
+      "maxInferenceMs": null,
+      "avgPreprocessingMs": null,
+      "avgModelInferenceMs": null,
+      "queueWaitAvgMs": null,
+      "queueWaitMaxMs": null,
+      "latencySamplesCount": 0,
+      "executionProvider": "wasm",
+      "initialization": {
+        "startedAt": 1798021423815,
+        "ms": 1568,
+        "outcome": "success",
+        "error": ""
+      },
+      "exposedKeys": [
+        "avgInferenceMs",
+        "avgModelInferenceMs",
+        "avgPreprocessingMs",
+        "configuredExecutionProvider",
+        "confirmedExecutionProvider",
+        "executionProvider",
+        "inferenceCompleted",
+        "inferenceFailed",
+        "initialization",
+        "latencySamplesMs",
+        "maxInferenceMs",
+        "modelInferenceCompleted",
+        "preprocessingCompleted",
+        "providerRecreations",
+        "queueFailures",
+        "queueMax",
+        "queueWaitAvgMs",
+        "queueWaitCount",
+        "queueWaitMaxMs",
+        "rejectedLateResults",
+        "stalledProviders",
+        "timeouts"
+      ]
+    }
+  },
+  "engine_status_end": {
+    "ready": true,
+    "loading": false,
+    "unavailable": null,
+    "modelFree": false,
+    "provider": "notsosafety-nano-experimental",
+    "providerAllowlisted": true,
+    "model": "notsosafety-nano",
+    "modelVersion": "v0.10-preview",
+    "modelSha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+    "evidenceSchema": "pornguard-evidence/1",
+    "queue": 0,
+    "labels": 4,
+    "threads": 1,
+    "executionProvider": "wasm",
+    "runtime": {
+      "executionProvider": "wasm",
+      "configuredExecutionProvider": "wasm",
+      "confirmedExecutionProvider": "wasm",
+      "initialization": {
+        "startedAt": 1798021423815,
+        "ms": 1568,
+        "outcome": "success",
+        "error": ""
+      },
+      "inferenceCompleted": 10,
+      "inferenceFailed": 3,
+      "avgInferenceMs": 365,
+      "maxInferenceMs": 460,
+      "timeouts": 0,
+      "queueFailures": 15,
+      "queueMax": 8,
+      "queueWaitCount": 13,
+      "queueWaitAvgMs": 718,
+      "queueWaitMaxMs": 2473,
+      "latencySamplesMs": [
+        460,
+        312,
+        288,
+        304,
+        292,
+        424,
+        390,
+        397,
+        379,
+        405
+      ],
+      "rejectedLateResults": 0,
+      "stalledProviders": 0,
+      "providerRecreations": 0,
+      "preprocessingCompleted": 10,
+      "avgPreprocessingMs": 5,
+      "modelInferenceCompleted": 10,
+      "avgModelInferenceMs": 355
+    },
+    "videoCapabilities": {
+      "poster": true,
+      "frameSampling": true
+    },
+    "remembered": 0
+  },
+  "end_activity": {
+    "imagesScanned": 10,
+    "imagesFlagged": 0,
+    "videoFramesScanned": 0,
+    "videoFramesFlagged": 0,
+    "failedInference": 8,
+    "unavailableCaptures": 0,
+    "notScanned": 0,
+    "unavailableBuild": 0,
+    "queueFailures": 15,
+    "timeouts": 0,
+    "latencyCount": 10,
+    "latencyTotalMs": 15588,
+    "latencyMaxMs": 3201,
+    "latencyLastMs": 3201,
+    "failureCodes": {
+      "decode-failed": 3,
+      "empty": 1,
+      "fetch-failed": 3,
+      "too-large": 1
+    }
+  },
+  "end_runtime_counters": {
+    "inferenceCompleted": 10,
+    "inferenceFailed": 3,
+    "timeouts": 0,
+    "queueFailures": 15,
+    "queueWaitCount": 13,
+    "preprocessingCompleted": 10,
+    "modelInferenceCompleted": 10,
+    "rejectedLateResults": 0,
+    "stalledProviders": 0,
+    "providerRecreations": 0,
+    "avgInferenceMs": 365,
+    "maxInferenceMs": 460,
+    "avgPreprocessingMs": 5,
+    "avgModelInferenceMs": 355,
+    "queueWaitAvgMs": 718,
+    "queueWaitMaxMs": 2473,
+    "latencySamplesCount": 10,
+    "executionProvider": "wasm",
+    "initialization": {
+      "startedAt": 1798021423815,
+      "ms": 1568,
+      "outcome": "success",
+      "error": ""
+    },
+    "exposedKeys": [
+      "avgInferenceMs",
+      "avgModelInferenceMs",
+      "avgPreprocessingMs",
+      "configuredExecutionProvider",
+      "confirmedExecutionProvider",
+      "executionProvider",
+      "inferenceCompleted",
+      "inferenceFailed",
+      "initialization",
+      "latencySamplesMs",
+      "maxInferenceMs",
+      "modelInferenceCompleted",
+      "preprocessingCompleted",
+      "providerRecreations",
+      "queueFailures",
+      "queueMax",
+      "queueWaitAvgMs",
+      "queueWaitCount",
+      "queueWaitMaxMs",
+      "rejectedLateResults",
+      "stalledProviders",
+      "timeouts"
+    ]
+  },
+  "browser_log": "evidence/sprint32_3/failure_probe_exact_chrome_browser.log",
+  "browser_log_note": "evidence/sprint32_3/failure_probe_exact_chrome_browser.log",
+  "preflight_ok": true,
+  "server_requests": [
+    {
+      "path": "/valid.png",
+      "status": 200,
+      "bytes": 985
+    },
+    {
+      "path": "/junk.png",
+      "status": 200,
+      "bytes": 17
+    },
+    {
+      "path": "/text.png",
+      "status": 200,
+      "bytes": 27
+    },
+    {
+      "path": "/404.png",
+      "status": 404,
+      "bytes": 0
+    },
+    {
+      "path": "/500.png",
+      "status": 500,
+      "bytes": 0
+    },
+    {
+      "path": "/empty.png",
+      "status": 200,
+      "bytes": 0
+    },
+    {
+      "path": "/large.bin",
+      "status": 200,
+      "bytes": 13631496
+    }
+  ],
+  "summary": {
+    "passed": 11,
+    "total": 11,
+    "all_pass": true,
+    "baseline_pass": true,
+    "failed_cases": []
+  },
+  "not_tested_note": "Not forceable against the unmodified exact package without a runtime test hook, so NOT tested or faked: model initialization failure, engine shutdown during a request / AI unavailable, and a genuine 10-second model inference timeout.",
+  "elapsed_s": 26.63
+}

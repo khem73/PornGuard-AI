@@ -1,0 +1,36 @@
+[stage] preflight identity verification (hard stop before browser launch)
+preflight ZIP: sha=5ccd83f637f28530ae410599248a32fb21a5e51f6fc41c17771658c9ea1fbea0 size=27432154 files=89 match=True
+preflight model: sha=286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675 size=19870256 match=True
+preflight manifest: name='PornGuard AI - Content Blocker' version='0.14.2' manifest_version=3 match=True sha=6b05d3977c67b1108cbb47b78dc9e20db5a856b30975bfb68fa1abb8eb27f289
+[stage] start loopback-only fixture server
+[stage] browser launch and exact-ZIP extension load
+browser: Google Chrome 159.0.8154.113
+extension id: khnjmaheglejdnjdahmcpbfhgjmfdbnc manifest match: True
+default settings: protection=True adult_blocking=True
+[stage] warmUp and engine readiness
+engine ready: True attempts=1 elapsed=23ms
+initial activity: {"imagesScanned": 0, "imagesFlagged": 0, "videoFramesScanned": 0, "videoFramesFlagged": 0, "failedInference": 0, "unavailableCaptures": 0, "notScanned": 0, "unavailableBuild": 0, "queueFailures": 0, "timeouts": 0, "latencyCount": 0, "latencyTotalMs": 0, "latencyMaxMs": 0, "latencyLastMs": 0, "failureCodes": {}}
+[stage] positive baseline: valid synthetic PNG over loopback
+PASS baseline verdict='safe' error=None activity={"imagesScanned": 1, "imagesFlagged": 0, "videoFramesScanned": 0, "videoFramesFlagged": 0, "failedInference": 0, "unavailableCaptures": 0, "notScanned": 0, "unavailableBuild": 0, "queueFailures": 0, "timeouts": 0, "latencyCount": 1, "latencyTotalMs": 466, "latencyMaxMs": 466, "latencyLastMs": 466, "failureCodes": {}, "avgLatencyMsDelta": 466.0} runtime_completed=1
+[case] decode: corrupt data URL (expect decode-failed)
+PASS decode: corrupt data URL -> error='ai-failed' actual=decode-failed verdict=None activity_failed=1 runtime_completed=0 runtime_failed=1
+[case] decode: invalid PNG header (expect decode-failed)
+PASS decode: invalid PNG header -> error='ai-failed' actual=decode-failed verdict=None activity_failed=1 runtime_completed=0 runtime_failed=1
+[case] decode: text response presented as an image (expect decode-failed)
+PASS decode: text response presented as an image -> error='ai-failed' actual=decode-failed verdict=None activity_failed=1 runtime_completed=0 runtime_failed=1
+[case] fetch: HTTP 404 (expect fetch-failed)
+PASS fetch: HTTP 404 -> error='fetch-failed' actual=fetch-failed verdict=None activity_failed=1 runtime_completed=0 runtime_failed=0
+[case] fetch: HTTP 500 (expect fetch-failed)
+PASS fetch: HTTP 500 -> error='fetch-failed' actual=fetch-failed verdict=None activity_failed=1 runtime_completed=0 runtime_failed=0
+[case] fetch: unreachable loopback port (expect fetch-failed)
+PASS fetch: unreachable loopback port -> error='fetch-failed' actual=fetch-failed verdict=None activity_failed=1 runtime_completed=0 runtime_failed=0
+[case] empty: 0-byte image response (expect empty)
+PASS empty: 0-byte image response -> error='empty' actual=empty verdict=None activity_failed=1 runtime_completed=0 runtime_failed=0
+[case] too-large: 13 MiB image response (expect too-large)
+PASS too-large: 13 MiB image response -> error='too-large' actual=too-large verdict=None activity_failed=1 runtime_completed=0 runtime_failed=0
+[case] invalid request: oversized data URL rejected at message boundary
+PASS oversized data URL -> error='invalid-request' reason='payload-too-large' activity_delta={"imagesScanned": 0, "imagesFlagged": 0, "videoFramesScanned": 0, "videoFramesFlagged": 0, "failedInference": 0, "unavailableCaptures": 0, "notScanned": 0, "unavailableBuild": 0, "queueFailures": 0, "timeouts": 0, "latencyCount": 0, "latencyTotalMs": 0, "latencyMaxMs": 0, "latencyLastMs": 0, "failureCodes": {}, "avgLatencyMsDelta": null} runtime_completed=0
+[case] queue saturation: 24 concurrent classifyData requests (cap 8)
+PASS queue: busy=15 completed=9 verdicts={'safe': 9} other=0 accounted=True activity_queue=15 runtime_completed=9 runtime_queue=15
+summary: 11/11 passed; errors=0
+Report: evidence/sprint32_3/failure_probe_exact_chrome.json

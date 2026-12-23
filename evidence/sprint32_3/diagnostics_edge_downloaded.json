@@ -1,0 +1,65 @@
+{
+  "generatedAt": "2026-12-23T10:23:29.127Z",
+  "extensionVersion": "0.14.2",
+  "buildType": "model-backed",
+  "runtimeState": "ready",
+  "protectionEnabled": true,
+  "blockAdult": true,
+  "ruleEngineAvailable": true,
+  "activeRuleCount": 0,
+  "customBlockedCount": 1,
+  "allowlistedCount": 1,
+  "aiAvailable": true,
+  "capabilities": {
+    "websiteFiltering": true,
+    "urlKeywordBlocking": true,
+    "pageTextMatching": true,
+    "imageScanning": true,
+    "videoPosterScanning": true,
+    "videoFrameSampling": true
+  },
+  "shorts": {
+    "masterEnabled": true,
+    "platforms": {
+      "youtube": true,
+      "instagram": true,
+      "facebook": true
+    }
+  },
+  "activity": {
+    "unit": "scan-attempts",
+    "since": 1798021409126,
+    "updatedAt": 1798021409126,
+    "imagesScanned": 0,
+    "imagesFlagged": 0,
+    "videoFramesScanned": 0,
+    "videoFramesFlagged": 0,
+    "failedInference": 0,
+    "failureCodes": {},
+    "unavailableCaptures": 0,
+    "notScanned": 0,
+    "unavailableBuild": 0,
+    "queueFailures": 0,
+    "timeouts": 0,
+    "averageLatencyMs": null,
+    "successfulScanRatePercent": null,
+    "accuracy": "NOT MEASURED"
+  },
+  "engineRuntime": {
+    "executionProvider": "wasm",
+    "initializationOutcome": "success",
+    "initializationMs": 1395,
+    "inferenceCompleted": 0,
+    "inferenceFailed": 0,
+    "averageInferenceMs": null,
+    "maxInferenceMs": null,
+    "timeouts": 0,
+    "queueFailures": 0
+  },
+  "featureAvailability": {
+    "domainBlocking": true,
+    "keywordBlocking": true,
+    "aiImageDetection": true
+  },
+  "errorCategories": []
+}

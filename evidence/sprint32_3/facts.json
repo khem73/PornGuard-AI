@@ -1,10 +1,10 @@
 {
   "branch": "work/sprint32-product-remediation-20261222",
-  "local_head": "ee59a587f05083f656142ea82e0a848d4942f055",
-  "parent": "ee59a587f05083f656142ea82e0a848d4942f055",
-  "previous_remote_head": "ee59a587f05083f656142ea82e0a848d4942f055",
+  "local_head": "e0aba4164181acad643571fa803d12c1a78588cf",
+  "parent": "e0aba4164181acad643571fa803d12c1a78588cf",
+  "previous_remote_head": "e0aba4164181acad643571fa803d12c1a78588cf",
   "remote_head_observed_at_test_start": "ee59a587f05083f656142ea82e0a848d4942f055",
-  "test_worktree_commit": "ee59a587f05083f656142ea82e0a848d4942f055",
+  "test_worktree_commit": "e0aba4164181acad643571fa803d12c1a78588cf",
   "zip_filename": "pornguard-ai-0.14.2-model-backed.zip",
   "zip_sha256": "5ccd83f637f28530ae410599248a32fb21a5e51f6fc41c17771658c9ea1fbea0",
   "zip_size_bytes": 27432154,
@@ -74,24 +74,24 @@
   "oisd_snapshot_version": "202612211655",
   "oisd_snapshot_source_url": "https://nsfw.oisd.nl/domainswild",
   "stevenblack_snapshot_source_url": "https://raw.githubusercontent.com/StevenBlack/hosts/8f043bbc6051809afd4507ccf145aa1e04a56695/alternates/porn-only/hosts",
-  "evidence_parent_commit": "ee59a587f05083f656142ea82e0a848d4942f055",
+  "evidence_parent_commit": "e0aba4164181acad643571fa803d12c1a78588cf",
   "code_package_commit": "9749f64866a877147a5a2e840eab3124a7a06b25",
   "source_commit": "9749f64866a877147a5a2e840eab3124a7a06b25",
-  "branch_head": "ee59a587f05083f656142ea82e0a848d4942f055",
-  "remote_head": "ee59a587f05083f656142ea82e0a848d4942f055",
+  "branch_head": "e0aba4164181acad643571fa803d12c1a78588cf",
+  "remote_head": "e0aba4164181acad643571fa803d12c1a78588cf",
   "remote_head_note": "14e5195758ea77aef53cd2a7a44ba7fd6f8ba0af is the remote HEAD observed at image-inference test start and the evidence parent commit. The final pushed branch HEAD is verified separately with git ls-remote after commit; this file does not claim its own commit SHA.",
   "instruction3_live_acceptance_pending": false,
-  "live_browser_acceptance_done": false,
-  "provisional_status": "CONDITIONALLY ACCEPTED",
-  "provisional_status_reason": "Canonical blocklist source is synchronised with the packaged copy (151 curated domains, hotmaals.art once as a curated domain), all source-level tests and the build check pass, and the rebuilt ZIP identity is unchanged at 5ccd83f6. Chrome and Edge exact-package product acceptance passed 29/29; real image inference passed in both browsers (9/9 each, zero alerts); real video-frame inference on harmless synthetic video passed in both browsers (19/19 each, zero alerts); site-exit policy/navigation acceptance with synthetic verdict injection passed in both browsers (21/21 each); source-level site-exit/video checks pass (12/12 and 19/19). Diagnostics and failure-probe suites remain outstanding.",
-  "final_decision": "CONDITIONALLY ACCEPTED",
-  "final_decision_reason": "Exact ZIP 5ccd83f6 identity and packaged model 28618498... verified in all runs; no runtime code, model, threshold or configuration changes. Chrome and Edge product acceptance 29/29 each; image inference 9/9 each; video-frame inference 19/19 each (same-origin frames, pause/resume/removal, no-CORS unavailable capture, CORS capture, multi-video fairness; zero failures/timeouts/queue failures); site-exit policy/navigation acceptance with synthetic verdict injection 21/21 each. Diagnostics and failure-probe suites for this ZIP remain outstanding. AI accuracy remains unestablished. public_distribution_authorized=false; training_data_cleared=false.",
+  "live_browser_acceptance_done": true,
+  "provisional_status": "PRIVATE ENGINEERING QUALIFICATION ACCEPTED",
+  "provisional_status_reason": "All five Sprint 32.3 instructions are complete on the exact verified ZIP 5ccd83f6 in Chrome and Edge: canonical blocklist sync, product acceptance, real image and video inference, site-exit policy/navigation acceptance with synthetic verdict injection, diagnostics UI/privacy acceptance and failure probe all pass. Private engineering qualification only; not legal clearance, AI accuracy certification, store approval or public distribution authorization.",
+  "final_decision": "PRIVATE ENGINEERING QUALIFICATION ACCEPTED \u2014 NOT AUTHORIZED FOR PUBLIC DISTRIBUTION",
+  "final_decision_reason": "Exact ZIP 5ccd83f6 identity and packaged model 28618498... verified in all runs; no runtime code, model, threshold or configuration changes. Chrome and Edge passed product acceptance (29/29 each), image inference (9/9 each), video-frame inference (19/19 each), site-exit policy/navigation acceptance with synthetic verdict injection (21/21 each), diagnostics UI/privacy acceptance (67/67 each), and inference failure probe (11/11 each); diagnostic report accuracy is explicitly NOT MEASURED. AI accuracy remains unestablished. public_distribution_authorized=false; training_data_cleared=false; live_browser_acceptance_done=true.",
   "not_accepted": false,
   "defect_found": false,
   "ai_accuracy_established": false,
   "ai_accuracy_reason": "No independent AI accuracy dataset or audit exists yet. Synthetic smoke results are recorded as smoke, not as an accuracy benchmark.",
-  "date_validated": "2026-12-23T09:59:39Z",
-  "final_report_path": "evidence/sprint32_3/SPRINT32_3_FINAL_REPORT.md",
+  "date_validated": "2026-12-23T10:28:56Z",
+  "final_report_path": "evidence/sprint32_3/FINAL_ENGINEERING_ACCEPTANCE_REPORT.md",
   "canonical_blocklist_report_path": "evidence/sprint32_3/BLOCKLIST_CANONICAL_SOURCE_REPORT.md",
   "canonical_blocklist_audit_json": "evidence/sprint32_3/canonical_blocklist_zip_audit.json",
   "canonical_blocklist_syntax_json": "evidence/sprint32_3/canonical_blocklist_zip_syntax.json",
@@ -134,7 +134,7 @@
   },
   "chrome_product_browser": "Chrome/159.0.8154.113",
   "chrome_evidence_applicability": "ZIP SHA-256 is unchanged at 5ccd83f637f28530ae410599248a32fb21a5e51f6fc41c17771658c9ea1fbea0, so the existing Chrome exact-package product acceptance (29/29) remains applicable to the identical archive bytes. Chrome was not rerun for this instruction.",
-  "live_browser_acceptance_note": "Chrome and Edge exact-package product acceptance both passed 29/29 for ZIP 5ccd83f6. Real image inference (9/9 each), video-frame inference (19/19 each) and site-exit policy/navigation acceptance with synthetic verdict injection (21/21 each) all passed in both browsers. Diagnostics and failure-probe suites remain outstanding, as instructed, so live_browser_acceptance_done stays false.",
+  "live_browser_acceptance_note": "All planned exact-ZIP live-browser suites for Sprint 32.3 Instructions 1-5 are complete in Chrome and Edge on the exact verified ZIP 5ccd83f6: product acceptance 29/29 each; image inference 9/9 each; video-frame inference 19/19 each; site-exit policy/navigation acceptance with synthetic verdict injection 21/21 each; diagnostics UI/privacy acceptance 67/67 each; failure probe 11/11 each. This is private engineering qualification only. public_distribution_authorized=false, training_data_cleared=false, ai_accuracy_established=false.",
   "edge_test_worktree": "../guardian-sprint33-instr2-20261223 (fresh detached HEAD e4e2453696611fda9de963ce10f498a45f89c8fc, status clean before test)",
   "edge_zip_path": "dist/pornguard-ai-0.14.2-model-backed.VERIFIED-5ccd83f6.zip (copied byte-for-byte into fresh worktree; not rebuilt or modified)",
   "edge_product_passed": true,
@@ -293,7 +293,7 @@
   "clean_rebuild_report_path": "evidence/sprint32_3/CLEAN_REBUILD_CHROME_REPORT.md",
   "clean_rebuild_commit": "0611998f087fdf33aa2cae81312f95e10e999cdd",
   "canonical_blocklist_commit": "9749f64866a877147a5a2e840eab3124a7a06b25",
-  "branch_head_note": "branch_head and remote_head record ee59a587f05083f656142ea82e0a848d4942f055, the remote HEAD observed at Instruction 4 test start before this evidence commit. The final pushed branch HEAD is verified separately with git ls-remote after commit and push; this file does not claim its own commit SHA.",
+  "branch_head_note": "branch_head and remote_head record e0aba4164181acad643571fa803d12c1a78588cf, the remote HEAD observed at Instruction 5 test start before this evidence commit. The final pushed branch HEAD is verified separately with git ls-remote after commit and push; this file does not claim its own commit SHA.",
   "instruction3_completed": true,
   "instruction3_completed_note": "Exact-ZIP real image inference completed in both Chrome and Edge (9/9 checks each, zero alerts) against ZIP SHA 5ccd83f6. Recorded in AI_IMAGE_INFERENCE_ACCEPTANCE_REPORT.md.",
   "instruction3_report_path": "evidence/sprint32_3/AI_IMAGE_INFERENCE_ACCEPTANCE_REPORT.md",
@@ -837,5 +837,282 @@
     },
     "source_level_checks": "site_exit_policy_test 12/12; ai_site_exit_and_video_sampling_source_test 19/19",
     "alerts": 0
+  },
+  "remote_head_observed_at_instruction5_start": "e0aba4164181acad643571fa803d12c1a78588cf",
+  "instruction5_worktree": "../guardian-sprint34-instr5-20261223 (fresh detached HEAD e0aba4164181acad643571fa803d12c1a78588cf, status clean before testing; archived verified ZIP copied byte-for-byte, not rebuilt or modified)",
+  "instruction5_completed": true,
+  "public_distribution_authorized": false,
+  "training_data_cleared": false,
+  "production_ready_claimed": false,
+  "zip_manifest_sha256": "6b05d3977c67b1108cbb47b78dc9e20db5a856b30975bfb68fa1abb8eb27f289",
+  "zip_manifest_name": "PornGuard AI - Content Blocker",
+  "zip_manifest_version": "0.14.2",
+  "diagnostics_privacy_test": {
+    "command": "bun tools/diagnostics_privacy_test.mjs",
+    "file": "tools/diagnostics_privacy_test.mjs",
+    "output": "passed=89 failed=0",
+    "exit_code": 0,
+    "note": "Test-only file. First run was 87/1 due to a flawed generic-redaction assertion on safe capability keys; the test assertion was corrected and the rerun passed 89/89. No runtime code was changed."
+  },
+  "diagnostics_source_tests": {
+    "diagnostics_test": {
+      "output": "passed=4 failed=0",
+      "exit_code": 0
+    },
+    "diagnostics_import_test": {
+      "output": "passed=3 failed=0",
+      "exit_code": 0
+    },
+    "diagnostics_build_type_test": {
+      "output": "4 passed, 0 failed",
+      "exit_code": 0,
+      "note": "Required gitignored dev/model-free copy generated with python build.py dev (74 files in dev/model-free/extension); no tracked files or runtime code changed."
+    }
+  },
+  "diagnostics_harness": "tools/exact_zip_diagnostics_acceptance.py",
+  "diagnostics_chrome_json": "evidence/sprint32_3/diagnostics_chrome.json",
+  "diagnostics_edge_json": "evidence/sprint32_3/diagnostics_edge.json",
+  "diagnostics_chrome_stdout_log": "evidence/sprint32_3/diagnostics_chrome_stdout.txt",
+  "diagnostics_edge_stdout_log": "evidence/sprint32_3/diagnostics_edge_stdout.txt",
+  "diagnostics_chrome_browser_log": "evidence/sprint32_3/diagnostics_chrome_browser.log",
+  "diagnostics_edge_browser_log": "evidence/sprint32_3/diagnostics_edge_browser.log",
+  "diagnostics_chrome_preview": "evidence/sprint32_3/diagnostics_chrome_preview.json",
+  "diagnostics_chrome_downloaded": "evidence/sprint32_3/diagnostics_chrome_downloaded.json",
+  "diagnostics_edge_preview": "evidence/sprint32_3/diagnostics_edge_preview.json",
+  "diagnostics_edge_downloaded": "evidence/sprint32_3/diagnostics_edge_downloaded.json",
+  "diagnostics_chrome_browser": "Google Chrome 159.0.8154.113",
+  "diagnostics_edge_browser": "Microsoft Edge 159.0.4402.78",
+  "diagnostics_chrome_passed": true,
+  "diagnostics_edge_passed": true,
+  "diagnostics_chrome_results": {
+    "extension_id": "jpgbplnmcpmjaiiidbbmkklabaejggbl",
+    "summary": {
+      "passed": 67,
+      "total": 67,
+      "all_pass": true
+    },
+    "errors": 0,
+    "console_errors": 0,
+    "engine_initialization": "success, 1624 ms, wasm",
+    "preview_sha256": "07641f567c206b5baa58c2ba4fbc51eafafe86689661252f50c6c6840bd7869c",
+    "downloaded_sha256": "07641f567c206b5baa58c2ba4fbc51eafafe86689661252f50c6c6840bd7869c",
+    "preview_bytes": 1584,
+    "downloaded_bytes": 1584,
+    "downloaded_matches_preview": true,
+    "custom_blocked_count": 1,
+    "allowlisted_count": 1,
+    "accuracy": "NOT MEASURED",
+    "canary_values_absent_from_preview_and_download": true
+  },
+  "diagnostics_edge_results": {
+    "extension_id": "mbkdmgbiebnalhbdknmjagkledcbkaic",
+    "summary": {
+      "passed": 67,
+      "total": 67,
+      "all_pass": true
+    },
+    "errors": 0,
+    "console_errors": 0,
+    "engine_initialization": "success, 1395 ms, wasm",
+    "preview_sha256": "17144d44a2ca8877edaa1b26386c3926f0b16d2340a3490496bc02cae8307841",
+    "downloaded_sha256": "17144d44a2ca8877edaa1b26386c3926f0b16d2340a3490496bc02cae8307841",
+    "preview_bytes": 1584,
+    "downloaded_bytes": 1584,
+    "downloaded_matches_preview": true,
+    "custom_blocked_count": 1,
+    "allowlisted_count": 1,
+    "accuracy": "NOT MEASURED",
+    "canary_values_absent_from_preview_and_download": true
+  },
+  "diagnostics_canary_note": "Harmless canary values (custom-block domain, allowlisted domain, custom-message string, redirect URL canary) were stored only in disposable temporary browser profiles; values are not published in the final report or evidence JSON files. Downloaded JSON matched preview JSON and text; canary domains, message and URL values were absent from both reports in Chrome and Edge.",
+  "failure_probe_harness": "tools/exact_zip_failure_probe.py",
+  "failure_probe_preflight_abort_test": {
+    "command": "wrong --expected-zip-sha (all zeros)",
+    "exit_code": 1,
+    "preflight_ok": false,
+    "browser_launched": false,
+    "errors": [
+      "PREFLIGHT_ABORT: preflight ZIP identity mismatch"
+    ]
+  },
+  "failure_probe_chrome_json": "evidence/sprint32_3/failure_probe_exact_chrome.json",
+  "failure_probe_edge_json": "evidence/sprint32_3/failure_probe_exact_edge.json",
+  "failure_probe_chrome_stdout_log": "evidence/sprint32_3/failure_probe_exact_chrome_stdout.txt",
+  "failure_probe_edge_stdout_log": "evidence/sprint32_3/failure_probe_exact_edge_stdout.txt",
+  "failure_probe_chrome_browser_log": "evidence/sprint32_3/failure_probe_exact_chrome_browser.log",
+  "failure_probe_edge_browser_log": "evidence/sprint32_3/failure_probe_exact_edge_browser.log",
+  "failure_probe_chrome_passed": true,
+  "failure_probe_edge_passed": true,
+  "failure_probe_chrome_results": {
+    "browser": "Google Chrome 159.0.8154.113",
+    "extension_id": "khnjmaheglejdnjdahmcpbfhgjmfdbnc",
+    "manifest_matches_preflight": true,
+    "default_protection_enabled": true,
+    "default_adult_blocking_enabled": true,
+    "engine_initialization_ms": 1568,
+    "execution_provider": "wasm",
+    "summary": {
+      "passed": 11,
+      "total": 11,
+      "all_pass": true,
+      "baseline_pass": true,
+      "failed_cases": []
+    },
+    "baseline": {
+      "verdict": "safe",
+      "elapsed_ms": 500,
+      "activity": {
+        "imagesScanned": 1,
+        "failedInference": 0,
+        "latencyTotalMs": 466
+      },
+      "runtime": {
+        "inferenceCompleted": 1,
+        "modelInferenceCompleted": 1,
+        "preprocessingCompleted": 1,
+        "inferenceFailed": 0
+      }
+    },
+    "failure_cases": {
+      "corrupt_data_url": "decode-failed",
+      "invalid_png_header": "decode-failed",
+      "text_as_image": "decode-failed",
+      "http_404": "fetch-failed",
+      "http_500": "fetch-failed",
+      "unreachable_loopback_port": "fetch-failed",
+      "empty_body": "empty",
+      "large_13mib": "too-large",
+      "oversized_data_url": "invalid-request (message boundary, reason payload-too-large)"
+    },
+    "decode_failures": {
+      "response_error": "ai-failed",
+      "response_reason": "The source image could not be decoded.",
+      "returned_safe": false,
+      "activity_failedInference_delta_each": 1,
+      "runtime_inferenceCompleted_delta_each": 0,
+      "runtime_inferenceFailed_delta_each": 1
+    },
+    "queue": {
+      "requests": 24,
+      "busy_responses": 15,
+      "completed_responses": 9,
+      "completed_verdicts": {
+        "safe": 9
+      },
+      "other_responses": 0,
+      "all_24_accounted": true,
+      "activity_queueFailures_delta": 15,
+      "activity_imagesScanned_delta": 9,
+      "activity_failedInference_delta": 0,
+      "runtime_inferenceCompleted_delta": 9,
+      "runtime_modelInferenceCompleted_delta": 9,
+      "runtime_preprocessingCompleted_delta": 9,
+      "runtime_queueFailures_delta": 15,
+      "runtime_inferenceFailed_delta": 0,
+      "runtime_timeouts_delta": 0,
+      "elapsed_ms": 3248
+    },
+    "end_activity": {
+      "imagesScanned": 10,
+      "failedInference": 8,
+      "queueFailures": 15,
+      "timeouts": 0
+    }
+  },
+  "failure_probe_edge_results": {
+    "browser": "Microsoft Edge 159.0.4402.78",
+    "extension_id": "jpiidiilklpgjekhpiojejjhiehnojcc",
+    "manifest_matches_preflight": true,
+    "default_protection_enabled": true,
+    "default_adult_blocking_enabled": true,
+    "engine_initialization_ms": 1904,
+    "execution_provider": "wasm",
+    "summary": {
+      "passed": 11,
+      "total": 11,
+      "all_pass": true,
+      "baseline_pass": true,
+      "failed_cases": []
+    },
+    "baseline": {
+      "verdict": "safe",
+      "elapsed_ms": 4496,
+      "activity": {
+        "imagesScanned": 1,
+        "failedInference": 0,
+        "latencyTotalMs": 4222
+      },
+      "runtime": {
+        "inferenceCompleted": 1,
+        "modelInferenceCompleted": 1,
+        "preprocessingCompleted": 1,
+        "inferenceFailed": 0
+      }
+    },
+    "failure_cases": {
+      "corrupt_data_url": "decode-failed",
+      "invalid_png_header": "decode-failed",
+      "text_as_image": "decode-failed",
+      "http_404": "fetch-failed",
+      "http_500": "fetch-failed",
+      "unreachable_loopback_port": "fetch-failed",
+      "empty_body": "empty",
+      "large_13mib": "too-large",
+      "oversized_data_url": "invalid-request (message boundary, reason payload-too-large)"
+    },
+    "decode_failures": {
+      "response_error": "ai-failed",
+      "response_reason": "The source image could not be decoded.",
+      "returned_safe": false,
+      "activity_failedInference_delta_each": 1,
+      "runtime_inferenceCompleted_delta_each": 0,
+      "runtime_inferenceFailed_delta_each": 1
+    },
+    "queue": {
+      "requests": 24,
+      "busy_responses": 15,
+      "completed_responses": 9,
+      "completed_verdicts": {
+        "safe": 9
+      },
+      "other_responses": 0,
+      "all_24_accounted": true,
+      "activity_queueFailures_delta": 15,
+      "activity_imagesScanned_delta": 9,
+      "activity_failedInference_delta": 0,
+      "runtime_inferenceCompleted_delta": 9,
+      "runtime_modelInferenceCompleted_delta": 9,
+      "runtime_preprocessingCompleted_delta": 9,
+      "runtime_queueFailures_delta": 15,
+      "runtime_inferenceFailed_delta": 0,
+      "runtime_timeouts_delta": 0,
+      "elapsed_ms": 2938
+    },
+    "end_activity": {
+      "imagesScanned": 10,
+      "failedInference": 8,
+      "queueFailures": 15,
+      "timeouts": 0
+    }
+  },
+  "failure_probe_not_tested": [
+    "model initialization failure",
+    "engine shutdown during a request / AI unavailable",
+    "genuine 10-second model inference timeout"
+  ],
+  "failure_probe_not_tested_note": "These cannot be reliably induced against the unmodified exact package without a runtime test hook. They were not tested and not faked: no model corruption, extension code change, test hook added to the package or faked failure.",
+  "instruction5_summary": {
+    "source_tests": "diagnostics_test 4/4; diagnostics_import_test 3/3; diagnostics_build_type_test 4/4; diagnostics_privacy_test 89/89",
+    "diagnostics_ui_privacy": {
+      "chrome": "67/67 pass",
+      "edge": "67/67 pass"
+    },
+    "failure_probe": {
+      "chrome": "11/11 pass",
+      "edge": "11/11 pass"
+    },
+    "preflight_abort_check": "wrong SHA aborted before browser launch (exit 1)",
+    "alerts": 0,
+    "console_errors": 0
   }
 }
