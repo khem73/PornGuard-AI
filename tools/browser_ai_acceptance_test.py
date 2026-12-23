@@ -530,8 +530,11 @@ async def run_model_free(report, root, headless, checks):
             rec(f"diagnostic contains no sentinel: {s}", s not in preview)
         act_raw = await storage_get(browser, dsess, "activity")
         rec("stored activity has no private strings", all(s not in json.dumps(act_raw) for s in sentinels) and "PRIVATE" not in json.dumps(act_raw), str(act_raw)[:100])
-        allowed_keys = {"version", "since", "updatedAt", "unit", "imagesScanned", "imagesFlagged", "videoFramesScanned", "videoFramesFlagged", "failedInference", "unavailableCaptures", "notScanned", "unavailableBuild", "queueFailures", "timeouts", "latencyCount", "latencyTotalMs", "latencyMaxMs", "latencyLastMs"}
+        allowed_keys = {"version", "since", "updatedAt", "unit", "imagesScanned", "imagesFlagged", "videoFramesScanned", "videoFramesFlagged", "failedInference", "failureCodes", "unavailableCaptures", "notScanned", "unavailableBuild", "queueFailures", "timeouts", "latencyCount", "latencyTotalMs", "latencyMaxMs", "latencyLastMs"}
         rec("stored activity contains counters and timestamps only", set(act_raw.keys()).issubset(allowed_keys) if isinstance(act_raw, dict) else False, str(list(act_raw.keys()) if isinstance(act_raw, dict) else act_raw))
+        import re
+        _fc = act_raw.get("failureCodes", {}) if isinstance(act_raw, dict) else {}
+        rec("failureCodes contains only normalized error categories", isinstance(_fc, dict) and all(re.fullmatch(r"[a-z0-9-]{1,40}", str(k)) for k in _fc.keys()), str(list(_fc.keys())))
         await w.close_page(browser, ftid)
     except Exception as exc:  # noqa: BLE001
         rec("model-free flow completed without exception", False, repr(exc))
