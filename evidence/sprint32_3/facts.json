@@ -72,11 +72,13 @@
   "oisd_snapshot_version": "202612211655",
   "oisd_snapshot_source_url": "https://nsfw.oisd.nl/domainswild",
   "stevenblack_snapshot_source_url": "https://raw.githubusercontent.com/StevenBlack/hosts/8f043bbc6051809afd4507ccf145aa1e04a56695/alternates/porn-only/hosts",
-  "evidence_branch_head": "9749f64866a877147a5a2e840eab3124a7a06b25",
+  "evidence_branch_head": "16daf4365afeeaec66716493c0e3adfded923cb0",
+  "evidence_commit": "16daf4365afeeaec66716493c0e3adfded923cb0",
   "code_package_commit": "9749f64866a877147a5a2e840eab3124a7a06b25",
   "source_commit": "9749f64866a877147a5a2e840eab3124a7a06b25",
-  "branch_head": "9749f64866a877147a5a2e840eab3124a7a06b25",
-  "remote_head": "9749f64866a877147a5a2e840eab3124a7a06b25",
+  "branch_head": "16daf4365afeeaec66716493c0e3adfded923cb0",
+  "remote_head": "16daf4365afeeaec66716493c0e3adfded923cb0",
+  "remote_head_verified_after_push": "16daf4365afeeaec66716493c0e3adfded923cb0",
   "instruction3_live_acceptance_pending": true,
   "live_browser_acceptance_done": false,
   "provisional_status": "CONDITIONALLY ACCEPTED",
@@ -136,5 +138,5 @@
   "clean_rebuild_report_path": "evidence/sprint32_3/CLEAN_REBUILD_CHROME_REPORT.md",
   "clean_rebuild_commit": "0611998f087fdf33aa2cae81312f95e10e999cdd",
   "canonical_blocklist_commit": "9749f64866a877147a5a2e840eab3124a7a06b25",
-  "branch_head_note": "Evidence commit follows the canonical blocklist commit; a small facts-sync commit follows on the same branch."
+  "branch_head_note": "Evidence commit 16daf4365afeeaec66716493c0e3adfded923cb0 was pushed and verified as remote HEAD. This facts-sync commit follows on the same branch; it is the final branch head after push."
 }
