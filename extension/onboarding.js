@@ -33,17 +33,22 @@ export function normalizeOnboardingState(raw) {
   const profile = ["balanced", "more_protective", "custom"].includes(raw.profile) ? raw.profile : "balanced";
   let privacyDisclosure = raw.privacyDisclosure && typeof raw.privacyDisclosure === "object" ? raw.privacyDisclosure : null;
   if (!privacyDisclosure) {
-    // Grandfather legacy completed installs as having accepted the disclosure.
-    privacyDisclosure = raw.completed
-      ? { version: PRIVACY_DISCLOSURE_VERSION, accepted: true, acceptedAt: raw.updatedAt || Date.now(), reviewedAt: raw.updatedAt || Date.now() }
-      : defaultPrivacyDisclosure();
+    // No implicit acceptance: a missing disclosure record means not accepted,
+    // even for legacy completed installs. The user must review the current
+    // disclosure version before consent is granted.
+    privacyDisclosure = defaultPrivacyDisclosure();
   } else {
     privacyDisclosure = {
-      version: typeof privacyDisclosure.version === "number" ? privacyDisclosure.version : (raw.completed ? PRIVACY_DISCLOSURE_VERSION : 0),
+      version: typeof privacyDisclosure.version === "number" ? privacyDisclosure.version : 0,
       accepted: !!privacyDisclosure.accepted,
       acceptedAt: typeof privacyDisclosure.acceptedAt === "number" ? privacyDisclosure.acceptedAt : null,
       reviewedAt: typeof privacyDisclosure.reviewedAt === "number" ? privacyDisclosure.reviewedAt : null,
     };
+    // Consent is valid only for the current disclosure version.
+    if (privacyDisclosure.version !== PRIVACY_DISCLOSURE_VERSION) {
+      privacyDisclosure.accepted = false;
+      privacyDisclosure.acceptedAt = null;
+    }
   }
   return {
     version: ONBOARDING_VERSION,
@@ -65,7 +70,14 @@ export async function loadOnboardingState() {
 }
 
 export async function saveOnboardingState(state) {
-  const normalized = normalizeOnboardingState(state);
+  let merged = state;
+  if (state && (state.privacyDisclosure === undefined)) {
+    try {
+      const existing = await loadOnboardingState();
+      merged = { ...existing, ...state, privacyDisclosure: existing.privacyDisclosure };
+    } catch (e) {}
+  }
+  const normalized = normalizeOnboardingState(merged);
   await chrome.storage.local.set({ onboarding: normalized });
   return normalized;
 }
@@ -74,7 +86,16 @@ export async function completeOnboarding(profile = "balanced") {
   const current = await getSettings();
   const patch = applyProtectionProfile(profile, current);
   if (patch) await saveSettings(patch);
-  return saveOnboardingState({ version: ONBOARDING_VERSION, completed: true, step: ONBOARDING_STEPS.length - 1, profile, updatedAt: Date.now() });
+  // Preserve the existing privacy disclosure state; never grant consent here.
+  const existing = await loadOnboardingState();
+  return saveOnboardingState({
+    version: ONBOARDING_VERSION,
+    completed: true,
+    step: ONBOARDING_STEPS.length - 1,
+    profile,
+    updatedAt: Date.now(),
+    privacyDisclosure: existing.privacyDisclosure || defaultPrivacyDisclosure(),
+  });
 }
 
 export async function acceptPrivacyDisclosure(profile = "balanced") {
@@ -131,6 +152,8 @@ export async function resetPrivacyDisclosure() {
   const state = await loadOnboardingState();
   const next = { ...state, privacyDisclosure: defaultPrivacyDisclosure(), updatedAt: Date.now() };
   await saveOnboardingState(next);
+  // Revoke consent in settings too.
+  try { await saveSettings({ enabled: false, blockAdult: false }); } catch (e) {}
   return next;
 }
 

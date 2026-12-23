@@ -185,6 +185,12 @@
   let sweepTimer = null;
   let sweepInterval = null;
   let aiUnavailable = false;
+  let privacyConsent = false;
+  const PRIVACY_DISCLOSURE_VERSION = 1;
+  function consentGrantedFromState(raw) {
+    const pd = raw && raw.privacyDisclosure;
+    return !!(pd && pd.accepted === true && pd.version === PRIVACY_DISCLOSURE_VERSION);
+  }
   let aiExitRequested = false;
   let scanGeneration = 0;
   const verdictCache = new Map();
@@ -269,7 +275,7 @@
 
   async function loadSettings() {
     try {
-      const stored = await chrome.storage.local.get(["settings", "aiMode"]);
+      const stored = await chrome.storage.local.get(["settings", "aiMode", "onboarding"]);
       const savedSettings = stored.settings || {};
       settings = {
         ...DEFAULTS,
@@ -280,10 +286,12 @@
       // says so at once, so the first page does not send a scan per picture.
       if (stored.aiMode === "none") aiUnavailable = true;
       else if (stored.aiMode === "model") aiUnavailable = false;
+      privacyConsent = consentGrantedFromState(stored.onboarding);
     } catch (err) {
       settings = { ...DEFAULTS };
+      privacyConsent = false;
     }
-    if (!settings.enabled) clearAll();
+    if (!privacyConsent || !settings.enabled) clearAll();
     else updateChip();
   }
 
@@ -344,7 +352,7 @@
 
   // Real verdicts. "uncertain" is a distinct state, not a safe picture.
   function validVerdict(result) {
-    if (!result || typeof result !== "object" || result.error || isUnavailableResult(result)) return "";
+    if (!result || typeof result !== "object" || result.error || result.skipped === true || isUnavailableResult(result)) return "";
     const verdict = result.verdict;
     if (verdict === "explicit" || verdict === "suggestive" || verdict === "safe" || verdict === "uncertain") return verdict;
     return "";
@@ -1233,6 +1241,7 @@
   }
 
   function sweep() {
+    if (!privacyConsent) return;
     if (aiExitRequested || !settings.enabled || document.visibilityState === "hidden") return;
     if (siteAllowed()) {
       clearAll();
@@ -1260,6 +1269,7 @@
   }
 
   function scheduleSweep() {
+    if (!privacyConsent) return;
     if (sweepTimer) return;
     sweepTimer = setTimeout(() => {
       sweepTimer = null;
@@ -1300,6 +1310,7 @@
     }
   }
   function enforceUrlKeywords() {
+    if (!privacyConsent) return;
     if (!settings.enabled) return;
     if (String(location.href || "").includes("blocked.html")) return;
     const entries = entriesForScope("url");
@@ -1450,7 +1461,7 @@
 
   function start() {
     loadSettings().then(() => {
-      if (settings.enabled) {
+      if (privacyConsent && settings.enabled) {
         enforceUrlKeywords();
         sweep();
         startSweepTimer();
@@ -1478,8 +1489,10 @@
     if (area !== "local") return;
     const hasSettings = Boolean(changes.settings);
     const hasAiMode = Boolean(changes.aiMode);
-    if (!hasSettings && !hasAiMode) return;
+    const hasOnboarding = Boolean(changes.onboarding);
+    if (!hasSettings && !hasAiMode && !hasOnboarding) return;
     const wasEnabled = settings.enabled;
+    const wasConsent = privacyConsent;
     if (hasSettings) {
       const nextSettings = changes.settings.newValue || {};
       settings = {
@@ -1496,19 +1509,26 @@
         aiUnavailable = false;
       }
     }
-    if (!settings.enabled) {
+    if (hasOnboarding) {
+      privacyConsent = consentGrantedFromState(changes.onboarding.newValue);
+    }
+    if (!privacyConsent || !settings.enabled) {
       clearAll();
       stopSweepTimer();
       hideKeywordOverlay();
-    } else {
-      enforceUrlKeywords();
-      if (!wasEnabled) {
-        clearAll();
-        startSweepTimer();
-      }
       updateChip();
-      sweep();
+      return;
     }
+    // Consent just granted (or re-granted): resume scanning.
+    if (!wasConsent) {
+      clearAll();
+    }
+    enforceUrlKeywords();
+    if (!wasEnabled || !wasConsent) {
+      startSweepTimer();
+    }
+    updateChip();
+    sweep();
   });
 
   if (document.readyState === "loading") {
