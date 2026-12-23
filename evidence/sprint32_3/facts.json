@@ -58,18 +58,60 @@
   "stevenblack_snapshot_source_url": "https://raw.githubusercontent.com/StevenBlack/hosts/8f043bbc6051809afd4507ccf145aa1e04a56695/alternates/porn-only/hosts",
   "evidence_branch_head": "e095dfd73466...",
   "code_package_commit": "bbddd571684420899b31895e98b3fef8d082283d",
-  "branch_head": "0fcd75d5ff1a",
-  "remote_head": "0fcd75d5ff1a",
+  "branch_head": "pending-commit",
+  "remote_head": "pending-commit",
   "instruction3_live_acceptance_pending": true,
   "live_browser_acceptance_done": false,
   "provisional_status": "CONDITIONALLY ACCEPTED",
   "provisional_status_reason": "All source-level, unit-level, and harness fixes are complete, the exact ZIP identity is verified, and the model-free background test now passes 33/33. Live exact-package browser acceptance for the new ZIP did not complete this sprint on either browser. A non-critical live-browser step remains outstanding.",
-  "final_decision": "CONDITIONALLY ACCEPTED",
-  "final_decision_reason": "All source-level, unit-level, and harness fixes are complete, the exact ZIP identity is verified, and the model-free background test now passes 33/33. Live exact-package browser acceptance for the new ZIP did not complete this sprint on either browser. A non-critical live-browser step remains outstanding.",
-  "not_accepted": false,
-  "defect_found": false,
+  "final_decision": "NOT ACCEPTED",
+  "final_decision_reason": "Material production defect in the exact ZIP: unresolved merge conflict markers break background.js, blocked.js and settings.js. Chrome exact-package product acceptance failed; background worker does not start.",
+  "not_accepted": true,
+  "defect_found": true,
   "ai_accuracy_established": false,
   "ai_accuracy_reason": "No independent AI accuracy dataset or audit exists yet. Synthetic smoke results are recorded as smoke, not as an accuracy benchmark.",
   "date_validated": "2026-12-22T20:46:28Z",
-  "final_report_path": "evidence/sprint32_3/SPRINT32_3_FINAL_REPORT.md"
+  "final_report_path": "evidence/sprint32_3/SPRINT32_3_FINAL_REPORT.md",
+  "defect_in_exact_zip": true,
+  "defect_summary": "Exact ZIP e0854876 contains unresolved git merge conflict markers in shipped background.js, blocked.js and settings.js. The MV3 service worker fails to parse, so dynamic rules, engine status, settings save and the AI block page fail in Chrome.",
+  "defect_files": {
+    "background.js": [
+      243,
+      247,
+      252,
+      258,
+      262,
+      275,
+      412,
+      414,
+      417
+    ],
+    "blocked.js": [
+      45,
+      61,
+      71
+    ],
+    "settings.js": [
+      1,
+      403,
+      796
+    ]
+  },
+  "zip_matches_repo_head": false,
+  "zip_differs_from_repo_head_files": [
+    "background.js",
+    "blocked.js",
+    "commitment.js",
+    "content.js",
+    "dashboard.html",
+    "dashboard.js",
+    "settings.js"
+  ],
+  "chrome_product_chrome_json": "evidence/sprint32_3/product_chrome.json",
+  "chrome_product_failed_stage": "allowlist check",
+  "chrome_product_last_completed_stage": "DNR checks",
+  "chrome_product_partial": true,
+  "discovery_smoke_chrome": "PASS 17/17 (repository extension copy, not the exact ZIP)",
+  "discovery_smoke_edge": "PASS 17/17 (repository extension copy, not the exact ZIP)",
+  "failure_report_path": "evidence/sprint32_3/PRODUCT_CHROME_FAILURE_REPORT.md"
 }

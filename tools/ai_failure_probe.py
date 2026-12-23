@@ -36,7 +36,7 @@ BASE = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import browser_smoke as bs
 
-EXPECTED_ZIP_SHA = "91e0be56ea099be412eb15a5e79f4d4222a2f3247b889bc1f3b78962e8910bad"
+EXPECTED_ZIP_SHA = "e085487686f8296eccc47fe2822510ce495ede7ce843fa389209b748a1c7db6b"
 EXPECTED_MODEL_SHA = "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675"
 EXPECTED_MODEL_SIZE = 19870256
 
@@ -188,22 +188,10 @@ async def main():
     report["local_server"] = f"http://127.0.0.1:{port}"
     os.makedirs(os.path.join(tmp, "profile"), exist_ok=True)
     bs.set_browser(args.browser)
-    browser = bs.new_browser(tmp, ext_dir, True, False)
+    browser = bs.new_browser(tmp, ext_dir, True, True)
     try:
-        await browser.connect(wait=90)
-        ext_id, _target, _worker = await browser.find_extension("PornGuard AI - Content Blocker", timeout=120)
-        created = await browser.send("Target.createTarget", {"url": f"chrome-extension://{ext_id}/options.html"})
-        tab = created["targetId"]
-        session = None
-        for _ in range(60):
-            await asyncio.sleep(0.5)
-            try:
-                if session is None:
-                    session = await browser.attach(tab)
-                if await browser.evaluate("typeof chrome !== 'undefined' && !!chrome.runtime", session, await_promise=False):
-                    break
-            except Exception:
-                session = None
+        await browser.connect(wait=30)
+        ext_id, created_target, session = await browser.find_extension_by_origin_page("PornGuard AI - Content Blocker", timeout=30.0)
         if session is None:
             report["errors"].append("extension page did not open")
             raise RuntimeError("extension page did not open")

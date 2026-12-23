@@ -1,0 +1,27 @@
+[stage] browser connection
+[stage] extension identification (origin page)
+[stage] extension identified: nbdlienihhpoofjjiodhoejpinnagddp
+[stage] model-free: browser connection
+[stage] model-free: extension identification (origin page)
+browser: Microsoft Edge 159.0.4402.72
+extension: 0.14.2  id: nbdlienihhpoofjjiodhoejpinnagddp
+  ok   worker started
+  ok   dynamic rules in redirect mode
+  ok   no rule error reported
+  ok   ruleset enabled
+  ok   listed domains match
+  ok   control domains clear
+  ok   safe search rule matches a search page
+  ok   blocked page shows
+  ok   control page opens
+  ok   ruleset off removes big matches
+  ok   curated list still blocks
+  ok   ruleset on restores matches
+  ok   queue answers busy
+  ok   queue never invents a verdict
+  ok   selftest passed
+  ok   missing model is not safe
+  ok   rules work without the model
+
+report: evidence\sprint32_3\browser_smoke_edge.json
+OK: every browser check passed

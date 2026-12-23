@@ -1,0 +1,33 @@
+{
+  "zip_sha256": "e085487686f8296eccc47fe2822510ce495ede7ce843fa389209b748a1c7db6b",
+  "changed_files": {
+    "background.js": {
+      "zip_sha256": "a588822cd3c04896162d9be6627ca11cf3962212302540167505c8ad003ef74e",
+      "repo_sha256": "bb42c36828a4723adc658d4000359b2e83074fe0bcf6a41e2cada4c337a28b87"
+    },
+    "blocked.js": {
+      "zip_sha256": "41ae97534def4ed66cf3660cf386411758c489681ff86afae77ad3d0f05268a0",
+      "repo_sha256": "13f8e73616a625635b9f4d688c68335a1522ba640961b527d898e6be144b49a8"
+    },
+    "commitment.js": {
+      "zip_sha256": "d7507f78dcaf41f4b4f1f756eb3e7ba131a7f41edf97b8d5483a83719b1e58ef",
+      "repo_sha256": "677b3b05dee6c2b04657c6baedd0ce2f5936cba8605263acf3dcc9e2dc78bfd8"
+    },
+    "content.js": {
+      "zip_sha256": "e3254350279fa9fe0dc7e6700519ca8abf51c0797439a1421f5a605c80ecb172",
+      "repo_sha256": "03ff56d8aea5be118dfdb6bc7f3483d2dfa217eec378c5b58c4dfacf52b24ee3"
+    },
+    "dashboard.html": {
+      "zip_sha256": "4845a145352b1a72ede3d6a4bc8268d0ee6e925b99cae12d435c71b0c98ba065",
+      "repo_sha256": "fdbc1fb0e9ceeed9ba8dfe738bf1cd499283cc7d2e43a952948e73af7069bd5c"
+    },
+    "dashboard.js": {
+      "zip_sha256": "7fec4cf234c4820d112e5fcec5201a921258db4669c80aab3b4daedcb9bd9ab1",
+      "repo_sha256": "8e6c59def2768d587f665f85ea4419697a7bccd6eeb1d52f0e55d73db073fb1a"
+    },
+    "settings.js": {
+      "zip_sha256": "856dbd1a94d9b8600a15047da399ceb1999b297c105758893bc7e2f38791e895",
+      "repo_sha256": "5685cd2e83e557f42a1cfa7c7eea611d81b6a8501c12e715c84a214cba22f4df"
+    }
+  }
+}

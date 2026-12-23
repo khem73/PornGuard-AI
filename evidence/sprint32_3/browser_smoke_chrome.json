@@ -1,0 +1,455 @@
+{
+  "date": "2026-12-23 09:34:30",
+  "browser": "Google Chrome 159.0.8154.113",
+  "extension_version": "0.14.2",
+  "checks": [
+    {
+      "name": "worker started",
+      "ok": true
+    },
+    {
+      "name": "dynamic rules in redirect mode",
+      "ok": true
+    },
+    {
+      "name": "no rule error reported",
+      "ok": true
+    },
+    {
+      "name": "ruleset enabled",
+      "ok": true
+    },
+    {
+      "name": "listed domains match",
+      "ok": true
+    },
+    {
+      "name": "control domains clear",
+      "ok": true
+    },
+    {
+      "name": "safe search rule matches a search page",
+      "ok": true
+    },
+    {
+      "name": "blocked page shows",
+      "ok": true
+    },
+    {
+      "name": "control page opens",
+      "ok": true
+    },
+    {
+      "name": "ruleset off removes big matches",
+      "ok": true
+    },
+    {
+      "name": "curated list still blocks",
+      "ok": true
+    },
+    {
+      "name": "ruleset on restores matches",
+      "ok": true
+    },
+    {
+      "name": "queue answers busy",
+      "ok": true
+    },
+    {
+      "name": "queue never invents a verdict",
+      "ok": true
+    },
+    {
+      "name": "selftest passed",
+      "ok": true
+    },
+    {
+      "name": "missing model is not safe",
+      "ok": true
+    },
+    {
+      "name": "rules work without the model",
+      "ok": true
+    }
+  ],
+  "os": "win32 Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "extension_name": "PornGuard AI - Content Blocker",
+  "extension_id": "pdokdomefpheblnclegiopjkfiedgkgl",
+  "extension_session_verified": true,
+  "worker_start_s": 3.51,
+  "worker_state": {
+    "version": "0.14.2",
+    "ruleMode": "redirect",
+    "ruleCount": 66,
+    "blocklistSize": 539463,
+    "ruleError": "",
+    "permissions": [
+      "storage",
+      "declarativeNetRequest",
+      "alarms",
+      "offscreen",
+      "declarativeNetRequestFeedback"
+    ]
+  },
+  "dnr": {
+    "enabledRulesets": [
+      "adult"
+    ],
+    "availableStaticRules": 329460,
+    "dynamicRules": 66,
+    "dynamicRuleMode": "redirect",
+    "sessionRules": 0
+  },
+  "matches": {
+    "https://0-3353djb.garden/": [
+      "adult:1"
+    ],
+    "https://08-2026102.xxnet20.com/": [
+      "adult:2"
+    ],
+    "https://jav-68.blogspot.com/": [
+      "adult:251"
+    ],
+    "https://www.petitehdporn.com/": [
+      "adult:346"
+    ],
+    "https://zyzx888.com/": [
+      "adult:540"
+    ],
+    "https://zzzyny.com/": [
+      "adult:540"
+    ],
+    "https://www.08-2026102.xxnet20.com/video/1": [
+      "adult:2"
+    ],
+    "https://www.google.com/": [],
+    "https://en.wikipedia.org/wiki/Pornography": [],
+    "https://github.com/": [],
+    "https://example.com/": [],
+    "https://www.bbc.co.uk/news": [],
+    "https://www.reddit.com/r/pornfree/": []
+  },
+  "listed_expected": 7,
+  "listed_matched": 7,
+  "control_expected_clear": 6,
+  "control_matched": 0,
+  "safe_search": {
+    "https://www.google.com/search?q=weather": [
+      "_dynamic:1"
+    ]
+  },
+  "redirect": {
+    "from": "https://0-3353djb.garden/",
+    "landed": "chrome-extension://pdokdomefpheblnclegiopjkfiedgkgl/blocked.html",
+    "ok": true
+  },
+  "control_navigation": {
+    "url": "https://example.com/",
+    "not_blocked": true
+  },
+  "ruleset_off": {
+    "enabled": [],
+    "matched": []
+  },
+  "fallback_curated": {
+    "https://pornhub.com/": [
+      "_dynamic:4"
+    ],
+    "https://www.xvideos.com/": [
+      "_dynamic:4"
+    ]
+  },
+  "ruleset_on_again": {
+    "enabled": [
+      "adult"
+    ],
+    "matched": [
+      "adult:1"
+    ]
+  },
+  "queue": {
+    "total": 20,
+    "busy": 11,
+    "verdicts": 9,
+    "other": 0,
+    "sample": {
+      "verdict": "safe",
+      "explicit_score": 0.008533477783203125,
+      "suggestive_score": 0.008505165576934814,
+      "sensitivity": "medium",
+      "modelVersion": "v0.10-preview",
+      "evidence": {
+        "schema": "pornguard-evidence/1",
+        "provider": "notsosafety-nano-experimental",
+        "model": "notsosafety-nano",
+        "modelVersion": "v0.10-preview",
+        "status": "ok",
+        "type": "multilabel",
+        "category": "safe",
+        "explicitScore": 0.008533477783203125,
+        "suggestiveScore": 0.008505165576934814,
+        "score": 0.008533477783203125,
+        "classes": [
+          {
+            "label": "vision/sexual/explicit",
+            "score": 0.008533477783203125
+          },
+          {
+            "label": "vision/violence/gore",
+            "score": 0.00024130940437316895
+          },
+          {
+            "label": "vision/sexual/suggestive",
+            "score": 0.008505165576934814
+          },
+          {
+            "label": "vision/medium/photo",
+            "score": 0.008834898471832275
+          }
+        ],
+        "regions": [],
+        "inputDims": [
+          256,
+          256
+        ],
+        "provenance": {
+          "adapter": "classification_contract_v2",
+          "kind": "multilabel",
+          "labels": [
+            "vision/sexual/explicit",
+            "vision/violence/gore",
+            "vision/sexual/suggestive",
+            "vision/medium/photo"
+          ],
+          "approvedMappingVersion": "notsosafety-nano-experimental-policy-v1",
+          "mappingValidated": true,
+          "policyMappingVersion": "notsosafety-nano-experimental-policy-v1",
+          "thresholdProfile": "block",
+          "styleCut": 0.5,
+          "isPhoto": false,
+          "photoScore": 0.008834898471832275,
+          "explicitThreshold": 0.9389947652816772,
+          "suggestiveThreshold": 0.9313977360725403,
+          "revision": "2b91a4a71e722fd2029d9a6d06f63022a8750fe5",
+          "executionProvider": "wasm"
+        },
+        "error": null
+      },
+      "forceUncertain": false,
+      "orchestration": {
+        "version": "pornguard-ai-orchestrator/1",
+        "stages": [
+          "primary",
+          "fusion"
+        ],
+        "secondaryInvoked": false,
+        "fusedCategory": "safe",
+        "fusedReasonCode": "model-agreement",
+        "contributors": [
+          "notsosafety-nano"
+        ]
+      }
+    }
+  },
+  "selftest": {
+    "steps": [
+      {
+        "name": "cold run returns a verdict",
+        "ok": true,
+        "verdict": "safe",
+        "ms": 125.5,
+        "labels": 4
+      },
+      {
+        "name": "ten warm runs",
+        "ok": true,
+        "first": 119.8,
+        "median": 125.85,
+        "max": 144.3,
+        "min": 119.8
+      },
+      {
+        "name": "wide picture returns a verdict",
+        "ok": true,
+        "verdict": "safe",
+        "ms": 126.6
+      },
+      {
+        "name": "tall picture returns a verdict",
+        "ok": true,
+        "verdict": "safe",
+        "ms": 137.7
+      },
+      {
+        "name": "junk bytes do not give a safe answer",
+        "ok": true,
+        "threw": true,
+        "message": "The source image could not be decoded."
+      },
+      {
+        "name": "the message path gives a verdict",
+        "ok": true,
+        "answer": {
+          "verdict": "safe",
+          "explicit_score": 0.025618046522140503,
+          "suggestive_score": 0.01880130171775818,
+          "sensitivity": "medium",
+          "modelVersion": "v0.10-preview",
+          "evidence": {
+            "schema": "pornguard-evidence/1",
+            "provider": "notsosafety-nano-experimental",
+            "model": "notsosafety-nano",
+            "modelVersion": "v0.10-preview",
+            "status": "ok",
+            "type": "multilabel",
+            "category": "safe",
+            "explicitScore": 0.025618046522140503,
+            "suggestiveScore": 0.01880130171775818,
+            "score": 0.025618046522140503,
+            "classes": [
+              {
+                "label": "vision/sexual/explicit",
+                "score": 0.025618046522140503
+              },
+              {
+                "label": "vision/violence/gore",
+                "score": 0.0016044676303863525
+              },
+              {
+                "label": "vision/sexual/suggestive",
+                "score": 0.01880130171775818
+              },
+              {
+                "label": "vision/medium/photo",
+                "score": 0.011698275804519653
+              }
+            ],
+            "regions": [],
+            "inputDims": [
+              256,
+              256
+            ],
+            "provenance": {
+              "adapter": "classification_contract_v2",
+              "kind": "multilabel",
+              "labels": [
+                "vision/sexual/explicit",
+                "vision/violence/gore",
+                "vision/sexual/suggestive",
+                "vision/medium/photo"
+              ],
+              "approvedMappingVersion": "notsosafety-nano-experimental-policy-v1",
+              "mappingValidated": true,
+              "policyMappingVersion": "notsosafety-nano-experimental-policy-v1",
+              "thresholdProfile": "block",
+              "styleCut": 0.5,
+              "isPhoto": false,
+              "photoScore": 0.011698275804519653,
+              "explicitThreshold": 0.9389947652816772,
+              "suggestiveThreshold": 0.9313977360725403,
+              "revision": "2b91a4a71e722fd2029d9a6d06f63022a8750fe5",
+              "executionProvider": "wasm"
+            },
+            "error": null
+          },
+          "forceUncertain": false,
+          "orchestration": {
+            "version": "pornguard-ai-orchestrator/1",
+            "stages": [
+              "primary",
+              "fusion"
+            ],
+            "secondaryInvoked": false,
+            "fusedCategory": "safe",
+            "fusedReasonCode": "model-agreement",
+            "contributors": [
+              "notsosafety-nano"
+            ]
+          },
+          "moderationDecision": "allow",
+          "moderationReasonCode": "ordinary-content",
+          "moderationPolicyVersion": "pornguard-moderation-policy/2",
+          "moderationCategory": "ordinary",
+          "moderationProfile": "balanced",
+          "mediaKind": "image"
+        }
+      },
+      {
+        "name": "engine status says ready",
+        "ok": true,
+        "ready": true,
+        "labels": 4,
+        "threads": 1,
+        "queue": 0
+      }
+    ],
+    "ok": true,
+    "timings": {
+      "cold_ms": 125.5,
+      "warm_median_ms": 125.85,
+      "warm_max_ms": 144.3,
+      "wide_ms": 126.6,
+      "model_and_inference": "cold_ms is model load + decode + resize + inference"
+    },
+    "done": true
+  },
+  "nomodel_extension_id": "likjcfbgmenlohijdanifmoffndfpjoe",
+  "no_model": {
+    "answer": {
+      "res": {
+        "error": "ai-unavailable",
+        "reason": "Failed to fetch"
+      },
+      "status": {
+        "ready": false,
+        "loading": false,
+        "unavailable": "Failed to fetch",
+        "modelFree": false,
+        "provider": "notsosafety-nano-experimental",
+        "providerAllowlisted": true,
+        "model": "notsosafety-nano",
+        "modelVersion": "v0.10-preview",
+        "modelSha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+        "evidenceSchema": "pornguard-evidence/1",
+        "queue": 0,
+        "labels": 4,
+        "threads": 1,
+        "executionProvider": "wasm",
+        "runtime": {
+          "executionProvider": "wasm",
+          "configuredExecutionProvider": "wasm",
+          "confirmedExecutionProvider": null,
+          "initialization": {
+            "startedAt": 1797998685055,
+            "ms": 14,
+            "outcome": "failed",
+            "error": "Failed to fetch"
+          },
+          "inferenceCompleted": 0,
+          "inferenceFailed": 0,
+          "avgInferenceMs": null,
+          "maxInferenceMs": null,
+          "timeouts": 0,
+          "queueFailures": 0,
+          "queueMax": 8,
+          "queueWaitCount": 0,
+          "queueWaitAvgMs": null,
+          "queueWaitMaxMs": null,
+          "latencySamplesMs": [],
+          "rejectedLateResults": 0,
+          "stalledProviders": 0,
+          "providerRecreations": 0,
+          "preprocessingCompleted": 0,
+          "avgPreprocessingMs": null,
+          "modelInferenceCompleted": 0,
+          "avgModelInferenceMs": null
+        },
+        "videoCapabilities": null
+      }
+    },
+    "curated_rules": [
+      "_dynamic:4"
+    ],
+    "never_safe": true
+  }
+}

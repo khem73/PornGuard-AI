@@ -1,0 +1,329 @@
+{
+  "steps": [
+    {
+      "name": "zip sha256 matches expected",
+      "ok": true,
+      "detail": "e085487686f8296eccc47fe2822510ce495ede7ce843fa389209b748a1c7db6b"
+    },
+    {
+      "name": "exact ZIP extension loaded in clean profile",
+      "ok": true,
+      "detail": "pheilnpcgcpdfgidiogbcmpjngehnogm"
+    },
+    {
+      "name": "obsolete model upload/install controls are absent",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "misleading no-model copy is absent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "disabled desktop/partner placeholders are absent",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "automatic site-exit offers off, explicit_only and explicit_and_suggestive",
+      "ok": true,
+      "detail": "['off', 'explicit_only', 'explicit_and_suggestive']"
+    },
+    {
+      "name": "Blur and Hide options still exist",
+      "ok": true,
+      "detail": "['blur', 'hide']"
+    },
+    {
+      "name": "diagnostics and settings backup sit under Advanced tools",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "name": "no horizontal overflow on desktop settings page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "settings engine status is not a missing-model state",
+      "ok": false,
+      "detail": "{\"error\": \"status-timeout\"}"
+    },
+    {
+      "name": "packaged AI engine initializes and the settings page reports ready",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "engine reports pinned model revision and SHA",
+      "ok": false,
+      "detail": "{\"modelVersion\": null, \"modelSha256\": null, \"ready\": null}"
+    },
+    {
+      "name": "no horizontal overflow on a narrow viewport",
+      "ok": true,
+      "detail": "False"
+    },
+    {
+      "name": "automatic site-exit setting saves explicit_only",
+      "ok": false,
+      "detail": "not-saved"
+    },
+    {
+      "name": "automatic site-exit setting persists after reload",
+      "ok": false,
+      "detail": "off"
+    },
+    {
+      "name": "no console errors on the settings page",
+      "ok": false,
+      "detail": "['Uncaught', 'Uncaught']"
+    },
+    {
+      "name": "AI block page explains the AI redirect",
+      "ok": false,
+      "detail": "18+\nPornGuard AI\n\nBrowse Safe. Stay Focused.\n\nWebsite Blocked\n\nThis website matches your PornGuard AI protection rules.\n\n\ud83d\udee1\ufe0f\nAI-Powered Protection\n\ud83d\udd12\nPrivacy First\n\ud83e\udde0\nSmart Content Detection\n\ud83c\udfaf\nStay Focus"
+    },
+    {
+      "name": "adult static ruleset is enabled in the browser",
+      "ok": true,
+      "detail": "['adult']"
+    },
+    {
+      "name": "stored adult ruleset health is enabled with no error",
+      "ok": false,
+      "detail": "None"
+    },
+    {
+      "name": "dynamic rules are active in redirect mode with no rule error",
+      "ok": false,
+      "detail": "{'ruleMode': None, 'ruleError': None, 'dynamic': 0}"
+    },
+    {
+      "name": "xhamster.com root matches a block rule",
+      "ok": false,
+      "detail": "[]"
+    },
+    {
+      "name": "www.xhamster.com matches the same block rule",
+      "ok": false,
+      "detail": "[{'id': 505, 'ruleset': 'adult', 'priority': None}]"
+    },
+    {
+      "name": "media.xhamster.com subdomain matches the same block rule",
+      "ok": false,
+      "detail": "[]"
+    },
+    {
+      "name": "clean domain example.org has no match",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "look-alike xhamster.com.evil.test does not match the adult domain-list rule",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "hotmaals.art root matches a packaged block rule",
+      "ok": false,
+      "detail": "[]"
+    },
+    {
+      "name": "www.hotmaals.art matches the same packaged block rule",
+      "ok": false,
+      "detail": "{'root': [], 'www': []}"
+    },
+    {
+      "name": "look-alike hotmaals.art.evil.test does not match the adult domain-list rule",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "screenshots": {
+    "settings_desktop": "evidence/sprint32_3/screenshots/settings_desktop_chrome.png",
+    "ai_engine": "evidence/sprint32_3/screenshots/ai_engine_chrome.png",
+    "settings_narrow": "evidence/sprint32_3/screenshots/settings_narrow_chrome.png",
+    "block_page": "evidence/sprint32_3/screenshots/block_page_chrome.png"
+  },
+  "browser": "chrome",
+  "started_at": "2026-12-23T04:05:24Z",
+  "partial": true,
+  "timeline": [
+    {
+      "stage": "zip verify and extract",
+      "ok": true,
+      "elapsed_s": 0.42
+    },
+    {
+      "stage": "browser connection (exact ZIP)",
+      "ok": true,
+      "elapsed_s": 3.3
+    },
+    {
+      "stage": "extension identification (exact ZIP)",
+      "ok": true,
+      "elapsed_s": 0.37,
+      "detail": "pheilnpcgcpdfgidiogbcmpjngehnogm"
+    },
+    {
+      "stage": "options page loading",
+      "ok": true,
+      "elapsed_s": 1.27
+    },
+    {
+      "stage": "settings UI checks",
+      "ok": true,
+      "elapsed_s": 0.0
+    },
+    {
+      "stage": "engine status before initialization",
+      "ok": true,
+      "elapsed_s": 15.01
+    },
+    {
+      "stage": "engine warm-up",
+      "ok": true,
+      "elapsed_s": 0.0
+    },
+    {
+      "stage": "engine ready-state polling",
+      "ok": true,
+      "elapsed_s": 100.37,
+      "detail": "attempts=196"
+    },
+    {
+      "stage": "engine status after initialization",
+      "ok": true,
+      "elapsed_s": 15.01
+    },
+    {
+      "stage": "screenshots and layout checks",
+      "ok": true,
+      "elapsed_s": 1.4
+    },
+    {
+      "stage": "site-exit setting persistence",
+      "ok": true,
+      "elapsed_s": 4.32
+    },
+    {
+      "stage": "console error check",
+      "ok": true,
+      "elapsed_s": 0.0
+    },
+    {
+      "stage": "AI block page check",
+      "ok": true,
+      "elapsed_s": 2.29
+    },
+    {
+      "stage": "browser connection (rules copy)",
+      "ok": true,
+      "elapsed_s": 3.35
+    },
+    {
+      "stage": "extension identification (rules copy)",
+      "ok": true,
+      "elapsed_s": 0.35,
+      "detail": "cbceanmidckfpmbedgolmeomoofdimhp"
+    },
+    {
+      "stage": "DNR checks",
+      "ok": true,
+      "elapsed_s": 1.56
+    },
+    {
+      "stage": "allowlist check",
+      "ok": false,
+      "elapsed_s": 60.0,
+      "error": "TimeoutError: Runtime.evaluate: no CDP response after 60.0s"
+    }
+  ],
+  "last_completed_stage": "DNR checks",
+  "failed_stage": "allowlist check",
+  "browser_logs": {
+    "exact": "evidence/sprint32_3/product_chrome_exact_browser.log",
+    "rules": "evidence/sprint32_3/product_chrome_rules_browser.log"
+  },
+  "current_stage": null,
+  "zip_sha256": "e085487686f8296eccc47fe2822510ce495ede7ce843fa389209b748a1c7db6b",
+  "zip_size": 27434200,
+  "zip_file_count": 89,
+  "connect_stage_exact": "connected",
+  "browser_version": "Chrome/159.0.8154.113",
+  "ui_dom": {
+    "uploadControls": [],
+    "modelFreeCopy": false,
+    "placeholders": [],
+    "siteExitOptions": [
+      "off",
+      "explicit_only",
+      "explicit_and_suggestive"
+    ],
+    "siteExitValue": "off",
+    "modeOptions": [
+      "blur",
+      "hide"
+    ],
+    "advancedHasDiagnostics": true,
+    "advancedHasBackup": true,
+    "stateText": "Checking protection...",
+    "ruleBannerHidden": true,
+    "overflowDesktop": false,
+    "engineHeading": "AI engine"
+  },
+  "engine_status_before": {
+    "error": "status-timeout"
+  },
+  "warm_button_clicked": true,
+  "ready_poll": {
+    "attempts": 196,
+    "ready": false,
+    "last_text": "Checking packaged AI engine\u2026",
+    "last_error": null
+  },
+  "engine_status_after": {
+    "error": "status-timeout"
+  },
+  "ui_diagnostics_text": "",
+  "console_errors": [
+    "Uncaught",
+    "Uncaught"
+  ],
+  "block_page_text": "18+\nPornGuard AI\n\nBrowse Safe. Stay Focused.\n\nWebsite Blocked\n\nThis website matches your PornGuard AI protection rules.\n\n\ud83d\udee1\ufe0f\nAI-Powered Protection\n\ud83d\udd12\nPrivacy First\n\ud83e\udde0\nSmart Content Detection\n\ud83c\udfaf\nStay Focused\n\ud83c\udfe0 Go Back Home\nClose tab\n\nIf you believe this is a mistake, you can adjust your settings in the extension.",
+  "connect_stage_rules": "connected",
+  "rules_copy_extension_id": "cbceanmidckfpmbedgolmeomoofdimhp",
+  "dnr": {
+    "stored": {},
+    "enabledRulesets": [
+      "adult"
+    ],
+    "dynamicRuleCount": 0,
+    "matches": {
+      "https://xhamster.com/": [],
+      "https://www.xhamster.com/": [
+        {
+          "id": 505,
+          "ruleset": "adult",
+          "priority": null
+        }
+      ],
+      "https://media.xhamster.com/": [],
+      "https://example.org/": [],
+      "https://xhamster.com.evil.test/": [],
+      "https://pornhub.com/": [],
+      "https://hotmaals.art/": [],
+      "https://www.hotmaals.art/": [],
+      "https://hotmaals.art.evil.test/": []
+    }
+  },
+  "error": "TimeoutError: Runtime.evaluate: no CDP response after 60.0s",
+  "elapsed_s": 209.15,
+  "summary": {
+    "passed": 14,
+    "total": 28,
+    "all_pass": false
+  }
+}

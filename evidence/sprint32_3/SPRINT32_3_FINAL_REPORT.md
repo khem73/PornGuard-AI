@@ -178,3 +178,13 @@ Restrictions honoured:
 - No main merge.
 - No public release.
 - No store submission.
+
+## Addendum 2026-12-23 — Exact ZIP defect found during harness integration repair
+
+Chrome exact-package product acceptance for ZIP `e085487686f8296eccc47fe2822510ce495ede7ce843fa389209b748a1c7db6b` ran and failed. Direct inspection showed unresolved Git merge conflict markers inside the ZIP in `background.js`, `blocked.js`, and `settings.js`. The background service worker cannot parse, so dynamic rules, engine status, settings save, and the AI block page fail in Chrome.
+
+This supersedes the CONDITIONALLY ACCEPTED decision above. The current decision is **NOT ACCEPTED**.
+
+Details: `evidence/sprint32_3/PRODUCT_CHROME_FAILURE_REPORT.md`, `evidence/sprint32_3/product_chrome.json`, `evidence/sprint32_3/zip_conflict_marker_scan.json`.
+
+The package must be rebuilt from clean committed source and all exact-package tests must be rerun against the new ZIP.

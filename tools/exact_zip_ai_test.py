@@ -87,26 +87,12 @@ async def main():
     # 4. Launch Edge with extracted extension
     os.makedirs(os.path.join(root, "profile"), exist_ok=True)
     bs.set_browser(args.browser)
-    browser = bs.new_browser(root, ext_dir, True, False)
-    await browser.connect(wait=90)
-    ext_id, target, session = await browser.find_extension("PornGuard AI - Content Blocker", timeout=120)
+    browser = bs.new_browser(root, ext_dir, True, True)
+    await browser.connect(wait=30)
+    ext_id, target, page_session = await browser.find_extension_by_origin_page("PornGuard AI - Content Blocker", timeout=30.0)
     step("extension loaded", bool(ext_id), ext_id)
-
-    # Open an extension page so sendMessage has a receiving context
-    created = await browser.send("Target.createTarget", {"url": f"chrome-extension://{ext_id}/options.html"})
-    page_tab = created["targetId"]
-    page_session = None
-    for _ in range(60):
-        await asyncio.sleep(0.5)
-        try:
-            if page_session is None:
-                page_session = await browser.attach(page_tab)
-            val = await browser.evaluate("typeof chrome !== 'undefined' && !!chrome.runtime", page_session, await_promise=False)
-            if val:
-                break
-        except Exception:
-            page_session = None
     step("extension page opened", page_session is not None, str(page_session))
+    page_tab = target.get("targetId") if target else None
 
     # 5. Warm up
     warm_obj = None

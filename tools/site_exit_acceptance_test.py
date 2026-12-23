@@ -138,25 +138,11 @@ async def main():
         return f"http://{host}:{port}{path}"
 
     bs.set_browser(args.browser)
-    browser = bs.new_browser(root, ext_dir, True, False)
-    await browser.connect(wait=90)
-    ext_id, _target, _worker = await browser.find_extension("PornGuard AI - Content Blocker", timeout=120)
+    browser = bs.new_browser(root, ext_dir, True, True)
+    await browser.connect(wait=30)
+    ext_id, target, page_session = await browser.find_extension_by_origin_page("PornGuard AI - Content Blocker", timeout=30.0)
     step("extension loaded", bool(ext_id), ext_id)
-
-    # Extension page for storage and runtime access
-    created = await browser.send("Target.createTarget", {"url": f"chrome-extension://{ext_id}/options.html"})
-    page_tab = created["targetId"]
-    page_session = None
-    for _ in range(60):
-        await asyncio.sleep(0.5)
-        try:
-            if page_session is None:
-                page_session = await browser.attach(page_tab)
-            ok = await browser.evaluate("typeof chrome !== 'undefined' && !!chrome.runtime", page_session, await_promise=False)
-            if ok:
-                break
-        except Exception:
-            page_session = None
+    page_tab = target.get("targetId") if target else None
     step("extension page opened", page_session is not None, str(page_session))
 
     async def set_settings(patch):

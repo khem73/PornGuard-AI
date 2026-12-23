@@ -1,0 +1,81 @@
+[stage] zip verify and extract ...
+PASS zip sha256 matches expected  (e085487686f8296eccc47fe2822510ce495ede7ce843fa389209b748a1c7db6b)
+[stage] done zip verify and extract (0.42s)
+[stage] browser connection (exact ZIP) ...
+[stage] done browser connection (exact ZIP) (3.3s)
+[stage] extension identification (exact ZIP) ...
+PASS exact ZIP extension loaded in clean profile  (pheilnpcgcpdfgidiogbcmpjngehnogm)
+[stage] done extension identification (exact ZIP) (0.37s)
+[stage] options page loading ...
+[stage] done options page loading (1.27s)
+[stage] settings UI checks ...
+PASS obsolete model upload/install controls are absent
+PASS misleading no-model copy is absent
+PASS disabled desktop/partner placeholders are absent
+PASS automatic site-exit offers off, explicit_only and explicit_and_suggestive  (['off', 'explicit_only', 'explicit_and_suggestive'])
+PASS Blur and Hide options still exist  (['blur', 'hide'])
+PASS diagnostics and settings backup sit under Advanced tools  (True)
+PASS no horizontal overflow on desktop settings page
+[stage] done settings UI checks (0.0s)
+[stage] engine status before initialization ...
+FAIL settings engine status is not a missing-model state  ({"error": "status-timeout"})
+[stage] done engine status before initialization (15.01s)
+[stage] engine warm-up ...
+[stage] done engine warm-up (0.0s)
+[stage] engine ready-state polling ...
+[stage] done engine ready-state polling (100.37s)
+[stage] engine status after initialization ...
+FAIL packaged AI engine initializes and the settings page reports ready
+FAIL engine reports pinned model revision and SHA  ({"modelVersion": null, "modelSha256": null, "ready": null})
+[stage] done engine status after initialization (15.01s)
+[stage] screenshots and layout checks ...
+PASS no horizontal overflow on a narrow viewport
+[stage] done screenshots and layout checks (1.4s)
+[stage] site-exit setting persistence ...
+FAIL automatic site-exit setting saves explicit_only  (not-saved)
+FAIL automatic site-exit setting persists after reload  (off)
+[stage] done site-exit setting persistence (4.32s)
+[stage] console error check ...
+FAIL no console errors on the settings page  (['Uncaught', 'Uncaught'])
+[stage] done console error check (0.0s)
+[stage] AI block page check ...
+FAIL AI block page explains the AI redirect  (18+
+PornGuard AI
+
+Browse Safe. Stay Focused.
+
+Website Blocked
+
+This website matches your PornGuard AI protection rules.
+
+🛡️
+AI-Powered Protection
+🔒
+Privacy First
+🧠
+Smart Content Detection
+🎯
+Stay Focus)
+[stage] done AI block page check (2.29s)
+[stage] browser connection (rules copy) ...
+[stage] done browser connection (rules copy) (3.35s)
+[stage] extension identification (rules copy) ...
+[stage] done extension identification (rules copy) (0.35s)
+[stage] DNR checks ...
+PASS adult static ruleset is enabled in the browser  (['adult'])
+FAIL stored adult ruleset health is enabled with no error
+FAIL dynamic rules are active in redirect mode with no rule error  ({'ruleMode': None, 'ruleError': None, 'dynamic': 0})
+FAIL xhamster.com root matches a block rule
+FAIL www.xhamster.com matches the same block rule  ([{'id': 505, 'ruleset': 'adult', 'priority': None}])
+FAIL media.xhamster.com subdomain matches the same block rule
+PASS clean domain example.org has no match
+PASS look-alike xhamster.com.evil.test does not match the adult domain-list rule
+FAIL hotmaals.art root matches a packaged block rule
+FAIL www.hotmaals.art matches the same packaged block rule  ({'root': [], 'www': []})
+PASS look-alike hotmaals.art.evil.test does not match the adult domain-list rule
+[stage] done DNR checks (1.56s)
+[stage] allowlist check ...
+[stage] FAILED allowlist check (60.0s): TimeoutError: Runtime.evaluate: no CDP response after 60.0s
+
+ERROR at stage 'allowlist check': TimeoutError: Runtime.evaluate: no CDP response after 60.0s
+Partial report: evidence/sprint32_3/product_chrome.json

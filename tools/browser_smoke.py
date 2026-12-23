@@ -89,14 +89,15 @@ def set_browser(name: str) -> None:
     _CURRENT_BROWSER = name
 
 
-def browser_path(browser="edge") -> str:
-    for path in BROWSER_PATHS.get(browser, BROWSER_PATHS.get(_CURRENT_BROWSER, [])):
+def browser_path(browser=None) -> str:
+    name = browser or _CURRENT_BROWSER
+    for path in BROWSER_PATHS.get(name, []):
         if os.path.exists(path):
             return path
-    found = shutil.which(_CURRENT_BROWSER)
+    found = shutil.which(name)
     if found:
         return found
-    raise SystemExit(f"{_CURRENT_BROWSER} not found.")
+    raise SystemExit(f"{name} not found.")
 
 
 def free_port() -> int:
@@ -145,8 +146,17 @@ class Browser:
         self._extension_targets_loaded = False
         self.extension_id = None
         self.extension_session = None
+        self.log_path = None
+        self.connect_stage = None
 
     async def connect(self, wait: float = 60.0) -> None:
+        """Connect to the browser and load the unpacked extension.
+
+        Only the extension ID from Extensions.loadUnpacked is recorded here.
+        A usable extension-origin page session is always obtained by
+        find_extension_by_origin_page(), which verifies chrome.runtime.id and
+        the manifest name from that page. No service-worker target is required.
+        """
         deadline = time.time() + wait
         last = None
         while time.time() < deadline:
@@ -160,54 +170,64 @@ class Browser:
                     if isinstance(dirs, str):
                         dirs = [dirs]
                     for d in dirs:
-                        try:
-                            res = await self.send("Extensions.loadUnpacked", {"path": d})
-                            self.loaded_extension_ids.append(res.get("id"))
-                        except Exception as exc:  # noqa: BLE001
-                            last = exc
-                known_id = self.loaded_extension_ids[-1] if self.loaded_extension_ids else None
-                if known_id:
-                    self.extension_id = known_id
-                    try:
-                        created = await self.send("Target.createTarget", {"url": f"chrome-extension://{known_id}/options.html"})
-                        if created.get("targetId"):
-                            self.extension_session = await self.attach(created["targetId"])
-                        else:
-                            self.extension_session = None
-                    except Exception:
-                        self.extension_session = None
-                await asyncio.sleep(2.0)
+                        remaining = max(1.0, min(20.0, deadline - time.time()))
+                        res = await self.send("Extensions.loadUnpacked", {"path": d}, timeout=remaining)
+                        ext_id = res.get("id")
+                        if ext_id:
+                            self.loaded_extension_ids.append(ext_id)
+                            self.extension_id = ext_id
+                await asyncio.sleep(1.5)
                 self._devtools = True
+                self.connect_stage = "connected"
                 return
             except Exception as exc:  # noqa: BLE001
                 last = exc
+                self.ws = None
+                self.connect_stage = f"retry: {type(exc).__name__}: {str(exc)[:160]}"
                 await asyncio.sleep(0.4)
-        raise RuntimeError(f"cannot connect to Edge DevTools: {last}")
+        raise RuntimeError(f"cannot connect to browser DevTools: {last}")
 
-    async def send(self, method: str, params=None, session=None):
+    async def send(self, method: str, params=None, session=None, timeout: float = 30.0):
+        if self.ws is None:
+            raise RuntimeError(f"{method}: websocket is not connected")
         self.next_id += 1
-        message = {"id": self.next_id, "method": method, "params": params or {}}
+        msg_id = self.next_id
+        message = {"id": msg_id, "method": method, "params": params or {}}
         if session:
             message["sessionId"] = session
-        await self.ws.send(json.dumps(message))
+        try:
+            await asyncio.wait_for(self.ws.send(json.dumps(message)), timeout=timeout)
+        except asyncio.TimeoutError:
+            raise TimeoutError(f"{method}: websocket send timed out after {timeout:.1f}s")
+        deadline = time.time() + timeout
         while True:
-            data = json.loads(await self.ws.recv())
+            remaining = deadline - time.time()
+            if remaining <= 0:
+                raise TimeoutError(f"{method}: no CDP response after {timeout:.1f}s")
+            try:
+                raw = await asyncio.wait_for(self.ws.recv(), timeout=remaining)
+            except asyncio.TimeoutError:
+                raise TimeoutError(f"{method}: no CDP response after {timeout:.1f}s")
+            try:
+                data = json.loads(raw)
+            except Exception:
+                continue
             if "method" in data and "id" not in data:
                 self.console_messages.append(data)
                 continue
-            if data.get("id") == self.next_id:
+            if data.get("id") == msg_id:
                 if "error" in data:
                     raise RuntimeError(f"{method}: {data['error'].get('message')}")
                 return data.get("result", {})
 
-    async def targets(self):
-        return (await self.send("Target.getTargets")).get("targetInfos", [])
+    async def targets(self, timeout: float = 20.0):
+        return (await self.send("Target.getTargets", timeout=timeout)).get("targetInfos", [])
 
-    async def attach(self, target_id: str) -> str:
-        result = await self.send("Target.attachToTarget", {"targetId": target_id, "flatten": True})
+    async def attach(self, target_id: str, timeout: float = 15.0) -> str:
+        result = await self.send("Target.attachToTarget", {"targetId": target_id, "flatten": True}, timeout=timeout)
         return result["sessionId"]
 
-    async def evaluate(self, expression: str, session: str, await_promise: bool = True):
+    async def evaluate(self, expression: str, session: str, await_promise: bool = True, timeout: float = 30.0):
         result = await self.send(
             "Runtime.evaluate",
             {
@@ -217,11 +237,12 @@ class Browser:
                 "allowUnsafeEvalBlockedByCSP": False,
             },
             session=session,
+            timeout=timeout,
         )
         details = result.get("exceptionDetails")
         if details:
             text = details.get("text", "")
-            value = (details.get("exception") or {}).get("description", "")
+            value = (details.get("exception", {}) or {}).get("description", "")
             raise RuntimeError(f"{text} {value}".strip()[:600])
         return result.get("result", {}).get("value")
 
@@ -229,47 +250,76 @@ class Browser:
         """Our extension, identified from an extension-origin page.
 
         Use the extension ID returned by Extensions.loadUnpacked, then open
-        chrome-extension://<id>/options.html, attach to that page, and verify the
-        extension id and manifest name from the page. This does not require the
-        MV3 service worker to stay alive.
+        chrome-extension://<id>/options.html, attach to that page, verify
+        chrome.runtime.id equals the loaded id, and verify the manifest name
+        from the page. This does not require the MV3 service worker to stay
+        alive. Returns (extension_id, created_target, page_session).
         """
         if not self.extension_id:
-            raise RuntimeError(f"extension_id is unknown: connect did not load an extension")
+            raise RuntimeError("extension_id is unknown: connect did not load an extension")
         deadline = time.time() + timeout
         last_error = None
-        retries = 0
-        page_session = None
+        attempts = 0
         while time.time() < deadline:
+            attempts += 1
+            created = None
+            page_session = None
             try:
-                created = await self.send("Target.createTarget", {"url": f"chrome-extension://{self.extension_id}/options.html"})
-                if not created.get("targetId"):
-                    await asyncio.sleep(0.75)
-                    continue
-                page_session = await self.attach(created["targetId"])
-                # Wait for the page to become ready.
-                for _ in range(16):
-                    await asyncio.sleep(0.3)
-                    try:
-                        ready = await self.evaluate("document.readyState === 'complete'", page_session, await_promise=False)
-                        if ready:
-                            break
-                    except Exception:
-                        pass
-                name = await self.evaluate("chrome.runtime.getManifest().name", page_session, await_promise=False)
-                if name == expected_name:
-                    return self.extension_id, created, page_session
-                last_error = f"name mismatch: got {name!r}, expected {expected_name!r}"
+                created = await self.send(
+                    "Target.createTarget",
+                    {"url": f"chrome-extension://{self.extension_id}/options.html"},
+                    timeout=max(1.0, min(15.0, deadline - time.time())),
+                )
+                tid = created.get("targetId")
+                if not tid:
+                    last_error = "createTarget returned no targetId"
+                    created = None
+                else:
+                    page_session = await self.attach(tid, timeout=max(1.0, min(10.0, deadline - time.time())))
+                    # Wait for the page to become ready.
+                    for _ in range(20):
+                        await asyncio.sleep(0.3)
+                        try:
+                            ready = await self.evaluate(
+                                "document.readyState === 'complete'",
+                                page_session,
+                                await_promise=False,
+                                timeout=5.0,
+                            )
+                            if ready:
+                                break
+                        except Exception:
+                            pass
+                    runtime_id = await self.evaluate(
+                        "chrome.runtime.id", page_session, await_promise=False, timeout=5.0
+                    )
+                    if runtime_id != self.extension_id:
+                        last_error = f"runtime.id mismatch: page={runtime_id!r} loaded={self.extension_id!r}"
+                    else:
+                        name = await self.evaluate(
+                            "chrome.runtime.getManifest().name", page_session, await_promise=False, timeout=5.0
+                        )
+                        if name == expected_name:
+                            self.extension_session = page_session
+                            return self.extension_id, created, page_session
+                        last_error = f"name mismatch: got {name!r}, expected {expected_name!r}"
             except Exception as exc:
-                last_error = str(exc)[:120]
-                page_session = None
-            retries += 1
-            if retries >= 10:
-                break
+                last_error = f"{type(exc).__name__}: {str(exc)[:160]}"
+            if created and created.get("targetId"):
+                try:
+                    await self.send("Target.closeTarget", {"targetId": created["targetId"]}, timeout=5.0)
+                except Exception:
+                    pass
             await asyncio.sleep(1.0)
         raise RuntimeError(
             "could not confirm the extension from its origin page. "
-            f"extension_id={self.extension_id!r} expected_name={expected_name!r} last_error={last_error!r}"
+            f"extension_id={self.extension_id!r} expected_name={expected_name!r} "
+            f"attempts={attempts} last_error={last_error!r}"
         )
+
+    async def find_extension(self, expected_name: str, timeout: float = 120.0):
+        """Compatibility alias for older test scripts. Uses the origin-page helper."""
+        return await self.find_extension_by_origin_page(expected_name, timeout=timeout)
 
 
 def new_browser(root: str, ext_dir: str, model: bool, headless: bool) -> Browser:
@@ -293,9 +343,12 @@ def new_browser(root: str, ext_dir: str, model: bool, headless: bool) -> Browser
     ]
     if headless:
         args.insert(1, "--headless=new")
-    out = open(os.path.join(root, "edge.log"), "w", encoding="utf-8")
+    log_path = os.path.join(root, "edge.log")
+    out = open(log_path, "w", encoding="utf-8")
     process = subprocess.Popen(args, stdout=out, stderr=subprocess.STDOUT)
-    return Browser(process, port, ext_dir=ext_dir)
+    browser = Browser(process, port, ext_dir=ext_dir)
+    browser.log_path = log_path
+    return browser
 
 
 def stop(browser: Browser) -> None:
@@ -354,12 +407,16 @@ async def phase_one(report: dict, root: str, headless: bool) -> None:
     browser = new_browser(os.path.join(root, "main"), ext_dir, True, headless)
     try:
         started = time.time()
-        await browser.connect()
-        ext_id = browser.extension_id
-        if not ext_id:
-            ext_id, _target, session = await browser.find_extension_by_origin_page(report["extension_name"], timeout=30.0)
+        print("[stage] browser connection", flush=True)
+        await browser.connect(wait=60)
+        print("[stage] extension identification (origin page)", flush=True)
+        ext_id, _target, session = await browser.find_extension_by_origin_page(
+            report["extension_name"], timeout=30.0
+        )
         report["extension_id"] = ext_id
+        report["extension_session_verified"] = True
         report["worker_start_s"] = round(time.time() - started, 2)
+        print(f"[stage] extension identified: {ext_id}", flush=True)
 
         # Give the worker a moment to finish applyRules at install.
         state = None
@@ -557,8 +614,13 @@ async def phase_two(report: dict, root: str, headless: bool) -> None:
     ext_dir = prepare_copy(os.path.join(root, "nomodel"), keep_model=False)
     browser = new_browser(os.path.join(root, "nomodel"), ext_dir, False, headless)
     try:
-        await browser.connect()
-        ext_id, _worker, session = await browser.find_extension(report["extension_name"])
+        print("[stage] model-free: browser connection", flush=True)
+        await browser.connect(wait=60)
+        print("[stage] model-free: extension identification (origin page)", flush=True)
+        ext_id, _target, session = await browser.find_extension_by_origin_page(
+            report["extension_name"], timeout=30.0
+        )
+        report["nomodel_extension_id"] = ext_id
         # The worker applies the rules at install, a few seconds after start.
         # Ask only when it has finished, or the check sees an empty rule list.
         for _ in range(40):
