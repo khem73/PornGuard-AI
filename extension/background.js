@@ -21,6 +21,7 @@ import { AI_CONFIG, MODEL_FREE, MODEL_FREE_REASON } from "./ai_config.js";
 import { allowlistedProviderMetadata } from "./provider_factory.js";
 import { applySignedUpdate, verifySignedUpdate, TRUSTED_PUBLIC_KEY_JWK, loadState } from "./signed_update.js";
 import { emptyActivity, normalizeActivity, recordAttempt, recordEvent } from "./activity.js";
+import { loadOnboardingState, PRIVACY_DISCLOSURE_VERSION, isPrivacyConsentGranted as onboardingConsentGranted } from "./onboarding.js";
 
 const BLOCKLIST_FILE = "blocklist.txt";
 const BIG_META_FILE = "blocklist-meta.json";
@@ -385,13 +386,15 @@ async function dropUnsupported(rules) {
 
 async function applyRules() {
   const settings = await getSettings();
-  const useAdultList = settings.enabled && settings.blockAdult;
+  const consent = await isPrivacyConsentGranted();
+  const effectiveEnabled = settings.enabled && consent;
+  const useAdultList = effectiveEnabled && settings.blockAdult;
   const adultRulesetStatus = await setBigRuleset(useAdultList);
   const packagedDomains = useAdultList ? await readLines(BLOCKLIST_FILE) : [];
   const remote = REMOTE_UPDATES_ENABLED && useAdultList ? await remoteDomains() : [];
   const adultDomains = [...new Set([...packagedDomains, ...remote])];
   let categoryDomains = [];
-  if (settings.enabled) {
+  if (effectiveEnabled) {
     categoryCache = null;
     categoryDomains = categoryList(settings, await readCategories());
   }
@@ -402,15 +405,15 @@ async function applyRules() {
     adultDomains,
     categoryDomains,
     blockedPageUrl,
-    keywords: settings.enabled && settings.blockAdult ? KEYWORDS : [],
-    customKeywords: settings.enabled ? settings.customKeywords || [] : [],
+    keywords: effectiveEnabled && settings.blockAdult ? KEYWORDS : [],
+    customKeywords: effectiveEnabled ? settings.customKeywords || [] : [],
   };
-  const built = settings.enabled ? buildRules(plan) : [];
+  const built = effectiveEnabled ? buildRules(plan) : [];
   const checked = await dropUnsupported(built);
   const rules = checked.rules;
 
   let count = rules.length;
-  let mode = settings.enabled ? "redirect" : "off";
+  let mode = effectiveEnabled ? "redirect" : "off";
   const ruleErrors = [];
   if (checked.dropped.length) {
     ruleErrors.push(`${checked.dropped.length} rule(s) refused by the browser (${checked.dropped[0]})`);
@@ -424,12 +427,12 @@ async function applyRules() {
     error = [error, errorText(err)].filter(Boolean).join(" | ");
     // Some Chrome builds reject the redirect to our own block page. Block the
     // page with no block screen, so protection still works.
-    const plainBuilt = settings.enabled ? buildRules({ ...plan, plain: true }) : [];
+    const plainBuilt = effectiveEnabled ? buildRules({ ...plan, plain: true }) : [];
     const plain = (await dropUnsupported(plainBuilt)).rules;
     try {
       await writeRules(plain);
       count = plain.length;
-      mode = settings.enabled ? "block" : "off";
+      mode = effectiveEnabled ? "block" : "off";
     } catch (err2) {
       count = 0;
       mode = "failed";
@@ -597,6 +600,14 @@ async function warmUp() {
   }
 }
 
+async function isPrivacyConsentGranted() {
+  try {
+    return await onboardingConsentGranted();
+  } catch (e) {
+    return false;
+  }
+}
+
 async function engineStatus() {
   await loadMemory();
   if (MODEL_FREE || AI_CONFIG.provider === "none") {
@@ -620,6 +631,8 @@ async function engineStatus() {
 
 async function classifyUrl(url, kind = "image") {
   const settings = await getSettings();
+  const consent = await isPrivacyConsentGranted();
+  if (!consent) return { verdict: "safe", skipped: true, reason: "privacy-disclosure-not-accepted" };
   if (!settings.enabled || !settings.blockAdult) return { verdict: "safe", skipped: true };
   if (MODEL_FREE || AI_CONFIG.provider === "none") {
     const free = modelFreeResult();
@@ -642,7 +655,7 @@ async function classifyUrl(url, kind = "image") {
     // to classify an image, and sending them would expose session data to the
     // image host. Redirects are followed by the browser; no cookies are sent on
     // any hop because credentials are "omit".
-    const res = await fetch(url, { credentials: "omit" });
+    const res = await fetch(url, { credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store" });
     if (!res.ok) {
       const failed = { error: "fetch-failed" };
       await noteClassify(kind, failed, null);
@@ -697,6 +710,8 @@ async function classifyUrl(url, kind = "image") {
 
 async function classifyDataUrl(dataUrl, kind = "image") {
   const settings = await getSettings();
+  const consent = await isPrivacyConsentGranted();
+  if (!consent) return { verdict: "safe", skipped: true, reason: "privacy-disclosure-not-accepted" };
   if (!settings.enabled || !settings.blockAdult) return { verdict: "safe", skipped: true };
   if (MODEL_FREE || AI_CONFIG.provider === "none") {
     const free = modelFreeResult();
@@ -704,7 +719,7 @@ async function classifyDataUrl(dataUrl, kind = "image") {
     return free;
   }
   try {
-    const blob = await (await fetch(dataUrl)).blob();
+    const blob = await (await fetch(dataUrl, { referrerPolicy: "no-referrer", cache: "no-store" })).blob();
     const bytes = new Uint8Array(await blob.arrayBuffer());
     const started = performance.now();
     const result = await askOffscreen({
@@ -992,6 +1007,14 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg.type === "forgetMemory") {
     memory.clear();
     chrome.storage.local.set({ mediaMemory: {} }).then(() => sendResponse({ ok: true }));
+    return true;
+  }
+  if (msg.type === "getPrivacyConsent") {
+    isPrivacyConsentGranted().then((granted) => sendResponse({ granted })).catch(() => sendResponse({ granted: false }));
+    return true;
+  }
+  if (msg.type === "resetPrivacyDisclosure") {
+    import("./onboarding.js").then((m) => m.resetPrivacyDisclosure()).then(() => sendResponse({ ok: true })).catch(() => sendResponse({ ok: false }));
     return true;
   }
   return false;

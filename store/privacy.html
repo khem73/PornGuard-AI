@@ -73,9 +73,10 @@
 computer. This page says what it keeps, what it reads, and what it sends.</p>
 
 <div class="card">
-  <strong>The short version.</strong> PornGuard AI sends nothing to a server. It has no
-  account, no analytics and no advertising. Pictures are read on your device and they
-  are never uploaded or stored.
+  <strong>The short version.</strong> PornGuard AI has no PornGuard server. AI classification
+  runs on your device. To classify a picture, the extension fetches that picture from
+  its original website (not from PornGuard). Original image hosts can see their normal
+  request metadata. Verdict memory and activity statistics are stored locally.
 </div>
 
 <h2>1. What PornGuard AI keeps on your computer</h2>
@@ -99,18 +100,39 @@ Uninstalling the extension deletes it.</p>
 your browsing history list.</p>
 
 <h2>3. What PornGuard AI sends</h2>
-<p>Nothing. PornGuard AI has no server and makes no request to its own service.
-Pictures and video frames are read by the AI model inside the extension, which uses
-WebAssembly. They are not uploaded, stored or copied anywhere.</p>
-<p>The block list ships inside the extension package.</p>
+<p>PornGuard AI has no PornGuard-operated endpoint. It does not send image bytes,
+image URLs, scores or verdicts to PornGuard.</p>
+<p>To classify an image, the extension fetches that image from its original host.
+That request goes to the website that hosts the image, not to PornGuard. The image
+host may observe its normal request metadata: request IP, requested image URL,
+User-Agent and other browser-generated headers. PornGuard AI sets the request to
+omit credentials (no cookies or authorization) and to send no Referer header, so
+the page URL is not exposed to the image host. Redirects are followed by the
+browser; credentials are omitted on every hop.</p>
+<p>Optional remote blocklist: if you enter a remote blocklist URL in settings,
+PornGuard AI may download that file from the URL you provide. This is off by
+default and disabled unless you enable it. The block list otherwise ships inside
+the extension package.</p>
+<p>The AI model and runtime ship inside the extension package. No model is downloaded
+at runtime.</p>
 
-<h2>4. Personal data</h2>
+<h2>4. Personal data and local storage</h2>
 <ul>
-  <li>No personal data is collected.</li>
-  <li>No data is sold, transferred or shared with a third party.</li>
-  <li>No data is used for credit, advertising or profiling.</li>
-  <li>No data leaves the device.</li>
+  <li>No personal data is collected by PornGuard.</li>
+  <li>Image bytes fetched from original hosts are processed in memory and are not
+      stored by PornGuard, except as part of browser-managed HTTP cache.</li>
+  <li>Verdict memory and activity statistics are stored locally in browser storage.
+      You can clear them at any time.</li>
+  <li>The stored model can be cleared from settings.</li>
+  <li>No data is sold, transferred or shared with a third party by PornGuard.</li>
+  <li>Original image hosts receive their normal request metadata as described above.</li>
 </ul>
+
+<h2>4a. Browser HTTP cache</h2>
+<p>PornGuard AI does not control the browser's HTTP cache. Fetched images may be
+retained by the browser cache according to the image host's cache headers. PornGuard
+AI sets no-cache directives only for its own package assets. Clearing browser cache
+removes cached images.</p>
 
 <h2>5. Permissions and why they are needed</h2>
 <ul>
@@ -127,11 +149,17 @@ WebAssembly. They are not uploaded, stored or copied anywhere.</p>
 <p>PornGuard AI is a tool for adults and for parents who protect a shared computer.
 It is not directed at children and it collects no data from anyone.</p>
 
-<h2>7. Changes to this policy</h2>
+<h2>7. Third-party components</h2>
+<p>PornGuard AI includes third-party components such as the NotSoSafety model
+(Apache-2.0) and ONNX Runtime Web. See THIRD_PARTY_NOTICES in the extension
+package for licence details. Domain block data from StevenBlack hosts is included
+under its licence.</p>
+
+<h2>8. Changes to this policy</h2>
 <p>If this policy changes, the new text appears on this page with a new date. A change
 in what PornGuard AI reads or sends is also named in the release notes.</p>
 
-<h2>8. Contact</h2>
+<h2>9. Contact</h2>
 <p>Questions about this policy: <a href="mailto:REPLACE_WITH_SUPPORT_EMAIL">REPLACE_WITH_SUPPORT_EMAIL</a></p>
 
 <footer>
