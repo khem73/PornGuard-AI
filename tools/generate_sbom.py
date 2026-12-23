@@ -10,8 +10,8 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOURCE_COMMIT = "57af3093634d61dd867e140d264cf8a797792fc8"
 # Implementation source commit (application code) and package build-input commit are tracked separately.
-IMPLEMENTATION_COMMIT = SOURCE_COMMIT
-BUILD_INPUT_COMMIT = SOURCE_COMMIT
+IMPLEMENTATION_COMMIT = "2779caf1ca512dc97fa8e09993a4519ec371897c"
+BUILD_INPUT_COMMIT = "57af3093634d61dd867e140d264cf8a797792fc8"
 
 PURL_PROJECT = "pkg:github/khem73/pornguard-ai@" + SOURCE_COMMIT
 PURL_MODEL = "pkg:huggingface/NotSoCompany/notsosafety-vision-nano@2b91a4a71e722fd2029d9a6d06f63022a8750fe5"
