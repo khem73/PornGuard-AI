@@ -10,7 +10,7 @@ Phase 3B.2A complete. Candidate ACCEPTED for exact-package Chrome and Edge accep
 
 ## Package
 - ZIP: `dist/pornguard-ai-0.14.2-model-backed.zip`
-- SHA-256: `6e9c5872046b181a9ffdf1e2adc436139ae04dd4f44b3bd7b3d528ff05281bcd`
+- SHA-256: `0cde42eaa815ae0cef78dce45788e896759c7ca310dd1c22bd5808db39ca94fb`
 - Size: 27,438,442 bytes
 - Entries: 90
 - Model SHA-256: `286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675`

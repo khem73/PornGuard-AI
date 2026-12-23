@@ -1,15 +1,15 @@
 {
   "test": "exact_zip_image_inference_test",
   "purpose": "Technical execution test of packaged image inference. Not an accuracy benchmark.",
-  "started_at": "2026-12-23T19:21:20Z",
+  "started_at": "2026-12-23T19:50:44Z",
   "browser": "chrome",
   "browser_version": "Google Chrome 159.0.8154.113",
   "zip": {
     "path": "dist/pornguard-ai-0.14.2-model-backed.zip",
-    "expected_sha256": "6e9c5872046b181a9ffdf1e2adc436139ae04dd4f44b3bd7b3d528ff05281bcd",
+    "expected_sha256": "0cde42eaa815ae0cef78dce45788e896759c7ca310dd1c22bd5808db39ca94fb",
     "expected_model_sha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
     "expected_model_size": 19870256,
-    "sha256": "6e9c5872046b181a9ffdf1e2adc436139ae04dd4f44b3bd7b3d528ff05281bcd",
+    "sha256": "0cde42eaa815ae0cef78dce45788e896759c7ca310dd1c22bd5808db39ca94fb",
     "size_bytes": 27438442,
     "file_count": 90,
     "sha_matches_expected": true
@@ -17,31 +17,31 @@
   "stages": [
     {
       "stage": "package verification",
-      "at": 1798053680.298
+      "at": 1798055444.821
     },
     {
       "stage": "synthetic fixture generation",
-      "at": 1798053680.817
+      "at": 1798055445.294
     },
     {
       "stage": "browser launch and extension load",
-      "at": 1798053681.032
+      "at": 1798055445.442
     },
     {
       "stage": "privacy consent grant via onboarding UI",
-      "at": 1798053685.032
+      "at": 1798055449.048
     },
     {
       "stage": "warmUp and engine readiness",
-      "at": 1798053687.567
+      "at": 1798055451.609
     },
     {
       "stage": "direct classifyData request",
-      "at": 1798053688.049
+      "at": 1798055452.092
     },
     {
       "stage": "content-script image page",
-      "at": 1798053688.882
+      "at": 1798055452.938
     }
   ],
   "errors": [],
@@ -50,7 +50,7 @@
     {
       "name": "exact ZIP SHA-256 matches expected",
       "ok": true,
-      "detail": "6e9c5872046b181a9ffdf1e2adc436139ae04dd4f44b3bd7b3d528ff05281bcd"
+      "detail": "0cde42eaa815ae0cef78dce45788e896759c7ca310dd1c22bd5808db39ca94fb"
     },
     {
       "name": "extracted model SHA-256 and size match expected",
@@ -60,12 +60,12 @@
     {
       "name": "extension loaded from extracted exact ZIP in clean profile and identity verified",
       "ok": true,
-      "detail": "oephpjjckjlnfboenbheikmeoenaiklf"
+      "detail": "ipmkjnbopfjbeaajenjaajcldpjblgbk"
     },
     {
       "name": "model initialized successfully",
       "ok": true,
-      "detail": "ready=True outcome=success init_ms=439"
+      "detail": "ready=True outcome=success init_ms=440"
     },
     {
       "name": "direct classifyData returned structured verdict without transport error or timeout",
@@ -129,41 +129,41 @@
     }
   ],
   "local_server": {
-    "base_url": "http://127.0.0.1:63792",
-    "page_url": "http://127.0.0.1:63792/fixtures.html",
+    "base_url": "http://127.0.0.1:54078",
+    "page_url": "http://127.0.0.1:54078/fixtures.html",
     "loopback_only": true,
     "requests": [
       {
         "path": "/fixtures.html",
-        "at": 1798053688.902
+        "at": 1798055452.965
       },
       {
         "path": "/cool_gradient_shapes.png",
-        "at": 1798053688.912
+        "at": 1798055452.98
       },
       {
         "path": "/warm_gradient_triangle.png",
-        "at": 1798053688.913
+        "at": 1798055452.982
       },
       {
         "path": "/green_purple_band.png",
-        "at": 1798053688.914
+        "at": 1798055452.983
       },
       {
         "path": "/favicon.ico",
-        "at": 1798053688.943
+        "at": 1798055453.013
       },
       {
         "path": "/cool_gradient_shapes.png",
-        "at": 1798053688.948
+        "at": 1798055453.015
       },
       {
         "path": "/warm_gradient_triangle.png",
-        "at": 1798053688.95
+        "at": 1798055453.017
       },
       {
         "path": "/green_purple_band.png",
-        "at": 1798053688.95
+        "at": 1798055453.018
       }
     ],
     "request_counts": {
@@ -175,11 +175,11 @@
     }
   },
   "extension": {
-    "extension_id": "oephpjjckjlnfboenbheikmeoenaiklf",
-    "extension_page": "chrome-extension://oephpjjckjlnfboenbheikmeoenaiklf/options.html",
+    "extension_id": "ipmkjnbopfjbeaajenjaajcldpjblgbk",
+    "extension_page": "chrome-extension://ipmkjnbopfjbeaajenjaajcldpjblgbk/options.html",
     "identity_verified_from_origin_page": true,
     "manifest": {
-      "id": "oephpjjckjlnfboenbheikmeoenaiklf",
+      "id": "ipmkjnbopfjbeaajenjaajcldpjblgbk",
       "name": "PornGuard AI - Content Blocker",
       "version": "0.14.2",
       "permissions": [
@@ -198,14 +198,14 @@
   "warmup": {
     "response": {
       "ready": true,
-      "ms": 439
+      "ms": 440
     },
-    "elapsed_ms": 473
+    "elapsed_ms": 471
   },
   "ready_poll": {
     "attempts": 1,
     "ready": true,
-    "elapsed_ms": 3,
+    "elapsed_ms": 4,
     "last_status": {
       "ready": true,
       "loading": false,
@@ -226,8 +226,8 @@
         "configuredExecutionProvider": "wasm",
         "confirmedExecutionProvider": null,
         "initialization": {
-          "startedAt": 1798053687597,
-          "ms": 439,
+          "startedAt": 1798055451637,
+          "ms": 440,
           "outcome": "success",
           "error": ""
         },
@@ -278,8 +278,8 @@
         "configuredExecutionProvider": "wasm",
         "confirmedExecutionProvider": null,
         "initialization": {
-          "startedAt": 1798053687597,
-          "ms": 439,
+          "startedAt": 1798055451637,
+          "ms": 440,
           "outcome": "success",
           "error": ""
         },
@@ -330,8 +330,8 @@
       "configuredExecutionProvider": "wasm",
       "confirmedExecutionProvider": null,
       "initialization": {
-        "startedAt": 1798053687597,
-        "ms": 439,
+        "startedAt": 1798055451637,
+        "ms": 440,
         "outcome": "success",
         "error": ""
       },
@@ -382,13 +382,13 @@
   "engine_initialization": {
     "warmup_response": {
       "ready": true,
-      "ms": 439
+      "ms": 440
     },
     "ready_poll_attempts": 1,
-    "ready_poll_ms": 3,
+    "ready_poll_ms": 4,
     "runtime_initialization": {
-      "startedAt": 1798053687597,
-      "ms": 439,
+      "startedAt": 1798055451637,
+      "ms": 440,
       "outcome": "success",
       "error": ""
     },
@@ -404,7 +404,7 @@
     "message_type": "classifyData",
     "media_kind": "image",
     "data_url_length": 1338,
-    "elapsed_ms": 218,
+    "elapsed_ms": 235,
     "transport_error": null,
     "response": {
       "verdict": "safe",
@@ -512,8 +512,8 @@
         "configuredExecutionProvider": "wasm",
         "confirmedExecutionProvider": null,
         "initialization": {
-          "startedAt": 1798053687597,
-          "ms": 439,
+          "startedAt": 1798055451637,
+          "ms": 440,
           "outcome": "success",
           "error": ""
         },
@@ -564,8 +564,8 @@
       "configuredExecutionProvider": "wasm",
       "confirmedExecutionProvider": null,
       "initialization": {
-        "startedAt": 1798053687597,
-        "ms": 439,
+        "startedAt": 1798055451637,
+        "ms": 440,
         "outcome": "success",
         "error": ""
       },
@@ -614,15 +614,15 @@
         "configuredExecutionProvider": "wasm",
         "confirmedExecutionProvider": "wasm",
         "initialization": {
-          "startedAt": 1798053687597,
-          "ms": 439,
+          "startedAt": 1798055451637,
+          "ms": 440,
           "outcome": "success",
           "error": ""
         },
         "inferenceCompleted": 1,
         "inferenceFailed": 0,
-        "avgInferenceMs": 207,
-        "maxInferenceMs": 207,
+        "avgInferenceMs": 214,
+        "maxInferenceMs": 214,
         "timeouts": 0,
         "queueFailures": 0,
         "queueMax": 8,
@@ -630,15 +630,15 @@
         "queueWaitAvgMs": 0,
         "queueWaitMaxMs": 0,
         "latencySamplesMs": [
-          207
+          214
         ],
         "rejectedLateResults": 0,
         "stalledProviders": 0,
         "providerRecreations": 0,
         "preprocessingCompleted": 1,
-        "avgPreprocessingMs": 9,
+        "avgPreprocessingMs": 7,
         "modelInferenceCompleted": 1,
-        "avgModelInferenceMs": 195
+        "avgModelInferenceMs": 203
       },
       "videoCapabilities": {
         "poster": true,
@@ -657,10 +657,10 @@
       "rejectedLateResults": 0,
       "stalledProviders": 0,
       "providerRecreations": 0,
-      "avgInferenceMs": 207,
-      "maxInferenceMs": 207,
-      "avgPreprocessingMs": 9,
-      "avgModelInferenceMs": 195,
+      "avgInferenceMs": 214,
+      "maxInferenceMs": 214,
+      "avgPreprocessingMs": 7,
+      "avgModelInferenceMs": 203,
       "queueWaitAvgMs": 0,
       "queueWaitMaxMs": 0,
       "latencySamplesCount": 1,
@@ -668,8 +668,8 @@
       "configuredExecutionProvider": "wasm",
       "confirmedExecutionProvider": "wasm",
       "initialization": {
-        "startedAt": 1798053687597,
-        "ms": 439,
+        "startedAt": 1798055451637,
+        "ms": 440,
         "outcome": "success",
         "error": ""
       },
@@ -710,10 +710,10 @@
       "stalledProviders": 0,
       "providerRecreations": 0,
       "latencySamplesCount": 1,
-      "avgInferenceMsAfter": 207,
-      "maxInferenceMsAfter": 207,
-      "avgModelInferenceMsAfter": 195,
-      "avgPreprocessingMsAfter": 9
+      "avgInferenceMsAfter": 214,
+      "maxInferenceMsAfter": 214,
+      "avgModelInferenceMsAfter": 203,
+      "avgPreprocessingMsAfter": 7
     },
     "activity_before": {
       "imagesScanned": 0,
@@ -744,9 +744,9 @@
       "queueFailures": 0,
       "timeouts": 0,
       "latencyCount": 1,
-      "latencyTotalMs": 209,
-      "latencyMaxMs": 209,
-      "latencyLastMs": 209,
+      "latencyTotalMs": 219,
+      "latencyMaxMs": 219,
+      "latencyLastMs": 219,
       "failureCodes": {}
     },
     "activity_delta": {
@@ -761,42 +761,42 @@
       "queueFailures": 0,
       "timeouts": 0,
       "latencyCount": 1,
-      "latencyTotalMs": 209,
-      "latencyMaxMs": 209,
-      "latencyLastMs": 209,
+      "latencyTotalMs": 219,
+      "latencyMaxMs": 219,
+      "latencyLastMs": 219,
       "failureCodes": {},
-      "avgLatencyMsDelta": 209.0
+      "avgLatencyMsDelta": 219.0
     }
   },
   "content_script_poll": {
     "attempts": 1,
-    "elapsed_ms": 510,
+    "elapsed_ms": 509,
     "target_scanned_delta": 3,
     "samples": [
       {
-        "t_ms": 510,
+        "t_ms": 509,
         "imagesScannedDelta": 3,
         "failedInference": 0,
-        "pageUrl": "http://127.0.0.1:63792/fixtures.html"
+        "pageUrl": "http://127.0.0.1:54078/fixtures.html"
       }
     ]
   },
   "content_script": {
-    "page_url": "http://127.0.0.1:63792/fixtures.html",
-    "target_id": "FECAA9AEBE4B5F4B1E569C24E13FD329",
+    "page_url": "http://127.0.0.1:54078/fixtures.html",
+    "target_id": "C3169786DDBF6FB4BD4497ADFEB0939D",
     "page_ready": true,
     "page_ready_attempts": 1,
-    "final_url": "http://127.0.0.1:63792/fixtures.html",
+    "final_url": "http://127.0.0.1:54078/fixtures.html",
     "page_redirected": false,
     "dom": {
-      "url": "http://127.0.0.1:63792/fixtures.html",
+      "url": "http://127.0.0.1:54078/fixtures.html",
       "title": "Local abstract colour fixtures",
       "visibility": "visible",
       "readyState": "complete",
       "images": [
         {
           "srcAttribute": "/cool_gradient_shapes.png",
-          "currentSrc": "http://127.0.0.1:63792/cool_gradient_shapes.png",
+          "currentSrc": "http://127.0.0.1:54078/cool_gradient_shapes.png",
           "complete": true,
           "naturalWidth": 160,
           "naturalHeight": 120,
@@ -808,7 +808,7 @@
         },
         {
           "srcAttribute": "/warm_gradient_triangle.png",
-          "currentSrc": "http://127.0.0.1:63792/warm_gradient_triangle.png",
+          "currentSrc": "http://127.0.0.1:54078/warm_gradient_triangle.png",
           "complete": true,
           "naturalWidth": 180,
           "naturalHeight": 140,
@@ -820,7 +820,7 @@
         },
         {
           "srcAttribute": "/green_purple_band.png",
-          "currentSrc": "http://127.0.0.1:63792/green_purple_band.png",
+          "currentSrc": "http://127.0.0.1:54078/green_purple_band.png",
           "complete": true,
           "naturalWidth": 140,
           "naturalHeight": 160,
@@ -858,22 +858,22 @@
         "removedBeforeDispatch": 0,
         "removedDuringProcessing": 0,
         "resultLatencyCount": 3,
-        "resultLatencyLastMs": 542,
-        "resultLatencyMaxMs": 541.6000000238419,
-        "resultLatencyMedianMs": 365,
-        "resultLatencyP95Ms": 542,
+        "resultLatencyLastMs": 621,
+        "resultLatencyMaxMs": 620.8999999761581,
+        "resultLatencyMedianMs": 404,
+        "resultLatencyP95Ms": 621,
         "resultLatencySamples": [
-          193.69999998807907,
-          364.69999998807907,
-          541.6000000238419
+          196.19999998807907,
+          404.30000001192093,
+          620.8999999761581
         ],
-        "resultLatencyTotalMs": 1100,
+        "resultLatencyTotalMs": 1221.3999999761581,
         "retries": 0,
         "scheduled": 3,
         "terminalFailures": 0
       },
-      "startedAt": 1798053688938,
-      "updatedAt": 1798053689892,
+      "startedAt": 1798055453007,
+      "updatedAt": 1798055453830,
       "videos": []
     },
     "engine_status_after": {
@@ -896,34 +896,34 @@
         "configuredExecutionProvider": "wasm",
         "confirmedExecutionProvider": "wasm",
         "initialization": {
-          "startedAt": 1798053687597,
-          "ms": 439,
+          "startedAt": 1798055451637,
+          "ms": 440,
           "outcome": "success",
           "error": ""
         },
         "inferenceCompleted": 4,
         "inferenceFailed": 0,
-        "avgInferenceMs": 183,
-        "maxInferenceMs": 207,
+        "avgInferenceMs": 204,
+        "maxInferenceMs": 217,
         "timeouts": 0,
         "queueFailures": 0,
         "queueMax": 8,
         "queueWaitCount": 4,
-        "queueWaitAvgMs": 86,
-        "queueWaitMaxMs": 174,
+        "queueWaitAvgMs": 53,
+        "queueWaitMaxMs": 211,
         "latencySamplesMs": [
-          207,
-          174,
-          173,
-          178
+          214,
+          172,
+          212,
+          217
         ],
         "rejectedLateResults": 0,
         "stalledProviders": 0,
         "providerRecreations": 0,
         "preprocessingCompleted": 4,
-        "avgPreprocessingMs": 3,
+        "avgPreprocessingMs": 4,
         "modelInferenceCompleted": 4,
-        "avgModelInferenceMs": 178
+        "avgModelInferenceMs": 198
       },
       "videoCapabilities": {
         "poster": true,
@@ -942,19 +942,19 @@
       "rejectedLateResults": 0,
       "stalledProviders": 0,
       "providerRecreations": 0,
-      "avgInferenceMs": 183,
-      "maxInferenceMs": 207,
-      "avgPreprocessingMs": 3,
-      "avgModelInferenceMs": 178,
-      "queueWaitAvgMs": 86,
-      "queueWaitMaxMs": 174,
+      "avgInferenceMs": 204,
+      "maxInferenceMs": 217,
+      "avgPreprocessingMs": 4,
+      "avgModelInferenceMs": 198,
+      "queueWaitAvgMs": 53,
+      "queueWaitMaxMs": 211,
       "latencySamplesCount": 4,
       "executionProvider": "wasm",
       "configuredExecutionProvider": "wasm",
       "confirmedExecutionProvider": "wasm",
       "initialization": {
-        "startedAt": 1798053687597,
-        "ms": 439,
+        "startedAt": 1798055451637,
+        "ms": 440,
         "outcome": "success",
         "error": ""
       },
@@ -995,9 +995,9 @@
       "queueFailures": 0,
       "timeouts": 0,
       "latencyCount": 1,
-      "latencyTotalMs": 209,
-      "latencyMaxMs": 209,
-      "latencyLastMs": 209,
+      "latencyTotalMs": 219,
+      "latencyMaxMs": 219,
+      "latencyLastMs": 219,
       "failureCodes": {}
     },
     "activity_after": {
@@ -1012,9 +1012,9 @@
       "queueFailures": 0,
       "timeouts": 0,
       "latencyCount": 4,
-      "latencyTotalMs": 1260,
-      "latencyMaxMs": 525,
-      "latencyLastMs": 525,
+      "latencyTotalMs": 1382,
+      "latencyMaxMs": 601,
+      "latencyLastMs": 601,
       "failureCodes": {}
     },
     "activity_delta": {
@@ -1029,11 +1029,11 @@
       "queueFailures": 0,
       "timeouts": 0,
       "latencyCount": 3,
-      "latencyTotalMs": 1051,
-      "latencyMaxMs": 316,
-      "latencyLastMs": 316,
+      "latencyTotalMs": 1163,
+      "latencyMaxMs": 382,
+      "latencyLastMs": 382,
       "failureCodes": {},
-      "avgLatencyMsDelta": 350.33
+      "avgLatencyMsDelta": 387.67
     }
   },
   "final": {
@@ -1057,34 +1057,34 @@
         "configuredExecutionProvider": "wasm",
         "confirmedExecutionProvider": "wasm",
         "initialization": {
-          "startedAt": 1798053687597,
-          "ms": 439,
+          "startedAt": 1798055451637,
+          "ms": 440,
           "outcome": "success",
           "error": ""
         },
         "inferenceCompleted": 4,
         "inferenceFailed": 0,
-        "avgInferenceMs": 183,
-        "maxInferenceMs": 207,
+        "avgInferenceMs": 204,
+        "maxInferenceMs": 217,
         "timeouts": 0,
         "queueFailures": 0,
         "queueMax": 8,
         "queueWaitCount": 4,
-        "queueWaitAvgMs": 86,
-        "queueWaitMaxMs": 174,
+        "queueWaitAvgMs": 53,
+        "queueWaitMaxMs": 211,
         "latencySamplesMs": [
-          207,
-          174,
-          173,
-          178
+          214,
+          172,
+          212,
+          217
         ],
         "rejectedLateResults": 0,
         "stalledProviders": 0,
         "providerRecreations": 0,
         "preprocessingCompleted": 4,
-        "avgPreprocessingMs": 3,
+        "avgPreprocessingMs": 4,
         "modelInferenceCompleted": 4,
-        "avgModelInferenceMs": 178
+        "avgModelInferenceMs": 198
       },
       "videoCapabilities": {
         "poster": true,
@@ -1103,19 +1103,19 @@
       "rejectedLateResults": 0,
       "stalledProviders": 0,
       "providerRecreations": 0,
-      "avgInferenceMs": 183,
-      "maxInferenceMs": 207,
-      "avgPreprocessingMs": 3,
-      "avgModelInferenceMs": 178,
-      "queueWaitAvgMs": 86,
-      "queueWaitMaxMs": 174,
+      "avgInferenceMs": 204,
+      "maxInferenceMs": 217,
+      "avgPreprocessingMs": 4,
+      "avgModelInferenceMs": 198,
+      "queueWaitAvgMs": 53,
+      "queueWaitMaxMs": 211,
       "latencySamplesCount": 4,
       "executionProvider": "wasm",
       "configuredExecutionProvider": "wasm",
       "confirmedExecutionProvider": "wasm",
       "initialization": {
-        "startedAt": 1798053687597,
-        "ms": 439,
+        "startedAt": 1798055451637,
+        "ms": 440,
         "outcome": "success",
         "error": ""
       },
@@ -1156,9 +1156,9 @@
       "queueFailures": 0,
       "timeouts": 0,
       "latencyCount": 4,
-      "latencyTotalMs": 1260,
-      "latencyMaxMs": 525,
-      "latencyLastMs": 525,
+      "latencyTotalMs": 1382,
+      "latencyMaxMs": 601,
+      "latencyLastMs": 601,
       "failureCodes": {}
     }
   },
@@ -1175,10 +1175,10 @@
       "stalledProviders": 0,
       "providerRecreations": 0,
       "latencySamplesCount": 4,
-      "avgInferenceMsAfter": 183,
-      "maxInferenceMsAfter": 207,
-      "avgModelInferenceMsAfter": 178,
-      "avgPreprocessingMsAfter": 3
+      "avgInferenceMsAfter": 204,
+      "maxInferenceMsAfter": 217,
+      "avgModelInferenceMsAfter": 198,
+      "avgPreprocessingMsAfter": 4
     },
     "activity_delta_before_test_to_final": {
       "imagesScanned": 4,
@@ -1192,11 +1192,11 @@
       "queueFailures": 0,
       "timeouts": 0,
       "latencyCount": 4,
-      "latencyTotalMs": 1260,
-      "latencyMaxMs": 525,
-      "latencyLastMs": 525,
+      "latencyTotalMs": 1382,
+      "latencyMaxMs": 601,
+      "latencyLastMs": 601,
       "failureCodes": {},
-      "avgLatencyMsDelta": 315.0
+      "avgLatencyMsDelta": 345.5
     },
     "activity_delta_content_path_only": {
       "imagesScanned": 3,
@@ -1210,11 +1210,11 @@
       "queueFailures": 0,
       "timeouts": 0,
       "latencyCount": 3,
-      "latencyTotalMs": 1051,
-      "latencyMaxMs": 316,
-      "latencyLastMs": 316,
+      "latencyTotalMs": 1163,
+      "latencyMaxMs": 382,
+      "latencyLastMs": 382,
       "failureCodes": {},
-      "avgLatencyMsDelta": 350.33
+      "avgLatencyMsDelta": 387.67
     },
     "engine_runtime_counter_delta_before_test_to_final": {
       "inferenceCompleted": 4,
@@ -1228,10 +1228,10 @@
       "stalledProviders": 0,
       "providerRecreations": 0,
       "latencySamplesCount": 4,
-      "avgInferenceMsAfter": 183,
-      "maxInferenceMsAfter": 207,
-      "avgModelInferenceMsAfter": 178,
-      "avgPreprocessingMsAfter": 3
+      "avgInferenceMsAfter": 204,
+      "maxInferenceMsAfter": 217,
+      "avgModelInferenceMsAfter": 198,
+      "avgPreprocessingMsAfter": 4
     },
     "direct_engine_runtime_counter_delta": {
       "inferenceCompleted": 1,
@@ -1245,10 +1245,10 @@
       "stalledProviders": 0,
       "providerRecreations": 0,
       "latencySamplesCount": 1,
-      "avgInferenceMsAfter": 207,
-      "maxInferenceMsAfter": 207,
-      "avgModelInferenceMsAfter": 195,
-      "avgPreprocessingMsAfter": 9
+      "avgInferenceMsAfter": 214,
+      "maxInferenceMsAfter": 214,
+      "avgModelInferenceMsAfter": 203,
+      "avgPreprocessingMsAfter": 7
     }
   },
   "verdicts": {
@@ -1265,7 +1265,7 @@
         "basis": "unmarked after processed; the safe path adds no data-guardian attribute",
         "dom": {
           "srcAttribute": "/cool_gradient_shapes.png",
-          "currentSrc": "http://127.0.0.1:63792/cool_gradient_shapes.png",
+          "currentSrc": "http://127.0.0.1:54078/cool_gradient_shapes.png",
           "complete": true,
           "naturalWidth": 160,
           "naturalHeight": 120,
@@ -1282,7 +1282,7 @@
         "basis": "unmarked after processed; the safe path adds no data-guardian attribute",
         "dom": {
           "srcAttribute": "/warm_gradient_triangle.png",
-          "currentSrc": "http://127.0.0.1:63792/warm_gradient_triangle.png",
+          "currentSrc": "http://127.0.0.1:54078/warm_gradient_triangle.png",
           "complete": true,
           "naturalWidth": 180,
           "naturalHeight": 140,
@@ -1299,7 +1299,7 @@
         "basis": "unmarked after processed; the safe path adds no data-guardian attribute",
         "dom": {
           "srcAttribute": "/green_purple_band.png",
-          "currentSrc": "http://127.0.0.1:63792/green_purple_band.png",
+          "currentSrc": "http://127.0.0.1:54078/green_purple_band.png",
           "complete": true,
           "naturalWidth": 140,
           "naturalHeight": 160,
@@ -1320,6 +1320,6 @@
     "all_pass": true
   },
   "browser_log": "C:\\Users\\atnkh\\.config\\freebuff-desktop\\local-projects\\2fd8040e-954e-490d-9e28-c12da5c22d97\\guardian-phase3b-20261223\\tools\\image_inference_chrome_report_browser.log",
-  "ended_at": "2026-12-23T19:21:30Z",
-  "elapsed_s": 10.67
+  "ended_at": "2026-12-23T19:50:55Z",
+  "elapsed_s": 10.22
 }

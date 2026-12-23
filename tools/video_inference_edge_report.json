@@ -3,27 +3,27 @@
     {
       "name": "zip sha256 matches expected",
       "ok": true,
-      "detail": "6e9c5872046b181a9ffdf1e2adc436139ae04dd4f44b3bd7b3d528ff05281bcd"
+      "detail": "0cde42eaa815ae0cef78dce45788e896759c7ca310dd1c22bd5808db39ca94fb"
     },
     {
       "name": "extracted zip",
       "ok": true,
-      "detail": "C:\\Users\\atnkh\\AppData\\Local\\Temp\\exactzipvid-et_jddv0\\extension"
+      "detail": "C:\\Users\\atnkh\\AppData\\Local\\Temp\\exactzipvid-8re2dzpu\\extension"
     },
     {
       "name": "extension loaded",
       "ok": true,
-      "detail": "fofmkjannjbhgckgcihodcagecjnidjp"
+      "detail": "kakedcdopmbanofkohaphocmilkccnlf"
     },
     {
       "name": "extension page opened",
       "ok": true,
-      "detail": "587D1AF7AD5EE045DF23DA1561D0A5EE"
+      "detail": "7B2B41CF9E71ABD991ACE8954B18DF51"
     },
     {
       "name": "video page loaded",
       "ok": true,
-      "detail": "AAF3F4CEC1E1429E0FA501669905BF21"
+      "detail": "E4422AEC7E7DA3E6068959ACA60DD872"
     },
     {
       "name": "at least 2 video frames processed",

@@ -3,7 +3,7 @@
 ## SBOM
 - Generated fresh CycloneDX 1.5 SBOM: `tools/sbom_model_backed.cdx.json` and `tools/sbom_model_backed.json`.
 - Source commit: `57af3093634d61dd867e140d264cf8a797792fc8`.
-- Package SHA-256 recorded: `6e9c5872046b181a9ffdf1e2adc436139ae04dd4f44b3bd7b3d528ff05281bcd`.
+- Package SHA-256 recorded: `0cde42eaa815ae0cef78dce45788e896759c7ca310dd1c22bd5808db39ca94fb`.
 - SBOM PURL tests: 7/7 passed.
 
 ## Security scans

@@ -23,7 +23,7 @@
 - LICENSE, THIRD_PARTY_NOTICES.md, and third-party license files verified against package inventory.
 
 ## Inventory
-- Verified against `dist/pornguard-ai-0.14.2-model-backed.zip`: 90 files, SHA-256 `6e9c5872046b181a9ffdf1e2adc436139ae04dd4f44b3bd7b3d528ff05281bcd`.
+- Verified against `dist/pornguard-ai-0.14.2-model-backed.zip`: 90 files, SHA-256 `0cde42eaa815ae0cef78dce45788e896759c7ca310dd1c22bd5808db39ca94fb`.
 
 ## SBOM validation
 - CycloneDX 1.5.
