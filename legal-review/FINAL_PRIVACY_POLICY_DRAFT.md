@@ -112,3 +112,11 @@ Changes will be published with a new effective date. [OWNER-SUPPLIED CONTACT FOR
 This is a draft. It has not been reviewed or approved by a qualified legal reviewer. It is not published. Public distribution remains disabled.
 EOF
 echo done
+---
+
+## Phase 3 reconciliation note (23 December 2026)
+
+Model-free claims in this document do not apply to the model-backed candidate.
+The authoritative model-backed privacy policy is
+`PRIVACY_POLICY_MODEL_BACKED_FINAL_DRAFT.md`. Reconcile any contradictions
+before submission. `public_distribution_authorized=false`.

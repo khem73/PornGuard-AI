@@ -52,3 +52,11 @@ Privacy policy: [OWNER-SUPPLIED URL — to be published before submission]. (Dra
 - Public distribution is not authorized.
 EOF
 echo done
+---
+
+## Phase 3 reconciliation note (23 December 2026)
+
+Model-free claims in this document do not apply to the model-backed candidate.
+The authoritative model-backed privacy policy is
+`PRIVACY_POLICY_MODEL_BACKED_FINAL_DRAFT.md`. Reconcile any contradictions
+before submission. `public_distribution_authorized=false`.
