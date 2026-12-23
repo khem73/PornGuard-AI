@@ -14,6 +14,9 @@ async function run(storage={}, handler){ const env=createEnv({ storage, media:[{
   const env = await run({ settings: { enabled: true, blockAdult: true } });
   check("fresh: no interval", env.intervalCount() === 0, env.intervalCount());
   check("fresh: no workload write", !("pageWorkload" in env.storage));
+  check("fresh: no observer observe", env.instrumentation.mutationObserve.length === 0, env.instrumentation.mutationObserve.length);
+  check("fresh: no storage writes", env.instrumentation.storageSetKeys.length === 0, env.instrumentation.storageSetKeys.join(","));
+  check("fresh: no messages", env.messages.length === 0, env.messages.length);
 }
 
 // 5 accept via storage change

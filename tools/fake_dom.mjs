@@ -1,6 +1,19 @@
 // A very small fake DOM for testing content.js without a browser.
 // Only what content.js uses: elements, classes, attributes, a scan list,
 // storage, messages, and fake timers. Not a general DOM.
+//
+// The environment now records instrumentation so tests can prove that
+// pre-consent work is absent instead of relying on no-op mocks.
+
+export function createDeferred() {
+  let resolve;
+  let reject;
+  const promise = new Promise((res, rej) => {
+    resolve = res;
+    reject = rej;
+  });
+  return { promise, resolve, reject };
+}
 
 export function createEnv(options = {}) {
   const media = options.media || []; // [{tag:"IMG", url, poster, width, height, video}]
@@ -12,6 +25,26 @@ export function createEnv(options = {}) {
   const intervalMap = new Map();
   const messages = [];
   let messageHandler = options.onMessage || (async () => ({ verdict: "safe" }));
+
+  const instrumentation = {
+    mutationObservers: [],
+    mutationObserve: [],
+    mutationDisconnect: [],
+    querySelectorAll: [],
+    windowAddEventListener: [],
+    windowRemoveEventListener: [],
+    documentAddEventListener: [],
+    documentRemoveEventListener: [],
+    elementAddEventListener: [],
+    elementRemoveEventListener: [],
+    storageSet: [],
+    storageSetKeys: [],
+    timeouts: [],
+    intervals: [],
+    clearedTimeouts: [],
+    clearedIntervals: [],
+    messages: messages,
+  };
 
   class ClassList {
     constructor(el) {
@@ -31,6 +64,11 @@ export function createEnv(options = {}) {
       if (on === undefined ? !this.set.has(name) : on) this.set.add(name);
       else this.set.delete(name);
     }
+  }
+
+  function recordQuery(scope, selector, result) {
+    instrumentation.querySelectorAll.push({ scope, selector: String(selector), count: Array.isArray(result) ? result.length : 0 });
+    return result;
   }
 
   function makeElement(item = {}) {
@@ -69,8 +107,11 @@ export function createEnv(options = {}) {
       },
       addEventListener(type, fn) {
         (this.listeners[type] ||= []).push(fn);
+        instrumentation.elementAddEventListener.push({ tag: this.tagName, type });
       },
-      removeEventListener() {},
+      removeEventListener(type, fn) {
+        instrumentation.elementRemoveEventListener.push({ tag: this.tagName, type });
+      },
       closest() {
         return null;
       },
@@ -94,8 +135,11 @@ export function createEnv(options = {}) {
       toDataURL() {
         return "data:image/jpeg;base64,AAAA";
       },
-      querySelectorAll() {
-        return [];
+      querySelectorAll(selector) {
+        const result = [];
+        instrumentation.elementQuerySelectorAll = instrumentation.elementQuerySelectorAll || [];
+        instrumentation.elementQuerySelectorAll.push({ tag: this.tagName, selector: String(selector) });
+        return result;
       },
     };
     el.classList = new ClassList(el);
@@ -111,31 +155,55 @@ export function createEnv(options = {}) {
     visibilityState: "visible",
     body,
     documentElement,
-    addEventListener() {},
+    addEventListener(type, fn) {
+      instrumentation.documentAddEventListener.push({ type });
+    },
+    removeEventListener(type, fn) {
+      instrumentation.documentRemoveEventListener.push({ type });
+    },
     createElement(tag) {
       return makeElement({ tag: String(tag).toUpperCase() });
     },
     contains() { return true; },
     querySelectorAll(selector) {
       const text = String(selector);
-      if (text === "img, video") return elements;
-      if (text === "[data-guardian]") return elements.filter((el) => el.attributes["data-guardian"]);
-      if (text.includes("background-image")) return options.backgrounds || [];
-      return [];
+      let result = [];
+      if (text === "img, video") result = elements;
+      else if (text === "[data-guardian]") result = elements.filter((el) => el.attributes["data-guardian"]);
+      else if (text.includes("background-image")) result = options.backgrounds || [];
+      else result = [];
+      return recordQuery("document", selector, result);
     },
   };
 
   const window = {
     innerHeight: 900,
-    addEventListener() {},
+    addEventListener(type, fn) {
+      instrumentation.windowAddEventListener.push({ type });
+    },
+    removeEventListener(type, fn) {
+      instrumentation.windowRemoveEventListener.push({ type });
+    },
     location: { hostname: options.hostname || "example.com", pathname: "/" },
   };
 
   const location = window.location;
 
   class MutationObserver {
-    observe() {}
-    disconnect() {}
+    constructor(callback) {
+      this.callback = callback;
+      this.target = null;
+      this.options = null;
+      instrumentation.mutationObservers.push(this);
+    }
+    observe(target, options) {
+      this.target = target;
+      this.options = options || null;
+      instrumentation.mutationObserve.push({ observer: this, target, options: options || null });
+    }
+    disconnect() {
+      instrumentation.mutationDisconnect.push({ observer: this });
+    }
   }
 
   const chrome = {
@@ -152,6 +220,9 @@ export function createEnv(options = {}) {
           return out;
         },
         async set(values) {
+          const keys = Object.keys(values || {});
+          instrumentation.storageSet.push({ values: { ...(values || {}) } });
+          instrumentation.storageSetKeys.push(...keys);
           Object.assign(storage, values);
           return undefined;
         },
@@ -166,6 +237,7 @@ export function createEnv(options = {}) {
     runtime: {
       async sendMessage(message) {
         messages.push(message);
+        instrumentation.messages.push(message);
         return messageHandler(message);
       },
     },
@@ -182,7 +254,9 @@ export function createEnv(options = {}) {
     elements,
     body,
     listenerCount,
+    instrumentation,
     _intervals: intervalMap,
+    createDeferred,
     setMessageHandler(fn) {
       messageHandler = fn;
     },
@@ -220,6 +294,10 @@ export function createEnv(options = {}) {
       return elements.filter((el) => (el.currentSrc || el.src) === url);
     },
   };
+
+  document.__MutationObserver = MutationObserver;
+  env.MutationObserver = MutationObserver;
+
   return env;
 }
 
@@ -227,17 +305,24 @@ export function createEnv(options = {}) {
 export function loadContentScript(code, env) {
   let timerCounter = 0;
   const fakeSetTimeout = (fn) => {
+    const id = ++timerCounter;
     env.timers.timeouts.push(fn);
-    return ++timerCounter;
+    env.instrumentation.timeouts.push({ id, cleared: false });
+    return id;
+  };
+  const fakeClearTimeout = (id) => {
+    env.instrumentation.clearedTimeouts.push(id);
   };
   const fakeSetInterval = (fn) => {
     const id = ++timerCounter;
     env.timers.intervals.push(fn);
     env._intervals.set(id, fn);
+    env.instrumentation.intervals.push({ id, cleared: false });
     return id;
   };
   const fakeClearInterval = (id) => {
     env._intervals.delete(id);
+    env.instrumentation.clearedIntervals.push(id);
   };
   const run = new Function(
     "chrome",
@@ -248,6 +333,7 @@ export function loadContentScript(code, env) {
     "setTimeout",
     "setInterval",
     "clearInterval",
+    "clearTimeout",
     code
   );
   run(
@@ -255,12 +341,11 @@ export function loadContentScript(code, env) {
     env.document,
     env.window,
     env.location,
-    env.document.__MutationObserver || class {
-      observe() {}
-    },
+    env.MutationObserver,
     fakeSetTimeout,
     fakeSetInterval,
-    fakeClearInterval
+    fakeClearInterval,
+    fakeClearTimeout
   );
   return env;
 }
