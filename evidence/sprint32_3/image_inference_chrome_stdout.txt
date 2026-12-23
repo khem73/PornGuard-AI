@@ -1,0 +1,27 @@
+[stage] package verification
+zip sha256: 5ccd83f637f28530ae410599248a32fb21a5e51f6fc41c17771658c9ea1fbea0  size: 27432154  files: 89
+model sha256: 286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675  size: 19870256  match: True
+[stage] synthetic fixture generation
+fixtures: cool_gradient_shapes.png 160x120 4512b11e6f4d, warm_gradient_triangle.png 180x140 ea15dd4c25bc, green_purple_band.png 140x160 e07a6f96260d
+[stage] browser launch and extension load
+browser: Google Chrome 159.0.8154.113
+extension id: gcknalaceangfmmhmhahboeemfocgkaf  version: 0.14.2
+[stage] warmUp and engine readiness
+engine ready: True attempts=1 elapsed=4ms
+init: success 425ms provider=wasm
+[stage] direct classifyData request
+direct classifyData -> verdict='safe' error=None elapsed=206ms
+[stage] content-script image page
+page ready: True attempts=1
+PASS exact ZIP SHA-256 matches expected  (5ccd83f637f28530ae410599248a32fb21a5e51f6fc41c17771658c9ea1fbea0)
+PASS extracted model SHA-256 and size match expected  (286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675 / 19870256 bytes)
+PASS extension loaded from extracted exact ZIP in clean profile and identity verified  (gcknalaceangfmmhmhahboeemfocgkaf)
+PASS model initialized successfully  (ready=True outcome=success init_ms=425)
+PASS direct classifyData returned structured verdict without transport error or timeout  (verdict='safe' error=None)
+PASS direct request inferenceCompleted increased by at least 1  (1)
+PASS modelInferenceCompleted exposed and increased by at least 1 for direct request  (exposed=True delta=1)
+PASS content-script image path processed all local fixtures and recorded image activity  (activity_imagesScanned_delta=3 stats_scanned_delta=3)
+PASS no inference failures or timeouts  (runtime_inferenceFailed=0 runtime_timeouts=0 activity_failedInference=0 activity_timeouts=0)
+TOTAL: 9/9 passed
+ALERTS: 0
+Report: evidence/sprint32_3/image_inference_chrome.json

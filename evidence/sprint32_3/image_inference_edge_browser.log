@@ -1,0 +1,5 @@
+[18552:35360:1223/102014.023:ERROR:components\named_mojo_ipc_server\named_mojo_server_endpoint_connector_win.cc:200] Failed to claim pipe name plugin_browser_pipe_Default_; another process may already own it: Access is denied. (0x5)
+
+DevTools listening on ws://127.0.0.1:62912/devtools/browser/eef30d4e-ed95-46e2-9c28-8fcef1f40b7f
+[18552:72356:1223/102016.082:ERROR:components\edge_auth\edge_auth_errors.cc:561] EDGE_IDENTITY: Image Fetch FAILED: Error: Primary Error: kUrlRequestError, Secondary Error: kURLResponseNot200, Platform error: 0, Error string: [empty]
+
