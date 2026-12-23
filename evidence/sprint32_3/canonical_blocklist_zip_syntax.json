@@ -1,0 +1,215 @@
+{
+  "total": 52,
+  "passed": 52,
+  "failed": 0,
+  "results": [
+    {
+      "file": "activity.js",
+      "ok": true
+    },
+    {
+      "file": "ai_config.js",
+      "ok": true
+    },
+    {
+      "file": "ai_config_notsosafety_experimental.js",
+      "ok": true
+    },
+    {
+      "file": "ai_config_owen_xs.js",
+      "ok": true
+    },
+    {
+      "file": "ai_orchestrator.js",
+      "ok": true
+    },
+    {
+      "file": "ai_status.js",
+      "ok": true
+    },
+    {
+      "file": "background.js",
+      "ok": true
+    },
+    {
+      "file": "backup.js",
+      "ok": true
+    },
+    {
+      "file": "blocked.js",
+      "ok": true
+    },
+    {
+      "file": "bulk_import.js",
+      "ok": true
+    },
+    {
+      "file": "candidate_adapter_experimental.js",
+      "ok": true
+    },
+    {
+      "file": "classification_contract_v2.js",
+      "ok": true
+    },
+    {
+      "file": "commitment.js",
+      "ok": true
+    },
+    {
+      "file": "content.js",
+      "ok": true
+    },
+    {
+      "file": "context_fusion.js",
+      "ok": true
+    },
+    {
+      "file": "context_intelligence.js",
+      "ok": true
+    },
+    {
+      "file": "dashboard.js",
+      "ok": true
+    },
+    {
+      "file": "demo.js",
+      "ok": true
+    },
+    {
+      "file": "diagnostics.js",
+      "ok": true
+    },
+    {
+      "file": "domains.js",
+      "ok": true
+    },
+    {
+      "file": "engine.js",
+      "ok": true
+    },
+    {
+      "file": "engine_owen_xs.js",
+      "ok": true
+    },
+    {
+      "file": "evidence.js",
+      "ok": true
+    },
+    {
+      "file": "keywords.js",
+      "ok": true
+    },
+    {
+      "file": "local_model_loader.js",
+      "ok": true
+    },
+    {
+      "file": "message_validation.js",
+      "ok": true
+    },
+    {
+      "file": "model_capabilities.js",
+      "ok": true
+    },
+    {
+      "file": "model_consensus.js",
+      "ok": true
+    },
+    {
+      "file": "model_notsosafety.js",
+      "ok": true
+    },
+    {
+      "file": "model_owen_xs.js",
+      "ok": true
+    },
+    {
+      "file": "moderation_policy.js",
+      "ok": true
+    },
+    {
+      "file": "notsosafety_manifest.js",
+      "ok": true
+    },
+    {
+      "file": "notsosafety_policy.js",
+      "ok": true
+    },
+    {
+      "file": "offscreen.js",
+      "ok": true
+    },
+    {
+      "file": "onboarding.js",
+      "ok": true
+    },
+    {
+      "file": "options.js",
+      "ok": true
+    },
+    {
+      "file": "policy.js",
+      "ok": true
+    },
+    {
+      "file": "popup.js",
+      "ok": true
+    },
+    {
+      "file": "provider_factory.js",
+      "ok": true
+    },
+    {
+      "file": "provider_factory_experimental.js",
+      "ok": true
+    },
+    {
+      "file": "provider_factory_public.js",
+      "ok": true
+    },
+    {
+      "file": "psl_data.js",
+      "ok": true
+    },
+    {
+      "file": "queue.js",
+      "ok": true
+    },
+    {
+      "file": "rules.js",
+      "ok": true
+    },
+    {
+      "file": "settings.js",
+      "ok": true
+    },
+    {
+      "file": "shorts_settings.js",
+      "ok": true
+    },
+    {
+      "file": "signed_update.js",
+      "ok": true
+    },
+    {
+      "file": "site_exit_policy.js",
+      "ok": true
+    },
+    {
+      "file": "site_export.js",
+      "ok": true
+    },
+    {
+      "file": "temporal_moderation.js",
+      "ok": true
+    },
+    {
+      "file": "vendor/ort/ort-wasm-simd-threaded.mjs",
+      "ok": true
+    },
+    {
+      "file": "vendor/ort/ort.wasm.min.mjs",
+      "ok": true
+    }
+  ]
+}
