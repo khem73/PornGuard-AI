@@ -1,36 +1,143 @@
 {
   "project": "PornGuard AI",
   "phase": "legal and licensing closure",
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "status": "NO-GO for public distribution",
   "legal_flags": {
     "training_data_cleared": false,
     "training_data_review_status": "not_independently_audited",
     "public_distribution_authorized": false
   },
-  "summary": "LB-01 corrected to PUBLISHER_COMMERCIAL_REDISTRIBUTION_PERMISSION_CONFIRMED; exact model packaging verified; LB-18 resolved; LB-03/04/05/06/07/16 conditional; remaining unresolved blockers preserved.",
+  "summary": "Synchronized blocker statuses to FINAL_MASTER_BLOCKER_REGISTER.json after workflow 107. Candidate engineering acceptance passed Chrome 31/31 and Edge 31/31; legal, ownership, training-data, external privacy, and operator authorization gates remain unresolved or conditional. No public distribution authorized.",
   "blockers": [
-    {"id": "LB-01", "title": "Model commercial redistribution permission", "final_status": "PUBLISHER_COMMERCIAL_REDISTRIBUTION_PERMISSION_CONFIRMED", "evidence": "https://huggingface.co/NotSoCompany/notsosafety-vision-nano/discussions/1#6b2a6eb37fbb459844516feb"},
-    {"id": "LB-02", "title": "Training-data provenance not audited", "final_status": "UNRESOLVED", "evidence": "TRAINING_DATA_PROVENANCE_RECONCILIATION.md; publisher comment"},
-    {"id": "LB-03", "title": "OISD GPL-3.0 compatibility", "final_status": "CONDITIONAL", "evidence": "OISD_DISTRIBUTION_REVIEW.md; AGPLv3 §13; FSF"},
-    {"id": "LB-04", "title": "StevenBlack upstream contributor terms and attribution", "final_status": "CONDITIONAL", "evidence": "STEVENBLACK_*; pinned upstream metadata"},
-    {"id": "LB-05", "title": "AGPL corresponding-source obligations", "final_status": "CONDITIONAL", "evidence": "AGPL_CORRESPONDING_SOURCE_PLAN.md; package compliance JSON"},
-    {"id": "LB-06", "title": "AGPL modification notices", "final_status": "CONDITIONAL", "evidence": "AGPL_DISTRIBUTION_COMPLIANCE_REPORT.md; package lacks MODIFICATIONS.md"},
-    {"id": "LB-07", "title": "Combined work obligations (Apache-2.0 model + AGPL project)", "final_status": "CONDITIONAL", "evidence": "THIRD_PARTY_COMPONENT_COMPLIANCE_MATRIX.md; Apache/FSF compatibility; AGPLv3 §13"},
-    {"id": "LB-08", "title": "Freebuff/Codebuff legal entity continuity", "final_status": "UNRESOLVED", "evidence": "AI_TOOL_TERMS_FINAL_REPORT.md"},
-    {"id": "LB-09", "title": "Freebuff minimum-age compliance", "final_status": "UNRESOLVED", "evidence": "AI_TOOL_TERMS_FINAL_REPORT.md"},
-    {"id": "LB-10", "title": "Freebuff output-ownership clause under local law", "final_status": "UNRESOLVED", "evidence": "AI_TOOL_TERMS_FINAL_REPORT.md"},
-    {"id": "LB-11", "title": "Repository connection to Freebuff Cloud", "final_status": "UNRESOLVED", "evidence": "AI_TOOL_TERMS_FINAL_REPORT.md"},
-    {"id": "LB-12", "title": "8 Freebuff-authored commits identity/authorization", "final_status": "UNRESOLVED", "evidence": "CONTRIBUTOR_OWNERSHIP_REGISTER.md; FREEBUFF_CONTRIBUTION_RIGHTS_DECISION.md"},
-    {"id": "LB-13", "title": "Contractor/CLA/invoice records missing", "final_status": "UNRESOLVED", "evidence": "CONTRIBUTOR_OWNERSHIP_REGISTER.md"},
-    {"id": "LB-14", "title": "No per-file/per-block AI origin tracking", "final_status": "UNRESOLVED", "evidence": "CONTRIBUTOR_OWNERSHIP_REGISTER.md; AI_GENERATED_CODE_PROVENANCE_REGISTER.json"},
-    {"id": "LB-15", "title": "Codex third-party licence warning", "final_status": "UNRESOLVED", "evidence": "CHATGPT_OUTPUT_RIGHTS_REPORT.md"},
-    {"id": "LB-16", "title": "Asset provenance (icons/logos)", "final_status": "CONDITIONAL", "evidence": "AI_GENERATED_ASSET_REGISTER.json; package compliance JSON"},
-    {"id": "LB-17", "title": "AI disclosure obligations", "final_status": "UNRESOLVED", "evidence": "AI_TOOL_TERMS_FINAL_REPORT.md"},
-    {"id": "LB-18", "title": "Vendored ONNX Runtime version/checksum pin", "final_status": "RESOLVED", "evidence": "build.py pins; tools/onnx_runtime_integrity.json; package compliance JSON"},
-    {"id": "LB-19", "title": "Privacy policy and store declarations", "final_status": "UNRESOLVED", "evidence": "FINAL_PRIVACY_POLICY_DRAFT.md"},
-    {"id": "LB-20", "title": "Public distribution not authorized", "final_status": "UNRESOLVED", "evidence": "DISTRIBUTION_STATUS.json; MODEL_DISTRIBUTION_STATUS.json"}
+    {
+      "id": "LB-01",
+      "title": "Model commercial redistribution permission",
+      "final_status": "CLOSED WITH PRIMARY EVIDENCE",
+      "evidence": "https://huggingface.co/NotSoCompany/notsosafety-vision-nano/discussions/1#6b2a6eb37fbb459844516feb; Current controlling register: FINAL_MASTER_BLOCKER_REGISTER.json (24 Dec 2026)."
+    },
+    {
+      "id": "LB-02",
+      "title": "Training-data provenance not audited",
+      "final_status": "OPEN — INDEPENDENT THIRD-PARTY EVIDENCE REQUIRED",
+      "evidence": "TRAINING_DATA_PROVENANCE_RECONCILIATION.md; publisher comment; Current controlling register: FINAL_MASTER_BLOCKER_REGISTER.json (24 Dec 2026)."
+    },
+    {
+      "id": "LB-03",
+      "title": "OISD GPL-3.0 compatibility",
+      "final_status": "CLOSED FOR EXACT 0.16.0 CANDIDATE — HISTORICAL REPOSITORY RIGHTS EXPLICITLY OUT OF SCOPE",
+      "evidence": "OISD_DISTRIBUTION_REVIEW.md; AGPLv3 §13; FSF; Current controlling register: FINAL_MASTER_BLOCKER_REGISTER.json (24 Dec 2026)."
+    },
+    {
+      "id": "LB-04",
+      "title": "StevenBlack upstream contributor terms and attribution",
+      "final_status": "CLOSED FOR EXACT 0.16.0 CANDIDATE — HISTORICAL REPOSITORY RIGHTS EXPLICITLY OUT OF SCOPE",
+      "evidence": "STEVENBLACK_*; pinned upstream metadata; Current controlling register: FINAL_MASTER_BLOCKER_REGISTER.json (24 Dec 2026)."
+    },
+    {
+      "id": "LB-05",
+      "title": "AGPL corresponding-source obligations",
+      "final_status": "CONDITIONAL — EXACT SOURCE ARCHIVE VERIFIED; QUALIFIED REVIEW/OFFER PENDING",
+      "evidence": "AGPL_CORRESPONDING_SOURCE_PLAN.md; package compliance JSON; Current controlling register: FINAL_MASTER_BLOCKER_REGISTER.json (24 Dec 2026)."
+    },
+    {
+      "id": "LB-06",
+      "title": "AGPL modification notices",
+      "final_status": "CONDITIONAL — CANDIDATE NOTICE VERIFIED; QUALIFIED REVIEW PENDING",
+      "evidence": "AGPL_DISTRIBUTION_COMPLIANCE_REPORT.md; package lacks MODIFICATIONS.md; Current controlling register: FINAL_MASTER_BLOCKER_REGISTER.json (24 Dec 2026)."
+    },
+    {
+      "id": "LB-07",
+      "title": "Combined work obligations (Apache-2.0 model + AGPL project)",
+      "final_status": "CONDITIONAL — COMPONENT NOTICES VERIFIED; COMBINED-WORK REVIEW OPEN",
+      "evidence": "THIRD_PARTY_COMPONENT_COMPLIANCE_MATRIX.md; Apache/FSF compatibility; AGPLv3 §13; Current controlling register: FINAL_MASTER_BLOCKER_REGISTER.json (24 Dec 2026)."
+    },
+    {
+      "id": "LB-08",
+      "title": "Freebuff/Codebuff legal entity continuity",
+      "final_status": "CONDITIONAL — CURRENT OPERATOR AND PRODUCT LINEAGE EVIDENCED; REGISTRY CONTINUITY OPEN",
+      "evidence": "AI_TOOL_TERMS_FINAL_REPORT.md; Current controlling register: FINAL_MASTER_BLOCKER_REGISTER.json (24 Dec 2026)."
+    },
+    {
+      "id": "LB-09",
+      "title": "Freebuff minimum-age compliance",
+      "final_status": "OPEN — PRIVATE ELIGIBILITY REVIEW REQUIRED",
+      "evidence": "AI_TOOL_TERMS_FINAL_REPORT.md; Current controlling register: FINAL_MASTER_BLOCKER_REGISTER.json (24 Dec 2026)."
+    },
+    {
+      "id": "LB-10",
+      "title": "Freebuff output-ownership clause under local law",
+      "final_status": "CONDITIONAL — HISTORICAL OUTPUT-OWNERSHIP CLAUSE EVIDENCED; APPLICABILITY/ENFORCEABILITY OPEN",
+      "evidence": "AI_TOOL_TERMS_FINAL_REPORT.md; Current controlling register: FINAL_MASTER_BLOCKER_REGISTER.json (24 Dec 2026)."
+    },
+    {
+      "id": "LB-11",
+      "title": "Repository connection to Freebuff Cloud",
+      "final_status": "OPEN — OWNER EVIDENCE REQUIRED",
+      "evidence": "AI_TOOL_TERMS_FINAL_REPORT.md; Current controlling register: FINAL_MASTER_BLOCKER_REGISTER.json (24 Dec 2026)."
+    },
+    {
+      "id": "LB-12",
+      "title": "8 Freebuff-authored commits identity/authorization",
+      "final_status": "CONDITIONAL — REPOSITORY LICENCE EVIDENCE FOUND; CONTRIBUTOR AUTHORITY/OVERRIDE REVIEW OPEN",
+      "evidence": "CONTRIBUTOR_OWNERSHIP_REGISTER.md; FREEBUFF_CONTRIBUTION_RIGHTS_DECISION.md; Current controlling register: FINAL_MASTER_BLOCKER_REGISTER.json (24 Dec 2026)."
+    },
+    {
+      "id": "LB-13",
+      "title": "Contractor/CLA/invoice records missing",
+      "final_status": "OPEN — OWNER RECORDS AND RIGHTS-HOLDER RESPONSE REQUIRED",
+      "evidence": "CONTRIBUTOR_OWNERSHIP_REGISTER.md; Current controlling register: FINAL_MASTER_BLOCKER_REGISTER.json (24 Dec 2026)."
+    },
+    {
+      "id": "LB-14",
+      "title": "No per-file/per-block AI origin tracking",
+      "final_status": "CONDITIONAL — FILE-LEVEL PROVENANCE AUDIT EXISTS; LINE-LEVEL ORIGIN UNKNOWN",
+      "evidence": "CONTRIBUTOR_OWNERSHIP_REGISTER.md; AI_GENERATED_CODE_PROVENANCE_REGISTER.json; Current controlling register: FINAL_MASTER_BLOCKER_REGISTER.json (24 Dec 2026)."
+    },
+    {
+      "id": "LB-15",
+      "title": "Codex third-party licence warning",
+      "final_status": "CLOSED — OWNER-ACCEPTED BOUNDED SOURCE-SIMILARITY REVIEW (SCOPE LIMITATIONS RETAINED)",
+      "evidence": "CHATGPT_OUTPUT_RIGHTS_REPORT.md; Current controlling register: FINAL_MASTER_BLOCKER_REGISTER.json (24 Dec 2026)."
+    },
+    {
+      "id": "LB-16",
+      "title": "Asset provenance (icons/logos)",
+      "final_status": "CONDITIONAL — NEW CANDIDATE ICONS VERIFIED; HISTORICAL ARTWORK OPEN",
+      "evidence": "AI_GENERATED_ASSET_REGISTER.json; package compliance JSON; Current controlling register: FINAL_MASTER_BLOCKER_REGISTER.json (24 Dec 2026)."
+    },
+    {
+      "id": "LB-17",
+      "title": "AI disclosure obligations",
+      "final_status": "CONDITIONAL — CANDIDATE DISCLOSURE DRAFTS ALIGNED; QUALIFIED REVIEW AND PUBLICATION DETAILS REQUIRED",
+      "evidence": "AI_TOOL_TERMS_FINAL_REPORT.md; Current controlling register: FINAL_MASTER_BLOCKER_REGISTER.json (24 Dec 2026)."
+    },
+    {
+      "id": "LB-18",
+      "title": "Vendored ONNX Runtime version/checksum pin",
+      "final_status": "CLOSED WITH PRIMARY TECHNICAL EVIDENCE",
+      "evidence": "build.py pins; tools/onnx_runtime_integrity.json; package compliance JSON; Current controlling register: FINAL_MASTER_BLOCKER_REGISTER.json (24 Dec 2026)."
+    },
+    {
+      "id": "LB-19",
+      "title": "Privacy policy and store declarations",
+      "final_status": "CONDITIONAL — CANDIDATE ENGINEERING PRIVACY TESTS PASS; EXTERNAL PRIVACY EVIDENCE/REVIEW REQUIRED",
+      "evidence": "FINAL_PRIVACY_POLICY_DRAFT.md; Current controlling register: FINAL_MASTER_BLOCKER_REGISTER.json (24 Dec 2026)."
+    },
+    {
+      "id": "LB-20",
+      "title": "Public distribution not authorized",
+      "final_status": "OPEN — ADULT OPERATOR AUTHORIZATION REQUIRED",
+      "evidence": "DISTRIBUTION_STATUS.json; MODEL_DISTRIBUTION_STATUS.json; Current controlling register: FINAL_MASTER_BLOCKER_REGISTER.json (24 Dec 2026)."
+    }
   ],
   "total_blockers": 20,
-  "note": "No legal clearance claimed. Public distribution remains NO-GO. See LEGAL_BLOCKER_CLOSURE_REPORT.md and MASTER_LEGAL_BLOCKER_REGISTER.json."
+  "note": "This file is a synchronized summary only. FINAL_MASTER_BLOCKER_REGISTER.json is the controlling detailed evidence register. No legal clearance claimed. public_distribution_authorized=false; training_data_cleared=false.",
+  "counts": {
+    "total_blockers": 20,
+    "closed_with_primary_evidence": 5,
+    "conditional_or_candidate_specific": 10,
+    "open_evidence_or_review_items": 4,
+    "final_distribution_gate_open": 1
+  }
 }
