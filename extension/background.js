@@ -1110,6 +1110,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         rulesTimer = null;
       }
       await activityChain.catch(() => {});
+      if (memoryLoading) await memoryLoading.catch(() => {});
       memory.clear();
       memoryLoading = null;
       activityCache = emptyActivity();
