@@ -186,7 +186,7 @@ def prepare_ai_candidate() -> Path:
         "ai_config_notsosafety_experimental.js", "ai_config_owen_xs.js",
         "candidate_adapter_experimental.js", "engine_owen_xs.js",
         "context_intelligence.js", "temporal_moderation.js",
-        "bulk_import.js", "model_capabilities.js",
+        "bulk_import.js",
         "demo.html", "demo.js", "demo.css",
     )
     for rel in inactive_candidate_files:
