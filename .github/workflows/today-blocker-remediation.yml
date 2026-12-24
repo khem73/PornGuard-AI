@@ -37,7 +37,7 @@ jobs:
             tools/build_curated_only_public.py \
             tools/curated_only_candidate_test.py \
             tools/make_big_list.py \
-            tools/generate_candidate_icons.py \\
+            tools/generate_candidate_icons.py \
             tools/build_ai_file_provenance_audit.py
 
       - name: Run domain and DNR rule regressions
@@ -90,4 +90,4 @@ jobs:
       - name: Check patch whitespace
         run: git diff --check
 
-      # Intentionally no release, store submission, deployment, or artifact upload.
+      # Intentionally no release, store submission, deployment, or package upload.
