@@ -164,7 +164,8 @@ def main() -> int:
         # Independently re-parse the included project input and compare the set
         # of domains, without printing the domain values.
         from tools.make_big_list import parse
-        raw_list = zf.read("blocklist.txt").decode("utf-8")
+        raw_list_bytes = zf.read("blocklist.txt")
+        raw_list = raw_list_bytes.decode("utf-8")
         active = [
             line.strip() for line in raw_list.splitlines()
             if line.strip() and not line.lstrip().startswith(("#", "!", ";"))
@@ -177,7 +178,7 @@ def main() -> int:
         source_kind = "hosts" if hosts_style else "plain"
         parsed_domains = sorted(parse(source_kind, raw_list))
         assert set(parsed_domains) == set(domains), "compiled rules differ from included curated input"
-        assert sha256_bytes(raw_list.encode("utf-8")) == source.get("sha256")
+        assert sha256_bytes(raw_list_bytes) == source.get("sha256")
 
         asset_record = load_json(zf.read("CANDIDATE_ASSET_PROVENANCE.json"), "candidate asset provenance")
         assert asset_record.get("generator") == "tools/generate_candidate_icons.py"
