@@ -258,8 +258,13 @@ def main() -> int:
             "extension/blocklist.txt",
             "extension/rules/adult.json",
             "extension/THIRD_PARTY_NOTICES.md",
+            "extension/MODIFICATIONS.md",
             "extension/third_party_licenses/oisd-LICENSE.txt",
             "extension/third_party_licenses/StevenBlack-hosts-license.txt",
+            "extension/icons/icon16.png",
+            "extension/icons/icon32.png",
+            "extension/icons/icon48.png",
+            "extension/icons/icon128.png",
         }
         assert not (excluded_source_data & source_names), "historical domain data/combined rules remain in source archive"
         assert not any(
