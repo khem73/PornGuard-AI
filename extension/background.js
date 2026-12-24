@@ -1096,6 +1096,54 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       .catch(() => sendResponse({ ruleMode: "off", ruleError: "could-not-read-rule-status" }));
     return true;
   }
+  if (msg.type === "clearLocalPrivacyData") {
+    (async () => {
+      // Revoke consent first so in-flight work cannot persist additional data.
+      consentGrantedCached = false;
+      consentGeneration += 1;
+      if (saveTimer) {
+        clearTimeout(saveTimer);
+        saveTimer = null;
+      }
+      if (rulesTimer) {
+        clearTimeout(rulesTimer);
+        rulesTimer = null;
+      }
+      await activityChain.catch(() => {});
+      memory.clear();
+      memoryLoading = null;
+      activityCache = emptyActivity();
+      aiSiteExitAt.clear();
+
+      const dynamicRules = await chrome.declarativeNetRequest.getDynamicRules();
+      if (dynamicRules.length) {
+        await chrome.declarativeNetRequest.updateDynamicRules({
+          removeRuleIds: dynamicRules.map((rule) => rule.id),
+        });
+      }
+      if (typeof chrome.declarativeNetRequest.getSessionRules === "function") {
+        const sessionRules = await chrome.declarativeNetRequest.getSessionRules();
+        if (sessionRules.length) {
+          await chrome.declarativeNetRequest.updateSessionRules({
+            removeRuleIds: sessionRules.map((rule) => rule.id),
+          });
+        }
+      }
+      await chrome.alarms.clear("guardian-rules");
+      await chrome.storage.local.clear();
+      const onboarding = await import("./onboarding.js");
+      await chrome.storage.local.set({
+        settings: { enabled: false, blockAdult: false },
+        onboarding: onboarding.defaultOnboardingState(),
+      });
+      consentRefreshPromise = null;
+      await refreshConsentState();
+      sendResponse({ ok: true, consentGranted: false });
+    })().catch((error) => {
+      sendResponse({ ok: false, error: String(error && error.message ? error.message : error) });
+    });
+    return true;
+  }
   if (msg.type === "forgetMemory") {
     memory.clear();
     chrome.storage.local.set({ mediaMemory: {} }).then(() => sendResponse({ ok: true }));
