@@ -140,8 +140,10 @@ Build profile: model-backed, no-default-domain-feed
   rules/adult.json contains an empty array.
 - Removes unused OISD and StevenBlack licence files because no data from those
   feeds is shipped in this candidate.
-- Excludes dormant legacy NudeNet and Owen experimental adapter modules from
-  the candidate package; only the active NotSoSafety provider is shipped.
+- Excludes dormant legacy NudeNet/Owen adapters, unused experimental configs,
+  unreferenced bulk-import code, and the standalone demo page from the
+  candidate package; only modules required by the active NotSoSafety path and
+  extension UI are retained.
 - Retains model, ONNX Runtime, Emscripten/musl, and Public Suffix List notices.
 - Adds candidate-specific privacy and third-party notices.
 - Training-data, ownership, source-offer, privacy/store, and independent-review
@@ -178,7 +180,16 @@ def prepare_ai_candidate() -> Path:
     # legacy detector/provider modules in the review ZIP or its corresponding
     # source archive. Keep the repository history intact; this is package
     # minimization, not a claim about historical rights.
-    for rel in ("engine.js", "model_owen_xs.js", "provider_factory_experimental.js", "provider_factory_public.js"):
+    inactive_candidate_files = (
+        "engine.js", "model_owen_xs.js",
+        "provider_factory_experimental.js", "provider_factory_public.js",
+        "ai_config_notsosafety_experimental.js", "ai_config_owen_xs.js",
+        "candidate_adapter_experimental.js", "engine_owen_xs.js",
+        "context_intelligence.js", "temporal_moderation.js",
+        "bulk_import.js", "model_capabilities.js",
+        "demo.html", "demo.js", "demo.css",
+    )
+    for rel in inactive_candidate_files:
         legacy = ext / rel
         if legacy.is_file():
             legacy.unlink()
