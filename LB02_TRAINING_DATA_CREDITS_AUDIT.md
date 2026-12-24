@@ -32,7 +32,7 @@ These are metadata observations only. A missing license_url does not itself prov
 
 ## Reconciliation gap
 
-The publisher's v0.10-preview model card reports 514,070 training images, including 265,553 real images and 248,517 synthetic/rendered images. The credits file contains 62,376 image-level records plus 15 dataset-level records. The file does not itself provide a reconciliation showing that every real training sample is covered by a per-image record or a dataset-level rights record.
+The credits file contains 62,376 image-level records plus 15 dataset-level records. This inventory does not establish that the credits file is exhaustive for the exact s1-v5.1-nano training run, nor does it provide a reconciliation between the full training-set size and the credited records. Counts published for a related model variant must not be assumed to apply to this exact nano revision.
 
 The publisher's model card also describes some copyrighted-art and research-frame sources as non-redistributed. Non-redistribution of images is distinct from establishing the legal basis for training on them and commercially deploying the resulting weights.
 
@@ -40,7 +40,7 @@ The publisher's model card also describes some copyrighted-art and research-fram
 
 **LB-02 remains OPEN.** This audit improves traceability but does not establish the rights chain for the exact training run. Required evidence from the publisher or an independent qualified reviewer remains outstanding:
 
-1. A complete source manifest for training run s1-v5.1-nano, with counts reconciled to the reported 265,553 real and 248,517 synthetic/rendered images.
+1. A complete source manifest for training run s1-v5.1-nano, with exact total counts by source, subset, and data category reconciled to the pinned training run.
 2. The applicable terms or permissions for each source and any relevant subset, including the basis for commercial model training and commercial deployment.
 3. A mapping from non-public/non-redistributed sources to the publisher's rights basis, opt-out process, and any restrictions.
 4. Confirmation that the credits file is complete for all sources requiring attribution and an explanation of the missing license URLs/author/credit fields.
