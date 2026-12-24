@@ -23,8 +23,8 @@ The AI-enabled 0.16.0 review candidate has passed the exact-package/source check
 - Linux build/dependency acquisition/exact package verification/source-map verification: PASS.
 - Chrome 159, exact candidate ZIP: 28/28 PASS.
 - Edge 159, exact candidate ZIP: 28/28 PASS.
-- Both browsers accepted the explicit privacy disclosure through the onboarding UI, reported consent granted, initialized the pinned NotSoSafety model through ONNX Runtime WebAssembly, completed two harmless synthetic inference calls, and rejected malformed input without treating it as safe.
-- The exact candidate ZIP and corresponding-source archive passed ZIP CRC and duplicate-path checks after download.
+- Both browsers accepted the explicit privacy disclosure through the onboarding UI, reported consent granted, initialized the pinned NotSoSafety model through ONNX Runtime WebAssembly, completed harmless synthetic-image inference checks, and rejected malformed input without treating it as safe.
+- The exact candidate ZIP and corresponding-source archive passed ZIP CRC and duplicate-path checks in CI.
 
 ## Product scope limitation
 
