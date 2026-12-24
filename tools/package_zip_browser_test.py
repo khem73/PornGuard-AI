@@ -610,7 +610,7 @@ def summarize_network_events(events, browser):
         "loading_failed_count": failed_count,
         "request_samples": requests[:30],
         "redaction": "Only scheme, hostname, resource type and redirect status are retained; paths, queries, fragments, headers, cookies and IP addresses are omitted.",
-        "scope_limit": "Synthetic extension-page workflow only. This does not exercise real third-party websites, authenticated media, all service-worker lifetimes or every possible network path; browser test flags also prevent outbound DNS resolution.",
+        "scope_limit": "Synthetic extension pages plus a local loopback HTTP media fixture. The fixture tests credential/referrer behavior for a benign PNG, redirect and authentication-required endpoint, but not real third-party websites, external CDN behavior, all service-worker lifetimes or every possible network path; browser test flags also prevent outbound DNS resolution.",
     }
 
 
@@ -869,6 +869,14 @@ async def main():
         check("UI controls present", controls_ok)
         check("no unexpected console errors", len(console_errors) == 0)
 
+    report["results"]["media_fetch_privacy"] = await exercise_media_fetch_privacy(browser)
+    media_fetch = report["results"]["media_fetch_privacy"]
+    check(
+        "real media fetch omits cookies/referrer and treats auth failure as failed inference",
+        media_fetch.get("ok") is True,
+        json.dumps(media_fetch),
+    )
+
     report["results"]["privacy_data_deletion"] = await exercise_revoke_and_clear(
         browser, dashboard_url
     )
@@ -877,14 +885,6 @@ async def main():
         "consent revocation deletes local scan data and preserves settings",
         deletion.get("ok") is True,
         json.dumps(deletion),
-    )
-
-    report["results"]["media_fetch_privacy"] = await exercise_media_fetch_privacy(browser)
-    media_fetch = report["results"]["media_fetch_privacy"]
-    check(
-        "real media fetch omits cookies/referrer and treats auth failure as failed inference",
-        media_fetch.get("ok") is True,
-        json.dumps(media_fetch),
     )
 
     network_trace = summarize_network_events(browser.console_messages, browser)
