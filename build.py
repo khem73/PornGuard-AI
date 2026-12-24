@@ -783,7 +783,7 @@ def cmd_dev(args: argparse.Namespace) -> int:
     external_rules = os.path.join(ext_out, "rules", "adult.json")
     if os.path.isfile(external_rules):
         os.remove(external_rules)
-    with open(os.path.join(ext_out, "blocklist-meta.json"), "w", encoding="utf-8", newline="\\n") as fh:
+    with open(os.path.join(ext_out, "blocklist-meta.json"), "w", encoding="utf-8", newline="\n") as fh:
         json.dump({
             "count": 0,
             "rules": 0,
@@ -791,7 +791,7 @@ def cmd_dev(args: argparse.Namespace) -> int:
             "source_records": [],
             "policy": "third-party-feeds-excluded-from-development-build",
         }, fh, indent=2)
-        fh.write("\\n")
+        fh.write("\n")
 
     onboarding_path = os.path.join(ext_out, "onboarding.html")
     with open(onboarding_path, encoding="utf-8") as fh:
