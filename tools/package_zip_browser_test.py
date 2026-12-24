@@ -360,9 +360,16 @@ async def restart_and_verify_privacy_revocation(browser, profile_root, ext_dir, 
             settings = (state or {}).get("settings") or {}
             onboarding = (state or {}).get("onboarding") or {}
             disclosure = onboarding.get("privacyDisclosure") or {}
-            forbidden = ("mediaMemory", "activity", "stats", "pageWorkload",
-                         "remoteBlocklist", "remoteStatus")
+            forbidden = ("mediaMemory", "activity", "stats", "pageWorkload")
             cleared = [key for key in forbidden if key not in (state or {})]
+            remote_status = (state or {}).get("remoteStatus") or {}
+            remote_blocklist = (state or {}).get("remoteBlocklist", [])
+            remote_updates_disabled = (
+                isinstance(remote_status, dict)
+                and remote_status.get("ok") is False
+                and remote_status.get("reason") == "remote-updates-disabled"
+                and remote_blocklist == []
+            )
             result = {
                 "ok": bool(
                     settings.get("enabled") is False
@@ -371,6 +378,7 @@ async def restart_and_verify_privacy_revocation(browser, profile_root, ext_dir, 
                     and isinstance(consent, dict) and consent.get("granted") is False
                     and isinstance(engine, dict) and engine.get("privacyConsent") is False
                     and len(cleared) == len(forbidden)
+                    and remote_updates_disabled
                     and isinstance(classify, dict) and classify.get("skipped") is True
                 ),
                 "browser_process_restarted": True,
@@ -379,6 +387,9 @@ async def restart_and_verify_privacy_revocation(browser, profile_root, ext_dir, 
                 "consent_revoked": disclosure.get("accepted") is False and isinstance(consent, dict) and consent.get("granted") is False,
                 "engine_reports_no_consent": isinstance(engine, dict) and engine.get("privacyConsent") is False,
                 "cleared_storage_keys": cleared,
+                "remote_updates_disabled_and_empty": remote_updates_disabled,
+                "remote_status": remote_status,
+                "remote_blocklist_count": len(remote_blocklist) if isinstance(remote_blocklist, list) else None,
                 "classify_after_restart": classify,
             }
         finally:
