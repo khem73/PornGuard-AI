@@ -367,7 +367,7 @@ async def restart_and_verify_privacy_revocation(browser, profile_root, ext_dir, 
             remote_updates_disabled = (
                 isinstance(remote_status, dict)
                 and remote_status.get("ok") is False
-                and remote_status.get("reason") == "remote-updates-disabled"
+                and remote_status.get("reason") == "disabled-pending-authentication"
                 and remote_blocklist == []
             )
             result = {
