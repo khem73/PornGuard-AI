@@ -4,6 +4,7 @@ let passed = 0, failed = 0, failures = [];
 function check(name, cond, detail) { if (cond) passed++; else { failed++; failures.push({ name, detail }); } }
 
 const validSender = { tab: { id: 1 }, url: "https://example.com/" };
+const extensionSender = { url: "chrome-extension://abcdefghijklmnop/options.html" };
 check("valid message accepted", validateExtensionMessage({ type: "classify", url: "https://x.com" }, validSender).ok);
 check("explicit AI site-exit message accepted from a tab", validateExtensionMessage({ type: "aiSiteExit", category: "explicit" }, validSender).ok);
 check("suggestive AI site-exit message accepted from a tab", validateExtensionMessage({ type: "aiSiteExit", category: "suggestive" }, validSender).ok);
@@ -16,6 +17,9 @@ check("invalid sender rejected", !validateExtensionMessage({ type: "classify", u
 check("oversized payload rejected", !validateExtensionMessage({ type: "classify", url: "a".repeat(25 * 1024 * 1024) }, validSender).ok);
 check("null message rejected", !validateExtensionMessage(null, validSender).ok);
 check("array message rejected", !validateExtensionMessage([], validSender).ok);
+check("clear-local-data allowed from extension page", validateExtensionMessage({ type: "clearLocalPrivacyData" }, extensionSender).ok);
+check("clear-local-data rejected from web page", !validateExtensionMessage({ type: "clearLocalPrivacyData" }, validSender).ok);
+check("clear-local-data rejected from content script", !validateExtensionMessage({ type: "clearLocalPrivacyData" }, { tab: { id: 1 }, url: "https://example.com/" }).ok);
 
 console.log(`passed=${passed} failed=${failed}`);
 if (failed) { console.log(JSON.stringify(failures)); process.exit(1); }
