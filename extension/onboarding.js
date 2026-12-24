@@ -4,7 +4,7 @@ import { MODEL_FREE, MODEL_FREE_REASON } from "./ai_config.js";
 import { getSettings, saveSettings, applyProtectionProfile } from "./settings.js";
 
 export const ONBOARDING_VERSION = 1;
-export const PRIVACY_DISCLOSURE_VERSION = 1;
+export const PRIVACY_DISCLOSURE_VERSION = 2;
 export const ONBOARDING_STEPS = Object.freeze([
   "welcome",
   "capabilities",
