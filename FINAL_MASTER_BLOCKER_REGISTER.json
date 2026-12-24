@@ -51,13 +51,13 @@
     },
     {
       "id": "LB-03",
-      "status": "CLOSED FOR 0.16.0 CANDIDATE ONLY — HISTORICAL RIGHTS OPEN",
-      "description": "OISD-derived domain data and its licence file are absent from the exact 0.16.0 candidate. The candidate build and exact-package tests verify an empty default domain list and absence of the OISD licence file. Historical repository data/packages and any historical derivations remain unaudited; this is not project-wide rights clearance."
+      "status": "CLOSED FOR EXACT 0.16.0 CANDIDATE — HISTORICAL REPOSITORY RIGHTS EXPLICITLY OUT OF SCOPE",
+      "description": "OISD-derived domain data and its licence file are absent from the exact 0.16.0 candidate. Primary candidate build and exact-package evidence verify an empty default domain list and absence of the OISD licence file. Historical repository data/packages and any historical derivations remain unaudited; this is not project-wide rights clearance. Closure is limited to the exact 0.16.0 candidate and does not clear historical repository snapshots, prior releases, or derivative use."
     },
     {
       "id": "LB-04",
-      "status": "CLOSED FOR 0.16.0 CANDIDATE ONLY — HISTORICAL RIGHTS OPEN",
-      "description": "StevenBlack-derived domain data and its licence file are absent from the exact 0.16.0 candidate. The candidate build and exact-package tests verify an empty default domain list and absence of the StevenBlack licence file. Historical repository data/packages and any historical derivations remain unaudited; this is not project-wide rights clearance."
+      "status": "CLOSED FOR EXACT 0.16.0 CANDIDATE — HISTORICAL REPOSITORY RIGHTS EXPLICITLY OUT OF SCOPE",
+      "description": "StevenBlack-derived domain data and its licence file are absent from the exact 0.16.0 candidate. Primary candidate build and exact-package evidence verify an empty default domain list and absence of the StevenBlack licence file. Historical repository data/packages and any historical derivations remain unaudited; this is not project-wide rights clearance. Closure is limited to the exact 0.16.0 candidate and does not clear historical repository snapshots, prior releases, or derivative use."
     },
     {
       "id": "LB-05",
@@ -142,10 +142,10 @@
   ],
   "counts": {
     "total_blockers": 20,
-    "closed_with_primary_evidence": 5,
-    "conditional_or_candidate_specific": 10,
+    "closed_with_primary_evidence": 7,
+    "conditional_or_candidate_specific": 8,
     "open_evidence_or_review_items": 4,
     "final_distribution_gate_open": 1
   },
-  "note": "Workflow run 107 completed successfully on source commit cbd417a0c53f16a91765ada36d02f89680c78684. Exact candidate ZIP SHA-256 d8f3e70465f93d0b5d2cfcbf0465d904c52465371ec40d669d9baaeba3bef56e. Chrome 159.0.8154.59 acceptance 31/31 PASS; Edge 159.0.4402.55 acceptance 31/31 PASS. Both reports verify real browser-process restart persistence for consent revocation and disabled state. Build, package inspection, security regressions and exact-ZIP browser acceptance succeeded. LB-19 reclassified from OPEN to CONDITIONAL: candidate engineering privacy tests pass; live-host network observation, operator details, retention commitments and independent review remain external conditions. Public distribution remains unauthorized; training data remains uncleared; AI accuracy remains unestablished."
+  "note": "Workflow run 107 completed successfully on source commit cbd417a0c53f16a91765ada36d02f89680c78684. Exact candidate ZIP SHA-256 d8f3e70465f93d0b5d2cfcbf0465d904c52465371ec40d669d9baaeba3bef56e. Chrome 159.0.8154.59 acceptance 31/31 PASS; Edge 159.0.4402.55 acceptance 31/31 PASS. Both reports verify real browser-process restart persistence for consent revocation and disabled state. Build, package inspection, security regressions and exact-ZIP browser acceptance succeeded. LB-19 reclassified from OPEN to CONDITIONAL: candidate engineering privacy tests pass; live-host network observation, operator details, retention commitments and independent review remain external conditions. Public distribution remains unauthorized; training data remains uncleared; AI accuracy remains unestablished. Count reconciliation: LB-03 and LB-04 are counted as closed for the exact 0.16.0 candidate only because the candidate excludes both datasets and their licence files with build/exact-package evidence; historical repository rights are explicitly excluded from this closure. LB-19 engineering portion passed workflow 107 (Chrome 31/31, Edge 31/31) and is conditional only on external privacy evidence/review."
 }
