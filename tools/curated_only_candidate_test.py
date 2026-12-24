@@ -18,6 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
+sys.path.insert(0, str(ROOT))
 
 
 def sha256_bytes(data: bytes) -> str:
