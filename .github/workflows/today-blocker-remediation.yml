@@ -1,0 +1,81 @@
+name: Today — Curated-only blocker remediation
+
+on:
+  push:
+    branches:
+      - work/today-blocker-remediation-20261224
+  pull_request:
+    branches:
+      - work/today-blocker-remediation-20261224
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-audit-review-candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout complete Git history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Compile build and audit scripts
+        run: |
+          python -m py_compile \
+            build.py \
+            tools/build_curated_only_public.py \
+            tools/curated_only_candidate_test.py \
+            tools/make_big_list.py \
+            tools/generate_candidate_icons.py
+
+      - name: Run domain and DNR rule regressions
+        run: bun tools/rules_test.mjs
+
+      - name: Run protection status regressions
+        run: bun tools/status_test.mjs
+
+      - name: Run settings migration regressions
+        run: bun tools/settings_migration_test.mjs
+
+      - name: Run extension message security regressions
+        run: bun tools/security_message_test.mjs
+
+      - name: Run site-exit policy regressions
+        run: bun tools/site_exit_policy_test.mjs
+
+      - name: Build isolated curated-only no-AI review candidate
+        run: python tools/build_curated_only_public.py
+
+      - name: Inspect exact ZIP and corresponding-source archive
+        run: python tools/curated_only_candidate_test.py
+
+      - name: Verify no release authorization was enabled
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import zipfile
+
+          zips = list(Path("dist").glob("pornguard-ai-*-public-beta-curated-only.zip"))
+          assert len(zips) == 1, f"expected one candidate, found {len(zips)}"
+          with zipfile.ZipFile(zips[0]) as archive:
+              status = json.loads(archive.read("DISTRIBUTION_STATUS.json"))
+          assert status["public_distribution_authorized"] is False
+          print("PASS: public distribution remains unauthorized")
+          PY
+
+      - name: Check patch whitespace
+        run: git diff --check
+
+      # Intentionally no release, store submission, deployment, or artifact upload.
