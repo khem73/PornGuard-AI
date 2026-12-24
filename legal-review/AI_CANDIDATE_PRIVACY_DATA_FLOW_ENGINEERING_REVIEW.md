@@ -89,3 +89,56 @@ The following flags must remain unchanged:
 - `public_distribution_authorized=false`
 - `training_data_cleared=false`
 - `ai_accuracy_established=false`
+
+
+## Updated validation addendum — 24 December 2026
+
+Commit: `2137f9caff73842846f8400178f91393df42be86`  
+GitHub Actions run: https://github.com/khem73/PornGuard-AI/actions/runs/51553244117  
+Result: build/package inspection PASS; Chrome 30/30 PASS; Edge 30/30 PASS.
+
+The exact AI review candidate produced by this run is:
+- ZIP SHA-256: `e345ad6120fd78e56ff5ec8c3858f8db61a88a343eb9ce173f6936820288199a`
+- ZIP size: 24,636,720 bytes; 92 files.
+- Corresponding-source ZIP SHA-256: `770179179985fe3a9e2b35947f179ec976f020f5294d032edc70377c54955a27`
+- Corresponding-source size: 2,905,147 bytes; 98 files.
+- `public_distribution_authorized=false` and `training_data_cleared=false`.
+
+### Narrow synthetic browser-network observation
+
+The exact-package acceptance harness now enables Chrome DevTools Protocol Network capture on 17 extension-page sessions and prints a redacted summary. In both Chrome and Edge runs above, the summary contained:
+- HTTP(S) request events: 0.
+- External HTTP(S) request events: 0.
+- External hostnames: none.
+- Redirects and loading failures: 0.
+
+This result is deliberately narrow. The test uses extension pages and a harmless synthetic `data:` image for classification. It does **not** call the remote-media `classifyUrl()` fetch path, load a third-party website, inspect a real media host, exercise authenticated media, or validate every service-worker network path. Browser test flags also disable background networking and map host resolution locally. This is not a full dynamic privacy/network audit and does not close the privacy blocker.
+
+### Corrected candidate dashboard disclosures
+
+The packaged `dashboard.html` now states that the image-fetch path omits browser cookies, credentials and the page's Referer URL, while warning that the original media host still receives a request and may see the media URL and ordinary connection metadata (including client IP); authenticated media may fail. The stale claim that the browser's existing credentials/cookies may be sent was removed. The stale NudeNet model name was replaced with wording tied to the model bundled in the current build. The dashboard's site-protection label now identifies site rules as user-configured.
+
+Exact-package regression checks now fail if the stale credential wording or stale NudeNet dashboard model name reappears. These are source/package consistency checks, not proof of legal compliance.
+
+### Consent revocation versus data deletion — still unresolved
+
+Inspection of the current source shows that declining/resetting the privacy disclosure revokes consent and disables protection, but does not itself clear previously stored local data:
+- `resetPrivacyDisclosure()` updates onboarding consent and turns protection off.
+- `forgetMemory` separately clears the in-memory media map and persisted `mediaMemory`.
+- `resetActivity` separately resets `activity` and legacy `stats`; it does not clear the separately stored `pageWorkload` value.
+- The reviewed UI does not provide one tested action that revokes consent and clears all of those categories together.
+
+The current privacy disclosure must not imply that revoking consent automatically deletes prior records. An owner-approved deletion design and browser test are still required. Preserve user settings and custom blocking rules unless an explicit, documented deletion choice says otherwise.
+
+## Updated remaining work
+
+- Exercise the real `classifyUrl()` media fetch using a controlled local HTTP test host and verify the observed request omits Cookie and Referer headers, handles redirects safely, and reports authenticated-media failure accurately.
+- Test consent decline/revocation separately from data deletion. Add and verify a clearly described local deletion path for media memory, activity/statistics and page-workload state, without silently deleting saved user rules/settings.
+- Get accurate operator identity, privacy/support contact and owner-approved retention/deletion commitments.
+- Obtain independent privacy/store-policy review and complete AI-disclosure review.
+- Keep accuracy, false-positive/false-negative rates, broad real-world coverage, training-data rights and public distribution authorization unestablished until separately evidenced.
+
+The release flags remain unchanged:
+- `public_distribution_authorized=false`
+- `training_data_cleared=false`
+- `ai_accuracy_established=false`
