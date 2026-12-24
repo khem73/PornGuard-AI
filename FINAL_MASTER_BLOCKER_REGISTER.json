@@ -122,7 +122,7 @@
     {
       "id": "LB-17",
       "status": "OPEN — QUALIFIED DISCLOSURE REVIEW REQUIRED",
-      "description": "AI tool/disclosure obligations need review against the actual product and final distribution materials."
+      "description": "Candidate-specific engineering disclosure reconciliation completed on 2026-12-24: Chrome Web Store and Edge Add-ons drafts were rewritten to match the exact AI-enabled 0.16.0 candidate; obsolete model-free/default-domain-list claims were removed from those drafts; the historical PUBLIC_BETA_PRIVACY_NOTICE.md is explicitly marked superseded for this candidate; store/privacy.html remains the candidate-specific unpublished engineering disclosure. Workflow 104 exact-package acceptance completed Chrome 30/30 and Edge 30/30. LB-17 remains OPEN because current marketplace policy requirements, historical AI-tool terms/disclosure duties, final privacy-policy URL, operator identity/contact, and qualified reviewer sign-off have not been established. No submission is authorized."
     },
     {
       "id": "LB-18",
@@ -147,5 +147,5 @@
     "open_evidence_or_review_items": 8,
     "final_distribution_gate_open": 1
   },
-  "note": "Workflow run 104 completed successfully on source commit d83262e0a29d4df31f1d4e591b8ba76500ad3c33. Exact candidate ZIP SHA-256 d8f3e70465f93d0b5d2cfcbf0465d904c52465371ec40d669d9baaeba3bef56e (76 files, 22,068,408 bytes). Chrome 159.0.8154.59 acceptance 30/30 PASS; Edge 159.0.4402.55 acceptance 30/30 PASS. Corresponding-source ZIP SHA-256 6089fd56a6593e80aeeb8fa9a085788a0364b3ff10cd058c9394ac97d35ae821 (84 files, 433,122 bytes). Build/archive/security and both exact-package browser acceptance jobs succeeded. Public distribution remains unauthorized; training data remains uncleared; AI accuracy remains unestablished."
+  "note": "Workflow run 104 completed successfully on source commit d83262e0a29d4df31f1d4e591b8ba76500ad3c33. Exact candidate ZIP SHA-256 d8f3e70465f93d0b5d2cfcbf0465d904c52465371ec40d669d9baaeba3bef56e (76 files, 22,068,408 bytes). Chrome 159.0.8154.59 acceptance 30/30 PASS; Edge 159.0.4402.55 acceptance 30/30 PASS. Corresponding-source ZIP SHA-256 6089fd56a6593e80aeeb8fa9a085788a0364b3ff10cd058c9394ac97d35ae821 (84 files, 433,122 bytes). Build/archive/security and both exact-package browser acceptance jobs succeeded. Public distribution remains unauthorized; training data remains uncleared; AI accuracy remains unestablished. Disclosure consistency remediation committed: Chrome/Edge drafts now reflect the AI-enabled candidate and no-default-domain-list scope; historical model-free notice is explicitly superseded. LB-17 remains open pending current channel-policy and qualified review."
 }
