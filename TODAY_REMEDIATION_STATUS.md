@@ -5,28 +5,28 @@ Prepared during a ChatGPT-assisted engineering/evidence review. Owner review is 
 ## Scope and current decision
 
 - Working branch: `work/today-blocker-remediation-20261224`
-- Candidate build source commit: `5c52093bce456a3dbb86899716ba29577522a3a8`
-- Passing CI run: https://github.com/khem73/PornGuard-AI/actions/runs/51516464293
+- Candidate build source commit: `6bb11bb6c18917451fc8500678106668bac8c7ca`
+- Passing CI run: https://github.com/khem73/PornGuard-AI/actions/runs/51517279367
 - Existing model-backed candidate remains unchanged: `dist/pornguard-ai-0.14.2-model-backed.zip`, SHA-256 `0cde42eaa815ae0cef78dce45788e896759c7ca310dd1c22bd5808db39ca94fb`.
 
 **Overall decision: NO-GO for public distribution.** The work below establishes a separate, isolated, model-free review candidate and additional evidence. It does not clear all legal or ownership blockers.
 
 ## Verified no-AI candidate
 
-The new build path creates a site/URL-keyword-only candidate from the project-maintained `extension/blocklist.txt` input. It does not ship the NotSoSafety model or ONNX Runtime and does not read or merge the OISD or StevenBlack imported feeds. Its extension icons are replaced in the staged package with procedurally generated geometric images.
+The new build path creates a site/URL-keyword-only candidate from the project-maintained `extension/blocklist.txt` input. It does not ship the NotSoSafety model or ONNX Runtime and does not read or merge the OISD or StevenBlack imported feeds. Its extension icons are replaced in the staged package with procedurally generated geometric images. The historical provenance register records one specific owner-reported addition with a check against the two imported snapshots; it does not provide per-entry origin records for the other entries in this 151-entry file. The curated input therefore remains a rights-evidence gap despite excluding the imported feeds.
 
 GitHub Actions built and inspected this exact ZIP:
 
 | Field | Verified value |
 |---|---|
 | Candidate | `pornguard-ai-0.14.2-public-beta-curated-only.zip` |
-| ZIP SHA-256 | `8ac964b886765a5ae67765fbbee6fdd3892c97a4d7133f2b950df850f4acba01` |
-| Size | 175,141 bytes |
+| ZIP SHA-256 | `104daff130e38b982e6ab9bffe698e5c432e1584fd82c33e379b5b2704d6ebd1` |
+| Size | 175,140 bytes |
 | Members | 54 |
 | Compiled domain entries | 151 |
 | DNR rule count | 1 |
 | Corresponding source archive | `pornguard-ai-0.14.2-public-beta-curated-only-corresponding-source.zip` |
-| Source archive SHA-256 | `5f431075ad8167988c9d377085210710e4268ed5655c9cfc88557b0a0f46692d` |
+| Source archive SHA-256 | `fa0c3f6564d9de08a4376f4a745e40fc829ae73b45a2c43f59b664bdc08d253f` |
 | Source archive size | 9,526,024 bytes |
 
 The exact-package test independently checked:
@@ -48,21 +48,22 @@ This is not the full AI product. It has no AI image or video classification, and
 
 ## File-level AI and contributor provenance
 
-The audit artifact was generated for the active remediation branch ancestry through build commit `5c52093bce456a3dbb86899716ba29577522a3a8`:
+The audit artifact was generated for the active remediation branch ancestry through build commit `6bb11bb6c18917451fc8500678106668bac8c7ca`:
 
-- 434 commits in scope;
-- 1,302 files in the audited history;
+- 439 commits in scope;
+- 1,303 files in the audited history;
 - 88 commits with AI-tool markers;
 - 8 commits with author/committer metadata `dev@freebuff.com`;
 - 735 files touched by AI-marked commits;
 - 49 files touched by the Freebuff developer-account commits;
 - 89 files first present in a reconstructed baseline whose original pre-reconstruction provenance is unknown;
-- 16 explicitly annotated assistant-generated remediation commits.
+- 28 assistant-generated commits: 16 explicit commit annotations plus 12 branch-scoped file-touch attributions.
+- 8 files touched by ChatGPT-assisted remediation commits.
 
-This is a conservative file-touch audit. An AI marker does not prove that every line in a file was AI-generated. Git metadata does not recover exact line-level origin, identify the human behind an email address, establish copyright ownership, or prove that a human reviewed the work.
+This is a conservative file-touch audit. The 12 additional assistant attributions use a path list scoped to this isolated remediation branch; later contributions to those paths need manual re-attribution. An AI marker does not prove that every line in a file was AI-generated. Git metadata does not recover exact line-level origin, identify the human behind an email address, establish copyright ownership, or prove that a human reviewed the work.
 
 The CI artifact is available temporarily (three-day retention):  
-https://github.com/khem73/PornGuard-AI/actions/runs/51516464293/artifacts/17739716430
+https://github.com/khem73/PornGuard-AI/actions/runs/51517279367/artifacts/17739577417
 
 ## Freebuff contribution evidence — LB-11, LB-12 and LB-13
 
