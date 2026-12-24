@@ -835,6 +835,18 @@ async def main():
         except Exception as exc:
             report["results"]["warmup"] = {"error": str(exc)}
 
+        # Run dashboard deletion acceptance while the browser/CDP connection
+        # is still alive. Previously this ran after bs.stop(browser), so the
+        # test always failed with ConnectionClosedError in both browsers.
+        if not dashboard_session:
+            report["results"]["privacy_data_deletion"] = {
+                "ok": False, "reason": "dashboard session unavailable"
+            }
+        else:
+            report["results"]["privacy_data_deletion"] = await exercise_revoke_and_clear(
+                browser, dashboard_session
+            )
+
     finally:
         bs.stop(browser)
         shutil.rmtree(extract_root, ignore_errors=True)
@@ -907,15 +919,10 @@ async def main():
         check("UI controls present", controls_ok)
         check("no unexpected console errors", len(console_errors) == 0)
 
-    if not dashboard_session:
-        report["results"]["privacy_data_deletion"] = {
-            "ok": False, "reason": "dashboard session unavailable"
-        }
-    else:
-        report["results"]["privacy_data_deletion"] = await exercise_revoke_and_clear(
-            browser, dashboard_session
-        )
-    deletion = report["results"]["privacy_data_deletion"]
+    deletion = report["results"].get("privacy_data_deletion") or {
+        "ok": False, "reason": "deletion acceptance was not executed"
+    }
+    report["results"]["privacy_data_deletion"] = deletion
     check(
         "consent revocation deletes local scan data and preserves settings",
         deletion.get("ok") is True,
