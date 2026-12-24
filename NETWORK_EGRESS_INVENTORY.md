@@ -43,7 +43,18 @@ These are source/configuration findings only. They do not rule out requests
 made by the browser, the visited website, browser extensions outside this
 project, or runtime behavior not covered by the static scan.
 
-## 4. Required runtime verification before publication
+## 4. Controlled browser runtime evidence
+
+The Chrome/Edge package acceptance harness now runs a controlled loopback HTTP
+test. It sets a test cookie on a local page, confirms the cookie is present for
+a normal same-origin page request, then asks the extension to classify a local
+image through a 302 redirect. The test records request headers at the local
+HTTP server and requires both media-fetch hops to omit Cookie and Referer.
+This checks the candidate's credential and referrer settings in an actual
+browser fetch path. It is a controlled loopback test, not observation of a
+real third-party media host or all browser traffic.
+
+## 5. Required runtime verification before publication
 
 1. Run clean Chrome and Edge profiles with CDP network events recorded.
 2. Capture a baseline before consent and verify the extension does not fetch
@@ -56,5 +67,6 @@ project, or runtime behavior not covered by the static scan.
    and dynamic rules are removed and consent remains revoked.
 6. Repeat with model initialization, error paths, and extension restart.
 
-**Status:** static source inventory updated; independent live network capture
-and store/privacy review remain OPEN.
+**Status:** static source inventory updated; controlled Chrome/Edge media-fetch
+redirect test added. Independent live network capture on a real third-party
+media host, broad browser traffic review, and store/privacy review remain OPEN.
