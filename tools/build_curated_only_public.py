@@ -52,8 +52,8 @@ licence text is supplied as third_party_licenses/public_suffix_list-LICENSE.txt.
 This candidate contains no bundled adult-domain entries. Its packaged
 blocklist.txt is an empty placeholder and rules/adult.json contains no
 adult-domain rules. Users must add any websites they choose to block through
-the extension's own website-list settings. The project does not ship OISD,
-StevenBlack, or the historical project-curated domain list in this candidate.
+the extension's own website-list settings. No project-maintained adult-domain
+dataset is bundled in this candidate.
 
 ## Media classification
 
