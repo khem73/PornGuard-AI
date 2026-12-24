@@ -6,10 +6,12 @@ on:
       - release/v035-public-beta-package
       - release/v036-beta-reliability-gate
       - release/v0361-ci-hotfix
+      - release/v037-edge-production-candidate
   push:
     branches:
       - release/v036-beta-reliability-gate
       - release/v0361-ci-hotfix
+      - release/v037-edge-production-candidate
   workflow_dispatch:
 
 permissions:
@@ -34,6 +36,25 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
+
+      - name: Install Microsoft Edge
+        run: |
+          curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor | sudo tee /usr/share/keyrings/microsoft-edge.gpg >/dev/null
+          echo "deb [arch=amd64 signed-by=/usr/share/keyrings/microsoft-edge.gpg] https://packages.microsoft.com/repos/edge stable main" | sudo tee /etc/apt/sources.list.d/microsoft-edge.list
+          sudo apt-get update
+          sudo apt-get install -y microsoft-edge-stable
+
+      - name: Install browser test dependencies
+        run: python -m pip install websockets pillow
+
+      - name: Run website acceptance in clean Edge environment
+        run: python tools/browser_website_acceptance_test.py --out /tmp/browser_website_acceptance_report.json
+
+      - name: Run public blocklist rights exclusion tests
+        run: python -m unittest tools/public_blocklist_rights_test.py
+
+      - name: Run public beta privacy tests
+        run: python -m unittest tools/public_beta_privacy_test.py
 
       - name: Run public profile build
         run: python build.py zip --profile public

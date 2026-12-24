@@ -40,17 +40,18 @@ Starting V036 HEAD: 24aef3650817d128a2627875580fb0487f3700b6
 
 ## Artifact validator
 
-- Positive: 39 PASS, 0 FAIL
-- Negative cases: 16/16 PASS
+- Positive case: 1 valid ZIP accepted (39 checks PASS, 0 FAIL).
+- Negative cases: 15 invalid-archive cases rejected.
+- Total test cases: 16 passed (15 rejected + 1 accepted).
 
 ## CI
 
-Workflow run: https://github.com/khem73/PornGuard-AI/actions/runs/50498792866 (SUCCESS)
+Push run: https://github.com/khem73/PornGuard-AI/actions/runs/50499379374 (SUCCESS)
+Pull request run: https://github.com/khem73/PornGuard-AI/actions/runs/50499384118 (SUCCESS)
 Artifact: https://api.github.com/repos/khem73/PornGuard-AI/actions/artifacts/17313139540/zip (pornguard-ai-public-beta, 30-day retention)
 
 ## Remaining blockers
 
-- Remote CI run not yet confirmed (push required).
 - NudeNet licensing unresolved; model-backed distribution NO-GO.
 - Signed remote updates DISABLED.
 - No store submission or release.

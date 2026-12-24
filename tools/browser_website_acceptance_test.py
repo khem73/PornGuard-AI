@@ -643,7 +643,8 @@ async def run(report, root, headless):
         entry = next((e for e in (saved or {}).get("customBlock", []) if isinstance(e, dict) and e.get("hostname") == "enforce-sub.test"), None)
         rec("normalization: uppercase and trailing dot are stored as enforce-sub.test",
             bool(entry and entry.get("hostname") == "enforce-sub.test"), entry)
-        rec("dashboard: blocked website appears in table after add", "enforce-sub.test" in (await table_hosts(browser, dsess, "wbTable")),
+        row_visible = await wait_row_exists(browser, dsess, "wbTable", "enforce-sub.test")
+        rec("dashboard: blocked website appears in table after add", bool(row_visible),
             await table_hosts(browser, dsess, "wbTable"))
         rec("saved: entry has id, enabled, scope and createdAt",
             bool(entry and entry.get("id") and entry.get("createdAt")), entry)

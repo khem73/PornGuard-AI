@@ -1,9 +1,7 @@
 {
-  "count": 501245,
-  "rules": 502,
-  "updated": "2026-12-11",
-  "sources": [
-    "StevenBlack/hosts porn-only",
-    "oisd nsfw"
-  ]
+  "count": 0,
+  "rules": 0,
+  "sources": [],
+  "source_records": [],
+  "policy": "third-party-feeds-excluded-from-all-builds"
 }
