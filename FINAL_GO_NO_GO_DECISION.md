@@ -37,7 +37,7 @@ The candidate retains AI image/video inference and user-configured site/keyword 
 - LB-03/LB-04: imported domain feeds excluded from this candidate; historical packages/data remain uncleared.
 - LB-05/LB-06: source correspondence and modification notices verified for this candidate; qualified AGPL/source-offer review remains.
 - LB-07: model/runtime notices verified; combined-work obligations remain for review.
-- LB-12: GitHub same-repository licence evidence exists; contributor authority and any superseding agreement remain unresolved.
+- LB-12: OPEN — Freebuff states it cannot provide a signed assignment or written permission and cannot perform a clean-room replacement after inspecting the disputed code. The tested candidate source still contains the disputed integration modules and is not a clean-room replacement.
 - LB-14/LB-16: file-level provenance and new procedural icons are evidenced; line-level origin and historical artwork remain open.
 - Still open: LB-02, LB-08, LB-09, LB-10, LB-11, LB-13, LB-15, LB-17, LB-19, LB-20.
 
@@ -53,7 +53,7 @@ The complete 20-item register is in `FINAL_MASTER_BLOCKER_REGISTER.json`; the AI
 ## Required before production
 
 1. Qualified independent review of training-data provenance and applicable model/third-party rights.
-2. Written resolution of Freebuff contributor identity, authority, and any separate/overriding agreement; review all owner-held contractor, CLA, invoice, and permission records.
+2. Resolve LB-12 through sufficient rights evidence from the actual rights holder or a genuinely independent clean-room implementation by a developer who has not accessed the disputed source or implementation-derived handover. Freebuff has stopped work and cannot perform this replacement. Review all owner-held contractor, CLA, invoice, and permission records separately.
 3. Qualified source-similarity, AGPL, AI-output ownership, and combined-work review.
 4. Accurate operator identity and support/privacy contact, approved retention commitments, and independent privacy/security/store-disclosure review.
 5. Final authorization by a legally responsible adult operator/publisher, with all store declarations grounded in the actual evidence.
@@ -69,3 +69,7 @@ Review record: `legal-review/AI_CANDIDATE_PRIVACY_DATA_FLOW_ENGINEERING_REVIEW.m
 
 This does not close LB-19. A dynamic network trace, tested storage deletion/revocation behavior, operator identity/contact, owner-approved retention commitments, and independent privacy/store review remain required.
 
+
+## Freebuff contractor closeout — 24 December 2026
+
+Freebuff's final response says it cannot establish distribution rights and cannot act as a clean-room implementer after inspecting the disputed source. It says it will stop work. The tested candidate source still contains the disputed integration files; its build process packages the extension tree. No removal, rights clearance, or replacement has occurred. LB-12 remains OPEN.
