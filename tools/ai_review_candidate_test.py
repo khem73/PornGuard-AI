@@ -28,10 +28,6 @@ EXPECTED = {
         "16863a9c8d91ef60ff8313d72cd64af56695834a9e1b7e5265c0b45c754ac307",
         602,
     ),
-    "third_party_licenses/notsosafety/CREDITS.jsonl.gz": (
-        "0bcfa6cd0e32cf296d7902d4d62450b60d7644369f375124665d0e66e3288cec",
-        2558118,
-    ),
     "vendor/ort/ort.wasm.min.mjs": (
         "c21d9c326d453a4a61398270c804d5979e118540597cb0c07f7b3d64e6098234",
         53725,
@@ -115,6 +111,14 @@ def check_package() -> dict:
         require("let aiUnavailable = true;" not in content, "no-AI lock leaked into AI package")
         require("model_notsosafety.js" in files, "model adapter is missing")
         require("NudeNet" not in " ".join(files), "NudeNet path leaked into package")
+        require("third_party_licenses/notsosafety/CREDITS.jsonl.gz" not in files,
+                "non-required third-party model credits archive must not ship")
+        model_provenance = json.loads(archive.read("model_provenance.json"))
+        credits_record = model_provenance.get("notices", {}).get("credits", {})
+        require(credits_record.get("included_in_candidate") is False,
+                "model provenance must mark credits archive as excluded")
+        require(credits_record.get("path") is None,
+                "excluded model credits archive must not claim an in-package path")
 
         blocklist = archive.read("blocklist.txt")
         rules_json = json.loads(archive.read("rules/adult.json").decode("utf-8"))
