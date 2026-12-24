@@ -1,64 +1,40 @@
-# Microsoft Edge Add-ons Disclosure Draft — PornGuard AI (DRAFT — NOT SUBMITTED)
+# Microsoft Edge Add-ons Disclosure Draft — PornGuard AI 0.16.0 AI-enabled candidate
 
-Date: 22 December 2026
-Sprint: 41
-Status: Draft for review. Not submitted.
+Date: 24 December 2026  
+Status: DRAFT — NOT SUBMITTED; exact-store policy and legal review still required.  
+Candidate source: `d83262e0a29d4df31f1d4e591b8ba76500ad3c33`  
+Candidate ZIP SHA-256: `d8f3e70465f93d0b5d2cfcbf0465d904c52465371ec40d669d9baaeba3bef56e`
 
-## 1. Product description
+## 1. Product description and scope
 
-PornGuard AI is a browser extension that blocks and blurs adult images in Microsoft Edge. The AI model runs on the user's device. It is not a cloud service.
+PornGuard AI is a Chromium browser extension that uses a bundled on-device image model to classify supported images and sampled video frames, alongside user-configured website and keyword rules. This exact candidate has no preloaded adult-domain list. Do not claim comprehensive adult-domain blocking or measured real-world accuracy.
 
-## 2. Permission justification
+## 2. Permissions
 
-- storage: user settings, counters, verdict memory, locally loaded model.
-- declarativeNetRequest: adult-domain blocklist.
-- alarms: internal scheduled tasks.
-- offscreen: run the WASM AI model.
-- host_permissions <all_urls>: detect images and apply blocklist on any site.
+- `storage`: local settings, user rules, onboarding/consent state, activity information and media-verdict memory.
+- `declarativeNetRequest`: dynamic blocking-rule support; no default adult-domain rules are shipped in this candidate.
+- `alarms`: internal maintenance.
+- `offscreen`: local ONNX Runtime WebAssembly inference.
+- `<all_urls>` host access: supported page/media inspection and user-configured rules across websites and frames.
 
-## 3. Privacy disclosures
+Verify all permissions against the exact package and current Edge Add-ons submission form.
 
-- The extension fetches image bytes from the image's own URL (credentials omitted) to classify them locally.
-- No image data is uploaded to a remote server.
-- No telemetry, analytics or crash reporting.
-- Counters and memory stored locally on the device.
-- Remote blocklist updates disabled in every build.
-- See privacy policy draft: legal-review/FINAL_PRIVACY_POLICY_DRAFT.md.
+## 3. Data and network disclosures
 
-## 4. AI functionality description
+- Depending on enabled keyword settings, the extension may read the current page URL, document title and bounded visible text locally, subject to privacy consent.
+- Supported media may be fetched from its original host for local classification. Browser credentials are omitted. Media is not uploaded to a PornGuard-operated moderation service; the original host receives the request and may observe ordinary request metadata.
+- The model and ONNX Runtime assets are bundled and loaded locally. No remote AI inference endpoint is configured.
+- The reviewed candidate does not configure project telemetry, analytics or remote error reporting.
+- Settings, user-created rules, activity information, protection state and media-verdict memory are stored locally. Media-verdict memory has a 30-day maximum age.
+- The clear-data control removes extension-managed user data and dynamic rules, disables protection and revokes consent, retaining only a minimal disabled settings record and unaccepted onboarding record.
+- Remote blocklist and signed updates are disabled.
 
-- Local AI model (NotSoSafety nano v0.10-preview) runs in the browser via WebAssembly.
-- Classifies images as safe, suggestive or explicit.
-- Classification on device; no image sent to cloud AI.
-- Model-free builds ship no model; only the domain blocklist applies.
+## 4. AI functionality and limitations
 
-## 5. Third-party component information
+NotSoSafety Vision Nano v0.10-preview runs locally through ONNX Runtime Web. Do not claim a measured accuracy percentage, complete video protection or independent certification. Training-data provenance remains unresolved and must not be described as cleared.
 
-- NotSoSafety vision nano (Apache-2.0, publisher-declared).
-- ONNX Runtime Web 1.31.1 (MIT).
-- Emscripten, musl (bundled in ORT).
-- Public Suffix List (MPL-2.0).
-- StevenBlack/hosts (MIT) and OISD (GPL-3.0) blocklist data.
-- Full list: extension/THIRD_PARTY_NOTICES.md and legal-review/THIRD_PARTY_COMPONENT_COMPLIANCE_MATRIX.md.
+## 5. Privacy policy and release status
 
-## 6. Disclosures to avoid
+The candidate-specific engineering disclosure is `store/privacy.html`, an unpublished review draft. Operator identity/address, privacy and support contacts, final retention commitments and independent privacy/store review remain outstanding. A reviewed public privacy-policy URL is required before submission.
 
-- No accuracy percentage claims.
-- No claim of complete video protection.
-- No implication of independent security certification.
-- No claim that the extension makes no external network requests.
-
-## 7. Reviewer notes
-
-- Model rights and training-data provenance unresolved.
-- Public distribution not authorized.
-EOF
-echo done
----
-
-## Phase 3 reconciliation note (23 December 2026)
-
-Model-free claims in this document do not apply to the model-backed candidate.
-The authoritative model-backed privacy policy is
-`PRIVACY_POLICY_MODEL_BACKED_FINAL_DRAFT.md`. Reconcile any contradictions
-before submission. `public_distribution_authorized=false`.
+`public_distribution_authorized=false`. This draft is not permission to submit or publish.
