@@ -9,14 +9,14 @@ The AI-enabled 0.16.0 review candidate has passed the exact-package/source check
 ## Exact AI-enabled candidate
 
 - Artifact: `pornguard-ai-0.16.0-ai-review-candidate.zip`
-- SHA-256: `041491ee15f6524560020cc7a884e10a92d6f46bf13902070038202b33682da7`
-- Size: 24,635,564 bytes
+- SHA-256: `8978040399abfb23d5da4aadbff543241528714a95338a3e9926b60828892f30`
+- Size: 24,635,988 bytes
 - Files: 91
 - Corresponding source: `pornguard-ai-0.16.0-ai-review-candidate-corresponding-source.zip`
-- Source SHA-256: `e4738f1986fe78e7d41384ef48669364de0aa439710331ef4e5dbece5e4abc6e`
-- Source archive size: 2,901,533 bytes
+- Source SHA-256: `9c22f6215ca9646f785fa46cfa4d10d9aad585433ab7588354596daa26a64c1c`
+- Source archive size: 2,903,123 bytes
 - Source files: 97
-- GitHub Actions run #18: https://github.com/khem73/PornGuard-AI/actions/runs/51529282059
+- GitHub Actions run #23: https://github.com/khem73/PornGuard-AI/actions/runs/51535857474
 
 ## Technical acceptance
 
@@ -59,3 +59,13 @@ The complete 20-item register is in `FINAL_MASTER_BLOCKER_REGISTER.json`; the AI
 5. Final authorization by a legally responsible adult operator/publisher, with all store declarations grounded in the actual evidence.
 
 No release tag, merge to a release branch, store submission, public package publication, external rights-holder email, or repository-permission change has been performed. No rights or approvals have been fabricated.
+
+## Privacy engineering evidence
+
+The current candidate has a static data-flow engineering review and exact-package privacy source-contract checks. GitHub Actions run #23 passed build, source/package, Chrome (28/28), and Edge (28/28) checks:
+https://github.com/khem73/PornGuard-AI/actions/runs/51535857474
+
+Review record: `legal-review/AI_CANDIDATE_PRIVACY_DATA_FLOW_ENGINEERING_REVIEW.md`.
+
+This does not close LB-19. A dynamic network trace, tested storage deletion/revocation behavior, operator identity/contact, owner-approved retention commitments, and independent privacy/store review remain required.
+
