@@ -537,7 +537,7 @@ async function saveNow() {
   const newest = [...memory.entries()].sort((a, b) => (b[1].ts || 0) - (a[1].ts || 0));
   const keep = {};
   for (const [url, entry] of newest.slice(0, MEMORY_LIMIT)) keep[url] = entry;
-  memoryWriteChain = memoryWriteChain.then(async () => {
+  memoryWriteChain = memoryWriteChain.catch(() => {}).then(async () => {
     if (startGeneration !== getConsentGeneration() || !(await isPrivacyConsentGranted())) return;
     await chrome.storage.local.set({ mediaMemory: keep });
   });
@@ -1118,8 +1118,10 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         rulesTimer = null;
       }
       await activityChain.catch(() => {});
+      activityChain = Promise.resolve();
       if (memoryLoading) await memoryLoading.catch(() => {});
       await memoryWriteChain.catch(() => {});
+      memoryWriteChain = Promise.resolve();
       if (saveTimer) {
         clearTimeout(saveTimer);
         saveTimer = null;
