@@ -83,8 +83,8 @@
     },
     {
       "id": "LB-12",
-      "status": "CONDITIONAL — REPOSITORY LICENCE EVIDENCE FOUND; CONTRIBUTOR AUTHORITY/OVERRIDE REVIEW OPEN",
-      "description": "All eight Freebuff-authored commit snapshots contain root and extension AGPL-3.0 notices. GitHub Terms Section D.6 provides a conditional same-repository-licence route. Contributor authority and any superseding agreement remain unresolved."
+      "status": "OPEN — INDEPENDENT CLEAN-ROOM REPLACEMENT REQUIRED",
+      "description": "Freebuff's 24 December final response states it has no signed assignment or written permission from the actual rights holder and cannot provide one. Because it has inspected the disputed implementation, it cannot qualify as the independent clean-room implementer and says it will stop work. The tested AI candidate source still contains all 11 disputed integration files; its candidate builder copies the extension tree into the source archive and the ZIP builder recursively packages extension files. The current candidate is not a clean-room replacement. Resolve only through sufficient rights evidence accepted by qualified review or a genuinely independent implementation."
     },
     {
       "id": "LB-13",
@@ -130,9 +130,9 @@
   "counts": {
     "total_blockers": 20,
     "closed_with_primary_evidence": 2,
-    "conditional_or_candidate_specific": 8,
-    "open_evidence_or_review_items": 9,
+    "conditional_or_candidate_specific": 7,
+    "open_evidence_or_review_items": 10,
     "final_distribution_gate_open": 1
   },
-  "note": "The updated AI-enabled 0.16.0 candidate passed build, package/source, privacy source-contract, Chrome, and Edge checks in workflow run #23. Static privacy checks are not a dynamic network trace or legal/privacy approval. Training-data, contractor/contributor, output-ownership, source-similarity, privacy, independent-review, and adult operator authorization requirements remain. Do not change release flags without actual documented evidence and required qualified/adult signoff."
+  "note": "Freebuff's final response on 24 December 2026 confirms it cannot establish assignment/permission and cannot perform a clean-room replacement after inspecting the disputed code; it will stop work. LB-12 is therefore OPEN pending either sufficient rights evidence from the actual rights holder or a genuinely independent clean-room implementation. The tested 0.16.0 AI candidate still contains the disputed integration modules and must not be treated as a clean-room release. The documentation-only closeout branch does not alter candidate code or release flags. Other gates and strict flags remain unchanged."
 }
