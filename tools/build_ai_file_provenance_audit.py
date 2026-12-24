@@ -123,6 +123,7 @@ def main() -> int:
             p.strip() for p in git("diff-tree", "--no-commit-id", "--name-only", "-r", "--root", commit_sha).splitlines()
             if p.strip()
         ]
+        assistant_generated = commit_sha in ASSISTANT_COMMITS
         entry = {
             "commit": commit_sha,
             "commit_date": committer_date,
@@ -130,6 +131,7 @@ def main() -> int:
             "author_class": "freebuff_dev_account" if is_freebuff_account else "other_git_account",
             "ai_tool_markers": markers,
             "ai_marked_commit": bool(markers),
+            "assistant_generated_commit": assistant_generated,
             "reconstructed_root_commit": commit_sha in root_shas,
         }
         for path in paths:
@@ -142,6 +144,8 @@ def main() -> int:
             introduction = "RECONSTRUCTED_BASELINE_ORIGIN_UNKNOWN"
         elif first["author_class"] == "freebuff_dev_account":
             introduction = "FREEBUFF_DEV_ACCOUNT_AUTHORED; identity and separate terms still require review"
+        elif first["assistant_generated_commit"]:
+            introduction = "CHATGPT_ASSISTANT_GENERATED_IN_REMEDIATION_BRANCH; owner requested the patch; line-level granularity unknown"
         elif first["ai_marked_commit"]:
             introduction = "AI_TOOL_MARKED_INTRODUCTION_COMMIT; exact generated lines unknown"
         else:
@@ -149,6 +153,7 @@ def main() -> int:
 
         ai_touches = [x for x in history if x["ai_marked_commit"]]
         freebuff_touches = [x for x in history if x["author_class"] == "freebuff_dev_account"]
+        assistant_touches = [x for x in history if x["assistant_generated_commit"]]
         files.append({
             "path": path,
             "category": classify_path(path),
@@ -157,9 +162,11 @@ def main() -> int:
             "introduction_assessment": introduction,
             "ai_marked_commit_touch_count": len(ai_touches),
             "freebuff_account_touch_count": len(freebuff_touches),
+            "chatgpt_assistant_touch_count": len(assistant_touches),
             "touching_commit_count": len(history),
             "ai_marked_commits": [x["commit"] for x in ai_touches],
             "freebuff_account_commits": [x["commit"] for x in freebuff_touches],
+            "chatgpt_assistant_commits": [x["commit"] for x in assistant_touches],
             "line_level_origin": "NOT_RECOVERABLE_FROM_GIT_COMMIT_METADATA",
         })
 
@@ -197,6 +204,7 @@ def main() -> int:
         "freebuff_dev_account_commit_count": len(freebuff_commit_set),
         "files_touched_by_ai_marked_commits": sum(1 for f in files if f["ai_marked_commit_touch_count"]),
         "files_touched_by_freebuff_dev_account": sum(1 for f in files if f["freebuff_account_touch_count"]),
+        "files_touched_by_chatgpt_assistant": sum(1 for f in files if f["chatgpt_assistant_touch_count"]),
         "reconstructed_baseline_files": sum(1 for f in files if f["introduction_assessment"] == "RECONSTRUCTED_BASELINE_ORIGIN_UNKNOWN"),
         "assistant_annotation_count": len(assistant_commit_entries),
         "line_level_origin": "NOT_RECOVERABLE_FROM_GIT_COMMIT_METADATA",
