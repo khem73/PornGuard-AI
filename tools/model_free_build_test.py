@@ -111,7 +111,7 @@ def main() -> int:
             "options.html", "options.js", "settings.js", "shorts_settings.js", "activity.js",
             "ai_status.js", "policy.js", "rules.js",
             "domains.js", "keywords.js", "ai_config.js", "psl_data.js",
-            "blocklist.txt", "categories.json", "rules/adult.json",
+            "blocklist.txt", "categories.json",
         ):
             check(f"{name} is present", os.path.isfile(os.path.join(ext_out, name)))
 
@@ -124,6 +124,11 @@ def main() -> int:
             manifest.get("description", ""),
         )
         check("manifest has no offscreen permission", "offscreen" not in manifest.get("permissions", []))
+        check("manifest has no static third-party ruleset", not manifest.get("declarative_net_request", {}).get("rule_resources"))
+        check("no generated third-party rules file", not os.path.exists(os.path.join(ext_out, "rules", "adult.json")))
+        with open(os.path.join(ext_out, "blocklist-meta.json"), encoding="utf-8") as fh:
+            feed_meta = json.load(fh)
+        check("development metadata records no external feed domains", feed_meta.get("count") == 0 and feed_meta.get("rules") == 0 and feed_meta.get("sources") == [] and feed_meta.get("source_records") == [])
         check(
             "manifest keeps the needed permissions",
             manifest.get("permissions") == ["storage", "declarativeNetRequest", "alarms"],
@@ -143,6 +148,7 @@ def main() -> int:
             notices = fh.read()
         check("third-party notices name the model-free build", "model-free development build" in notices.lower())
         check("third-party notices state NudeNet is unresolved", "UNRESOLVED / BLOCKED" in notices)
+        check("development notices do not claim external feed licences", "stevenblack" not in notices.lower() and "oisd" not in notices.lower())
 
         with open(os.path.join(ext_out, "onboarding.html"), encoding="utf-8") as fh:
             onboarding = fh.read()
