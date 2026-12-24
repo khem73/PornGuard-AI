@@ -228,7 +228,7 @@ def prepare_ai_candidate() -> Path:
             "separately but has not been confirmed by a qualified reviewer. "
             "Do not treat this inventory as rights clearance."
         )
-    }, indent=2) + "\\n")
+    }, indent=2) + "\n")
 
     model_path = ext / "models" / build.MODEL_NAME
     require_file(model_path)
