@@ -667,6 +667,8 @@ async def main():
         report["results"]["options"] = await read_text_page(browser, options_url, OPTIONS_SCRIPT)
         report["results"]["onboarding"] = await read_text_page(browser, onboarding_url, ONBOARDING_SCRIPT)
         report["results"]["dashboard"] = await read_text_page(browser, dashboard_url, DASHBOARD_SCRIPT)
+        dashboard_target_id = None
+        dashboard_session = None
         for page_name, page_url in (("popup", popup_url), ("options", options_url), ("onboarding", onboarding_url), ("dashboard", dashboard_url)):
             try:
                 created = await browser.send("Target.createTarget", {"url": page_url})
@@ -676,13 +678,28 @@ async def main():
                 await asyncio.sleep(0.5)
                 count = await browser.evaluate("document.querySelectorAll('button, input, select, textarea').length", psession)
                 report["results"][f"{page_name}_controls"] = count
-                await browser.send("Target.closeTarget", {"targetId": tid})
+                if page_name == "dashboard":
+                    dashboard_target_id = tid
+                    dashboard_session = psession
+                else:
+                    await browser.send("Target.closeTarget", {"targetId": tid})
             except Exception as exc:
                 report["results"][f"{page_name}_controls"] = {"error": str(exc)}
 
         # Exercise the explicit privacy-disclosure flow before invoking AI.
         report["results"]["privacy_consent"] = await accept_privacy_through_onboarding(
             browser, onboarding_url, popup_url
+        )
+
+        # Exercise the actual remote-media fetch path before any revocation.
+        report["results"]["media_fetch_privacy"] = await exercise_media_fetch_privacy(
+            browser, session
+        )
+        media_fetch = report["results"]["media_fetch_privacy"]
+        check(
+            "real media fetch omits cookies/referrer and treats auth failure as failed inference",
+            media_fetch.get("ok") is True,
+            json.dumps(media_fetch),
         )
 
         # Warm up and classify a harmless synthetic image.
@@ -852,17 +869,14 @@ async def main():
         check("UI controls present", controls_ok)
         check("no unexpected console errors", len(console_errors) == 0)
 
-    report["results"]["media_fetch_privacy"] = await exercise_media_fetch_privacy(browser)
-    media_fetch = report["results"]["media_fetch_privacy"]
-    check(
-        "real media fetch omits cookies/referrer and treats auth failure as failed inference",
-        media_fetch.get("ok") is True,
-        json.dumps(media_fetch),
-    )
-
-    report["results"]["privacy_data_deletion"] = await exercise_revoke_and_clear(
-        browser, dashboard_url
-    )
+    if not dashboard_session:
+        report["results"]["privacy_data_deletion"] = {
+            "ok": False, "reason": "dashboard session unavailable"
+        }
+    else:
+        report["results"]["privacy_data_deletion"] = await exercise_revoke_and_clear(
+            browser, dashboard_session
+        )
     deletion = report["results"]["privacy_data_deletion"]
     check(
         "consent revocation deletes local scan data and preserves settings",
