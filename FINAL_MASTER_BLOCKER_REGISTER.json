@@ -4,28 +4,34 @@
   "working_branch": "work/ai-production-candidate-20261224",
   "candidate": {
     "name": "PornGuard AI 0.16.0 AI-enabled review candidate",
-    "source_commit": "332a273495d5215feaac96e26399158b152b20d6",
-    "workflow_run": "https://github.com/khem73/PornGuard-AI/actions/runs/51582882116",
-    "package_sha256": "84f95026b7168bd9afdc4501b03a982b75e3493fa133cfc30f9e8a9f948f629f",
-    "package_bytes": 22066994,
+    "source_commit": "312c15866d3cfe2f718c7a65b23bd2da45de7b87",
+    "workflow_run": "https://github.com/khem73/PornGuard-AI/actions/runs/51585997061",
+    "package_sha256": "d8f3e70465f93d0b5d2cfcbf0465d904c52465371ec40d669d9baaeba3bef56e",
+    "package_bytes": 22068408,
     "package_files": 76,
-    "corresponding_source_sha256": "d1de245b1af4a535623d95e2e9600abb9e69308c467102a1ec5d346acdac3bce",
-    "corresponding_source_bytes": 333456,
+    "corresponding_source_sha256": "78328bfa2bb488634179fb91ed004077a54cf5ec9920bee608dd8909f63c80a5",
+    "corresponding_source_bytes": 335849,
     "corresponding_source_files": 82,
-    "chrome_exact_zip_acceptance": "28/28 PASS",
-    "edge_exact_zip_acceptance": "28/28 PASS",
+    "chrome_exact_zip_acceptance": "30/30 PASS",
+    "edge_exact_zip_acceptance": "30/30 PASS",
     "ai_enabled": true,
     "bundled_default_domain_list": false,
     "user_site_and_keyword_rules": true,
     "model": "NotSoSafety Vision Nano v0.10-preview FP32",
     "model_sha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
-    "security_message_regressions": "12/12 PASS",
+    "security_message_regressions": "15/15 PASS",
     "manifest_security_regressions": "8/8 PASS",
     "privacy_disclosure_and_network_config_regressions": "PASS",
     "package_source_mapping": "76/76 PASS",
     "nonrequired_model_credits_archive_included": false,
     "nonrequired_model_credits_archive_sha256_verified": "0bcfa6cd0e32cf296d7902d4d62450b60d7644369f375124665d0e66e3288cec",
-    "inactive_demo_and_experimental_modules_pruned": true
+    "inactive_demo_and_experimental_modules_pruned": true,
+    "chrome_console_errors": 0,
+    "edge_console_errors": 0,
+    "runtime_privacy_clear_chrome": "PASS — all extension-managed data keys cleared, protection disabled, consent revoked, post-revocation classify skipped",
+    "runtime_privacy_clear_edge": "PASS — all extension-managed data keys cleared, protection disabled, consent revoked, post-revocation classify skipped",
+    "controlled_media_egress_chrome": "PASS — seeded cookie verified on normal page request; media request and redirect hop omitted Cookie and Referer",
+    "controlled_media_egress_edge": "PASS — seeded cookie verified on normal page request; media request and redirect hop omitted Cookie and Referer"
   },
   "public_distribution_authorized": false,
   "training_data_cleared": false,
@@ -123,8 +129,8 @@
     },
     {
       "id": "LB-19",
-      "status": "OPEN — OWNER PRIVACY COMMITMENTS AND INDEPENDENT REVIEW REQUIRED",
-      "description": "The store-facing privacy draft and candidate engineering disclosure have been reconciled with the 0.16.0 candidate: local image/video inference, page URL/title/bounded visible-text processing, local storage and 30-day verdict age, original-host media retrieval, disabled remote updates, and broad host permissions are disclosed and regression-tested. Final privacy policy remains OPEN pending operator identity/contact, approved retention commitments, live Chrome/Edge network observation, storage deletion/revocation tests, and independent privacy/store review."
+      "status": "OPEN — LIVE EXTERNAL NETWORK OBSERVATION, OPERATOR DETAILS AND INDEPENDENT REVIEW REQUIRED",
+      "description": "Candidate engineering controls are implemented and verified in workflow run 101: URL validation (HTTP(S), no userinfo, 8,192-character cap), credential omission/no-referrer/no-store media fetch, URL/title/visible-text bounds with consent gates, explicit clear-all-local-data and consent-revocation control, removal of dynamic/session DNR rules, and storage-write race protection. Chrome 159 and Edge 159 each passed 30/30 exact-ZIP checks with zero console errors. Both browsers confirmed a seeded cookie was available to an ordinary page request but omitted from the extension media request and its redirect hop; both confirmed storage deletion and consent revocation. This controlled loopback test is not live observation against a real third-party media host or all browser traffic. Final privacy policy remains OPEN pending real-host network observation, operator identity/address/support/privacy contacts, approved retention commitments, deletion/revocation verification across restart, and independent privacy/store review."
     },
     {
       "id": "LB-20",
@@ -139,5 +145,5 @@
     "open_evidence_or_review_items": 9,
     "final_distribution_gate_open": 1
   },
-  "note": "Verified latest candidate: workflow run 82 succeeded on source commit 332a273495d5215feaac96e26399158b152b20d6. The 76-file AI-enabled ZIP SHA-256 is 84f95026b7168bd9afdc4501b03a982b75e3493fa133cfc30f9e8a9f948f629f; the 82-file corresponding-source ZIP SHA-256 is d1de245b1af4a535623d95e2e9600abb9e69308c467102a1ec5d346acdac3bce. Exact package/source mapping passes 76/76. Chrome 159 and Edge 159 each passed 28/28 checks against the same package SHA with zero console errors. Message-boundary tests passed 12/12; manifest-security tests passed 8/8; candidate privacy disclosure/network-configuration regression tests passed. The candidate excludes all default adult-domain data, OISD/StevenBlack licence files, NudeNet, the non-required model credits archive, and confirmed-unused demo/experimental modules. LB-03 and LB-04 are closed for this candidate only; historical rights remain open. Privacy documentation is reconciled, but runtime network observation, deletion/revocation tests, operator identity/contact and independent privacy review remain open. Training-data rights, contributor ownership, source-level similarity, AI disclosure review and final authorization remain open. Both distribution authorization flags remain false. This is a verified technical candidate PASS, not a public-distribution PASS."
+  "note": "Verified current AI-enabled 0.16.0 review candidate: workflow run 101 succeeded on source commit 312c15866d3cfe2f718c7a65b23bd2da45de7b87. The 76-file candidate ZIP SHA-256 is d8f3e70465f93d0b5d2cfcbf0465d904c52465371ec40d669d9baaeba3bef56e (22,068,408 bytes); the 82-file corresponding-source ZIP SHA-256 is 78328bfa2bb488634179fb91ed004077a54cf5ec9920bee608dd8909f63c80a5 (335,849 bytes). Package-to-source mapping passes 76/76. Chrome 159 and Edge 159 each passed 30/30 exact-ZIP checks against the same package hash with zero console errors. Message-boundary regressions pass 15/15; manifest-security regressions pass 8/8. Both browsers passed a controlled media redirect test proving the extension fetch omitted Cookie and Referer on both hops, and a clear-all-local-data test proving local data keys were removed, protection disabled, consent revoked and classification skipped after revocation. URL/page-text bounds and consent guards are in the candidate. LB-19 remains open for live third-party-host network observation, operator privacy commitments and independent review. Training-data rights, contributor ownership, source-level similarity, AI disclosure review and final distribution authorization remain open. Both distribution authorization flags remain false. Technical privacy controls and controlled runtime checks PASS; public distribution remains unauthorized."
 }
