@@ -48,8 +48,8 @@ jobs:
             tools/curated_only_candidate_test.py \
             tools/make_big_list.py \
             tools/generate_candidate_icons.py \
-            tools/build_ai_file_provenance_audit.py \\
-            tools/model_bakeoff.py \\
+            tools/build_ai_file_provenance_audit.py \
+            tools/model_bakeoff.py \
             tools/model_benchmark_test.py
 
       - name: Run optional model benchmark guard
