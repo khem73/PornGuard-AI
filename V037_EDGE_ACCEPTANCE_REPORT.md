@@ -1,37 +1,55 @@
 # PornGuard AI V037 — Edge Acceptance Report
 
-Browser: Microsoft Edge 159.0.4402.55
-OS: Windows 11
-Extension version: 0.14.1
-Source commit: 73924847f0f81373a3c4941302e8a1949f559571
-ZIP SHA-256: 6c07621255370b0127bf5014e39213fed8a19f153ee245747f7f645f930d7eee
-Branch: release/v037-edge-production-candidate
+Browser: Microsoft Edge (clean GitHub Actions Ubuntu runner)
+Extension version: 0.14.1 public model-free beta
+Release branch: release/v037-edge-production-candidate
 
-## Suite results
+## 24 December 2026 clean-run addendum
+
+GitHub Actions run: https://github.com/khem73/PornGuard-AI/actions/runs/51569502766
+
+| Check | Result |
+|---|---|
+| Website Manager acceptance | PASS |
+| Blocklist generator provenance unit tests | PASS |
+| Generated metadata consistency test | PASS |
+| Public beta privacy tests | PASS |
+| Public profile build | PASS |
+| ZIP-level artifact test | PASS |
+| Artifact validator negative cases | PASS |
+| Model-free background tests | PASS |
+| Signed-update tests | PASS |
+| Required-file tests | PASS |
+| Model-free build tests | PASS |
+| ZIP SHA-256 verification | PASS |
+| Artifact upload | PASS |
+
+The clean runner removes the corporate proxy condition that blocked the earlier local Windows run. The Website Manager acceptance suite completed successfully using local test fixtures. The earlier local-run failure remains a historical environment issue, not the current acceptance result.
+
+## Generated public package evidence
+
+- Public ZIP SHA-256: `f1deedbd79f5d83cd3228838fd9401052f08e61a1083c52acffea90aca58147c`
+- ZIP size: 2,977,393 bytes
+- ZIP members: 47
+- Generated blocklist metadata: 542,814 domains in 543 rules
+- Metadata generation date: 2026-12-24
+- Source fingerprint records: 2; each record contains the downloaded-byte SHA-256, byte count and parsed-domain count. One upstream source is pinned to an immutable revision; the other remains a mutable endpoint and is identified only by its build-time hash.
+
+These checks establish technical build and acceptance evidence. They do not establish third-party redistribution rights or Microsoft store approval.
+
+## Earlier V036 regression evidence
+
+The V037 candidate retains the previously recorded V036 Edge regression results on identical extension source code:
 
 | Suite | Result |
 |---|---|
-| Smoke (Edge) | PASS (all checks) — V036 run on identical extension code |
-| Status | 18/18 PASS — V036 run on identical extension code |
-| Hardening | 25/25 PASS — V036 run on identical extension code |
-| Keyword acceptance | 22/22 PASS — V036 run on identical extension code |
-| Content acceptance | 16/16 PASS — V036 run on identical extension code |
-| Model-free | 20/20 PASS — V036 run on identical extension code |
-| Lifecycle (Edge) | 22/22 PASS — V036 run on identical extension code |
-| Artifact validation | 39/39 PASS (browser-independent, re-run on candidate ZIP) |
-| Negative archive cases | 16/16 PASS (re-run on candidate ZIP) |
-| Node tests (Bun) | signed_update 24/24, model_free_bg 33/33, content 136/136, rules 83/83 |
-| Required-file tests | 63/63 PASS |
-| Model-free build tests | 63/63 PASS |
-| Website acceptance | BLOCKED (corporate proxy policy) |
+| Status | 18/18 PASS |
+| Hardening | 25/25 PASS |
+| Keyword acceptance | 22/22 PASS |
+| Content acceptance | 16/16 PASS |
+| Model-free | 20/20 PASS |
+| Lifecycle | 22/22 PASS |
+| Artifact validation | 39/39 PASS |
+| Negative archive cases | 16/16 PASS |
 
-## Notes
-
-The V037 candidate contains no changes to extension/ source code. Only reports,
-store materials, workflow triggers and V036.1 report corrections changed. The
-Edge suites above were run in V036 on the same extension code and remain valid
-for this candidate. No Edge result is inferred from Chrome.
-
-Website acceptance is blocked by the corporate proxy policy
-(HKLM ProxyMode=fixed_servers, 127.0.0.1:8888) affecting .test fixture requests.
-Elevation was denied. The suite is not reported as PASS.
+No Chrome acceptance result is inferred from Edge testing.
