@@ -62,7 +62,7 @@ third-party rights and does not constitute legal clearance.
 AI image and video classification are unavailable in this build. This beta
 does not provide complete protection. It is not authorized for public
 distribution or store submission.
-""""""
+"""
 
 
 def sha256_file(path: Path) -> str:
