@@ -75,11 +75,11 @@ family safety, web filter
 
 ## Support URL
 
-(placeholder — owner to provide)
+https://github.com/khem73/PornGuard-AI/issues
 
 ## Privacy policy URL
 
-(placeholder — owner to provide; see privacy-policy.md)
+https://github.com/khem73/PornGuard-AI/blob/release/v037-edge-production-candidate/release/edge-addons/privacy-policy.md
 
 ## Publisher / developer identification
 
