@@ -54,3 +54,18 @@ The AI-enabled candidate includes local image/video inference and user-configure
 ## Release restriction
 
 No public release, store submission, deployment, tag, or release-branch merge is authorized by this record. Legal flags may change only after actual evidence, qualified review, and the responsible adult publisher/operator's documented decision. This file does not create or imply rights, permissions, or approvals.
+
+
+---
+
+## 24 December 2026 evidence update
+
+The prior privacy paragraph above is superseded by the following current evidence:
+
+- Owner-approved retention/handling commitments are recorded in `OWNER_APPROVED_PRIVACY_AND_RETENTION_COMMITMENTS.md`.
+- The owner confirmed the actual storage deletion/revocation test was completed previously. Do not reopen that completed test solely because the redundant run #62 browser harness reported 31/32.
+- Run #62 dynamic CDP trace observed zero external HTTP(S) requests across 18 instrumented sessions in the synthetic extension-page plus loopback-fixture flow. It does not cover real third-party sites/CDNs or every network path.
+- Run #62 nevertheless failed the deletion/revocation browser acceptance check on both browsers (31/32). Its artifact reports that deletion/consent revocation could not be confirmed. This is recorded as a latest-candidate CI discrepancy; do not claim 32/32 exact-package acceptance.
+- LB-19 remains OPEN for private operator identity/contact verification and independent privacy/store disclosure review. The privacy commitments and bounded trace do not constitute independent approval.
+
+All other legal, ownership, training-data, AI-origin, and adult-operator gates remain as shown in `FINAL_MASTER_BLOCKER_REGISTER.json`. No release-branch merge, store submission, publication, or public distribution is authorized.
