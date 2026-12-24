@@ -223,7 +223,7 @@ def check_package() -> dict:
         for term in ("runs locally", "original media url", "30-day maximum age",
                      "media url", "not uploaded", "operator's legal identity"):
             require(term in privacy, f"privacy notice missing {term}")
-        for term in ("bounded visible", "remote blocklist updates and signed updates are disabled",
+        for term in ("100,000 characters", "8,192 characters", "remote blocklist updates and signed updates are disabled",
                      "engineering disclosure only", "not a published privacy policy"):
             require(term in privacy, f"candidate privacy disclosure missing {term}")
         for misleading in ("stevenblack domain data is included", "oisd list is included",
@@ -245,7 +245,7 @@ def check_package() -> dict:
     store_policy_path = ROOT / "store" / "privacy.html"
     require(store_policy_path.is_file(), "store privacy review draft is missing")
     store_policy = store_policy_path.read_text(encoding="utf-8").lower()
-    for term in ("engineering review draft", "bounded amount of visible page text",
+    for term in ("engineering review draft", "100,000 characters total", "8,192",
                  "30-day maximum age", "remote blocklist updates and signed updates are disabled",
                  "no default adult-domain list is bundled", "public distribution remains unauthorized"):
         require(term in store_policy, f"store privacy draft missing {term}")
