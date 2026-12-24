@@ -135,3 +135,23 @@ No distribution authorized.
 - Final blocker registers: `MASTER_LEGAL_BLOCKER_REGISTER.json`, `LEGAL_BLOCKER_REGISTER.json`, `FINAL_LEGAL_CLEARANCE_MATRIX.json`.
 
 Legal flags unchanged.
+
+## 8. Four-open-blocker evidence update (24 December 2026)
+
+| Artifact | Path | Status |
+|---|---|---|
+| Evidence exhaustion audit | legal-review/FOUR_OPEN_BLOCKERS_EVIDENCE_EXHAUSTION_AUDIT.md | Verified repository evidence inventory; four blockers remain open |
+| Public-source evidence addendum | legal-review/FOUR_OPEN_BLOCKERS_PUBLIC_SOURCE_EVIDENCE.md | Public primary-source URLs, retrieval date, effective-date checks, model-version mismatch and scope limitations recorded |
+| Updated controlling blocker register | FINAL_MASTER_BLOCKER_REGISTER.json | LB-02, LB-09, LB-11 and LB-13 descriptions reconciled to new public evidence; statuses remain OPEN |
+
+Public sources recorded:
+- NotSoCompany Nano model card: https://huggingface.co/NotSoCompany/notsosafety-vision-nano
+- NotSoCompany Small v0.10 model card (sibling-model cross-check only): https://huggingface.co/NotSoCompany/notsosafety-vision-small
+- Freebuff Terms (published page states effective 2026-12-26): https://freebuff.com/terms-of-service
+- Freebuff Privacy Policy (published page states effective 2026-12-26): https://freebuff.com/privacy-policy
+- Freebuff public repository: https://github.com/CodebuffAI/freebuff
+
+Evidence limitations: current Freebuff terms/privacy are future-effective relative to retrieval date and the historical 2026-12-20 commits; they cannot establish historical acceptance or an account-specific repository connection. The surfaced Nano landing page is v0.9-preview, while the candidate pins v0.10-preview; the Small v0.10 page is not Nano evidence. The reported Freebuff support acknowledgement in the controlling register is not backed by a support transcript currently present in the legal-review directory and is treated as an uncorroborated lead pending the primary record.
+
+No private account records, contracts, provider responses, or eligibility findings were invented or added. No external messages were sent. Legal flags remain unchanged; public distribution remains NO-GO.
+
