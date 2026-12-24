@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Build a conservative per-file provenance report from Git history.
+"""Conservative per-file provenance inventory for active and all fetched refs.
 
-This report classifies commit metadata and AI-tool markers. It does not infer
-line-level authorship, copyright ownership, human review, or legal rights.
+Git metadata can identify marked commits and email-address metadata, but cannot
+reconstruct line-level authorship, prove a human's identity, or establish
+copyright ownership. Assistant attribution is separately scoped to the
+documented remediation branch and must not be generalized to other refs.
 """
 
 from __future__ import annotations
@@ -16,16 +18,8 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-
-# These commits were prepared in this remediation branch by the ChatGPT
-# assistant in response to the repository owner's explicit request. The list
-# is explicit because Git author metadata alone does not show the tool used.
 REMEDIATION_BASE_COMMIT = "5075e9010ceecd4d924664d651b47e02c1b268f5"
 
-# These files were created or materially edited by the assistant in this
-# isolated remediation branch. Commits after REMEDIATION_BASE_COMMIT that
-# touch these paths are classified as assistant-generated for this audit.
-# Re-check this rule if another contributor later works on this branch.
 ASSISTANT_GENERATED_PATHS = {
     ".github/workflows/today-blocker-remediation.yml",
     "tools/build_curated_only_public.py",
@@ -68,11 +62,7 @@ AI_PATTERNS = [
     ("claude_marker", re.compile(r"\bclaude\b", re.I)),
 ]
 
-ROOT_BASELINE_HINTS = (
-    "reconstructed baseline",
-    "baseline: extension from release zip",
-)
-
+ROOT_BASELINE_HINTS = ("reconstructed baseline", "baseline: extension from release zip")
 SOURCE_EXTENSIONS = {".js", ".mjs", ".cjs", ".ts", ".tsx", ".jsx", ".py", ".html", ".css", ".json"}
 TEST_HINTS = ("test", "spec", "acceptance")
 DOC_EXTENSIONS = {".md", ".rst", ".txt", ".adoc"}
@@ -98,32 +88,36 @@ def classify_path(path: str) -> str:
         return "documentation"
     if p.suffix.lower() in ASSET_EXTENSIONS or lower.startswith(("assets/", "icons/")):
         return "asset"
-    if any(hint in lower for hint in TEST_HINTS) or lower.startswith(("test/", "tests/", "tools/")) and "test" in lower:
+    if any(hint in lower for hint in TEST_HINTS) or (lower.startswith(("test/", "tests/", "tools/")) and "test" in lower):
         return "test_or_tooling"
     if p.suffix.lower() in SOURCE_EXTENSIONS:
         return "source_or_configuration"
     return "other"
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--output", default="dist/ai-file-provenance-audit.json")
-    args = parser.parse_args()
+def commit_paths(sha: str) -> list[str]:
+    return [
+        item.strip()
+        for item in git("diff-tree", "--no-commit-id", "--name-only", "-r", "--root", sha).splitlines()
+        if item.strip()
+    ]
 
-    # Audit the current release-remediation branch ancestry only. Stale or
-    # abandoned branches are intentionally excluded from this release history.
-    commit_shas = [x.strip() for x in git("rev-list", "--reverse", "HEAD").splitlines() if x.strip()]
-    root_shas = set(x.strip() for x in git("rev-list", "--max-parents=0", "HEAD").splitlines() if x.strip())
+
+def analyze_scope(
+    commit_shas: list[str],
+    root_shas: set[str],
+    scope_name: str,
+    active_commit_index: dict[str, int],
+    remediation_base_index: int | None,
+) -> dict:
     by_file: dict[str, list[dict]] = defaultdict(list)
-    ai_commit_set = set()
-    freebuff_commit_set = set()
-    assistant_commit_entries = []
-    assistant_explicit_count = sum(1 for sha in commit_shas if sha in ASSISTANT_COMMITS)
-    if REMEDIATION_BASE_COMMIT not in commit_shas:
-        raise RuntimeError("Remediation base commit is not in the checked-out branch ancestry.")
-    remediation_base_index = commit_shas.index(REMEDIATION_BASE_COMMIT)
+    ai_commit_set: set[str] = set()
+    freebuff_commit_set: set[str] = set()
+    assistant_entries: list[dict] = []
+    explicit_assistant_count = 0
+    path_assistant_count = 0
 
-    for commit_index, sha in enumerate(commit_shas):
+    for sha in commit_shas:
         raw = git("show", "-s", "--format=%H%x1f%ae%x1f%cI%x1f%s%n%b", sha)
         lines = raw.splitlines()
         if not lines:
@@ -143,23 +137,32 @@ def main() -> int:
         if is_freebuff_account:
             freebuff_commit_set.add(commit_sha)
 
-        paths = [
-            p.strip() for p in git("diff-tree", "--no-commit-id", "--name-only", "-r", "--root", commit_sha).splitlines()
-            if p.strip()
-        ]
+        paths = commit_paths(commit_sha)
         explicitly_annotated = commit_sha in ASSISTANT_COMMITS
-        branch_path_match = (
-            commit_index > remediation_base_index
+
+        # Path-based assistant attribution only applies to commits in the
+        # active remediation branch after its documented base. The all-refs
+        # report uses the same active-branch index, never stale-branch matches.
+        active_index = active_commit_index.get(commit_sha)
+        path_match = (
+            remediation_base_index is not None
+            and active_index is not None
+            and active_index > remediation_base_index
             and bool(ASSISTANT_GENERATED_PATHS.intersection(paths))
         )
-        assistant_generated = explicitly_annotated or branch_path_match
+        assistant_generated = explicitly_annotated or path_match
+        if explicitly_annotated:
+            explicit_assistant_count += 1
+        elif path_match:
+            path_assistant_count += 1
+
         if assistant_generated:
-            assistant_commit_entries.append({
+            assistant_entries.append({
                 "commit": commit_sha,
                 "tool": "ChatGPT/OpenAI assistant",
                 "scope": ASSISTANT_COMMITS.get(
                     commit_sha,
-                    "branch-scoped path attribution: " + ", ".join(sorted(ASSISTANT_GENERATED_PATHS.intersection(paths)))
+                    "branch-scoped path attribution: " + ", ".join(sorted(ASSISTANT_GENERATED_PATHS.intersection(paths))),
                 ),
                 "attribution_method": (
                     "explicit commit annotation" if explicitly_annotated
@@ -167,6 +170,7 @@ def main() -> int:
                 ),
                 "author_metadata_note": "Git author metadata does not identify the assistant tool; attribution is based on explicit work records and the scoped remediation branch.",
             })
+
         entry = {
             "commit": commit_sha,
             "commit_date": committer_date,
@@ -213,28 +217,80 @@ def main() -> int:
             "line_level_origin": "NOT_RECOVERABLE_FROM_GIT_COMMIT_METADATA",
         })
 
-    output = {
-        "schema_version": 1,
-        "status": "ENGINEERING_PROVENANCE_EVIDENCE_ONLY",
-        "repository": "khem73/PornGuard-AI",
-        "head_commit": git("rev-parse", "HEAD").strip(),
-        "scope": "All commits in the ancestry of the checked-out remediation branch HEAD; unrelated/stale refs excluded.",
+    return {
+        "scope": scope_name,
         "commit_count": len(commit_shas),
         "file_count": len(files),
         "ai_marked_commit_count": len(ai_commit_set),
         "freebuff_dev_account_commit_count": len(freebuff_commit_set),
-        "known_chatgpt_assistant_commit_annotations": assistant_commit_entries,
+        "files_touched_by_ai_marked_commits": sum(1 for item in files if item["ai_marked_commit_touch_count"]),
+        "files_touched_by_freebuff_dev_account": sum(1 for item in files if item["freebuff_account_touch_count"]),
+        "files_touched_by_chatgpt_assistant": sum(1 for item in files if item["chatgpt_assistant_touch_count"]),
+        "reconstructed_baseline_files": sum(1 for item in files if item["introduction_assessment"] == "RECONSTRUCTED_BASELINE_ORIGIN_UNKNOWN"),
+        "assistant_generated_commit_count": len(assistant_entries),
+        "assistant_explicit_commit_annotation_count": explicit_assistant_count,
+        "assistant_branch_path_attribution_count": path_assistant_count,
+        "known_assistant_generated_commits": assistant_entries,
+        "files": files,
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", default="dist/ai-file-provenance-audit.json")
+    args = parser.parse_args()
+
+    active_commits = [x.strip() for x in git("rev-list", "--reverse", "HEAD").splitlines() if x.strip()]
+    all_refs_commits = [
+        x.strip() for x in git("rev-list", "--all", "--reverse", "--date-order").splitlines() if x.strip()
+    ]
+    if not active_commits or not all_refs_commits:
+        raise RuntimeError("Git history is unavailable; refusing to create an empty provenance report.")
+    if REMEDIATION_BASE_COMMIT not in active_commits:
+        raise RuntimeError("Remediation base commit is not in the checked-out branch ancestry.")
+
+    active_roots = set(x.strip() for x in git("rev-list", "--max-parents=0", "HEAD").splitlines() if x.strip())
+    all_refs_roots = set(x.strip() for x in git("rev-list", "--max-parents=0", "--all").splitlines() if x.strip())
+    active_index = {sha: index for index, sha in enumerate(active_commits)}
+    remediation_base_index = active_index[REMEDIATION_BASE_COMMIT]
+
+    active = analyze_scope(
+        active_commits,
+        active_roots,
+        "active_remediation_branch_ancestry",
+        active_index,
+        remediation_base_index,
+    )
+    all_refs = analyze_scope(
+        all_refs_commits,
+        all_refs_roots,
+        "all_commits_reachable_from_fetched_refs",
+        active_index,
+        remediation_base_index,
+    )
+
+    output = {
+        "schema_version": 2,
+        "status": "ENGINEERING_PROVENANCE_EVIDENCE_ONLY",
+        "repository": "khem73/PornGuard-AI",
+        "head_commit": git("rev-parse", "HEAD").strip(),
+        "fetched_ref_names": git("for-each-ref", "--format=%(refname)").splitlines(),
+        "history_scopes": {
+            "active_remediation_branch": active,
+            "all_fetched_refs": all_refs,
+        },
         "identity_limits": [
+            "The all-fetched-refs scope includes commits reachable from refs actually present in this CI checkout; missing or deleted remote refs cannot be reconstructed.",
+            "The active-branch scope is the ancestry of the checked-out remediation branch HEAD.",
             "Git author and committer fields are metadata and do not prove which person or service pushed a commit.",
             "A Freebuff developer-account author field does not identify the human or agent controlling the account.",
             "AI co-author/generated-with markers indicate tool attribution at commit level, not the exact lines generated.",
             "A file touched by an AI-marked commit is not thereby proven to be wholly AI-generated.",
             "Reconstructed baseline files have unknown pre-reconstruction origin.",
             "This report does not establish copyright ownership, licence permission, or human review.",
-            "Assistant attribution combines explicit commit annotations with file-touch attribution scoped to this isolated remediation branch after its base commit.",
-            "If another contributor later edits the listed assistant-generated paths on this branch, those later edits require manual re-attribution.",
+            "Assistant path attribution is restricted to documented assistant-created files on the isolated remediation branch after its base commit.",
+            "Line-level source origin cannot be reconstructed from commit metadata alone.",
         ],
-        "files": files,
     }
 
     output_path = ROOT / args.output
@@ -243,18 +299,9 @@ def main() -> int:
 
     summary = {
         "head_commit": output["head_commit"],
-        "commit_count": len(commit_shas),
-        "file_count": len(files),
-        "ai_marked_commit_count": len(ai_commit_set),
-        "freebuff_dev_account_commit_count": len(freebuff_commit_set),
-        "files_touched_by_ai_marked_commits": sum(1 for f in files if f["ai_marked_commit_touch_count"]),
-        "files_touched_by_freebuff_dev_account": sum(1 for f in files if f["freebuff_account_touch_count"]),
-        "files_touched_by_chatgpt_assistant": sum(1 for f in files if f["chatgpt_assistant_touch_count"]),
-        "reconstructed_baseline_files": sum(1 for f in files if f["introduction_assessment"] == "RECONSTRUCTED_BASELINE_ORIGIN_UNKNOWN"),
-        "assistant_generated_commit_count": len(assistant_commit_entries),
-        "assistant_explicit_commit_annotation_count": assistant_explicit_count,
-        "assistant_branch_path_attribution_count": len(assistant_commit_entries) - assistant_explicit_count,
-        "line_level_origin": "NOT_RECOVERABLE_FROM_GIT_COMMIT_METADATA",
+        "active_branch": {k: v for k, v in active.items() if k not in {"files", "known_assistant_generated_commits"}},
+        "all_fetched_refs": {k: v for k, v in all_refs.items() if k not in {"files", "known_assistant_generated_commits"}},
+        "fetched_ref_count": len(output["fetched_ref_names"]),
         "output": str(output_path.relative_to(ROOT)),
     }
     print(json.dumps(summary, indent=2))
