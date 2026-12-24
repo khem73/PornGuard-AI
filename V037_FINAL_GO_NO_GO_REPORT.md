@@ -52,7 +52,7 @@ history was not rewritten.
 
 1. Microsoft policy clarification from Partner Center.
 2. Publisher identity and contact details matching the actual publisher account.
-3. Contributor ownership documentation and rights review.
+3. Contributor ownership documentation and rights review — OPEN / NO-GO; see `V037_CONTRIBUTOR_OWNERSHIP_EVIDENCE_REGISTER.md` (100-commit metadata audit; no signed rights chain established).
 4. Owner review and actual Partner Center submission/approval.
 5. Model-backed AI rights and redistribution clearance for any AI-powered release.
 
