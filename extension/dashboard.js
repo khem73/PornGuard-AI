@@ -1068,6 +1068,38 @@ if (activityRefresh) activityRefresh.addEventListener("click", async () => {
   await loadActivity();
   showToast("Activity refreshed");
 });
+const privacyDataClear = document.getElementById("privacyDataClear");
+const privacyDataClearStatus = document.getElementById("privacyDataClearStatus");
+const privacyReviewAgain = document.getElementById("privacyReviewAgain");
+if (privacyDataClear) privacyDataClear.addEventListener("click", async () => {
+  privacyDataClear.disabled = true;
+  if (privacyDataClearStatus) privacyDataClearStatus.textContent = "Revoking consent and deleting local scan records…";
+  try {
+    const reply = await chrome.runtime.sendMessage({ type: "revokeAndClearPrivacyData" });
+    if (!reply || reply.ok !== true || reply.consentGranted !== false) {
+      throw new Error("The extension did not confirm the deletion.");
+    }
+    await loadActivity();
+    if (privacyDataClearStatus) {
+      privacyDataClearStatus.textContent =
+        "Consent revoked. Flagged-media URLs, activity counters, legacy scan totals and page-workload data were deleted. Your saved settings and custom rules were preserved. Protection is off.";
+    }
+    if (privacyReviewAgain) privacyReviewAgain.hidden = false;
+    showToast("Consent revoked and local scan data cleared");
+  } catch (err) {
+    if (privacyDataClearStatus) {
+      privacyDataClearStatus.textContent =
+        "Could not confirm deletion. Check the extension status and try again.";
+    }
+    showToast("Could not clear local scan data");
+  } finally {
+    privacyDataClear.disabled = false;
+  }
+});
+if (privacyReviewAgain) privacyReviewAgain.addEventListener("click", () => {
+  chrome.tabs.create({ url: chrome.runtime.getURL("onboarding.html") });
+});
+
 const activityReset = document.getElementById("activityReset");
 if (activityReset) activityReset.addEventListener("click", async () => {
   try {
