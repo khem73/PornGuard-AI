@@ -149,6 +149,16 @@ def check_package() -> dict:
                 "NudeNet model included")
         for inactive in ("engine.js", "model_owen_xs.js", "provider_factory_experimental.js", "provider_factory_public.js"):
             require(inactive not in files, f"dormant legacy module shipped: {inactive}")
+        for member in (p for p in files if p.endswith(".js")):
+            text = archive.read(member).decode("utf-8", errors="replace")
+            for inactive_import in (
+                "./engine.js",
+                "./model_owen_xs.js",
+                "./provider_factory_experimental.js",
+                "./provider_factory_public.js",
+            ):
+                require(inactive_import not in text,
+                        f"active JavaScript references excluded module {inactive_import}: {member}")
 
         status = json.loads(archive.read("DISTRIBUTION_STATUS.json"))
         model_status = json.loads(archive.read("MODEL_DISTRIBUTION_STATUS.json"))
