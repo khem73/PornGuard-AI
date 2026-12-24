@@ -1,11 +1,11 @@
-# Privacy notice — PornGuard site-blocking beta (no AI)
+# Privacy notice — PornGuard user-configured site-blocking beta (no AI)
 
 **Review candidate only. Not a published privacy policy or legal approval.**  
-Applies only to the isolated 0.14.2 curated-only, no-AI candidate. It does not describe the model-backed PornGuard AI build.
+Applies only to the isolated 0.14.2 user-configured-only, no-AI candidate. It does not describe the model-backed PornGuard AI build.
 
 ## What this build does
 
-This build applies its bundled site rules and user-configured website and keyword rules in the browser. It can also apply configured safe-search and Shorts/Reels page rules. It has no image or video classifier.
+This build has no bundled adult-domain list. It applies only website entries and keyword rules that the user adds or enables in the browser, together with configured safe-search and Shorts/Reels page rules. It has no image or video classifier.
 
 ## Page information processed locally
 
@@ -35,7 +35,7 @@ The browser still makes the ordinary network requests required to load websites 
 
 ## Permissions and scope
 
-The extension asks for access to all sites because its site rules and user-enabled keyword rules are intended to work across sites. The content script is configured for all matching pages and frames. This is broad access and should be reviewed against the actual store policy requirements before any submission.
+The extension asks for access to all sites because its user-configured website and keyword rules are intended to work across sites. The content script is configured for all matching pages and frames. This is broad access and should be reviewed against the actual store policy requirements before any submission.
 
 ## Important limitation
 
