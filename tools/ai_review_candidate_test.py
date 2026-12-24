@@ -171,6 +171,16 @@ def check_package() -> dict:
                            "remote blocklist updates are enabled"):
             require(misleading not in privacy, f"stale privacy claim remains: {misleading}")
 
+        package_records = metadata.get("members", [])
+        require(len(package_records) == len(infos), "member manifest count mismatch")
+        records = {r.get("path"): r for r in package_records}
+        require(set(records) == files, "member manifest paths do not match ZIP")
+        for path in names:
+            data = archive.read(path)
+            record = records[path]
+            require(record.get("size_bytes") == len(data), f"member size mismatch: {path}")
+            require(record.get("sha256") == sha(data), f"member hash mismatch: {path}")
+
     # The repository's store-facing draft must describe the same candidate
     # behavior and must remain visibly unpublished until independent review.
     store_policy_path = ROOT / "store" / "privacy.html"
@@ -183,16 +193,6 @@ def check_package() -> dict:
     for misleading in ("stevenblack hosts is included", "domain data from stevenblack hosts is included",
                        "optional remote blocklist", "does not read page text"):
         require(misleading not in store_policy, f"stale store privacy claim remains: {misleading}")
-
-        package_records = metadata.get("members", [])
-        require(len(package_records) == len(infos), "member manifest count mismatch")
-        records = {r.get("path"): r for r in package_records}
-        require(set(records) == files, "member manifest paths do not match ZIP")
-        for path in names:
-            data = archive.read(path)
-            record = records[path]
-            require(record.get("size_bytes") == len(data), f"member size mismatch: {path}")
-            require(record.get("sha256") == sha(data), f"member hash mismatch: {path}")
 
     with zipfile.ZipFile(SOURCE) as source:
         require(source.testzip() is None, "source ZIP CRC failure")
