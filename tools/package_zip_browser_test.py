@@ -493,11 +493,11 @@ async def main():
             await asyncio.sleep(1)
             warmup_result = await browser.evaluate('chrome.runtime.sendMessage({type:"warmUp"})', psession)
             report["results"]["warmup"] = warmup_result
-
-        report["results"]["privacy_clear"] = await clear_local_privacy_data_and_verify(browser, popup_url)
             await browser.send("Target.closeTarget", {"targetId": tid})
         except Exception as exc:
             report["results"]["warmup"] = {"error": str(exc)}
+
+        report["results"]["privacy_clear"] = await clear_local_privacy_data_and_verify(browser, popup_url)
 
     finally:
         bs.stop(browser)
