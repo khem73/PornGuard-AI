@@ -76,7 +76,22 @@ for root, _, files in os.walk(ROOT):
                 pass
 check("no placeholder tokens in markdown", len(found) == 0, str(found[:5]))
 
+# blocker register check
+try:
+    br = json.load(open(os.path.join(ROOT, "FINAL_MASTER_BLOCKER_REGISTER.json")))
+    blockers = br.get("blockers", [])
+    unresolved = [b for b in blockers if not b.get("status", "").startswith("CLOSED")]
+    check("no unresolved mandatory blockers", len(unresolved) == 0, f"{len(unresolved)} unresolved")
+    # strict flags in register
+    reg_flags_ok = (br.get("public_distribution_authorized") is False and br.get("training_data_cleared") is False and br.get("ai_accuracy_established") is False)
+    check("register strict flags", reg_flags_ok, str({k: br.get(k) for k in ["public_distribution_authorized","training_data_cleared","ai_accuracy_established"]}))
+except Exception as e:
+    check("blocker register readable", False, str(e))
+
 print(json.dumps({"results": results}, indent=2))
 ok = all(r["ok"] for r in results)
-print("ALL OK" if ok else "FAILURES PRESENT")
+if ok:
+    print("ALL OK")
+else:
+    print("FAILURES PRESENT")
 sys.exit(0 if ok else 1)
