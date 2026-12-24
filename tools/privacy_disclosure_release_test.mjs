@@ -24,11 +24,12 @@ for (const [label, source] of [
   ["Edge store disclosure", edgeDisclosure],
   ["hosted privacy policy", hostedPolicy],
 ]) {
-  assert.match(source, /page (?:address|URL)/i, label + ": disclose page URL processing");
-  assert.match(source, /visible non-editable text/i, label + ": disclose visible-text keyword processing");
-  assert.match(source, /(sampled video|video is sampled)/i, label + ": disclose sampled video processing");
-  assert.match(source, /IP address/i, label + ": disclose original-host request metadata");
-  assert.match(source, /local/i, label + ": describe local processing");
+  const normalized = source.replace(/\\s+/g, " ");
+  assert.match(normalized, /page (?:address|URL)/i, label + ": disclose page URL processing");
+  assert.match(normalized, /visible non-editable text/i, label + ": disclose visible-text keyword processing");
+  assert.match(normalized, /(sampled video|video is sampled)/i, label + ": disclose sampled video processing");
+  assert.match(normalized, /IP address/i, label + ": disclose original-host request metadata");
+  assert.match(normalized, /local/i, label + ": describe local processing");
 }
 
 assert.match(onboardingHtml, /form fields, passwords, or private messages/i);
