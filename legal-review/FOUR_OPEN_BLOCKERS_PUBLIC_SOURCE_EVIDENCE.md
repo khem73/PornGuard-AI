@@ -69,3 +69,62 @@ The current Terms contain an output-ownership clause, but the page is future-eff
 - No private account exports or contracts were fabricated.
 - No legal flags or blocker statuses were changed.
 - Retain the original snapshots/URLs and date retrieved; if the provider changes the pages, preserve an archived copy and verify the effective dates before relying on them.
+
+## 6. GitHub primary commit records — eight Freebuff-attributed commits
+
+Retrieved directly from GitHub's commit API on 2026-12-24. The API records both author and committer email as `dev@freebuff.com` for all eight commits. This is stronger evidence of the Git attribution than a local author string alone; it still does not identify the natural person operating the account or prove copyright ownership.
+
+| Commit | GitHub author/committer email | UTC date | Files | Change summary |
+|---|---|---|---:|---|
+| [0ff40e1](https://github.com/khem73/PornGuard-AI/commit/0ff40e1bcee32fc7e8ffed25f67322f6a4a0ba23) | dev@freebuff.com | 2026-12-20 15:24:09 | 15 | Extension source, CSS, tests and Sprint 15 reports |
+| [73a0ef6](https://github.com/khem73/PornGuard-AI/commit/73a0ef6cb66d180e7895eba29dc5aa19eede3d1d) | dev@freebuff.com | 2026-12-20 15:24:51 | 1 | Sprint 15 report SHA update only |
+| [ad6225a](https://github.com/khem73/PornGuard-AI/commit/ad6225a976bc53a4212e66ed57885b3eb0505a87) | dev@freebuff.com | 2026-12-20 15:27:54 | 10 | Extension background/offscreen source, reliability test and Sprint 16 reports |
+| [c3f337b](https://github.com/khem73/PornGuard-AI/commit/c3f337b622309ff516c0bf6e67e90d2adcd398d7) | dev@freebuff.com | 2026-12-20 15:29:56 | 9 | Sprint 17 security/privacy/supply-chain reports and test |
+| [fd1956b](https://github.com/khem73/PornGuard-AI/commit/fd1956bf553bc37dce17b557af4f2e467f7e0583) | dev@freebuff.com | 2026-12-20 15:25:05 | 1 | Sprint 15 report SHA update only |
+| [c13a3e7](https://github.com/khem73/PornGuard-AI/commit/c13a3e740cf89a66f7d5743b3e524c29a3bf93d7) | dev@freebuff.com | 2026-12-20 16:02:07 | 17 | AI orchestrator, capability/consensus modules, model benchmark and tests |
+| [c46f0ef](https://github.com/khem73/PornGuard-AI/commit/c46f0eff2f4e723eaeb3609e2b57a7fc055cbe85) | dev@freebuff.com | 2026-12-20 16:02:18 | 1 | Sprint 18 report SHA update only |
+| [7676436](https://github.com/khem73/PornGuard-AI/commit/76764360d6692665f5b742b5e3a20ef249a61036) | dev@freebuff.com | 2026-12-20 16:11:13 | 8 | AI orchestrator/offscreen integration, background/policy modules and benchmark files |
+
+The five substantive commits carry commit-message markers `Generated with Freebuff` and/or `Co-Authored-By: Freebuff <noreply@freebuff.com>`; the three SHA-update commits are report-only. This establishes tool/account attribution metadata and the scope of changed paths, not line-by-line authorship, human review, account control, assignment or legal title.
+
+Primary API pattern: `https://api.github.com/repos/khem73/PornGuard-AI/commits/{full_sha}`. Browser-readable commit pages are linked in the table.
+
+## 7. Historical Freebuff terms and Repository Contribution Terms — scope refinement
+
+The repository's existing terms investigation records an archived Freebuff Terms version last updated 2026-10-13 and effective 2026-11-12, with archived URL:
+https://web.archive.org/web/20261114061123/https://freebuff.com/terms-of-service
+
+That investigation records the historical Content clause as saying the user owns output generated through the Service, including generated code, to the extent permitted by applicable law. It also records separate Repository Contribution Terms effective 2026-10-30: **if** a user connected a GitHub repository to Freebuff Cloud, the user granted Freebuff a nonexclusive licence to copy, prepare and license the contribution to partners for commercial AI training/evaluation, while the user retained ownership. The acceptance record was supposed to preserve the exact terms and repository snapshot.
+
+Important limitation: the archived historical page could not be independently opened by the web retrieval tool in this pass. The historical clause and separate contribution terms are therefore recorded as **existing repository-research findings requiring source snapshot preservation**, not freshly re-authenticated in this addendum. The account-specific acceptance record and exact selected repository snapshot remain missing. The public current Terms page is not a substitute: it says effective 2026-12-26, after the historical commits and after this retrieval date.
+
+This refinement means:
+- A Freebuff Cloud connection, if proven, may establish a nonexclusive licence granted to Freebuff for the accepted repository snapshot; it does **not** by itself establish that Freebuff took ownership from the user.
+- It still does not establish who controlled the account, whether the account holder was eligible to use the service, whether the eight commits were output created through that service, or whether the account holder had authority to submit the entire repository.
+- The historical output-ownership clause may be relevant to generated code, but its application depends on the actual account, applicable terms, and enforceability. It is not a substitute for account records or qualified review.
+
+## 8. Updated blocker-specific conclusion
+
+### LB-02
+The exact model weights are pinned and publisher permission for redistributing those weights is recorded. However, the publisher's model/data materials distinguish weight redistribution from underlying training-image rights. The exact Nano v0.10 run's complete source-level permissions and independent audit remain absent. **OPEN.**
+
+### LB-09
+The current Freebuff Terms state an 18+ service minimum and are effective 2026-12-26. The historical account/terms/eligibility record is not in the repository. This is a private eligibility matter; no identity or age data should be put in a public repository, and no eligibility workaround is appropriate. **OPEN.**
+
+### LB-11
+GitHub commit metadata confirms the eight commits were authored and committed under dev@freebuff.com, but that is not a Freebuff Cloud connection log. The historical Repository Contribution Terms apply only if the repository was connected and accepted under those terms. No account export, connection timestamp, accepted-terms receipt, or selected-snapshot record is present. **OPEN.**
+
+### LB-13
+GitHub primary commit records establish the exact account attribution and changed-file scope. The historical terms research provides a potentially relevant output-ownership clause and a separate conditional repository-contribution licence. However, no primary account acceptance record, natural-person identity/control evidence, contract/CLA/invoice, or authenticated rights-holder response is in the repository. The public current terms are future-effective relative to the commits. **OPEN.** The repository's previous statement that a Freebuff support request was sent and acknowledged is not corroborated by a support transcript currently stored in the legal-review directory; treat it as unverified until the actual thread is attached.
+
+## 9. Evidence inventory and next primary records
+
+| Blocker | Strongest evidence now indexed | Missing record that actually changes the status |
+|---|---|---|
+| LB-02 | Pinned model revision/hash; publisher's written weight-redistribution permission; manifest/CREDITS reconciliation | Exact Nano training-run source manifest, per-image/synthetic rights records, publisher clarification, independent audit and legal analysis |
+| LB-09 | Public current Terms with stated effective date; repository's historical use window | Private account history and a private, authorized adult/qualified reviewer conclusion; no public identity details |
+| LB-11 | Eight GitHub commit API records; historical Repository Contribution Terms research | Freebuff account export/provider record showing connected repo ID, dates, accepted terms and exact snapshot |
+| LB-13 | Eight GitHub commit API records; historical output-ownership clause research; contributor register | Account identity/control and acceptance records; actual owner-held agreements/permissions; authenticated rights-holder response or valid independent clean-room replacement |
+
+No emails were sent by this evidence-gathering pass. No private account records were accessed or added. No flags were changed.
+
