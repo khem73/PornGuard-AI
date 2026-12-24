@@ -17,7 +17,7 @@ Do not infer or publish a personal residential address. The operator must decide
 
 ## 2. Product and scope
 
-This policy draft applies only to the isolated no-AI site-blocking review candidate. That build applies packaged website rules and user-configured website and keyword rules locally in the browser. It may apply safe-search and Shorts/Reels page rules. It does not contain an image or video classification model and does not classify image or video pixels.
+This policy draft applies only to the isolated no-AI site-blocking review candidate. That build applies user-configured website and keyword rules locally, with no bundled adult-domain dataset in the browser. It may apply safe-search and Shorts/Reels page rules. It does not contain an image or video classification model and does not classify image or video pixels.
 
 This policy does not apply to the historical model-backed build. The model-backed product has materially different media-processing and storage behavior and requires its own approved policy.
 
