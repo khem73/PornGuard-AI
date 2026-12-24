@@ -136,7 +136,7 @@ def load_curated_source() -> tuple[Path, dict, dict]:
         newline="\n",
     )
 
-    source_sha = hashlib.sha256(raw.encode("utf-8")).hexdigest()
+    source_sha = sha256_file(CURATED_SOURCE)
     rules_sha = sha256_file(rules_path)
     source_commit = os.environ.get("PORNGUARD_SOURCE_COMMIT") or build._git_value(
         ["rev-parse", "HEAD"], "unknown"
