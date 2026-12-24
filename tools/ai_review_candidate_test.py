@@ -72,7 +72,7 @@ def check_package() -> dict:
 
         required = {
             "manifest.json", "background.js", "content.js", "offscreen.html",
-            "offscreen.js", "engine.js", "model_notsosafety.js", "ai_config.js",
+            "offscreen.js", "model_notsosafety.js", "ai_config.js",
             "provider_factory.js", "model_provenance.json", "blocklist.txt",
             "blocklist-meta.json", "blocklist-provenance.json",
             "rules/adult.json", "DISTRIBUTION_STATUS.json",
@@ -147,6 +147,8 @@ def check_package() -> dict:
                 "unused adult-feed licence file included")
         require(not any(p.startswith("models/nudenet") for p in paths_lower),
                 "NudeNet model included")
+        for inactive in ("engine.js", "model_owen_xs.js", "provider_factory_experimental.js"):
+            require(inactive not in files, f"dormant legacy module shipped: {inactive}")
 
         status = json.loads(archive.read("DISTRIBUTION_STATUS.json"))
         model_status = json.loads(archive.read("MODEL_DISTRIBUTION_STATUS.json"))
