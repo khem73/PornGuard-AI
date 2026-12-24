@@ -43,7 +43,7 @@ This candidate retains AI image/video inference and user-configured site/keyword
 - LB-03/LB-04 imported domain feeds: excluded from this candidate; historical rights remain open.
 - LB-05/LB-06 source and modification notices: exact candidate/source package is verified; legal sufficiency and any required source-offer method remain subject to qualified review.
 - LB-07 model/runtime notices are verified; combined-work obligations need qualified review.
-- LB-12 is OPEN — Freebuff has stated it cannot provide a signed assignment or written permission and cannot deliver a clean-room replacement after inspecting the disputed source. The tested candidate source still contains the disputed integration files; its packager includes extension files in the candidate ZIP. The candidate is not a clean-room replacement.
+- LB-12 is CONDITIONAL — GitHub ToS D.6 may license contributions under the repository's AGPL-3.0 terms. All eight Freebuff commits are dated 20 December 2026, and the parent of the earliest commit contained root and extension AGPL-3.0 licence notices. Qualified review must confirm account/user identity and authority, D.6 applicability, absence of a superseding agreement, scope, and AGPL compliance. See `legal-review/FREEBUFF_GITHUB_TOS_D6_LICENSE_EVIDENCE.md`. Until review confirms this basis, the tested candidate is not cleared; its source contains all 11 disputed integration files.
 - LB-14 file-level provenance exists; line-level authorship/ownership is not established.
 - LB-16 new candidate icons are procedural; historical assets remain uncleared.
 - LB-02, LB-08, LB-09, LB-10, LB-11, LB-13, LB-15, LB-17, and LB-19 remain OPEN.
@@ -60,7 +60,7 @@ The full authoritative register is `FINAL_MASTER_BLOCKER_REGISTER.json`. The AI-
 ## What must happen before production
 
 1. Independent qualified review of training-data provenance and relevant model/third-party rights.
-2. Resolve LB-12 through sufficient rights evidence from the actual rights holder, or a genuine clean-room replacement by an independent developer who has not been exposed to the disputed source or implementation-derived handover. Freebuff has stopped work and cannot perform this replacement. Separately inspect owner-held contractor/CLA/invoice records.
+2. Obtain a focused qualified review of the potential GitHub ToS D.6 contributor licence for LB-12. If confirmed, document the AGPL-3.0 permission scope, check for any superseding agreement, and satisfy all AGPL conditions. If not confirmed, obtain rights evidence from the actual rights holder or commission a genuinely independent clean-room replacement. Freebuff has stopped work and cannot perform that replacement. Separately inspect owner-held contractor/CLA/invoice records.
 3. Complete source-level similarity/reproduction review and qualified AGPL/output-ownership analysis.
 4. Supply accurate operator identity/contact and retention commitments; complete independent privacy/security/store-disclosure review.
 5. Have the legally responsible adult operator make and document the final release decision and all store/publisher declarations.
@@ -80,3 +80,7 @@ This does not close LB-19. A dynamic network trace, tested storage deletion/revo
 ## Freebuff contractor closeout — 24 December 2026
 
 Freebuff's final response confirms that rights evidence is unavailable to it and that it cannot perform the clean-room replacement because it has inspected the disputed code. The contractor says it will stop work. This does not close LB-12. The tested AI candidate remains unsuitable to describe as a clean-room build: its source contains the disputed modules and its packaging process includes extension files. No code removal or release authorization is represented by this record.
+
+## GitHub ToS D.6 evidence route for LB-12
+
+A repository and commit-history check found that all eight Freebuff contributions were made on 20 December 2026, after GitHub's Terms of Service effective 27 April 2026. The parent of the first affected commit already included root and extension AGPL-3.0 licence files. GitHub ToS Section D.6 may therefore provide a contributor licence under the repository's AGPL-3.0 terms, unless a separate agreement supersedes or the account/user lacked the represented authority. This may avoid a clean-room replacement, but only if a qualified reviewer confirms the legal basis and required AGPL compliance. See `legal-review/FREEBUFF_GITHUB_TOS_D6_LICENSE_EVIDENCE.md`. This finding does not authorize distribution or alter the NO-GO decision.
