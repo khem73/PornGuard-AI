@@ -229,6 +229,12 @@
           <p class="muted" id="mediaMemoryDisclosure">To re-blur flagged media immediately, PornGuard AI keeps a local <code>mediaMemory</code> record. It stores only flagged media URLs and their verdict metadata (for example model, sensitivity, score and timestamp), with a maximum of 5,000 entries kept for up to 30 days. It is stored in this browser profile only and is not sent anywhere by PornGuard AI. Activity counters and diagnostic exports do not include media-memory URLs. Clear it at any time from the toolbar popup with <strong>Clear media memory</strong> (message <code>forgetMemory</code>), which deletes all retained media-memory entries immediately.</p>
         </div>
         <div class="card">
+          <h3>Revoke consent and clear local scan data</h3>
+          <p class="muted">This immediately turns protection off and deletes PornGuard AI's locally stored flagged-media URLs, activity counters, legacy scan totals and latest page-workload data. Your saved settings, website block/allow lists and keyword rules are kept. It does not delete browser history, website data or records held by other services. You must review the privacy disclosure again before protection can resume.</p>
+          <div class="row">
+            <button id="privacyDataClear">Revoke consent and clear scan data</button>
+          </div>
+          <p class="muted" id="privacyDataClearStatus" aria-live="polite"></p>
           <h3>Diagnostics</h3>
           <p class="muted">The diagnostic export is privacy-safe: counts, states, build type, capability flags and error categories only. It contains no URLs, domains, keywords, page text, matched text, images or frames.</p>
           <pre id="diagnosticPreview" class="muted" style="white-space:pre-wrap;max-height:260px;overflow:auto"></pre>
