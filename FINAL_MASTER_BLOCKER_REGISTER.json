@@ -32,7 +32,7 @@
     {
       "id": "LB-02",
       "status": "OPEN — INDEPENDENT THIRD-PARTY EVIDENCE REQUIRED",
-      "description": "Training-data provenance remains OPEN after inventory of the pinned CREDITS.jsonl.gz: 62,376 image records and 15 dataset records parse, but the credits do not reconcile to all reported training images and source-level training permissions have not been independently verified. Model-weight redistribution permission does not grant rights to every training image."
+      "description": "Training-data provenance remains OPEN after inventory of the pinned CREDITS.jsonl.gz: 62,376 image records and 15 dataset records parse, but completeness for the exact s1-v5.1-nano training run and source-level training permissions have not been independently verified. Model-weight redistribution permission does not grant rights to every training image."
     },
     {
       "id": "LB-03",
