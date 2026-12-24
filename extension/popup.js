@@ -1,6 +1,7 @@
 // PornGuard AI popup: a small panel. All settings live in the options page.
 
 import { getSettings, saveSettings, isLocked, lockMinutesLeft, protectionState } from "./settings.js";
+import { normalizeActivity } from "./activity.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -57,14 +58,16 @@ async function showEngine() {
 }
 
 async function showStats() {
-  const { stats } = await chrome.storage.local.get("stats");
-  if (!stats || !stats.scanned) {
+  const stored = await chrome.storage.local.get("activity");
+  const activity = normalizeActivity(stored.activity);
+  const scanned = activity.imagesScanned + activity.videoFramesScanned;
+  const blocked = activity.imagesFlagged + activity.videoFramesFlagged;
+  if (!scanned) {
     $("stats").textContent = "No scans yet.";
     return;
   }
-  $("stats").textContent = `${stats.scanned} items checked, ${stats.blocked} blocked.`;
+  $("stats").textContent = `${scanned} images and video frames checked, `${blocked} flagged.`;
 }
-
 // Start the model now, so the first page is not slow.
 async function warmEngine() {
   const ready = await showEngine();
