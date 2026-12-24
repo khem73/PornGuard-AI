@@ -26,5 +26,11 @@ Pack location: release/edge-addons/
 ## Status
 
 Store listing: model-free copy is current. Support URL and privacy-policy URL are set; publisher identity and publisher-account contact details remain owner inputs.
+
 Privacy policy: model-free disclosure is corrected and covered by CI regression tests.
-Submission: NO-GO until third-party rights, Microsoft policy clarification and publisher-account details are resolved. Nothing has been submitted to Partner Center.
+
+Third-party aggregate domain feeds: **PASS BY EXCLUSION** for the current model-free package. The generated feed rules and generator are removed; the curated project-maintained list remains. The public artifact has passed the feed-exclusion and ZIP validation tests.
+
+Release verification: post-merge workflow run 51573866463 completed successfully on commit b51a982b864525aedb6d73ff326b85d8e5f301a2. Public ZIP SHA-256: 9e5c74bee4601c3ef50f07e47d5b15db47ea5cf92e01c5d9577f36ad5e3dfa8e.
+
+Submission: **NO-GO** until Microsoft policy clarification, contributor ownership review, publisher-account details, and owner approval are complete. Nothing has been submitted to Partner Center. Model-backed AI rights remain a separate blocker.
