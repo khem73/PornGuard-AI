@@ -11,8 +11,10 @@ import shutil
 import struct
 import sys
 import tempfile
+import threading
 import time
 import zipfile
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -317,6 +319,115 @@ async def clear_local_privacy_data_and_verify(browser, popup_url):
             pass
 
 
+def start_controlled_media_server():
+    requests = []
+    image = make_png(width=128, height=128)
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            requests.append({
+                "path": self.path,
+                "cookie": self.headers.get("Cookie"),
+                "referer": self.headers.get("Referer"),
+            })
+            if self.path == "/seed":
+                body = b"<!doctype html><title>Local privacy test</title>"
+                self.send_response(200)
+                self.send_header("Set-Cookie", "pg_privacy_test=present; Path=/; SameSite=Lax")
+                self.send_header("Content-Type", "text/html")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+            elif self.path == "/cookie-check":
+                body = b"cookie-check"
+                self.send_response(200)
+                self.send_header("Content-Type", "text/plain")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+            elif self.path == "/redirect":
+                self.send_response(302)
+                self.send_header("Location", "/media.png")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+            elif self.path == "/media.png":
+                self.send_response(200)
+                self.send_header("Content-Type", "image/png")
+                self.send_header("Content-Length", str(len(image)))
+                self.end_headers()
+                self.wfile.write(image)
+            else:
+                self.send_error(404)
+
+        def log_message(self, format, *args):
+            return
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    return server, thread, requests, f"http://127.0.0.1:{server.server_port}"
+
+
+async def verify_media_fetch_privacy(browser, popup_url):
+    """Observe a controlled HTTP redirect and confirm no Cookie or Referer is sent."""
+    server, thread, requests, origin = start_controlled_media_server()
+    try:
+        seed = await browser.send("Target.createTarget", {"url": origin + "/seed"})
+        seed_id = seed["targetId"]
+        seed_session = await browser.attach(seed_id)
+        await browser.send("Runtime.enable", session=seed_session)
+        await asyncio.sleep(0.5)
+        cookie_check = await browser.evaluate(
+            'fetch("/cookie-check").then((r) => r.text())', seed_session
+        )
+        await browser.send("Target.closeTarget", {"targetId": seed_id})
+
+        created = await browser.send("Target.createTarget", {"url": popup_url})
+        target_id = created["targetId"]
+        session = await browser.attach(target_id)
+        await browser.send("Runtime.enable", session=session)
+        result = await browser.evaluate(
+            f'chrome.runtime.sendMessage({json.dumps({"type": "classify", "url": origin + "/redirect"})})',
+            session,
+            timeout=45.0,
+        )
+        await browser.send("Target.closeTarget", {"targetId": target_id})
+
+        redirect_requests = [r for r in requests if r["path"] == "/redirect"]
+        media_requests = [r for r in requests if r["path"] == "/media.png"]
+        cookie_check_requests = [r for r in requests if r["path"] == "/cookie-check"]
+        observed = redirect_requests + media_requests
+        no_credentials_or_referrer = bool(observed) and all(
+            not r.get("cookie") and not r.get("referer") for r in observed
+        )
+        ok = bool(
+            cookie_check == "cookie-check"
+            and cookie_check_requests
+            and any("pg_privacy_test=present" in (r.get("cookie") or "") for r in cookie_check_requests)
+            and redirect_requests
+            and media_requests
+            and no_credentials_or_referrer
+            and isinstance(result, dict)
+            and "verdict" in result
+            and not result.get("error")
+        )
+        return {
+            "ok": ok,
+            "cookie_seed_confirmed": bool(
+                cookie_check_requests
+                and any("pg_privacy_test=present" in (r.get("cookie") or "") for r in cookie_check_requests)
+            ),
+            "redirect_followed": bool(redirect_requests and media_requests),
+            "credentials_omitted_on_all_hops": no_credentials_or_referrer,
+            "requests": requests,
+            "classification": result,
+        }
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=3)
+
+
 async def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--zip", required=True)
@@ -497,6 +608,7 @@ async def main():
         except Exception as exc:
             report["results"]["warmup"] = {"error": str(exc)}
 
+        report["results"]["media_egress"] = await verify_media_fetch_privacy(browser, popup_url)
         report["results"]["privacy_clear"] = await clear_local_privacy_data_and_verify(browser, popup_url)
 
     finally:
@@ -518,6 +630,7 @@ async def main():
     check("popup available", report["results"].get("popup") is not None)
     check("options available", report["results"].get("options") is not None)
     check("onboarding available", report["results"].get("onboarding") is not None)
+    check("controlled media request follows redirect without Cookie or Referer", isinstance(report["results"].get("media_egress"), dict) and report["results"]["media_egress"].get("ok") is True)
     check("local data deletion and consent revocation work", isinstance(report["results"].get("privacy_clear"), dict) and report["results"]["privacy_clear"].get("ok") is True)
     malformed = report["results"].get("classify_malformed")
     check("malformed input not treated as safe", not (isinstance(malformed, dict) and malformed.get("verdict") == "safe" and not malformed.get("error")))
