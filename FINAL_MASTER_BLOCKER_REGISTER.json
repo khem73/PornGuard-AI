@@ -4,26 +4,106 @@
   "training_data_cleared": false,
   "ai_accuracy_established": false,
   "blockers": [
-    {"id": "LB-01", "status": "CLOSED WITH PRIMARY EVIDENCE", "description": "Model commercial redistribution permission confirmed by publisher."},
-    {"id": "LB-02", "status": "OPEN — THIRD-PARTY EVIDENCE REQUIRED", "description": "Training-data rights not independently established."},
-    {"id": "LB-03", "status": "CONDITIONAL — QUALIFIED REVIEW REQUIRED", "description": "OISD GPL-3.0 compatibility unresolved."},
-    {"id": "LB-04", "status": "CONDITIONAL — QUALIFIED REVIEW REQUIRED", "description": "StevenBlack attribution/authority partially verified."},
-    {"id": "LB-05", "status": "CONDITIONAL — QUALIFIED REVIEW REQUIRED", "description": "AGPL corresponding source availability unresolved."},
-    {"id": "LB-06", "status": "CONDITIONAL — QUALIFIED REVIEW REQUIRED", "description": "AGPL modification notices partially verified."},
-    {"id": "LB-07", "status": "CONDITIONAL — QUALIFIED REVIEW REQUIRED", "description": "Apache-2.0 model vs AGPL project compatibility unresolved."},
-    {"id": "LB-08", "status": "OPEN — OWNER INPUT REQUIRED", "description": "Freebuff/Codebuff entity continuity unverified."},
-    {"id": "LB-09", "status": "OPEN — OWNER INPUT REQUIRED", "description": "Historical account eligibility unverified."},
-    {"id": "LB-10", "status": "OPEN — QUALIFIED REVIEW", "description": "Output ownership and applicable law unresolved."},
-    {"id": "LB-11", "status": "OPEN — OWNER INPUT REQUIRED", "description": "Freebuff cloud repository connection unverified."},
-    {"id": "LB-12", "status": "OPEN — OWNER INPUT REQUIRED", "description": "Eight Freebuff-authored commits ownership unverified."},
-    {"id": "LB-13", "status": "OPEN — OWNER INPUT REQUIRED", "description": "Contractor agreements missing."},
-    {"id": "LB-14", "status": "OPEN — TECHNICAL REMEDIATION", "description": "AI per-file provenance incomplete."},
-    {"id": "LB-15", "status": "OPEN — TECHNICAL REMEDIATION", "description": "Possible third-party code reproduction unverified."},
-    {"id": "LB-16", "status": "CONDITIONAL — QUALIFIED REVIEW REQUIRED", "description": "Icon/asset provenance partially verified."},
-    {"id": "LB-17", "status": "OPEN — QUALIFIED REVIEW", "description": "AI disclosure obligations unverified."},
-    {"id": "LB-18", "status": "CLOSED WITH PRIMARY EVIDENCE", "description": "Vendored ONNX Runtime version/checksum pinned."},
-    {"id": "LB-19", "status": "OPEN — OWNER INPUT REQUIRED", "description": "Privacy policy/store declarations incomplete."},
-    {"id": "LB-20", "status": "OPEN — OWNER ACTION", "description": "Public distribution authorization not granted."}
+    {
+      "id": "LB-01",
+      "status": "CLOSED WITH PRIMARY EVIDENCE",
+      "description": "Model commercial redistribution permission confirmed by publisher."
+    },
+    {
+      "id": "LB-02",
+      "status": "OPEN — THIRD-PARTY EVIDENCE REQUIRED",
+      "description": "NotSoSafety training-data rights remain unaudited. The new curated-only candidate excludes the model; the model-backed candidate remains NO-GO."
+    },
+    {
+      "id": "LB-03",
+      "status": "CONDITIONAL — EXCLUDED FROM NEW CANDIDATE; ORIGINAL BUILD REVIEW OPEN",
+      "description": "New curated-only candidate does not include OISD-derived data or its licence file. This does not clear the historical model-backed package or establish rights to the separate project-curated list."
+    },
+    {
+      "id": "LB-04",
+      "status": "CONDITIONAL — EXCLUDED FROM NEW CANDIDATE; ORIGINAL BUILD REVIEW OPEN",
+      "description": "New curated-only candidate does not include StevenBlack-derived data or its licence file. The historical source and any derivation of the separate curated list remain unaudited."
+    },
+    {
+      "id": "LB-05",
+      "status": "CONDITIONAL — EXACT CANDIDATE SOURCE ARCHIVE VERIFIED; REVIEW/OFFER PENDING",
+      "description": "New curated-only candidate has a corresponding-source archive and member-level package/source hash manifest verified by CI. Legal sufficiency and any required source offer/publication remain pending."
+    },
+    {
+      "id": "LB-06",
+      "status": "CONDITIONAL — CANDIDATE NOTICE VERIFIED; QUALIFIED REVIEW PENDING",
+      "description": "New curated-only candidate includes MODIFICATIONS.md and the exact-package test checks its contents. Legal sufficiency remains subject to qualified review."
+    },
+    {
+      "id": "LB-07",
+      "status": "CONDITIONAL — NOT APPLICABLE TO NEW NO-AI CANDIDATE; MODEL-BACKED REVIEW OPEN",
+      "description": "The new curated-only candidate excludes the Apache-2.0 model and ONNX Runtime. The original model-backed combined-work question remains unresolved."
+    },
+    {
+      "id": "LB-08",
+      "status": "OPEN — OWNER INPUT REQUIRED",
+      "description": "Freebuff/Codebuff entity continuity unverified."
+    },
+    {
+      "id": "LB-09",
+      "status": "OPEN — OWNER INPUT REQUIRED",
+      "description": "Historical account eligibility unverified."
+    },
+    {
+      "id": "LB-10",
+      "status": "OPEN — QUALIFIED REVIEW",
+      "description": "Output ownership and applicable law unresolved."
+    },
+    {
+      "id": "LB-11",
+      "status": "OPEN — OWNER INPUT REQUIRED",
+      "description": "Freebuff cloud repository connection unverified."
+    },
+    {
+      "id": "LB-12",
+      "status": "CONDITIONAL — GITHUB REPOSITORY-LICENCE EVIDENCE FOUND; REVIEW PENDING",
+      "description": "Owner confirms GitHub access was intentionally granted to Freebuff. All eight Freebuff-authored commit snapshots contain root and extension AGPL-3.0 licence notices. GitHub Terms Section D.6 provides a same-repository-licence route, subject to any superseding agreement, contributor authority, and source-level third-party review. See legal-review/LB12_GITHUB_REPOSITORY_LICENSE_ANALYSIS.md."
+    },
+    {
+      "id": "LB-13",
+      "status": "OPEN — AVAILABLE RECORDS SEARCHED; OWNER RECORDS NOT EXHAUSTED",
+      "description": "No contractor agreement, CLA, or invoice was found in the inspected repository or targeted available-mailbox searches. This does not prove none exists outside those sources."
+    },
+    {
+      "id": "LB-14",
+      "status": "CONDITIONAL — FILE-LEVEL GIT AUDIT GENERATED; LINE-LEVEL ORIGIN UNKNOWN",
+      "description": "A Git-history audit covers the active remediation branch ancestry and reports AI-marked commits and file touches. Git metadata cannot reconstruct exact AI-generated lines or prove authorship/ownership."
+    },
+    {
+      "id": "LB-15",
+      "status": "OPEN — SOURCE-SIMILARITY REVIEW NOT COMPLETED",
+      "description": "No adequate source-level third-party similarity audit has been completed; commit markers and file-level provenance are not a substitute."
+    },
+    {
+      "id": "LB-16",
+      "status": "CONDITIONAL — NEW CANDIDATE USES PROCEDURAL ICONS; HISTORIC ASSETS UNCLEARED",
+      "description": "The new candidate replaces extension icons with generated geometric PNGs and verifies their hashes. Historical source/store artwork remains owner-reported or unverified."
+    },
+    {
+      "id": "LB-17",
+      "status": "OPEN — QUALIFIED REVIEW",
+      "description": "AI disclosure obligations unverified."
+    },
+    {
+      "id": "LB-18",
+      "status": "CLOSED WITH PRIMARY EVIDENCE",
+      "description": "Vendored ONNX Runtime version/checksum pinned."
+    },
+    {
+      "id": "LB-19",
+      "status": "OPEN — OWNER INPUT AND INDEPENDENT PRIVACY REVIEW REQUIRED",
+      "description": "Privacy drafts still need accurate owner-approved contact and retention commitments and independent review. The candidate build does not publish a policy or store declarations."
+    },
+    {
+      "id": "LB-20",
+      "status": "OPEN — OWNER ACTION",
+      "description": "Public distribution remains unauthorized. No merge to main, store submission, release, or package upload performed."
+    }
   ],
-  "note": "No blockers were resolved in this pass; statuses reflect existing legal-review evidence."
+  "note": "Engineering progress is recorded in TODAY_REMEDIATION_STATUS.md. No new legal blocker was fully closed in this pass; candidate-specific exclusions and technical evidence do not clear the original model-backed product. Public distribution remains NO-GO."
 }
