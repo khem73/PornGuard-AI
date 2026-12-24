@@ -33,6 +33,9 @@ class PublicBetaPrivacyTests(unittest.TestCase):
         legacy = (ROOT / "store/listing.md").read_text(encoding="utf-8")
         self.assertIn("superseded", legacy.lower())
         self.assertNotIn("NudeNet", legacy)
+        deploy = (ROOT / "DEPLOY_FREE.md").read_text(encoding="utf-8")
+        self.assertIn("Remote blocklist updates and signed updates are disabled", deploy)
+        self.assertNotIn("Turn on the remote block list", deploy)
 
 
 if __name__ == "__main__":
