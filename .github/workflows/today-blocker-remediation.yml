@@ -76,7 +76,7 @@ jobs:
           retention-days: 3
           if-no-files-found: error
 
-      - name: Build isolated curated-only no-AI review candidate
+      - name: Build isolated user-configured-only no-AI review candidate
         run: python tools/build_curated_only_public.py
 
       - name: Inspect exact ZIP and corresponding-source archive
@@ -89,7 +89,7 @@ jobs:
           from pathlib import Path
           import zipfile
 
-          zips = list(Path("dist").glob("pornguard-ai-*-public-beta-curated-only.zip"))
+          zips = list(Path("dist").glob("pornguard-ai-*-public-beta-user-configured-only.zip"))
           assert len(zips) == 1, f"expected one candidate, found {len(zips)}"
           with zipfile.ZipFile(zips[0]) as archive:
               status = json.loads(archive.read("DISTRIBUTION_STATUS.json"))
