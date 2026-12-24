@@ -135,6 +135,27 @@ def check_package() -> dict:
         require("clearLocalPrivacyData" in popup_js and "window.confirm" in popup_js,
                 "clear-local-data control must require explicit confirmation")
         background = archive.read("background.js").decode("utf-8")
+        # Consent revocation must survive a service-worker/browser restart:
+        # clearing writes a disabled settings baseline and a default,
+        # non-consented onboarding record after deleting all prior local data.
+        clear_start = background.index('if (msg.type === "clearLocalPrivacyData")')
+        clear_end = background.index('if (msg.type === "forgetMemory")', clear_start)
+        clear_handler = background[clear_start:clear_end]
+        require("await chrome.storage.local.clear();" in clear_handler,
+                "clear-local-data must delete existing local storage")
+        require("settings: { enabled: false, blockAdult: false }" in clear_handler,
+                "clear-local-data must persist protection-disabled baseline")
+        require("onboarding: defaultOnboardingState()" in clear_handler,
+                "clear-local-data must persist non-consented onboarding baseline")
+        require("await refreshConsentState();" in clear_handler,
+                "clear-local-data must refresh in-memory consent after persisted reset")
+        startup_start = background.index("chrome.runtime.onStartup.addListener")
+        startup_end = background.index("chrome.alarms.onAlarm.addListener", startup_start)
+        startup_handler = background[startup_start:startup_end]
+        require("applyRules().catch" in startup_handler,
+                "browser restart must reapply rules from persisted disabled settings")
+        require("saveSettings({ enabled: true" not in clear_handler,
+                "clear-local-data must not re-enable protection or grant consent")
         require('const REMOTE_BLOCKLIST_URL = "";' in background,
                 "remote blocklist URL must remain empty in candidate")
         require("const REMOTE_UPDATES_ENABLED = false;" in background,
