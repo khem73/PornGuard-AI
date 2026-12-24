@@ -1,41 +1,50 @@
 # PornGuard AI V037 — Final GO / NO-GO Report
 
-Updated: 24 December 2026 after PR #6 and PR #7 were merged.
+Updated: 24 December 2026 — third-party feed exclusion change under validation.
 
 ## Gate results
 
 | Gate | Decision |
 |---|---|
-| Reproducible public package | PASS — CI generated and verified a 47-member public ZIP |
-| Artifact security | PASS — ZIP validator and negative archive tests passed |
-| Edge regression | PASS — prior V036 suites remain valid on identical extension code |
-| Website acceptance | PASS — clean GitHub Actions Edge run 51569502766 |
-| Blocklist source fingerprinting | PASS — build-time hashes and counts are generated and validated |
-| Privacy disclosure accuracy | PASS — model-free privacy policy tests passed |
-| Support URL | SET — public project issue tracker |
-| Privacy policy URL | SET — public repository policy page |
-| Third-party redistribution rights | NO-GO — source attribution and license conditions remain unresolved |
-| Microsoft policy compatibility | UNCERTAIN — external clarification has not been received |
+| Reproducible public package | Previously PASS |
+| Artifact security | Previously PASS |
+| Edge regression | Previously PASS on the existing model-free package |
+| Website acceptance | Previously PASS on the existing model-free package |
+| Privacy disclosure accuracy | Previously PASS |
+| Third-party aggregate domain-feed rights | IMPLEMENTED — CI VALIDATION PENDING |
+| Public Suffix List attribution | Recorded; MPL-2.0 notice retained |
+| Microsoft policy compatibility | UNCERTAIN — external clarification outstanding |
 | Publisher identity/contact | OWNER INPUT REQUIRED |
 | Production submission | NO-GO |
 
-## Technical changes merged
+## Third-party feed remediation
 
-- PR #6: pins one upstream list source to an immutable revision and records SHA-256, byte count and parsed-domain count for each downloaded source.
-- PR #7: corrects model-free privacy disclosures, retires stale model-backed store copy and obsolete remote-update instructions, sets public support/privacy URLs, adds regression tests, and runs the Website Manager acceptance suite in a clean Edge CI environment.
+The current change removes the uncleared aggregate domain feeds rather than
+claiming redistribution permission:
 
-Merged commits:
-- PR #6: `506b775381fa0db186d6743037c0ba07d7b5514b`
-- PR #7: `06e166d564e4a2b0dc89b37ee0bc4922c859a8f1`
+- Deleted the generated aggregate rules file and its feed-specific licence
+  files from the current branch.
+- Removed the feed generator and feed-specific tests.
+- Removed static feed rules from the extension manifest.
+- Changed public build staging to retain only the project-maintained curated
+  list, set feed metadata to zero sources, and fail if external feed assets or
+  an enabled static feed ruleset reappear.
+- Added staging and ZIP-level adversarial tests.
+- Removed feed downloading and generation from public CI.
+
+This reduces domain-list coverage. It does not add image/video AI inference.
+Historical Git objects still contain older copies; this change does not rewrite
+repository history.
 
 ## Remaining release blockers
 
-1. **Third-party rights are not established.** The generated package contains data from two external sources. One source now has a pinned revision, but the generator discards its embedded upstream attribution comments when producing the rules. The other source is mutable; its build-time hash is recorded, but its exact upstream revision and redistribution permission are not established. The bundled license text must not be treated as proof of permission without matching upstream evidence.
-2. **Microsoft policy clarification is outstanding.** Internal review cannot guarantee that the store will accept the product's stated purpose. A response from Partner Center is still required.
-3. **Publisher identity and contact details are missing.** These must exactly match the actual publisher account. They have not been guessed or invented.
-4. **Owner submission approval remains outstanding.** The exact package, listing and publisher details must be reviewed in Partner Center before submission.
-5. **The public beta is model-free.** Image/video AI inference is not included. The model-backed route remains blocked by unresolved model rights; this report does not authorize its redistribution.
+1. Microsoft policy clarification from Partner Center.
+2. Publisher identity and contact details matching the actual publisher account.
+3. Owner review and actual Partner Center submission/approval.
+4. Model-backed AI rights and redistribution clearance.
 
 ## Decision
 
-**NO-GO for public store submission at this time.** Technical acceptance and package validation now pass, but legal rights, external policy clarification and publisher-account details are not closed. No store submission or public release has been made.
+**NO-GO until the updated CI run passes and the remaining external/owner gates
+are completed.** The aggregate-feed rights issue is not marked PASS before the
+new package and adversarial tests have passed.
