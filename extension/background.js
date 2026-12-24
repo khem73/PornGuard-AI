@@ -21,8 +21,6 @@ import { applySignedUpdate, verifySignedUpdate, TRUSTED_PUBLIC_KEY_JWK, loadStat
 import { emptyActivity, normalizeActivity, recordAttempt, recordEvent } from "./activity.js";
 
 const BLOCKLIST_FILE = "blocklist.txt";
-const BIG_META_FILE = "blocklist-meta.json";
-const BIG_RULESET_ID = "adult"; // the static ruleset with 500,000 domains
 const CATEGORIES_FILE = "categories.json";
 const OFFSCREEN_FILE = "offscreen.html";
 const MAX_IMAGE_BYTES = 12 * 1024 * 1024;
@@ -189,33 +187,6 @@ async function readLines(file) {
     .filter((line) => line && !line.startsWith("#") && line.includes("."));
 }
 
-// The big list lives in a static ruleset, so there is nothing to read into
-// memory. Only its size, for the settings page, comes from this small file.
-let bigCount = 0;
-async function bigListCount() {
-  if (bigCount) return bigCount;
-  try {
-    const res = await fetch(chrome.runtime.getURL(BIG_META_FILE), { cache: "no-store" });
-    bigCount = Number((await res.json()).count) || 0;
-  } catch (err) {
-    bigCount = 0;
-  }
-  return bigCount;
-}
-
-// Turning the adult switch off must also switch off the big ruleset.
-async function setBigRuleset(on) {
-  try {
-    await chrome.declarativeNetRequest.updateEnabledRulesets(
-      on
-        ? { enableRulesetIds: [BIG_RULESET_ID] }
-        : { disableRulesetIds: [BIG_RULESET_ID] }
-    );
-  } catch (err) {
-    // An older browser may not know the ruleset. The other layers still work.
-  }
-}
-
 let categoryCache = null;
 async function readCategories() {
   if (categoryCache) return categoryCache;
@@ -299,7 +270,6 @@ async function dropUnsupported(rules) {
 async function applyRules() {
   const settings = await getSettings();
   const useAdultList = settings.enabled && settings.blockAdult;
-  await setBigRuleset(useAdultList);
   const packagedDomains = useAdultList ? await readLines(BLOCKLIST_FILE) : [];
   const remote = REMOTE_UPDATES_ENABLED && useAdultList ? await remoteDomains() : [];
   const adultDomains = [...new Set([...packagedDomains, ...remote])];
@@ -350,7 +320,7 @@ async function applyRules() {
   ruleMode = mode;
   ruleError = error;
   await chrome.storage.local.set({
-    blocklistSize: adultDomains.length + (useAdultList ? await bigListCount() : 0),
+    blocklistSize: adultDomains.length,
     categoryCount: categoryDomains.length,
     domainCounts: { packaged: packagedDomains.length, remote: remote.length, total: adultDomains.length },
     aiMode: MODEL_FREE || AI_CONFIG.provider === "none" ? "none" : "model",

@@ -50,17 +50,11 @@ jobs:
       - name: Run website acceptance in clean Edge environment
         run: python tools/browser_website_acceptance_test.py --out /tmp/browser_website_acceptance_report.json
 
-      - name: Run blocklist provenance tests
-        run: python -m unittest tools/make_big_list_test.py
+      - name: Run public blocklist rights exclusion tests
+        run: python -m unittest tools/public_blocklist_rights_test.py
 
       - name: Run public beta privacy tests
         run: python -m unittest tools/public_beta_privacy_test.py
-
-      - name: Generate blocklist and record source fingerprints
-        run: python tools/make_big_list.py
-
-      - name: Validate generated blocklist provenance
-        run: python -m unittest tools/blocklist_generated_meta_test.py
 
       - name: Run public profile build
         run: python build.py zip --profile public

@@ -41,7 +41,7 @@ try {
   const data = {};
   const listeners = [];
   let appliedRules = [];
-  let enabledRulesets = [];
+  let enabledRulesetCalls = 0;
   let offscreenCreates = 0;
   let offscreenMessages = 0;
   let mediaFetches = 0;
@@ -113,9 +113,8 @@ try {
       async updateDynamicRules({ addRules = [] } = {}) {
         appliedRules = addRules;
       },
-      async updateEnabledRulesets({ enableRulesetIds = [], disableRulesetIds = [] } = {}) {
-        enabledRulesets = enabledRulesets.filter((id) => !disableRulesetIds.includes(id));
-        enabledRulesets.push(...enableRulesetIds);
+      async updateEnabledRulesets() {
+        enabledRulesetCalls += 1;
       },
       async isRegexSupported() {
         return { isSupported: true };
@@ -134,9 +133,6 @@ try {
     }
     if (text.includes("categories.json")) {
       return { ok: true, async json() { return JSON.parse(readFileSync(join(EXT, "categories.json"), "utf8")); } };
-    }
-    if (text.includes("blocklist-meta.json")) {
-      return { ok: true, async json() { return JSON.parse(readFileSync(join(EXT, "blocklist-meta.json"), "utf8")); } };
     }
     if (text.startsWith("https://updates.example/")) {
       remoteFetches += 1;
@@ -200,7 +196,7 @@ try {
   check("an adult domain rule is applied", Boolean(adultPage) && Boolean(adultPage.condition.regexFilter));
   check("the adult rule matches a curated domain", new RegExp(adultPage.condition.regexFilter).test("https://pornhub.com/"));
   check("safe search rules are still applied", appliedRules.some((rule) => rule.priority === 260));
-  check("the big ruleset is still enabled", enabledRulesets.includes("adult"), enabledRulesets.join());
+  check("no static third-party ruleset is requested", enabledRulesetCalls === 0, String(enabledRulesetCalls));
 
   const cached = await send({ type: "cachedVerdicts", urls: ["https://example.test/a.jpg"], sensitivity: "medium" });
   check("model-free errors are not remembered as verdicts", cached && Object.keys(cached.verdicts || {}).length === 0, JSON.stringify(cached));

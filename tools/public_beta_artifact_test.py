@@ -37,12 +37,10 @@ REQUIRED_FILES = [
     "commitment.js", "site_export.js", "shorts_settings.js", "activity.js",
     "ai_status.js", "rules.js", "policy.js", "evidence.js", "queue.js", "domains.js",
     "psl_data.js", "keywords.js", "ai_config.js", "categories.json",
-    "blocklist.txt", "blocklist-meta.json", "rules/adult.json",
+    "blocklist.txt", "blocklist-meta.json",
     "provider_factory.js", "icons/icon16.png", "icons/icon32.png", "icons/icon48.png",
     "icons/icon128.png", "LICENSE", "THIRD_PARTY_NOTICES.md",
     "third_party_licenses/public_suffix_list-LICENSE.txt",
-    "third_party_licenses/StevenBlack-hosts-license.txt",
-    "third_party_licenses/oisd-LICENSE.txt",
 ]
 
 passed = 0
@@ -210,6 +208,27 @@ def main() -> int:
             forbidden_found.append(n)
     check("no forbidden model/runtime files", not forbidden_found, ", ".join(forbidden_found[:10]))
 
+    # --- Third-party adult-feed rights boundary ---
+    forbidden_feed_paths = [
+        n for n in names
+        if n == "rules/adult.json"
+        or n.endswith("StevenBlack-hosts-license.txt")
+        or n.endswith("oisd-LICENSE.txt")
+    ]
+    check("no uncleared third-party adult-feed assets in ZIP",
+          not forbidden_feed_paths, ", ".join(forbidden_feed_paths[:5]))
+    if "blocklist-meta.json" in name_set:
+        try:
+            block_meta = json.loads(zf.read("blocklist-meta.json"))
+            check("public metadata declares zero third-party feed domains",
+                  block_meta.get("count") == 0 and block_meta.get("rules") == 0)
+            check("public metadata has no upstream source records",
+                  block_meta.get("source_records") == [] and block_meta.get("sources") == [])
+        except Exception as exc:
+            check("public blocklist metadata parses", False, str(exc))
+    else:
+        check("public blocklist metadata present", False)
+
     # --- Manifest checks ---
     if "manifest.json" in name_set:
         manifest = json.loads(zf.read("manifest.json"))
@@ -231,6 +250,8 @@ def main() -> int:
         # permission expansion check: only expected
         expected_perms = {"storage", "declarativeNetRequest", "alarms"}
         check("manifest permissions not expanded", set(perms) <= expected_perms, str(perms))
+        check("manifest does not activate any static third-party ruleset",
+              not manifest.get("declarative_net_request", {}).get("rule_resources"))
     else:
         check("manifest present", False)
 
