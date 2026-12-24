@@ -13,6 +13,7 @@ import json
 import os
 import struct
 import sys
+import traceback
 import zipfile
 from pathlib import Path
 
@@ -241,4 +242,5 @@ if __name__ == "__main__":
         raise SystemExit(main())
     except Exception as exc:
         print(f"FAIL: {type(exc).__name__}: {exc}", file=sys.stderr)
+        traceback.print_exc()
         raise SystemExit(1)
