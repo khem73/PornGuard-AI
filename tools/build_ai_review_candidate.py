@@ -296,8 +296,6 @@ def make_source_archive(ext: Path) -> dict:
         ignored = set()
         if here == ext:
             ignored.update(n for n in names if n == "models")
-        if here == ext / "vendor":
-            ignored.update(n for n in names if n == "ort")
         ignored.update(n for n in names if Path(n).suffix.lower() in {".onnx", ".wasm", ".part", ".map"})
         ignored.update(n for n in names if n in {"__pycache__", "node_modules"})
         return ignored
@@ -317,12 +315,12 @@ def make_source_archive(ext: Path) -> dict:
     readme = """# PornGuard AI 0.16.0 corresponding project source
 
 This archive contains the project source corresponding to the AI-enabled
-review-candidate ZIP. It excludes separately licensed third-party binaries:
-the NotSoSafety ONNX weights and ONNX Runtime Web runtime files. Their exact
+review-candidate ZIP. It includes the ONNX Runtime Web JavaScript loader
+modules, notices, project source, build scripts, generated icon source, and
+model provenance evidence. It excludes only the separately licensed NotSoSafety
+ONNX model weights and ONNX Runtime Web WebAssembly binary. Their exact
 hashes, upstream revision, and licence notices are recorded in
 extension/model_provenance.json, extension/THIRD_PARTY_NOTICES.md, and build.py.
-The source for the project extension, build scripts, generated icon source,
-model evidence record, and required licence/notice texts is included.
 
 Rebuild in a trusted environment:
 1. Install Python 3.12 or newer.
@@ -394,6 +392,27 @@ def main() -> int:
                 "path": info.filename, "size_bytes": info.file_size,
                 "sha256": sha256_bytes(data),
             })
+    source_mapping = []
+    external_binary_paths = {
+        "models/notsosafety-nano.onnx",
+        "vendor/ort/ort-wasm-simd-threaded.wasm",
+    }
+    for member in members:
+        package_path = member["path"]
+        if package_path in external_binary_paths:
+            source_mapping.append({
+                "package_path": package_path,
+                "kind": "separately-licensed-third-party-binary",
+                "source_archive_path": None,
+                "note": "Pinned hash and upstream source/license identity are recorded in model_provenance.json and THIRD_PARTY_NOTICES.md.",
+            })
+        else:
+            source_mapping.append({
+                "package_path": package_path,
+                "kind": "corresponding-project-or-vendored-source",
+                "source_archive_path": f"extension/{package_path}",
+            })
+
     manifest = {
         "schema_version": 1,
         "candidate": "PornGuard AI 0.16.0 AI-enabled review candidate",
@@ -410,6 +429,7 @@ def main() -> int:
         },
         "default_domain_data": {"included": False, "domain_count": 0, "rules": 0},
         "source_archive": source,
+        "source_mapping": source_mapping,
         "public_distribution_authorized": False,
         "members": members,
     }
