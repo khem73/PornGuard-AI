@@ -4,14 +4,14 @@
   "working_branch": "work/ai-production-candidate-20261224",
   "candidate": {
     "name": "PornGuard AI 0.16.0 AI-enabled review candidate",
-    "source_commit": "3f7ed2d15d2e17e563b24e0a8946e64e2a14a4af",
-    "workflow_run": "https://github.com/khem73/PornGuard-AI/actions/runs/51529282059",
-    "package_sha256": "041491ee15f6524560020cc7a884e10a92d6f46bf13902070038202b33682da7",
-    "package_bytes": 24635564,
-    "package_files": 91,
-    "corresponding_source_sha256": "e4738f1986fe78e7d41384ef48669364de0aa439710331ef4e5dbece5e4abc6e",
-    "corresponding_source_bytes": 2901533,
-    "corresponding_source_files": 97,
+    "source_commit": "a2d5f105d316baecb037e7b186f9a58d317e40b8",
+    "workflow_run": "https://github.com/khem73/PornGuard-AI/actions/runs/51578629710",
+    "package_sha256": "1f504f223f4546e4972af83c0f32f3ebd6cb384cdb636ae4266ac177500021a0",
+    "package_bytes": 24626851,
+    "package_files": 87,
+    "corresponding_source_sha256": "90534bf1c9601644c0ee4108986d1015c35517c268fe2ac01df20ac0e218f1c2",
+    "corresponding_source_bytes": 2892905,
+    "corresponding_source_files": 93,
     "chrome_exact_zip_acceptance": "28/28 PASS",
     "edge_exact_zip_acceptance": "28/28 PASS",
     "ai_enabled": true,
@@ -132,5 +132,5 @@
     "open_evidence_or_review_items": 9,
     "final_distribution_gate_open": 1
   },
-  "note": "The AI-enabled 0.16.0 candidate has passed technical build, package/source, Chrome, and Edge gates. Technical success does not close training-data, contractor/contributor, output-ownership, privacy, source-similarity, independent-review, or adult operator authorization requirements. Do not change release flags without actual documented evidence and required qualified/adult signoff."
+  "note": "The current working branch is six commits ahead of the successful run-66 source commit; the only intervening changed paths are this register and the LB-02 audit/request documents, so the candidate builder, exact-package test, and browser harness are unchanged. Run 51578629710 built the 87-member AI candidate and 93-member corresponding-source archive; exact ZIP/source hashes were independently rechecked, and Chrome 159 and Edge 159 each passed 28/28 checks against the identical package SHA. Technical candidate build, package/source integrity, and browser acceptance are PASS. This is not a public-release PASS: training-data provenance, contributor/ownership, source-similarity, privacy/operator identity, qualified review, and adult operator authorization remain open. Both distribution authorization flags remain false."
 }
