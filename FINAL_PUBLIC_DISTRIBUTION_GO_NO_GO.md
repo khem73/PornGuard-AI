@@ -21,4 +21,4 @@ NOT READY
 ## PUBLIC DISTRIBUTION
 NO-GO
 
-Reason: Mandatory rights, ownership and authorization gates remain unresolved. Strict flags unchanged. No publish performed.
+Reason: Mandatory rights, ownership and authorization gates remain unresolved. No blockers were resolved in this pass. Strict flags unchanged. No publish or submission performed.

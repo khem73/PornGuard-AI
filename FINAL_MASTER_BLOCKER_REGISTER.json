@@ -4,12 +4,13 @@
   "training_data_cleared": false,
   "ai_accuracy_established": false,
   "blockers": [
+    {"id": "LB-01", "status": "CLOSED WITH PRIMARY EVIDENCE", "description": "Model commercial redistribution permission confirmed by publisher."},
     {"id": "LB-02", "status": "OPEN — THIRD-PARTY EVIDENCE REQUIRED", "description": "Training-data rights not independently established."},
-    {"id": "LB-03", "status": "OPEN — QUALIFIED REVIEW", "description": "OISD GPL-3.0 compatibility unresolved."},
+    {"id": "LB-03", "status": "CONDITIONAL — QUALIFIED REVIEW REQUIRED", "description": "OISD GPL-3.0 compatibility unresolved."},
     {"id": "LB-04", "status": "CONDITIONAL — QUALIFIED REVIEW REQUIRED", "description": "StevenBlack attribution/authority partially verified."},
     {"id": "LB-05", "status": "CONDITIONAL — QUALIFIED REVIEW REQUIRED", "description": "AGPL corresponding source availability unresolved."},
     {"id": "LB-06", "status": "CONDITIONAL — QUALIFIED REVIEW REQUIRED", "description": "AGPL modification notices partially verified."},
-    {"id": "LB-07", "status": "OPEN — QUALIFIED REVIEW", "description": "Apache-2.0 model vs AGPL project compatibility unresolved."},
+    {"id": "LB-07", "status": "CONDITIONAL — QUALIFIED REVIEW REQUIRED", "description": "Apache-2.0 model vs AGPL project compatibility unresolved."},
     {"id": "LB-08", "status": "OPEN — OWNER INPUT REQUIRED", "description": "Freebuff/Codebuff entity continuity unverified."},
     {"id": "LB-09", "status": "OPEN — OWNER INPUT REQUIRED", "description": "Historical account eligibility unverified."},
     {"id": "LB-10", "status": "OPEN — QUALIFIED REVIEW", "description": "Output ownership and applicable law unresolved."},
@@ -19,10 +20,10 @@
     {"id": "LB-14", "status": "OPEN — TECHNICAL REMEDIATION", "description": "AI per-file provenance incomplete."},
     {"id": "LB-15", "status": "OPEN — TECHNICAL REMEDIATION", "description": "Possible third-party code reproduction unverified."},
     {"id": "LB-16", "status": "CONDITIONAL — QUALIFIED REVIEW REQUIRED", "description": "Icon/asset provenance partially verified."},
-    {"id": "LB-17", "status": "CONDITIONAL — QUALIFIED REVIEW REQUIRED", "description": "AI disclosure obligations partially verified."},
-    {"id": "LB-19", "status": "CONDITIONAL — QUALIFIED REVIEW REQUIRED", "description": "Privacy policy/store declarations partially verified."},
+    {"id": "LB-17", "status": "OPEN — QUALIFIED REVIEW", "description": "AI disclosure obligations unverified."},
+    {"id": "LB-18", "status": "CLOSED WITH PRIMARY EVIDENCE", "description": "Vendored ONNX Runtime version/checksum pinned."},
+    {"id": "LB-19", "status": "OPEN — OWNER INPUT REQUIRED", "description": "Privacy policy/store declarations incomplete."},
     {"id": "LB-20", "status": "OPEN — OWNER ACTION", "description": "Public distribution authorization not granted."}
   ],
-  "model_rights": "CLOSED WITH VERIFIED EVIDENCE (redistribution permission confirmed)",
-  "training_data_rights": "NOT CLEARED"
+  "note": "No blockers were resolved in this pass; statuses reflect existing legal-review evidence."
 }
