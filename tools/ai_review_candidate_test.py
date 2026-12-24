@@ -188,7 +188,7 @@ def check_package() -> dict:
                      "training-data review", "no bundled adult-domain data"):
             require(term.lower() in notices.lower(), f"third-party notice missing {term}")
 
-        privacy = archive.read("PRIVACY_NOTICE.md").decode("utf-8").lower()
+        privacy = " ".join(archive.read("PRIVACY_NOTICE.md").decode("utf-8").split()).lower()
         for term in ("runs locally", "original media url", "30-day maximum age",
                      "media url", "not uploaded", "operator's legal identity",
                      'credentials: "omit"', 'referrerpolicy: "no-referrer"',
