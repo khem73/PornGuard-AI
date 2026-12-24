@@ -219,7 +219,7 @@ def prepare_ai_candidate() -> Path:
         "distribution because the publisher confirms it is not required for "
         "model-only redistribution. Training-data rights remain unresolved."
     )
-    write_text(provenance_path, json.dumps(provenance, indent=2) + "\\n")
+    write_text(provenance_path, json.dumps(provenance, indent=2) + "\n")
 
     config = (ext / "ai_config.js").read_text(encoding="utf-8")
     factory = (ext / "provider_factory.js").read_text(encoding="utf-8")
