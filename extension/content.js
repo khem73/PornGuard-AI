@@ -190,7 +190,7 @@
   let sweepInterval = null;
   let aiUnavailable = false;
   let privacyConsent = false;
-  const PRIVACY_DISCLOSURE_VERSION = 1;
+  const PRIVACY_DISCLOSURE_VERSION = 2;
   function consentGrantedFromState(raw) {
     const pd = raw && raw.privacyDisclosure;
     return !!(pd && pd.accepted === true && pd.version === PRIVACY_DISCLOSURE_VERSION);
