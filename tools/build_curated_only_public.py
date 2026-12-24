@@ -204,15 +204,19 @@ def prepare_candidate() -> tuple[Path, Path]:
     # model-free profile. There is no inference runtime in this package.
     options_html = target_ext / "options.html"
     html_text = options_html.read_text(encoding="utf-8").replace("\r\n", "\n")
-    heading_token = "<h2>AI model (experimental)</h2>"
-    heading_start = html_text.find(heading_token)
-    if heading_start < 0:
-        raise RuntimeError("Could not locate the model-upload heading in options.html.")
-    section_start = html_text.rfind("<section", 0, heading_start)
-    section_end = html_text.find("</section>", heading_start)
-    if section_start < 0 or section_end < 0:
-        raise RuntimeError("Could not locate the model-upload section boundaries.")
-    html_text = html_text[:section_start] + html_text[section_end + len("</section>"):]
+    # Remove the model-specific status section if this source version has it.
+    # Older revisions used a model-upload heading; newer revisions use AI engine.
+    section_start = html_text.find('<section style="margin-top:24px" aria-labelledby="aiEngineHeading">')
+    if section_start < 0:
+        heading_token = "<h2>AI model (experimental)</h2>"
+        heading_start = html_text.find(heading_token)
+        if heading_start >= 0:
+            section_start = html_text.rfind("<section", 0, heading_start)
+    if section_start >= 0:
+        section_end = html_text.find("</section>", section_start)
+        if section_end < 0:
+            raise RuntimeError("Could not locate the model-status section end in options.html.")
+        html_text = html_text[:section_start] + html_text[section_end + len("</section>"):]
     options_html.write_text(html_text, encoding="utf-8")
 
     options_js = target_ext / "options.js"
@@ -223,9 +227,8 @@ def prepare_candidate() -> tuple[Path, Path]:
                 'from "./notsosafety_manifest.js"' not in line]
     js_text = "\n".join(js_lines) + "\n"
     model_code_start = js_text.find("// ---------------------------------------------------------------- AI model")
-    if model_code_start < 0:
-        raise RuntimeError("Could not locate the model-upload handlers in options.js.")
-    js_text = js_text[:model_code_start].rstrip() + "\n"
+    if model_code_start >= 0:
+        js_text = js_text[:model_code_start].rstrip() + "\n"
     options_js.write_text(js_text, encoding="utf-8")
 
     for rel in ("local_model_loader.js", "notsosafety_manifest.js", "demo.html", "demo.js", "demo.css"):
