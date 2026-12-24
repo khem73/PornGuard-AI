@@ -1,61 +1,50 @@
 {
+  "schema_version": 2,
   "project": "PornGuard AI",
   "version": "0.16.0",
-  "branch": "work/ai-production-candidate-20261224",
-  "commit": "94cd1919de4befc07544f425fe20cd240280bc00",
+  "candidate": {
+    "name": "pornguard-ai-0.16.0-ai-review-candidate",
+    "source_commit": "312c15866d3cfe2f718c7a65b23bd2da45de7b87",
+    "package_sha256": "d8f3e70465f93d0b5d2cfcbf0465d904c52465371ec40d669d9baaeba3bef56e",
+    "package_bytes": 22068408,
+    "package_files": 76,
+    "corresponding_source_sha256": "78328bfa2bb488634179fb91ed004077a54cf5ec9920bee608dd8909f63c80a5",
+    "corresponding_source_bytes": 335849,
+    "corresponding_source_files": 82,
+    "profile": "model-backed AI review candidate; no bundled default adult-domain data",
+    "public_distribution_authorized": false,
+    "training_data_cleared": false
+  },
   "generated": "2026-12-24",
   "components": [
     {
-      "name": "PornGuard AI source code",
-      "version": "0.14.2",
+      "name": "PornGuard AI source",
+      "version": "0.16.0 candidate",
       "license": "AGPL-3.0",
       "spdx": "AGPL-3.0",
       "source": "repository",
-      "commit": "94cd1919de4befc07544f425fe20cd240280bc00",
-      "modified": false,
+      "source_commit": "312c15866d3cfe2f718c7a65b23bd2da45de7b87",
       "distributed": true,
-      "path": "whole package",
-      "notice": "LICENSE"
+      "path": "corresponding source archive",
+      "notice": "LICENSE",
+      "status": "Candidate source supplied; AGPL legal sufficiency and source-offer method remain subject to qualified review."
     },
     {
-      "name": "NudeNet 320n model",
-      "version": "v3.4-weights (320n.onnx)",
-      "license": "UNRESOLVED",
-      "spdx": "UNRESOLVED",
-      "source": "https://github.com/notAI-tech/NudeNet",
-      "commit": "release v3.4-weights",
-      "modified": false,
-      "distributed": false,
-      "path": "not shipped",
-      "sha256": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f",
-      "size_bytes": 12150158,
-      "notice": "none - excluded pending clarification",
-      "status": "EXCLUDED FROM 0.16.0 CANDIDATE"
-    },
-    {
-      "name": "NotSoSafety vision nano",
-      "version": "v0.10-preview",
+      "name": "NotSoSafety Vision Nano",
+      "version": "v0.10-preview FP32",
       "license": "Apache-2.0 (publisher-declared)",
       "spdx": "Apache-2.0",
-      "source": "https://github.com/NotSoCompany/notsosafety-vision-nano",
-      "commit": "2b91a4a71e722fd2029d9a6d06f63022a8750fe5",
-      "modified": false,
+      "source": "https://huggingface.co/NotSoCompany/notsosafety-vision-nano",
+      "revision": "2b91a4a71e722fd2029d9a6d06f63022a8750fe5",
       "distributed": true,
       "path": "models/notsosafety-nano.onnx",
       "sha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
       "size_bytes": 19870256,
-      "notice": "extension/third_party_licenses/notsosafety/LICENSE and NOTICE",
-      "status": "PENDING INDEPENDENT REVIEW",
-      "notice_files": [
-        "extension/third_party_licenses/notsosafety/LICENSE",
-        "extension/third_party_licenses/notsosafety/NOTICE"
+      "notices": [
+        "third_party_licenses/notsosafety/LICENSE",
+        "third_party_licenses/notsosafety/NOTICE"
       ],
-      "creditsArchive": {
-        "upstream_sha256": "0bcfa6cd0e32cf296d7902d4d62450b60d7644369f375124665d0e66e3288cec",
-        "distributed": false,
-        "status": "UPSTREAM HASH VERIFIED DURING BUILD; ARCHIVE OMITTED FROM CANDIDATE",
-        "reason": "Publisher confirms CREDITS.jsonl.gz is not required when redistributing only the pinned model. Omission does not clear underlying training-data rights."
-      }
+      "status": "Publisher redistribution permission recorded; underlying training-data rights remain unresolved."
     },
     {
       "name": "ONNX Runtime Web",
@@ -63,137 +52,114 @@
       "license": "MIT",
       "spdx": "MIT",
       "source": "https://github.com/microsoft/onnxruntime",
-      "commit": "onnxruntime-web@1.31.1",
-      "modified": false,
       "distributed": true,
       "path": "vendor/ort/*",
-      "notice": "third_party_licenses/onnxruntime-LICENSE.txt",
-      "notice_files": [
+      "notices": [
         "third_party_licenses/onnxruntime-LICENSE.txt",
         "third_party_licenses/onnxruntime-ThirdPartyNotices.txt"
-      ]
+      ],
+      "status": "Pinned runtime artifacts and notice hashes verified in candidate build."
     },
     {
-      "name": "Emscripten (bundled in ORT WASM)",
-      "version": "bundled",
-      "license": "MIT/NCSA-style",
-      "spdx": "MIT",
-      "source": "https://github.com/emscripten-core/emscripten",
-      "modified": false,
+      "name": "Emscripten bundled notices",
+      "version": "bundled with ONNX Runtime WASM",
+      "license": "MIT/NCSA-style notice",
       "distributed": true,
       "path": "vendor/ort/*.wasm",
-      "notice": "third_party_licenses/emscripten-LICENSE.txt",
-      "status": "documented notice retained; exact identity not established"
+      "notices": [
+        "third_party_licenses/emscripten-LICENSE.txt"
+      ],
+      "status": "Notice retained; exact embedded revision not independently established."
     },
     {
-      "name": "musl libc (bundled in ORT WASM)",
-      "version": "bundled",
+      "name": "musl libc bundled notice",
+      "version": "bundled with ONNX Runtime WASM",
       "license": "MIT",
-      "spdx": "MIT",
-      "source": "https://musl.libc.org",
-      "modified": false,
       "distributed": true,
       "path": "vendor/ort/*.wasm",
-      "notice": "third_party_licenses/musl-COPYRIGHT.txt",
-      "status": "documented notice retained; exact identity not established"
-    },
-    {
-      "name": "ONNX (format only)",
-      "version": "n/a",
-      "license": "Apache-2.0",
-      "spdx": "Apache-2.0",
-      "source": "https://github.com/onnx/onnx",
-      "modified": false,
-      "distributed": false,
-      "path": "not shipped (format only)",
-      "notice": "third_party_licenses/onnx-LICENSE.txt"
+      "notices": [
+        "third_party_licenses/musl-COPYRIGHT.txt"
+      ],
+      "status": "Notice retained; exact embedded revision not independently established."
     },
     {
       "name": "Public Suffix List",
-      "version": "commit d55ac0cfb7319178f9a0fa26a12a5d259a553226",
+      "version": "snapshot commit d55ac0cfb7319178f9a0fa26a12a5d259a553226",
       "license": "MPL-2.0",
       "spdx": "MPL-2.0",
       "source": "https://github.com/publicsuffix/list",
-      "commit": "d55ac0cfb7319178f9a0fa26a12a5d259a553226",
-      "modified": true,
       "distributed": true,
       "path": "psl_data.js",
-      "snapshot_sha256": "8fbacf569307c10b03a6e0a751722f853e88522af788ae9052b26e02ef7af0c2",
-      "notice": "vendor/public_suffix_list/LICENSE"
+      "notice": "vendor/public_suffix_list/LICENSE",
+      "source_snapshot_sha256": "8fbacf569307c10b03a6e0a751722f853e88522af788ae9052b26e02ef7af0c2",
+      "status": "MPL notice included; source-to-generated-data mapping should remain in source evidence."
     },
     {
-      "name": "StevenBlack/hosts porn-only",
-      "version": "commit 8f043bbc6051809afd4507ccf145aa1e04a56695",
-      "license": "MIT (+ upstream licences)",
-      "spdx": "MIT",
-      "source": "https://github.com/StevenBlack/hosts",
-      "commit": "8f043bbc6051809afd4507ccf145aa1e04a56695",
-      "modified": true,
+      "name": "NudeNet 320n",
+      "version": "v3.4-weights",
+      "license": "UNRESOLVED",
+      "spdx": "NOASSERTION",
+      "source": "https://github.com/notAI-tech/NudeNet",
       "distributed": false,
-      "path": "not shipped in 0.16.0 candidate",
-      "snapshot_path": "third_party_data/stevenblack_hosts_porn-only.txt",
-      "snapshot_sha256": "87111b33d4bb86f4d61914ad79436d46ddff52840db455aad1c16afe10a96fe7",
-      "acquired_utc": "2026-12-21T17:18:25Z",
-      "notice": "third_party_licenses/StevenBlack-hosts-license.txt",
-      "status": "EXCLUDED FROM 0.16.0 CANDIDATE; historical repository data not cleared"
+      "path": null,
+      "status": "Not included in 0.16.0 candidate; historical repository material is not cleared."
     },
     {
-      "name": "oisd nsfw",
+      "name": "StevenBlack/hosts porn-only data",
+      "version": "commit 8f043bbc6051809afd4507ccf145aa1e04a56695",
+      "license": "MIT plus upstream source terms",
+      "spdx": "NOASSERTION",
+      "source": "https://github.com/StevenBlack/hosts",
+      "distributed": false,
+      "path": null,
+      "historical_snapshot_path": "third_party_data/stevenblack_hosts_porn-only.txt",
+      "historical_snapshot_sha256": "87111b33d4bb86f4d61914ad79436d46ddff52840db455aad1c16afe10a96fe7",
+      "status": "No data or feed licence is included in the 0.16.0 candidate; historical repository rights remain open."
+    },
+    {
+      "name": "OISD NSFW domain data",
       "version": "snapshot 202612211655",
-      "license": "GPL-3.0",
+      "license": "GPL-3.0 (recorded)",
       "spdx": "GPL-3.0",
       "source": "https://nsfw.oisd.nl/domainswild",
-      "snapshot_version": "202612211655",
-      "modified": true,
       "distributed": false,
-      "path": "not shipped in 0.16.0 candidate",
-      "snapshot_path": "third_party_data/oisd_nsfw_domainswild.txt",
-      "snapshot_sha256": "c2feab310ee0ebf09cf1895763fb7b761a5790e64ca7e3f7f838388b413cf793",
-      "acquired_utc": "2026-12-21T17:18:25Z",
-      "notice": "third_party_licenses/oisd-LICENSE.txt",
-      "status": "EXCLUDED FROM 0.16.0 CANDIDATE; historical repository data not cleared"
+      "path": null,
+      "historical_snapshot_path": "third_party_data/oisd_nsfw_domainswild.txt",
+      "historical_snapshot_sha256": "c2feab310ee0ebf09cf1895763fb7b761a5790e64ca7e3f7f838388b413cf793",
+      "status": "No data or feed licence is included in the 0.16.0 candidate; historical repository rights remain open."
     },
     {
-      "name": "Curated block list",
-      "version": "project",
-      "license": "AGPL-3.0",
+      "name": "Project curated domain list",
+      "version": "project-maintained",
+      "license": "AGPL-3.0 project terms",
       "spdx": "AGPL-3.0",
-      "source": "project",
-      "modified": false,
       "distributed": false,
-      "path": "not shipped in 0.16.0 candidate",
-      "notice": "LICENSE",
-      "status": "EXCLUDED FROM 0.16.0 CANDIDATE; user-configured entries remain available"
+      "path": null,
+      "status": "Candidate blocklist.txt is empty and rules/adult.json contains zero rules; user-created rules remain supported."
     },
     {
-      "name": "Icons",
-      "version": "project",
-      "license": "AGPL-3.0",
-      "spdx": "AGPL-3.0",
-      "source": "project (assets/logo.png)",
-      "modified": false,
+      "name": "Candidate icons",
+      "version": "generated by tools/generate_candidate_icons.py",
+      "license": "project-generated",
       "distributed": true,
-      "path": "icons/*",
-      "notice": "LICENSE"
+      "path": "icons/icon16.png; icons/icon32.png; icons/icon48.png; icons/icon128.png",
+      "notice": "CANDIDATE_ASSET_PROVENANCE.json",
+      "status": "Procedurally generated from source; per-file hashes and dimensions checked by candidate tests."
     },
     {
       "name": "Fonts",
-      "version": "system",
+      "version": "system/browser fonts",
       "license": "not shipped",
       "spdx": "N/A",
-      "source": "browser/system fonts",
-      "modified": false,
       "distributed": false,
-      "path": "none",
-      "notice": "n/a"
+      "path": null,
+      "status": "No font files bundled."
     }
   ],
-  "packageProfiles": {
-    "model-backed": "0.16.0 AI-enabled review candidate; zero bundled adult-domain entries"
+  "flags": {
+    "public_distribution_authorized": false,
+    "training_data_cleared": false,
+    "ai_accuracy_established": false
   },
-  "packageBuildCommit": "94cd1919de4befc07544f425fe20cd240280bc00",
-  "candidateProfile": "model-backed AI review candidate; default adult-domain feeds excluded",
-  "public_distribution_authorized": false,
-  "training_data_cleared": false,
-  "candidateScopeNote": "This is a candidate-scope inventory, not a history-wide rights clearance. Historical OISD, StevenBlack, curated-list and NudeNet material remains in repository history and is not represented as cleared. NotSoSafety model-weight redistribution permission is documented; underlying training-data rights remain unresolved."
+  "scope_note": "This is an inventory of the exact 0.16.0 review candidate, not a history-wide rights clearance. Excluded historical datasets, NudeNet material, prior icons and prior packages remain unaudited. A successful candidate build or inventory does not authorize public distribution."
 }
