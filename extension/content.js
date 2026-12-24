@@ -314,12 +314,19 @@
   // each other's count.
   let statsChain = Promise.resolve();
   function bumpStats(flagged) {
+    // Legacy totals are scan-derived data too. Never create or restore them
+    // after consent is revoked, including when a write was already queued.
+    if (!privacyConsent) return statsChain;
+    const generation = scanGeneration;
     statsChain = statsChain
       .then(async () => {
+        if (!privacyConsent || generation !== scanGeneration) return;
         const { stats } = await chrome.storage.local.get("stats");
+        if (!privacyConsent || generation !== scanGeneration) return;
         const next = stats || { scanned: 0, blocked: 0 };
         next.scanned += 1;
         if (flagged) next.blocked += 1;
+        if (!privacyConsent || generation !== scanGeneration) return;
         await chrome.storage.local.set({ stats: next });
       })
       .catch(() => {});
