@@ -779,6 +779,20 @@ def cmd_dev(args: argparse.Namespace) -> int:
         shutil.rmtree(ext_out)
     shutil.copytree(EXT, ext_out, ignore=shutil.ignore_patterns(*DEV_IGNORE))
 
+    # The development build must use the curated project list only.
+    external_rules = os.path.join(ext_out, "rules", "adult.json")
+    if os.path.isfile(external_rules):
+        os.remove(external_rules)
+    with open(os.path.join(ext_out, "blocklist-meta.json"), "w", encoding="utf-8", newline="\\n") as fh:
+        json.dump({
+            "count": 0,
+            "rules": 0,
+            "sources": [],
+            "source_records": [],
+            "policy": "third-party-feeds-excluded-from-development-build",
+        }, fh, indent=2)
+        fh.write("\\n")
+
     onboarding_path = os.path.join(ext_out, "onboarding.html")
     with open(onboarding_path, encoding="utf-8") as fh:
         onboarding = fh.read()
@@ -810,6 +824,7 @@ def cmd_dev(args: argparse.Namespace) -> int:
     manifest["name"] = "PornGuard AI - Model-Free Dev"
     manifest["description"] = "Development build: blocks sites and URL keywords. AI image detection is off."
     manifest["permissions"] = [p for p in manifest.get("permissions", []) if p != "offscreen"]
+    manifest.pop("declarative_net_request", None)
     csp = manifest.get("content_security_policy") or {}
     csp["extension_pages"] = "script-src 'self'; object-src 'self'"
     manifest["content_security_policy"] = csp
@@ -833,6 +848,7 @@ def cmd_dev(args: argparse.Namespace) -> int:
     shutil.copyfile(psl_source, os.path.join(third_party_dir, "public_suffix_list-LICENSE.txt"))
 
     for filename in (
+        "StevenBlack-hosts-license.txt", "oisd-LICENSE.txt",
         "onnxruntime-LICENSE.txt", "onnxruntime-ThirdPartyNotices.txt",
         "emscripten-LICENSE.txt", "musl-COPYRIGHT.txt", "onnx-LICENSE.txt",
     ):
@@ -914,36 +930,28 @@ from it.
 
 DEV_NOTICES = """# Third-party notices for the PornGuard AI model-free development build
 
-This model-free development build contains no NudeNet model weights and no
-ONNX Runtime files. AI image detection and video analysis are unavailable.
+This development build bundles the project-maintained curated domain list only.
+It contains no aggregated third-party adult-domain feeds, model weights, or
+inference runtime. AI image detection and video analysis are unavailable.
 
 ## NudeNet model - licence status: UNRESOLVED / BLOCKED
 
-The full production package bundles the NudeNet 320n model (models/nudenet-320n.onnx,
-SHA-256 c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f),
-whose weight licence and training-data rights are unresolved. Public distribution
-of that package remains blocked pending written rights-holder clarification and
-qualified legal review. No model file is included in this model-free development
-build, so this build is not subject to the NudeNet redistribution block on its
-own; however, any feature that depends on the model is unavailable.
+NudeNet model weights and training-data rights remain unresolved. No model
+weights or model inference runtime are included in this model-free build.
 
 ## Public Suffix List
 
 The domain normalizer uses a pinned Public Suffix List snapshot under MPL-2.0.
-Source: https://github.com/publicsuffix/list, commit d55ac0cfb7319178f9a0fa26a12a5d259a553226,
-snapshot SHA-256 8fbacf569307c10b03a6e0a751722f853e88522af788ae9052b26e02ef7af0c2.
-The vendored snapshot and its MPL-2.0 licence text live in vendor/public_suffix_list/.
+Source: https://github.com/publicsuffix/list, commit
+d55ac0cfb7319178f9a0fa26a12a5d259a553226, snapshot SHA-256
+8fbacf569307c10b03a6e0a751722f853e88522af788ae9052b26e02ef7af0c2.
+The vendored snapshot licence text is copied to
+third_party_licenses/public_suffix_list-LICENSE.txt.
 
-## Adult domain lists
+## Project-maintained domain list
 
-The packaged adult-domain lists keep their upstream credits and licences:
-
-- StevenBlack/hosts porn-only (MIT, plus upstream licences). Licence text:
-  third_party_licenses/StevenBlack-hosts-license.txt.
-- oisd nsfw (GPL-3.0). Licence text: third_party_licenses/oisd-LICENSE.txt.
-
-See the full package notice (extension/THIRD_PARTY_NOTICES.md) for the full
-component inventory and licence texts.
+The packaged curated list is maintained in this repository and is licensed
+with the project under AGPL-3.0. No third-party aggregate list is included.
 
 ## Project licence
 
