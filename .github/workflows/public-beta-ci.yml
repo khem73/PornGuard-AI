@@ -56,6 +56,12 @@ jobs:
       - name: Run public beta privacy tests
         run: python -m unittest tools/public_beta_privacy_test.py
 
+      - name: Generate blocklist and record source fingerprints
+        run: python tools/make_big_list.py
+
+      - name: Validate generated blocklist provenance
+        run: python -m unittest tools/blocklist_generated_meta_test.py
+
       - name: Run public profile build
         run: python build.py zip --profile public
 
