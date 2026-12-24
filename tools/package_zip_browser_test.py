@@ -266,13 +266,9 @@ async def accept_privacy_through_onboarding(browser, onboarding_url, popup_url):
         "last_engine_status": last_status,
     }
 
-async def exercise_revoke_and_clear(browser, dashboard_url):
-    """Use the real dashboard control and verify scan data is deleted."""
-    created = await browser.send("Target.createTarget", {"url": dashboard_url})
-    target_id = created["targetId"]
-    session = await attach_with_network(browser, target_id)
+async def exercise_revoke_and_clear(browser, session):
+    """Use the already-open dashboard control and verify scan data is deleted."""
     try:
-        await browser.send("Runtime.enable", session=session)
         await asyncio.sleep(0.8)
         ready = await browser.evaluate(
             '!!document.getElementById("privacyDataClear")',
@@ -366,11 +362,8 @@ async def exercise_revoke_and_clear(browser, dashboard_url):
             "scope": "Extension-local media memory, activity, legacy stats and page-workload keys only. User settings and custom rules must remain.",
         }
         return result
-    finally:
-        try:
-            await browser.send("Target.closeTarget", {"targetId": target_id})
-        except Exception:
-            pass
+    except Exception as exc:
+        return {"ok": False, "reason": f"{type(exc).__name__}: {str(exc)[:240]}"}
 
 
 async def exercise_media_fetch_privacy(browser, storage_session):
