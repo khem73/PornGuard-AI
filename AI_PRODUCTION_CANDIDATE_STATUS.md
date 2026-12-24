@@ -141,3 +141,26 @@ No external email, legal agreement, permission, store submission, public release
 **NO-GO for production distribution and store submission at this time.**
 
 The AI-enabled technical review candidate has passed build, exact-package/source, Chrome, and Edge gates. Production distribution still requires closure of the applicable training-data, contributor/contractor, source-similarity, privacy, security, disclosure, and adult operator authorization gates.
+
+## 11. Superseding exact-package validation — workflow 51633774053
+
+The validation recorded in sections 1–4 above refers to the earlier workflow run #18 and its earlier ZIP. It is historical evidence, not the latest candidate result.
+
+The later candidate at source commit `8c8db890a237ad320b9765c8f6f5781839863950` was validated by GitHub Actions run #51633774053:
+https://github.com/khem73/PornGuard-AI/actions/runs/51633774053
+
+All three jobs passed:
+- `build-and-inspect-ai-candidate`: PASS.
+- `browser-acceptance (chrome)`: PASS, **31/31**.
+- `browser-acceptance (edge)`: PASS, **31/31**.
+
+Both browser reports identify the exact candidate ZIP SHA-256 as:
+`82c2b81267c08478b907b5e202d2d3a5687752b117bf341d9a0be2bdbff41f01`.
+
+The reports verify model packaging and hash/size, browser model initialization and inference execution, consent onboarding, controlled media request behavior without Cookie or Referer, local-data deletion, consent revocation persisting across a real browser-process restart, malformed-input handling, and the expected dashboard/control surfaces. These checks establish tested technical behavior only. Synthetic inference and successful model execution do not establish real-world precision, recall, false-positive/false-negative rates, or representative detection accuracy.
+
+The browser reports still set `DISTRIBUTION_STATUS.status=REVIEW_CANDIDATE_ONLY` and `public_distribution_authorized=false`. Those values are intentional and must remain unchanged until all required external evidence and approvals actually exist.
+
+**Current technical result:** latest build and exact-package Chrome/Edge acceptance PASS.  
+**Current public-production result:** HOLD. Training-data rights, contributor/contractor ownership, project-wide licensing review, representative AI accuracy validation, privacy/operator disclosures, and responsible publisher authorization are not cleared by this workflow.
+
