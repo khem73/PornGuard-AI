@@ -133,6 +133,7 @@ async def accept_privacy_through_onboarding(browser, onboarding_url, popup_url):
               if (!checkbox || !button) return {ok:false, reason:"consent controls missing"};
               checkbox.checked = true;
               checkbox.dispatchEvent(new Event("change", {bubbles:true}));
+              window.close = () => {}; // Keep the test target alive while the real async handler persists consent.
               if (button.disabled) return {ok:false, reason:"enable button stayed disabled"};
               button.click();
               return {ok:true, buttonEnabled:true};
