@@ -25,5 +25,6 @@ Pack location: release/edge-addons/
 
 ## Status
 
-Store listing: READY (model-free copy; placeholders for owner contact details).
-Submission: OWNER APPROVAL REQUIRED. Nothing has been submitted to Partner Center.
+Store listing: model-free copy is current. Support URL and privacy-policy URL are set; publisher identity and publisher-account contact details remain owner inputs.
+Privacy policy: model-free disclosure is corrected and covered by CI regression tests.
+Submission: NO-GO until third-party rights, Microsoft policy clarification and publisher-account details are resolved. Nothing has been submitted to Partner Center.
