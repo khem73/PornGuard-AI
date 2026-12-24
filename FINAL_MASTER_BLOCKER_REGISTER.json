@@ -4,21 +4,28 @@
   "working_branch": "work/ai-production-candidate-20261224",
   "candidate": {
     "name": "PornGuard AI 0.16.0 AI-enabled review candidate",
-    "source_commit": "a2d5f105d316baecb037e7b186f9a58d317e40b8",
-    "workflow_run": "https://github.com/khem73/PornGuard-AI/actions/runs/51578629710",
-    "package_sha256": "1f504f223f4546e4972af83c0f32f3ebd6cb384cdb636ae4266ac177500021a0",
-    "package_bytes": 24626851,
-    "package_files": 87,
-    "corresponding_source_sha256": "90534bf1c9601644c0ee4108986d1015c35517c268fe2ac01df20ac0e218f1c2",
-    "corresponding_source_bytes": 2892905,
-    "corresponding_source_files": 93,
+    "source_commit": "332a273495d5215feaac96e26399158b152b20d6",
+    "workflow_run": "https://github.com/khem73/PornGuard-AI/actions/runs/51582882116",
+    "package_sha256": "84f95026b7168bd9afdc4501b03a982b75e3493fa133cfc30f9e8a9f948f629f",
+    "package_bytes": 22066994,
+    "package_files": 76,
+    "corresponding_source_sha256": "d1de245b1af4a535623d95e2e9600abb9e69308c467102a1ec5d346acdac3bce",
+    "corresponding_source_bytes": 333456,
+    "corresponding_source_files": 82,
     "chrome_exact_zip_acceptance": "28/28 PASS",
     "edge_exact_zip_acceptance": "28/28 PASS",
     "ai_enabled": true,
     "bundled_default_domain_list": false,
     "user_site_and_keyword_rules": true,
     "model": "NotSoSafety Vision Nano v0.10-preview FP32",
-    "model_sha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675"
+    "model_sha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+    "security_message_regressions": "12/12 PASS",
+    "manifest_security_regressions": "8/8 PASS",
+    "privacy_disclosure_and_network_config_regressions": "PASS",
+    "package_source_mapping": "76/76 PASS",
+    "nonrequired_model_credits_archive_included": false,
+    "nonrequired_model_credits_archive_sha256_verified": "0bcfa6cd0e32cf296d7902d4d62450b60d7644369f375124665d0e66e3288cec",
+    "inactive_demo_and_experimental_modules_pruned": true
   },
   "public_distribution_authorized": false,
   "training_data_cleared": false,
@@ -36,28 +43,28 @@
     },
     {
       "id": "LB-03",
-      "status": "CONDITIONAL — EXCLUDED FROM AI REVIEW CANDIDATE",
-      "description": "OISD-derived domain data and its licence file are absent from the 0.16.0 AI candidate. Historical packages and any historical derivations remain unaudited."
+      "status": "CLOSED FOR 0.16.0 CANDIDATE ONLY — HISTORICAL RIGHTS OPEN",
+      "description": "OISD-derived domain data and its licence file are absent from the exact 0.16.0 candidate. The candidate build and exact-package tests verify an empty default domain list and absence of the OISD licence file. Historical repository data/packages and any historical derivations remain unaudited; this is not project-wide rights clearance."
     },
     {
       "id": "LB-04",
-      "status": "CONDITIONAL — EXCLUDED FROM AI REVIEW CANDIDATE",
-      "description": "StevenBlack-derived domain data and its licence file are absent from the 0.16.0 AI candidate. Historical packages and derivations remain unaudited."
+      "status": "CLOSED FOR 0.16.0 CANDIDATE ONLY — HISTORICAL RIGHTS OPEN",
+      "description": "StevenBlack-derived domain data and its licence file are absent from the exact 0.16.0 candidate. The candidate build and exact-package tests verify an empty default domain list and absence of the StevenBlack licence file. Historical repository data/packages and any historical derivations remain unaudited; this is not project-wide rights clearance."
     },
     {
       "id": "LB-05",
       "status": "CONDITIONAL — EXACT SOURCE ARCHIVE VERIFIED; QUALIFIED REVIEW/OFFER PENDING",
-      "description": "The 97-member corresponding-source archive and complete package-to-source map pass exact hash/size checks. AGPL legal sufficiency and the required source offer/publication method remain subject to qualified review."
+      "description": "The exact 0.16.0 corresponding-source archive contains 82 files; its archive hash, complete source manifest, and 76-member package-to-source mapping pass exact hash/size checks in workflow run 82. AGPL legal sufficiency and the required source offer/publication method remain subject to qualified review."
     },
     {
       "id": "LB-06",
       "status": "CONDITIONAL — CANDIDATE NOTICE VERIFIED; QUALIFIED REVIEW PENDING",
-      "description": "The AI candidate includes MODIFICATIONS.md and third-party notices. Package tests verify their presence; legal sufficiency remains subject to qualified review."
+      "description": "The exact 0.16.0 candidate includes MODIFICATIONS.md and candidate-specific third-party notices; automated exact-package tests pass. Legal sufficiency remains subject to qualified review."
     },
     {
       "id": "LB-07",
       "status": "CONDITIONAL — COMPONENT NOTICES VERIFIED; COMBINED-WORK REVIEW OPEN",
-      "description": "The pinned Apache-2.0 model, ONNX Runtime files, and corresponding notices are included and hash-checked. Combined-work and other third-party obligations still need qualified review."
+      "description": "The pinned Apache-2.0 model and ONNX Runtime files, with required LICENSE/NOTICE files, are included and hash-checked. The publisher-confirmed non-required CREDITS.jsonl.gz archive is hash-verified during build but omitted from the candidate. Combined-work and other third-party obligations still need qualified review."
     },
     {
       "id": "LB-08",
@@ -117,7 +124,7 @@
     {
       "id": "LB-19",
       "status": "OPEN — OWNER PRIVACY COMMITMENTS AND INDEPENDENT REVIEW REQUIRED",
-      "description": "Final privacy policy requires accurate operator identity/contact, approved retention commitments, and independent privacy/store disclosure review."
+      "description": "The store-facing privacy draft and candidate engineering disclosure have been reconciled with the 0.16.0 candidate: local image/video inference, page URL/title/bounded visible-text processing, local storage and 30-day verdict age, original-host media retrieval, disabled remote updates, and broad host permissions are disclosed and regression-tested. Final privacy policy remains OPEN pending operator identity/contact, approved retention commitments, live Chrome/Edge network observation, storage deletion/revocation tests, and independent privacy/store review."
     },
     {
       "id": "LB-20",
@@ -127,10 +134,10 @@
   ],
   "counts": {
     "total_blockers": 20,
-    "closed_with_primary_evidence": 2,
-    "conditional_or_candidate_specific": 8,
+    "closed_with_primary_evidence": 4,
+    "conditional_or_candidate_specific": 6,
     "open_evidence_or_review_items": 9,
     "final_distribution_gate_open": 1
   },
-  "note": "The current working branch is six commits ahead of the successful run-66 source commit; the only intervening changed paths are this register and the LB-02 audit/request documents, so the candidate builder, exact-package test, and browser harness are unchanged. Run 51578629710 built the 87-member AI candidate and 93-member corresponding-source archive; exact ZIP/source hashes were independently rechecked, and Chrome 159 and Edge 159 each passed 28/28 checks against the identical package SHA. Technical candidate build, package/source integrity, and browser acceptance are PASS. This is not a public-release PASS: training-data provenance, contributor/ownership, source-similarity, privacy/operator identity, qualified review, and adult operator authorization remain open. Both distribution authorization flags remain false."
+  "note": "Verified latest candidate: workflow run 82 succeeded on source commit 332a273495d5215feaac96e26399158b152b20d6. The 76-file AI-enabled ZIP SHA-256 is 84f95026b7168bd9afdc4501b03a982b75e3493fa133cfc30f9e8a9f948f629f; the 82-file corresponding-source ZIP SHA-256 is d1de245b1af4a535623d95e2e9600abb9e69308c467102a1ec5d346acdac3bce. Exact package/source mapping passes 76/76. Chrome 159 and Edge 159 each passed 28/28 checks against the same package SHA with zero console errors. Message-boundary tests passed 12/12; manifest-security tests passed 8/8; candidate privacy disclosure/network-configuration regression tests passed. The candidate excludes all default adult-domain data, OISD/StevenBlack licence files, NudeNet, the non-required model credits archive, and confirmed-unused demo/experimental modules. LB-03 and LB-04 are closed for this candidate only; historical rights remain open. Privacy documentation is reconciled, but runtime network observation, deletion/revocation tests, operator identity/contact and independent privacy review remain open. Training-data rights, contributor ownership, source-level similarity, AI disclosure review and final authorization remain open. Both distribution authorization flags remain false. This is a verified technical candidate PASS, not a public-distribution PASS."
 }
