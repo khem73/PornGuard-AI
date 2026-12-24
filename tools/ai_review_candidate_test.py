@@ -138,7 +138,7 @@ def check_package() -> dict:
             require(path in files, f"generated icon missing: {path}")
             data = archive.read(path)
             require(sha(data) == asset["sha256"], f"generated icon hash mismatch: {path}")
-            require(data[:8] == b"\\x89PNG\\r\\n\\x1a\\n", f"invalid PNG: {path}")
+            require(data[:8] == b"\x89PNG\r\n\x1a\n", f"invalid PNG: {path}")
             width, height = struct.unpack(">II", data[16:24])
             require([width, height] == asset["dimensions"], f"icon dimensions mismatch: {path}")
 
