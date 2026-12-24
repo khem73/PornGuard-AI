@@ -12,8 +12,8 @@
     "corresponding_source_sha256": "6089fd56a6593e80aeeb8fa9a085788a0364b3ff10cd058c9394ac97d35ae821",
     "corresponding_source_bytes": 433122,
     "corresponding_source_files": 84,
-    "chrome_exact_zip_acceptance": "30/30 PASS — Chrome 159.0.8154.59, workflow run 103",
-    "edge_exact_zip_acceptance": "30/30 PASS — Edge 159.0.4402.55, workflow run 103",
+    "chrome_exact_zip_acceptance": "30/30 PASS — Chrome 159.0.8154.59, workflow run 104, exact candidate ZIP SHA-256 d8f3e70465f93d0b5d2cfcbf0465d904c52465371ec40d669d9baaeba3bef56e",
+    "edge_exact_zip_acceptance": "30/30 PASS — Edge 159.0.4402.55, workflow run 104, exact candidate ZIP SHA-256 d8f3e70465f93d0b5d2cfcbf0465d904c52465371ec40d669d9baaeba3bef56e",
     "ai_enabled": true,
     "bundled_default_domain_list": false,
     "user_site_and_keyword_rules": true,
@@ -22,7 +22,7 @@
     "security_message_regressions": "15/15 PASS",
     "manifest_security_regressions": "8/8 PASS",
     "privacy_disclosure_and_network_config_regressions": "PASS",
-    "package_source_mapping": "76/76 PASS — workflow run 103",
+    "package_source_mapping": "76/76 PASS — workflow run 104",
     "nonrequired_model_credits_archive_included": false,
     "nonrequired_model_credits_archive_sha256_verified": "0bcfa6cd0e32cf296d7902d4d62450b60d7644369f375124665d0e66e3288cec",
     "inactive_demo_and_experimental_modules_pruned": true,
@@ -132,7 +132,7 @@
     {
       "id": "LB-19",
       "status": "OPEN — LIVE EXTERNAL NETWORK OBSERVATION, OPERATOR DETAILS AND INDEPENDENT REVIEW REQUIRED",
-      "description": "Candidate engineering controls and controlled Chrome/Edge tests remain verified. Additional workflow-104 regression checks now assert that clearLocalPrivacyData deletes prior local storage, persists disabled settings and a default non-consented onboarding record, refreshes in-memory consent, and that browser startup reapplies rules from the persisted settings. Workflow 104 build/archive/security stage passed these new checks. This is a static source regression, not an actual browser restart test or live third-party-host observation. Final privacy policy remains OPEN pending real-host network observation, operator identity/address/support/privacy contacts, approved retention commitments, deletion/revocation verification across an actual restart, and independent privacy/store review."
+      "description": "Candidate engineering controls and controlled Chrome/Edge tests remain verified. Workflow 104 now confirms exact candidate ZIP acceptance 30/30 in Chrome and 30/30 in Edge, in addition to the previously recorded runtime privacy-clear and controlled media-egress checks. Workflow 104 also passed static source regressions asserting that clearLocalPrivacyData deletes prior local storage, persists disabled settings and a default non-consented onboarding record, refreshes in-memory consent, and that browser startup reapplies rules from persisted settings. The static regression is not an actual restart-persistence test; controlled media-egress checks are not broad observation of every third-party host. Final privacy policy remains OPEN pending real-host network observation, operator identity/address/support/privacy contacts, approved retention commitments, actual restart verification, and independent privacy/store review."
     },
     {
       "id": "LB-20",
@@ -147,5 +147,5 @@
     "open_evidence_or_review_items": 8,
     "final_distribution_gate_open": 1
   },
-  "note": "Workflow run 104 is in progress for exact-package browser acceptance. Build/archive/security stage passed. Source commit d83262e0a29d4df31f1d4e591b8ba76500ad3c33. Candidate ZIP SHA-256 d8f3e70465f93d0b5d2cfcbf0465d904c52465371ec40d669d9baaeba3bef56e (76 files, 22,068,408 bytes). Corresponding-source ZIP SHA-256 6089fd56a6593e80aeeb8fa9a085788a0364b3ff10cd058c9394ac97d35ae821 (84 files, 433,122 bytes). Workflow 104 added and passed static source regressions for persisted consent revocation and startup rule reapplication. Chrome/Edge exact-package browser acceptance is still running. Public distribution remains unauthorized; training data remains uncleared."
+  "note": "Workflow run 104 completed successfully on source commit d83262e0a29d4df31f1d4e591b8ba76500ad3c33. Exact candidate ZIP SHA-256 d8f3e70465f93d0b5d2cfcbf0465d904c52465371ec40d669d9baaeba3bef56e (76 files, 22,068,408 bytes). Chrome 159.0.8154.59 acceptance 30/30 PASS; Edge 159.0.4402.55 acceptance 30/30 PASS. Corresponding-source ZIP SHA-256 6089fd56a6593e80aeeb8fa9a085788a0364b3ff10cd058c9394ac97d35ae821 (84 files, 433,122 bytes). Build/archive/security and both exact-package browser acceptance jobs succeeded. Public distribution remains unauthorized; training data remains uncleared; AI accuracy remains unestablished."
 }
