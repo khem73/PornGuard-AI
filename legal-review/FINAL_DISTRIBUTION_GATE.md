@@ -6,12 +6,16 @@ The AI-enabled 0.16.0 technical candidate has passed its exact-package/source, C
 
 ## Exact candidate evidence
 
-- Candidate ZIP SHA-256: `041491ee15f6524560020cc7a884e10a92d6f46bf13902070038202b33682da7` (24,635,564 bytes; 91 files).
-- Corresponding source ZIP SHA-256: `e4738f1986fe78e7d41384ef48669364de0aa439710331ef4e5dbece5e4abc6e` (2,901,533 bytes; 97 files).
-- GitHub Actions run #18: https://github.com/khem73/PornGuard-AI/actions/runs/51529282059
-- Chrome 159 exact package: 28/28 PASS.
-- Edge 159 exact package: 28/28 PASS.
-- Build and source-correspondence checks: PASS.
+- Candidate source commit: `cbd417a0c53f16a91765ada36d02f89680c78684` on `work/ai-production-candidate-20261224`.
+- Candidate ZIP SHA-256: `d8f3e70465f93d0b5d2cfcbf0465d904c52465371ec40d669d9baaeba3bef56e` (22,068,408 bytes; 76 files).
+- Corresponding source ZIP SHA-256: `6089fd56a6593e80aeeb8fa9a085788a0364b3ff10cd058c9394ac97d35ae821` (433,122 bytes; 84 files).
+- Build artifact manifest confirms package/source hashes and package-to-source mapping; workflow run 107: https://github.com/khem73/PornGuard-AI/actions/runs/51602353963
+- Chrome 159.0.8154.59 exact package: **31/31 PASS** (workflow 107).
+- Edge 159.0.4402.55 exact package: **31/31 PASS** (workflow 107).
+- Both browser reports explicitly pass the real browser-process restart check: consent revocation and disabled protection survive restart.
+- Build, package inspection, security regressions, source mapping, and browser acceptance: **PASS**.
+- Candidate remains `REVIEW_CANDIDATE_ONLY`; `public_distribution_authorized=false`.
+
 
 ## Required conditions
 
