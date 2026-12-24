@@ -146,3 +146,20 @@ Controls remain unchanged:
 - `ai_accuracy_established = false`
 
 The four items are no longer counted as OPEN in the progress tally because their bounded evidence-work tasks are complete; their substantive questions remain expressly unresolved. The final distribution gate remains OPEN.
+
+---
+
+## 14. Controlling status terminology and register reconciliation (24 December 2026)
+
+This section reconciles the evidence-work classification with the underlying substantive questions. Earlier sections use **OPEN** to describe the substantive rights, eligibility, connection or ownership question. Section 13 and the master register use **PARTIAL PASS** to describe completion of the bounded evidence-inventory/reconciliation work requested by the project owner. These are different scopes, not contradictory findings.
+
+| Item | Current master-register classification | Substantive clearance |
+|---|---|---|
+| LB-02 | PARTIAL PASS — training-data reconciliation work completed | OPEN — rights to the training images and synthetic data are not established; independent audit remains outstanding |
+| LB-09 | PARTIAL PASS — public terms timeline and evidence gap documented | OPEN — private account eligibility/terms review remains unverified; no conclusion is made here |
+| LB-11 | PARTIAL PASS — public-source search and missing-record definition completed | OPEN — historical repository connection and terms acceptance remain unverified |
+| LB-13 | PARTIAL PASS — commit attribution and rights-request scope documented | OPEN — natural-person identity/control, authorship, ownership, assignment or permission remain unestablished |
+
+**Controlling interpretation:** the master register's PARTIAL PASS status is an administrative progress classification only. It does not close the underlying legal/evidence question and must not be used as a release clearance. For release decisions, the unresolved substantive conditions in this table remain blockers. The controls remain unchanged: `training_data_cleared=false`, `public_distribution_authorized=false`, and `ai_accuracy_established=false`.
+
+No external contact was sent, no private account was accessed, no agreement or permission was inferred, and no release action was taken by this reconciliation.
