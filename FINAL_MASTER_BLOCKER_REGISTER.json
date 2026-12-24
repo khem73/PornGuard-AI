@@ -15,7 +15,7 @@
     {"id": "LB-09", "status": "OPEN — OWNER INPUT REQUIRED", "description": "Historical account eligibility unverified."},
     {"id": "LB-10", "status": "OPEN — QUALIFIED REVIEW", "description": "Output ownership and applicable law unresolved."},
     {"id": "LB-11", "status": "OPEN — OWNER INPUT REQUIRED", "description": "Freebuff cloud repository connection unverified."},
-    {"id": "LB-12", "status": "OPEN — OWNER INPUT REQUIRED", "description": "Eight Freebuff-authored commits ownership unverified."},
+    {"id": "LB-12", "status": "OPEN — CLEAN-ROOM REPLACEMENT REQUIRED", "description": "Eight Freebuff-authored commits ownership unverified; clean-room replacement specification created."},
     {"id": "LB-13", "status": "OPEN — OWNER INPUT REQUIRED", "description": "Contractor agreements missing."},
     {"id": "LB-14", "status": "OPEN — TECHNICAL REMEDIATION", "description": "AI per-file provenance incomplete."},
     {"id": "LB-15", "status": "OPEN — TECHNICAL REMEDIATION", "description": "Possible third-party code reproduction unverified."},
