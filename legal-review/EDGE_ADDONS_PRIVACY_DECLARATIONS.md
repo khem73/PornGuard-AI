@@ -14,7 +14,35 @@ PornGuard AI blurs or blocks adult content on web pages the user visits. The AI 
 - offscreen: run the local AI model in a background document.
 - host_permissions <all_urls>: inspect and filter content on any web page.
 
-## 3. Data collection
+## 3. Data access, processing and storage
+
+After the user affirmatively accepts the in-extension privacy disclosure, the
+extension processes the following information locally for its single content-
+filtering purpose:
+
+- The current page URL for URL-keyword rules, the page title for title-keyword
+  rules, and visible non-editable text (bounded to 5,000 text nodes and 100,000
+  characters per scan) only when the user enables the corresponding keyword
+  scope. Form controls and editable content are excluded.
+- Image URLs and supported media bytes for local classification; supported
+  video is sampled into frames. Unsupported media, failed inference and
+  uncertain results must not be described as safe.
+- User settings, custom rules, activity counters and media-verdict metadata
+  keyed by media URL in browser-local storage. Media-verdict entries have a
+  30-day maximum age and a 5,000-entry memory limit.
+
+Media bytes are fetched from the original media host with browser credentials
+omitted, no referrer and no-store caching. The original host may still receive
+ordinary request metadata such as the user's IP address, requested media URL
+and User-Agent. Image bytes, page text, page URLs and verdicts are not uploaded
+to a PornGuard-operated service. No telemetry, analytics or advertising SDK
+is configured in the candidate.
+
+The user can clear extension-managed data and revoke consent from the UI.
+Revocation stops further page scanning, classification and protection; the
+clear-data action also deletes extension-managed settings, activity, media
+memory and dynamic blocking rules.
+
 
 - The extension does not collect or transmit personal data to a remote server.
 - No telemetry, analytics, or error reporting.
