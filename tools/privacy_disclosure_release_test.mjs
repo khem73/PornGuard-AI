@@ -1,0 +1,44 @@
+import fs from "node:fs";
+import assert from "node:assert/strict";
+
+const read = (path) => fs.readFileSync(new URL(path, import.meta.url), "utf8");
+const onboardingJs = read("../extension/onboarding.js");
+const contentJs = read("../extension/content.js");
+const onboardingHtml = read("../extension/onboarding.html");
+const manifest = JSON.parse(read("../extension/manifest.json"));
+const chromeDisclosure = read("../legal-review/CHROME_WEB_STORE_PRIVACY_DECLARATIONS.md");
+const edgeDisclosure = read("../legal-review/EDGE_ADDONS_PRIVACY_DECLARATIONS.md");
+const hostedPolicy = read("../store/privacy.html");
+
+const version = (source) => {
+  const match = source.match(/PRIVACY_DISCLOSURE_VERSION\\s*=\\s*(\\d+)/);
+  return match ? Number(match[1]) : null;
+};
+
+assert.equal(version(onboardingJs), 2, "onboarding disclosure version must be 2");
+assert.equal(version(contentJs), 2, "content-script consent gate must match version 2");
+
+for (const [label, source] of [
+  ["in-app disclosure", onboardingHtml],
+  ["Chrome store disclosure", chromeDisclosure],
+  ["Edge store disclosure", edgeDisclosure],
+  ["hosted privacy policy", hostedPolicy],
+]) {
+  assert.match(source, /page (?:address|URL)/i, label + ": disclose page URL processing");
+  assert.match(source, /visible non-editable text/i, label + ": disclose visible-text keyword processing");
+  assert.match(source, /sampled video/i, label + ": disclose sampled video processing");
+  assert.match(source, /IP address/i, label + ": disclose original-host request metadata");
+  assert.match(source, /local/i, label + ": describe local processing");
+}
+
+assert.match(onboardingHtml, /form fields, passwords, or private messages/i);
+assert.match(onboardingHtml, /not uploaded to a PornGuard-operated server/i);
+assert.match(onboardingHtml, /credentials and referrer/i);
+assert.match(onboardingHtml, /30 days/i);
+assert.match(onboardingHtml, /revoke/i);
+assert.match(hostedPolicy, /Form controls and editable content are excluded/i);
+
+assert.ok(manifest.description.length <= 132, "manifest description must fit the store limit");
+assert.match(manifest.description, /Detection can miss content/i, "manifest must avoid guaranteed-detection claims");
+
+console.log("PASS: disclosure version, consent gate, in-app copy, store drafts and manifest claims are aligned.");
