@@ -1,67 +1,68 @@
-# FINAL_PUBLIC_DISTRIBUTION_GO_NO_GO
+# Final Public Distribution GO / NO-GO — 24 December 2026
 
-Date: 24 December 2026  
-Assessment source commit for the exact no-AI candidate: `6bb11bb6c18917451fc8500678106668bac8c7ca`  
-GitHub Actions run: https://github.com/khem73/PornGuard-AI/actions/runs/51517279367
+## Decision
 
-## TECHNICAL STATUS
+**NO-GO for production distribution and store submission.**
 
-PASS for the isolated model-free curated-only review candidate:
-- Python build and audit scripts compile.
-- Domain/DNR, protection status, settings migration, message security, and site-exit policy regressions pass.
-- Exact 54-member ZIP inspected.
-- Every ZIP member is checked against the package manifest and source mapping.
-- Corresponding-source archive is generated and hashed.
-- The compiled domain set is independently reconstructed from the included project-maintained input and compared with the packaged DNR rules.
-- The packaged candidate remains marked `REVIEW_CANDIDATE_ONLY`.
+The AI-enabled technical candidate passed its build, exact-package/source, Chrome, and Edge validation. Public distribution is still not authorized because multiple rights, ownership, privacy, and operator-approval items require real evidence and qualified review.
 
-This is not a fresh Chrome/Edge browser acceptance run. It is not an AI accuracy evaluation. The candidate contains no AI model and provides site/URL-keyword blocking only.
+## Exact AI-enabled candidate
 
-## CANDIDATE ARTIFACT IDENTITY
+- Candidate: `pornguard-ai-0.16.0-ai-review-candidate.zip`
+- SHA-256: `041491ee15f6524560020cc7a884e10a92d6f46bf13902070038202b33682da7`
+- Size: 24,635,564 bytes
+- Members: 91
+- Corresponding source: `pornguard-ai-0.16.0-ai-review-candidate-corresponding-source.zip`
+- Source SHA-256: `e4738f1986fe78e7d41384ef48669364de0aa439710331ef4e5dbece5e4abc6e`
+- Source size: 2,901,533 bytes
+- Source archive members: 97
+- Outer CI artifact SHA-256: `2b6dc384f69a9a36c2b001a1ee94ff33a65dcdae6add6fdd677a734043991cb8`
 
-- ZIP: `pornguard-ai-0.14.2-public-beta-curated-only.zip`
-- SHA-256: `104daff130e38b982e6ab9bffe698e5c432e1584fd82c33e379b5b2704d6ebd1`
-- Size: 175,140 bytes
-- Members: 54
-- Compiled entries: 151, in one declarativeNetRequest rule
-- Corresponding-source archive: `pornguard-ai-0.14.2-public-beta-curated-only-corresponding-source.zip`
-- Source archive SHA-256: `fa0c3f6564d9de08a4376f4a745e40fc829ae73b45a2c43f59b664bdc08d253f`
-- Source archive size: 9,526,024 bytes
+GitHub Actions run #18:
+https://github.com/khem73/PornGuard-AI/actions/runs/51529282059
 
-The ZIP and source archive were built and inspected in CI. They were not uploaded as downloadable artifacts, published, or submitted to a store.
+## Technical acceptance
 
-## LICENSING STATUS
+All run #18 jobs passed:
+- Build/dependency/model hashes/exact ZIP inspection/corresponding-source mapping: PASS.
+- Chrome 159 exact ZIP: 28/28 PASS.
+- Edge 159 exact ZIP: 28/28 PASS.
 
-NO-GO for public distribution.
+Both browser runs accepted the privacy disclosure through the actual onboarding interface, reported consent true, initialized the pinned NotSoSafety model through ONNX Runtime WebAssembly, completed two harmless synthetic inference calls, and handled malformed input without treating it as safe.
 
-- The new candidate excludes OISD and StevenBlack imported feeds, the NotSoSafety model, and ONNX Runtime. This is candidate-specific exclusion, not a licence clearance for the old model-backed candidate.
-- The new candidate uses the project's `extension/blocklist.txt` input. The inspected provenance file records one specific owner-reported addition with a snapshot check, but no per-entry origin records for the remaining entries. The curated list itself is therefore still a rights-evidence gap.
-- AGPL corresponding source and modification evidence is built and hash-checked for this candidate. Legal sufficiency and any required source offer remain subject to qualified review.
-- The Freebuff eight-commit assessment now records GitHub Terms Section D.6 and AGPL-3.0 notices in all eight commit snapshots as a conditional repository-licence route. Separate-agreement, contributor authority, and third-party-code questions remain open.
-- NotSoSafety model training-data rights remain unaudited for the model-backed product.
+These checks establish package loading and technical inference on the tested synthetic fixtures. They do not establish model accuracy or broad real-world coverage.
 
-## OWNERSHIP AND PROVENANCE STATUS
+## Product scope limitation
 
-- A file-level Git-history report was generated for the active remediation branch ancestry: 439 commits, 88 AI-marked commits, 8 Freebuff developer-account commits, 1,303 files, and 89 files first present in the reconstructed baseline with unknown original provenance.
-- The report records 28 assistant-generated remediation commits (16 explicit annotations and 12 isolated-branch path attributions), touching 8 files. It counts file touches; it does not infer line-level authorship or copyright ownership.
-- No source-level third-party similarity review has yet been completed.
-- New candidate icons are procedurally generated and their packaged hashes are verified. Historical/store assets are not cleared.
-- Freebuff Cloud connection and any separate contractor/CLA agreement remain unverified.
+This candidate retains AI image/video inference and user-configured site/keyword rules, but ships no preloaded adult-domain list. OISD, StevenBlack-derived, and project-curated bundled adult-domain data are excluded. The empty default DNR ruleset remains disabled. This candidate is not functionally identical to the historical combined domain-list build and must not be marketed as comprehensive adult-domain blocking.
 
-## PRIVACY AND STORE READINESS
+## Rights and release gates
 
-NOT READY. The privacy policy and store disclosures still need owner-approved operator/contact and retention commitments and independent review. No policy was published.
+- LB-01 model-weight redistribution permission: CLOSED with publisher evidence.
+- LB-18 ONNX Runtime version/checksum pinning: CLOSED with technical evidence.
+- LB-03/LB-04 imported domain feeds: excluded from this candidate; historical rights remain open.
+- LB-05/LB-06 source and modification notices: exact candidate/source package is verified; legal sufficiency and any required source-offer method remain subject to qualified review.
+- LB-07 model/runtime notices are verified; combined-work obligations need qualified review.
+- LB-12 GitHub same-repository licence evidence is conditional on contributor authority and absence of a superseding agreement.
+- LB-14 file-level provenance exists; line-level authorship/ownership is not established.
+- LB-16 new candidate icons are procedural; historical assets remain uncleared.
+- LB-02, LB-08, LB-09, LB-10, LB-11, LB-13, LB-15, LB-17, and LB-19 remain OPEN.
 
-## STRICT FLAGS
+The full authoritative register is `FINAL_MASTER_BLOCKER_REGISTER.json`. The AI-specific engineering report is `AI_PRODUCTION_CANDIDATE_STATUS.md`.
+
+## Strict flags
 
 - `public_distribution_authorized=false`
 - `training_data_cleared=false`
+- `training_data_review_status=not_independently_audited`
 - `ai_accuracy_established=false`
 
-## PUBLIC DISTRIBUTION
+## What must happen before production
 
-**NO-GO.**
+1. Independent qualified review of training-data provenance and relevant model/third-party rights.
+2. Resolve Freebuff identity, contributor authority, any overriding agreement, and owner-held contractor/CLA/invoice records.
+3. Complete source-level similarity/reproduction review and qualified AGPL/output-ownership analysis.
+4. Supply accurate operator identity/contact and retention commitments; complete independent privacy/security/store-disclosure review.
+5. Have the legally responsible adult operator make and document the final release decision and all store/publisher declarations.
 
-No merge to the release branch, publication, store submission, or release artifact upload was performed. The candidate and source archive are inspection evidence only.
-
-The authoritative per-blocker status is recorded in `FINAL_MASTER_BLOCKER_REGISTER.json` and `TODAY_REMEDIATION_STATUS.md`.
+No external permission, contract, email, privacy approval, store submission, merge, publication, or public release is represented as complete. This report does not authorize publication.
