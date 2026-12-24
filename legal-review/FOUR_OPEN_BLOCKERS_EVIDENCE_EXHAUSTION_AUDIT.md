@@ -1,0 +1,86 @@
+# Four Open Blockers — Evidence Exhaustion Audit
+
+Date: 2026-12-24
+Branch: work/ai-production-candidate-20261224
+Purpose: record the strongest evidence currently present for LB-02, LB-09, LB-11 and LB-13, identify the precise missing primary evidence, and prevent unsupported status changes.
+
+**Result: no blocker is closed by this audit.** Repository documentation is not a substitute for private account records, a rights-holder response, a training-data audit, or an authorized eligibility review. No external contact was sent, no private identity data was added, and no legal flag was changed.
+
+## LB-02 — Training-data provenance
+
+### Evidence established
+- The pinned model manifest declares 514,070 training images: 248,517 synthetic and 265,553 real, across 19 named sources.
+- The pinned attribution archive parses to 62,391 records: 62,376 image records and 15 dataset records.
+- The reconciliation identifies e621 and Danbooru as manifest sources absent from the attribution archive.
+- Eight sources have dataset-level records only; synthetic-data provenance is not documented in the archive; the ISIC dataset-level entry mentions possible CC-BY-NC material while image records show CC-BY/CC0.
+- The publisher's recorded statement says the credits archive documents attributions, that it need not be bundled when distributing only the model, and that the model licence does not grant rights to underlying images or guarantee third-party clearance.
+
+### Exact missing primary evidence
+1. Publisher-signed or otherwise authenticated, run-specific complete source manifest for the exact s1-v5.1-nano training run.
+2. Reconciliation of all 514,070 images (including synthetic records) to source, applicable licence/permission, exclusions and any person/consent constraints.
+3. Explicit answers on e621, Danbooru, synthetic data, possible NC material and per-image records for dataset-only sources.
+4. Independent sampling/audit of source records and qualified analysis of CC BY-SA/model implications.
+
+**Disposition:** OPEN. A parsed credits file and model redistribution permission do not prove training-image rights. Do not set training_data_cleared=true.
+
+## LB-09 — Private eligibility review
+
+### Evidence established
+- Public terms located in the repository state a minimum service age, but the version effective after the historical activity cannot establish which terms or eligibility rules applied to the historical account activity.
+- Existing repository reports explicitly state that no private account export or account-level history was available.
+
+### Exact missing primary evidence
+1. Private account records establishing the account holder, account creation/use dates, applicable plan and terms, and any relevant feature use.
+2. Review by an appropriately authorized adult and qualified reviewer, conducted privately and without placing personal eligibility details in this public repository.
+3. A written reviewer conclusion limited to the facts and applicable terms actually verified.
+
+**Disposition:** OPEN. This repository audit does not inspect or infer the account holder's age or legal capacity. No attempt to bypass an eligibility requirement is authorized.
+
+## LB-11 — Historical Freebuff Cloud repository connection
+
+### Evidence established
+- Git history records eight commits attributed to Freebuff <dev@freebuff.com> on 2026-12-20, affecting extension source and tooling.
+- Public product terms describe restricted evaluation of repositories connected to Freebuff Cloud, but Git author/committer metadata and GitHub collaborator access do not establish that this particular repository was connected.
+- Existing investigation records that no private Freebuff account export or connection history was available.
+
+### Exact missing primary evidence
+1. Freebuff account export or authenticated provider record showing whether khem73/PornGuard-AI was connected to Freebuff Cloud.
+2. Connection/disconnection timestamps, connected repository identifier, account identity and terms version/acceptance record.
+3. Provider confirmation of any applicable repository contribution/evaluation licence and its scope, duration and permitted use.
+
+**Disposition:** OPEN. Do not infer a connection or non-connection from commit metadata, repository collaborator status, or product documentation.
+
+## LB-13 — Owner records and rights-holder response
+
+### Evidence established
+- The repository contains a draft clarification request identifying all eight Freebuff-authored commits and asking who controlled the account, whether work was human/employee/contractor/agent-authored, what terms govern it, and whether commercial use is permitted.
+- The draft is expressly marked NOT SENT. A separate rights decision records no substantive rights-holder response.
+- The contributor register records no CLA, contractor agreement, invoice, delivery record or written permission found in the repository, while explicitly acknowledging that private copies may exist outside GitHub.
+- Git author metadata establishes commit attribution only; it does not establish actual authorship, copyright ownership or assignment.
+
+### Exact missing primary evidence
+1. Owner-held originals of any contract, CLA, invoice, delivery/acceptance record, permission, assignment, or relevant account terms.
+2. Authenticated response from Freebuff, Inc. or the authorized rights-holder addressing the eight listed commits and the applicable agreement/licence.
+3. If no rights can be established, a genuinely independent clean-room replacement of affected code, implemented by a developer who has not inspected the disputed implementation, with preserved history and independent tests. A plan alone is not a replacement.
+
+**Disposition:** OPEN. No agreement or permission may be fabricated, backdated, inferred from payment, or inferred from commit attribution.
+
+## Actions that can actually change these statuses
+- LB-02: obtain the run-specific training records and independent audit described above.
+- LB-09: arrange the private, authorized eligibility review; keep personal records out of the public repository.
+- LB-11: obtain the account export or provider connection record.
+- LB-13: locate owner-held originals and obtain the rights-holder's authenticated response, or execute a properly independent clean-room replacement for the disputed code.
+
+## Controls retained
+- public_distribution_authorized = false
+- training_data_cleared = false
+- ai_accuracy_established = false
+- No release merge, store submission, publication or external message was performed by this audit.
+
+## Evidence references
+- legal-review/TRAINING_DATA_PROVENANCE_RECONCILIATION.md
+- legal-review/AI_TOOL_TERMS_AND_CODE_PROVENANCE.md
+- legal-review/CONTRIBUTOR_OWNERSHIP_REGISTER.md
+- legal-review/FREEBUFF_CLARIFICATION_EMAIL.md (draft; not sent)
+- legal-review/FREEBUFF_CONTRIBUTION_RIGHTS_DECISION.md
+- legal-review/FINAL_OWNER_ACTION_CHECKLIST.md
