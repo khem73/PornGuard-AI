@@ -178,7 +178,7 @@ def prepare_ai_candidate() -> Path:
     # legacy detector/provider modules in the review ZIP or its corresponding
     # source archive. Keep the repository history intact; this is package
     # minimization, not a claim about historical rights.
-    for rel in ("engine.js", "model_owen_xs.js", "provider_factory_experimental.js"):
+    for rel in ("engine.js", "model_owen_xs.js", "provider_factory_experimental.js", "provider_factory_public.js"):
         legacy = ext / rel
         if legacy.is_file():
             legacy.unlink()
