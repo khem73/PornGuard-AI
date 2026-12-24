@@ -101,7 +101,7 @@ def check_package() -> dict:
                 f"disputed contributor files missing from candidate: {sorted(recorded_paths - files)}")
 
         required = {
-            "manifest.json", "background.js", "content.js", "offscreen.html",
+            "manifest.json", "background.js", "content.js", "dashboard.html", "offscreen.html",
             "offscreen.js", "engine.js", "model_notsosafety.js", "ai_config.js",
             "provider_factory.js", "model_provenance.json", "blocklist.txt",
             "blocklist-meta.json", "blocklist-provenance.json",
@@ -150,6 +150,7 @@ def check_package() -> dict:
         content = archive.read("content.js").decode("utf-8")
         background = archive.read("background.js").decode("utf-8")
         activity = archive.read("activity.js").decode("utf-8")
+        dashboard = archive.read("dashboard.html").decode("utf-8")
         require('provider: "notsosafety-nano-experimental"' in config, "AI provider not configured")
         require('load: () => import("./model_notsosafety.js")' in factory, "AI model adapter not wired")
         require("let aiUnavailable = true;" not in content, "no-AI lock leaked into AI package")
@@ -175,6 +176,16 @@ def check_package() -> dict:
                 "expected local media-memory persistence path missing")
         require("never store URLs, page text, frames or matched text" in activity,
                 "activity storage must remain aggregate-only; re-audit if changed")
+        require(
+            "without sending the browser's cookies, credentials or the page's Referer URL" in dashboard,
+            "dashboard privacy disclosure contradicts the credential-free media fetch"
+        )
+        require("existing credentials or cookies" not in dashboard,
+                "stale dashboard wording implies media fetch sends browser credentials")
+        require("NudeNet" not in dashboard,
+                "dashboard exposes a stale model-provider name")
+        require("your site rules" in dashboard,
+                "dashboard should clarify that site blocking is user-configured in this candidate")
 
         blocklist = archive.read("blocklist.txt")
         rules_json = json.loads(archive.read("rules/adult.json").decode("utf-8"))
