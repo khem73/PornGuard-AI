@@ -363,7 +363,8 @@ def make_source_archive(ext: Path) -> dict:
     for rel in (
         "LICENSE", "build.py", "model_approval.json",
         "tools/build_ai_review_candidate.py", "tools/ai_review_candidate_test.py",
-        "tools/generate_candidate_icons.py",
+        "tools/generate_candidate_icons.py", "tools/update_psl_data.py",
+        "vendor/public_suffix_list/public_suffix_list.dat",
     ):
         src = ROOT / rel
         require_file(src)
@@ -375,8 +376,9 @@ def make_source_archive(ext: Path) -> dict:
 
 This archive contains the project source corresponding to the AI-enabled
 review-candidate ZIP. It includes the ONNX Runtime Web JavaScript loader
-modules, notices, project source, build scripts, generated icon source, and
-model provenance evidence. It excludes only the separately licensed NotSoSafety
+modules, notices, project source, build scripts, generated icon source, the
+pinned Public Suffix List source snapshot and its generator, and model
+provenance evidence. It excludes only the separately licensed NotSoSafety
 ONNX model weights and ONNX Runtime Web WebAssembly binary. Their exact
 hashes, upstream revision, and licence notices are recorded in
 extension/model_provenance.json, extension/THIRD_PARTY_NOTICES.md, and build.py.
