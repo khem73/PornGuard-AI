@@ -25,43 +25,44 @@ sys.path.insert(0, str(ROOT))
 import build  # noqa: E402
 from tools.generate_candidate_icons import generate_icons  # noqa: E402
 
-PROFILE = "public-curated-only"
-CURATED_SOURCE = ROOT / "extension" / "blocklist.txt"
+PROFILE = "public-user-configured-only"
 LEGACY_BLOCKLIST_NOTICE = "third_party_licenses/StevenBlack-hosts-license.txt"
 PSL_NOTICE = "third_party_licenses/public_suffix_list-LICENSE.txt"
 OISD_NOTICE = "third_party_licenses/oisd-LICENSE.txt"
 MODEL_NOTICES_DIR = "third_party_licenses/notsosafety"
 MODEL_PROVENANCE = "model_provenance.json"
 
-NOTICES = """# Third-party notices — PornGuard AI curated-only review candidate
+NOTICES = """# Third-party notices — PornGuard user-configured-only review candidate
 
 This package is a model-free site and URL-keyword beta. It contains no AI
-model weights, no ONNX Runtime inference files, and no imported third-party
-adult-domain feed snapshots.
+model weights, no ONNX Runtime inference files, no adult-domain dataset, and
+no imported third-party adult-domain feed snapshots.
 
 ## Project licence
 
-PornGuard AI source code is licensed under GNU AGPL-3.0. See LICENSE.
+PornGuard source code is licensed under GNU AGPL-3.0. See LICENSE.
 
 ## Public Suffix List
 
 The domain normalizer uses the Public Suffix List under MPL-2.0. The applicable
 licence text is supplied as third_party_licenses/public_suffix_list-LICENSE.txt.
 
-## Project-maintained curated blocklist
+## Adult-domain data
 
-The packaged site rules are generated only from extension/blocklist.txt.
-No imported third-party adult-domain feed is included in this candidate.
-The input file hash, normalized entry count, generated rule hash, and source
-revision are recorded in blocklist-provenance.json.
+This candidate contains no bundled adult-domain entries. Its packaged
+blocklist.txt is an empty placeholder and rules/adult.json contains no
+adult-domain rules. Users must add any websites they choose to block through
+the extension's own website-list settings. The project does not ship OISD,
+StevenBlack, or the historical project-curated domain list in this candidate.
 
-The project describes this as its curated list. Entry-by-entry historical
-origin has not been independently audited. This record is not a warranty of
-third-party rights and does not constitute legal clearance.
+## Media classification
 
-AI image and video classification are unavailable in this build. This beta
-does not provide complete protection. It is not authorized for public
-distribution or store submission.
+AI image and video classification are unavailable. Media scanning is disabled
+from content-script startup, including when settings from an earlier build
+remain in browser storage. This is not complete adult-content protection.
+
+This candidate is for engineering inspection only. Public distribution and
+store submission remain unauthorized.
 """
 
 
@@ -88,80 +89,32 @@ def replace_exactly_once(text: str, old: str, new: str, label: str) -> str:
     return text.replace(old, new, 1)
 
 
-def load_curated_source() -> tuple[Path, dict, dict]:
-    """Compile the project-maintained curated input without imported feeds."""
-    from tools.make_big_list import parse
-
-    if not CURATED_SOURCE.is_file():
-        raise FileNotFoundError(CURATED_SOURCE)
-    raw = CURATED_SOURCE.read_text(encoding="utf-8")
-    active = [
-        line.strip() for line in raw.splitlines()
-        if line.strip() and not line.lstrip().startswith(("#", "!", ";"))
-    ]
-    if not active:
-        raise RuntimeError("The project-curated blocklist is empty.")
-
-    hosts_style = all(
-        line.split() and line.split()[0] in ("0.0.0.0", "127.0.0.1")
-        for line in active
-    )
-    source_kind = "hosts" if hosts_style else "plain"
-    domains = sorted(parse(source_kind, raw))
-    if len(domains) < 50:
-        raise RuntimeError(
-            f"Curated blocklist produced only {len(domains)} valid entries; refusing candidate."
-        )
-
-    compiled_rules = []
-    for index in range(0, len(domains), 1000):
-        compiled_rules.append({
-            "id": len(compiled_rules) + 1,
-            "priority": 80,
-            "action": {
-                "type": "redirect",
-                "redirect": {"extensionPath": "/blocked.html"},
-            },
-            "condition": {
-                "requestDomains": domains[index:index + 1000],
-                "resourceTypes": ["main_frame"],
-            },
-        })
-
+def load_empty_default_source() -> tuple[Path, dict, dict]:
+    """Create an empty default blocklist; no imported or curated domain data ships."""
     rules_path = Path(build.stage_dir(PROFILE)) / "generated" / "adult.json"
     rules_path.parent.mkdir(parents=True, exist_ok=True)
-    rules_path.write_text(
-        json.dumps(compiled_rules, separators=(",", ":"), ensure_ascii=False) + "\n",
-        encoding="utf-8",
-        newline="\n",
-    )
+    rules_path.write_text("[]\n", encoding="utf-8", newline="\n")
 
-    source_sha = sha256_file(CURATED_SOURCE)
+    empty_input_sha = hashlib.sha256(b"").hexdigest()
     rules_sha = sha256_file(rules_path)
-    source_commit = os.environ.get("PORNGUARD_SOURCE_COMMIT") or build._git_value(
-        ["rev-parse", "HEAD"], "unknown"
-    )
     meta = {
-        "count": len(domains),
-        "rules": len(compiled_rules),
-        "sources": ["PornGuard AI curated list"],
+        "count": 0,
+        "rules": 0,
+        "sources": [],
         "provenance": "blocklist-provenance.json",
+        "default_domain_list_included": False,
     }
     provenance = {
-        "sources": [{
-            "key": "project-curated",
-            "title": "PornGuard AI project-maintained curated list",
-            "commit": source_commit,
-            "sha256": source_sha,
-            "kind": source_kind,
-            "acquired_utc": None,
-            "parsed_domain_count": len(domains),
-        }],
+        "schema_version": 1,
+        "sources": [],
+        "blocklist_input_sha256": empty_input_sha,
+        "blocklist_input_size_bytes": 0,
         "rules_sha256": rules_sha,
         "rules_file_size_bytes": rules_path.stat().st_size,
-        "final_rule_count": len(domains),
+        "final_rule_count": 0,
         "deterministic": True,
         "third_party_domain_feeds_included": False,
+        "default_domain_list_included": False,
     }
     return rules_path, meta, provenance
 
@@ -209,12 +162,15 @@ def prepare_candidate() -> tuple[Path, Path]:
     # assets remain untouched; only this candidate staging directory changes.
     generated_icons = generate_icons(target_ext / "icons")
 
-    rules_source, meta, provenance = load_curated_source()
+    rules_source, meta, provenance = load_empty_default_source()
 
-    # Replace only the staged combined rule file; the source tree remains intact.
+    # Replace all default adult-domain data with an empty file/ruleset.
+    # The source tree retains historical inputs; neither is copied into this
+    # candidate package or its corresponding-source archive.
     rules_target = target_ext / "rules" / "adult.json"
     rules_target.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(rules_source, rules_target)
+    (target_ext / "blocklist.txt").write_bytes(b"")
 
     # Remove model-only provenance and notices: this profile ships no model.
     for rel in (MODEL_PROVENANCE, "MODEL_DISTRIBUTION_STATUS.json"):
@@ -452,9 +408,12 @@ async function classifyDataUrl(_dataUrl, kind = "image") {
         "live_download_during_package_build": False,
         "sources": package_sources,
         "third_party_domain_feeds_included": False,
+        "default_domain_list_included": False,
+        "blocklist_input_sha256": provenance["blocklist_input_sha256"],
+        "blocklist_input_size_bytes": 0,
         "notice": (
-            "Project-maintained curated input only; no imported third-party adult-domain feeds are included. "
-            "Entry-level historical origin remains owner-reported and not independently audited."
+            "No bundled adult-domain list or third-party adult-domain feed is included. "
+            "Users supply their own custom blocked websites."
         ),
     }
     package_meta = dict(meta)
@@ -469,9 +428,9 @@ async function classifyDataUrl(_dataUrl, kind = "image") {
     # Re-label the profile truthfully: no model, no AI image/video detection.
     manifest_path = target_ext / "manifest.json"
     manifest = read_json(manifest_path)
-    manifest["name"] = "PornGuard - Site Blocking Beta (No AI)"
+    manifest["name"] = "PornGuard - User-Configured Site Blocking Beta (No AI)"
     manifest["description"] = (
-        "Blocks a curated site list and URL keywords. No AI image or video detection."
+        "Blocks user-configured websites and URL keywords. No bundled adult-domain list or AI media detection."
     )
     with manifest_path.open("w", encoding="utf-8", newline="\n") as fh:
         json.dump(manifest, fh, indent=2)
@@ -487,9 +446,10 @@ async function classifyDataUrl(_dataUrl, kind = "image") {
 Date: 24 December 2026
 Source commit: {source_commit}
 
-This model-free, curated-only package is an engineering review candidate.
+This model-free, user-configured-only package is an engineering review candidate.
 It is not the model-backed PornGuard AI product and does not provide AI
-image or video classification. Public distribution remains unauthorized.
+image or video classification. It has no bundled adult-domain dataset; users
+must add websites themselves. Public distribution remains unauthorized.
 
 Profile-specific transformations performed by this build:
 - manifest name, description, Content Security Policy and permissions are
@@ -498,13 +458,12 @@ Profile-specific transformations performed by this build:
 - model configuration is set to no provider; model status, model provenance,
   model-upload controls, model loader, model manifest and demo files are
   removed from the staged package;
-- adult-domain rules are compiled only from the project-maintained
-  extension/blocklist.txt input; this build does not read or merge OISD or
-  StevenBlack feed snapshots;
-- the OISD and StevenBlack feed licence files and the NotSoSafety model
-  licence directory are excluded from this candidate package only;
-- blocklist metadata and provenance are generated for the project-curated
-  input, with the original input and compiled output hashes recorded;
+- the packaged blocklist.txt is an empty placeholder and rules/adult.json
+  contains zero bundled adult-domain rules;
+- OISD, StevenBlack and the historical project-curated domain inputs, their
+  generated rules and their feed-specific licence files are excluded from this
+  candidate and its corresponding-source archive;
+- blocklist metadata records zero bundled domains and an empty-input hash;
 - extension icons are replaced only in the staged package by procedural
   geometric PNGs generated by tools/generate_candidate_icons.py;
 - candidate-specific CANDIDATE_ASSET_PROVENANCE.json, THIRD_PARTY_NOTICES.md,
@@ -512,9 +471,9 @@ Profile-specific transformations performed by this build:
 - the content script starts with media scanning permanently unavailable for
   this profile, including when old model settings remain in browser storage.
 
-The historic, entry-by-entry origin of the project-maintained curated list
-has not been independently audited. This notice does not establish ownership
-or legal clearance for that list. The build transformations do not change
+No third-party or historical project-curated domain data is included in this
+candidate. This exclusion does not clear the original model-backed product.
+The build transformations do not change
 the source repository or the existing model-backed candidate. The exact
 package file inventory, hashes and corresponding-source archive are recorded
 in the generated package manifest. This is technical evidence, not a legal
@@ -622,10 +581,14 @@ opinion on AGPL compliance or the sufficiency of any notice.
         raise RuntimeError("Excluded-source reference remains in package notices.")
     meta_out = read_json(target_ext / "blocklist-meta.json")
     prov_out = read_json(target_ext / "blocklist-provenance.json")
-    if meta_out.get("sources") != ["PornGuard AI curated list"]:
-        raise RuntimeError("Packaged metadata does not identify the curated source.")
-    if len(prov_out.get("sources", [])) != 1 or prov_out["sources"][0].get("key") != "project-curated":
-        raise RuntimeError("Packaged provenance is not project-curated-only.")
+    if meta_out.get("count") != 0 or meta_out.get("rules") != 0 or meta_out.get("sources") != []:
+        raise RuntimeError("Packaged metadata must show zero bundled domain entries and sources.")
+    if prov_out.get("sources") != [] or prov_out.get("final_rule_count") != 0:
+        raise RuntimeError("Packaged provenance must show an empty default domain dataset.")
+    if prov_out.get("default_domain_list_included") is not False:
+        raise RuntimeError("Packaged provenance must declare that no default domain list is included.")
+    if (target_ext / "blocklist.txt").read_bytes() != b"":
+        raise RuntimeError("Packaged default blocklist placeholder must be empty.")
     metadata_text = (json.dumps(meta_out) + json.dumps(prov_out)).lower()
     if "oisd" in metadata_text or "stevenblack" in metadata_text:
         raise RuntimeError("Excluded-source reference remains in package metadata.")
@@ -637,7 +600,7 @@ def build_zip() -> Path:
     extension_dir, _ = prepare_candidate()
     manifest = read_json(extension_dir / "manifest.json")
     version = str(manifest.get("version", "unknown"))
-    output = Path(build.DIST) / f"pornguard-ai-{version}-public-beta-curated-only.zip"
+    output = Path(build.DIST) / f"pornguard-ai-{version}-public-beta-user-configured-only.zip"
     count = build.write_extension_zip(str(extension_dir), str(output))
     digest = sha256_file(output)
     with Path(str(output) + ".sha256").open("w", encoding="utf-8", newline="\n") as fh:
@@ -675,7 +638,7 @@ def build_zip() -> Path:
         ["rev-parse", "HEAD"], "unknown"
     )
     source_archive = Path(build.DIST) / (
-        f"pornguard-ai-{version}-public-beta-curated-only-corresponding-source.zip"
+        f"pornguard-ai-{version}-public-beta-user-configured-only-corresponding-source.zip"
     )
     archive_paths = [
         "LICENSE",
@@ -683,8 +646,14 @@ def build_zip() -> Path:
         "extension",
         "tools/build_curated_only_public.py",
         "tools/generate_candidate_icons.py",
-        "tools/make_big_list.py",
-        "tools/curated_blocklist_provenance.json",
+        ":(exclude)extension/blocklist.txt",
+        ":(exclude)extension/rules/adult.json",
+        ":(exclude)extension/THIRD_PARTY_NOTICES.md",
+        ":(exclude)extension/third_party_licenses/oisd-LICENSE.txt",
+        ":(exclude)extension/third_party_licenses/StevenBlack-hosts-license.txt",
+        ":(exclude)extension/third_party_licenses/notsosafety",
+        ":(exclude)extension/third_party_licenses/notsosafety/**",
+        ":(exclude)extension/MODEL_DISTRIBUTION_STATUS.json",
     ]
     subprocess.run(
         ["git", "-C", str(ROOT), "archive", "--format=zip",
@@ -705,8 +674,10 @@ def build_zip() -> Path:
                 source_path = "extension/LICENSE"
             elif info.filename == "PRIVACY_NOTICE.md":
                 source_path = "extension/PRIVACY_NOTICE_CURATED_ONLY.md"
-            source_file = ROOT / source_path
-            source_sha = sha256_file(source_file) if source_file.is_file() else None
+            elif info.filename in {"blocklist.txt", "rules/adult.json"}:
+                source_path = None
+            source_file = (ROOT / source_path) if source_path else None
+            source_sha = sha256_file(source_file) if source_file and source_file.is_file() else None
             package_files.append({
                 "path": info.filename,
                 "size_bytes": len(data),
@@ -736,7 +707,8 @@ def build_zip() -> Path:
         "limitations": [
             "This maps exact package members to source bytes or a documented build transformation.",
             "It does not establish legal ownership, rights-holder authority, or legal sufficiency of notices.",
-            "The curated list's entry-level historical origin remains owner-reported and unaudited.",
+            "No bundled adult-domain list is included in this candidate.",
+            "The source archive intentionally excludes historical adult-domain data and generated combined rules.",
             "The AI model and imported third-party adult-domain feeds are excluded from this candidate.",
         ],
     }
