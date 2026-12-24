@@ -34,9 +34,12 @@ browser's request and may observe ordinary request metadata.</p>
 
 <h2>2. Page information</h2>
 <p>Depending on the user's enabled keyword settings, the extension may read the
-current page URL (including path, query and fragment), the document title, and
-a bounded amount of visible page text. These checks occur locally in the
-browser. The page information is not sent to a PornGuard-operated service.</p>
+current page URL (including path, query and fragment, capped at 8,192
+characters), document title (capped at 2,000 characters), and visible
+non-editable text for keyword rules. Each visible-text scan is capped at
+5,000 text nodes and 100,000 characters total. These checks occur locally in
+the browser and require the current privacy disclosure consent. The page
+information is not sent to a PornGuard-operated service.</p>
 
 <h2>3. Local storage and retention</h2>
 <p>The extension stores settings, user-created website and keyword rules,
@@ -44,15 +47,22 @@ activity counters, protection state, and media-verdict memory in browser
 extension storage. Media-verdict memory is keyed by media URL and contains
 local verdict metadata. The implementation applies a 30-day maximum age
 before a record is treated as expired. A media URL may remain in local
-extension storage during that period. Users can clear extension data through
-browser controls; browser behavior governs cleanup on uninstall.</p>
+extension storage during that period. The popup's "Clear all local data &
+revoke consent" control deletes extension-managed settings, user rules,
+activity, media memory, and dynamic blocking rules, turns protection off, and
+revokes consent. It retains only a minimal disabled settings record and an
+unaccepted onboarding record. Users may also remove the extension; browser
+behavior governs uninstall cleanup.</p>
 
 <h2>4. Network behavior</h2>
 <p>Remote blocklist updates and signed updates are disabled in this candidate.
-The reviewed code does not configure telemetry, analytics, or a remote
-moderation endpoint. Ordinary website requests and media retrieval from
-original website hosts may still occur. The model and ONNX Runtime assets are
-bundled with the candidate; model weights are not downloaded at runtime.</p>
+Media classification may fetch an HTTP(S) image URL from the original media
+host with browser credentials omitted, no referrer, and no-store caching.
+Redirects may be followed by the browser. The model and ONNX Runtime assets
+are bundled and loaded from extension-local URLs; model weights are not
+downloaded from a model publisher at runtime. The reviewed source does not
+configure telemetry, analytics, or a remote moderation endpoint. Ordinary
+website requests and media retrieval from original website hosts may still occur.</p>
 
 <h2>5. Website rules and permissions</h2>
 <p>No default adult-domain list is bundled. Users may add their own website
