@@ -10,7 +10,7 @@ We are completing a separate review of the training-data provenance for the exac
 
 Could you please clarify or provide the following for training run s1-v5.1-nano and the immutable revision used for the FP32 ONNX export?
 
-1. A complete source/dataset manifest with image counts by dataset and subset, reconciling to the model card's reported 265,553 real and 248,517 synthetic/rendered training images.
+1. A complete source/dataset manifest with image counts by dataset and subset, reconciling to the exact total and category counts for training run s1-v5.1-nano. Please do not rely on counts for a different model variant.
 2. The applicable license, terms, or permission basis for each source and subset, specifically covering the training use and commercial deployment of the resulting model.
 3. For sources whose images are not redistributed, the rights basis relied on for training, including any relevant terms, restrictions, opt-out handling, or exclusions.
 4. Whether CREDITS.jsonl.gz is intended to cover every image requiring attribution. Our inventory parsed 62,376 image-level records and 15 dataset-level records; 31,481 image-level records have no license_url, 376 have no author field, and 97 have no credit field. Please explain how those records are covered and whether a more complete manifest is available.
