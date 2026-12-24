@@ -193,7 +193,11 @@ def check_package() -> dict:
                      "media url", "not uploaded", "operator's legal identity",
                      'credentials: "omit"', 'referrerpolicy: "no-referrer"',
                      "client ip address", "failed inference",
-                     "not counted as a successful clean verdict"):
+                     "not counted as a successful clean verdict",
+                     "host permission", "all urls", "all frames",
+                     "5,000 text nodes", "document title",
+                     "query and fragment", "aggregate activity counters",
+                     "no automatic age limit"):
             require(term in privacy, f"privacy notice missing {term}")
 
         package_records = metadata.get("members", [])
