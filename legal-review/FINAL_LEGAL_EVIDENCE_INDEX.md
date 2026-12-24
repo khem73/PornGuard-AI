@@ -155,3 +155,19 @@ Evidence limitations: current Freebuff terms/privacy are future-effective relati
 
 No private account records, contracts, provider responses, or eligibility findings were invented or added. No external messages were sent. Legal flags remain unchanged; public distribution remains NO-GO.
 
+## 9. Deeper four-blocker investigation (24 December 2026)
+
+| Artifact | Path | Status |
+|---|---|---|
+| Public-source evidence and eight-commit API audit | legal-review/FOUR_OPEN_BLOCKERS_PUBLIC_SOURCE_EVIDENCE.md | Added individual GitHub commit API metadata for all eight Freebuff-attributed SHAs; historical terms scope and limitations recorded |
+| Updated evidence exhaustion audit | legal-review/FOUR_OPEN_BLOCKERS_EVIDENCE_EXHAUSTION_AUDIT.md | Added primary GitHub attribution verification and clarified chronology of 23-Dec draft versus 24-Dec reported support contact |
+| Updated controlling register | FINAL_MASTER_BLOCKER_REGISTER.json | LB-13 description reconciled to GitHub API metadata and support-thread evidence gap |
+
+New primary repository evidence:
+- Eight individual GitHub commit API records: each records author and committer email as dev@freebuff.com.
+- Five commits include substantive source/test/tool/report changes; three are SHA-update-only report changes.
+- The public Freebuff Terms and Privacy Policy pages retrieved on 2026-12-24 state an effective date of 2026-12-26, so they are not evidence of historical acceptance during the 2026-12-20 commits.
+- Existing repository terms research records historical output ownership and separate conditional Repository Contribution Terms; account acceptance and selected repository snapshot remain absent.
+
+No blocker was closed. No external email was sent by this pass. No private account records were accessed or added. Public distribution remains NO-GO.
+
