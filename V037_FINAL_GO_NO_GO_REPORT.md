@@ -1,36 +1,41 @@
 # PornGuard AI V037 — Final GO / NO-GO Report
 
+Updated: 24 December 2026 after PR #6 and PR #7 were merged.
+
 ## Gate results
 
 | Gate | Decision |
 |---|---|
-| Reproducible package | PASS |
-| Artifact security | PASS |
-| Edge regression | PASS (suites green on V036 identical code; candidate has no code change) |
-| Website acceptance | BLOCKED (corporate proxy policy, 127.0.0.1:8888) |
-| Edge lifecycle | PASS |
-| CI | PASS (push run https://github.com/khem73/PornGuard-AI/actions/runs/50504160630; PR run https://github.com/khem73/PornGuard-AI/actions/runs/50504146238) |
-| Permissions/privacy | CLEAR |
-| Third-party rights | CLEAR (with conditions: StevenBlack upstream commit pinning; oisd licence text match) |
-| Microsoft policy compatibility | UNCERTAIN (content-filtering extension naming adult content; clarification route documented) |
-| Store listing | READY |
-| Production submission | OWNER APPROVAL REQUIRED |
+| Reproducible public package | PASS — CI generated and verified a 47-member public ZIP |
+| Artifact security | PASS — ZIP validator and negative archive tests passed |
+| Edge regression | PASS — prior V036 suites remain valid on identical extension code |
+| Website acceptance | PASS — clean GitHub Actions Edge run 51569502766 |
+| Blocklist source fingerprinting | PASS — build-time hashes and counts are generated and validated |
+| Privacy disclosure accuracy | PASS — model-free privacy policy tests passed |
+| Support URL | SET — public project issue tracker |
+| Privacy policy URL | SET — public repository policy page |
+| Third-party redistribution rights | NO-GO — source attribution and license conditions remain unresolved |
+| Microsoft policy compatibility | UNCERTAIN — external clarification has not been received |
+| Publisher identity/contact | OWNER INPUT REQUIRED |
+| Production submission | NO-GO |
 
-## Blocking items before submission
+## Technical changes merged
 
-- Website acceptance suite remains BLOCKED in this environment.
-- Microsoft policy compatibility for a content blocker that names adult content
-  is not guaranteed; use the Partner Center support form for clarification.
-- Owner must provide support URL, privacy policy URL and publisher details.
-- Owner must approve actual submission.
+- PR #6: pins one upstream list source to an immutable revision and records SHA-256, byte count and parsed-domain count for each downloaded source.
+- PR #7: corrects model-free privacy disclosures, retires stale model-backed store copy and obsolete remote-update instructions, sets public support/privacy URLs, adds regression tests, and runs the Website Manager acceptance suite in a clean Edge CI environment.
 
-## Non-blocking conditions
+Merged commits:
+- PR #6: `506b775381fa0db186d6743037c0ba07d7b5514b`
+- PR #7: `06e166d564e4a2b0dc89b37ee0bc4922c859a8f1`
 
-- StevenBlack and oisd upstream commit pinning should be closed before submission.
-- Alarms permission is retained for timer lock and rule repair; justified.
+## Remaining release blockers
+
+1. **Third-party rights are not established.** The generated package contains data from two external sources. One source now has a pinned revision, but the generator discards its embedded upstream attribution comments when producing the rules. The other source is mutable; its build-time hash is recorded, but its exact upstream revision and redistribution permission are not established. The bundled license text must not be treated as proof of permission without matching upstream evidence.
+2. **Microsoft policy clarification is outstanding.** Internal review cannot guarantee that the store will accept the product's stated purpose. A response from Partner Center is still required.
+3. **Publisher identity and contact details are missing.** These must exactly match the actual publisher account. They have not been guessed or invented.
+4. **Owner submission approval remains outstanding.** The exact package, listing and publisher details must be reviewed in Partner Center before submission.
+5. **The public beta is model-free.** Image/video AI inference is not included. The model-backed route remains blocked by unresolved model rights; this report does not authorize its redistribution.
 
 ## Decision
 
-Production candidate is prepared and internally green. It is not submission-ready
-until the owner reviews the policy audit, package and listing and authorizes
-submission. No submission or release has been made.
+**NO-GO for public store submission at this time.** Technical acceptance and package validation now pass, but legal rights, external policy clarification and publisher-account details are not closed. No store submission or public release has been made.
