@@ -1,4 +1,5 @@
 // Versioned first-run onboarding state for PornGuard AI.
+// Disclosure v2 explicitly covers page keyword scopes, sampled video, and original-host metadata.
 
 import { MODEL_FREE, MODEL_FREE_REASON } from "./ai_config.js";
 import { getSettings, saveSettings, applyProtectionProfile } from "./settings.js";
