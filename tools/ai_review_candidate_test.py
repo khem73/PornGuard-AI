@@ -201,7 +201,7 @@ def check_package() -> dict:
                     f"consent revocation must clear {key}")
         require("Your saved settings, website block/allow lists and keyword rules are kept" in dashboard,
                 "deletion disclosure must explain preserved user settings and rules")
-        require("page-workload statistics" in onboarding_html and "clear local scan records" in onboarding_html,
+        require("page-workload statistics" in onboarding_html and "delete local scan records" in onboarding_html,
                 "onboarding privacy disclosure must describe the combined deletion control")
         require("if (!privacyConsent) return statsChain;" in content and
                 "generation !== scanGeneration" in content,
