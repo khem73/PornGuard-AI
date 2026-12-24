@@ -11,7 +11,7 @@ const edgeDisclosure = read("../legal-review/EDGE_ADDONS_PRIVACY_DECLARATIONS.md
 const hostedPolicy = read("../store/privacy.html");
 
 const version = (source) => {
-  const match = source.match(/PRIVACY_DISCLOSURE_VERSION\\s*=\\s*(\\d+)/);
+  const match = source.match(/PRIVACY_DISCLOSURE_VERSION\s*=\s*(\d+)/);
   return match ? Number(match[1]) : null;
 };
 
@@ -26,7 +26,7 @@ for (const [label, source] of [
 ]) {
   assert.match(source, /page (?:address|URL)/i, label + ": disclose page URL processing");
   assert.match(source, /visible non-editable text/i, label + ": disclose visible-text keyword processing");
-  assert.match(source, /sampled video/i, label + ": disclose sampled video processing");
+  assert.match(source, /(sampled video|video is sampled)/i, label + ": disclose sampled video processing");
   assert.match(source, /IP address/i, label + ": disclose original-host request metadata");
   assert.match(source, /local/i, label + ": describe local processing");
 }
