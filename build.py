@@ -55,7 +55,7 @@ REQUIRED_MODEL_BACKED = [
     "commitment.js", "site_export.js", "shorts_settings.js", "activity.js",
     "ai_status.js", "rules.js", "policy.js", "evidence.js", "queue.js", "domains.js",
     "psl_data.js", "keywords.js", "ai_config.js", "model_nudenet.js", "categories.json",
-    "blocklist.txt", "blocklist-meta.json", "rules/adult.json", "offscreen.html",
+    "blocklist.txt", "blocklist-meta.json", "offscreen.html",
     "offscreen.js", "engine.js", "policy.js", "evidence.js", "queue.js",
     "provider_factory.js", "icons/icon16.png", "icons/icon32.png", "icons/icon48.png",
     "icons/icon128.png", "LICENSE", "THIRD_PARTY_NOTICES.md",
@@ -64,8 +64,6 @@ REQUIRED_MODEL_BACKED = [
 
 PUBLIC_REQUIRED_EXTRA = [
     "third_party_licenses/public_suffix_list-LICENSE.txt",
-    "third_party_licenses/StevenBlack-hosts-license.txt",
-    "third_party_licenses/oisd-LICENSE.txt",
 ]
 
 
@@ -138,17 +136,9 @@ export const MODEL_FREE_REASON = "model-not-bundled";
 
 PUBLIC_NOTICES = """# Third-party notices for the PornGuard AI model-free public beta
 
-This model-free public beta contains no NudeNet model weights and no ONNX
-Runtime files. AI image detection and video analysis are unavailable.
-
-## NudeNet model - licence status: UNRESOLVED / BLOCKED
-
-The full production package would bundle the NudeNet 320n model
-(models/nudenet-320n.onnx, SHA-256
-c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f), whose
-weight licence and training-data rights are unresolved. This public beta
-excludes that model and its inference runtime. Exclusion is not a licence
-grant and does not clear the remaining package contents.
+This public beta bundles the project-maintained curated domain list only. It
+contains no aggregated third-party adult-domain feeds and no model weights or
+inference runtime. AI image detection and video analysis are unavailable.
 
 ## Public Suffix List
 
@@ -159,14 +149,11 @@ d55ac0cfb7319178f9a0fa26a12a5d259a553226, snapshot SHA-256
 The vendored snapshot licence text lives in
 third_party_licenses/public_suffix_list-LICENSE.txt.
 
-## Adult domain lists
+## Project-maintained domain list
 
-The packaged adult-domain lists keep their upstream credits and licences:
-
-- StevenBlack/hosts porn-only (MIT, plus upstream licences). Licence text:
-  third_party_licenses/StevenBlack-hosts-license.txt.
-- oisd nsfw (GPL-3.0). Licence text:
-  third_party_licenses/oisd-LICENSE.txt.
+The packaged curated list is maintained in this project repository and is
+licensed with the project under AGPL-3.0. No third-party aggregate list is
+included in this public package.
 
 ## Project licence
 
@@ -240,7 +227,20 @@ def prepare_stage(profile: str) -> int:
         if os.path.isfile(psl_source):
             shutil.copyfile(psl_source, os.path.join(third_party_dir, "public_suffix_list-LICENSE.txt"))
 
-        # StevenBlack and oisd notices are already packaged in extension/third_party_licenses.
+        # Exclude the uncleared third-party aggregate list from the public artifact.
+        # Keep the project-maintained curated list; no third-party feed is bundled.
+        external_rules = os.path.join(ext_out, "rules", "adult.json")
+        if os.path.isfile(external_rules):
+            os.remove(external_rules)
+        with open(os.path.join(ext_out, "blocklist-meta.json"), "w", encoding="utf-8", newline="\n") as fh:
+            json.dump({
+                "count": 0,
+                "rules": 0,
+                "sources": [],
+                "source_records": [],
+                "policy": "third-party-feeds-excluded-from-public-build",
+            }, fh, indent=2)
+            fh.write("\n")
         for name in ("models", "vendor"):
             path = os.path.join(ext_out, name)
             if os.path.isdir(path):
@@ -291,6 +291,8 @@ def prepare_stage(profile: str) -> int:
         manifest["name"] = "PornGuard AI - Model-Free Public Beta"
         manifest["description"] = "Blocks listed adult sites and URL keywords. AI image and video detection are not included."
         manifest["permissions"] = [p for p in manifest.get("permissions", []) if p != "offscreen"]
+        # The public package must not activate a ruleset generated from uncleared feeds.
+        manifest.pop("declarative_net_request", None)
         csp = manifest.get("content_security_policy") or {}
         csp["extension_pages"] = "script-src 'self'; object-src 'self'"
         manifest["content_security_policy"] = csp
@@ -428,15 +430,17 @@ def cmd_check(args: argparse.Namespace) -> int:
     try:
         with open(os.path.join(ext, "blocklist-meta.json"), encoding="utf-8") as fh:
             big = json.load(fh)
-        if big.get("count", 0) < 1000:
+        if profile == "public":
+            if big.get("count") != 0 or big.get("rules") != 0 or big.get("source_records") != []:
+                problems.append("public blocklist metadata must prove that no third-party feeds are bundled")
+            else:
+                print(f"blocked sites: {domains} project-maintained curated domains; third-party feeds excluded")
+        elif big.get("count", 0) < 1000:
             problems.append("blocklist-meta.json has too few domains")
         else:
             print(f"blocked sites: {domains} curated + {big['count']} in the big ruleset ({big['rules']} rules)")
     except Exception as exc:
         problems.append(f"blocklist-meta.json is missing or not valid JSON: {exc}")
-
-    if not manifest.get("declarative_net_request", {}).get("rule_resources"):
-        problems.append("manifest.json has no declarative_net_request rule_resources")
 
     size = folder_size(ext)
     print(f"package size: {human(size)}")
@@ -460,6 +464,17 @@ def cmd_check(args: argparse.Namespace) -> int:
             for kw in ("NudeNet", "UNRESOLVED", "Public Suffix List"):
                 if kw not in txt:
                     problems.append(f"public profile notices missing keyword: {kw}")
+        # The public artifact must not contain the uncleared third-party feeds,
+        # their generated rules, or their licence files as a substitute for permission.
+        for name in (
+            "rules/adult.json",
+            "third_party_licenses/StevenBlack-hosts-license.txt",
+            "third_party_licenses/oisd-LICENSE.txt",
+        ):
+            if os.path.exists(os.path.join(ext, name)):
+                problems.append(f"public profile must exclude uncleared third-party feed asset: {name}")
+        if manifest.get("declarative_net_request", {}).get("rule_resources"):
+            problems.append("public profile must not activate a third-party static ruleset")
         # Required notice files.
         for name in PUBLIC_REQUIRED_EXTRA:
             if not os.path.isfile(os.path.join(ext, name)):
