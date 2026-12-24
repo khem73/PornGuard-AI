@@ -140,6 +140,8 @@ Build profile: model-backed, no-default-domain-feed
   rules/adult.json contains an empty array.
 - Removes unused OISD and StevenBlack licence files because no data from those
   feeds is shipped in this candidate.
+- Excludes dormant legacy NudeNet and Owen experimental adapter modules from
+  the candidate package; only the active NotSoSafety provider is shipped.
 - Retains model, ONNX Runtime, Emscripten/musl, and Public Suffix List notices.
 - Adds candidate-specific privacy and third-party notices.
 - Training-data, ownership, source-offer, privacy/store, and independent-review
@@ -171,6 +173,24 @@ def prepare_ai_candidate() -> Path:
     if build.prepare_stage(PROFILE) != 0:
         raise RuntimeError("model-backed staging failed")
     ext = STAGE
+
+    # This candidate has one active provider (NotSoSafety). Do not ship dormant
+    # legacy detector/provider modules in the review ZIP or its corresponding
+    # source archive. Keep the repository history intact; this is package
+    # minimization, not a claim about historical rights.
+    for rel in ("engine.js", "model_owen_xs.js", "provider_factory_experimental.js"):
+        legacy = ext / rel
+        if legacy.is_file():
+            legacy.unlink()
+
+    # Remove a stale performance comment that named the retired NudeNet path.
+    offscreen_path = ext / "offscreen.js"
+    offscreen_text = offscreen_path.read_text(encoding="utf-8")
+    offscreen_text = offscreen_text.replace(
+        "Measured warm NudeNet inference in",
+        "Measured warm model inference in",
+    )
+    write_text(offscreen_path, offscreen_text)
 
     model_path = ext / "models" / build.MODEL_NAME
     require_file(model_path)
@@ -264,7 +284,7 @@ def prepare_ai_candidate() -> Path:
     write_text(ext / "MODIFICATIONS.md", MODIFICATIONS)
 
     required = [
-        "offscreen.html", "offscreen.js", "engine.js", "model_notsosafety.js",
+        "offscreen.html", "offscreen.js", "model_notsosafety.js",
         "models/notsosafety-nano.onnx", "vendor/ort/ort.wasm.min.mjs",
         "vendor/ort/ort-wasm-simd-threaded.mjs", "vendor/ort/ort-wasm-simd-threaded.wasm",
         "third_party_licenses/onnxruntime-LICENSE.txt",
