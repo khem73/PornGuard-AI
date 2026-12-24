@@ -124,10 +124,9 @@ Relevant test files present in the baseline tree include:
 - `tools/manifest_security_test.mjs`
 - `tools/classification_contract_v2_test.mjs`
 - `tools/context_fusion_test.mjs`
-- `tools/temporal* ` (verify exact path names in tree before execution)
 - browser/exact-package acceptance assets under `tools/exact_zip_*`, `tools/package_zip_*`, and the PHASE3 / V03x acceptance reports.
 
-File presence is not evidence that tests currently pass. The replacement must run the applicable suite on its own source and exact package, and tests must be reviewed for copied implementation-derived expectations.
+The historical contributor commit set itself introduced or modified several of the listed tests. They are therefore provenance-affected assets, not automatically reusable clean-room acceptance tests. File presence is not evidence that tests currently pass. A reviewer must screen each test and fixture for copied implementation-derived expectations; the independent replacement should receive newly authored acceptance tests derived from the approved behaviour-only specification. Run any retained legacy tests only as supplemental regression checks after that screening.
 
 ## Required independent reviewer actions
 
