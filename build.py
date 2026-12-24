@@ -306,6 +306,7 @@ def prepare_stage(profile: str) -> int:
             fh.write(PUBLIC_NOTICES)
 
         for filename in (
+            "StevenBlack-hosts-license.txt", "oisd-LICENSE.txt",
             "onnxruntime-LICENSE.txt", "onnxruntime-ThirdPartyNotices.txt",
             "emscripten-LICENSE.txt", "musl-COPYRIGHT.txt", "onnx-LICENSE.txt",
         ):
