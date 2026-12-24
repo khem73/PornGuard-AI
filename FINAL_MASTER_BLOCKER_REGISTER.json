@@ -4,16 +4,16 @@
   "working_branch": "work/ai-production-candidate-20261224",
   "candidate": {
     "name": "PornGuard AI 0.16.0 AI-enabled review candidate",
-    "source_commit": "312c15866d3cfe2f718c7a65b23bd2da45de7b87",
-    "workflow_run": "https://github.com/khem73/PornGuard-AI/actions/runs/51585997061",
+    "source_commit": "4ad9e8c9b035dbf5449c0a5e80e4ed2471389767",
+    "workflow_run": "https://github.com/khem73/PornGuard-AI/actions/runs/51598484653",
     "package_sha256": "d8f3e70465f93d0b5d2cfcbf0465d904c52465371ec40d669d9baaeba3bef56e",
     "package_bytes": 22068408,
     "package_files": 76,
-    "corresponding_source_sha256": "78328bfa2bb488634179fb91ed004077a54cf5ec9920bee608dd8909f63c80a5",
-    "corresponding_source_bytes": 335849,
-    "corresponding_source_files": 82,
-    "chrome_exact_zip_acceptance": "30/30 PASS",
-    "edge_exact_zip_acceptance": "30/30 PASS",
+    "corresponding_source_sha256": "6c01b4c3433bb850f2825cf697e2a91399725c1edc5220ffff5842c05b519202",
+    "corresponding_source_bytes": 432684,
+    "corresponding_source_files": 84,
+    "chrome_exact_zip_acceptance": "30/30 PASS — Chrome 159.0.8154.59, workflow run 103",
+    "edge_exact_zip_acceptance": "30/30 PASS — Edge 159.0.4402.55, workflow run 103",
     "ai_enabled": true,
     "bundled_default_domain_list": false,
     "user_site_and_keyword_rules": true,
@@ -22,7 +22,7 @@
     "security_message_regressions": "15/15 PASS",
     "manifest_security_regressions": "8/8 PASS",
     "privacy_disclosure_and_network_config_regressions": "PASS",
-    "package_source_mapping": "76/76 PASS",
+    "package_source_mapping": "76/76 PASS — workflow run 103",
     "nonrequired_model_credits_archive_included": false,
     "nonrequired_model_credits_archive_sha256_verified": "0bcfa6cd0e32cf296d7902d4d62450b60d7644369f375124665d0e66e3288cec",
     "inactive_demo_and_experimental_modules_pruned": true,
@@ -31,7 +31,9 @@
     "runtime_privacy_clear_chrome": "PASS — all extension-managed data keys cleared, protection disabled, consent revoked, post-revocation classify skipped",
     "runtime_privacy_clear_edge": "PASS — all extension-managed data keys cleared, protection disabled, consent revoked, post-revocation classify skipped",
     "controlled_media_egress_chrome": "PASS — seeded cookie verified on normal page request; media request and redirect hop omitted Cookie and Referer",
-    "controlled_media_egress_edge": "PASS — seeded cookie verified on normal page request; media request and redirect hop omitted Cookie and Referer"
+    "controlled_media_egress_edge": "PASS — seeded cookie verified on normal page request; media request and redirect hop omitted Cookie and Referer",
+    "corresponding_source_psl_reproducibility": "PASS — pinned PSL snapshot and generator included; exact SHA-256 enforced by source-archive test",
+    "source_similarity_audit": "PARTIAL PASS — exact PSL upstream snapshot match; ONNX Runtime artifacts pinned and notices verified; NotSoSafety adapter interface relationship reviewed; targeted GitHub code searches found no matches for distinctive implementation strings; full source-wide clone/similarity scan remains open"
   },
   "public_distribution_authorized": false,
   "training_data_cleared": false,
@@ -109,8 +111,8 @@
     },
     {
       "id": "LB-15",
-      "status": "OPEN — SOURCE-LEVEL SIMILARITY REVIEW REQUIRED",
-      "description": "No adequate source-level third-party similarity/reproduction audit has been completed."
+      "status": "OPEN — PARTIAL PASS; COMPLETE SOURCE-WIDE SIMILARITY REVIEW STILL REQUIRED",
+      "description": "Partial source-level review completed for the exact 0.16.0 candidate at commit 4ad9e8c9b035dbf5449c0a5e80e4ed2471389767. The Public Suffix List snapshot was compared byte-for-byte with its pinned upstream revision; the generated derivative and MPL-2.0 notice are traced. ONNX Runtime Web 1.31.1 artifacts are hash-pinned with MIT/third-party notices. The NotSoSafety adapter was compared to the documented preprocessing and tensor contract; no verbatim copy was established from reviewed material, but the exact upstream loader was not line-compared. Corresponding-source archive was improved to include the pinned PSL snapshot and generator; workflow run 103 passed archive tests and Chrome/Edge exact-ZIP acceptance 30/30 each. Targeted GitHub exact-string searches found no matches for several distinctive implementation strings; generic phrase matches were reviewed and were unrelated. A broad source-wide clone/similarity scan, full review of every source file against relevant corpora, and qualified match disposition remain outstanding."
     },
     {
       "id": "LB-16",
@@ -145,5 +147,5 @@
     "open_evidence_or_review_items": 9,
     "final_distribution_gate_open": 1
   },
-  "note": "Verified current AI-enabled 0.16.0 review candidate: workflow run 101 succeeded on source commit 312c15866d3cfe2f718c7a65b23bd2da45de7b87. The 76-file candidate ZIP SHA-256 is d8f3e70465f93d0b5d2cfcbf0465d904c52465371ec40d669d9baaeba3bef56e (22,068,408 bytes); the 82-file corresponding-source ZIP SHA-256 is 78328bfa2bb488634179fb91ed004077a54cf5ec9920bee608dd8909f63c80a5 (335,849 bytes). Package-to-source mapping passes 76/76. Chrome 159 and Edge 159 each passed 30/30 exact-ZIP checks against the same package hash with zero console errors. Message-boundary regressions pass 15/15; manifest-security regressions pass 8/8. Both browsers passed a controlled media redirect test proving the extension fetch omitted Cookie and Referer on both hops, and a clear-all-local-data test proving local data keys were removed, protection disabled, consent revoked and classification skipped after revocation. URL/page-text bounds and consent guards are in the candidate. LB-19 remains open for live third-party-host network observation, operator privacy commitments and independent review. Training-data rights, contributor ownership, source-level similarity, AI disclosure review and final distribution authorization remain open. Both distribution authorization flags remain false. Technical privacy controls and controlled runtime checks PASS; public distribution remains unauthorized. The currently posted Freebuff Terms page is last updated 2026-11-25 and states an effective date of 2026-12-26; its output-ownership language is not treated as evidence of the terms governing earlier commits."
+  "note": "Workflow run 103 on source commit 4ad9e8c9b035dbf5449c0a5e80e4ed2471389767 succeeded. The 76-file AI review candidate ZIP SHA-256 remains d8f3e70465f93d0b5d2cfcbf0465d904c52465371ec40d669d9baaeba3bef56e (22,068,408 bytes). The updated 84-file corresponding-source ZIP SHA-256 is 6c01b4c3433bb850f2825cf697e2a91399725c1edc5220ffff5842c05b519202 (432,684 bytes); it now includes tools/update_psl_data.py and vendor/public_suffix_list/public_suffix_list.dat, and the exact snapshot SHA is checked by the candidate test. Package/source mapping passes 76/76. Chrome 159.0.8154.59 and Edge 159.0.4402.55 each passed 30/30 exact-ZIP checks with zero console errors. LB-15 has a partial pass for the named upstream components but remains open pending a comprehensive source-similarity scan and qualified disposition. Public distribution remains unauthorized; training data remains uncleared."
 }
