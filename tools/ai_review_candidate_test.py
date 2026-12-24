@@ -110,6 +110,30 @@ def check_package() -> dict:
         require('load: () => import("./model_notsosafety.js")' in factory, "AI model adapter not wired")
         require("let aiUnavailable = true;" not in content, "no-AI lock leaked into AI package")
         require("model_notsosafety.js" in files, "model adapter is missing")
+        require("const MAX_PAGE_URL_TEXT_CHARS = 8192;" in content,
+                "page URL keyword inspection must be character-bounded")
+        require("const MAX_PAGE_TITLE_CHARS = 2000;" in content,
+                "page title keyword inspection must be character-bounded")
+        require("const MAX_VISIBLE_TEXT_CHARS = 100000;" in content,
+                "visible-text keyword inspection must have a total character budget")
+        require("!privacyConsent || !settings.enabled" in content,
+                "title keyword scan must require privacy consent")
+        require("!privacyConsent || !settings.enabled || !document.createTreeWalker" in content,
+                "visible-text scan must require privacy consent")
+        require("node.substringData(0, remaining)" in content,
+                "visible-text scan must read only its remaining character budget")
+        require("clearLocalPrivacyData" in archive.read("message_validation.js").decode("utf-8"),
+                "local-data deletion message must be registered")
+        message_validation = archive.read("message_validation.js").decode("utf-8")
+        require('msg.type === "clearLocalPrivacyData"' in message_validation
+                and 'sender.url.startsWith("chrome-extension://")' in message_validation,
+                "local-data deletion must be restricted to extension pages")
+        popup = archive.read("popup.html").decode("utf-8")
+        popup_js = archive.read("popup.js").decode("utf-8")
+        require('id="clearLocalData"' in popup,
+                "clear-local-data control missing from popup")
+        require("clearLocalPrivacyData" in popup_js and "window.confirm" in popup_js,
+                "clear-local-data control must require explicit confirmation")
         background = archive.read("background.js").decode("utf-8")
         require('const REMOTE_BLOCKLIST_URL = "";' in background,
                 "remote blocklist URL must remain empty in candidate")
@@ -117,6 +141,15 @@ def check_package() -> dict:
                 "remote blocklist updates must remain disabled")
         require("const SIGNED_UPDATES_ENABLED = false;" in background,
                 "signed updates must remain disabled")
+        require('typeof url !== "string" || !url || url.length > 8192' in background,
+                "media URL must have a length and type bound")
+        require('!["http:", "https:"].includes(mediaUrl.protocol)' in background,
+                "media fetch must reject non-HTTP(S) URL schemes")
+        require("mediaUrl.username || mediaUrl.password" in background,
+                "media fetch must reject credential-bearing URLs")
+        require('fetch(url, { credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store" })' in background,
+                "media fetch must omit credentials and referrer")
+
         for forbidden_api in ("navigator.sendBeacon", "new WebSocket", "new EventSource"):
             for source_path in files:
                 if source_path.endswith((".js", ".mjs")) and not source_path.startswith("vendor/"):
