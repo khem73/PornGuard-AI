@@ -319,6 +319,77 @@ async def clear_local_privacy_data_and_verify(browser, popup_url):
             pass
 
 
+
+async def restart_and_verify_privacy_revocation(browser, profile_root, ext_dir, expected_name):
+    """Restart the real browser process and verify cleared consent remains revoked."""
+    extension_id = browser.extension_id
+    prior_console = list(browser.console_messages)
+    try:
+        if browser.ws is not None:
+            await browser.ws.close()
+    except Exception:
+        pass
+    bs.stop(browser)
+
+    restarted = bs.new_browser(profile_root, ext_dir, False, True)
+    try:
+        await restarted.connect()
+        found_id, _, _ = await restarted.find_extension(expected_name)
+        if found_id != extension_id:
+            raise AssertionError(
+                f"extension ID changed across restart: {extension_id!r} -> {found_id!r}"
+            )
+        popup_url = f"chrome-extension://{found_id}/popup.html"
+        created = await restarted.send("Target.createTarget", {"url": popup_url})
+        target_id = created["targetId"]
+        session = await restarted.attach(target_id)
+        try:
+            await restarted.send("Runtime.enable", session=session)
+            await asyncio.sleep(1.0)
+            state = await restarted.evaluate("chrome.storage.local.get(null)", session)
+            consent = await restarted.evaluate(
+                'chrome.runtime.sendMessage({type:"getPrivacyConsent"})', session
+            )
+            engine = await restarted.evaluate(
+                'chrome.runtime.sendMessage({type:"engineStatus"})', session
+            )
+            classify = await restarted.evaluate(
+                'chrome.runtime.sendMessage({type:"classify",url:"https://example.invalid/restart-check.jpg"})',
+                session,
+            )
+            settings = (state or {}).get("settings") or {}
+            onboarding = (state or {}).get("onboarding") or {}
+            disclosure = onboarding.get("privacyDisclosure") or {}
+            forbidden = ("mediaMemory", "activity", "stats", "pageWorkload",
+                         "remoteBlocklist", "remoteStatus")
+            cleared = [key for key in forbidden if key not in (state or {})]
+            result = {
+                "ok": bool(
+                    settings.get("enabled") is False
+                    and settings.get("blockAdult") is False
+                    and disclosure.get("accepted") is False
+                    and isinstance(consent, dict) and consent.get("granted") is False
+                    and isinstance(engine, dict) and engine.get("privacyConsent") is False
+                    and len(cleared) == len(forbidden)
+                    and isinstance(classify, dict) and classify.get("skipped") is True
+                ),
+                "browser_process_restarted": True,
+                "same_extension_id": found_id == extension_id,
+                "settings_disabled": settings.get("enabled") is False and settings.get("blockAdult") is False,
+                "consent_revoked": disclosure.get("accepted") is False and isinstance(consent, dict) and consent.get("granted") is False,
+                "engine_reports_no_consent": isinstance(engine, dict) and engine.get("privacyConsent") is False,
+                "cleared_storage_keys": cleared,
+                "classify_after_restart": classify,
+            }
+        finally:
+            await restarted.send("Target.closeTarget", {"targetId": target_id})
+        restarted.console_messages = prior_console + restarted.console_messages
+        return restarted, result
+    except Exception:
+        bs.stop(restarted)
+        raise
+
+
 def start_controlled_media_server():
     requests = []
     image = make_png(width=128, height=128)
@@ -610,6 +681,9 @@ async def main():
 
         report["results"]["media_egress"] = await verify_media_fetch_privacy(browser, popup_url)
         report["results"]["privacy_clear"] = await clear_local_privacy_data_and_verify(browser, popup_url)
+        browser, report["results"]["privacy_clear_restart"] = await restart_and_verify_privacy_revocation(
+            browser, profile_root, ext_dir, report["extension_name"]
+        )
 
     finally:
         bs.stop(browser)
@@ -632,6 +706,7 @@ async def main():
     check("onboarding available", report["results"].get("onboarding") is not None)
     check("controlled media request follows redirect without Cookie or Referer", isinstance(report["results"].get("media_egress"), dict) and report["results"]["media_egress"].get("ok") is True)
     check("local data deletion and consent revocation work", isinstance(report["results"].get("privacy_clear"), dict) and report["results"]["privacy_clear"].get("ok") is True)
+    check("consent revocation and disabled state survive a real browser-process restart", isinstance(report["results"].get("privacy_clear_restart"), dict) and report["results"]["privacy_clear_restart"].get("ok") is True)
     malformed = report["results"].get("classify_malformed")
     check("malformed input not treated as safe", not (isinstance(malformed, dict) and malformed.get("verdict") == "safe" and not malformed.get("error")))
 
