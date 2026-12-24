@@ -104,19 +104,26 @@ failed inference and is not counted as a successful clean verdict.
 The browser may make a request to the original website or media host to obtain
 media bytes. This is distinct from uploading them to the project.
 
-## Page information
+## Page information and permissions
+The extension requests the `<all_urls>` host permission and injects its
+content script on all URLs and in all frames. This is broad website access.
 Depending on enabled settings, the content script may read the current page
-URL (including path, query and fragment), document title, and bounded visible
-text for keyword rules. Those checks occur locally.
+URL (host, path, query and fragment), document title, and visible text nodes
+for user-configured keyword rules. The visible-text scan checks at most 5,000
+text nodes per scan. These checks happen locally; matched page text is not
+included in aggregate activity counters.
 
 ## Local storage and retention
 The extension stores settings, user-created site and keyword rules, activity
-counters, protection state, and media verdict memory in browser extension
-storage. Media verdict memory is keyed by media URL and includes local verdict
-metadata. The implementation uses a 30-day maximum age before a record is
-treated as expired. A media URL may therefore remain in local extension
-storage during that period. Users can clear extension data through browser
-controls or remove the extension; browser behavior governs uninstall cleanup.
+counters, protection state, numeric page-workload statistics, and media verdict
+memory in browser extension storage. Media verdict memory is keyed by media
+URL and includes local verdict metadata for flagged results. The implementation
+caps this memory at 5,000 URLs and uses a 30-day maximum age for remembered
+verdicts. A flagged media URL may therefore remain in local extension storage
+during that period. Aggregate activity counters have no automatic age limit
+specified by the reviewed implementation; users can reset those counters.
+Users can clear extension data through browser controls or remove the
+extension; browser behavior governs uninstall cleanup.
 
 ## Network behavior
 Remote blocklist updates and signed updates are disabled. The reviewed code
