@@ -251,6 +251,72 @@ async def accept_privacy_through_onboarding(browser, onboarding_url, popup_url):
         "last_engine_status": last_status,
     }
 
+async def clear_local_privacy_data_and_verify(browser, popup_url):
+    """Exercise full local-data deletion and consent revocation in the loaded package."""
+    created = await browser.send("Target.createTarget", {"url": popup_url})
+    target_id = created["targetId"]
+    session = await browser.attach(target_id)
+    try:
+        await browser.send("Runtime.enable", session=session)
+        await asyncio.sleep(0.5)
+        button_present = await browser.evaluate(
+            '!!document.getElementById("clearLocalData")', session
+        )
+        result = await browser.evaluate(
+            'chrome.runtime.sendMessage({type:"clearLocalPrivacyData"})', session
+        )
+        deadline = time.time() + 10.0
+        state = None
+        while time.time() < deadline:
+            state = await browser.evaluate(
+                'chrome.storage.local.get(null)', session
+            )
+            consent = await browser.evaluate(
+                'chrome.runtime.sendMessage({type:"getPrivacyConsent"})', session
+            )
+            engine = await browser.evaluate(
+                'chrome.runtime.sendMessage({type:"engineStatus"})', session
+            )
+            if isinstance(consent, dict) and consent.get("granted") is False:
+                break
+            await asyncio.sleep(0.2)
+        settings = (state or {}).get("settings") or {}
+        onboarding = (state or {}).get("onboarding") or {}
+        disclosure = onboarding.get("privacyDisclosure") or {}
+        forbidden_keys = ("mediaMemory", "activity", "stats", "pageWorkload",
+                          "remoteBlocklist", "remoteStatus")
+        cleared_keys = [key for key in forbidden_keys if key not in (state or {})]
+        classify = await browser.evaluate(
+            'chrome.runtime.sendMessage({type:"classify",url:"https://example.invalid/image.jpg"})',
+            session,
+        )
+        return {
+            "ok": bool(
+                button_present
+                and isinstance(result, dict) and result.get("ok") is True
+                and settings.get("enabled") is False
+                and settings.get("blockAdult") is False
+                and disclosure.get("accepted") is False
+                and isinstance(consent, dict) and consent.get("granted") is False
+                and isinstance(engine, dict) and engine.get("privacyConsent") is False
+                and len(cleared_keys) == len(forbidden_keys)
+                and isinstance(classify, dict) and classify.get("skipped") is True
+            ),
+            "button_present": button_present,
+            "clear_result": result,
+            "settings_disabled": settings.get("enabled") is False and settings.get("blockAdult") is False,
+            "consent_revoked": disclosure.get("accepted") is False and isinstance(consent, dict) and consent.get("granted") is False,
+            "engine_reports_no_consent": isinstance(engine, dict) and engine.get("privacyConsent") is False,
+            "cleared_storage_keys": cleared_keys,
+            "classify_after_revoke": classify,
+        }
+    finally:
+        try:
+            await browser.send("Target.closeTarget", {"targetId": target_id})
+        except Exception:
+            pass
+
+
 async def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--zip", required=True)
@@ -418,6 +484,8 @@ async def main():
             multi_results.append({"rgb": rgb, "result": r})
         report["results"]["classify_multi"] = multi_results
 
+        report["results"]["privacy_clear"] = await clear_local_privacy_data_and_verify(browser, popup_url)
+
         # Model-unavailable behaviour for model-free package: warmUp should report model-free.
         try:
             created = await browser.send("Target.createTarget", {"url": popup_url})
@@ -450,6 +518,7 @@ async def main():
     check("popup available", report["results"].get("popup") is not None)
     check("options available", report["results"].get("options") is not None)
     check("onboarding available", report["results"].get("onboarding") is not None)
+    check("local data deletion and consent revocation work", isinstance(report["results"].get("privacy_clear"), dict) and report["results"]["privacy_clear"].get("ok") is True)
     malformed = report["results"].get("classify_malformed")
     check("malformed input not treated as safe", not (isinstance(malformed, dict) and malformed.get("verdict") == "safe" and not malformed.get("error")))
 
