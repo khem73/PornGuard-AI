@@ -185,7 +185,7 @@ def main() -> int:
         source_kind = "hosts" if hosts_style else "plain"
         parsed_domains = sorted(parse(source_kind, raw_list))
         assert set(parsed_domains) == set(domains), "compiled rules differ from included curated input"
-        assert sha256_bytes(raw_list_bytes) == source.get("sha256")
+        assert sha256_bytes(raw_list_bytes) == source.get("snapshot_sha256")
 
         asset_record = load_json(zf.read("CANDIDATE_ASSET_PROVENANCE.json"), "candidate asset provenance")
         assert asset_record.get("generator") == "tools/generate_candidate_icons.py"
