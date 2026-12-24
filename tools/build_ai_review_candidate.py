@@ -93,6 +93,14 @@ the original media URL without browser credentials, then processed locally.
 Media inputs and model outputs are not uploaded to a PornGuard-operated
 moderation service.
 
+Every image fetch uses `credentials: "omit"` and
+`referrerPolicy: "no-referrer"`. The extension does not send the browser's
+cookies or the page URL as a Referer header to the media host. The host still
+receives the requested media URL and may observe ordinary connection metadata,
+including the client IP address. Media that requires an authenticated browser
+session may fail to load for classification. A failed fetch is recorded as a
+failed inference and is not counted as a successful clean verdict.
+
 The browser may make a request to the original website or media host to obtain
 media bytes. This is distinct from uploading them to the project.
 
