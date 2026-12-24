@@ -186,13 +186,77 @@ def check_package() -> dict:
             "extension/PRIVACY_NOTICE.md", "extension/MODIFICATIONS.md",
             "extension/third_party_licenses/notsosafety/LICENSE",
             "extension/third_party_licenses/notsosafety/NOTICE",
+            "extension/vendor/ort/ort.wasm.min.mjs",
+            "extension/vendor/ort/ort-wasm-simd-threaded.mjs",
         }
         require(source_required <= source_names,
                 f"source archive missing: {sorted(source_required - source_names)}")
         require(not any(p.lower().endswith((".onnx", ".wasm")) for p in source_names),
                 "third-party binary assets must not be represented as project source")
+        require("extension/vendor/ort/ort.wasm.min.mjs" in source_names,
+                "ONNX Runtime Web JavaScript loader source missing")
+        require("extension/vendor/ort/ort-wasm-simd-threaded.mjs" in source_names,
+                "ONNX Runtime Web threaded JavaScript loader source missing")
         require("extension/blocklist.txt" in source_names, "empty candidate blocklist source missing")
         require(source.read("extension/blocklist.txt") == b"", "source archive blocklist is not empty")
+
+        # Verify the complete corresponding-source manifest itself.
+        source_manifest = json.loads(source.read("SOURCE_ARCHIVE_MANIFEST.json"))
+        source_records = {item["path"]: item for item in source_manifest.get("files", [])}
+        require(set(source_records) == source_names - {"SOURCE_ARCHIVE_MANIFEST.json"},
+                "source archive manifest does not enumerate every source member")
+        for path, record in source_records.items():
+            data = source.read(path)
+            require(record.get("size_bytes") == len(data), f"source file size mismatch: {path}")
+            require(record.get("sha256") == sha(data), f"source file hash mismatch: {path}")
+
+        # Every package member must map to byte-identical corresponding source,
+        # except the pinned third-party ONNX model and WASM binary.
+        package_records = {item["path"]: item for item in metadata.get("members", [])}
+        source_mapping = metadata.get("source_mapping", [])
+        require(len(source_mapping) == len(package_records),
+                "package/source mapping count mismatch")
+        mapping_by_package = {item.get("package_path"): item for item in source_mapping}
+        require(set(mapping_by_package) == set(package_records),
+                "package/source mapping paths do not match candidate ZIP")
+        external = {
+            "models/notsosafety-nano.onnx": (
+                "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+                19870256,
+            ),
+            "vendor/ort/ort-wasm-simd-threaded.wasm": (
+                "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d",
+                14848852,
+            ),
+        }
+        for package_path, package_record in package_records.items():
+            mapping = mapping_by_package[package_path]
+            kind = mapping.get("kind")
+            if package_path in external:
+                expected_hash, expected_size = external[package_path]
+                require(kind == "separately-licensed-third-party-binary",
+                        f"external binary classification mismatch: {package_path}")
+                require(mapping.get("source_archive_path") is None,
+                        f"external binary incorrectly maps to project source: {package_path}")
+                require(package_record.get("sha256") == expected_hash,
+                        f"external binary hash mismatch in package manifest: {package_path}")
+                require(package_record.get("size_bytes") == expected_size,
+                        f"external binary size mismatch in package manifest: {package_path}")
+                require(f"extension/{package_path}" not in source_names,
+                        f"external binary unexpectedly present in project source archive: {package_path}")
+            else:
+                source_path = f"extension/{package_path}"
+                require(kind == "corresponding-project-or-vendored-source",
+                        f"unexpected source mapping type: {package_path}")
+                require(mapping.get("source_archive_path") == source_path,
+                        f"source mapping target mismatch: {package_path}")
+                require(source_path in source_names,
+                        f"package member missing corresponding source: {package_path}")
+                data = source.read(source_path)
+                require(sha(data) == package_record.get("sha256"),
+                        f"package/source hash mismatch: {package_path}")
+                require(len(data) == package_record.get("size_bytes"),
+                        f"package/source size mismatch: {package_path}")
 
     return {
         "package_sha256": sha(PACKAGE.read_bytes()),
