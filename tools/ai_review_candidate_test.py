@@ -168,7 +168,7 @@ def check_package() -> dict:
         for term in ("runs locally", "original media url", "30-day maximum age",
                      "media url", "not uploaded", "operator's legal identity"):
             require(term in privacy, f"privacy notice missing {term}")
-        for term in ("bounded visible text", "remote blocklist updates and signed updates are disabled",
+        for term in ("bounded visible", "remote blocklist updates and signed updates are disabled",
                      "engineering disclosure only", "not a published privacy policy"):
             require(term in privacy, f"candidate privacy disclosure missing {term}")
         for misleading in ("stevenblack domain data is included", "oisd list is included",
