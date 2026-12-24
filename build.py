@@ -431,15 +431,10 @@ def cmd_check(args: argparse.Namespace) -> int:
     try:
         with open(os.path.join(ext, "blocklist-meta.json"), encoding="utf-8") as fh:
             big = json.load(fh)
-        if profile == "public":
-            if big.get("count") != 0 or big.get("rules") != 0 or big.get("source_records") != []:
-                problems.append("public blocklist metadata must prove that no third-party feeds are bundled")
-            else:
-                print(f"blocked sites: {domains} project-maintained curated domains; third-party feeds excluded")
-        elif big.get("count", 0) < 1000:
-            problems.append("blocklist-meta.json has too few domains")
+        if big.get("count") != 0 or big.get("rules") != 0 or big.get("source_records") != [] or big.get("sources") != []:
+            problems.append("blocklist metadata must prove that no third-party feeds are bundled")
         else:
-            print(f"blocked sites: {domains} curated + {big['count']} in the big ruleset ({big['rules']} rules)")
+            print(f"blocked sites: {domains} project-maintained curated domains; third-party feeds excluded")
     except Exception as exc:
         problems.append(f"blocklist-meta.json is missing or not valid JSON: {exc}")
 
