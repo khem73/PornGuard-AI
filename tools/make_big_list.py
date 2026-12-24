@@ -19,11 +19,12 @@ adult words and the AI picture check cover the rest.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
 import urllib.request
-from datetime import date
+from datetime import date, datetime, timezone
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXT = os.path.join(BASE, "extension")
@@ -34,14 +35,17 @@ OUT_META = os.path.join(EXT, "blocklist-meta.json")
 SOURCES = [
     (
         "StevenBlack/hosts porn-only",
-        "https://raw.githubusercontent.com/StevenBlack/hosts/master/"
+        "https://raw.githubusercontent.com/StevenBlack/hosts/"
+        "a32cbe1bc579091a6250b3907702669ad879bd1b/"
         "alternates/porn-only/hosts",
         "hosts",
+        "a32cbe1bc579091a6250b3907702669ad879bd1b",
     ),
     (
         "oisd nsfw",
         "https://nsfw.oisd.nl/domainswild",
         "plain",
+        None,  # Mutable endpoint; downloaded bytes are fingerprinted below.
     ),
 ]
 
@@ -91,13 +95,25 @@ def parse(kind: str, text: str) -> set[str]:
 def main() -> None:
     known = curated()
     domains: set[str] = set()
-    for title, url, kind in SOURCES:
+    source_records = []
+    for title, url, kind, revision in SOURCES:
         print(f"reading {title}: {url}")
         req = urllib.request.Request(url, headers={"User-Agent": "PornGuardAI/1.0"})
         with urllib.request.urlopen(req, timeout=180) as res:
-            text = res.read().decode("utf-8", "replace")
-        found = parse(kind, text)
-        print(f"  {len(found)} domains")
+            raw = res.read()
+        source_text = raw.decode("utf-8", "replace")
+        found = parse(kind, source_text)
+        source_records.append(
+            {
+                "name": title,
+                "url": url,
+                "upstream_revision": revision,
+                "sha256": hashlib.sha256(raw).hexdigest(),
+                "bytes": len(raw),
+                "parsed_domains": len(found),
+            }
+        )
+        print(f"  {len(found)} domains; sha256={source_records[-1]['sha256']}")
         domains |= found
 
     domains -= known
@@ -125,7 +141,9 @@ def main() -> None:
         "count": len(ordered),
         "rules": len(rules),
         "updated": date.today().isoformat(),
-        "sources": [title for title, _, _ in SOURCES],
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "sources": [title for title, _, _, _ in SOURCES],
+        "source_records": source_records,
     }
     with open(OUT_META, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(meta, fh, indent=2)
