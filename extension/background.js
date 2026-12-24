@@ -142,6 +142,7 @@ function validateProviderResult(result, sensitivity, settings = {}) {
 let memoryLoading = null;
 let saveTimer = null;
 let memorySavePromise = Promise.resolve();
+let memoryClearGeneration = 0;
 let creating = null;
 let rulesTimer = null;
 
@@ -524,13 +525,19 @@ async function loadMemory() {
 
 function scheduleSave() {
   if (saveTimer) return;
-  // Never queue a memory write without consent.
+  // A revocation can race this asynchronous consent refresh. Any save queued
+  // before the clear operation captures an old generation and is discarded.
+  const scheduledGeneration = memoryClearGeneration;
   refreshConsentState().then((consent) => {
-    if (!consent) return;
+    if (!consent || scheduledGeneration !== memoryClearGeneration) return;
     saveTimer = setTimeout(() => {
       saveTimer = null;
+      if (scheduledGeneration !== memoryClearGeneration) return;
       memorySavePromise = memorySavePromise
-        .then(() => saveNow())
+        .then(() => {
+          if (scheduledGeneration !== memoryClearGeneration) return;
+          return saveNow();
+        })
         .catch(() => {});
     }, MEMORY_SAVE_MS);
   }).catch(() => {});
@@ -839,7 +846,8 @@ async function revokeAndClearPrivacyData() {
   await onboarding.resetPrivacyDisclosure();
   await refreshConsentState();
 
-  // Prevent a queued/deferred media-memory write from restoring deleted URLs.
+  // Invalidate every asynchronous save request that began before revocation.
+  memoryClearGeneration += 1;
   if (saveTimer) {
     clearTimeout(saveTimer);
     saveTimer = null;
