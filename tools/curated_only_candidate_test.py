@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail-closed checks for the curated-only, model-free review candidate.
+"""Fail-closed checks for the user-configured-only, model-free review candidate.
 
 This checks the exact ZIP and corresponding-source archive produced by
 tools/build_curated_only_public.py. It does not certify legal ownership,
@@ -52,14 +52,14 @@ def check_png_dimensions(data: bytes, label: str) -> tuple[int, int]:
 
 
 def main() -> int:
-    candidates = sorted(DIST.glob("pornguard-ai-*-public-beta-curated-only.zip"))
+    candidates = sorted(DIST.glob("pornguard-ai-*-public-beta-user-configured-only.zip"))
     if len(candidates) != 1:
-        raise AssertionError(f"expected exactly one curated-only candidate ZIP, found {len(candidates)}")
+        raise AssertionError(f"expected exactly one user-configured-only candidate ZIP, found {len(candidates)}")
     package = candidates[0]
     version = package.name.split("-")[2]
 
-    package_manifest_path = DIST / f"pornguard-ai-{version}-public-beta-curated-only-package-manifest.json"
-    source_archive_path = DIST / f"pornguard-ai-{version}-public-beta-curated-only-corresponding-source.zip"
+    package_manifest_path = DIST / f"pornguard-ai-{version}-public-beta-user-configured-only-package-manifest.json"
+    source_archive_path = DIST / f"pornguard-ai-{version}-public-beta-user-configured-only-corresponding-source.zip"
     sidecar_path = Path(str(package) + ".sha256")
 
     assert package.is_file(), "candidate ZIP missing"
@@ -123,9 +123,10 @@ def main() -> int:
 
         manifest = load_json(zf.read("manifest.json"), "manifest")
         assert manifest.get("manifest_version") == 3
-        assert "site blocking" in manifest.get("name", "").lower()
+        assert "user-configured" in manifest.get("name", "").lower()
         assert "no ai" in manifest.get("name", "").lower()
-        assert "AI image" in manifest.get("description", "")
+        assert "no bundled adult-domain list" in manifest.get("description", "").lower()
+        assert "AI media detection" in manifest.get("description", "")
         assert "offscreen" not in manifest.get("permissions", [])
         assert manifest.get("declarative_net_request", {}).get("rule_resources"), "DNR ruleset missing"
         for resource in manifest["declarative_net_request"]["rule_resources"]:
@@ -189,52 +190,31 @@ def main() -> int:
         assert "ai image and video classification are unavailable" in notices
         modifications = zf.read("MODIFICATIONS.md").decode("utf-8").lower()
         assert "date: 24 december 2026" in modifications
-        assert "only from the project-maintained" in modifications
-        assert "does not read or merge oisd or" in modifications
-        assert "not been independently audited" in modifications
+        assert "empty placeholder" in modifications
+        assert "zero bundled adult-domain rules" in modifications
+        assert "historical project-curated domain inputs" in modifications
         assert "technical evidence, not a legal" in modifications
 
 
         meta = load_json(zf.read("blocklist-meta.json"), "blocklist metadata")
         provenance = load_json(zf.read("blocklist-provenance.json"), "blocklist provenance")
-        assert meta.get("sources") == ["PornGuard AI curated list"]
-        assert len(provenance.get("sources", [])) == 1
-        source = provenance["sources"][0]
-        assert source.get("key") == "project-curated"
-        assert source.get("parsed_domain_count") == meta.get("count")
+        assert meta.get("count") == 0
+        assert meta.get("rules") == 0
+        assert meta.get("sources") == []
+        assert meta.get("default_domain_list_included") is False
+        assert provenance.get("sources") == []
+        assert provenance.get("final_rule_count") == 0
+        assert provenance.get("blocklist_input_size_bytes") == 0
+        assert provenance.get("blocklist_input_sha256") == sha256_bytes(b"")
         assert provenance.get("third_party_domain_feeds_included") is False
+        assert provenance.get("default_domain_list_included") is False
 
         rules = json.loads(zf.read("rules/adult.json").decode("utf-8"))
-        assert isinstance(rules, list) and rules, "static adult rules are empty"
+        assert isinstance(rules, list) and rules == [], "bundled adult-domain rules must be empty"
         domains = []
-        for rule in rules:
-            assert rule.get("action", {}).get("type") == "redirect"
-            condition = rule.get("condition", {})
-            assert condition.get("resourceTypes") == ["main_frame"]
-            assert isinstance(condition.get("requestDomains"), list)
-            assert 1 <= len(condition["requestDomains"]) <= 1000
-            domains.extend(condition["requestDomains"])
-        assert len(domains) == len(set(domains)), "duplicate domains in compiled rules"
-        assert len(domains) == meta.get("count") == provenance.get("final_rule_count")
-
-        # Independently re-parse the included project input and compare the set
-        # of domains, without printing the domain values.
-        from tools.make_big_list import parse
         raw_list_bytes = zf.read("blocklist.txt")
-        raw_list = raw_list_bytes.decode("utf-8")
-        active = [
-            line.strip() for line in raw_list.splitlines()
-            if line.strip() and not line.lstrip().startswith(("#", "!", ";"))
-        ]
-        assert active, "curated blocklist input is empty"
-        hosts_style = all(
-            line.split() and line.split()[0] in ("0.0.0.0", "127.0.0.1")
-            for line in active
-        )
-        source_kind = "hosts" if hosts_style else "plain"
-        parsed_domains = sorted(parse(source_kind, raw_list))
-        assert set(parsed_domains) == set(domains), "compiled rules differ from included curated input"
-        assert sha256_bytes(raw_list_bytes) == source.get("snapshot_sha256")
+        assert raw_list_bytes == b"", "bundled default blocklist must be empty"
+        assert len(domains) == meta.get("count") == provenance.get("final_rule_count") == 0
 
         asset_record = load_json(zf.read("CANDIDATE_ASSET_PROVENANCE.json"), "candidate asset provenance")
         assert asset_record.get("generator") == "tools/generate_candidate_icons.py"
@@ -267,15 +247,31 @@ def main() -> int:
         source_required = {
             "LICENSE",
             "build.py",
-            "extension/blocklist.txt",
             "extension/LICENSE",
             "tools/build_curated_only_public.py",
             "tools/generate_candidate_icons.py",
-            "tools/make_big_list.py",
             "extension/PRIVACY_NOTICE_CURATED_ONLY.md",
         }
         missing = sorted(source_required - source_names)
         assert not missing, f"corresponding source archive missing paths: {missing}"
+        excluded_source_data = {
+            "extension/blocklist.txt",
+            "extension/rules/adult.json",
+            "extension/THIRD_PARTY_NOTICES.md",
+            "extension/third_party_licenses/oisd-LICENSE.txt",
+            "extension/third_party_licenses/StevenBlack-hosts-license.txt",
+        }
+        assert not (excluded_source_data & source_names), "historical domain data/combined rules remain in source archive"
+        assert not any(
+            name.startswith("extension/third_party_licenses/notsosafety/")
+            for name in source_names
+        ), "model licence directory must not be in the no-AI corresponding-source archive"
+        for record in package_manifest.get("package_files", []):
+            source_path = record.get("source_path")
+            if source_path:
+                assert source_path in source_names, f"mapped source is absent from source archive: {source_path}"
+            else:
+                assert record.get("transformer"), f"generated package member lacks a source transformer: {record.get('path')}"
 
     print(json.dumps({
         "status": "PASS — INSPECTION ONLY; NOT LEGAL CLEARANCE OR DISTRIBUTION AUTHORIZATION",
