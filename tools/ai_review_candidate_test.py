@@ -46,6 +46,20 @@ EXPECTED = {
     ),
 }
 
+DISPUTED_CONTRIBUTION_PATHS = {
+    "ai_orchestrator.js",
+    "background.js",
+    "content.css",
+    "content.js",
+    "model_capabilities.js",
+    "model_consensus.js",
+    "moderation_policy.js",
+    "offscreen.js",
+    "policy.js",
+    "settings.js",
+    "temporal_moderation.js",
+}
+
 def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
@@ -57,6 +71,11 @@ def check_package() -> dict:
     for path in (PACKAGE, SOURCE, MANIFEST):
         require(path.is_file(), f"missing build output: {path.name}")
     metadata = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    provenance_manifest = metadata.get("contributor_provenance", {})
+    require(provenance_manifest.get("review_status") == "UNRESOLVED",
+            "manifest must disclose unresolved contributor provenance")
+    require(provenance_manifest.get("public_distribution_authorized") is False,
+            "contributor provenance must not imply distribution authorization")
     require(metadata.get("public_distribution_authorized") is False,
             "candidate must remain unauthorized")
     require(metadata.get("model", {}).get("training_data_cleared") is False,
@@ -70,13 +89,24 @@ def check_package() -> dict:
         require(len(names) == len(set(names)), "duplicate ZIP member paths")
         files = set(names)
 
+        contributor_provenance = json.loads(archive.read("CONTRIBUTOR_PROVENANCE_STATUS.json"))
+        require(contributor_provenance.get("review_status") == "UNRESOLVED",
+                "contributor provenance must remain explicitly unresolved")
+        require(contributor_provenance.get("public_distribution_authorized") is False,
+                "contributor provenance must not authorize distribution")
+        recorded_paths = set(contributor_provenance.get("affected_extension_paths", []))
+        require(recorded_paths == DISPUTED_CONTRIBUTION_PATHS,
+                "disputed contributor path inventory changed; reconcile the rights audit")
+        require(recorded_paths <= files,
+                f"disputed contributor files missing from candidate: {sorted(recorded_paths - files)}")
+
         required = {
             "manifest.json", "background.js", "content.js", "offscreen.html",
             "offscreen.js", "engine.js", "model_notsosafety.js", "ai_config.js",
             "provider_factory.js", "model_provenance.json", "blocklist.txt",
             "blocklist-meta.json", "blocklist-provenance.json",
             "rules/adult.json", "DISTRIBUTION_STATUS.json",
-            "MODEL_DISTRIBUTION_STATUS.json", "CANDIDATE_ASSET_PROVENANCE.json",
+            "MODEL_DISTRIBUTION_STATUS.json", "CANDIDATE_ASSET_PROVENANCE.json", "CONTRIBUTOR_PROVENANCE_STATUS.json",
             "THIRD_PARTY_NOTICES.md",
             "PRIVACY_NOTICE.md", "MODIFICATIONS.md", "LICENSE",
             "vendor/public_suffix_list/LICENSE",
@@ -225,9 +255,16 @@ def check_package() -> dict:
             "extension/third_party_licenses/notsosafety/NOTICE",
             "extension/vendor/ort/ort.wasm.min.mjs",
             "extension/vendor/ort/ort-wasm-simd-threaded.mjs",
+            "extension/CONTRIBUTOR_PROVENANCE_STATUS.json",
         }
         require(source_required <= source_names,
                 f"source archive missing: {sorted(source_required - source_names)}")
+        expected_source_paths = {f"extension/{path}" for path in DISPUTED_CONTRIBUTION_PATHS}
+        require(expected_source_paths <= source_names,
+                f"corresponding source missing disputed contributor paths: {sorted(expected_source_paths - source_names)}")
+        source_provenance = json.loads(source.read("extension/CONTRIBUTOR_PROVENANCE_STATUS.json"))
+        require(source_provenance.get("review_status") == "UNRESOLVED",
+                "corresponding source must preserve unresolved contributor status")
         require(not any(p.lower().endswith((".onnx", ".wasm")) for p in source_names),
                 "third-party binary assets must not be represented as project source")
         require("extension/vendor/ort/ort.wasm.min.mjs" in source_names,
@@ -304,6 +341,8 @@ def check_package() -> dict:
         "source_files": len(source_names),
         "public_distribution_authorized": False,
         "training_data_cleared": False,
+        "contributor_provenance_review_status": "UNRESOLVED",
+        "disputed_contributor_paths_present": len(DISPUTED_CONTRIBUTION_PATHS),
     }
 
 def main() -> int:
