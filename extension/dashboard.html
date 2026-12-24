@@ -183,7 +183,7 @@
             <button id="aiRefresh">Refresh status</button>
           </div>
           <p class="muted" id="aiStatusMsg"></p>
-          <p class="muted">Build type describes the package (model-backed or model-free). Runtime state describes the live engine. Model files in a package do not prove inference is working. AI inference is local; images, frames, page text and matched text are not uploaded to a PornGuard server and are not retained for statistics. To classify a web image, the extension fetches that image from its original media host, which may send the browser's existing credentials or cookies to that host. It does not claim zero network communication.</p>
+          <p class="muted">Build type describes the package (model-backed or model-free). Runtime state describes the live engine. Model files in a package do not prove inference is working. AI inference is local; images, frames, page text and matched text are not uploaded to a PornGuard server and are not retained for statistics. To classify a web image, the extension fetches it from its original media host without sending the browser's cookies, credentials or the page's Referer URL. The media host still receives the request and may observe the requested media URL and ordinary connection metadata, including the client IP address. Media that requires an authenticated session may fail to load. The extension does not claim zero network communication.</p>
         </div>
         <div class="card">
           <h3>Capabilities</h3>
@@ -199,7 +199,7 @@
         </div>
         <div class="card">
           <h3>Engine notes</h3>
-          <p class="muted">Uses the existing local NudeNet model, thresholds and inference path. Model-free builds keep website and keyword filtering and report image scanning as unavailable. Engine runtime metrics describe the current offscreen runtime session; activity totals below persist until reset.</p>
+          <p class="muted">Uses the model bundled with this build and its configured thresholds and local inference path. Model-free builds keep website and keyword filtering and report image scanning as unavailable. Engine runtime metrics describe the current offscreen runtime session; activity totals below persist until reset.</p>
         </div>
       </section>
 
@@ -246,7 +246,7 @@
           <p class="muted" id="settingsNotice"></p>
           <div class="row"><label><input type="checkbox" id="setEnabled" /> Protection master switch</label></div>
           <p class="muted">When off, website rules, keyword checks, Shorts protection and AI image checks stop. Your saved choices are kept.</p>
-          <div class="row"><label><input type="checkbox" id="setBlockAdult" /> Adult content protection (adult websites + AI picture and video checks)</label></div>
+          <div class="row"><label><input type="checkbox" id="setBlockAdult" /> Adult content protection (your site rules + AI image and video checks)</label></div>
           <div class="row"><label><input type="checkbox" id="setSafeSearch" /> Force SafeSearch on supported search engines</label></div>
           <div class="row"><label><input type="checkbox" id="setQuotes" /> Motivational quotes on blocked pages</label></div>
           <div class="row"><label><input type="checkbox" id="setReveal" /> Click to reveal soft (suggestive) content</label></div>
