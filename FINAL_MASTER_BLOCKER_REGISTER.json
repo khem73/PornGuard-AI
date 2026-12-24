@@ -4,8 +4,8 @@
   "working_branch": "work/ai-production-candidate-20261224",
   "candidate": {
     "name": "PornGuard AI 0.16.0 AI-enabled review candidate",
-    "source_commit": "d83262e0a29d4df31f1d4e591b8ba76500ad3c33",
-    "workflow_run": "https://github.com/khem73/PornGuard-AI/actions/runs/51599317013",
+    "source_commit": "cbd417a0c53f16a91765ada36d02f89680c78684",
+    "workflow_run": "https://github.com/khem73/PornGuard-AI/actions/runs/51602353963",
     "package_sha256": "d8f3e70465f93d0b5d2cfcbf0465d904c52465371ec40d669d9baaeba3bef56e",
     "package_bytes": 22068408,
     "package_files": 76,
@@ -22,7 +22,7 @@
     "security_message_regressions": "15/15 PASS",
     "manifest_security_regressions": "8/8 PASS",
     "privacy_disclosure_and_network_config_regressions": "PASS",
-    "package_source_mapping": "76/76 PASS — workflow run 104",
+    "package_source_mapping": "76/76 PASS — workflow run 107 (51602353963)",
     "nonrequired_model_credits_archive_included": false,
     "nonrequired_model_credits_archive_sha256_verified": "0bcfa6cd0e32cf296d7902d4d62450b60d7644369f375124665d0e66e3288cec",
     "inactive_demo_and_experimental_modules_pruned": true,
@@ -147,5 +147,5 @@
     "open_evidence_or_review_items": 4,
     "final_distribution_gate_open": 1
   },
-  "note": "Workflow run 107 completed successfully on source commit cbd417a0c53f16a91765ada36d02f89680c78684. Exact candidate ZIP SHA-256 d8f3e70465f93d0b5d2cfcbf0465d904c52465371ec40d669d9baaeba3bef56e. Chrome 159.0.8154.59 acceptance 31/31 PASS; Edge 159.0.4402.55 acceptance 31/31 PASS. Both reports verify real browser-process restart persistence for consent revocation and disabled state. Build, package inspection, security regressions and exact-ZIP browser acceptance succeeded. LB-19 reclassified from OPEN to CONDITIONAL: candidate engineering privacy tests pass; live-host network observation, operator details, retention commitments and independent review remain external conditions. Public distribution remains unauthorized; training data remains uncleared; AI accuracy remains unestablished. Count reconciliation: LB-03 and LB-04 are counted as closed for the exact 0.16.0 candidate only because the candidate excludes both datasets and their licence files with build/exact-package evidence; historical repository rights are explicitly excluded from this closure. LB-19 engineering portion passed workflow 107 (Chrome 31/31, Edge 31/31) and is conditional only on external privacy evidence/review. Corrected count semantics: the candidate-only LB-03 and LB-04 closures were already included in the five closed items; they were not additional closures. Final totals remain 5 closed, 10 conditional, 4 open evidence/review, 1 final distribution gate."
+  "note": "Workflow run 107 completed successfully on source commit cbd417a0c53f16a91765ada36d02f89680c78684. Exact candidate ZIP SHA-256 d8f3e70465f93d0b5d2cfcbf0465d904c52465371ec40d669d9baaeba3bef56e. Chrome 159.0.8154.59 acceptance 31/31 PASS; Edge 159.0.4402.55 acceptance 31/31 PASS. Both reports verify real browser-process restart persistence for consent revocation and disabled state. Build, package inspection, security regressions and exact-ZIP browser acceptance succeeded. LB-19 reclassified from OPEN to CONDITIONAL: candidate engineering privacy tests pass; live-host network observation, operator details, retention commitments and independent review remain external conditions. Public distribution remains unauthorized; training data remains uncleared; AI accuracy remains unestablished. Count reconciliation: LB-03 and LB-04 are counted as closed for the exact 0.16.0 candidate only because the candidate excludes both datasets and their licence files with build/exact-package evidence; historical repository rights are explicitly excluded from this closure. LB-19 engineering portion passed workflow 107 (Chrome 31/31, Edge 31/31) and is conditional only on external privacy evidence/review. Corrected count semantics: the candidate-only LB-03 and LB-04 closures were already included in the five closed items; they were not additional closures. Final totals remain 5 closed, 10 conditional, 4 open evidence/review, 1 final distribution gate. Candidate baseline refreshed to source commit cbd417a0c53f16a91765ada36d02f89680c78684. Workflow 107 (51602353963) build, inspection, source mapping, Chrome 31/31 and Edge 31/31 all passed; both browser reports verify restart persistence. Candidate ZIP and corresponding-source ZIP hashes remain d8f3e70465f93d0b5d2cfcbf0465d904c52465371ec40d669d9baaeba3bef56e and 6089fd56a6593e80aeeb8fa9a085788a0364b3ff10cd058c9394ac97d35ae821 respectively."
 }
