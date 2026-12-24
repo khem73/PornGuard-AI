@@ -20,6 +20,7 @@ export const ALLOWED_MESSAGE_TYPES = Object.freeze([
   "ruleStatus",
   "forgetMemory",
   "resetPrivacyDisclosure",
+  "revokeAndClearPrivacyData",
   "getPrivacyConsent",
   "signedUpdateStatus",
   "applySignedUpdate",
