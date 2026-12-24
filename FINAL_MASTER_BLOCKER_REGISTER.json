@@ -4,13 +4,13 @@
   "working_branch": "work/ai-production-candidate-20261224",
   "candidate": {
     "name": "PornGuard AI 0.16.0 AI-enabled review candidate",
-    "source_commit": "4ad9e8c9b035dbf5449c0a5e80e4ed2471389767",
-    "workflow_run": "https://github.com/khem73/PornGuard-AI/actions/runs/51598484653",
+    "source_commit": "d83262e0a29d4df31f1d4e591b8ba76500ad3c33",
+    "workflow_run": "https://github.com/khem73/PornGuard-AI/actions/runs/51599317013",
     "package_sha256": "d8f3e70465f93d0b5d2cfcbf0465d904c52465371ec40d669d9baaeba3bef56e",
     "package_bytes": 22068408,
     "package_files": 76,
-    "corresponding_source_sha256": "6c01b4c3433bb850f2825cf697e2a91399725c1edc5220ffff5842c05b519202",
-    "corresponding_source_bytes": 432684,
+    "corresponding_source_sha256": "6089fd56a6593e80aeeb8fa9a085788a0364b3ff10cd058c9394ac97d35ae821",
+    "corresponding_source_bytes": 433122,
     "corresponding_source_files": 84,
     "chrome_exact_zip_acceptance": "30/30 PASS — Chrome 159.0.8154.59, workflow run 103",
     "edge_exact_zip_acceptance": "30/30 PASS — Edge 159.0.4402.55, workflow run 103",
@@ -62,7 +62,7 @@
     {
       "id": "LB-05",
       "status": "CONDITIONAL — EXACT SOURCE ARCHIVE VERIFIED; QUALIFIED REVIEW/OFFER PENDING",
-      "description": "The exact 0.16.0 corresponding-source archive contains 82 files; its archive hash, complete source manifest, and 76-member package-to-source mapping pass exact hash/size checks in workflow run 82. AGPL legal sufficiency and the required source offer/publication method remain subject to qualified review."
+      "description": "The exact 0.16.0 corresponding-source archive was rebuilt and verified in workflow run 104 (source commit d83262e0a29d4df31f1d4e591b8ba76500ad3c33): 84 files, SHA-256 6089fd56a6593e80aeeb8fa9a085788a0364b3ff10cd058c9394ac97d35ae821, 433,122 bytes; the archive manifest and 76-member package-to-source mapping pass exact hash/size checks. The archive now includes the pinned Public Suffix List input snapshot and generator. AGPL legal sufficiency and the required source offer/publication method remain subject to qualified review."
     },
     {
       "id": "LB-06",
@@ -132,7 +132,7 @@
     {
       "id": "LB-19",
       "status": "OPEN — LIVE EXTERNAL NETWORK OBSERVATION, OPERATOR DETAILS AND INDEPENDENT REVIEW REQUIRED",
-      "description": "Candidate engineering controls are implemented and verified in workflow run 101: URL validation (HTTP(S), no userinfo, 8,192-character cap), credential omission/no-referrer/no-store media fetch, URL/title/visible-text bounds with consent gates, explicit clear-all-local-data and consent-revocation control, removal of dynamic/session DNR rules, and storage-write race protection. Chrome 159 and Edge 159 each passed 30/30 exact-ZIP checks with zero console errors. Both browsers confirmed a seeded cookie was available to an ordinary page request but omitted from the extension media request and its redirect hop; both confirmed storage deletion and consent revocation. This controlled loopback test is not live observation against a real third-party media host or all browser traffic. Final privacy policy remains OPEN pending real-host network observation, operator identity/address/support/privacy contacts, approved retention commitments, deletion/revocation verification across restart, and independent privacy/store review."
+      "description": "Candidate engineering controls and controlled Chrome/Edge tests remain verified. Additional workflow-104 regression checks now assert that clearLocalPrivacyData deletes prior local storage, persists disabled settings and a default non-consented onboarding record, refreshes in-memory consent, and that browser startup reapplies rules from the persisted settings. Workflow 104 build/archive/security stage passed these new checks. This is a static source regression, not an actual browser restart test or live third-party-host observation. Final privacy policy remains OPEN pending real-host network observation, operator identity/address/support/privacy contacts, approved retention commitments, deletion/revocation verification across an actual restart, and independent privacy/store review."
     },
     {
       "id": "LB-20",
@@ -147,5 +147,5 @@
     "open_evidence_or_review_items": 8,
     "final_distribution_gate_open": 1
   },
-  "note": "Workflow run 103 on source commit 4ad9e8c9b035dbf5449c0a5e80e4ed2471389767 succeeded. The 76-file AI review candidate ZIP SHA-256 remains d8f3e70465f93d0b5d2cfcbf0465d904c52465371ec40d669d9baaeba3bef56e (22,068,408 bytes). The updated 84-file corresponding-source ZIP SHA-256 is 6c01b4c3433bb850f2825cf697e2a91399725c1edc5220ffff5842c05b519202 (432,684 bytes); it now includes tools/update_psl_data.py and vendor/public_suffix_list/public_suffix_list.dat, and the exact snapshot SHA is checked by the candidate test. Package/source mapping passes 76/76. Chrome 159.0.8154.59 and Edge 159.0.4402.55 each passed 30/30 exact-ZIP checks with zero console errors. LB-15 has a partial pass for the named upstream components but remains open pending a comprehensive source-similarity scan and qualified disposition. Public distribution remains unauthorized; training data remains uncleared."
+  "note": "Workflow run 104 is in progress for exact-package browser acceptance. Build/archive/security stage passed. Source commit d83262e0a29d4df31f1d4e591b8ba76500ad3c33. Candidate ZIP SHA-256 d8f3e70465f93d0b5d2cfcbf0465d904c52465371ec40d669d9baaeba3bef56e (76 files, 22,068,408 bytes). Corresponding-source ZIP SHA-256 6089fd56a6593e80aeeb8fa9a085788a0364b3ff10cd058c9394ac97d35ae821 (84 files, 433,122 bytes). Workflow 104 added and passed static source regressions for persisted consent revocation and startup rule reapplication. Chrome/Edge exact-package browser acceptance is still running. Public distribution remains unauthorized; training data remains uncleared."
 }
