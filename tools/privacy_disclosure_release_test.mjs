@@ -24,7 +24,7 @@ for (const [label, source] of [
   ["Edge store disclosure", edgeDisclosure],
   ["hosted privacy policy", hostedPolicy],
 ]) {
-  const normalized = source.replace(/\\s+/g, " ");
+  const normalized = source.replace(/\s+/g, " ");
   assert.match(normalized, /page (?:address|URL)/i, label + ": disclose page URL processing");
   assert.match(normalized, /visible non-editable text/i, label + ": disclose visible-text keyword processing");
   assert.match(normalized, /(sampled video|video is sampled)/i, label + ": disclose sampled video processing");
