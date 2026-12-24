@@ -66,7 +66,7 @@ async function showStats() {
     $("stats").textContent = "No scans yet.";
     return;
   }
-  $("stats").textContent = `${scanned} images and video frames checked, `${blocked} flagged.`;
+  $("stats").textContent = `${scanned} images and video frames checked, ${blocked} flagged.`;
 }
 // Start the model now, so the first page is not slow.
 async function warmEngine() {
