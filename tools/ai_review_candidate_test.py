@@ -260,8 +260,10 @@ def check_package() -> dict:
             "README_CORRESPONDING_SOURCE.md", "SOURCE_ARCHIVE_MANIFEST.json",
             "LICENSE", "build.py", "model_approval.json",
             "tools/build_ai_review_candidate.py", "tools/ai_review_candidate_test.py",
-            "tools/generate_candidate_icons.py",
+            "tools/generate_candidate_icons.py", "tools/update_psl_data.py",
+            "vendor/public_suffix_list/public_suffix_list.dat",
             "extension/manifest.json", "extension/offscreen.js",
+            "extension/vendor/public_suffix_list/LICENSE",
             "extension/model_notsosafety.js", "extension/THIRD_PARTY_NOTICES.md",
             "extension/PRIVACY_NOTICE.md", "extension/MODIFICATIONS.md",
             "extension/third_party_licenses/notsosafety/LICENSE",
@@ -279,6 +281,20 @@ def check_package() -> dict:
                 "ONNX Runtime Web threaded JavaScript loader source missing")
         require("extension/blocklist.txt" in source_names, "empty candidate blocklist source missing")
         require(source.read("extension/blocklist.txt") == b"", "source archive blocklist is not empty")
+
+        # The generated Public Suffix List derivative must ship with its
+        # exact upstream source snapshot, generator, and MPL notice.
+        psl_path = "vendor/public_suffix_list/public_suffix_list.dat"
+        psl_snapshot = source.read(psl_path)
+        require(sha(psl_snapshot) == "8fbacf569307c10b03a6e0a751722f853e88522af788ae9052b26e02ef7af0c2",
+                "corresponding-source PSL snapshot hash mismatch")
+        psl_generator = source.read("tools/update_psl_data.py").decode("utf-8")
+        require("d55ac0cfb7319178f9a0fa26a12a5d259a553226" in psl_generator,
+                "PSL generator upstream revision missing")
+        require("8fbacf569307c10b03a6e0a751722f853e88522af788ae9052b26e02ef7af0c2" in psl_generator,
+                "PSL generator expected source hash missing")
+        require("extension/vendor/public_suffix_list/LICENSE" in source_names,
+                "PSL MPL-2.0 licence text missing from corresponding source")
 
         # Verify the complete corresponding-source manifest itself.
         source_manifest = json.loads(source.read("SOURCE_ARCHIVE_MANIFEST.json"))
