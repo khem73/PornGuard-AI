@@ -155,6 +155,11 @@ The packaged curated list is maintained in this project repository and is
 licensed with the project under AGPL-3.0. No third-party aggregate list is
 included in this public package.
 
+## Model-backed AI status
+
+NudeNet model weights and training-data rights remain UNRESOLVED. No model
+weights or model inference runtime are included in this public package.
+
 ## Project licence
 
 PornGuard AI source code is licensed under the GNU AGPL-3.0. See LICENSE.
