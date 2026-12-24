@@ -649,6 +649,11 @@ def build_zip() -> Path:
         ":(exclude)extension/blocklist.txt",
         ":(exclude)extension/rules/adult.json",
         ":(exclude)extension/THIRD_PARTY_NOTICES.md",
+        ":(exclude)extension/MODIFICATIONS.md",
+        ":(exclude)extension/icons/icon16.png",
+        ":(exclude)extension/icons/icon32.png",
+        ":(exclude)extension/icons/icon48.png",
+        ":(exclude)extension/icons/icon128.png",
         ":(exclude)extension/third_party_licenses/oisd-LICENSE.txt",
         ":(exclude)extension/third_party_licenses/StevenBlack-hosts-license.txt",
         ":(exclude)extension/third_party_licenses/notsosafety",
@@ -679,6 +684,8 @@ def build_zip() -> Path:
                 "blocklist-provenance.json", "THIRD_PARTY_NOTICES.md",
                 "MODIFICATIONS.md", "DISTRIBUTION_STATUS.json",
                 "CANDIDATE_ASSET_PROVENANCE.json",
+                "icons/icon16.png", "icons/icon32.png",
+                "icons/icon48.png", "icons/icon128.png",
             }:
                 source_path = None
             source_file = (ROOT / source_path) if source_path else None
@@ -714,6 +721,7 @@ def build_zip() -> Path:
             "It does not establish legal ownership, rights-holder authority, or legal sufficiency of notices.",
             "No bundled adult-domain list is included in this candidate.",
             "The source archive intentionally excludes historical adult-domain data and generated combined rules.",
+            "Historical extension icons are not included; candidate icons are regenerated from the recorded procedural generator.",
             "The AI model and imported third-party adult-domain feeds are excluded from this candidate.",
         ],
     }
