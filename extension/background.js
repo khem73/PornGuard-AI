@@ -671,7 +671,7 @@ async function engineStatus() {
     // a broken browser, so `unavailable` stays null.
     status = { ready: false, loading: false, unavailable: null, queue: 0, modelFree: false, provider: AI_CONFIG.provider };
   }
-  return { ...status, remembered: memory.size };
+  return { ...status, remembered: memory.size, privacyConsent: true };
 }
 
 // ---------------------------------------------------------------- classify
