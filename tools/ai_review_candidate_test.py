@@ -1,0 +1,199 @@
+#!/usr/bin/env python3
+"""Exact-package tests for the AI-enabled no-default-domain review candidate."""
+from __future__ import annotations
+
+import hashlib
+import json
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DIST = ROOT / "dist"
+NAME = "pornguard-ai-0.16.0-ai-review-candidate"
+PACKAGE = DIST / f"{NAME}.zip"
+SOURCE = DIST / f"{NAME}-corresponding-source.zip"
+MANIFEST = DIST / f"{NAME}-manifest.json"
+
+EXPECTED = {
+    "models/notsosafety-nano.onnx": (
+        "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+        19870256,
+    ),
+    "third_party_licenses/notsosafety/LICENSE": (
+        "ae9a9240cf7e39f2e71c5127f4e7b74469b8bf6145aaadfcde8e006fa23ca56d",
+        11284,
+    ),
+    "third_party_licenses/notsosafety/NOTICE": (
+        "16863a9c8d91ef60ff8313d72cd64af56695834a9e1b7e5265c0b45c754ac307",
+        602,
+    ),
+    "third_party_licenses/notsosafety/CREDITS.jsonl.gz": (
+        "0bcfa6cd0e32cf296d7902d4d62450b60d7644369f375124665d0e66e3288cec",
+        2558118,
+    ),
+    "vendor/ort/ort.wasm.min.mjs": (
+        "c21d9c326d453a4a61398270c804d5979e118540597cb0c07f7b3d64e6098234",
+        53725,
+    ),
+    "vendor/ort/ort-wasm-simd-threaded.mjs": (
+        "30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3",
+        24738,
+    ),
+    "vendor/ort/ort-wasm-simd-threaded.wasm": (
+        "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d",
+        14848852,
+    ),
+}
+
+def sha(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+def require(condition: bool, message: str) -> None:
+    if not condition:
+        raise AssertionError(message)
+
+def check_package() -> dict:
+    for path in (PACKAGE, SOURCE, MANIFEST):
+        require(path.is_file(), f"missing build output: {path.name}")
+    metadata = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    require(metadata.get("public_distribution_authorized") is False,
+            "candidate must remain unauthorized")
+    require(metadata.get("model", {}).get("training_data_cleared") is False,
+            "training data must remain uncleared")
+
+    with zipfile.ZipFile(PACKAGE) as archive:
+        bad = archive.testzip()
+        require(bad is None, f"ZIP CRC failure: {bad}")
+        infos = archive.infolist()
+        names = [i.filename for i in infos]
+        require(len(names) == len(set(names)), "duplicate ZIP member paths")
+        files = set(names)
+
+        required = {
+            "manifest.json", "background.js", "content.js", "offscreen.html",
+            "offscreen.js", "engine.js", "model_notsosafety.js", "ai_config.js",
+            "provider_factory.js", "model_provenance.json", "blocklist.txt",
+            "blocklist-meta.json", "blocklist-provenance.json",
+            "rules/adult.json", "DISTRIBUTION_STATUS.json",
+            "MODEL_DISTRIBUTION_STATUS.json", "THIRD_PARTY_NOTICES.md",
+            "PRIVACY_NOTICE.md", "MODIFICATIONS.md", "LICENSE",
+            "vendor/public_suffix_list/LICENSE",
+            "third_party_licenses/onnxruntime-LICENSE.txt",
+            "third_party_licenses/onnxruntime-ThirdPartyNotices.txt",
+            "third_party_licenses/emscripten-LICENSE.txt",
+            "third_party_licenses/musl-COPYRIGHT.txt",
+        }
+        require(required <= files, f"missing required package members: {sorted(required - files)}")
+        require(not any(p.lower().endswith((".pt", ".pth", ".safetensors", ".ckpt", ".tflite")) for p in files),
+                "unexpected model format found")
+
+        for path, (expected_hash, expected_size) in EXPECTED.items():
+            require(path in files, f"missing pinned artifact: {path}")
+            data = archive.read(path)
+            require(len(data) == expected_size, f"size mismatch: {path}")
+            require(sha(data) == expected_hash, f"SHA-256 mismatch: {path}")
+
+        manifest = json.loads(archive.read("manifest.json"))
+        require(manifest.get("manifest_version") == 3, "manifest version must be MV3")
+        require(manifest.get("version") == "0.16.0", "wrong candidate version")
+        require("AI Review Candidate" in manifest.get("name", ""), "package name must identify review candidate")
+        require("offscreen" in manifest.get("permissions", []), "AI offscreen permission missing")
+        csp = manifest.get("content_security_policy", {}).get("extension_pages", "")
+        require("wasm-unsafe-eval" in csp, "WebAssembly CSP requirement missing")
+        rules = manifest.get("declarative_net_request", {}).get("rule_resources", [])
+        adult = next((r for r in rules if r.get("id") == "adult"), None)
+        require(adult is not None and adult.get("enabled") is False,
+                "empty adult ruleset must stay disabled")
+
+        config = archive.read("ai_config.js").decode("utf-8")
+        factory = archive.read("provider_factory.js").decode("utf-8")
+        content = archive.read("content.js").decode("utf-8")
+        require('provider: "notsosafety-nano-experimental"' in config, "AI provider not configured")
+        require('load: () => import("./model_notsosafety.js")' in factory, "AI model adapter not wired")
+        require("let aiUnavailable = true;" not in content, "no-AI lock leaked into AI package")
+        require("model_notsosafety.js" in files, "model adapter is missing")
+        require("NudeNet" not in " ".join(files), "NudeNet path leaked into package")
+
+        blocklist = archive.read("blocklist.txt")
+        rules_json = json.loads(archive.read("rules/adult.json").decode("utf-8"))
+        meta = json.loads(archive.read("blocklist-meta.json"))
+        provenance = json.loads(archive.read("blocklist-provenance.json"))
+        require(blocklist == b"", "bundled default blocklist must be empty")
+        require(rules_json == [], "bundled adult DNR rules must be empty")
+        require(meta.get("count") == 0 and meta.get("rules") == 0 and meta.get("sources") == [],
+                "blocklist metadata does not describe empty lists")
+        require(provenance.get("default_domain_list_included") is False,
+                "provenance says default domain list was included")
+        require(provenance.get("third_party_domain_feeds_included") is False,
+                "provenance says third-party feeds were included")
+
+        paths_lower = [p.lower() for p in files]
+        require(not any("oisd-license" in p or "stevenblack-hosts-license" in p for p in paths_lower),
+                "unused adult-feed licence file included")
+        require(not any(p.startswith("models/nudenet") for p in paths_lower),
+                "NudeNet model included")
+
+        status = json.loads(archive.read("DISTRIBUTION_STATUS.json"))
+        model_status = json.loads(archive.read("MODEL_DISTRIBUTION_STATUS.json"))
+        require(status.get("public_distribution_authorized") is False, "distribution status flag changed")
+        require(model_status.get("public_distribution_authorized") is False, "model status flag changed")
+
+        notices = archive.read("THIRD_PARTY_NOTICES.md").decode("utf-8")
+        for term in ("Apache-2.0", "ONNX Runtime Web", "MPL-2.0", "AGPL-3.0",
+                     "training-data review", "no bundled adult-domain data"):
+            require(term.lower() in notices.lower(), f"third-party notice missing {term}")
+
+        privacy = archive.read("PRIVACY_NOTICE.md").decode("utf-8").lower()
+        for term in ("runs locally", "original media url", "30-day maximum age",
+                     "media url", "not uploaded", "operator's legal identity"):
+            require(term in privacy, f"privacy notice missing {term}")
+
+        package_records = metadata.get("members", [])
+        require(len(package_records) == len(infos), "member manifest count mismatch")
+        records = {r.get("path"): r for r in package_records}
+        require(set(records) == files, "member manifest paths do not match ZIP")
+        for path in names:
+            data = archive.read(path)
+            record = records[path]
+            require(record.get("size_bytes") == len(data), f"member size mismatch: {path}")
+            require(record.get("sha256") == sha(data), f"member hash mismatch: {path}")
+
+    with zipfile.ZipFile(SOURCE) as source:
+        require(source.testzip() is None, "source ZIP CRC failure")
+        source_names = set(source.namelist())
+        source_required = {
+            "README_CORRESPONDING_SOURCE.md", "SOURCE_ARCHIVE_MANIFEST.json",
+            "LICENSE", "build.py", "model_approval.json",
+            "tools/build_ai_review_candidate.py", "tools/ai_review_candidate_test.py",
+            "extension/manifest.json", "extension/offscreen.js",
+            "extension/model_notsosafety.js", "extension/THIRD_PARTY_NOTICES.md",
+            "extension/PRIVACY_NOTICE.md", "extension/MODIFICATIONS.md",
+            "extension/third_party_licenses/notsosafety/LICENSE",
+            "extension/third_party_licenses/notsosafety/NOTICE",
+        }
+        require(source_required <= source_names,
+                f"source archive missing: {sorted(source_required - source_names)}")
+        require(not any(p.lower().endswith((".onnx", ".wasm")) for p in source_names),
+                "third-party binary assets must not be represented as project source")
+        require("extension/blocklist.txt" in source_names, "empty candidate blocklist source missing")
+        require(source.read("extension/blocklist.txt") == b"", "source archive blocklist is not empty")
+
+    return {
+        "package_sha256": sha(PACKAGE.read_bytes()),
+        "package_bytes": PACKAGE.stat().st_size,
+        "package_files": len(names),
+        "source_sha256": sha(SOURCE.read_bytes()),
+        "source_bytes": SOURCE.stat().st_size,
+        "source_files": len(source_names),
+        "public_distribution_authorized": False,
+        "training_data_cleared": False,
+    }
+
+def main() -> int:
+    result = check_package()
+    print("AI REVIEW CANDIDATE EXACT-PACKAGE TEST: PASS")
+    print(json.dumps(result, indent=2))
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())
