@@ -135,18 +135,16 @@ async def accept_privacy_through_onboarding(browser, onboarding_url, popup_url):
         click_evidence["page_loaded"] = True
 
         async def click_element(element_id):
-            rect = await browser.evaluate(
-                """(id) => {
-                  const el = document.getElementById(id);
+            expression = """(() => {
+                  const el = document.getElementById("__ELEMENT_ID__");
                   if (!el) return null;
                   el.scrollIntoView({block:"center", inline:"center"});
                   const r = el.getBoundingClientRect();
                   return {x:r.left + r.width/2, y:r.top + r.height/2,
                           width:r.width, height:r.height,
                           disabled: !!el.disabled};
-                }""",
-                session,
-            )
+                })()""".replace("__ELEMENT_ID__", element_id)
+            rect = await browser.evaluate(expression, session)
             if not isinstance(rect, dict) or rect.get("width", 0) <= 0 or rect.get("height", 0) <= 0:
                 return {"ok": False, "reason": f"{element_id} has no visible hit target", "rect": rect}
             if rect.get("disabled"):
