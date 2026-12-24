@@ -33,6 +33,10 @@ ASSISTANT_COMMITS = {
     "82794fb49054d9a6431cd3e027831d1d056526ca": "provenance CI integration",
     "11f0f8868c4b77ab3588dbca7c7c5a471f0c0b62": "CI compile-command and workflow note correction",
     "07a8ca896edc1661205aab5ca8d76ab31a507e7d": "model settings section removal correction",
+    "74c9cd25a19fcc3518695957fded20b511dc4ed4": "packaged blocklist source exclusion attestation",
+    "581a3f89dcc9b016dba00dd127e9c61dc09766b7": "raw-byte curated source provenance hashing",
+    "90f8c702066f65baa106db63a74b9f801edbc4c5": "exact-byte package test correction",
+    "5e6088110296f3c36f60a0be26a14fb9f2222625": "candidate modification notice correction",
 }
 
 AI_PATTERNS = [
