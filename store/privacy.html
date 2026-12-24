@@ -1,171 +1,78 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PornGuard AI – Privacy Policy</title>
+<title>PornGuard AI — Privacy disclosure (review draft)</title>
 <style>
-  :root {
-    --bg: #0f0b1a;
-    --card: #191231;
-    --line: #2c2350;
-    --text: #ece9f6;
-    --muted: #a79ec6;
-    --accent: #a06bff;
-    --accent2: #6b8cff;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0 auto;
-    max-width: 760px;
-    padding: 40px 20px 64px;
-    background: var(--bg);
-    color: var(--text);
-    font: 16px/1.6 -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  }
-  header { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
-  .mark {
-    width: 40px; height: 40px; border-radius: 12px; flex: 0 0 auto;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    display: grid; place-items: center;
-    font-weight: 700; font-size: 18px;
-  }
-  h1 { font-size: 26px; margin: 0; letter-spacing: -0.2px; }
-  h2 { font-size: 18px; margin: 32px 0 10px; }
-  p, li { color: var(--text); }
-  .muted { color: var(--muted); font-size: 14px; }
-  ul { padding-left: 20px; }
-  li { margin: 6px 0; }
-  code {
-    background: #241a43; border: 1px solid var(--line);
-    border-radius: 5px; padding: 1px 5px; font-size: 14px;
-  }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 18px 20px;
-    margin: 16px 0;
-  }
-  a { color: var(--accent2); }
-  footer {
-    margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line);
-    color: var(--muted); font-size: 14px;
-  }
+  :root { color-scheme: light; font: 16px/1.6 system-ui, sans-serif; }
+  body { max-width: 780px; margin: 0 auto; padding: 28px 20px 56px; color: #202124; }
+  h1 { line-height: 1.2; }
+  h2 { margin-top: 28px; }
+  .draft { padding: 14px 16px; border: 2px solid #b45309; border-radius: 10px; background: #fffbeb; color: #78350f; font-weight: 650; }
+  code { background: #f1f3f4; padding: 2px 4px; border-radius: 4px; }
 </style>
 </head>
 <body>
-<div role="alert" style="margin:16px auto;max-width:760px;padding:14px 18px;border:2px solid #b45309;border-radius:10px;background:#fffbeb;color:#78350f;font-weight:700">
-  DRAFT — NOT APPROVED FOR PUBLICATION. The statements on this page have not
-  yet been reconciled against the final packaged extension's permissions,
-  page-context processing, storage, cache, diagnostics and network behaviour.
-  Do not publish or submit this privacy policy until the release-readiness
-  privacy audit has been completed and the wording has been reviewed.
-</div>
-<header>
-  <div class="mark">PG</div>
-  <h1>PornGuard AI – Privacy Policy</h1>
-</header>
+<p class="draft">ENGINEERING REVIEW DRAFT — NOT APPROVED FOR PUBLICATION.
+This disclosure is aligned to the 0.16.0 AI-enabled review candidate only.
+It is not legal approval or a final store privacy policy. Do not publish until
+the exact release package has passed runtime privacy review and the operator
+has supplied and approved the required identity and contact details.</p>
 
-<p class="muted">Last updated: 11 December 2026</p>
+<h1>PornGuard AI — Privacy disclosure</h1>
+<p>Candidate scope: 0.16.0 model-backed AI review candidate. This build bundles
+the NotSoSafety Vision Nano model and ONNX Runtime Web for on-device inference.
+It does not bundle a default adult-domain list.</p>
 
-<p>PornGuard AI is a content blocker for adult material. It runs on your own
-computer. This page says what it keeps, what it reads, and what it sends.</p>
+<h2>1. Image and video processing</h2>
+<p>Supported images and sampled video frames may be fetched from their original
+media hosts and processed locally by the bundled model in an extension
+offscreen document. The image bytes and model outputs are not uploaded to a
+PornGuard-operated moderation service. The original media host receives the
+browser's request and may observe ordinary request metadata.</p>
 
-<div class="card">
-  <strong>The short version.</strong> PornGuard AI has no PornGuard server. AI classification
-  runs on your device. To classify a picture, the extension fetches that picture from
-  its original website (not from PornGuard). Original image hosts can see their normal
-  request metadata. Verdict memory and activity statistics are stored locally.
-</div>
+<h2>2. Page information</h2>
+<p>Depending on the user's enabled keyword settings, the extension may read the
+current page URL (including path, query and fragment), the document title, and
+a bounded amount of visible page text. These checks occur locally in the
+browser. The page information is not sent to a PornGuard-operated service.</p>
 
-<h2>1. What PornGuard AI keeps on your computer</h2>
-<ul>
-  <li>Your settings and your own lists of blocked and allowed sites.</li>
-  <li>The timer lock time and the sentence lock state.</li>
-  <li>The web addresses of pictures and videos that the model flagged, with a score.
-      This is the memory, so the same picture is blocked again with no scan. It never
-      leaves your computer. The popup has a <strong>Clear media memory</strong> button.</li>
-</ul>
-<p>All of this stays in the browser storage of the extension on your device.
-Uninstalling the extension deletes it.</p>
+<h2>3. Local storage and retention</h2>
+<p>The extension stores settings, user-created website and keyword rules,
+activity counters, protection state, and media-verdict memory in browser
+extension storage. Media-verdict memory is keyed by media URL and contains
+local verdict metadata. The implementation applies a 30-day maximum age
+before a record is treated as expired. A media URL may remain in local
+extension storage during that period. Users can clear extension data through
+browser controls; browser behavior governs cleanup on uninstall.</p>
 
-<h2>2. What PornGuard AI reads</h2>
-<ul>
-  <li>The address of the page you open, to check it against the block list and the
-      adult word rule.</li>
-  <li>Pictures and video frames on the page, to give them to the AI model.</li>
-</ul>
-<p>PornGuard AI does not read page text, forms, passwords, messages, keystrokes or
-your browsing history list.</p>
+<h2>4. Network behavior</h2>
+<p>Remote blocklist updates and signed updates are disabled in this candidate.
+The reviewed code does not configure telemetry, analytics, or a remote
+moderation endpoint. Ordinary website requests and media retrieval from
+original website hosts may still occur. The model and ONNX Runtime assets are
+bundled with the candidate; model weights are not downloaded at runtime.</p>
 
-<h2>3. What PornGuard AI sends</h2>
-<p>PornGuard AI has no PornGuard-operated endpoint. It does not send image bytes,
-image URLs, scores or verdicts to PornGuard.</p>
-<p>To classify an image, the extension fetches that image from its original host.
-That request goes to the website that hosts the image, not to PornGuard. The image
-host may observe its normal request metadata: request IP, requested image URL,
-User-Agent and other browser-generated headers. PornGuard AI sets the request to
-omit credentials (no cookies or authorization) and to send no Referer header, so
-the page URL is not exposed to the image host. Redirects are followed by the
-browser; credentials are omitted on every hop.</p>
-<p>Optional remote blocklist: if you enter a remote blocklist URL in settings,
-PornGuard AI may download that file from the URL you provide. This is off by
-default and disabled unless you enable it. The block list otherwise ships inside
-the extension package.</p>
-<p>The AI model and runtime ship inside the extension package. No model is downloaded
-at runtime.</p>
+<h2>5. Website rules and permissions</h2>
+<p>No default adult-domain list is bundled. Users may add their own website
+and keyword rules. The extension requests broad access to matching websites
+and frames so its page checks and media checks can operate across sites.
+This includes the <code>&lt;all_urls&gt;</code> host permission and the
+<code>offscreen</code> permission for local model inference.</p>
 
-<h2>4. Personal data and local storage</h2>
-<ul>
-  <li>No personal data is collected by PornGuard.</li>
-  <li>Image bytes fetched from original hosts are processed in memory and are not
-      stored by PornGuard, except as part of browser-managed HTTP cache.</li>
-  <li>Verdict memory and activity statistics are stored locally in browser storage.
-      You can clear them at any time.</li>
-  <li>The stored model can be cleared from settings.</li>
-  <li>No data is sold, transferred or shared with a third party by PornGuard.</li>
-  <li>Original image hosts receive their normal request metadata as described above.</li>
-</ul>
+<h2>6. Third-party components</h2>
+<p>The candidate includes the NotSoSafety model under its publisher-declared
+Apache-2.0 terms and ONNX Runtime Web with its associated third-party notices.
+The model publisher's redistribution clarification does not establish rights
+to every underlying training image. Training-data provenance remains an
+unresolved review gate. The candidate-specific third-party notice file lists
+the bundled components and pinned identities.</p>
 
-<h2>4a. Browser HTTP cache</h2>
-<p>PornGuard AI does not control the browser's HTTP cache. Fetched images may be
-retained by the browser cache according to the image host's cache headers. PornGuard
-AI sets no-cache directives only for its own package assets. Clearing browser cache
-removes cached images.</p>
-
-<h2>5. Permissions and why they are needed</h2>
-<ul>
-  <li><code>storage</code>: keep your settings, lists, timer and media memory.</li>
-  <li><code>declarativeNetRequest</code>: block adult sites, add safe search, and show
-      the block screen. The browser does the work, not a script.</li>
-  <li><code>alarms</code>: keep the timer lock running, so closing a tab does not skip it.</li>
-  <li><code>offscreen</code>: run the AI model in a page that stays alive.</li>
-  <li>Access to all sites: a picture can be on any site, so the block list and the
-      picture check must work on any page you open.</li>
-</ul>
-
-<h2>6. Children</h2>
-<p>PornGuard AI is a tool for adults and for parents who protect a shared computer.
-It is not directed at children and it collects no data from anyone.</p>
-
-<h2>7. Third-party components</h2>
-<p>PornGuard AI includes third-party components such as the NotSoSafety model
-(Apache-2.0) and ONNX Runtime Web. See THIRD_PARTY_NOTICES in the extension
-package for licence details. Domain block data from StevenBlack hosts is included
-under its licence.</p>
-
-<h2>8. Changes to this policy</h2>
-<p>If this policy changes, the new text appears on this page with a new date. A change
-in what PornGuard AI reads or sends is also named in the release notes.</p>
-
-<h2>9. Contact</h2>
-<p>Questions about this policy: <a href="mailto:REPLACE_WITH_SUPPORT_EMAIL">REPLACE_WITH_SUPPORT_EMAIL</a></p>
-
-<footer>
-  PornGuard AI – AI Content Blocker. All detection runs on your device.
-</footer>
+<h2>7. Operator and publication status</h2>
+<p>The operator's legal identity, address, privacy contact, support contact,
+and final approved retention commitments have not been supplied in this
+draft. These details and an independent privacy/store review are required
+before publication. Public distribution remains unauthorized.</p>
 </body>
 </html>
-
-<!-- Phase 3 reconciliation note (23 Dec 2026): model-free claims do not apply to model-backed candidate. Authoritative draft: PRIVACY_POLICY_MODEL_BACKED_FINAL_DRAFT.md. public_distribution_authorized=false. -->
