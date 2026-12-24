@@ -37,7 +37,7 @@ The candidate retains AI image/video inference and user-configured site/keyword 
 - LB-03/LB-04: imported domain feeds excluded from this candidate; historical packages/data remain uncleared.
 - LB-05/LB-06: source correspondence and modification notices verified for this candidate; qualified AGPL/source-offer review remains.
 - LB-07: model/runtime notices verified; combined-work obligations remain for review.
-- LB-12: OPEN — Freebuff states it cannot provide a signed assignment or written permission and cannot perform a clean-room replacement after inspecting the disputed code. The tested candidate source still contains the disputed integration modules and is not a clean-room replacement.
+- LB-12: CONDITIONAL — GitHub ToS D.6 may grant an AGPL-3.0 licence for the Freebuff contributions added on 20 December 2026 to a repository whose parent commit already contained AGPL-3.0 licence notices. A qualified reviewer must verify the account/user's identity and authority, D.6 applicability, no superseding agreement, scope, and AGPL compliance. See `legal-review/FREEBUFF_GITHUB_TOS_D6_LICENSE_EVIDENCE.md`. The tested candidate still contains all 11 affected integration files; it is not a clean-room replacement.
 - LB-14/LB-16: file-level provenance and new procedural icons are evidenced; line-level origin and historical artwork remain open.
 - Still open: LB-02, LB-08, LB-09, LB-10, LB-11, LB-13, LB-15, LB-17, LB-19, LB-20.
 
@@ -53,7 +53,7 @@ The complete 20-item register is in `FINAL_MASTER_BLOCKER_REGISTER.json`; the AI
 ## Required before production
 
 1. Qualified independent review of training-data provenance and applicable model/third-party rights.
-2. Resolve LB-12 through sufficient rights evidence from the actual rights holder or a genuinely independent clean-room implementation by a developer who has not accessed the disputed source or implementation-derived handover. Freebuff has stopped work and cannot perform this replacement. Review all owner-held contractor, CLA, invoice, and permission records separately.
+2. Obtain a focused qualified review of the potential GitHub ToS D.6 licence for LB-12. If valid, document the AGPL-3.0 permission and satisfy its distribution/source conditions. If not valid, obtain adequate rights evidence from the actual rights holder or commission a genuinely independent clean-room replacement. Freebuff has stopped work and cannot perform that replacement. Review all owner-held contractor, CLA, invoice, and permission records separately.
 3. Qualified source-similarity, AGPL, AI-output ownership, and combined-work review.
 4. Accurate operator identity and support/privacy contact, approved retention commitments, and independent privacy/security/store-disclosure review.
 5. Final authorization by a legally responsible adult operator/publisher, with all store declarations grounded in the actual evidence.
@@ -73,3 +73,7 @@ This does not close LB-19. A dynamic network trace, tested storage deletion/revo
 ## Freebuff contractor closeout — 24 December 2026
 
 Freebuff's final response says it cannot establish distribution rights and cannot act as a clean-room implementer after inspecting the disputed source. It says it will stop work. The tested candidate source still contains the disputed integration files; its build process packages the extension tree. No removal, rights clearance, or replacement has occurred. LB-12 remains OPEN.
+
+## GitHub ToS D.6 contributor licence route
+
+The eight audited Freebuff commits are dated 20 December 2026. GitHub's current Terms of Service are effective 27 April 2026 and Section D.6 says contributions added to a repository with a licence notice are licensed under the same terms, unless a separate agreement supersedes. The parent of the earliest affected commit already contained root and extension AGPL-3.0 licence files. This is a credible potential distribution-licence route but requires qualified review of account identity/authority, terms applicability, any superseding agreement, scope, and AGPL compliance. It is not an ownership assignment and does not by itself close LB-12.
