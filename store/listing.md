@@ -1,104 +1,82 @@
-# PornGuard AI – store text
+# PornGuard AI — Internal Store-Disclosure Draft
 
-Copy these lines into the Chrome Web Store and the Edge Add-ons dashboard.
+<STATUS: INTERNAL REVIEW ONLY — NOT APPROVED, NOT FOR SUBMISSION>
 
-## Name
+Date: 24 December 2026
+Candidate scope: 0.16.0 AI-enabled review candidate
 
-PornGuard AI – AI Content Blocker
+This file replaces outdated marketing copy. It is a factual disclosure draft for review, not permission to publish. Do not copy it into a store listing until the responsible eligible adult operator and qualified reviewer approve the exact packaged build, privacy declarations, operator details and store eligibility.
 
-## Short description (max 132 characters)
+## Product name
 
-Blurs porn and soft porn in your browser. The AI model runs on your device, not in the cloud.
+PornGuard AI — Local Content Filtering
 
-## Single purpose
+## Short description draft
 
-PornGuard AI keeps adult pictures, adult videos and adult websites away from the user. It
-does one job: it finds sexual content and it blocks it.
+Browser-based content filtering with user-defined site rules and on-device image classification. Accuracy and coverage are not yet established.
 
-## Detailed description
+## Single-purpose description draft
 
-PornGuard AI is a content blocker for adult material. Two parts do the work.
+PornGuard AI provides browser content-filtering controls. Users can configure site and keyword rules. The review candidate also includes an experimental on-device image/video-frame classification path. It is not universal protection and does not guarantee detection of all unsuitable content.
 
-**1. A list of adult sites.** PornGuard AI blocks more than 500,000 known adult sites, with
-all their subdomains. It also blocks a page when the address holds an adult word, for example
-`reddit.com/r/porn`. A word must stand alone, so `essex.gov.uk` and
-`reddit.com/r/pornfree` still open. You can add your own sites, and you can allow a site
-that you trust.
+## Functionality and limitations
 
-**2. An AI model that reads pictures and video frames.** The model is NudeNet, a small
-detection model. It runs inside the extension with WebAssembly. Your pictures never leave
-your computer. The browser sends a picture to the model, the model gives a score, and the
-extension blurs the picture. Three levels of strictness: low, medium and high.
+- User-configured site and keyword rules are supported.
+- The current AI review candidate bundles the pinned NotSoSafety Vision Nano v0.10-preview model and ONNX Runtime Web for local inference.
+- The current candidate does not include a default bundled adult-domain blocklist. Do not claim coverage of hundreds of thousands of domains.
+- The model is experimental for this project. Project-specific precision, recall and real-world accuracy have not been established.
+- Synthetic browser fixtures verify selected inference and lifecycle paths only. They do not prove real-world accuracy, comprehensive feed coverage, or complete video protection.
+- Do not claim that every image, video, site, or category will be detected or blocked.
+- Do not describe the product as independently certified or legally approved.
 
-**What is verified and what is not:** PornGuard AI is verified in Microsoft Edge 159
-on Windows 11. Chrome is NOT TESTED. AI precision and recall are NOT MEASURED.
-Blur on real social feeds and real video playback are NOT TESTED. PornGuard AI does
-not block or blur every adult picture, video or site. It is not universal or complete
-content protection.
+## Data access and processing
 
-Soft porn on feeds: Instagram, Reddit and X reuse one picture element for many pictures.
-PornGuard AI reads the new address each time, and it also reads video posters and background
-pictures, so a new picture is found after a scroll.
+The reviewed candidate requests access to all URLs and all frames. Its content script inspects page elements and relevant URL/title/visible-text data for filtering, and may fetch image bytes from the original media host for local model inference.
 
-Memory: when the model flags a picture or a video, PornGuard AI keeps the address on your
-disk. Open the page again and the item is blocked at once, with no scan and no flash.
+Image inference is intended to run locally in the browser. The reviewed candidate does not configure a PornGuard-operated analytics, telemetry, remote moderation, or image-upload endpoint. This is not a claim that the extension makes no network requests.
 
-More tools:
+When an image is fetched from its original host, the request omits browser credentials/cookies and the page's Referer header. The original host still receives the media request and may observe the media URL and ordinary connection metadata, including the user's IP address. Authenticated media may fail to load.
 
-- Safe search on Google, Bing and DuckDuckGo.
-- Hide Shorts and Reels feeds.
-- Block categories: social media, gaming, gambling, dating.
-- Your own message and your own quote on the block screen.
-- Timer lock: 15 minutes to 4 hours.
-- Long sentence lock: type a sentence before protection can go off.
+## Local storage and controls
 
-PornGuard AI sends nothing to a server. It has no account, no analytics and no ads.
+- Flagged-media memory: local browser storage; maximum 5,000 entries; each remembered verdict is limited to 30 days.
+- Activity and page-workload counters: local browser storage; aggregate numeric data. No automatic expiry is currently established. They remain until reset, revoke-and-clear, or extension/browser-profile removal.
+- Settings and user-defined rules: local browser storage; retained until changed/deleted or extension/profile removal.
+- The dashboard's revoke-and-clear action revokes consent and removes flagged-media memory, activity counters, legacy totals and page-workload data while preserving settings and custom rules.
+- The action does not delete browser history, website data, data held by original media hosts, or files the user separately downloaded.
+- Diagnostic export is generated locally only when requested by the user.
 
-## Category
+## Permissions and access
 
-Productivity (or "Wellbeing" if the dashboard offers it).
+| Permission or access | Purpose in the reviewed candidate |
+|---|---|
+| `storage` | Save user settings, user-defined rules, local counters and flagged-media memory. |
+| `declarativeNetRequest` | Apply supported browser request-filtering rules. |
+| `alarms` | Run scheduled internal maintenance. |
+| `offscreen` | Host local model inference in an extension offscreen document. |
+| `<all_urls>` and all frames | Inspect relevant page elements across sites so user-configured filtering and image/video inspection can operate on pages the user visits. |
 
-## Language
+## Third-party components
 
-English.
+The model and ONNX Runtime have separate licences and notices. The model publisher has confirmed redistribution permission for the exact pinned model artifact, but that confirmation does not establish rights to every underlying training image. Independent training-data review remains outstanding.
 
-## Permission justifications
+OISD- and StevenBlack-derived domain feeds are excluded from the current 0.16.0 AI review candidate. Historical packages and derivations remain under review.
 
-| Permission | Why PornGuard AI needs it |
-| --- | --- |
-| `storage` | Keep your settings, your own lists, the timer and the memory of flagged media on your computer. |
-| `declarativeNetRequest` | Block adult sites, add safe search and send a blocked page to the block screen. The browser does the blocking, not a script. |
-| `alarms` | Run the timer lock in the background, so a lock cannot be skipped by closing a tab. |
-| `offscreen` | Run the AI model in a page that stays alive. A service worker is stopped after 30 seconds and cannot hold a model. |
-| Host permission, all sites (`<all_urls>`) | A picture can be on any site. The block list must work on any adult site, the safe search rule must work on every Google domain, and the content script must look at the pictures on the page the user opens. PornGuard AI does not read page text, forms, passwords or messages. |
+## Contact and privacy policy
 
-## Data use
+Project contact route for ordinary questions: https://github.com/khem73/PornGuard-AI/issues
 
-- Does PornGuard AI collect personal data? No.
-- Does it sell or transfer data? No.
-- Does it use data for credit or advertising? No.
-- Does it send pictures anywhere? No. All pictures are read on the device.
-- Are pictures stored? No. Only the address of a flagged picture is kept, on the device, and only a score. The user can clear it from the popup.
+Do not use public issues for passwords, private images, sensitive personal information, or vulnerability details. A verified private security-reporting route and legally required operator identity/contact details have not yet been established. Do not publish this draft with placeholder or invented contact information.
 
-## Privacy policy (for the store field and a public page)
+A public privacy-policy URL is not approved or available in this draft.
 
-PornGuard AI – privacy
+## Submission status
 
-PornGuard AI is a content blocker that runs on your computer.
+- Chrome Web Store: NOT SUBMITTED.
+- Microsoft Edge Add-ons: NOT SUBMITTED.
+- Public distribution: NOT AUTHORIZED.
+- Training-data rights: NOT CLEARED.
+- AI accuracy: NOT ESTABLISHED.
+- Independent privacy/store review: NOT RECEIVED.
 
-What PornGuard AI keeps on your computer:
-
-- Your settings and your own lists of sites.
-- The timer lock time.
-- The addresses of pictures and videos that the model flagged, with a score. This is the
-  memory, so the same picture is blocked again without a scan. It never leaves your
-  computer. The popup has a **Clear media memory** button.
-
-What PornGuard AI sends to a server: nothing. PornGuard AI has no server. It has no account, no
-analytics and no advertising.
-
-Pictures and video frames are read by the AI model inside the extension. They are not
-uploaded, stored or copied.
-
-Contact: add your support email before you publish. A ready page is in
-`store/privacy.html`; `DEPLOY_FREE.md` shows how to put it on the web for free.
+This document is not a store submission, legal opinion, privacy approval, or distribution authorization.
