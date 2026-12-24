@@ -20,7 +20,7 @@ All three workflow jobs passed:
 - Chrome 159 exact-ZIP browser acceptance: **28/28 passed**.
 - Edge 159 exact-ZIP browser acceptance: **28/28 passed**.
 
-The exact ZIP and corresponding-source ZIP were downloaded and independently checked for SHA-256, ZIP CRC integrity, and duplicate paths.
+The exact ZIP and corresponding-source ZIP passed SHA-256, ZIP CRC, duplicate-path, and package-to-source mapping checks in CI. The current candidate artifacts are retained with workflow run #23.
 
 ## 2. Exact artifact identity
 
