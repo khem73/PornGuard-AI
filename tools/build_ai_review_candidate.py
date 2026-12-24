@@ -203,6 +203,24 @@ def prepare_ai_candidate() -> Path:
         if sha256_file(path) != expected:
             raise RuntimeError(f"publisher notice hash mismatch: {rel}")
 
+    # The model publisher confirms the credits archive is not required when
+    # redistributing only the pinned model. Verify its upstream identity above,
+    # retain the audit record in model_provenance.json, but omit this third-party
+    # metadata archive from the distributable and corresponding-source package.
+    credits_path = ext / "third_party_licenses/notsosafety/CREDITS.jsonl.gz"
+    credits_path.unlink()
+    provenance_path = ext / "model_provenance.json"
+    provenance = json.loads(provenance_path.read_text(encoding="utf-8"))
+    credits_record = provenance.get("notices", {}).get("credits", {})
+    credits_record["included_in_candidate"] = False
+    credits_record["path"] = None
+    credits_record["note"] = (
+        "Upstream archive SHA-256 verified during candidate build; omitted from "
+        "distribution because the publisher confirms it is not required for "
+        "model-only redistribution. Training-data rights remain unresolved."
+    )
+    write_text(provenance_path, json.dumps(provenance, indent=2) + "\\n")
+
     config = (ext / "ai_config.js").read_text(encoding="utf-8")
     factory = (ext / "provider_factory.js").read_text(encoding="utf-8")
     content = (ext / "content.js").read_text(encoding="utf-8")
