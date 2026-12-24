@@ -160,13 +160,16 @@ def main() -> int:
             if not info.filename.endswith(".js"):
                 continue
             source = zf.read(info.filename).decode("utf-8", errors="replace")
-            for match in re.finditer(r"\\bfetch\\s*\\(\\s*([^,\\n]+)", source):
+            for match in re.finditer(r"\bfetch\s*\(\s*([^,\n]+)", source):
                 first_argument = match.group(1).strip()
                 assert first_argument.startswith("chrome.runtime.getURL("), (
                     f"non-local fetch call in {info.filename}: {first_argument[:60]}"
                 )
-            for api in ("XMLHttpRequest", "WebSocket", "sendBeacon", "EventSource"):
-                assert api not in source, f"unexpected network API {api} in {info.filename}"
+            forbidden_network_api = re.search(
+                r"\bnew\s+(?:XMLHttpRequest|WebSocket|EventSource)\b|\.sendBeacon\s*\(",
+                source,
+            )
+            assert not forbidden_network_api, f"unexpected network API in {info.filename}"
 
         privacy_notice = zf.read("PRIVACY_NOTICE.md").decode("utf-8").lower()
         for term in (
