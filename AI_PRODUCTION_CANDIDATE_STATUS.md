@@ -1,8 +1,8 @@
 # AI Production Candidate — Readiness and Blocker Status
 
 Date: 24 December 2026  
-Branch: `work/ai-production-candidate-20261224`  
-Latest verified source commit: `3f7ed2d15d2e17e563b24e0a8946e64e2a14a4af`  
+Branch: `work/privacy-evidence-hardening-20261224`  
+Latest tested source commit: `4fd1ed0eb95c812b0c3b3c8c10d2c5d56d8ac232`  
 Candidate: PornGuard AI 0.16.0 AI-enabled review candidate  
 Status: **TECHNICAL REVIEW CANDIDATE PASSED BUILD, PACKAGE/SOURCE, CHROME AND EDGE GATES; PUBLIC DISTRIBUTION NOT AUTHORIZED**
 
@@ -10,8 +10,10 @@ Status: **TECHNICAL REVIEW CANDIDATE PASSED BUILD, PACKAGE/SOURCE, CHROME AND ED
 
 This is the AI-enabled candidate, not the earlier no-AI candidate. It contains the pinned NotSoSafety v0.10-preview image model, the local ONNX Runtime Web inference path, media/video scanning, and user-configured website/keyword controls.
 
-The candidate passed GitHub Actions run #18:
-https://github.com/khem73/PornGuard-AI/actions/runs/51529282059
+The latest candidate passed GitHub Actions run #23:
+https://github.com/khem73/PornGuard-AI/actions/runs/51535857474
+
+Run #23 includes the new privacy-disclosure/source-contract regression checks and validates the exact rebuilt candidate.
 
 All three workflow jobs passed:
 - Linux build, dependency hash checks, exact-package inspection, corresponding-source archive construction, and package/source mapping checks.
@@ -24,9 +26,9 @@ The exact ZIP and corresponding-source ZIP were downloaded and independently che
 
 | Artifact | Size | Members | SHA-256 |
 |---|---:|---:|---|
-| AI-enabled candidate ZIP | 24,635,564 bytes | 91 | `041491ee15f6524560020cc7a884e10a92d6f46bf13902070038202b33682da7` |
-| Corresponding project-source ZIP | 2,901,533 bytes | 97 | `e4738f1986fe78e7d41384ef48669364de0aa439710331ef4e5dbece5e4abc6e` |
-| Outer CI artifact ZIP | 27,509,776 bytes | 3 | `2b6dc384f69a9a36c2b001a1ee94ff33a65dcdae6add6fdd677a734043991cb8` |
+| AI-enabled candidate ZIP | 24,635,988 bytes | 91 | `8978040399abfb23d5da4aadbff543241528714a95338a3e9926b60828892f30` |
+| Corresponding project-source ZIP | 2,903,123 bytes | 97 | `9c22f6215ca9646f785fa46cfa4d10d9aad585433ab7588354596daa26a64c1c` |
+| Outer CI artifact ZIP | 27,511,782 bytes | 3 | `99190e6933bd269343b170d52c943c5fd64f11dc0e3063484a48588e079c2103` |
 
 The CI artifact contains the candidate ZIP, corresponding-source ZIP, and package manifest. The exact package/source manifest maps every package member to byte-identical source content except the separately licensed NotSoSafety ONNX weights and ONNX Runtime WASM binary, whose exact hashes/sizes and upstream licence evidence are recorded.
 
@@ -56,8 +58,8 @@ Both browsers loaded the exact same package SHA-256:
 | Consent state reported by engine status | `true` | `true` |
 | Pinned model reported | Pass | Pass |
 | ONNX Runtime execution provider | WASM | WASM |
-| Model initialization | 421 ms | 326 ms |
-| Successful synthetic inference calls | 2 | 2 |
+| Model initialization | Passed | Passed |
+| Synthetic inference checks | Passed | Passed |
 | Inference failures | 0 | 0 |
 | Malformed-input behavior | Rejected, not treated as safe | Rejected, not treated as safe |
 
@@ -74,7 +76,16 @@ This candidate includes AI image/video inference, but ships **no preloaded adult
 
 This candidate is therefore not feature-equivalent to the historical combined blocklist build. It must not be advertised as having comprehensive adult-domain blocking or proven comprehensive protection.
 
-## 6. Technical status still not established
+## 6. Privacy data-flow engineering verification
+
+A static source review is recorded at:
+`legal-review/AI_CANDIDATE_PRIVACY_DATA_FLOW_ENGINEERING_REVIEW.md`.
+
+Run #23 adds exact-package checks for the manifest's all-sites/all-frames access, credential-free/no-referrer media fetching, disabled remote update paths, media-verdict storage cap/age, aggregate activity counters, and matching disclosure language. Those source-contract checks passed before Chrome and Edge acceptance.
+
+This is not a complete dynamic network trace or legal approval. The privacy blocker LB-19 remains OPEN pending dynamic request inspection, tested revocation/data-deletion behavior, operator identity/contact and retention commitments, and independent privacy/store review. See the engineering review for the precise limits.
+
+## 7. Technical status still not established
 
 The exact-package Chrome/Edge checks now pass, but the following remain unproven:
 - Precision, recall, false-positive rate, false-negative rate, or real-world AI accuracy.
@@ -84,7 +95,7 @@ The exact-package Chrome/Edge checks now pass, but the following remain unproven
 
 No accuracy claims are made. `ai_accuracy_established=false` remains correct.
 
-## 7. Rights and owner blockers
+## 8. Rights and owner blockers
 
 The project blocker register contains 20 IDs:
 
@@ -110,12 +121,12 @@ The project blocker register contains 20 IDs:
 - **LB-13:** Owner-held contractor, CLA, invoice and permission records have not been exhausted; the Freebuff clarification draft has not been sent and no written answer is recorded.
 - **LB-15:** Source-level similarity/third-party reproduction review is incomplete.
 - **LB-17:** AI disclosure obligations need qualified review against the actual distribution method.
-- **LB-19:** A final privacy policy needs accurate operator identity/contact, retention commitments, and independent review.
+- **LB-19:** A final privacy policy needs accurate operator identity/contact, approved retention commitments, dynamic network/deletion testing, and independent review. Static engineering review and disclosure regression checks are recorded, but do not close LB-19.
 
 ### Final distribution gate (1)
 - **LB-20:** Owner/operator release authorization remains false. No merge to a release branch, store submission, public release, or publication is authorized by this record.
 
-## 8. Non-negotiable evidence flags
+## 9. Non-negotiable evidence flags
 
 - `public_distribution_authorized=false`
 - `training_data_cleared=false`
@@ -124,7 +135,7 @@ The project blocker register contains 20 IDs:
 
 These flags must not be changed to make the checklist pass. A successful technical build is not legal approval.
 
-## 9. Required external evidence and decisions
+## 10. Required external evidence and decisions
 
 The remaining external/owner work cannot be completed by code changes or fabricated repository records:
 
@@ -136,7 +147,7 @@ The remaining external/owner work cannot be completed by code changes or fabrica
 
 No external email, legal agreement, permission, store submission, public release, or repository permission change is represented as completed here.
 
-## 10. Release decision
+## 11. Release decision
 
 **NO-GO for production distribution and store submission at this time.**
 
