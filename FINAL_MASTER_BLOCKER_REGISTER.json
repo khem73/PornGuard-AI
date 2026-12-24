@@ -47,7 +47,7 @@
     {
       "id": "LB-02",
       "status": "OPEN — INDEPENDENT THIRD-PARTY EVIDENCE REQUIRED",
-      "description": "Training-data provenance remains OPEN after inventory of the pinned CREDITS.jsonl.gz: 62,376 image records and 15 dataset records parse, but completeness for the exact s1-v5.1-nano training run and source-level training permissions have not been independently verified. Model-weight redistribution permission does not grant rights to every training image."
+      "description": "Training-data provenance remains OPEN. The pinned CREDITS archive parses to 62,376 image records and 15 dataset records, but the publisher-declared exact s1-v5.1-nano training run contains 514,070 images. Public-source cross-check added in legal-review/FOUR_OPEN_BLOCKERS_PUBLIC_SOURCE_EVIDENCE.md: the currently surfaced Nano landing page is v0.9-preview (not the pinned v0.10-preview), while the v0.10 Small card is sibling-model evidence only. Neither establishes complete Nano-run provenance or source-level rights. Model-weight redistribution permission does not grant rights to every training image. Independent source audit remains required."
     },
     {
       "id": "LB-03",
@@ -82,7 +82,7 @@
     {
       "id": "LB-09",
       "status": "OPEN — PRIVATE ELIGIBILITY REVIEW REQUIRED",
-      "description": "Private eligibility review remains required. The currently posted Freebuff Terms page states that a user must be at least 18 to use the Service (effective date 2026-12-26); this does not establish the terms or eligibility rules applicable to historical account activity. An appropriately authorized adult/qualified reviewer must assess the relevant historical records privately; no personal eligibility detail is placed in the public repository."
+      "description": "Private eligibility review remains OPEN. The current Freebuff Terms page retrieved 2026-12-24 states an effective date of 2026-12-26, after the historical commits under review and after this retrieval date. It cannot establish historical applicability or any account holder's personal eligibility. A private, authorized review is required; no personal eligibility details are recorded in the public repository. See legal-review/FOUR_OPEN_BLOCKERS_PUBLIC_SOURCE_EVIDENCE.md."
     },
     {
       "id": "LB-10",
@@ -92,7 +92,7 @@
     {
       "id": "LB-11",
       "status": "OPEN — OWNER EVIDENCE REQUIRED",
-      "description": "Historical Freebuff Cloud repository connection is not established by GitHub collaborator access or commit metadata."
+      "description": "Historical Freebuff Cloud repository connection remains OPEN. The current Freebuff Terms and Privacy Policy (both retrieved 2026-12-24 and stated effective 2026-12-26) describe limited Codebase Evaluation for repositories connected to Freebuff Cloud and prohibit evaluation partners from using that repository content for AI training. These future-effective public terms do not establish whether PornGuard AI was connected, the historical terms accepted, or the connection dates. GitHub collaborator/commit metadata is not account-connection evidence. Owner-held export or authenticated provider confirmation remains required. See legal-review/FOUR_OPEN_BLOCKERS_PUBLIC_SOURCE_EVIDENCE.md."
     },
     {
       "id": "LB-12",
@@ -102,7 +102,7 @@
     {
       "id": "LB-13",
       "status": "OPEN — OWNER RECORDS AND RIGHTS-HOLDER RESPONSE REQUIRED",
-      "description": "Owner clarification request was sent on 2026-12-24. Freebuff Support Bot acknowledged it, identified Freebuff, Inc. as the provider, and said the exact historical terms, generated-code rights/limitations, legal-contact address, and historical Freebuff Cloud repository connection were forwarded to the team. No substantive written answer to those items is recorded yet; owner-held agreements/CLAs/invoices and other records also remain to be exhausted."
+      "description": "Contributor/owner rights remain OPEN. The repository contains the eight-commit clarification draft and a rights decision recording no substantive rights-holder response. The controlling register previously reported a support request and bot acknowledgement, but the underlying support-thread transcript or message identifier is not present in the current legal-review directory; treat that report as an uncorroborated lead until the primary thread is attached. The current Freebuff Terms page retrieved 2026-12-24 is stated effective 2026-12-26 and cannot prove the terms governing commits dated 2026-12-20. Owner-held agreements/CLAs/invoices/permissions and authenticated rights-holder confirmation remain outstanding. See legal-review/FREEBUFF_CONTRIBUTION_RIGHTS_DECISION.md and legal-review/FOUR_OPEN_BLOCKERS_PUBLIC_SOURCE_EVIDENCE.md."
     },
     {
       "id": "LB-14",
