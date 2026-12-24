@@ -173,3 +173,37 @@ This qualification is not training-data clearance. The project does not claim th
 
 - LB-02 final status: **UNRESOLVED**.
 - `training_data_cleared=false`; `training_data_review_status=not_independently_audited`.
+
+---
+
+## 12. Fresh official publisher metadata review — exact Nano v0.10 (24 December 2026)
+
+A fresh review of the publisher's currently surfaced official Hugging Face model card materially updates the earlier public-source picture. The current Nano card identifies **v0.10-preview**, training run **s1-v5.1-nano**, and the exact 514,070-image declaration (248,517 synthetic/rendered + 265,553 real). It lists the 19 real-data source names and states that copyrighted e621/Danbooru art and fair-use research frames are not redistributed. It also identifies a related v0.10 labels-only dataset with 514k rows and per-record fields including SHA-256, source, subset, source ID, source URL, licence, author, synthetic flag, generator, label origin, dataset version and source run.
+
+Sources:
+- Official Nano model card: https://huggingface.co/NotSoCompany/notsosafety-vision-nano
+- Official labels-only dataset card (metadata, no image pixels): https://huggingface.co/datasets/NotSoCompany/notsosafety-dataset-vision-images-labels
+
+### What this newly establishes
+
+1. The earlier statement that the only publicly surfaced Nano card was v0.9 is stale. The current official Nano page now publicly identifies v0.10-preview and the s1-v5.1-nano run.
+2. The publisher's public statement that e621/Danbooru copyrighted art is not redistributed is useful evidence about redistribution, but it does not establish the legal basis for using those works in training or resolve whether all such training use is authorized.
+3. The separate labels-only dataset appears to expose a much more complete per-record provenance schema than the 62,376 image records in the packaged CREDITS archive. The visible dataset viewer confirms 514k rows and fields for source URLs and licence values. This is a promising audit source, but the full pinned dataset revision and all records have not yet been independently retrieved, reconciled or checked against upstream rights.
+4. The model card's 248,517 synthetic-image count requires reconciliation against the publisher's separate synthetic-data release metadata, which reports 244,713 rows marked as included in the s1-v5.1 training split. The difference is **3,804 records**. The records may represent different scopes or additional sources, but no explanation is currently established.
+5. The synthetic-data release metadata identifies multiple generator families and references Apache-2.0, CreativeML OpenRAIL++-M and some undeclared SDXL fine-tune notices. The licence/notice scope for each generator and the effect on the exact training run require a complete, authenticated generator-to-training-record mapping and qualified review. The gated dataset's content was not accessed or downloaded in this audit.
+
+### Updated evidence requests for LB-02
+
+Request from the publisher, tied to the immutable s1-v5.1-nano run and revision:
+- the exact revision/hash of the 514k-row labels-only dataset used for training;
+- a machine-readable export of all 514,070 training records, including source URL, source identifier, licence, author, synthetic flag, generator and source-run fields;
+- a reconciliation of 248,517 declared synthetic images against the 244,713 rows reported in the synthetic release's s1-v5.1 training split, explaining the 3,804-row difference;
+- generator-specific licence/notice evidence for every synthetic record, including the SDXL fine-tune entries described as undeclared;
+- a written explanation of the legal basis for training on e621/Danbooru material and confirmation that no such copyrighted images are redistributed;
+- clarification of the ISIC possible-NC entry and the dataset-level-only sources, tied to the exact run.
+
+### Disposition
+
+This is a material evidence improvement, not a clearance. The official model card and metadata schema now provide a plausible route to a much more complete audit. However, the complete immutable record set, per-source rights validation, generator terms, unresolved count difference and independent review are still missing.
+
+**LB-02 remains PARTIAL PASS for completed evidence work; substantive training-data rights remain NOT CLEARED.** Keep `training_data_cleared=false` and `public_distribution_authorized=false`. No gated dataset content was accessed or downloaded, no publisher message was sent, and no legal conclusion is inferred.
