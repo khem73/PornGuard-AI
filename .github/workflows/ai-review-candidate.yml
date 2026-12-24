@@ -54,6 +54,11 @@ jobs:
             tools/generate_candidate_icons.py \
             tools/package_zip_browser_test.py
 
+      - name: Run message-boundary and manifest security regressions
+        run: |
+          node tools/security_message_test.mjs
+          node tools/manifest_security_test.mjs
+
       - name: Acquire pinned AI model and runtime, then build AI-enabled candidate
         run: python tools/build_ai_review_candidate.py
 
