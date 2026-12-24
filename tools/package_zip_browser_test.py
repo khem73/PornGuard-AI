@@ -13,6 +13,7 @@ import sys
 import tempfile
 import time
 import zipfile
+from urllib.parse import urlsplit
 import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -54,10 +55,22 @@ def extract_zip(zip_path, dest):
     return dest
 
 
+async def attach_with_network(browser, target_id):
+    """Attach to an extension page and capture a fresh navigation's network events."""
+    session = await browser.attach(target_id)
+    await browser.send("Page.enable", {}, session=session)
+    await browser.send("Network.enable", {}, session=session)
+    # Reload after Network.enable so the page navigation and resource requests
+    # are included in this session's trace, rather than only later interactions.
+    await browser.send("Page.reload", {"ignoreCache": True}, session=session)
+    browser.network_capture_sessions = getattr(browser, "network_capture_sessions", 0) + 1
+    return session
+
+
 async def read_text_page(browser, url, script, timeout=20.0):
     created = await browser.send("Target.createTarget", {"url": url})
     target_id = created["targetId"]
-    session = await browser.attach(target_id)
+    session = await attach_with_network(browser, target_id)
     try:
         await browser.send("Runtime.enable", session=session)
         async def ready():
@@ -92,7 +105,7 @@ async def accept_privacy_through_onboarding(browser, onboarding_url, popup_url):
     """Review disclosure and activate consent with real CDP mouse input."""
     created = await browser.send("Target.createTarget", {"url": onboarding_url})
     target_id = created["targetId"]
-    session = await browser.attach(target_id)
+    session = await attach_with_network(browser, target_id)
     click_evidence = {"page_loaded": False, "checkbox_clicked": False, "enable_clicked": False}
     try:
         await browser.send("Runtime.enable", session=session)
@@ -251,6 +264,54 @@ async def accept_privacy_through_onboarding(browser, onboarding_url, popup_url):
         "last_engine_status": last_status,
     }
 
+def summarize_network_events(events):
+    """Return a privacy-minimized summary of CDP network events."""
+    requests = []
+    redirect_count = 0
+    failed_count = 0
+    hosts = set()
+    for event in events:
+        method = event.get("method")
+        params = event.get("params") or {}
+        if method == "Network.requestWillBeSent":
+            request = params.get("request") or {}
+            raw_url = request.get("url") or ""
+            parsed = urlsplit(raw_url)
+            scheme = (parsed.scheme or "").lower()
+            if scheme not in {"http", "https"}:
+                continue
+            host = (parsed.hostname or "").lower()
+            if not host:
+                continue
+            hosts.add(host)
+            redirect = params.get("redirectResponse")
+            if isinstance(redirect, dict):
+                redirect_count += 1
+            requests.append({
+                "scheme": scheme,
+                "host": host,
+                "resource_type": params.get("type", "unknown"),
+                "redirect_status": redirect.get("status") if isinstance(redirect, dict) else None,
+            })
+        elif method == "Network.loadingFailed":
+            failed_count += 1
+
+    local_hosts = {"localhost", "127.0.0.1", "::1"}
+    external_hosts = sorted(host for host in hosts if host not in local_hosts)
+    return {
+        "capture_method": "Chrome DevTools Protocol Network domain",
+        "capture_session_count": getattr(browser, "network_capture_sessions", 0),
+        "http_request_count": len(requests),
+        "external_http_request_count": sum(1 for item in requests if item["host"] not in local_hosts),
+        "external_hosts": external_hosts,
+        "redirect_count": redirect_count,
+        "loading_failed_count": failed_count,
+        "request_samples": requests[:30],
+        "redaction": "Only scheme, hostname, resource type and redirect status are retained; paths, queries, fragments, headers, cookies and IP addresses are omitted.",
+        "scope_limit": "Synthetic extension-page workflow only. This does not exercise real third-party websites, authenticated media, all service-worker lifetimes or every possible network path; browser test flags also prevent outbound DNS resolution.",
+    }
+
+
 async def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--zip", required=True)
@@ -325,7 +386,7 @@ async def main():
             try:
                 created = await browser.send("Target.createTarget", {"url": page_url})
                 tid = created["targetId"]
-                psession = await browser.attach(tid)
+                psession = await attach_with_network(browser, tid)
                 await browser.send("Runtime.enable", session=psession)
                 await asyncio.sleep(0.5)
                 count = await browser.evaluate("document.querySelectorAll('button, input, select, textarea').length", psession)
@@ -346,7 +407,7 @@ async def main():
         try:
             classify_result = await browser.evaluate(
                 f'chrome.runtime.sendMessage({json.dumps({"type":"classifyData","dataUrl":data_url})})',
-                (await browser.attach((await browser.send("Target.createTarget", {"url": popup_url}))["targetId"])) if False else session,
+                (await attach_with_network(browser, (await browser.send("Target.createTarget", {"url": popup_url}))["targetId"])) if False else session,
             )
         except Exception as exc:
             classify_result = {"error": str(exc)}
@@ -354,7 +415,7 @@ async def main():
         try:
             created = await browser.send("Target.createTarget", {"url": popup_url})
             tid = created["targetId"]
-            psession = await browser.attach(tid)
+            psession = await attach_with_network(browser, tid)
             await browser.send("Runtime.enable", session=psession)
             await asyncio.sleep(1)
             classify_result = await browser.evaluate(
@@ -371,7 +432,7 @@ async def main():
         try:
             created = await browser.send("Target.createTarget", {"url": popup_url})
             tid = created["targetId"]
-            psession = await browser.attach(tid)
+            psession = await attach_with_network(browser, tid)
             await browser.send("Runtime.enable", session=psession)
             await asyncio.sleep(1)
             malformed_result = await browser.evaluate(
@@ -388,7 +449,7 @@ async def main():
         try:
             created = await browser.send("Target.createTarget", {"url": popup_url})
             tid = created["targetId"]
-            psession = await browser.attach(tid)
+            psession = await attach_with_network(browser, tid)
             await browser.send("Runtime.enable", session=psession)
             await asyncio.sleep(1)
             engine_status_result = await browser.evaluate('chrome.runtime.sendMessage({type:"engineStatus"})', psession)
@@ -406,7 +467,7 @@ async def main():
             try:
                 created = await browser.send("Target.createTarget", {"url": popup_url})
                 tid = created["targetId"]
-                psession = await browser.attach(tid)
+                psession = await attach_with_network(browser, tid)
                 await asyncio.sleep(1)
                 r = await browser.evaluate(
                     f'chrome.runtime.sendMessage({json.dumps({"type":"classifyData","dataUrl":du})})',
@@ -422,7 +483,7 @@ async def main():
         try:
             created = await browser.send("Target.createTarget", {"url": popup_url})
             tid = created["targetId"]
-            psession = await browser.attach(tid)
+            psession = await attach_with_network(browser, tid)
             await browser.send("Runtime.enable", session=psession)
             await asyncio.sleep(1)
             warmup_result = await browser.evaluate('chrome.runtime.sendMessage({type:"warmUp"})', psession)
@@ -505,6 +566,18 @@ async def main():
         controls_ok = all(isinstance(report["results"].get(f"{p}_controls"), int) and report["results"].get(f"{p}_controls", 0) > 0 for p in ("popup", "options", "onboarding"))
         check("UI controls present", controls_ok)
         check("no unexpected console errors", len(console_errors) == 0)
+
+    network_trace = summarize_network_events(browser.console_messages)
+    report["results"]["network_trace"] = network_trace
+    check(
+        "no external HTTP(S) requests during synthetic fixture flow",
+        network_trace["external_http_request_count"] == 0,
+        json.dumps({
+            "external_hosts": network_trace["external_hosts"],
+            "request_count": network_trace["http_request_count"],
+            "capture_sessions": network_trace["capture_session_count"],
+        }),
+    )
 
     report["checks"] = checks
 
