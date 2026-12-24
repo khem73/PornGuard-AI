@@ -64,6 +64,9 @@ The popup's existing Clear media memory action remains a narrower operation.
   consent guards on title and visible-text keyword scans.
 - Message-boundary test verifies the destructive clear-data action is accepted
   only from extension-owned pages, not web pages or content scripts.
+- Chrome/Edge package acceptance now runs a controlled loopback HTTP redirect
+  test: it verifies that a normal page request can send a seeded cookie, while
+  both extension media-fetch hops omit Cookie and Referer.
 - Chrome/Edge package acceptance now invokes the clear-data action and checks
   that consent is false, protection settings are disabled, media/activity
   storage keys are absent, and a post-revocation classify request is skipped.
@@ -72,8 +75,8 @@ The popup's existing Clear media memory action remains a narrower operation.
 
 ## Still required — not established by static tests
 
-1. Live Chrome and Edge CDP network observation on clean profiles, including
-   redirects and controlled media fetches.
+1. Live Chrome and Edge network observation on clean profiles against a real
+   third-party media host, beyond the controlled loopback redirect test.
 2. A pending-fetch revocation test proving no request is started after consent
    is withdrawn and no late result is persisted.
 3. Runtime storage-deletion verification across extension restart and browser
