@@ -20,6 +20,23 @@ ROOT = Path(__file__).resolve().parents[1]
 # These commits were prepared in this remediation branch by the ChatGPT
 # assistant in response to the repository owner's explicit request. The list
 # is explicit because Git author metadata alone does not show the tool used.
+REMEDIATION_BASE_COMMIT = "5075e9010ceecd4d924664d651b47e02c1b268f5"
+
+# These files were created or materially edited by the assistant in this
+# isolated remediation branch. Commits after REMEDIATION_BASE_COMMIT that
+# touch these paths are classified as assistant-generated for this audit.
+# Re-check this rule if another contributor later works on this branch.
+ASSISTANT_GENERATED_PATHS = {
+    ".github/workflows/today-blocker-remediation.yml",
+    "tools/build_curated_only_public.py",
+    "tools/curated_only_candidate_test.py",
+    "tools/build_ai_file_provenance_audit.py",
+    "legal-review/LB12_GITHUB_REPOSITORY_LICENSE_ANALYSIS.md",
+    "FINAL_MASTER_BLOCKER_REGISTER.json",
+    "FINAL_PUBLIC_DISTRIBUTION_GO_NO_GO.md",
+    "TODAY_REMEDIATION_STATUS.md",
+}
+
 ASSISTANT_COMMITS = {
     "c71d17497f77fdd2d4c80ce7fe68e6a5869a43fe": "initial curated-only candidate builder",
     "21f7f084160a1925e826120244e55f1d57dcf1fa": "candidate builder correction",
@@ -101,8 +118,12 @@ def main() -> int:
     ai_commit_set = set()
     freebuff_commit_set = set()
     assistant_commit_entries = []
+    assistant_explicit_count = sum(1 for sha in commit_shas if sha in ASSISTANT_COMMITS)
+    if REMEDIATION_BASE_COMMIT not in commit_shas:
+        raise RuntimeError("Remediation base commit is not in the checked-out branch ancestry.")
+    remediation_base_index = commit_shas.index(REMEDIATION_BASE_COMMIT)
 
-    for sha in commit_shas:
+    for commit_index, sha in enumerate(commit_shas):
         raw = git("show", "-s", "--format=%H%x1f%ae%x1f%cI%x1f%s%n%b", sha)
         lines = raw.splitlines()
         if not lines:
@@ -122,19 +143,30 @@ def main() -> int:
         if is_freebuff_account:
             freebuff_commit_set.add(commit_sha)
 
-        if commit_sha in ASSISTANT_COMMITS:
-            assistant_commit_entries.append({
-                "commit": commit_sha,
-                "tool": "ChatGPT/OpenAI assistant",
-                "scope": ASSISTANT_COMMITS[commit_sha],
-                "author_metadata_note": "Git commit author field does not identify the assistant tool; this entry is an explicit audit annotation.",
-            })
-
         paths = [
             p.strip() for p in git("diff-tree", "--no-commit-id", "--name-only", "-r", "--root", commit_sha).splitlines()
             if p.strip()
         ]
-        assistant_generated = commit_sha in ASSISTANT_COMMITS
+        explicitly_annotated = commit_sha in ASSISTANT_COMMITS
+        branch_path_match = (
+            commit_index > remediation_base_index
+            and bool(ASSISTANT_GENERATED_PATHS.intersection(paths))
+        )
+        assistant_generated = explicitly_annotated or branch_path_match
+        if assistant_generated:
+            assistant_commit_entries.append({
+                "commit": commit_sha,
+                "tool": "ChatGPT/OpenAI assistant",
+                "scope": ASSISTANT_COMMITS.get(
+                    commit_sha,
+                    "branch-scoped path attribution: " + ", ".join(sorted(ASSISTANT_GENERATED_PATHS.intersection(paths)))
+                ),
+                "attribution_method": (
+                    "explicit commit annotation" if explicitly_annotated
+                    else "isolated remediation-branch file attribution"
+                ),
+                "author_metadata_note": "Git author metadata does not identify the assistant tool; attribution is based on explicit work records and the scoped remediation branch.",
+            })
         entry = {
             "commit": commit_sha,
             "commit_date": committer_date,
@@ -199,6 +231,8 @@ def main() -> int:
             "A file touched by an AI-marked commit is not thereby proven to be wholly AI-generated.",
             "Reconstructed baseline files have unknown pre-reconstruction origin.",
             "This report does not establish copyright ownership, licence permission, or human review.",
+            "Assistant attribution combines explicit commit annotations with file-touch attribution scoped to this isolated remediation branch after its base commit.",
+            "If another contributor later edits the listed assistant-generated paths on this branch, those later edits require manual re-attribution.",
         ],
         "files": files,
     }
@@ -217,7 +251,9 @@ def main() -> int:
         "files_touched_by_freebuff_dev_account": sum(1 for f in files if f["freebuff_account_touch_count"]),
         "files_touched_by_chatgpt_assistant": sum(1 for f in files if f["chatgpt_assistant_touch_count"]),
         "reconstructed_baseline_files": sum(1 for f in files if f["introduction_assessment"] == "RECONSTRUCTED_BASELINE_ORIGIN_UNKNOWN"),
-        "assistant_annotation_count": len(assistant_commit_entries),
+        "assistant_generated_commit_count": len(assistant_commit_entries),
+        "assistant_explicit_commit_annotation_count": assistant_explicit_count,
+        "assistant_branch_path_attribution_count": len(assistant_commit_entries) - assistant_explicit_count,
         "line_level_origin": "NOT_RECOVERABLE_FROM_GIT_COMMIT_METADATA",
         "output": str(output_path.relative_to(ROOT)),
     }
