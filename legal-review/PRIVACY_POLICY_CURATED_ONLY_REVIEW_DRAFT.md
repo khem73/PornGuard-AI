@@ -1,7 +1,7 @@
-# Privacy Policy — PornGuard site-blocking beta (no AI)
+# Privacy Policy — PornGuard user-configured site-blocking beta (no AI)
 
 **DRAFT — DO NOT PUBLISH OR SUBMIT.**  
-Version scope: PornGuard 0.14.2 curated-only, model-free review candidate.  
+Version scope: PornGuard 0.14.2 user-configured-only, model-free review candidate.  
 Prepared: 24 December 2026.  
 This draft must be reconciled with the final exact package, completed by the project operator, and reviewed by a qualified privacy/legal reviewer before publication.
 
