@@ -44,8 +44,18 @@
       "path": "models/notsosafety-nano.onnx",
       "sha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
       "size_bytes": 19870256,
-      "notice": "extension/third_party_licenses/notsosafety/*",
-      "status": "PENDING INDEPENDENT REVIEW"
+      "notice": "extension/third_party_licenses/notsosafety/LICENSE and NOTICE",
+      "status": "PENDING INDEPENDENT REVIEW",
+      "notice_files": [
+        "extension/third_party_licenses/notsosafety/LICENSE",
+        "extension/third_party_licenses/notsosafety/NOTICE"
+      ],
+      "creditsArchive": {
+        "upstream_sha256": "0bcfa6cd0e32cf296d7902d4d62450b60d7644369f375124665d0e66e3288cec",
+        "distributed": false,
+        "status": "UPSTREAM HASH VERIFIED DURING BUILD; ARCHIVE OMITTED FROM CANDIDATE",
+        "reason": "Publisher confirms CREDITS.jsonl.gz is not required when redistributing only the pinned model. Omission does not clear underlying training-data rights."
+      }
     },
     {
       "name": "ONNX Runtime Web",
