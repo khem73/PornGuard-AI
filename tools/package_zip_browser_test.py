@@ -102,7 +102,14 @@ async def accept_privacy_through_onboarding(browser, onboarding_url, popup_url):
                 disclosure = await browser.evaluate(
                     """(() => {
                       const section = document.getElementById("privacyDisclosure");
-                      if (!section) return null;
+                      const version = document.getElementById("version");
+                      const modelStatus = document.getElementById("modelStatus");
+                      // The disclosure HTML exists before its module's event handlers.
+                      // Wait for the module to publish the package version and model status.
+                      if (!section || !version || version.textContent !== "0.16.0"
+                          || !modelStatus || !modelStatus.textContent.includes("Image detection is available")) {
+                        return null;
+                      }
                       const text = (section.innerText || "").toLowerCase();
                       const required = [
                         "website content access", "image and video access",
