@@ -1,8 +1,8 @@
 # FINAL_PUBLIC_DISTRIBUTION_GO_NO_GO
 
 Date: 24 December 2026  
-Assessment source commit for the exact no-AI candidate: `5c52093bce456a3dbb86899716ba29577522a3a8`  
-GitHub Actions run: https://github.com/khem73/PornGuard-AI/actions/runs/51516464293
+Assessment source commit for the exact no-AI candidate: `6bb11bb6c18917451fc8500678106668bac8c7ca`  
+GitHub Actions run: https://github.com/khem73/PornGuard-AI/actions/runs/51517279367
 
 ## TECHNICAL STATUS
 
@@ -20,12 +20,12 @@ This is not a fresh Chrome/Edge browser acceptance run. It is not an AI accuracy
 ## CANDIDATE ARTIFACT IDENTITY
 
 - ZIP: `pornguard-ai-0.14.2-public-beta-curated-only.zip`
-- SHA-256: `8ac964b886765a5ae67765fbbee6fdd3892c97a4d7133f2b950df850f4acba01`
-- Size: 175,141 bytes
+- SHA-256: `104daff130e38b982e6ab9bffe698e5c432e1584fd82c33e379b5b2704d6ebd1`
+- Size: 175,140 bytes
 - Members: 54
 - Compiled entries: 151, in one declarativeNetRequest rule
 - Corresponding-source archive: `pornguard-ai-0.14.2-public-beta-curated-only-corresponding-source.zip`
-- Source archive SHA-256: `5f431075ad8167988c9d377085210710e4268ed5655c9cfc88557b0a0f46692d`
+- Source archive SHA-256: `fa0c3f6564d9de08a4376f4a745e40fc829ae73b45a2c43f59b664bdc08d253f`
 - Source archive size: 9,526,024 bytes
 
 The ZIP and source archive were built and inspected in CI. They were not uploaded as downloadable artifacts, published, or submitted to a store.
@@ -35,15 +35,15 @@ The ZIP and source archive were built and inspected in CI. They were not uploade
 NO-GO for public distribution.
 
 - The new candidate excludes OISD and StevenBlack imported feeds, the NotSoSafety model, and ONNX Runtime. This is candidate-specific exclusion, not a licence clearance for the old model-backed candidate.
-- The new candidate uses the project's `extension/blocklist.txt` input. Its entry-by-entry historical origin has not been independently audited.
+- The new candidate uses the project's `extension/blocklist.txt` input. The inspected provenance file records one specific owner-reported addition with a snapshot check, but no per-entry origin records for the remaining entries. The curated list itself is therefore still a rights-evidence gap.
 - AGPL corresponding source and modification evidence is built and hash-checked for this candidate. Legal sufficiency and any required source offer remain subject to qualified review.
 - The Freebuff eight-commit assessment now records GitHub Terms Section D.6 and AGPL-3.0 notices in all eight commit snapshots as a conditional repository-licence route. Separate-agreement, contributor authority, and third-party-code questions remain open.
 - NotSoSafety model training-data rights remain unaudited for the model-backed product.
 
 ## OWNERSHIP AND PROVENANCE STATUS
 
-- A file-level Git-history report was generated for the active remediation branch ancestry: 434 commits, 88 AI-marked commits, 8 Freebuff developer-account commits, 1,302 files, and 89 files first present in the reconstructed baseline with unknown original provenance.
-- The report counts file touches; it does not infer line-level authorship or copyright ownership.
+- A file-level Git-history report was generated for the active remediation branch ancestry: 439 commits, 88 AI-marked commits, 8 Freebuff developer-account commits, 1,303 files, and 89 files first present in the reconstructed baseline with unknown original provenance.
+- The report records 28 assistant-generated remediation commits (16 explicit annotations and 12 isolated-branch path attributions), touching 8 files. It counts file touches; it does not infer line-level authorship or copyright ownership.
 - No source-level third-party similarity review has yet been completed.
 - New candidate icons are procedurally generated and their packaged hashes are verified. Historical/store assets are not cleared.
 - Freebuff Cloud connection and any separate contractor/CLA agreement remain unverified.
