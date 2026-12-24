@@ -678,6 +678,12 @@ async function classifyUrl(url, kind = "image") {
   const settings = await getSettings();
   const consent = await isPrivacyConsentGranted();
   if (!consent) return { verdict: "safe", skipped: true, reason: "privacy-disclosure-not-accepted" };
+  if (typeof url !== "string" || !url || url.length > 8192) return { error: "invalid-media-url" };
+  let mediaUrl;
+  try { mediaUrl = new URL(url); } catch (err) { return { error: "invalid-media-url" }; }
+  if (!["http:", "https:"].includes(mediaUrl.protocol) || mediaUrl.username || mediaUrl.password) {
+    return { error: "invalid-media-url" };
+  }
   const consentChanged = () => getConsentGeneration() !== startGeneration;
   if (!settings.enabled || !settings.blockAdult) return { verdict: "safe", skipped: true };
   if (MODEL_FREE || AI_CONFIG.provider === "none") {
