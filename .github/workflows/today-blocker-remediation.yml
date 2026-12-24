@@ -58,12 +58,6 @@ jobs:
       - name: Reconstruct per-file AI and contributor provenance
         run: python tools/build_ai_file_provenance_audit.py --output dist/ai-file-provenance-audit.json
 
-      - name: Build isolated curated-only no-AI review candidate
-        run: python tools/build_curated_only_public.py
-
-      - name: Inspect exact ZIP and corresponding-source archive
-        run: python tools/curated_only_candidate_test.py
-
       - name: Save provenance report only
         uses: actions/upload-artifact@v4
         with:
@@ -71,6 +65,12 @@ jobs:
           path: dist/ai-file-provenance-audit.json
           retention-days: 3
           if-no-files-found: error
+
+      - name: Build isolated curated-only no-AI review candidate
+        run: python tools/build_curated_only_public.py
+
+      - name: Inspect exact ZIP and corresponding-source archive
+        run: python tools/curated_only_candidate_test.py
 
       - name: Verify no release authorization was enabled
         run: |
