@@ -44,8 +44,11 @@ copying an unbounded node value.
 The background media classifier rejects non-string, empty, over-8,192-character,
 non-HTTP(S), and credential-bearing media URLs. Its media fetch uses
 `credentials: "omit"`, `referrerPolicy: "no-referrer"`, and
-`cache: "no-store"`. The browser may follow redirects; live redirect-chain
-observation is still required.
+`cache: "no-store"`. The browser may follow redirects. The browser acceptance harness now exercises
+a controlled loopback HTTP redirect: it verifies a seeded cookie is available
+to a normal page request, then confirms both extension media-fetch hops omit
+Cookie and Referer. This is runtime evidence for that controlled path only;
+real third-party host and full browser traffic observation remain required.
 
 The pinned model and ONNX Runtime assets are loaded from extension-local URLs.
 Remote blocklist and signed updates are disabled. The source inventory identifies
@@ -85,9 +88,9 @@ candidate receives a runtime-test PASS.
 
 ## 6. Open findings and release gates
 
-1. Live Chrome and Edge CDP network capture has not yet been established by
-   this source audit.
-2. Redirect chains and controlled external media requests must be observed.
+1. The controlled loopback redirect test does not replace live Chrome/Edge
+   network capture against real third-party media hosts.
+2. Full browser traffic and redirect-chain review remain required.
 3. Pending-fetch revocation and late-write behavior need runtime verification.
 4. Storage deletion must be verified across extension and browser restart.
 5. Broad host permissions require independent store-policy review.
