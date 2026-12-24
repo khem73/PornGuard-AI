@@ -264,7 +264,7 @@ async def accept_privacy_through_onboarding(browser, onboarding_url, popup_url):
         "last_engine_status": last_status,
     }
 
-def summarize_network_events(events):
+def summarize_network_events(events, browser):
     """Return a privacy-minimized summary of CDP network events."""
     requests = []
     redirect_count = 0
@@ -567,7 +567,7 @@ async def main():
         check("UI controls present", controls_ok)
         check("no unexpected console errors", len(console_errors) == 0)
 
-    network_trace = summarize_network_events(browser.console_messages)
+    network_trace = summarize_network_events(browser.console_messages, browser)
     report["results"]["network_trace"] = network_trace
     check(
         "no external HTTP(S) requests during synthetic fixture flow",
