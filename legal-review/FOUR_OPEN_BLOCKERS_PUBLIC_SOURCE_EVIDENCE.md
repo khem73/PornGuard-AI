@@ -173,3 +173,22 @@ No verified registry extract establishing that Codebuff, Inc. and Freebuff, Inc.
 ### Status and scope
 
 No status was changed by this external-source pass. No private account records were accessed, no provider or rights-holder message was sent, no legal opinion was obtained, and no public distribution was authorized. The cited official sources strengthen the evidence record for LB-05/06/07/08/12/17/19 but do not, by themselves, satisfy the missing account-specific, operational, or qualified-review conditions.
+
+---
+
+## 11. Fresh official NotSoSafety v0.10 publisher evidence (24 December 2026)
+
+The current official Nano model card is now surfaced as **v0.10-preview**, training run **s1-v5.1-nano**, and declares 514,070 images (248,517 synthetic/rendered and 265,553 real). It lists the real-source dataset names and states that copyrighted e621/Danbooru art and fair-use research frames are not redistributed. This supersedes the earlier observation that the only publicly surfaced Nano card was v0.9-preview.
+
+The official labels-only dataset page reports 514k rows and a per-record schema with SHA-256, source, subset, source ID, source URL, licence, author, synthetic flag, generator, label origin, teacher, prompt version, dataset version and source run. This suggests that a complete provenance inventory may exist outside the model's packaged CREDITS archive. The public viewer's visible sample records are not a substitute for obtaining and validating the complete immutable revision.
+
+The publisher's synthetic-data release metadata separately reports 366,375 total rows and 244,713 rows included in the s1-v5.1 training split, compared with the Nano card's 248,517 synthetic-image count. The 3,804-record difference is unexplained. The generator table references Apache-2.0, CreativeML OpenRAIL++-M and undeclared SDXL fine-tune notices. The gated synthetic dataset content was not accessed or downloaded; only its public metadata card was reviewed.
+
+Sources:
+- Nano v0.10-preview model card: https://huggingface.co/NotSoCompany/notsosafety-vision-nano
+- Labels-only metadata dataset: https://huggingface.co/datasets/NotSoCompany/notsosafety-dataset-vision-images-labels
+- Publisher's synthetic dataset public metadata card: publisher's gated synthetic-data dataset card (metadata only; no content accessed or downloaded).
+
+### Impact on blocker disposition
+
+This materially improves the public evidence inventory for LB-02 and provides a concrete route for requesting the exact run's source-level records. It does **not** establish that each upstream licence was valid for the publisher's use, that the 3,804-record discrepancy is resolved, that every synthetic generator was properly licensed, or that the model weights are free of share-alike or other downstream obligations. LB-02 remains a partial evidence-work pass; training-data clearance remains false. No publisher message was sent and no legal flag was changed.
