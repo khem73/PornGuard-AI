@@ -1,77 +1,99 @@
-# Security and Privacy Audit
+# Security and Privacy Audit — 0.16.0 AI Review Candidate
 
-**Project:** PornGuard AI
-**Sprint:** 34
-**Branch:** fix/sprint29-final-ai-release-candidate
-**Starting SHA:** 59e2d1b4bd2cd580a2581a2a12c1e67a52880f5f
-**Report date:** 2026-12-21
+**Scope:** source-level engineering audit of the model-backed 0.16.0 review
+candidate on `work/ai-production-candidate-20261224`.
+**Status:** engineering controls improved; independent and live runtime review
+remain OPEN. This document is not a legal opinion or publication approval.
 
 ## 1. Manifest permissions
 
-Permissions: storage, declarativeNetRequest, alarms, offscreen.
-Host permissions: <all_urls>.
+The candidate declares `storage`, `declarativeNetRequest`, `alarms`, and
+`offscreen`, with `<all_urls>` host permission and all-frame content scripts.
 
-- storage: used for settings, rules, activity. Required.
-- declarativeNetRequest: used for URL blocking. Required.
-- alarms: used for periodic tasks. Required.
-- offscreen: used for AI inference (WASM needs a document). Required.
-- <all_urls> host permission: required for content scripts on all pages and for fetching images for classification. Broad but necessary for the extension's purpose.
+- `storage`: settings, user rules, onboarding consent, activity and media
+  verdict memory.
+- `declarativeNetRequest`: dynamic blocking rules. The packaged static adult
+  ruleset is disabled and empty in this candidate.
+- `alarms`: scheduled re-application/refresh of local rules. Remote blocklist
+  and signed updates are disabled.
+- `offscreen`: local ONNX Runtime WebAssembly inference.
+- `<all_urls>`: automatic content-script operation and media retrieval across
+  sites. This is broad access and remains a material store-review risk.
+- `all_frames`: support for media embedded in frames. Narrowing this would
+  reduce coverage.
 
-Principle of least privilege: host permission <all_urls> is broad. Narrowing it would break the extension's core function (blocking on all sites, classifying images on all sites). Documented as accepted risk.
+No permission was removed in this phase because the current product behavior
+uses these capabilities. This is a source usage assessment, not independent
+approval that the permissions meet every store policy requirement.
 
-## 2. Content Security Policy
+## 2. Page information and local keyword processing
 
-CSP: script-src 'self' 'wasm-unsafe-eval'; object-src 'self'.
+Keyword processing requires current privacy disclosure consent. The content
+script now applies explicit limits:
+- page URL text: 8,192 characters;
+- document title: 2,000 characters;
+- visible non-editable text: at most 5,000 text nodes and 100,000 characters
+  total per scan.
 
-- 'wasm-unsafe-eval' is required for ONNX Runtime WebAssembly.
-- No inline scripts, no eval of arbitrary code.
-- object-src 'self' restricts plugins.
+Title and visible-text keyword functions independently check consent. The
+visible-text reader uses a bounded Text-node substring operation rather than
+copying an unbounded node value.
 
-## 3. Message validation
+## 3. Media retrieval and network egress
 
-- Offscreen only accepts messages from chrome-extension:// senders (sender.url check).
-- Content scripts cannot talk directly to offscreen (sender.url is http/https).
-- message_validation.js centralizes allowed message types and payload size limits (20 MB).
-- validateExtensionMessage checks message shape, sender, and payload size.
+The background media classifier rejects non-string, empty, over-8,192-character,
+non-HTTP(S), and credential-bearing media URLs. Its media fetch uses
+`credentials: "omit"`, `referrerPolicy: "no-referrer"`, and
+`cache: "no-store"`. The browser may follow redirects; live redirect-chain
+observation is still required.
 
-## 4. Network egress
+The pinned model and ONNX Runtime assets are loaded from extension-local URLs.
+Remote blocklist and signed updates are disabled. The source inventory identifies
+the page media fetch as the only intended candidate-originated external fetch.
+This conclusion is static and must be verified by clean-profile Chrome/Edge
+network capture.
 
-See NETWORK_EGRESS_INVENTORY.md. Summary:
-- One external fetch: classifyUrl fetches an image URL (credentials: omit) for AI classification.
-- All other fetches are chrome.runtime.getURL (local extension files).
-- No telemetry, analytics, or error reporting endpoints.
-- Model loading is local (bundled ONNX file).
+## 4. Consent revocation and data deletion
 
-## 5. Storage
+The popup exposes a destructive "Clear all local data & revoke consent" action.
+It is restricted to extension-owned pages. The handler:
+- revokes consent before cleanup;
+- waits for pending activity, model-memory loading and serialized media-memory
+  writes;
+- clears extension local storage and retains only disabled settings plus an
+  unaccepted onboarding state;
+- removes dynamic and session DNR rules; and
+- clears the scheduled local-rules alarm.
 
-- chrome.storage.local used for settings, rules, activity, memory cache.
-- No sensitive image data stored.
-- Activity stores counts and latency, not image content.
-- Diagnostics redact url, imageUrl, pageText, pixels, frame, title, hostname, path, host.
+A user must review and accept the privacy disclosure again before protection
+resumes. The narrower "Clear media memory" control remains available.
 
-## 6. DOM manipulation
+The browser acceptance harness now exercises this operation and checks
+revocation, disabled settings, removal of activity/media-memory keys, and a
+post-revocation classification skip. CI execution is required before this
+candidate receives a runtime-test PASS.
 
-- content.js applies blur to flagged elements via CSS.
-- No innerHTML injection of untrusted content.
-- Blocked page is a static HTML file (blocked.html).
+## 5. Message and content security
 
-## 7. Security findings
+- Privileged runtime messages pass through centralized message validation.
+- The destructive clear-data message is extension-page-only.
+- Existing message-boundary and manifest-security regression suites remain in
+  the candidate workflow.
+- The exact-package suite checks media URL validation, credential/referrer
+  controls, consent guards, text limits, remote-update flags and selected
+  telemetry/stream API absence.
 
-- No critical vulnerabilities found in code review.
-- <all_urls> host permission is broad but necessary.
-- wasm-unsafe-eval CSP is required for ONNX Runtime.
-- No external telemetry or error reporting.
-- No credential leakage (credentials: omit on image fetch).
+## 6. Open findings and release gates
 
-## 8. Privacy findings
+1. Live Chrome and Edge CDP network capture has not yet been established by
+   this source audit.
+2. Redirect chains and controlled external media requests must be observed.
+3. Pending-fetch revocation and late-write behavior need runtime verification.
+4. Storage deletion must be verified across extension and browser restart.
+5. Broad host permissions require independent store-policy review.
+6. Operator legal identity, address, support/privacy contacts and final
+   retention commitments remain missing.
+7. Independent privacy/security review remains required.
 
-- Processing is local (WASM inference in offscreen document).
-- One external network request: fetching the image to classify (credentials omitted).
-- No image data persisted or logged.
-- Diagnostics redact sensitive fields.
-
-## 9. Independent review needed
-
-- Full security audit by an independent reviewer.
-- Privacy policy review.
-- Legal review of data handling (separate workstream).
+No source-level scan proves the absence of every possible runtime request.
+Public distribution remains unauthorized.
