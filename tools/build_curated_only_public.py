@@ -27,7 +27,7 @@ from tools.generate_candidate_icons import generate_icons  # noqa: E402
 
 PROFILE = "public-curated-only"
 CURATED_SOURCE = ROOT / "extension" / "blocklist.txt"
-LEGACY_LEGACY_BLOCKLIST_NOTICE = "third_party_licenses/StevenBlack-hosts-license.txt"
+LEGACY_BLOCKLIST_NOTICE = "third_party_licenses/StevenBlack-hosts-license.txt"
 PSL_NOTICE = "third_party_licenses/public_suffix_list-LICENSE.txt"
 OISD_NOTICE = "third_party_licenses/oisd-LICENSE.txt"
 MODEL_NOTICES_DIR = "third_party_licenses/notsosafety"
@@ -395,7 +395,7 @@ async function classifyDataUrl(_dataUrl, kind = "image") {
         if candidate.exists():
             candidate.unlink()
 
-    for notice_rel in (OISD_NOTICE, LEGACY_LEGACY_BLOCKLIST_NOTICE):
+    for notice_rel in (OISD_NOTICE, LEGACY_BLOCKLIST_NOTICE):
         notice_path = target_ext / notice_rel
         if notice_path.exists():
             notice_path.unlink()
@@ -505,7 +505,7 @@ THIRD_PARTY_NOTICES.md. Public distribution remains unauthorized.
     # Fail closed on required files and model/runtime exclusions.
     required = set(build.required_files("public"))
     required.discard(OISD_NOTICE)
-    required.discard(LEGACY_LEGACY_BLOCKLIST_NOTICE)
+    required.discard(LEGACY_BLOCKLIST_NOTICE)
     required.discard("dashboard.html")
     required.discard("dashboard.js")
     required = {p for p in required if not p.startswith(MODEL_NOTICES_DIR + "/")}
@@ -524,7 +524,7 @@ THIRD_PARTY_NOTICES.md. Public distribution remains unauthorized.
     if import_errors:
         raise RuntimeError("Static imports failed: " + "; ".join(import_errors))
 
-    for notice_rel in (OISD_NOTICE, LEGACY_LEGACY_BLOCKLIST_NOTICE):
+    for notice_rel in (OISD_NOTICE, LEGACY_BLOCKLIST_NOTICE):
         if (target_ext / notice_rel).exists():
             raise RuntimeError(f"Excluded-source licence file remains in the candidate: {notice_rel}")
 
@@ -606,7 +606,7 @@ def build_zip() -> Path:
         if missing:
             raise RuntimeError("ZIP missing required files: " + ", ".join(missing))
         forbidden_paths = [name for name in names if
-                           name in {OISD_NOTICE, LEGACY_LEGACY_BLOCKLIST_NOTICE} or name.startswith(MODEL_NOTICES_DIR + "/")
+                           name in {OISD_NOTICE, LEGACY_BLOCKLIST_NOTICE} or name.startswith(MODEL_NOTICES_DIR + "/")
                            or name.startswith("models/") or name.startswith("vendor/ort/")]
         if forbidden_paths:
             raise RuntimeError("ZIP contains excluded components: " + ", ".join(forbidden_paths))
@@ -688,17 +688,17 @@ def build_zip() -> Path:
     manifest_path = Path(build.DIST) / (
         f"pornguard-ai-{version}-public-beta-curated-only-package-manifest.json"
     )
-    manifest_path.write_text(json.dumps(package_manifest, indent=2) + "\\n", encoding="utf-8")
+    manifest_path.write_text(json.dumps(package_manifest, indent=2) + "\n", encoding="utf-8")
 
     source_note = Path(build.DIST) / (
         f"pornguard-ai-{version}-public-beta-curated-only-source-readme.txt"
     )
     source_note.write_text(
-        "Corresponding source for the curated-only review candidate.\\n"
-        f"Source commit: {source_commit}\\n"
-        f"Package SHA-256: {digest}\\n"
-        f"Source archive SHA-256: {source_archive_sha}\\n"
-        "Inspection/reproduction only. No distribution is authorized.\\n",
+        "Corresponding source for the curated-only review candidate.\n"
+        f"Source commit: {source_commit}\n"
+        f"Package SHA-256: {digest}\n"
+        f"Source archive SHA-256: {source_archive_sha}\n"
+        "Inspection/reproduction only. No distribution is authorized.\n",
         encoding="utf-8",
     )
 
