@@ -103,16 +103,16 @@ The project blocker register contains 20 IDs:
 - **LB-01:** NotSoSafety publisher's written permission to redistribute the exact model export in public and paid browser extensions is recorded. This is model-weight redistribution permission, not training-image clearance.
 - **LB-18:** ONNX Runtime version/checksum pinning is recorded.
 
-### Conditional or candidate-specific progress (8)
+### Conditional or candidate-specific progress (7)
 - **LB-03 / LB-04:** OISD and StevenBlack-derived data are excluded from this candidate. This does not clear historical packages or historical data.
 - **LB-05:** Exact corresponding-source archive and package-to-source mapping are generated and verified. Final AGPL/source-offer sufficiency remains subject to qualified review.
 - **LB-06:** Candidate-specific modification notice and third-party notices are packaged and tested. Legal sufficiency remains subject to qualified review.
 - **LB-07:** Apache-2.0 model/runtime components and notices are identified and retained. Combined-work and applicable third-party obligations still need review.
-- **LB-12:** GitHub repository-licence evidence is documented for the eight Freebuff-authored commits. Contributor authority and any superseding agreement remain unresolved.
 - **LB-14:** File-level provenance evidence exists. Exact line-level origin and ownership are not established by Git metadata.
 - **LB-16:** Candidate icons are procedurally generated and hash-verified. Historical artwork is not cleared.
 
-### Still open (9)
+### Still open (10)
+- **LB-12:** Freebuff's final response states it cannot provide a signed assignment or written permission from the actual rights holder. Because it has inspected the disputed source, it cannot act as the independent clean-room developer and says it will stop work. A genuinely independent implementation or adequate rights evidence is still required.
 - **LB-02:** Training-data provenance and upstream rights have not been independently audited. Publisher permission to redistribute model weights does not grant rights to underlying images.
 - **LB-08:** Freebuff/Codebuff entity continuity needs primary evidence.
 - **LB-09:** Historical account eligibility evidence remains a private owner/adult-review matter.
@@ -140,7 +140,7 @@ These flags must not be changed to make the checklist pass. A successful technic
 The remaining external/owner work cannot be completed by code changes or fabricated repository records:
 
 1. Qualified independent review of training-data provenance and relevant model/third-party rights.
-2. Written resolution of Freebuff contributor identity, authority, and any separate agreement; inspect all owner-held agreements, CLAs, invoices, and account records.
+2. **LB-12 / Freebuff closeout:** Freebuff's final response says it cannot provide a signed assignment or written permission and cannot perform a clean-room replacement because it has inspected the disputed code. Its workstream is stopped. The tested AI candidate source at `4fd1ed0eb95c812b0c3b3c8c10d2c5d56d8ac232` still contains the 11 disputed integration files, and the candidate build process packages the extension tree. Do not treat the existing candidate as a clean-room replacement or distribute it. Resolve LB-12 through sufficient rights evidence from the actual rights holder or a genuinely independent developer who is not given the disputed source, diffs, or implementation-derived handover. Separately inspect all owner-held agreements, CLAs, invoices, and account records.
 3. Qualified source-similarity, AGPL, and AI-output ownership review.
 4. Accurate operator identity, privacy/support contact, and approved retention commitments, followed by independent privacy/security and store-disclosure review.
 5. Final owner/operator decision by a legally eligible adult responsible for the publisher/store account, with all required declarations based on actual evidence.
@@ -152,3 +152,8 @@ No external email, legal agreement, permission, store submission, public release
 **NO-GO for production distribution and store submission at this time.**
 
 The AI-enabled technical review candidate has passed build, exact-package/source, Chrome, and Edge gates. Production distribution still requires closure of the applicable training-data, contributor/contractor, source-similarity, privacy, security, disclosure, and adult operator authorization gates.
+
+
+## 12. Freebuff contractor closeout — 24 December 2026
+
+Freebuff has stated that it cannot provide a signed assignment or written permission from the actual rights holder. It has also stated that, having inspected the disputed source, it cannot serve as the independent clean-room implementer and will stop work. This is recorded as a contractor workstream closeout, **not** as ownership clearance. The tested candidate source still contains the disputed integration modules; no claim is made that they have been removed. LB-12 remains OPEN. See `FREEBUFF_CONTRACTOR_CLOSEOUT.md` for the verified repository facts and next-step controls.
