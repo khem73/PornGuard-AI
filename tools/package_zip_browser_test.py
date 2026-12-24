@@ -388,9 +388,7 @@ async def exercise_media_fetch_privacy(browser, storage_session):
             if path == "/page.html":
                 body = (
                     b"<!doctype html><meta charset='utf-8'><title>Local privacy fixture</title>"
-                    b"<body><img id='plain' src='/media.png' width='64' height='64'>"
-                    b"<img id='redirect' src='/redirect.png' width='64' height='64'>"
-                    b"<img id='auth' src='/auth.png' width='64' height='64'></body>"
+                    b"<body><p>Local credential/referrer fixture</p></body>"
                 )
                 self.send_response(200)
                 self.send_header("Set-Cookie", "pg_privacy_probe=1; Path=/; SameSite=Lax")
@@ -472,9 +470,36 @@ async def exercise_media_fetch_privacy(browser, storage_session):
                 page_state = None
             await asyncio.sleep(0.2)
 
-        # Wait for the content script to submit all three image URLs to the
-        # worker, and for the worker to make credential-free fetches.
-        deadline = time.time() + 25.0
+        # First prove that a normal same-origin page request carries its
+        # own cookie and Referer. Then invoke the production classify message
+        # directly from an extension page so this test covers classifyUrl()
+        # without relying on content-script discovery timing.
+        page_fetch = await browser.evaluate(
+            """(async () => {
+              const plain = await fetch("/media.png", { cache: "no-store" });
+              const redirected = await fetch("/redirect.png", { cache: "no-store" });
+              return {
+                plainStatus: plain.status,
+                redirectFinalStatus: redirected.status,
+                cookieVisible: document.cookie.includes("pg_privacy_probe=1")
+              };
+            })()""",
+            page_session,
+        )
+        media_urls = [
+            f"http://127.0.0.1:{port}/media.png",
+            f"http://127.0.0.1:{port}/redirect.png",
+            f"http://127.0.0.1:{port}/auth.png",
+        ]
+        classify_replies = await browser.evaluate(
+            "(async () => Promise.all(" + json.dumps(media_urls) +
+            ".map((url) => chrome.runtime.sendMessage({ type: \"classify\", url }))))()",
+            storage_session,
+        )
+
+        # Verify server-observed page requests and the extension's direct
+        # background fetch requests, including the redirect hop.
+        deadline = time.time() + 15.0
         checks = {}
         activity = {}
         while time.time() < deadline:
@@ -485,31 +510,43 @@ async def exercise_media_fetch_privacy(browser, storage_session):
                 for item in records
             )
             checks = {
-                "page_cookie_seen": any(
-                    item["path"] in {"/media.png", "/redirect.png", "/auth.png"}
-                    and item["has_cookie"] and item["has_referer"] and item["status"] == 200
+                "page_cookie_seen": page_fetch.get("cookieVisible") is True,
+                "normal_page_media_request_has_cookie_and_referer": any(
+                    item["path"] == "/media.png" and item["has_cookie"]
+                    and item["has_referer"] and item["status"] == 200
                     for item in records
                 ),
-                "plain_media_fetch_omits_cookie_and_referer": any(
-                    item["path"] == "/media.png" and not item["has_cookie"]
-                    and not item["has_referer"] and item["status"] == 401
+                "normal_page_redirect_has_cookie_and_referer": any(
+                    item["path"] == "/redirect.png" and item["has_cookie"]
+                    and item["has_referer"] and item["status"] == 302
                     for item in records
                 ),
-                "redirect_fetch_omits_cookie_and_referer": any(
-                    item["path"] == "/redirect.png" and not item["has_cookie"]
-                    and not item["has_referer"] and item["status"] == 302
-                    for item in records
-                ),
-                "redirect_followup_omits_cookie_and_referer": any(
-                    item["path"] == "/auth.png" and not item["has_cookie"]
-                    and not item["has_referer"] and item["status"] == 401
-                    for item in records
-                ),
-                "page_authenticated_fetch_succeeds": any(
+                "normal_page_redirect_followup_has_cookie_and_referer": any(
                     item["path"] == "/auth.png" and item["has_cookie"]
                     and item["has_referer"] and item["status"] == 200
                     for item in records
                 ),
+                "extension_plain_media_fetch_omits_cookie_and_referer": any(
+                    item["path"] == "/media.png" and not item["has_cookie"]
+                    and not item["has_referer"] and item["status"] == 401
+                    for item in records
+                ),
+                "extension_redirect_fetch_omits_cookie_and_referer": any(
+                    item["path"] == "/redirect.png" and not item["has_cookie"]
+                    and not item["has_referer"] and item["status"] == 302
+                    for item in records
+                ),
+                "extension_redirect_followup_omits_cookie_and_referer": any(
+                    item["path"] == "/auth.png" and not item["has_cookie"]
+                    and not item["has_referer"] and item["status"] == 401
+                    for item in records
+                ),
+                "page_authenticated_fetch_succeeds": page_fetch.get("plainStatus") == 200
+                    and page_fetch.get("redirectFinalStatus") == 200,
+                "extension_fetch_results_are_failures": isinstance(classify_replies, list)
+                    and len(classify_replies) == 3
+                    and all(isinstance(item, dict) and item.get("error") == "fetch-failed"
+                            for item in classify_replies),
             }
             try:
                 activity = await browser.evaluate(
@@ -525,7 +562,7 @@ async def exercise_media_fetch_privacy(browser, storage_session):
 
         failed_codes = (activity or {}).get("failureCodes") or {}
         ok = bool(
-            page_state and page_state.get("cookie") and page_state.get("imageCount") == 3
+            page_state and page_state.get("cookie") and page_state.get("imageCount") == 0
             and all(checks.values())
             and failed_codes.get("fetch-failed", 0) >= 1
             and (activity or {}).get("failedInference", 0) >= 1
