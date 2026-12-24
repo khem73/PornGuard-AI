@@ -310,29 +310,6 @@
     }
   }
 
-  // Serialize updates so two pictures that finish together do not overwrite
-  // each other's count.
-  let statsChain = Promise.resolve();
-  function bumpStats(flagged) {
-    // Legacy totals are scan-derived data too. Never create or restore them
-    // after consent is revoked, including when a write was already queued.
-    if (!privacyConsent) return statsChain;
-    const generation = scanGeneration;
-    statsChain = statsChain
-      .then(async () => {
-        if (!privacyConsent || generation !== scanGeneration) return;
-        const { stats } = await chrome.storage.local.get("stats");
-        if (!privacyConsent || generation !== scanGeneration) return;
-        const next = stats || { scanned: 0, blocked: 0 };
-        next.scanned += 1;
-        if (flagged) next.blocked += 1;
-        if (!privacyConsent || generation !== scanGeneration) return;
-        await chrome.storage.local.set({ stats: next });
-      })
-      .catch(() => {});
-    return statsChain;
-  }
-
   // ----------------------------------------------------------------- chip
 
   function showChip(text) {
@@ -449,7 +426,6 @@
         } catch (err) {}
       }
       blocked += 1;
-      bumpStats(true);
       updateChip();
     } else if (verdict === "suggestive") {
       el.classList.add("guardian-suggestive");
@@ -458,14 +434,12 @@
         el.addEventListener("click", revealOnce, { once: true, capture: true });
       }
       blocked += 1;
-      bumpStats(true);
       updateChip();
     } else if (verdict === "uncertain") {
       el.classList.add("guardian-uncertain");
       el.setAttribute("data-guardian", "uncertain");
       updateChip();
     } else {
-      bumpStats(false);
       updateChip();
     }
     if (verdict === "explicit" || verdict === "suggestive") {
