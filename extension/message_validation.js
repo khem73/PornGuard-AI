@@ -40,6 +40,9 @@ export function validateMessage(msg, sender) {
   if (!msg || typeof msg !== "object" || Array.isArray(msg)) return { ok: false, reason: "invalid-message" };
   if (typeof msg.type !== "string" || !ALLOWED_MESSAGE_TYPES.includes(msg.type)) return { ok: false, reason: "unknown-type" };
   if (!isExtensionSender(sender)) return { ok: false, reason: "invalid-sender" };
+  if (msg.type === "clearLocalPrivacyData" && !(typeof sender.url === "string" && sender.url.startsWith("chrome-extension://"))) {
+    return { ok: false, reason: "extension-page-required" };
+  }
   if (msg.type === "aiSiteExit") {
     if (!sender.tab || !Number.isInteger(sender.tab.id) || sender.tab.id < 0) {
       return { ok: false, reason: "site-exit-requires-tab" };
