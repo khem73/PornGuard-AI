@@ -138,6 +138,13 @@ def main() -> int:
         assert "oisd" not in notices and "stevenblack" not in notices
         assert "no imported third-party" in notices
         assert "ai image and video classification are unavailable" in notices
+        modifications = zf.read("MODIFICATIONS.md").decode("utf-8").lower()
+        assert "date: 24 december 2026" in modifications
+        assert "only from the project-maintained" in modifications
+        assert "does not read or merge oisd or" in modifications
+        assert "not been independently audited" in modifications
+        assert "technical evidence, not a legal" in modifications
+
 
         meta = load_json(zf.read("blocklist-meta.json"), "blocklist metadata")
         provenance = load_json(zf.read("blocklist-provenance.json"), "blocklist provenance")
