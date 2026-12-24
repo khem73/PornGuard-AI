@@ -51,13 +51,13 @@ This record makes no finding of fraud, intentional misconduct, breach, or legal 
 
 ## 4. Required next route
 
-1. A genuinely independent developer/team must be selected. They must not receive or inspect the disputed source, commit diffs, or implementation-derived handover materials.
-2. Provide only independently authored product requirements, observable user-facing behavior, and independently defined acceptance criteria. Do not use the Freebuff handover's implementation details as the clean-room specification.
-3. Keep the disputed source in a quarantined reference area with access restricted to the owner/review team; do not copy it into the clean-room workspace.
-4. Require the independent team to document its environment, source origins, dependencies, and implementation process.
-5. Re-run the functional regression suite and exact-package Chrome/Edge acceptance against the new implementation.
-6. Have the clean-room process and resulting source reviewed independently before changing LB-12.
-7. Alternatively, if the actual rights holder later supplies sufficient signed rights evidence, submit that evidence for qualified review; do not treat a verbal promise or Git authorship as proof.
+1. **First obtain a focused qualified review of GitHub ToS D.6.** The eight Freebuff commits are dated 20 December 2026, after the current Terms' 27 April 2026 effective date; the parent of the earliest affected commit already contains root and extension AGPL-3.0 licence files. D.6 may provide the contributor licence without a separate signed assignment. See `legal-review/FREEBUFF_GITHUB_TOS_D6_LICENSE_EVIDENCE.md`.
+2. The reviewer must verify the relevant GitHub account/user identity and authority, D.6 applicability, absence of a superseding contractor/CLA/platform agreement, the scope of the licence, and compliance with AGPL-3.0 distribution and source conditions.
+3. If D.6 is confirmed, document the exact permission basis and satisfy all required AGPL notices/corresponding-source conditions. This may resolve the Freebuff code-distribution issue without clean-room replacement.
+4. If D.6 is not confirmed, obtain sufficient rights evidence from the actual rights holder or commission a genuinely independent clean-room developer/team. That team must not receive or inspect the disputed source, commit diffs, or implementation-derived handover materials.
+5. For any clean-room path, provide only independently authored product requirements, observable user-facing behavior, and independently defined acceptance criteria. Keep disputed source quarantined from the independent team.
+6. Require the independent team to document its environment, source origins, dependencies, and implementation process; run the full regression suite and exact-package Chrome/Edge acceptance; and obtain independent review before changing LB-12.
+7. Do not treat a verbal promise, Git authorship, or this memo alone as a final legal conclusion.
 
 ## 5. Release flags
 
@@ -68,3 +68,8 @@ No release flag is changed by this closeout:
 - `ai_accuracy_established=false`
 
 This branch contains documentation updates only. It does not remove disputed modules, rebuild the candidate, merge into a release branch, submit to a store, or authorize public distribution.
+
+
+## 6. Potential GitHub ToS D.6 licence basis
+
+A subsequent review identified GitHub ToS Section D.6 as a possible licence route for the Freebuff contributions. The terms effective 27 April 2026 provide that content added to a repository containing a licence notice is licensed under the same terms unless a separate agreement supersedes. All eight audited Freebuff commits were added on 20 December 2026, and the parent of the first affected commit already contains root and extension AGPL-3.0 notices. This is a potential licence basis subject to qualified review, not an ownership assignment or a clearance by itself. It may allow resolution of LB-12 without clean-room replacement if account identity/authority, applicability, absence of superseding agreement, and AGPL compliance are confirmed. See `legal-review/FREEBUFF_GITHUB_TOS_D6_LICENSE_EVIDENCE.md`.
