@@ -264,6 +264,113 @@ async def accept_privacy_through_onboarding(browser, onboarding_url, popup_url):
         "last_engine_status": last_status,
     }
 
+async def exercise_revoke_and_clear(browser, dashboard_url):
+    """Use the real dashboard control and verify scan data is deleted."""
+    created = await browser.send("Target.createTarget", {"url": dashboard_url})
+    target_id = created["targetId"]
+    session = await attach_with_network(browser, target_id)
+    try:
+        await browser.send("Runtime.enable", session=session)
+        await asyncio.sleep(0.8)
+        ready = await browser.evaluate(
+            '!!document.getElementById("privacyDataClear")',
+            session,
+            await_promise=False,
+        )
+        if not ready:
+            return {"ok": False, "reason": "dashboard deletion control missing"}
+
+        seed = await browser.evaluate(
+            """(async () => {
+              const stored = await chrome.storage.local.get("settings");
+              const original = stored.settings || {};
+              const preserved = {
+                customBlock: original.customBlock || [],
+                allowList: original.allowList || [],
+                customKeywords: original.customKeywords || [],
+                shortsPlatforms: original.shortsPlatforms || {},
+                marker: "preserve-settings-probe"
+              };
+              await chrome.storage.local.set({
+                settings: { ...original, __privacyClearProbe: preserved.marker },
+                mediaMemory: {
+                  "https://example.invalid/privacy-clear-probe.png": {
+                    verdict: "explicit", ts: Date.now()
+                  }
+                },
+                activity: { version: 1, since: 1, updatedAt: 1, imagesScanned: 1 },
+                stats: { scanned: 1, blocked: 1 },
+                pageWorkload: { images: { discovered: 1 }, videos: [] }
+              });
+              document.getElementById("privacyDataClear").click();
+              return { preserved };
+            })()""",
+            session,
+        )
+        if not isinstance(seed, dict):
+            return {"ok": False, "reason": "could not seed local scan-data fixtures"}
+
+        deadline = time.time() + 15.0
+        state = None
+        while time.time() < deadline:
+            try:
+                state = await browser.evaluate(
+                    """(async () => {
+                      const keys = ["mediaMemory", "activity", "stats", "pageWorkload"];
+                      const stored = await chrome.storage.local.get([
+                        ...keys, "settings", "onboarding"
+                      ]);
+                      const removed = keys.every((key) =>
+                        !Object.prototype.hasOwnProperty.call(stored, key)
+                      );
+                      const settings = stored.settings || {};
+                      const before = __BEFORE__;
+                      const preserved = settings.__privacyClearProbe === "preserve-settings-probe"
+                        && JSON.stringify(settings.customBlock || []) === JSON.stringify(before.customBlock)
+                        && JSON.stringify(settings.allowList || []) === JSON.stringify(before.allowList)
+                        && JSON.stringify(settings.customKeywords || []) === JSON.stringify(before.customKeywords)
+                        && JSON.stringify(settings.shortsPlatforms || {}) === JSON.stringify(before.shortsPlatforms);
+                      const disclosure = (stored.onboarding || {}).privacyDisclosure || {};
+                      const engine = await chrome.runtime.sendMessage({ type: "engineStatus" });
+                      return {
+                        removed,
+                        consentRevoked: disclosure.accepted === false,
+                        protectionDisabled: settings.enabled === false && settings.blockAdult === false,
+                        settingsPreserved: preserved,
+                        engineReportsNoConsent: engine && engine.privacyConsent === false,
+                        statusText: document.getElementById("privacyDataClearStatus")?.textContent || ""
+                      };
+                    })()""".replace("__BEFORE__", json.dumps(seed["preserved"])),
+                    session,
+                )
+                if isinstance(state, dict) and state.get("removed") and state.get("consentRevoked"):
+                    break
+            except Exception:
+                state = None
+            await asyncio.sleep(0.2)
+
+        expected = ("deleted" in (state or {}).get("statusText", "").lower())
+        result = {
+            "ok": bool(
+                state
+                and state.get("removed") is True
+                and state.get("consentRevoked") is True
+                and state.get("protectionDisabled") is True
+                and state.get("settingsPreserved") is True
+                and state.get("engineReportsNoConsent") is True
+                and expected
+            ),
+            **(state or {}),
+            "scope": "Extension-local media memory, activity, legacy stats and page-workload keys only. User settings and custom rules must remain.",
+        }
+        return result
+    finally:
+        try:
+            await browser.send("Target.closeTarget", {"targetId": target_id})
+        except Exception:
+            pass
+
+
 def summarize_network_events(events, browser):
     """Return a privacy-minimized summary of CDP network events."""
     requests = []
@@ -566,6 +673,16 @@ async def main():
         controls_ok = all(isinstance(report["results"].get(f"{p}_controls"), int) and report["results"].get(f"{p}_controls", 0) > 0 for p in ("popup", "options", "onboarding"))
         check("UI controls present", controls_ok)
         check("no unexpected console errors", len(console_errors) == 0)
+
+    report["results"]["privacy_data_deletion"] = await exercise_revoke_and_clear(
+        browser, dashboard_url
+    )
+    deletion = report["results"]["privacy_data_deletion"]
+    check(
+        "consent revocation deletes local scan data and preserves settings",
+        deletion.get("ok") is True,
+        json.dumps(deletion),
+    )
 
     network_trace = summarize_network_events(browser.console_messages, browser)
     report["results"]["network_trace"] = network_trace
