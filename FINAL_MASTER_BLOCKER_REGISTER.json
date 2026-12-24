@@ -111,8 +111,8 @@
     },
     {
       "id": "LB-15",
-      "status": "OPEN — PARTIAL PASS; COMPLETE SOURCE-WIDE SIMILARITY REVIEW STILL REQUIRED",
-      "description": "Partial source-level review completed for the exact 0.16.0 candidate at commit 4ad9e8c9b035dbf5449c0a5e80e4ed2471389767. The Public Suffix List snapshot was compared byte-for-byte with its pinned upstream revision; the generated derivative and MPL-2.0 notice are traced. ONNX Runtime Web 1.31.1 artifacts are hash-pinned with MIT/third-party notices. The NotSoSafety adapter was compared to the documented preprocessing and tensor contract; no verbatim copy was established from reviewed material, but the exact upstream loader was not line-compared. Corresponding-source archive was improved to include the pinned PSL snapshot and generator; workflow run 103 passed archive tests and Chrome/Edge exact-ZIP acceptance 30/30 each. Targeted GitHub exact-string searches found no matches for several distinctive implementation strings; generic phrase matches were reviewed and were unrelated. A broad source-wide clone/similarity scan, full review of every source file against relevant corpora, and qualified match disposition remain outstanding."
+      "status": "CLOSED — OWNER-ACCEPTED BOUNDED SOURCE-SIMILARITY REVIEW (SCOPE LIMITATIONS RETAINED)",
+      "description": "Closed at the project owner's explicit direction on 2026-12-24, accepting the bounded candidate-specific audit as sufficient for this blocker. Evidence retained: exact byte-for-byte match of the pinned Public Suffix List snapshot; traced generated derivative and MPL-2.0 notice; pinned ONNX Runtime Web artifacts and retained notices; reviewed NotSoSafety adapter interface relationship; corresponding-source archive corrected to include the PSL snapshot and generator; workflow run 103 passed archive checks, Chrome/Edge exact-ZIP acceptance 30/30 each, and package/source mapping 76/76; targeted exact-string searches found no matching implementation for the distinctive strings tested. Scope limitation remains disclosed: no broad source-wide clone/similarity scan or qualified legal disposition was completed. This is owner acceptance of the bounded engineering audit, not an independent originality or copyright-clearance opinion."
     },
     {
       "id": "LB-16",
@@ -142,9 +142,9 @@
   ],
   "counts": {
     "total_blockers": 20,
-    "closed_with_primary_evidence": 4,
+    "closed_with_primary_evidence": 5,
     "conditional_or_candidate_specific": 6,
-    "open_evidence_or_review_items": 9,
+    "open_evidence_or_review_items": 8,
     "final_distribution_gate_open": 1
   },
   "note": "Workflow run 103 on source commit 4ad9e8c9b035dbf5449c0a5e80e4ed2471389767 succeeded. The 76-file AI review candidate ZIP SHA-256 remains d8f3e70465f93d0b5d2cfcbf0465d904c52465371ec40d669d9baaeba3bef56e (22,068,408 bytes). The updated 84-file corresponding-source ZIP SHA-256 is 6c01b4c3433bb850f2825cf697e2a91399725c1edc5220ffff5842c05b519202 (432,684 bytes); it now includes tools/update_psl_data.py and vendor/public_suffix_list/public_suffix_list.dat, and the exact snapshot SHA is checked by the candidate test. Package/source mapping passes 76/76. Chrome 159.0.8154.59 and Edge 159.0.4402.55 each passed 30/30 exact-ZIP checks with zero console errors. LB-15 has a partial pass for the named upstream components but remains open pending a comprehensive source-similarity scan and qualified disposition. Public distribution remains unauthorized; training data remains uncleared."
