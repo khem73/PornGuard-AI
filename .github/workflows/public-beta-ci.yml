@@ -40,6 +40,9 @@ jobs:
       - name: Run blocklist provenance tests
         run: python -m unittest tools/make_big_list_test.py
 
+      - name: Run public beta privacy tests
+        run: python -m unittest tools/public_beta_privacy_test.py
+
       - name: Run public profile build
         run: python build.py zip --profile public
 
