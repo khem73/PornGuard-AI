@@ -110,6 +110,19 @@ def check_package() -> dict:
         require('load: () => import("./model_notsosafety.js")' in factory, "AI model adapter not wired")
         require("let aiUnavailable = true;" not in content, "no-AI lock leaked into AI package")
         require("model_notsosafety.js" in files, "model adapter is missing")
+        background = archive.read("background.js").decode("utf-8")
+        require('const REMOTE_BLOCKLIST_URL = "";' in background,
+                "remote blocklist URL must remain empty in candidate")
+        require("const REMOTE_UPDATES_ENABLED = false;" in background,
+                "remote blocklist updates must remain disabled")
+        require("const SIGNED_UPDATES_ENABLED = false;" in background,
+                "signed updates must remain disabled")
+        for forbidden_api in ("navigator.sendBeacon", "new WebSocket", "new EventSource"):
+            for source_path in files:
+                if source_path.endswith((".js", ".mjs")) and not source_path.startswith("vendor/"):
+                    source_text = archive.read(source_path).decode("utf-8", "ignore")
+                    require(forbidden_api not in source_text,
+                            f"unexpected telemetry/stream API in {source_path}: {forbidden_api}")
         require("NudeNet" not in " ".join(files), "NudeNet path leaked into package")
         require("third_party_licenses/notsosafety/CREDITS.jsonl.gz" not in files,
                 "non-required third-party model credits archive must not ship")
@@ -151,8 +164,17 @@ def check_package() -> dict:
                 "unused adult-feed licence file included")
         require(not any(p.startswith("models/nudenet") for p in paths_lower),
                 "NudeNet model included")
-        for inactive in ("engine.js", "model_owen_xs.js", "provider_factory_experimental.js", "provider_factory_public.js"):
-            require(inactive not in files, f"dormant legacy module shipped: {inactive}")
+        inactive_files = (
+            "engine.js", "model_owen_xs.js",
+            "provider_factory_experimental.js", "provider_factory_public.js",
+            "ai_config_notsosafety_experimental.js", "ai_config_owen_xs.js",
+            "candidate_adapter_experimental.js", "engine_owen_xs.js",
+            "context_intelligence.js", "temporal_moderation.js",
+            "bulk_import.js", "model_capabilities.js",
+            "demo.html", "demo.js", "demo.css",
+        )
+        for inactive in inactive_files:
+            require(inactive not in files, f"inactive candidate file shipped: {inactive}")
 
         status = json.loads(archive.read("DISTRIBUTION_STATUS.json"))
         model_status = json.loads(archive.read("MODEL_DISTRIBUTION_STATUS.json"))
