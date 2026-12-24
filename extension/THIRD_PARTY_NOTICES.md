@@ -32,8 +32,9 @@ distribution method before any public distribution.
 - Publisher packaging instructions: include the full pinned LICENSE and
   matching NOTICE. The publisher says CREDITS.jsonl.gz is not required when
   redistributing only the model and suggests linking to the pinned release
-  files. This project currently retains the credits archive in its model
-  provenance inventory. Other bundled libraries retain their own licences.
+  files. The candidate build verifies the upstream archive hash but omits the
+  archive itself from the distributable. Its provenance record marks it as
+  excluded. Other bundled libraries retain their own licences.
 - Scope limit: the model licence does not grant rights to underlying training
   images. The publisher cannot guarantee clearance of third-party rights for
   every use. This project has not independently audited every upstream
