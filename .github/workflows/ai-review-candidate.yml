@@ -56,6 +56,9 @@ jobs:
             tools/generate_candidate_icons.py \
             tools/package_zip_browser_test.py
 
+      - name: Test extension message trust boundaries
+        run: node --experimental-default-type=module tools/message_validation_test.mjs
+
       - name: Acquire pinned AI model and runtime, then build AI-enabled candidate
         run: python tools/build_ai_review_candidate.py
 
