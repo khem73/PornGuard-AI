@@ -194,7 +194,7 @@ def check_package() -> dict:
                      'credentials: "omit"', 'referrerpolicy: "no-referrer"',
                      "client ip address", "failed inference",
                      "not counted as a successful clean verdict",
-                     "host permission", "all urls", "all frames",
+                     "host permission", "<all_urls>", "all frames",
                      "5,000 text nodes", "document title",
                      "query and fragment", "aggregate activity counters",
                      "no automatic age limit"):
