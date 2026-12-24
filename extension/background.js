@@ -137,6 +137,7 @@ function validateProviderResult(result, sensitivity, settings = {}) {
   return null;
 }
 let memoryLoading = null;
+let memoryWriteChain = Promise.resolve();
 let saveTimer = null;
 let creating = null;
 let rulesTimer = null;
@@ -531,11 +532,16 @@ function scheduleSave() {
 }
 
 async function saveNow() {
+  const startGeneration = getConsentGeneration();
   if (!(await isPrivacyConsentGranted())) return;
   const newest = [...memory.entries()].sort((a, b) => (b[1].ts || 0) - (a[1].ts || 0));
   const keep = {};
   for (const [url, entry] of newest.slice(0, MEMORY_LIMIT)) keep[url] = entry;
-  await chrome.storage.local.set({ mediaMemory: keep });
+  memoryWriteChain = memoryWriteChain.then(async () => {
+    if (startGeneration !== getConsentGeneration() || !(await isPrivacyConsentGranted())) return;
+    await chrome.storage.local.set({ mediaMemory: keep });
+  });
+  await memoryWriteChain;
 }
 
 function remember(url, result) {
@@ -1099,8 +1105,10 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg.type === "clearLocalPrivacyData") {
     (async () => {
       // Revoke consent first so in-flight work cannot persist additional data.
+      if (consentRefreshPromise) await consentRefreshPromise.catch(() => {});
       consentGrantedCached = false;
       consentGeneration += 1;
+      consentRefreshPromise = null;
       if (saveTimer) {
         clearTimeout(saveTimer);
         saveTimer = null;
@@ -1111,6 +1119,11 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       }
       await activityChain.catch(() => {});
       if (memoryLoading) await memoryLoading.catch(() => {});
+      await memoryWriteChain.catch(() => {});
+      if (saveTimer) {
+        clearTimeout(saveTimer);
+        saveTimer = null;
+      }
       memory.clear();
       memoryLoading = null;
       activityCache = emptyActivity();
