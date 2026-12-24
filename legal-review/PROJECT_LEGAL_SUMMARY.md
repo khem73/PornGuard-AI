@@ -52,3 +52,23 @@ legal advice, not legal clearance, and not distribution authorization.
 - `legal-review/LEGAL_QUESTIONS_FOR_REVIEWER.md`
 - `legal-review/MISSING_EVIDENCE_CHECKLIST.md`
 - `legal-review/AI_TOOL_TERMS_AND_CODE_PROVENANCE.md`
+
+
+---
+
+## Current-candidate reconciliation — 24 December 2026
+
+This addendum supersedes older candidate descriptions and blocklist/privacy status wording above where they conflict.
+
+- Current candidate: PornGuard AI 0.16.0 AI-enabled review candidate; source commit recorded in `FINAL_MASTER_BLOCKER_REGISTER.json`.
+- Current candidate excludes the OISD- and StevenBlack-derived domain feeds. LB-03/LB-04 remain conditional because historical packages and derivations are not fully audited; do not describe those feeds as active in the current candidate.
+- NotSoSafety publisher permission to redistribute the exact pinned FP32 model artifact is confirmed for the model weights (LB-01). It does not clear the upstream training-image rights (LB-02).
+- ONNX Runtime pinning/checksum verification is closed (LB-18).
+- The current branch records owner-approved engineering retention/handling commitments in `OWNER_APPROVED_PRIVACY_AND_RETENTION_COMMITMENTS.md`.
+- The owner confirmed the actual storage deletion/revocation test had been completed previously. Do not reopen that completed owner-confirmed test solely because redundant run #62 reported 31/32.
+- Run #62 dynamic CDP trace observed 0 external HTTP(S) requests across 18 instrumented sessions in a synthetic extension-page/loopback-fixture flow. This is bounded evidence, not an exhaustive real-site network audit.
+- LB-19 remains open for private operator identity/contact verification and independent privacy/store disclosure review.
+- The latest exact-package CI run #62 has a separate browser acceptance failure in the deletion/revocation check (31/32 on both browsers). The failure output reports that the harness could not confirm the operation. This does not erase the owner's earlier manual-test confirmation, but the latest exact package must not be described as 32/32 passing.
+- Distribution remains NO-GO. `public_distribution_authorized=false`, `training_data_cleared=false`, and `ai_accuracy_established=false`.
+
+The authoritative per-blocker status is the current `FINAL_MASTER_BLOCKER_REGISTER.json` on the working branch.
