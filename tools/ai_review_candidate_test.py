@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import struct
 import zipfile
 from pathlib import Path
 
@@ -75,7 +76,8 @@ def check_package() -> dict:
             "provider_factory.js", "model_provenance.json", "blocklist.txt",
             "blocklist-meta.json", "blocklist-provenance.json",
             "rules/adult.json", "DISTRIBUTION_STATUS.json",
-            "MODEL_DISTRIBUTION_STATUS.json", "THIRD_PARTY_NOTICES.md",
+            "MODEL_DISTRIBUTION_STATUS.json", "CANDIDATE_ASSET_PROVENANCE.json",
+            "THIRD_PARTY_NOTICES.md",
             "PRIVACY_NOTICE.md", "MODIFICATIONS.md", "LICENSE",
             "vendor/public_suffix_list/LICENSE",
             "third_party_licenses/onnxruntime-LICENSE.txt",
@@ -127,6 +129,19 @@ def check_package() -> dict:
         require(provenance.get("third_party_domain_feeds_included") is False,
                 "provenance says third-party feeds were included")
 
+        assets = json.loads(archive.read("CANDIDATE_ASSET_PROVENANCE.json"))
+        require(assets.get("generator") == "tools/generate_candidate_icons.py",
+                "candidate icon generator provenance missing")
+        require(len(assets.get("assets", [])) == 4, "expected four generated icon assets")
+        for asset in assets["assets"]:
+            path = asset["path"]
+            require(path in files, f"generated icon missing: {path}")
+            data = archive.read(path)
+            require(sha(data) == asset["sha256"], f"generated icon hash mismatch: {path}")
+            require(data[:8] == b"\\x89PNG\\r\\n\\x1a\\n", f"invalid PNG: {path}")
+            width, height = struct.unpack(">II", data[16:24])
+            require([width, height] == asset["dimensions"], f"icon dimensions mismatch: {path}")
+
         paths_lower = [p.lower() for p in files]
         require(not any("oisd-license" in p or "stevenblack-hosts-license" in p for p in paths_lower),
                 "unused adult-feed licence file included")
@@ -165,6 +180,7 @@ def check_package() -> dict:
             "README_CORRESPONDING_SOURCE.md", "SOURCE_ARCHIVE_MANIFEST.json",
             "LICENSE", "build.py", "model_approval.json",
             "tools/build_ai_review_candidate.py", "tools/ai_review_candidate_test.py",
+            "tools/generate_candidate_icons.py",
             "extension/manifest.json", "extension/offscreen.js",
             "extension/model_notsosafety.js", "extension/THIRD_PARTY_NOTICES.md",
             "extension/PRIVACY_NOTICE.md", "extension/MODIFICATIONS.md",
