@@ -10,6 +10,8 @@ on:
       - "model_approval.json"
       - "extension/**"
       - "tools/build_ai_review_candidate.py"
+      - "tools/generate_candidate_icons.py"
+      - "tools/generate_candidate_icons.py"
       - "tools/ai_review_candidate_test.py"
   pull_request:
     branches:
@@ -47,6 +49,7 @@ jobs:
             build.py \
             tools/build_ai_review_candidate.py \
             tools/ai_review_candidate_test.py
+            tools/generate_candidate_icons.py
 
       - name: Acquire pinned AI model and runtime, then build AI-enabled candidate
         run: python tools/build_ai_review_candidate.py
