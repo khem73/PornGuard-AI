@@ -1,0 +1,88 @@
+name: AI-enabled production review candidate
+
+on:
+  push:
+    branches:
+      - work/ai-production-candidate-20261224
+    paths:
+      - ".github/workflows/ai-review-candidate.yml"
+      - "build.py"
+      - "model_approval.json"
+      - "extension/**"
+      - "tools/build_ai_review_candidate.py"
+      - "tools/ai_review_candidate_test.py"
+  pull_request:
+    branches:
+      - work/ai-production-candidate-20261224
+    paths:
+      - ".github/workflows/ai-review-candidate.yml"
+      - "build.py"
+      - "model_approval.json"
+      - "extension/**"
+      - "tools/build_ai_review_candidate.py"
+      - "tools/ai_review_candidate_test.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-inspect-ai-candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout complete source history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile build and review scripts
+        run: |
+          python -m py_compile \
+            build.py \
+            tools/build_ai_review_candidate.py \
+            tools/ai_review_candidate_test.py
+
+      - name: Acquire pinned AI model and runtime, then build AI-enabled candidate
+        run: python tools/build_ai_review_candidate.py
+
+      - name: Inspect exact AI ZIP and corresponding-source archive
+        run: python tools/ai_review_candidate_test.py
+
+      - name: Verify no authorization flag was enabled
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import zipfile
+
+          archives = list(Path("dist").glob("pornguard-ai-0.16.0-ai-review-candidate.zip"))
+          assert len(archives) == 1, f"expected one AI candidate, found {len(archives)}"
+          with zipfile.ZipFile(archives[0]) as archive:
+              distribution = json.loads(archive.read("DISTRIBUTION_STATUS.json"))
+              model = json.loads(archive.read("MODEL_DISTRIBUTION_STATUS.json"))
+          assert distribution["public_distribution_authorized"] is False
+          assert model["public_distribution_authorized"] is False
+          print("PASS: both distribution authorization flags remain false")
+          PY
+
+      - name: Check patch whitespace
+        run: git diff --check
+
+      - name: Upload short-retention review artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: pornguard-ai-0.16.0-ai-review-candidate
+          path: |
+            dist/pornguard-ai-0.16.0-ai-review-candidate.zip
+            dist/pornguard-ai-0.16.0-ai-review-candidate-corresponding-source.zip
+            dist/pornguard-ai-0.16.0-ai-review-candidate-manifest.json
+          retention-days: 3
+          if-no-files-found: error
+
+      # No release, store submission, deployment, or public package publication.
