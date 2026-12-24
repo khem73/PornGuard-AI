@@ -192,7 +192,7 @@ def prepare_candidate() -> tuple[Path, Path]:
     shutil.copyfile(rules_source, rules_target)
 
     # Remove model-only provenance and notices: this profile ships no model.
-    for rel in (MODEL_PROVENANCE,):
+    for rel in (MODEL_PROVENANCE, "MODEL_DISTRIBUTION_STATUS.json"):
         candidate = target_ext / rel
         if candidate.exists():
             candidate.unlink()
@@ -440,9 +440,9 @@ async function classifyDataUrl(_dataUrl, kind = "image") {
     # Re-label the profile truthfully: no model, no AI image/video detection.
     manifest_path = target_ext / "manifest.json"
     manifest = read_json(manifest_path)
-    manifest["name"] = "PornGuard AI - Model-Free Curated Beta"
+    manifest["name"] = "PornGuard - Site Blocking Beta (No AI)"
     manifest["description"] = (
-        "Blocks a project-curated site list and URL keywords. AI detection is not included."
+        "Blocks a curated site list and URL keywords. No AI image or video detection."
     )
     with manifest_path.open("w", encoding="utf-8", newline="\n") as fh:
         json.dump(manifest, fh, indent=2)
@@ -544,8 +544,9 @@ THIRD_PARTY_NOTICES.md. Public distribution remains unauthorized.
         raise RuntimeError("Model-free UI still links to the removed dashboard.")
     if 'id="dashboard"' in popup_text or 'id="openDashboard"' in options_ui:
         raise RuntimeError("Model-free HTML still exposes the removed dashboard controls.")
-    if (target_ext / MODEL_NOTICES_DIR).exists() or (target_ext / MODEL_PROVENANCE).exists():
-        raise RuntimeError("Model-only provenance remains in the model-free candidate.")
+    if ((target_ext / MODEL_NOTICES_DIR).exists() or (target_ext / MODEL_PROVENANCE).exists()
+            or (target_ext / "MODEL_DISTRIBUTION_STATUS.json").exists()):
+        raise RuntimeError("Model-only provenance/status remains in the model-free candidate.")
     for rel in ("local_model_loader.js", "notsosafety_manifest.js", "demo.html", "demo.js", "demo.css"):
         if (target_ext / rel).exists():
             raise RuntimeError(f"Model-only helper/demo file remains: {rel}")
@@ -606,13 +607,15 @@ def build_zip() -> Path:
         if missing:
             raise RuntimeError("ZIP missing required files: " + ", ".join(missing))
         forbidden_paths = [name for name in names if
-                           name in {OISD_NOTICE, LEGACY_BLOCKLIST_NOTICE} or name.startswith(MODEL_NOTICES_DIR + "/")
+                           name in {OISD_NOTICE, LEGACY_BLOCKLIST_NOTICE, "MODEL_DISTRIBUTION_STATUS.json"} or name.startswith(MODEL_NOTICES_DIR + "/")
                            or name.startswith("models/") or name.startswith("vendor/ort/")]
         if forbidden_paths:
             raise RuntimeError("ZIP contains excluded components: " + ", ".join(forbidden_paths))
         package_status = json.loads(zf.read("DISTRIBUTION_STATUS.json").decode("utf-8"))
         if package_status.get("public_distribution_authorized") is not False:
             raise RuntimeError("Candidate authorization flag must remain false.")
+        if "MODEL_DISTRIBUTION_STATUS.json" in names:
+            raise RuntimeError("Model distribution status must not be packaged in this no-AI candidate.")
         package_notices = zf.read("THIRD_PARTY_NOTICES.md").decode("utf-8").lower()
         if "oisd" in package_notices or "stevenblack" in package_notices:
             raise RuntimeError("ZIP notices contain an excluded-source reference.")
