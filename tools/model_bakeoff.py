@@ -30,50 +30,22 @@ else:
 
 
 def _memory_info():
-    """Return (current_working_set_mb, peak_working_set_mb) for this process."""
-    current = None
-    peak = None
+    """Return process peak RSS in MiB when the standard library exposes it.
+
+    The standard library's resource module is available on Unix-like hosts.
+    On platforms without it, report unavailable rather than vendoring a
+    platform-specific process-memory structure or inventing a measurement.
+    """
     try:
-        import ctypes
-        from ctypes import wintypes
+        import resource
+        import sys
 
-        kernel32 = ctypes.windll.kernel32
-        psapi = ctypes.windll.psapi
-
-        class PROCESS_MEMORY_COUNTERS(ctypes.Structure):
-            _fields_ = [
-                ("cb", wintypes.DWORD),
-                ("PageFaultCount", wintypes.DWORD),
-                ("PeakWorkingSetSize", ctypes.c_size_t),
-                ("WorkingSetSize", ctypes.c_size_t),
-                ("QuotaPeakPagedPoolUsage", ctypes.c_size_t),
-                ("QuotaPagedPoolUsage", ctypes.c_size_t),
-                ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t),
-                ("QuotaNonPagedPoolUsage", ctypes.c_size_t),
-                ("PagefileUsage", ctypes.c_size_t),
-                ("PeakPagefileUsage", ctypes.c_size_t),
-            ]
-
-        pmc = PROCESS_MEMORY_COUNTERS()
-        pmc.cb = ctypes.sizeof(pmc)
-        kernel32.GetCurrentProcess.restype = wintypes.HANDLE
-        psapi.GetProcessMemoryInfo.argtypes = [wintypes.HANDLE, ctypes.POINTER(PROCESS_MEMORY_COUNTERS), wintypes.DWORD]
-        psapi.GetProcessMemoryInfo.restype = wintypes.BOOL
-        handle = kernel32.GetCurrentProcess()
-        if psapi.GetProcessMemoryInfo(handle, ctypes.byref(pmc), pmc.cb):
-            current = pmc.WorkingSetSize / (1024 * 1024)
-            peak = pmc.PeakWorkingSetSize / (1024 * 1024)
+        peak = float(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+        # macOS reports bytes; Linux and the BSDs commonly report KiB.
+        peak_mb = peak / (1024 * 1024) if sys.platform == "darwin" else peak / 1024.0
+        return round(peak_mb, 2), round(peak_mb, 2)
     except Exception:
-        pass
-    if current is None:
-        try:
-            import resource
-
-            current = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0
-            peak = current
-        except Exception:
-            return None, None
-    return round(current, 2), round(peak, 2)
+        return None, None
 
 
 def _mem_mb():
