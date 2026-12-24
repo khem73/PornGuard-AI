@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - work/ai-production-candidate-20261224
+      - work/privacy-evidence-hardening-20261224
     paths:
       - ".github/workflows/ai-review-candidate.yml"
       - "build.py"
@@ -16,6 +17,7 @@ on:
   pull_request:
     branches:
       - work/ai-production-candidate-20261224
+      - work/privacy-evidence-hardening-20261224
     paths:
       - ".github/workflows/ai-review-candidate.yml"
       - "build.py"
