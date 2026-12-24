@@ -26,8 +26,13 @@ ASSISTANT_COMMITS = {
     "66f6cdc771c448f5b416caa8db2a6c904a063fa5": "model-status exclusion and profile correction",
     "57ac2b355e029839ae3410d28c163b160226c8b2": "exact-package test harness",
     "46af49cde67cdeccc599985b1b31f2ceef8ee6f7": "test import-path correction",
-    "6ba4ec3966bc85404b2269d08dc22556bc8d4412": "CI workflow",
+    "6ba4ec3966bc85404b2269d08dc22556bc8d4412": "initial remediation CI workflow",
     "78ee5d2fd8423b3ce647dcbfa319b4c45e7da65d": "notices-template syntax correction",
+    "6a2c4b97714c5e27c36d9878355d181fc58e8b7b": "Git-history provenance audit script",
+    "46291df97c4f109ec13f7afa167f4b2973d404f8": "assistant provenance annotations",
+    "82794fb49054d9a6431cd3e027831d1d056526ca": "provenance CI integration",
+    "11f0f8868c4b77ab3588dbca7c7c5a471f0c0b62": "CI compile-command and workflow note correction",
+    "07a8ca896edc1661205aab5ca8d76ab31a507e7d": "model settings section removal correction",
 }
 
 AI_PATTERNS = [
@@ -84,8 +89,10 @@ def main() -> int:
     parser.add_argument("--output", default="dist/ai-file-provenance-audit.json")
     args = parser.parse_args()
 
-    commit_shas = [x.strip() for x in git("rev-list", "--all", "--reverse").splitlines() if x.strip()]
-    root_shas = set(x.strip() for x in git("rev-list", "--max-parents=0", "--all").splitlines() if x.strip())
+    # Audit the current release-remediation branch ancestry only. Stale or
+    # abandoned branches are intentionally excluded from this release history.
+    commit_shas = [x.strip() for x in git("rev-list", "--reverse", "HEAD").splitlines() if x.strip()]
+    root_shas = set(x.strip() for x in git("rev-list", "--max-parents=0", "HEAD").splitlines() if x.strip())
     by_file: dict[str, list[dict]] = defaultdict(list)
     ai_commit_set = set()
     freebuff_commit_set = set()
@@ -175,7 +182,7 @@ def main() -> int:
         "status": "ENGINEERING_PROVENANCE_EVIDENCE_ONLY",
         "repository": "khem73/PornGuard-AI",
         "head_commit": git("rev-parse", "HEAD").strip(),
-        "scope": "All commits reachable from refs fetched by this checkout.",
+        "scope": "All commits in the ancestry of the checked-out remediation branch HEAD; unrelated/stale refs excluded.",
         "commit_count": len(commit_shas),
         "file_count": len(files),
         "ai_marked_commit_count": len(ai_commit_set),
