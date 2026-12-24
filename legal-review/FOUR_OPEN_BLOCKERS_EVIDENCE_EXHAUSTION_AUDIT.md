@@ -105,12 +105,12 @@ The existing `AI_TOOL_TERMS_AND_CODE_PROVENANCE.md` records:
 
 The archived historical Terms page could not be independently opened in this retrieval pass. The existing report is therefore a repository-held research lead requiring preservation/authentication, not a fresh independent verification. The account's acceptance record and selected repository snapshot remain missing.
 
-A contradiction was found inside the repository:
-- `FREEBUFF_CONTRIBUTION_RIGHTS_DECISION.md` says the clarification email is a draft and was not sent.
-- A previous master-register description says an owner request was sent and a support bot acknowledged it.
-- No support transcript or message identifier is stored in the legal-review directory.
+A chronology distinction was found in the repository:
+- `FREEBUFF_CONTRIBUTION_RIGHTS_DECISION.md` is dated 23 December and says the clarification email had not yet been sent as of that update.
+- The later master-register entry says an owner request was sent and a support bot acknowledged it on 24 December.
+- These statements are not necessarily contradictory because they refer to different dates. However, no support transcript or message identifier is stored in the legal-review directory.
 
-The controlling register now treats the alleged sent request and acknowledgement as **UNVERIFIED** until the primary support thread is attached. This correction avoids counting an unsupported report as rights-holder evidence.
+The controlling register treats the 24 December sent-request/acknowledgement report as **REPORTED BUT NOT PRIMARY-EVIDENCE-VERIFIED** until the actual support thread is attached. It is not counted as a substantive rights-holder response.
 
 ## 12. Current evidence-based disposition
 
