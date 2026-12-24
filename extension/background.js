@@ -19,7 +19,7 @@ import { AI_CONFIG, MODEL_FREE, MODEL_FREE_REASON } from "./ai_config.js";
 import { allowlistedProviderMetadata } from "./provider_factory.js";
 import { applySignedUpdate, verifySignedUpdate, TRUSTED_PUBLIC_KEY_JWK, loadState } from "./signed_update.js";
 import { emptyActivity, normalizeActivity, recordAttempt, recordEvent } from "./activity.js";
-import { loadOnboardingState, PRIVACY_DISCLOSURE_VERSION, isPrivacyConsentGranted as onboardingConsentGranted } from "./onboarding.js";
+import { defaultOnboardingState, loadOnboardingState, PRIVACY_DISCLOSURE_VERSION, isPrivacyConsentGranted as onboardingConsentGranted, resetPrivacyDisclosure } from "./onboarding.js";
 
 const BLOCKLIST_FILE = "blocklist.txt";
 const BIG_META_FILE = "blocklist-meta.json";
@@ -1145,10 +1145,9 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       }
       await chrome.alarms.clear("guardian-rules");
       await chrome.storage.local.clear();
-      const onboarding = await import("./onboarding.js");
       await chrome.storage.local.set({
         settings: { enabled: false, blockAdult: false },
-        onboarding: onboarding.defaultOnboardingState(),
+        onboarding: defaultOnboardingState(),
       });
       consentRefreshPromise = null;
       await refreshConsentState();
@@ -1168,7 +1167,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     return true;
   }
   if (msg.type === "resetPrivacyDisclosure") {
-    import("./onboarding.js").then((m) => m.resetPrivacyDisclosure()).then(() => sendResponse({ ok: true })).catch(() => sendResponse({ ok: false }));
+    resetPrivacyDisclosure().then(() => sendResponse({ ok: true })).catch(() => sendResponse({ ok: false }));
     return true;
   }
   return false;
