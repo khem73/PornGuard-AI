@@ -151,6 +151,8 @@ def check_package() -> dict:
         background = archive.read("background.js").decode("utf-8")
         activity = archive.read("activity.js").decode("utf-8")
         dashboard = archive.read("dashboard.html").decode("utf-8")
+        message_validation = archive.read("message_validation.js").decode("utf-8")
+        onboarding_html = archive.read("onboarding.html").decode("utf-8")
         require('provider: "notsosafety-nano-experimental"' in config, "AI provider not configured")
         require('load: () => import("./model_notsosafety.js")' in factory, "AI model adapter not wired")
         require("let aiUnavailable = true;" not in content, "no-AI lock leaked into AI package")
@@ -186,6 +188,23 @@ def check_package() -> dict:
                 "dashboard exposes a stale model-provider name")
         require("your site rules" in dashboard,
                 "dashboard should clarify that site blocking is user-configured in this candidate")
+        require('id="privacyDataClear"' in dashboard,
+                "dashboard must expose the explicit consent-revocation/data-clear control")
+        require("revokeAndClearPrivacyData" in dashboard and "revokeAndClearPrivacyData" in message_validation,
+                "consent-revocation command must be wired and allowlisted")
+        require("async function revokeAndClearPrivacyData()" in background and
+                'chrome.storage.local.remove(clearedKeys)' in background,
+                "background worker must remove all scan-derived storage keys")
+        for key in ("mediaMemory", "activity", "stats", "pageWorkload"):
+            require(f'"{key}"' in background,
+                    f"consent revocation must clear {key}")
+        require("Your saved settings, website block/allow lists and keyword rules are kept" in dashboard,
+                "deletion disclosure must explain preserved user settings and rules")
+        require("page-workload statistics" in onboarding_html and "clear local scan records" in onboarding_html,
+                "onboarding privacy disclosure must describe the combined deletion control")
+        require("if (!privacyConsent) return statsChain;" in content and
+                "generation !== scanGeneration" in content,
+                "legacy stats writes must be gated after consent revocation")
 
         blocklist = archive.read("blocklist.txt")
         rules_json = json.loads(archive.read("rules/adult.json").decode("utf-8"))
