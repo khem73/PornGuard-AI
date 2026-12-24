@@ -193,6 +193,9 @@ def check_package() -> dict:
                 "dashboard must expose the explicit consent-revocation/data-clear control")
         require("revokeAndClearPrivacyData" in dashboard_js and "revokeAndClearPrivacyData" in message_validation,
                 "consent-revocation command must be wired and allowlisted")
+        require('sender.url.startsWith("chrome-extension://")' in message_validation and
+                '"extension-page-required"' in message_validation,
+                "destructive data deletion must be restricted to extension pages")
         require("async function revokeAndClearPrivacyData()" in background and
                 'chrome.storage.local.remove(clearedKeys)' in background,
                 "background worker must remove all scan-derived storage keys")
