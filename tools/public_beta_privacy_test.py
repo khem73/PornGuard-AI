@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class PublicBetaPrivacyTests(unittest.TestCase):
     def test_privacy_policy_describes_model_free_scope(self):
         policy = (ROOT / "release/edge-addons/privacy-policy.md").read_text(encoding="utf-8")
-        self.assertIn("does not include an image or video analysis model", policy)
+        self.assertIn("does **not** include an image or video analysis model", policy)
         self.assertIn("does not send browsing addresses", policy)
         self.assertIn("public issue tracker", policy)
         self.assertNotIn("placeholder", policy.lower())
