@@ -1,16 +1,16 @@
 {
   "schema_version": 2,
   "last_updated": "2026-12-24",
-  "working_branch": "work/ai-production-candidate-20261224",
+  "working_branch": "work/privacy-evidence-hardening-20261224",
   "candidate": {
     "name": "PornGuard AI 0.16.0 AI-enabled review candidate",
-    "source_commit": "3f7ed2d15d2e17e563b24e0a8946e64e2a14a4af",
-    "workflow_run": "https://github.com/khem73/PornGuard-AI/actions/runs/51529282059",
-    "package_sha256": "041491ee15f6524560020cc7a884e10a92d6f46bf13902070038202b33682da7",
-    "package_bytes": 24635564,
+    "source_commit": "4fd1ed0eb95c812b0c3b3c8c10d2c5d56d8ac232",
+    "workflow_run": "https://github.com/khem73/PornGuard-AI/actions/runs/51535857474",
+    "package_sha256": "8978040399abfb23d5da4aadbff543241528714a95338a3e9926b60828892f30",
+    "package_bytes": 24635988,
     "package_files": 91,
-    "corresponding_source_sha256": "e4738f1986fe78e7d41384ef48669364de0aa439710331ef4e5dbece5e4abc6e",
-    "corresponding_source_bytes": 2901533,
+    "corresponding_source_sha256": "9c22f6215ca9646f785fa46cfa4d10d9aad585433ab7588354596daa26a64c1c",
+    "corresponding_source_bytes": 2903123,
     "corresponding_source_files": 97,
     "chrome_exact_zip_acceptance": "28/28 PASS",
     "edge_exact_zip_acceptance": "28/28 PASS",
@@ -18,7 +18,9 @@
     "bundled_default_domain_list": false,
     "user_site_and_keyword_rules": true,
     "model": "NotSoSafety Vision Nano v0.10-preview FP32",
-    "model_sha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675"
+    "model_sha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+    "privacy_data_flow_review": "legal-review/AI_CANDIDATE_PRIVACY_DATA_FLOW_ENGINEERING_REVIEW.md",
+    "privacy_regression_checks": "PASS in workflow run #23; static/source-contract checks only"
   },
   "public_distribution_authorized": false,
   "training_data_cleared": false,
@@ -117,7 +119,7 @@
     {
       "id": "LB-19",
       "status": "OPEN — OWNER PRIVACY COMMITMENTS AND INDEPENDENT REVIEW REQUIRED",
-      "description": "Final privacy policy requires accurate operator identity/contact, approved retention commitments, and independent privacy/store disclosure review."
+      "description": "A static AI-candidate data-flow engineering review and exact-package privacy regression checks are recorded (workflow run #23). Still required: dynamic network trace, tested storage deletion/revocation behavior, accurate operator identity/contact, owner-approved retention commitments, and independent privacy/store disclosure review. This blocker remains OPEN."
     },
     {
       "id": "LB-20",
@@ -132,5 +134,5 @@
     "open_evidence_or_review_items": 9,
     "final_distribution_gate_open": 1
   },
-  "note": "The AI-enabled 0.16.0 candidate has passed technical build, package/source, Chrome, and Edge gates. Technical success does not close training-data, contractor/contributor, output-ownership, privacy, source-similarity, independent-review, or adult operator authorization requirements. Do not change release flags without actual documented evidence and required qualified/adult signoff."
+  "note": "The updated AI-enabled 0.16.0 candidate passed build, package/source, privacy source-contract, Chrome, and Edge checks in workflow run #23. Static privacy checks are not a dynamic network trace or legal/privacy approval. Training-data, contractor/contributor, output-ownership, source-similarity, privacy, independent-review, and adult operator authorization requirements remain. Do not change release flags without actual documented evidence and required qualified/adult signoff."
 }
