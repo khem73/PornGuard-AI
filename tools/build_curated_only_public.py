@@ -196,7 +196,7 @@ def prepare_candidate() -> tuple[Path, Path]:
             f"Expected two stale model-state reset branches, found {stale_model_resets}."
         )
     content_code = content_code.replace("aiUnavailable = false;", "aiUnavailable = true;")
-    content_script.write_text(content_code, encoding="utf-8", newline="\\n")
+    content_script.write_text(content_code, encoding="utf-8")
 
     # Copy the reviewed no-AI privacy notice into the package.
     privacy_notice_source = ROOT / "extension" / "PRIVACY_NOTICE_CURATED_ONLY.md"
@@ -685,7 +685,6 @@ def build_zip() -> Path:
         "tools/generate_candidate_icons.py",
         "tools/make_big_list.py",
         "tools/curated_blocklist_provenance.json",
-        "extension/PRIVACY_NOTICE_CURATED_ONLY.md",
     ]
     subprocess.run(
         ["git", "-C", str(ROOT), "archive", "--format=zip",
