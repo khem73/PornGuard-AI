@@ -87,6 +87,96 @@ ONBOARDING_SCRIPT = "(() => document.title || document.body.innerText.slice(0,20
 DASHBOARD_SCRIPT = "(() => document.title || document.body.innerText.slice(0,200))()"
 
 
+
+async def accept_privacy_through_onboarding(browser, onboarding_url, popup_url):
+    """Review the displayed disclosure and activate its real consent button."""
+    created = await browser.send("Target.createTarget", {"url": onboarding_url})
+    target_id = created["targetId"]
+    session = await browser.attach(target_id)
+    try:
+        await browser.send("Runtime.enable", session=session)
+        deadline = time.time() + 15.0
+        disclosure = None
+        while time.time() < deadline:
+            try:
+                disclosure = await browser.evaluate(
+                    """(() => {
+                      const section = document.getElementById("privacyDisclosure");
+                      if (!section) return null;
+                      const text = (section.innerText || "").toLowerCase();
+                      const required = [
+                        "website content access", "image and video access",
+                        "local ai inference", "original hosts", "host metadata",
+                        "local storage", "your controls", "when disabled"
+                      ];
+                      const missing = required.filter((item) => !text.includes(item));
+                      return { text, missing };
+                    })()""",
+                    session,
+                )
+            except Exception:
+                disclosure = None
+            if disclosure is not None:
+                break
+            await asyncio.sleep(0.2)
+
+        if not isinstance(disclosure, dict):
+            return {"ok": False, "reason": "privacy disclosure did not load"}
+        if disclosure.get("missing"):
+            return {"ok": False, "reason": "privacy disclosure text incomplete",
+                    "missing": disclosure["missing"]}
+
+        click_result = await browser.evaluate(
+            """(() => {
+              const checkbox = document.getElementById("privacyReadCheck");
+              const button = document.getElementById("enableProtectionBtn");
+              if (!checkbox || !button) return {ok:false, reason:"consent controls missing"};
+              checkbox.checked = true;
+              checkbox.dispatchEvent(new Event("change", {bubbles:true}));
+              if (button.disabled) return {ok:false, reason:"enable button stayed disabled"};
+              button.click();
+              return {ok:true, buttonEnabled:true};
+            })()""",
+            session,
+        )
+        if not isinstance(click_result, dict) or click_result.get("ok") is not True:
+            return {"ok": False, "reason": "privacy consent UI did not accept input",
+                    "ui_result": click_result}
+    finally:
+        try:
+            await browser.send("Target.closeTarget", {"targetId": target_id})
+        except Exception:
+            pass
+
+    # Consent is persisted by the same onboarding handler used by a human
+    # user. Poll the extension's status endpoint rather than writing storage.
+    deadline = time.time() + 15.0
+    last_status = None
+    while time.time() < deadline:
+        try:
+            last_status = await read_text_page(
+                browser, popup_url,
+                'chrome.runtime.sendMessage({type:"engineStatus"})',
+                timeout=3.0,
+            )
+            if isinstance(last_status, dict) and last_status.get("privacyConsent") is True:
+                return {
+                    "ok": True,
+                    "disclosure_items_verified": 8,
+                    "checkbox_enabled": True,
+                    "button_clicked": True,
+                    "engine_status": last_status,
+                }
+        except Exception:
+            pass
+        await asyncio.sleep(0.4)
+    return {
+        "ok": False,
+        "reason": "consent not visible in extension status after onboarding action",
+        "last_engine_status": last_status,
+    }
+
+
 async def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--zip", required=True)
@@ -169,6 +259,11 @@ async def main():
                 await browser.send("Target.closeTarget", {"targetId": tid})
             except Exception as exc:
                 report["results"][f"{page_name}_controls"] = {"error": str(exc)}
+
+        # Exercise the explicit privacy-disclosure flow before invoking AI.
+        report["results"]["privacy_consent"] = await accept_privacy_through_onboarding(
+            browser, onboarding_url, popup_url
+        )
 
         # Warm up and classify a harmless synthetic image.
         png = make_png()
@@ -275,6 +370,9 @@ async def main():
     check("distribution status review candidate", (report["distribution_status"] or {}).get("status") == "REVIEW_CANDIDATE_ONLY")
     check("public distribution not authorized", (report["distribution_status"] or {}).get("public_distribution_authorized") is False)
     check("extension loaded", "extension_id" in report)
+    check("privacy disclosure reviewed and accepted through onboarding UI",
+          isinstance(report["results"].get("privacy_consent"), dict)
+          and report["results"]["privacy_consent"].get("ok") is True)
     check("popup available", report["results"].get("popup") is not None)
     check("options available", report["results"].get("options") is not None)
     check("onboarding available", report["results"].get("onboarding") is not None)
