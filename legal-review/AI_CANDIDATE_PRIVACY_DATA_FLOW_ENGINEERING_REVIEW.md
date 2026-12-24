@@ -52,6 +52,25 @@ This review inspected the candidate's extension manifest, background service wor
 
 These tests are source-contract regression checks, not proof of complete privacy compliance. They must be updated when the product's permissions, storage behavior, network behavior, or disclosure changes.
 
+## Validation performed on the candidate
+
+GitHub Actions run #23 completed successfully on 24 December 2026:
+https://github.com/khem73/PornGuard-AI/actions/runs/51535857474
+
+- Python/build-script compilation: passed.
+- Exact candidate ZIP and corresponding-source integrity, member-map, and privacy-disclosure contract checks: passed.
+- Distribution authorization flags remained false.
+- Chrome exact-ZIP acceptance: 28/28 passed.
+- Edge exact-ZIP acceptance: 28/28 passed.
+
+Exact candidate from that run:
+- ZIP SHA-256: `8978040399abfb23d5da4aadbff543241528714a95338a3e9926b60828892f30`
+- Size: 24,635,988 bytes; 91 members.
+- Corresponding source SHA-256: `9c22f6215ca9646f785fa46cfa4d10d9aad585433ab7588354596daa26a64c1c`
+- Source size: 2,903,123 bytes; 97 members.
+
+These checks validate the packaged source contract and browser operation. They do not perform the dynamic network trace or validate storage deletion behavior listed below. The browser fixtures remain harmless synthetic images; this is not a detection-accuracy test.
+
 ## Remaining work — not closed by this review
 
 - Run a fresh dynamic browser network trace on the exact packaged ZIP, checking redirects, original-host requests, unexpected network destinations, and behavior when media requires authentication.
