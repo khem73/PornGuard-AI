@@ -11,6 +11,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import struct
 import sys
 import traceback
@@ -88,6 +89,7 @@ def main() -> int:
             "LICENSE",
             "THIRD_PARTY_NOTICES.md",
             "MODIFICATIONS.md",
+            "PRIVACY_NOTICE.md",
             "DISTRIBUTION_STATUS.json",
             "CANDIDATE_ASSET_PROVENANCE.json",
             "blocklist.txt",
@@ -133,6 +135,50 @@ def main() -> int:
         status = load_json(zf.read("DISTRIBUTION_STATUS.json"), "distribution status")
         assert status.get("public_distribution_authorized") is False
         assert status.get("status") == "REVIEW_CANDIDATE_ONLY"
+
+        # The no-AI candidate must not inspect or capture media, including
+        # when browser storage contains an old model-enabled setting.
+        content_script = zf.read("content.js").decode("utf-8")
+        assert "let aiUnavailable = true;" in content_script
+        assert "aiUnavailable = false;" not in content_script
+        assert "if (settings.blockAdult && !aiUnavailable)" in content_script
+        assert "function applyVisibleKeywordBlocks()" in content_script
+        assert "function enforceTitleKeywords()" in content_script
+        assert "function customUrlText()" in content_script
+        assert "function reportNotScanned()" in content_script
+
+        background_script = zf.read("background.js").decode("utf-8")
+        assert "fetch(url" not in background_script
+        assert "fetch(dataUrl" not in background_script
+        assert "chrome.offscreen" not in background_script
+        assert "OFFSCREEN_DOCUMENT" not in background_script
+        assert "classifyBytes" not in background_script
+
+        # Classify every fetch call in packaged JavaScript. The only permitted
+        # fetches in this profile are reads of packaged extension-local files.
+        for info in infos:
+            if not info.filename.endswith(".js"):
+                continue
+            source = zf.read(info.filename).decode("utf-8", errors="replace")
+            for match in re.finditer(r"\\bfetch\\s*\\(\\s*([^,\\n]+)", source):
+                first_argument = match.group(1).strip()
+                assert first_argument.startswith("chrome.runtime.getURL("), (
+                    f"non-local fetch call in {info.filename}: {first_argument[:60]}"
+                )
+            for api in ("XMLHttpRequest", "WebSocket", "sendBeacon", "EventSource"):
+                assert api not in source, f"unexpected network API {api} in {info.filename}"
+
+        privacy_notice = zf.read("PRIVACY_NOTICE.md").decode("utf-8").lower()
+        for term in (
+            "page url, hostname, path, query and fragment",
+            "document.title",
+            "visible text nodes",
+            "does not retrieve those media urls",
+            "remote blocklist updates and signed updates are disabled",
+            "chrome.storage.local",
+            "review candidate only",
+        ):
+            assert term.lower() in privacy_notice, f"privacy notice missing disclosure: {term}"
 
         notices = zf.read("THIRD_PARTY_NOTICES.md").decode("utf-8").lower()
         assert "oisd" not in notices and "stevenblack" not in notices
@@ -223,6 +269,7 @@ def main() -> int:
             "tools/build_curated_only_public.py",
             "tools/generate_candidate_icons.py",
             "tools/make_big_list.py",
+            "extension/PRIVACY_NOTICE_CURATED_ONLY.md",
         }
         missing = sorted(source_required - source_names)
         assert not missing, f"corresponding source archive missing paths: {missing}"
