@@ -690,6 +690,10 @@ async def main():
     profile_root = os.path.join(extract_root, "profile")
     os.makedirs(profile_root, exist_ok=True)
     browser = bs.new_browser(profile_root, ext_dir, False, True)
+    checks = []
+    def check(name, ok, detail=""):
+        checks.append({"name": name, "ok": bool(ok), "detail": detail})
+
     try:
         await browser.connect()
         ext_id, worker, session = await browser.find_extension(report["extension_name"])
@@ -836,9 +840,6 @@ async def main():
         shutil.rmtree(extract_root, ignore_errors=True)
 
     # checks
-    checks = []
-    def check(name, ok, detail=""):
-        checks.append({"name": name, "ok": bool(ok), "detail": detail})
 
     check("manifest at package root", report["manifest_at_root"])
     check("distribution status review candidate", (report["distribution_status"] or {}).get("status") == "REVIEW_CANDIDATE_ONLY")
