@@ -83,8 +83,8 @@
     },
     {
       "id": "LB-12",
-      "status": "OPEN — INDEPENDENT CLEAN-ROOM REPLACEMENT REQUIRED",
-      "description": "Freebuff's 24 December final response states it has no signed assignment or written permission from the actual rights holder and cannot provide one. Because it has inspected the disputed implementation, it cannot qualify as the independent clean-room implementer and says it will stop work. The tested AI candidate source still contains all 11 disputed integration files; its candidate builder copies the extension tree into the source archive and the ZIP builder recursively packages extension files. The current candidate is not a clean-room replacement. Resolve only through sufficient rights evidence accepted by qualified review or a genuinely independent implementation."
+      "status": "CONDITIONAL — GITHUB TOS D.6 LICENCE BASIS IDENTIFIED; QUALIFIED REVIEW REQUIRED",
+      "description": "GitHub Terms of Service effective 2026-04-27, Section D.6, may license contributions under the repository licence when added to a repository containing a licence notice, unless a separate agreement supersedes. All eight Freebuff commits were authored/committed 2026-12-20; the earliest commit's parent already contained root and extension AGPL-3.0 LICENSE files. This is a potential AGPL permission route, not an assignment or automatic clearance. Qualified review must confirm account/user identity and authority, terms applicability, absence of a superseding agreement, scope, and AGPL distribution compliance. If not confirmed, clean-room replacement or exclusion remains necessary."
     },
     {
       "id": "LB-13",
@@ -130,9 +130,9 @@
   "counts": {
     "total_blockers": 20,
     "closed_with_primary_evidence": 2,
-    "conditional_or_candidate_specific": 7,
-    "open_evidence_or_review_items": 10,
+    "conditional_or_candidate_specific": 8,
+    "open_evidence_or_review_items": 9,
     "final_distribution_gate_open": 1
   },
-  "note": "Freebuff's final response on 24 December 2026 confirms it cannot establish assignment/permission and cannot perform a clean-room replacement after inspecting the disputed code; it will stop work. LB-12 is therefore OPEN pending either sufficient rights evidence from the actual rights holder or a genuinely independent clean-room implementation. The tested 0.16.0 AI candidate still contains the disputed integration modules and must not be treated as a clean-room release. The documentation-only closeout branch does not alter candidate code or release flags. Other gates and strict flags remain unchanged."
+  "note": "GitHub ToS D.6 potential contributor-license basis has been documented for LB-12. All eight Freebuff commits are dated 2026-12-20, after the ToS effective date 2026-04-27, and the parent of the earliest contribution contained root and extension AGPL-3.0 license notices. This does not close LB-12. Qualified review must decide applicability, account identity/authority, any superseding agreement, scope, and AGPL compliance. Freebuff has stopped work; its final response does not itself disprove a licence that may already arise under GitHub ToS. The tested AI candidate still contains the affected modules. Strict release flags remain unchanged."
 }
