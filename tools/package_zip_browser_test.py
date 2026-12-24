@@ -92,6 +92,7 @@ async def main():
     parser.add_argument("--zip", required=True)
     parser.add_argument("--browser", choices=sorted(bs.BROWSER_PATHS), default="edge")
     parser.add_argument("--out", required=True)
+    parser.add_argument("--expected-sha256", default="", help="Expected SHA-256 for this exact package ZIP.")
     args = parser.parse_args()
 
     bs.set_browser(args.browser)
@@ -286,7 +287,7 @@ async def main():
     synthetic = report["results"].get("classify_synthetic")
     multi = report["results"].get("classify_multi") or []
 
-    expected_zip_sha = "23488beebb79c27326e0f7f48ffe44f10f93af0cbb8f9576e0df6f7ea68724b7" if model_backed else "074c2c8d07427b8d5d3960d487f580244580718d32ed5f8083eb72355665f73f"
+    expected_zip_sha = args.expected_sha256 or ("23488beebb79c27326e0f7f48ffe44f10f93af0cbb8f9576e0df6f7ea68724b7" if model_backed else "074c2c8d07427b8d5d3960d487f580244580718d32ed5f8083eb72355665f73f")
     check("exact package SHA-256 matches", report.get("zip_sha256") == expected_zip_sha)
 
     console_errors = []
