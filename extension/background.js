@@ -7,9 +7,7 @@
 //   3. Remember flagged media on disk, so a page that is closed and opened
 //      again is blurred at once, with no scan and no flash.
 //   4. Keep the rules in step with the settings the user changes.
-//   5. Read the remote block list every 12 hours, so a new adult site is
-//      blocked without a new release.
-
+// 
 import { isScore, rememberedVerdict, verdictFromScores, verdictFromEvidence } from "./policy.js";
 import { validateExtensionMessage } from "./message_validation.js";
 import { validateEvidence, EVIDENCE_SCHEMA_VERSION } from "./evidence.js";
@@ -34,9 +32,8 @@ const MEMORY_SAVE_MS = 1500;
 // A remembered verdict is valid for 30 days. An expired record is rescanned.
 const MEMORY_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
 const RULES_DEBOUNCE_MS = 400;
-// Remote block list. Leave the address empty to use only the list inside the
-// package. Set it to an HTTPS JSON file to add new sites without a release.
-// The file is {"domains": ["site.com", ...]} and stays a data file, not code.
+// Legacy remote-blocklist configuration retained for migration compatibility.
+// Remote list retrieval is disabled in this candidate; no remote list is fetched.
 const REMOTE_BLOCKLIST_URL = "";
 const REMOTE_MAX_DOMAINS = 20000;
 const REMOTE_MIN_DOMAINS = 50; // a shorter answer is a broken download
