@@ -373,8 +373,8 @@ async def exercise_revoke_and_clear(browser, dashboard_url):
             pass
 
 
-async def exercise_media_fetch_privacy(browser):
-    """Exercise the real classifyUrl() fetch against a local HTTP-only fixture."""
+async def exercise_media_fetch_privacy(browser, storage_session):
+    """Exercise classifyUrl() against a local-only HTTP fixture requiring a cookie."""
     png = make_png()
 
     class Handler(BaseHTTPRequestHandler):
@@ -388,7 +388,6 @@ async def exercise_media_fetch_privacy(browser):
                 "path": path,
                 "has_cookie": bool(cookie),
                 "has_referer": bool(self.headers.get("Referer")),
-                "has_origin": bool(self.headers.get("Origin")),
                 "status": None,
             }
             self.server.requests.append(record)
@@ -400,54 +399,51 @@ async def exercise_media_fetch_privacy(browser):
                     b"<img id='redirect' src='/redirect.png' width='64' height='64'>"
                     b"<img id='auth' src='/auth.png' width='64' height='64'></body>"
                 )
-                status = 200
-                self.send_response(status)
+                self.send_response(200)
                 self.send_header("Set-Cookie", "pg_privacy_probe=1; Path=/; SameSite=Lax")
                 self.send_header("Content-Type", "text/html; charset=utf-8")
                 self.send_header("Cache-Control", "no-store")
                 self.send_header("Content-Length", str(len(body)))
                 self.end_headers()
-                record["status"] = status
+                record["status"] = 200
                 self.wfile.write(body)
                 return
+
             if path == "/redirect.png":
-                status = 302
-                self.send_response(status)
-                self.send_header("Location", "/media.png")
+                self.send_response(302)
+                self.send_header("Location", "/auth.png")
                 self.send_header("Cache-Control", "no-store")
                 self.send_header("Content-Length", "0")
                 self.end_headers()
-                record["status"] = status
+                record["status"] = 302
                 return
-            if path == "/auth.png" and "pg_privacy_probe=1" not in cookie:
-                status = 401
-                body = b"authentication required"
-                self.send_response(status)
-                self.send_header("Content-Type", "text/plain")
-                self.send_header("Cache-Control", "no-store")
-                self.send_header("Content-Length", str(len(body)))
-                self.end_headers()
-                record["status"] = status
-                self.wfile.write(body)
-                return
+
             if path in {"/media.png", "/auth.png"}:
-                status = 200
-                body = png
-                self.send_response(status)
+                if "pg_privacy_probe=1" not in cookie:
+                    body = b"authentication required"
+                    self.send_response(401)
+                    self.send_header("Content-Type", "text/plain")
+                    self.send_header("Cache-Control", "no-store")
+                    self.send_header("Content-Length", str(len(body)))
+                    self.end_headers()
+                    record["status"] = 401
+                    self.wfile.write(body)
+                    return
+                self.send_response(200)
                 self.send_header("Content-Type", "image/png")
                 self.send_header("Cache-Control", "no-store")
-                self.send_header("Content-Length", str(len(body)))
+                self.send_header("Content-Length", str(len(png)))
                 self.end_headers()
-                record["status"] = status
-                self.wfile.write(body)
+                record["status"] = 200
+                self.wfile.write(png)
                 return
-            status = 404
+
             body = b"not found"
-            self.send_response(status)
+            self.send_response(404)
             self.send_header("Content-Type", "text/plain")
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
-            record["status"] = status
+            record["status"] = 404
             self.wfile.write(body)
 
     server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
@@ -461,8 +457,8 @@ async def exercise_media_fetch_privacy(browser):
         page_url = f"http://127.0.0.1:{port}/page.html"
         created = await browser.send("Target.createTarget", {"url": page_url})
         target_id = created["targetId"]
-        session = await attach_with_network(browser, target_id)
-        await browser.send("Runtime.enable", session=session)
+        page_session = await attach_with_network(browser, target_id)
+        await browser.send("Runtime.enable", session=page_session)
 
         deadline = time.time() + 12.0
         page_state = None
@@ -472,11 +468,9 @@ async def exercise_media_fetch_privacy(browser):
                     """(() => ({
                       ready: document.readyState === "complete",
                       cookie: document.cookie.includes("pg_privacy_probe=1"),
-                      images: [...document.images].map((image) => ({
-                        id: image.id, complete: image.complete, width: image.naturalWidth
-                      }))
+                      imageCount: document.images.length
                     }))()""",
-                    session,
+                    page_session,
                     await_promise=False,
                 )
                 if page_state and page_state.get("ready") and page_state.get("cookie"):
@@ -485,75 +479,71 @@ async def exercise_media_fetch_privacy(browser):
                 page_state = None
             await asyncio.sleep(0.2)
 
-        deadline = time.time() + 35.0
+        # Wait for the content script to submit all three image URLs to the
+        # worker, and for the worker to make credential-free fetches.
+        deadline = time.time() + 25.0
         checks = {}
+        activity = {}
         while time.time() < deadline:
             records = list(server.requests)
-            credentialless = lambda path: any(
-                item["path"] == path and not item["has_cookie"] and not item["has_referer"]
+            no_headers = lambda path: any(
+                item["path"] == path and not item["has_cookie"]
+                and not item["has_referer"]
                 for item in records
             )
             checks = {
                 "page_cookie_seen": any(
                     item["path"] in {"/media.png", "/redirect.png", "/auth.png"}
-                    and item["has_cookie"] and item["has_referer"]
+                    and item["has_cookie"] and item["has_referer"] and item["status"] == 200
                     for item in records
                 ),
-                "plain_media_fetch_credentialless": credentialless("/media.png"),
-                "redirect_fetch_credentialless": credentialless("/redirect.png"),
-                "auth_fetch_credentialless": credentialless("/auth.png"),
-                "redirect_followed_without_credentials": any(
+                "plain_media_fetch_omits_cookie_and_referer": any(
                     item["path"] == "/media.png" and not item["has_cookie"]
-                    and not item["has_referer"] and item["status"] == 200
+                    and not item["has_referer"] and item["status"] == 401
                     for item in records
                 ),
-                "authenticated_endpoint_rejected_without_cookie": any(
+                "redirect_fetch_omits_cookie_and_referer": any(
+                    item["path"] == "/redirect.png" and not item["has_cookie"]
+                    and not item["has_referer"] and item["status"] == 302
+                    for item in records
+                ),
+                "redirect_followup_omits_cookie_and_referer": any(
                     item["path"] == "/auth.png" and not item["has_cookie"]
                     and not item["has_referer"] and item["status"] == 401
                     for item in records
                 ),
+                "page_authenticated_fetch_succeeds": any(
+                    item["path"] == "/auth.png" and item["has_cookie"]
+                    and item["has_referer"] and item["status"] == 200
+                    for item in records
+                ),
             }
-            if all(checks.values()):
-                break
-            await asyncio.sleep(0.25)
-
-        # Confirm that the 401 is recorded as a failed inference, never a clean verdict.
-        dashboard_created = await browser.send(
-            "Target.createTarget",
-            {"url": f"chrome-extension://{browser.extension_id}/dashboard.html"},
-        )
-        dashboard_id = dashboard_created["targetId"]
-        dashboard_session = await attach_with_network(browser, dashboard_id)
-        await browser.send("Runtime.enable", session=dashboard_session)
-        await asyncio.sleep(0.4)
-        activity = None
-        deadline = time.time() + 12.0
-        while time.time() < deadline:
             try:
                 activity = await browser.evaluate(
                     'chrome.storage.local.get("activity").then((v) => v.activity || {})',
-                    dashboard_session,
+                    storage_session,
                 )
-                if (activity.get("failureCodes") or {}).get("fetch-failed", 0) >= 1:
-                    break
             except Exception:
-                activity = None
+                activity = {}
+            failed_codes = (activity or {}).get("failureCodes") or {}
+            if all(checks.values()) and failed_codes.get("fetch-failed", 0) >= 1:
+                break
             await asyncio.sleep(0.25)
-        await browser.send("Target.closeTarget", {"targetId": dashboard_id})
 
+        failed_codes = (activity or {}).get("failureCodes") or {}
         ok = bool(
-            page_state and page_state.get("cookie")
+            page_state and page_state.get("cookie") and page_state.get("imageCount") == 3
             and all(checks.values())
+            and failed_codes.get("fetch-failed", 0) >= 1
             and (activity or {}).get("failedInference", 0) >= 1
-            and ((activity or {}).get("failureCodes") or {}).get("fetch-failed", 0) >= 1
         )
         return {
             "ok": ok,
             "checks": checks,
             "fetch_failed_count": (activity or {}).get("failedInference", 0),
-            "fetch_failed_code_count": ((activity or {}).get("failureCodes") or {}).get("fetch-failed", 0),
+            "fetch_failed_code_count": failed_codes.get("fetch-failed", 0),
             "server_request_count": len(server.requests),
-            "scope": "Local loopback fixture only; generated benign PNGs. It tests the real extension classifyUrl() fetch, a redirect and an auth-required 401 without contacting third-party websites.",
+            "scope": "Loopback-only benign fixtures. It tests the real extension classifyUrl() path, credential/referrer omission, redirect behavior and authenticated-media failure; no third-party websites are contacted.",
         }
     finally:
         if target_id:
