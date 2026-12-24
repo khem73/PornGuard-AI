@@ -37,7 +37,7 @@ assert.match(onboardingHtml, /not uploaded to a PornGuard-operated server/i);
 assert.match(onboardingHtml, /credentials and referrer/i);
 assert.match(onboardingHtml, /30 days/i);
 assert.match(onboardingHtml, /revoke/i);
-assert.match(hostedPolicy, /Form controls and editable content are excluded/i);
+assert.match(hostedPolicy.replace(/\s+/g, " "), /Form controls and editable content are excluded/i);
 
 assert.ok(manifest.description.length <= 132, "manifest description must fit the store limit");
 assert.match(manifest.description, /Detection can miss content/i, "manifest must avoid guaranteed-detection claims");
