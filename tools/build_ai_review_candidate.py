@@ -97,9 +97,12 @@ The browser may make a request to the original website or media host to obtain
 media bytes. This is distinct from uploading them to the project.
 
 ## Page information
-Depending on enabled settings, the content script may read the current page
-URL (including path, query and fragment), document title, and bounded visible
-text for keyword rules. Those checks occur locally.
+Depending on enabled settings, the content script may inspect the current page
+URL (including path, query and fragment, capped at 8,192 characters), document
+title (capped at 2,000 characters), and visible non-editable text for keyword
+rules. Each visible-text scan is capped at 5,000 text nodes and 100,000
+characters total. These checks occur locally and require the current privacy
+disclosure consent.
 
 ## Local storage and retention
 The extension stores settings, user-created site and keyword rules, activity
@@ -107,14 +110,21 @@ counters, protection state, and media verdict memory in browser extension
 storage. Media verdict memory is keyed by media URL and includes local verdict
 metadata. The implementation uses a 30-day maximum age before a record is
 treated as expired. A media URL may therefore remain in local extension
-storage during that period. Users can clear extension data through browser
-controls or remove the extension; browser behavior governs uninstall cleanup.
+storage during that period. The popup's "Clear all local data & revoke consent"
+control deletes extension-managed settings, user rules, activity, media memory,
+and dynamic blocking rules, turns protection off, and revokes consent. It
+retains only a minimal disabled settings record and an unaccepted onboarding
+record. Users may also remove the extension; browser behavior governs uninstall
+cleanup.
 
 ## Network behavior
-Remote blocklist updates and signed updates are disabled. The reviewed code
-does not configure telemetry, analytics, or a remote moderation endpoint.
-Ordinary website requests and media retrieval from original website hosts may
-still occur.
+Remote blocklist updates and signed updates are disabled. Media classification
+may fetch an HTTP(S) image URL from the original media host with browser
+credentials omitted, no referrer, and no-store caching. Redirects may be
+followed by the browser. The bundled model and ONNX Runtime assets are loaded
+from extension-local URLs. The reviewed source does not configure telemetry,
+analytics, or a remote moderation endpoint. Ordinary website requests and
+media retrieval from original website hosts may still occur.
 
 ## Permissions and operator details
 The extension requests broad access to matching websites and frames because
