@@ -128,3 +128,48 @@ GitHub primary commit records establish the exact account attribution and change
 
 No emails were sent by this evidence-gathering pass. No private account records were accessed or added. No flags were changed.
 
+
+
+## 10. Additional official external-source review (24 December 2026)
+
+This section records public primary-source policy text reviewed during a further evidence pass. It is evidence of the published policy wording, not an account-specific acceptance record or legal opinion.
+
+### GitHub Terms — possible inbound=outbound basis for LB-12
+
+Official GitHub Terms of Service, effective 27 April 2026:
+https://docs.github.com/en/site-policy/github-terms/github-terms-of-service
+
+Section D.3 says the user owns their Content and is responsible for ensuring rights to post content they did not create. Section D.6 says that when Content is added to a repository containing a licence notice, the contributor licenses that Content under the same terms and agrees they have the right to license it; a separate agreement (including a CLA) supersedes that route. This wording is consistent with a potential same-repository AGPL licence route for the eight 2026-12-20 commit snapshots, provided the repository's AGPL notice was present at the relevant time and the contributor had authority to grant that licence.
+
+The repository evidence already records root and extension AGPL-3.0 notices in all eight snapshots and in the parent of the earliest affected commit. This materially strengthens the evidence basis for LB-12. It does not establish the human identity/control behind dev@freebuff.com, whether another agreement superseded D.6, the exact scope of the contribution, or whether all AGPL distribution conditions are met. Therefore LB-12 remains conditional pending qualified review of D.6 applicability and the exact commit/licence history; no ownership assignment is inferred.
+
+### AGPL corresponding-source obligations — LB-05/LB-06/LB-07
+
+The SPDX-hosted full AGPL-3.0 text, Section 6, describes the permitted routes for conveying object-code forms, including providing corresponding source, a qualifying written offer, or equivalent access to source from the same designated place. Section 1 defines Corresponding Source to include source needed to generate, install, run and modify the object code, including scripts controlling those activities.
+https://spdx.org/licenses/AGPL-3.0-or-later
+
+This confirms the governing text to use for the technical checklist, but it does not decide which route applies to this browser-extension package, whether the current archive contains every required source/build input, or whether the actual public distribution arrangement is compliant. The exact archive/hash and package mapping remain engineering evidence; publication/offer and qualified sufficiency review remain outstanding. LB-05 and LB-06 therefore remain conditional. LB-07 remains conditional because presence/hash verification of component notices does not resolve combined-work interpretation.
+
+### Store privacy and disclosure requirements — LB-17/LB-19
+
+Official Chrome Web Store disclosure requirements require transparent disclosure of collection, use and sharing of user data and, where user data is handled, prominent pre-install disclosure and affirmative informed consent:
+https://developer.chrome.com/docs/webstore/program-policies/disclosure-requirements
+
+The official Chrome Web Store program policies additionally require an accurate, up-to-date privacy policy, disclosure of parties with whom data is shared, and use limited to the extension's disclosed single purpose:
+https://developer.chrome.com/docs/webstore/program-policies/policies
+
+Official Microsoft Edge Add-ons developer policies require clear disclosure of user-data handling, a comprehensive privacy policy, explicit prior consent where applicable, and secure transmission:
+https://learn.microsoft.com/legal/microsoft-edge/extensions/developer-policies
+
+These sources support the existing checklist for LB-17 and LB-19. They do not validate the candidate's actual final public privacy URL, operator/contact details, live-host behavior, retention promises, or store-submission declarations. The existing exact-package browser tests remain engineering evidence only. LB-17 and LB-19 remain conditional pending the candidate-specific facts and review already listed in the controlling register.
+
+### Corporate registry source — LB-08
+
+Delaware Division of Corporations states that its entity search can return entity name, file number, formation date, registered agent and address:
+https://icis.corp.delaware.gov/ecorp/EntitySearch/NameSearch.aspx
+
+No verified registry extract establishing that Codebuff, Inc. and Freebuff, Inc. are the same legal entity was obtained in this pass. Product lineage and a third-party company profile are not substitutes for registry filings. LB-08 remains conditional.
+
+### Status and scope
+
+No status was changed by this external-source pass. No private account records were accessed, no provider or rights-holder message was sent, no legal opinion was obtained, and no public distribution was authorized. The cited official sources strengthen the evidence record for LB-05/06/07/08/12/17/19 but do not, by themselves, satisfy the missing account-specific, operational, or qualified-review conditions.
