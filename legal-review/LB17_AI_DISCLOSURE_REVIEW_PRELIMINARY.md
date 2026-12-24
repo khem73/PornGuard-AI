@@ -86,3 +86,21 @@ No marketplace disclosure requirement is inferred or invented here. The current 
 Useful provenance and product disclosures exist, and the Freebuff provider identity has been partially confirmed. However, the historical terms governing AI-generated code and the candidate-specific disclosure requirements for the intended distribution channels have not been established. This report is a preliminary engineering evidence map, not legal advice or marketplace approval.
 
 No change is made to `public_distribution_authorized`; it remains `false`.
+
+
+---
+
+## Candidate-specific engineering reconciliation (24 December 2026)
+
+The following engineering-document corrections were committed after reviewing the exact 0.16.0 AI-enabled candidate and its current disclosure file:
+
+- Candidate source commit: `d83262e0a29d4df31f1d4e591b8ba76500ad3c33`.
+- Candidate ZIP SHA-256: `d8f3e70465f93d0b5d2cfcbf0465d904c52465371ec40d669d9baaeba3bef56e`.
+- Candidate-specific engineering privacy disclosure: `store/privacy.html`. It describes bundled local NotSoSafety/ONNX inference, supported media retrieval from original hosts, consent-gated bounded page-information checks, local storage and media-verdict retention, and disabled remote updates.
+- Chrome Web Store and Edge Add-ons disclosure drafts were rewritten to match this candidate's AI-enabled scope and no-default-domain-list limitation. Stale statements implying a default adult-domain list or model-free behavior were removed from those drafts.
+- `PUBLIC_BETA_PRIVACY_NOTICE.md` is now explicitly labelled historical/model-free and directs reviewers away from reusing it for this AI-enabled candidate.
+- Exact-package browser acceptance for workflow 104 completed successfully: Chrome 30/30 and Edge 30/30 on the candidate ZIP.
+
+These are engineering-document consistency corrections only. They do not establish current marketplace policy requirements, the historical AI-service terms, a final privacy-policy URL, operator identity/contact, retention commitments, legal sufficiency, or qualified reviewer approval. The drafts remain unsubmitted and the candidate remains unauthorized for public distribution.
+
+**LB-17 result remains OPEN.** A qualified reviewer must still verify current Chrome Web Store and Edge Add-ons policies and declarations against the final package and listing, confirm historical AI-tool disclosure obligations, and sign off before submission.
