@@ -30,6 +30,9 @@ class PublicBetaPrivacyTests(unittest.TestCase):
             listing,
         )
         self.assertNotIn("(placeholder — owner to provide; see privacy-policy.md)", listing)
+        legacy = (ROOT / "store/listing.md").read_text(encoding="utf-8")
+        self.assertIn("superseded", legacy.lower())
+        self.assertNotIn("NudeNet", legacy)
 
 
 if __name__ == "__main__":
