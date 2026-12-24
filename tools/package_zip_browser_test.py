@@ -569,6 +569,13 @@ async def main():
 
     network_trace = summarize_network_events(browser.console_messages, browser)
     report["results"]["network_trace"] = network_trace
+    print("REDACTED NETWORK TRACE SUMMARY:")
+    print(json.dumps(network_trace, indent=2))
+    check(
+        "network capture enabled on all instrumented sessions",
+        network_trace["capture_session_count"] == 9,
+        str(network_trace["capture_session_count"]),
+    )
     check(
         "no external HTTP(S) requests during synthetic fixture flow",
         network_trace["external_http_request_count"] == 0,
