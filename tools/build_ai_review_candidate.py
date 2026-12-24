@@ -34,6 +34,20 @@ EXPECTED_NOTICE_HASHES = {
     "third_party_licenses/notsosafety/CREDITS.jsonl.gz": "0bcfa6cd0e32cf296d7902d4d62450b60d7644369f375124665d0e66e3288cec",
 }
 
+FREEBUFF_TOUCHED_EXTENSION_PATHS = [
+    "ai_orchestrator.js",
+    "background.js",
+    "content.css",
+    "content.js",
+    "model_capabilities.js",
+    "model_consensus.js",
+    "moderation_policy.js",
+    "offscreen.js",
+    "policy.js",
+    "settings.js",
+    "temporal_moderation.js",
+]
+
 NOTICES = """# Third-party notices — AI-enabled review candidate
 
 Review candidate only. Not legal clearance or release authorization.
@@ -187,6 +201,35 @@ def prepare_ai_candidate() -> Path:
         raise RuntimeError("model-backed staging failed")
     ext = STAGE
 
+    # Preserve a machine-readable inventory of source files touched by the
+    # disputed contributor commits. Presence is not a finding of ownership or
+    # permission; this is a review candidate and the legal question stays open.
+    missing_contributor_paths = [
+        rel for rel in FREEBUFF_TOUCHED_EXTENSION_PATHS if not (ext / rel).is_file()
+    ]
+    if missing_contributor_paths:
+        raise RuntimeError(
+            "contributor-provenance inventory no longer matches staged source: "
+            + ", ".join(missing_contributor_paths)
+        )
+    write_text(ext / "CONTRIBUTOR_PROVENANCE_STATUS.json", json.dumps({
+        "schema_version": 1,
+        "review_status": "UNRESOLVED",
+        "description": (
+            "These extension paths were touched by commits in the documented "
+            "disputed-contributor audit. Git path history does not establish "
+            "line-level authorship, copyright ownership, or a valid licence."
+        ),
+        "evidence_reference": "legal-review/FREEBUFF_EIGHT_COMMIT_RIGHTS_REPORT.md",
+        "affected_extension_paths": FREEBUFF_TOUCHED_EXTENSION_PATHS,
+        "public_distribution_authorized": False,
+        "note": (
+            "A possible GitHub Terms D.6 contributor-licence basis is documented "
+            "separately but has not been confirmed by a qualified reviewer. "
+            "Do not treat this inventory as rights clearance."
+        )
+    }, indent=2) + "\\n")
+
     model_path = ext / "models" / build.MODEL_NAME
     require_file(model_path)
     if model_path.stat().st_size != MODEL_SIZE or sha256_file(model_path) != MODEL_SHA256:
@@ -288,7 +331,7 @@ def prepare_ai_candidate() -> Path:
         "third_party_licenses/musl-COPYRIGHT.txt",
         "vendor/public_suffix_list/LICENSE", "model_provenance.json",
         "MODEL_DISTRIBUTION_STATUS.json", "DISTRIBUTION_STATUS.json", "LICENSE",
-        "CANDIDATE_ASSET_PROVENANCE.json",
+        "CANDIDATE_ASSET_PROVENANCE.json", "CONTRIBUTOR_PROVENANCE_STATUS.json",
     ]
     for rel in required:
         require_file(ext / rel)
@@ -443,6 +486,7 @@ def main() -> int:
             "training_data_cleared": False,
         },
         "default_domain_data": {"included": False, "domain_count": 0, "rules": 0},
+        "contributor_provenance": json.loads((STAGE / "CONTRIBUTOR_PROVENANCE_STATUS.json").read_text(encoding="utf-8")),
         "source_archive": source,
         "source_mapping": source_mapping,
         "public_distribution_authorized": False,
