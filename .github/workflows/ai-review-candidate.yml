@@ -117,7 +117,7 @@ jobs:
       - name: Install browser test dependency
         run: python -m pip install --disable-pip-version-check websockets
 
-      - name: Run exact ZIP in \${{ matrix.browser }}
+      - name: Run exact ZIP in ${{ matrix.browser }}
         shell: pwsh
         run: |
           $zipPath = Join-Path $PWD "artifacts\pornguard-ai-0.16.0-ai-review-candidate.zip"
@@ -126,14 +126,14 @@ jobs:
           if (!(Test-Path $manifestPath)) { throw "Candidate manifest missing: $manifestPath" }
           $manifest = Get-Content $manifestPath -Raw | ConvertFrom-Json
           $expected = $manifest.archive.sha256
-          python tools/package_zip_browser_test.py --zip $zipPath --browser "\${{ matrix.browser }}" --out "artifacts\acceptance-\${{ matrix.browser }}.json" --expected-sha256 $expected
+          python tools/package_zip_browser_test.py --zip $zipPath --browser "${{ matrix.browser }}" --out "artifacts\acceptance-${{ matrix.browser }}.json" --expected-sha256 $expected
 
       - name: Upload browser acceptance report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ai-review-browser-acceptance-\${{ matrix.browser }}
-          path: artifacts/acceptance-\${{ matrix.browser }}.json
+          name: ai-review-browser-acceptance-${{ matrix.browser }}
+          path: artifacts/acceptance-${{ matrix.browser }}.json
           retention-days: 3
           if-no-files-found: ignore
 
