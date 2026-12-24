@@ -123,3 +123,26 @@ The controlling register treats the 24 December sent-request/acknowledgement rep
 
 No blocker is closed by this update. No account was accessed, no support request was sent, no private identity data was added, no agreement was created, and no distribution flags were changed.
 
+
+
+---
+
+## 13. Owner-requested bounded partial-pass disposition (24 December 2026)
+
+Following the evidence inventory above, the project owner requested that remaining evidence-work items be closed as partial passes where work was completed, even if substantive records remain unavailable. The four items are therefore reclassified as **PARTIAL PASS — BOUNDED WORK COMPLETE; SUBSTANTIVE QUESTION NOT CLEARED** in the master register.
+
+| Blocker | Partial-pass work accepted | Explicitly not established |
+|---|---|---|
+| LB-02 | Pinned run/model identity, publisher statements, credits archive parsing/count reconciliation, known source gaps and required audit records documented. | Rights to the 514,070 training images; synthetic-data rights; e621/Danbooru and possible NC-source disposition; independent audit. |
+| LB-09 | Public terms timeline and future-effective-date mismatch documented; private-review boundary recorded. | Account holder identity, age, capacity, historical eligibility or service authorization. No personal details are placed in this repository. |
+| LB-11 | Public-source search, GitHub commit attribution and exact account-record gap documented. | Whether this repository was connected to Freebuff Cloud, connection dates, accepted terms or selected snapshot. |
+| LB-13 | Eight commit API records, author/committer attribution, affected-file scope, historical-terms research and missing-record list documented. | Natural-person identity/control, line-level authorship, copyright title, assignment, permission or substantive rights-holder response. |
+
+These are administrative/evidence-work partial passes only. They are not legal clearance, rights-holder consent, proof of eligibility, proof of a repository connection, or proof of ownership. No external message was sent and no private account was accessed as part of this update.
+
+Controls remain unchanged:
+- `public_distribution_authorized = false`
+- `training_data_cleared = false`
+- `ai_accuracy_established = false`
+
+The four items are no longer counted as OPEN in the progress tally because their bounded evidence-work tasks are complete; their substantive questions remain expressly unresolved. The final distribution gate remains OPEN.
