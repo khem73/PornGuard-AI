@@ -154,6 +154,7 @@ def check_package() -> dict:
         dashboard_js = archive.read("dashboard.js").decode("utf-8")
         message_validation = archive.read("message_validation.js").decode("utf-8")
         onboarding_html = archive.read("onboarding.html").decode("utf-8")
+        popup = archive.read("popup.js").decode("utf-8")
         require('provider: "notsosafety-nano-experimental"' in config, "AI provider not configured")
         require('load: () => import("./model_notsosafety.js")' in factory, "AI model adapter not wired")
         require("let aiUnavailable = true;" not in content, "no-AI lock leaked into AI package")
@@ -206,9 +207,14 @@ def check_package() -> dict:
                 "deletion disclosure must explain preserved user settings and rules")
         require("page-workload statistics" in onboarding_html and "delete local scan records" in onboarding_html,
                 "onboarding privacy disclosure must describe the combined deletion control")
-        require("if (!privacyConsent) return statsChain;" in content and
-                "generation !== scanGeneration" in content,
-                "legacy stats writes must be gated after consent revocation")
+        require("if (!privacyConsent) return statsChain;" not in content and
+                "bumpStats(" not in content and
+                "chrome.storage.local.set({ stats" not in content,
+                "content script must not create duplicate legacy scan counters")
+        require('chrome.storage.local.get("activity")' in popup and "normalizeActivity" in popup,
+                "popup must read consent-gated activity rather than legacy stats")
+        require('chrome.storage.local.remove("stats")' in background,
+                "activity reset must remove retired legacy stats key")
 
         blocklist = archive.read("blocklist.txt")
         rules_json = json.loads(archive.read("rules/adult.json").decode("utf-8"))
