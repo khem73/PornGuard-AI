@@ -76,8 +76,8 @@
     },
     {
       "id": "LB-08",
-      "status": "OPEN — PRIMARY ENTITY EVIDENCE REQUIRED",
-      "description": "Freebuff Support Bot replied on 2026-12-24 that Freebuff is provided by Freebuff, Inc.; the currently posted Terms page also names Freebuff, Inc. as the Company. This is useful evidence for the current service identity, but does not independently establish the historical contracting entity for the user's usage dates, registered legal name/address, or continuity with Codebuff; those details remain pending from the team."
+      "status": "CONDITIONAL — CURRENT OPERATOR AND PRODUCT LINEAGE EVIDENCED; REGISTRY CONTINUITY OPEN",
+      "description": "Evidence review improved the identity record: the archived Freebuff Terms applicable to the attributed 2026-12-15 through 2026-12-21 commit period name Freebuff, Inc. as the operator; the Codebuff-era Terms name Codebuff, Inc.; official company/product materials document the Manicode → Codebuff → Freebuff lineage; and the 2026-12-24 Freebuff Support Bot identified Freebuff, Inc. as the current provider. This supports product and service continuity but does not prove that Freebuff, Inc. and Codebuff, Inc. are the same Delaware legal entity or establish the registered entity/address. Registry-level continuity and historical account/contracting-party evidence remain open. Evidence source: legal-review/AI_TOOL_TERMS_AND_CODE_PROVENANCE.md, sections 1–3 and 7; Freebuff support thread recorded in the blocker evidence file."
     },
     {
       "id": "LB-09",
@@ -86,8 +86,8 @@
     },
     {
       "id": "LB-10",
-      "status": "OPEN — QUALIFIED REVIEW REQUIRED",
-      "description": "AI output ownership and applicable law remain unresolved for the historical generation dates. The currently posted Freebuff Terms page (last updated 2026-11-25; stated effective date 2026-12-26) says users own output, including generated code, as between the user and Company and to the extent permitted by law. Because that stated effective date is after this register's 2026-12-24 date, it does not establish which terms governed earlier commits or resolve ownership for those dates; qualified review and archived historical terms are still required."
+      "status": "CONDITIONAL — HISTORICAL OUTPUT-OWNERSHIP CLAUSE EVIDENCED; APPLICABILITY/ENFORCEABILITY OPEN",
+      "description": "The repository's terms investigation located an archived Freebuff Terms version effective 2026-11-12, applicable to the dated Freebuff commit period (2026-12-15 through 2026-12-21). Its Content clause states that, as between the user and Company and to the extent permitted by applicable law, the user owns output including generated code, text and assets; Freebuff does not claim ownership. The report also records the applicable global OpenAI Terms effective 2026-01-01 assigning OpenAI's right/title/interest, if any, in Output to the user, subject to applicable law. This is meaningful contractual evidence and corrects the earlier assumption that only the future-effective 2026-12-26 Freebuff terms were available. It does not resolve whether all relevant output was generated under those terms, the user's historical account/plan/feature conditions, legal capacity/eligibility, AI output copyrightability under applicable law, third-party code reproduction, or the legal effect of any connected-repository contribution licence. Qualified review and account-level evidence remain required. Evidence source: legal-review/AI_TOOL_TERMS_AND_CODE_PROVENANCE.md, sections 2, 4, 7–9."
     },
     {
       "id": "LB-11",
@@ -143,9 +143,9 @@
   "counts": {
     "total_blockers": 20,
     "closed_with_primary_evidence": 5,
-    "conditional_or_candidate_specific": 6,
-    "open_evidence_or_review_items": 8,
+    "conditional_or_candidate_specific": 8,
+    "open_evidence_or_review_items": 6,
     "final_distribution_gate_open": 1
   },
-  "note": "Workflow run 104 completed successfully on source commit d83262e0a29d4df31f1d4e591b8ba76500ad3c33. Exact candidate ZIP SHA-256 d8f3e70465f93d0b5d2cfcbf0465d904c52465371ec40d669d9baaeba3bef56e (76 files, 22,068,408 bytes). Chrome 159.0.8154.59 acceptance 30/30 PASS; Edge 159.0.4402.55 acceptance 30/30 PASS. Corresponding-source ZIP SHA-256 6089fd56a6593e80aeeb8fa9a085788a0364b3ff10cd058c9394ac97d35ae821 (84 files, 433,122 bytes). Build/archive/security and both exact-package browser acceptance jobs succeeded. Public distribution remains unauthorized; training data remains uncleared; AI accuracy remains unestablished. Disclosure consistency remediation committed: Chrome/Edge drafts now reflect the AI-enabled candidate and no-default-domain-list scope; historical model-free notice is explicitly superseded. LB-17 remains open pending current channel-policy and qualified review."
+  "note": "Workflow run 104 completed successfully on source commit d83262e0a29d4df31f1d4e591b8ba76500ad3c33. Exact candidate ZIP SHA-256 d8f3e70465f93d0b5d2cfcbf0465d904c52465371ec40d669d9baaeba3bef56e (76 files, 22,068,408 bytes). Chrome 159.0.8154.59 acceptance 30/30 PASS; Edge 159.0.4402.55 acceptance 30/30 PASS. Corresponding-source ZIP SHA-256 6089fd56a6593e80aeeb8fa9a085788a0364b3ff10cd058c9394ac97d35ae821 (84 files, 433,122 bytes). Build/archive/security and both exact-package browser acceptance jobs succeeded. Public distribution remains unauthorized; training data remains uncleared; AI accuracy remains unestablished. Disclosure consistency remediation committed: Chrome/Edge drafts now reflect the AI-enabled candidate and no-default-domain-list scope; historical model-free notice is explicitly superseded. LB-17 remains open pending current channel-policy and qualified review. Evidence classification refined: LB-08 moved from open to conditional after reconciling archived Freebuff terms, Codebuff-era terms, official product lineage materials and current provider confirmation; legal-entity registry continuity remains unproven. LB-10 moved from open to conditional after locating the archived Freebuff Terms effective 2026-11-12 and the applicable OpenAI Terms effective 2026-01-01, both containing output ownership/assignment clauses subject to applicable law; account applicability, legal capacity, copyrightability and third-party reproduction remain unresolved."
 }
