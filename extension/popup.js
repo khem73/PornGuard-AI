@@ -114,6 +114,24 @@ async function init() {
     window.close();
   });
 
+  $("clearLocalData").addEventListener("click", async () => {
+    const button = $("clearLocalData");
+    if (!window.confirm(
+      "This deletes all PornGuard AI local settings, custom rules, activity and media memory, removes dynamic blocking rules, turns protection off, and revokes privacy consent. Continue?"
+    )) return;
+    button.disabled = true;
+    button.textContent = "Clearing local data...";
+    const result = await ask({ type: "clearLocalPrivacyData" });
+    if (result && result.ok === true) {
+      button.textContent = "Local data cleared; consent revoked";
+      await showEngine();
+      await showStats();
+    } else {
+      button.textContent = "Clear failed — try again";
+    }
+    button.disabled = false;
+  });
+
   $("forget").addEventListener("click", async () => {
     await ask({ type: "forgetMemory" });
     $("forget").textContent = "Memory cleared";
