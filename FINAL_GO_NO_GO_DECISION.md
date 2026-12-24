@@ -1,40 +1,61 @@
-# Final GO/NO-GO decision — PornGuard AI (Sprint 29)
+# Final GO/NO-GO Decision — PornGuard AI (24 December 2026)
 
-## Model-free package (public beta)
-- Artifact: dist/pornguard-ai-0.14.1-public-beta.zip
-- SHA-256: 0a667fa0549f5d1009a06e7be35d376133818473e7db0646a5c5e494e1ee347c
-- Size: 5,352,569 bytes
-- Files: 72
-- Browser acceptance: Chrome 17/17, Edge 17/17
-- Decision: NO-GO for public distribution.
+## Decision
 
-## Model-backed package (Sprint 29 candidate)
-- Artifact: dist/pornguard-ai-0.14.2-model-backed.zip
-- SHA-256: 23488beebb79c27326e0f7f48ffe44f10f93af0cbb8f9576e0df6f7ea68724b7
-- Size: 27,424,869 bytes
-- Files: 88
-- Browser acceptance: Chrome 27/27, Edge 27/27 (exact ZIP, clean profiles)
-- Decision: NO-GO for public distribution.
+**NO-GO for public production distribution and store submission.**
 
-## Blockers requiring external human/legal action
-- Privacy review pending.
-- Model and third-party rights review pending.
-- Contractor and contributor ownership pending.
-- Public distribution authorization pending (remains false).
-- oisd GPL-3.0 compatibility unresolved (BLOCKED; not excluded).
-- Emscripten and musl exact identities not established.
-- Training data not independently audited.
-- Legal review pending.
-- packageIntegrationBranchVerified remains false.
+The AI-enabled 0.16.0 review candidate has passed the exact-package/source checks and exact-ZIP Chrome/Edge acceptance. The remaining NO-GO items are not build failures: they concern training-data provenance, contractor/contributor authority, AI/source ownership, third-party review, privacy/operator commitments, and release authorization.
 
-## Resolved in Sprint 29
-- StevenBlack pinned to commit 8f043bbc6051809afd4507ccf145aa1e04a56695 with SHA 87111b33...
-- OISD pinned to snapshot 202612211655 with SHA c2feab31...
-- Blocklist build now reads only local verified snapshots (no live download).
-- SBOM and third-party inventory reconciled to current product.
-- NotSoSafety material hashes recorded.
-- Sprint 28 clock record added.
+## Exact AI-enabled candidate
 
-## Conclusion
-No public release tag, store submission or public distribution action authorized.
-Legal flags unchanged: training_data_cleared=false, training_data_review_status=not_independently_audited, public_distribution_authorized=false.
+- Artifact: `pornguard-ai-0.16.0-ai-review-candidate.zip`
+- SHA-256: `041491ee15f6524560020cc7a884e10a92d6f46bf13902070038202b33682da7`
+- Size: 24,635,564 bytes
+- Files: 91
+- Corresponding source: `pornguard-ai-0.16.0-ai-review-candidate-corresponding-source.zip`
+- Source SHA-256: `e4738f1986fe78e7d41384ef48669364de0aa439710331ef4e5dbece5e4abc6e`
+- Source archive size: 2,901,533 bytes
+- Source files: 97
+- GitHub Actions run #18: https://github.com/khem73/PornGuard-AI/actions/runs/51529282059
+
+## Technical acceptance
+
+- Linux build/dependency acquisition/exact package verification/source-map verification: PASS.
+- Chrome 159, exact candidate ZIP: 28/28 PASS.
+- Edge 159, exact candidate ZIP: 28/28 PASS.
+- Both browsers accepted the explicit privacy disclosure through the onboarding UI, reported consent granted, initialized the pinned NotSoSafety model through ONNX Runtime WebAssembly, completed two harmless synthetic inference calls, and rejected malformed input without treating it as safe.
+- The exact candidate ZIP and corresponding-source archive passed ZIP CRC and duplicate-path checks after download.
+
+## Product scope limitation
+
+The candidate retains AI image/video inference and user-configured site/keyword rules, but ships **no preloaded adult-domain list**. OISD, StevenBlack-derived, and project-curated bundled adult-domain data are absent; the adult static ruleset is empty and disabled. This build is not functionally equivalent to the historical combined domain-list package. It must not be advertised as comprehensive adult-domain blocking.
+
+## Rights and owner decisions
+
+- LB-01: NotSoSafety publisher's written model-weight redistribution permission — CLOSED with primary evidence. This does not grant rights to underlying training images.
+- LB-18: ONNX Runtime version/checksum pinning — CLOSED with primary technical evidence.
+- LB-03/LB-04: imported domain feeds excluded from this candidate; historical packages/data remain uncleared.
+- LB-05/LB-06: source correspondence and modification notices verified for this candidate; qualified AGPL/source-offer review remains.
+- LB-07: model/runtime notices verified; combined-work obligations remain for review.
+- LB-12: GitHub same-repository licence evidence exists; contributor authority and any superseding agreement remain unresolved.
+- LB-14/LB-16: file-level provenance and new procedural icons are evidenced; line-level origin and historical artwork remain open.
+- Still open: LB-02, LB-08, LB-09, LB-10, LB-11, LB-13, LB-15, LB-17, LB-19, LB-20.
+
+The complete 20-item register is in `FINAL_MASTER_BLOCKER_REGISTER.json`; the AI-specific engineering record is in `AI_PRODUCTION_CANDIDATE_STATUS.md`.
+
+## Strict flags
+
+- `public_distribution_authorized=false`
+- `training_data_cleared=false`
+- `training_data_review_status=not_independently_audited`
+- `ai_accuracy_established=false`
+
+## Required before production
+
+1. Qualified independent review of training-data provenance and applicable model/third-party rights.
+2. Written resolution of Freebuff contributor identity, authority, and any separate/overriding agreement; review all owner-held contractor, CLA, invoice, and permission records.
+3. Qualified source-similarity, AGPL, AI-output ownership, and combined-work review.
+4. Accurate operator identity and support/privacy contact, approved retention commitments, and independent privacy/security/store-disclosure review.
+5. Final authorization by a legally responsible adult operator/publisher, with all store declarations grounded in the actual evidence.
+
+No release tag, merge to a release branch, store submission, public package publication, external rights-holder email, or repository-permission change has been performed. No rights or approvals have been fabricated.
