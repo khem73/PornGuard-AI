@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import build  # noqa: E402
+from tools.generate_candidate_icons import generate_icons  # noqa: E402
 
 PROFILE = "model-backed"
 VERSION = "0.16.0"
@@ -220,6 +221,11 @@ def prepare_ai_candidate() -> Path:
         if path.is_file():
             path.unlink()
 
+    generated_icons = generate_icons(ext / "icons")
+    write_text(ext / "CANDIDATE_ASSET_PROVENANCE.json", json.dumps({
+        "generator": "tools/generate_candidate_icons.py", "assets": generated_icons,
+    }, indent=2) + "\n")
+
     manifest_path = ext / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     manifest["version"] = VERSION
@@ -266,6 +272,7 @@ def prepare_ai_candidate() -> Path:
         "third_party_licenses/musl-COPYRIGHT.txt",
         "vendor/public_suffix_list/LICENSE", "model_provenance.json",
         "MODEL_DISTRIBUTION_STATUS.json", "DISTRIBUTION_STATUS.json", "LICENSE",
+        "CANDIDATE_ASSET_PROVENANCE.json",
     ]
     for rel in required:
         require_file(ext / rel)
@@ -298,6 +305,7 @@ def make_source_archive(ext: Path) -> dict:
     for rel in (
         "LICENSE", "build.py", "model_approval.json",
         "tools/build_ai_review_candidate.py", "tools/ai_review_candidate_test.py",
+        "tools/generate_candidate_icons.py",
     ):
         src = ROOT / rel
         require_file(src)
@@ -312,8 +320,8 @@ review-candidate ZIP. It excludes separately licensed third-party binaries:
 the NotSoSafety ONNX weights and ONNX Runtime Web runtime files. Their exact
 hashes, upstream revision, and licence notices are recorded in
 extension/model_provenance.json, extension/THIRD_PARTY_NOTICES.md, and build.py.
-The source for the project extension, build scripts, model evidence record,
-and required licence/notice texts is included.
+The source for the project extension, build scripts, generated icon source,
+model evidence record, and required licence/notice texts is included.
 
 Rebuild in a trusted environment:
 1. Install Python 3.12 or newer.
