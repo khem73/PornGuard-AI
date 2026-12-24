@@ -44,7 +44,7 @@ class PublicBlocklistRightsTests(unittest.TestCase):
         notices = (staged / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8").lower()
         self.assertNotIn("stevenblack", notices)
         self.assertNotIn("oisd", notices)
-        self.assertIn("project-maintained curated list", notices)
+        self.assertIn("project-maintained curated domain list", notices)
 
     def test_project_curated_list_remains_in_public_stage(self):
         self.assertEqual(BUILD.prepare_stage("public"), 0)
