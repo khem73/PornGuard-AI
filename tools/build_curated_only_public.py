@@ -674,7 +674,12 @@ def build_zip() -> Path:
                 source_path = "extension/LICENSE"
             elif info.filename == "PRIVACY_NOTICE.md":
                 source_path = "extension/PRIVACY_NOTICE_CURATED_ONLY.md"
-            elif info.filename in {"blocklist.txt", "rules/adult.json"}:
+            elif info.filename in {
+                "blocklist.txt", "rules/adult.json", "blocklist-meta.json",
+                "blocklist-provenance.json", "THIRD_PARTY_NOTICES.md",
+                "MODIFICATIONS.md", "DISTRIBUTION_STATUS.json",
+                "CANDIDATE_ASSET_PROVENANCE.json",
+            }:
                 source_path = None
             source_file = (ROOT / source_path) if source_path else None
             source_sha = sha256_file(source_file) if source_file and source_file.is_file() else None
@@ -682,7 +687,7 @@ def build_zip() -> Path:
                 "path": info.filename,
                 "size_bytes": len(data),
                 "sha256": packaged_sha,
-                "source_path": source_path if source_file.is_file() else None,
+                "source_path": source_path if source_file and source_file.is_file() else None,
                 "source_sha256": source_sha,
                 "byte_identical_to_source": source_sha == packaged_sha if source_sha else False,
                 "transformer": (
@@ -713,15 +718,15 @@ def build_zip() -> Path:
         ],
     }
     manifest_path = Path(build.DIST) / (
-        f"pornguard-ai-{version}-public-beta-curated-only-package-manifest.json"
+        f"pornguard-ai-{version}-public-beta-user-configured-only-package-manifest.json"
     )
     manifest_path.write_text(json.dumps(package_manifest, indent=2) + "\n", encoding="utf-8")
 
     source_note = Path(build.DIST) / (
-        f"pornguard-ai-{version}-public-beta-curated-only-source-readme.txt"
+        f"pornguard-ai-{version}-public-beta-user-configured-only-source-readme.txt"
     )
     source_note.write_text(
-        "Corresponding source for the curated-only review candidate.\n"
+        "Corresponding source for the user-configured-only review candidate.\n"
         f"Source commit: {source_commit}\n"
         f"Package SHA-256: {digest}\n"
         f"Source archive SHA-256: {source_archive_sha}\n"
