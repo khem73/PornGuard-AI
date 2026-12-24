@@ -176,6 +176,10 @@
   };
   const VIDEO_SAMPLE_MS = 1000;
   const MAX_VIDEO_SAMPLES = 20;
+  // Bound local keyword inspection per scan to prevent unbounded page-text reads.
+  const MAX_PAGE_URL_TEXT_CHARS = 8192;
+  const MAX_PAGE_TITLE_CHARS = 2000;
+  const MAX_VISIBLE_TEXT_CHARS = 100000;
 
   let settings = { ...DEFAULTS };
   let scans = 0;
@@ -1304,9 +1308,9 @@
         }
       };
       const host = parsed.hostname.replace(/^www\./, "");
-      return [host, decode(parsed.pathname), decode(parsed.search), decode(parsed.hash)].join(" ");
+      return [host, decode(parsed.pathname), decode(parsed.search), decode(parsed.hash)].join(" ").slice(0, MAX_PAGE_URL_TEXT_CHARS);
     } catch (err) {
-      return String(location.href || "");
+      return String(location.href || "").slice(0, MAX_PAGE_URL_TEXT_CHARS);
     }
   }
 
@@ -1337,7 +1341,7 @@
     }
   }
   function enforceTitleKeywords() {
-    if (!settings.enabled) {
+    if (!privacyConsent || !settings.enabled) {
       hideKeywordOverlay();
       return;
     }
@@ -1346,7 +1350,7 @@
       hideKeywordOverlay();
       return;
     }
-    if (entries.some((e) => matchCustomKeyword(document.title || "", e))) {
+    if (entries.some((e) => matchCustomKeyword(String(document.title || "").slice(0, MAX_PAGE_TITLE_CHARS), e))) {
       showKeywordOverlay("PornGuard AI: this page matches a blocked keyword.");
     } else {
       hideKeywordOverlay();
@@ -1385,7 +1389,7 @@
     return null;
   }
   function applyVisibleKeywordBlocks() {
-    if (!settings.enabled || !document.createTreeWalker) return;
+    if (!privacyConsent || !settings.enabled || !document.createTreeWalker) return;
     const entries = entriesForScope("visible_text");
     document.querySelectorAll(".guardian-keyword-hidden").forEach((el) => el.classList.remove("guardian-keyword-hidden"));
     if (!entries.length) return;
@@ -1394,12 +1398,17 @@
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
     let node;
     let count = 0;
+    let charsRead = 0;
     const toHide = new Set();
-    while ((node = walker.nextNode()) && count < 5000) {
+    while ((node = walker.nextNode()) && count < 5000 && charsRead < MAX_VISIBLE_TEXT_CHARS) {
       count++;
       const parent = node.parentElement;
       if (!parent || isExcludedElement(parent)) continue;
-      const txt = node.nodeValue || "";
+      const remaining = MAX_VISIBLE_TEXT_CHARS - charsRead;
+      const txt = typeof node.substringData === "function"
+        ? node.substringData(0, remaining)
+        : String(node.nodeValue || "").slice(0, remaining);
+      charsRead += txt.length;
       if (!normalizeText(txt)) continue;
       if (entries.some((e) => matchCustomKeyword(txt, e))) {
         const container = safeContainer(node);
