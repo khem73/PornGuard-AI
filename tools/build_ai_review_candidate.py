@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import shutil
 import sys
 import tempfile
@@ -349,10 +350,35 @@ Rebuild in a trusted environment:
     shutil.rmtree(temp, ignore_errors=True)
     return result
 
+def check_candidate_imports(ext: Path) -> list[str]:
+    """Check relative JS imports while preserving explicit .mjs extensions.
+
+    build.static_import_check predates ESM .mjs vendor files and appends .js
+    to any extension that is not exactly .js, creating a false failure for
+    legitimate ONNX Runtime .mjs imports.
+    """
+    patterns = (
+        r'''from\s+['"](\./[^'"]+)['"]''',
+        r'''import\s*\(\s*['"](\./[^'"]+)['"]\s*\)''',
+    )
+    errors = []
+    for path in ext.rglob("*.js"):
+        source = path.read_text(encoding="utf-8")
+        for pattern in patterns:
+            for match in re.finditer(pattern, source):
+                rel = match.group(1)
+                if Path(rel).suffix not in {".js", ".mjs"}:
+                    rel += ".js"
+                target = (path.parent / rel).resolve()
+                if not target.is_file():
+                    errors.append(f"{path.relative_to(ext)}: missing import {match.group(1)}")
+    return errors
+
+
 def main() -> int:
     DIST.mkdir(parents=True, exist_ok=True)
     ext = prepare_ai_candidate()
-    import_errors = build.static_import_check(str(ext))
+    import_errors = check_candidate_imports(ext)
     if import_errors:
         raise RuntimeError("static imports failed: " + "; ".join(import_errors))
 
