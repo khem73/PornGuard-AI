@@ -59,11 +59,13 @@ behavior governs uninstall cleanup.</p>
 <p>Remote blocklist updates and signed updates are disabled in this candidate.
 Media classification may fetch an HTTP(S) image URL from the original media
 host with browser credentials omitted, no referrer, and no-store caching.
-Redirects may be followed by the browser. The model and ONNX Runtime assets
-are bundled and loaded from extension-local URLs; model weights are not
-downloaded from a model publisher at runtime. The reviewed source does not
-configure telemetry, analytics, or a remote moderation endpoint. Ordinary
-website requests and media retrieval from original website hosts may still occur.</p>
+The original media host may still receive ordinary request metadata, including
+the user's IP address, requested media URL and User-Agent. Redirects may be
+followed by the browser. The model and ONNX Runtime assets are bundled and
+loaded from extension-local URLs; model weights are not downloaded from a
+model publisher at runtime. The reviewed source does not configure telemetry,
+analytics, or a remote moderation endpoint. Ordinary website requests and
+media retrieval from original website hosts may still occur.</p>
 
 <h2>5. Website rules and permissions</h2>
 <p>No default adult-domain list is bundled. Users may add their own website
