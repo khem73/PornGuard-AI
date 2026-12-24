@@ -96,6 +96,14 @@ def check_package() -> dict:
             require(sha(data) == expected_hash, f"SHA-256 mismatch: {path}")
 
         manifest = json.loads(archive.read("manifest.json"))
+        host_permissions = manifest.get("host_permissions", [])
+        require("<all_urls>" in host_permissions,
+                "privacy notice must describe the broad all-sites host permission")
+        content_scripts = manifest.get("content_scripts", [])
+        require(any(
+            "<all_urls>" in item.get("matches", []) and item.get("all_frames") is True
+            for item in content_scripts
+        ), "privacy notice must describe all-sites/all-frames content-script scope")
         require(manifest.get("manifest_version") == 3, "manifest version must be MV3")
         require(manifest.get("version") == "0.16.0", "wrong candidate version")
         require("AI Review Candidate" in manifest.get("name", ""), "package name must identify review candidate")
@@ -110,11 +118,33 @@ def check_package() -> dict:
         config = archive.read("ai_config.js").decode("utf-8")
         factory = archive.read("provider_factory.js").decode("utf-8")
         content = archive.read("content.js").decode("utf-8")
+        background = archive.read("background.js").decode("utf-8")
+        activity = archive.read("activity.js").decode("utf-8")
         require('provider: "notsosafety-nano-experimental"' in config, "AI provider not configured")
         require('load: () => import("./model_notsosafety.js")' in factory, "AI model adapter not wired")
         require("let aiUnavailable = true;" not in content, "no-AI lock leaked into AI package")
         require("model_notsosafety.js" in files, "model adapter is missing")
         require("NudeNet" not in " ".join(files), "NudeNet path leaked into package")
+
+        # Privacy-disclosure contract: check the packaged implementation, not
+        # only the words in PRIVACY_NOTICE.md.
+        require(
+            'fetch(url, { credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store" });'
+            in background,
+            "media fetch must omit browser credentials and referrer",
+        )
+        require('const REMOTE_UPDATES_ENABLED = false;' in background,
+                "remote blocklist updates must remain disabled")
+        require('const SIGNED_UPDATES_ENABLED = false;' in background,
+                "signed remote updates must remain disabled")
+        require('const MEMORY_LIMIT = 5000;' in background,
+                "media-memory record cap changed; update and review the privacy notice")
+        require('const MEMORY_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;' in background,
+                "media-memory age changed; update and review the privacy notice")
+        require('await chrome.storage.local.set({ mediaMemory: keep });' in background,
+                "expected local media-memory persistence path missing")
+        require("never store URLs, page text, frames or matched text" in activity,
+                "activity storage must remain aggregate-only; re-audit if changed")
 
         blocklist = archive.read("blocklist.txt")
         rules_json = json.loads(archive.read("rules/adult.json").decode("utf-8"))
@@ -160,7 +190,10 @@ def check_package() -> dict:
 
         privacy = archive.read("PRIVACY_NOTICE.md").decode("utf-8").lower()
         for term in ("runs locally", "original media url", "30-day maximum age",
-                     "media url", "not uploaded", "operator's legal identity"):
+                     "media url", "not uploaded", "operator's legal identity",
+                     'credentials: "omit"', 'referrerpolicy: "no-referrer"',
+                     "client ip address", "failed inference",
+                     "not counted as a successful clean verdict"):
             require(term in privacy, f"privacy notice missing {term}")
 
         package_records = metadata.get("members", [])
