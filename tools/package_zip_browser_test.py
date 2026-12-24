@@ -89,13 +89,14 @@ DASHBOARD_SCRIPT = "(() => document.title || document.body.innerText.slice(0,200
 
 
 async def accept_privacy_through_onboarding(browser, onboarding_url, popup_url):
-    """Review the displayed disclosure and activate its real consent button."""
+    """Review disclosure and activate consent with real CDP mouse input."""
     created = await browser.send("Target.createTarget", {"url": onboarding_url})
     target_id = created["targetId"]
     session = await browser.attach(target_id)
+    click_evidence = {"page_loaded": False, "checkbox_clicked": False, "enable_clicked": False}
     try:
         await browser.send("Runtime.enable", session=session)
-        deadline = time.time() + 15.0
+        deadline = time.time() + 20.0
         disclosure = None
         while time.time() < deadline:
             try:
@@ -104,8 +105,6 @@ async def accept_privacy_through_onboarding(browser, onboarding_url, popup_url):
                       const section = document.getElementById("privacyDisclosure");
                       const version = document.getElementById("version");
                       const modelStatus = document.getElementById("modelStatus");
-                      // The disclosure HTML exists before its module's event handlers.
-                      // Wait for the module to publish the package version and model status.
                       if (!section || !version || version.textContent !== "0.16.0"
                           || !modelStatus || !modelStatus.textContent.includes("Image detection is available")) {
                         return null;
@@ -128,36 +127,103 @@ async def accept_privacy_through_onboarding(browser, onboarding_url, popup_url):
             await asyncio.sleep(0.2)
 
         if not isinstance(disclosure, dict):
-            return {"ok": False, "reason": "privacy disclosure did not load"}
+            return {"ok": False, "reason": "privacy disclosure did not load",
+                    "click_evidence": click_evidence}
         if disclosure.get("missing"):
             return {"ok": False, "reason": "privacy disclosure text incomplete",
-                    "missing": disclosure["missing"]}
+                    "missing": disclosure["missing"], "click_evidence": click_evidence}
+        click_evidence["page_loaded"] = True
 
-        click_result = await browser.evaluate(
-            """(() => {
-              const checkbox = document.getElementById("privacyReadCheck");
-              const button = document.getElementById("enableProtectionBtn");
-              if (!checkbox || !button) return {ok:false, reason:"consent controls missing"};
-              checkbox.checked = true;
-              checkbox.dispatchEvent(new Event("change", {bubbles:true}));
-              window.close = () => {}; // Keep the test target alive while the real async handler persists consent.
-              if (button.disabled) return {ok:false, reason:"enable button stayed disabled"};
-              button.click();
-              return {ok:true, buttonEnabled:true};
-            })()""",
-            session,
-        )
-        if not isinstance(click_result, dict) or click_result.get("ok") is not True:
-            return {"ok": False, "reason": "privacy consent UI did not accept input",
-                    "ui_result": click_result}
+        async def click_element(element_id):
+            rect = await browser.evaluate(
+                """(id) => {
+                  const el = document.getElementById(id);
+                  if (!el) return null;
+                  el.scrollIntoView({block:"center", inline:"center"});
+                  const r = el.getBoundingClientRect();
+                  return {x:r.left + r.width/2, y:r.top + r.height/2,
+                          width:r.width, height:r.height,
+                          disabled: !!el.disabled};
+                }""",
+                session,
+            )
+            if not isinstance(rect, dict) or rect.get("width", 0) <= 0 or rect.get("height", 0) <= 0:
+                return {"ok": False, "reason": f"{element_id} has no visible hit target", "rect": rect}
+            if rect.get("disabled"):
+                return {"ok": False, "reason": f"{element_id} is disabled before click", "rect": rect}
+            x, y = rect["x"], rect["y"]
+            await browser.send("Input.dispatchMouseEvent",
+                               {"type":"mouseMoved","x":x,"y":y}, session=session)
+            await browser.send("Input.dispatchMouseEvent",
+                               {"type":"mousePressed","x":x,"y":y,"button":"left","clickCount":1},
+                               session=session)
+            await browser.send("Input.dispatchMouseEvent",
+                               {"type":"mouseReleased","x":x,"y":y,"button":"left","clickCount":1},
+                               session=session)
+            return {"ok": True, "rect": rect}
+
+        checkbox_result = await click_element("privacyReadCheck")
+        click_evidence["checkbox_clicked"] = checkbox_result.get("ok") is True
+        if not checkbox_result.get("ok"):
+            return {"ok": False, "reason": "privacy checkbox click failed",
+                    "checkbox": checkbox_result, "click_evidence": click_evidence}
+
+        # Wait for the checkbox's real change handler to enable the button.
+        deadline = time.time() + 5.0
+        enabled = False
+        while time.time() < deadline:
+            try:
+                enabled = await browser.evaluate(
+                    """(() => {
+                      const check = document.getElementById("privacyReadCheck");
+                      const button = document.getElementById("enableProtectionBtn");
+                      return !!(check && check.checked && button && !button.disabled);
+                    })()""",
+                    session,
+                )
+            except Exception:
+                enabled = False
+            if enabled:
+                break
+            await asyncio.sleep(0.1)
+        if not enabled:
+            return {"ok": False, "reason": "checkbox interaction did not enable protection button",
+                    "checkbox": checkbox_result, "click_evidence": click_evidence}
+
+        button_result = await click_element("enableProtectionBtn")
+        click_evidence["enable_clicked"] = button_result.get("ok") is True
+        if not button_result.get("ok"):
+            return {"ok": False, "reason": "enable button click failed",
+                    "button": button_result, "click_evidence": click_evidence}
+
+        # Keep the page alive for status inspection; the production handler
+        # still executes acceptPrivacyDisclosure from the actual click event.
+        await browser.evaluate("window.close = () => {}", session)
+
+        deadline = time.time() + 15.0
+        ui_status = ""
+        while time.time() < deadline:
+            try:
+                ui_status = await browser.evaluate(
+                    """(() => {
+                      const status = document.getElementById("privacyStatus");
+                      return status ? status.textContent : "";
+                    })()""",
+                    session,
+                )
+            except Exception:
+                ui_status = ""
+            if "Protection enabled" in (ui_status or ""):
+                break
+            await asyncio.sleep(0.2)
     finally:
         try:
             await browser.send("Target.closeTarget", {"targetId": target_id})
         except Exception:
             pass
 
-    # Consent is persisted by the same onboarding handler used by a human
-    # user. Poll the extension's status endpoint rather than writing storage.
+    # Verify state through the extension's public status message. Never write
+    # consent storage directly from this harness.
     deadline = time.time() + 15.0
     last_status = None
     while time.time() < deadline:
@@ -171,8 +237,9 @@ async def accept_privacy_through_onboarding(browser, onboarding_url, popup_url):
                 return {
                     "ok": True,
                     "disclosure_items_verified": 8,
-                    "checkbox_enabled": True,
-                    "button_clicked": True,
+                    "checkbox_clicked": click_evidence["checkbox_clicked"],
+                    "enable_button_clicked": click_evidence["enable_clicked"],
+                    "status_text": ui_status,
                     "engine_status": last_status,
                 }
         except Exception:
@@ -180,10 +247,11 @@ async def accept_privacy_through_onboarding(browser, onboarding_url, popup_url):
         await asyncio.sleep(0.4)
     return {
         "ok": False,
-        "reason": "consent not visible in extension status after onboarding action",
+        "reason": "consent not visible in extension status after actual UI clicks",
+        "click_evidence": click_evidence,
+        "status_text": ui_status,
         "last_engine_status": last_status,
     }
-
 
 async def main():
     parser = argparse.ArgumentParser()
