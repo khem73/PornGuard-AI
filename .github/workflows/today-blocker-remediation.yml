@@ -4,9 +4,19 @@ on:
   push:
     branches:
       - work/today-blocker-remediation-20261224
+    paths:
+      - ".github/workflows/today-blocker-remediation.yml"
+      - "build.py"
+      - "extension/**"
+      - "tools/**"
   pull_request:
     branches:
       - work/today-blocker-remediation-20261224
+    paths:
+      - ".github/workflows/today-blocker-remediation.yml"
+      - "build.py"
+      - "extension/**"
+      - "tools/**"
   workflow_dispatch:
 
 permissions:
