@@ -1031,7 +1031,8 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     activityChain = activityChain
       .then(async () => {
         activityCache = emptyActivity();
-        await chrome.storage.local.set({ activity: activityCache, stats: { scanned: 0, blocked: 0 } });
+        await chrome.storage.local.set({ activity: activityCache });
+        await chrome.storage.local.remove("stats");
       })
       .catch(() => {});
     activityChain.then(() => sendResponse({ ok: true, activity: activityCache })).catch(() => sendResponse({ ok: false }));
