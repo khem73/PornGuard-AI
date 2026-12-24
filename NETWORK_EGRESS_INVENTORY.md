@@ -1,37 +1,60 @@
-# Network Egress Inventory
+# Network Egress Inventory — 0.16.0 AI Review Candidate
 
-**Project:** PornGuard AI
-**Sprint:** 34
-**Branch:** fix/sprint29-final-ai-release-candidate
-**Report date:** 2026-12-21
+**Scope:** source-level inventory of the model-backed 0.16.0 review candidate on
+`work/ai-production-candidate-20261224`. This is not a live Chrome/Edge
+network capture and does not prove that every browser/runtime request has been
+observed. Runtime observation remains a release gate.
 
-## 1. External network requests
+## 1. Candidate-originated external request
 
-| # | Location | Request | Purpose | Credentials |
-|---|---|---|---|---|
-| 1 | background.js:575 | fetch(url) | Fetch image for AI classification | credentials: omit |
+| Source | Request | Purpose | Privacy controls |
+|---|---|---|---|
+| `extension/background.js`, `classifyUrl()` | `fetch(url, ...)` where `url` is an image/video media URL supplied by the page | Retrieve media bytes for local AI classification | URL must be absolute HTTP(S), at most 8,192 characters, and contain no username/password; `credentials: "omit"`, `referrerPolicy: "no-referrer"`, `cache: "no-store"` |
 
-This is the only external network request. It fetches an image URL that the user's browser can already access. No cookies or auth tokens are sent.
+The original media host receives the request and may observe ordinary network
+metadata. Browser redirects may be followed. Credentials are omitted on the
+fetch; the extension does not upload the media bytes or model outputs to a
+PornGuard-operated moderation endpoint.
 
-## 2. Local extension requests (not external)
+## 2. Extension-local or data-URL fetches
 
-| Location | Request | Purpose |
+| Source | Request | Purpose |
 |---|---|---|
-| background.js:205 | fetch(chrome.runtime.getURL(file)) | Load category rules |
-| background.js:219 | fetch(chrome.runtime.getURL(BIG_META_FILE)) | Load big meta |
-| background.js:243 | fetch(chrome.runtime.getURL(CATEGORIES_FILE)) | Load categories |
-| background.js:637 | fetch(dataUrl) | Convert data URL to blob (local) |
-| demo.js:76 | fetch(artifactFetchUrl) | Demo only |
-| demo.js:489 | fetch(chrome.runtime.getURL("blocklist.txt")) | Demo only |
-| model_notsosafety.js:69 | fetch(url) | Load model (local URL) |
+| `extension/background.js` | `chrome.runtime.getURL(...)` | Read packaged categories, metadata and other local extension assets |
+| `extension/background.js` | `fetch(dataUrl)` | Convert an in-memory data URL to a Blob |
+| `extension/model_notsosafety.js` | `fetch(chrome.runtime.getURL(AI_CONFIG.modelFile))` | Load the pinned model from the installed extension package |
+| ONNX Runtime Web configuration | `chrome.runtime.getURL(AI_CONFIG.runtimeDir)` | Load bundled WebAssembly runtime assets |
 
-## 3. No telemetry, analytics, or error reporting
+The candidate build excludes the standalone demo files, so demo-only fetches
+are not part of the packaged runtime.
 
-- No Google Analytics, Sentry, or similar.
-- No crash reporting endpoints.
-- No usage statistics sent externally.
-- All processing is local.
+## 3. Disabled remote services and static findings
 
-## 4. Conclusion
+- `REMOTE_BLOCKLIST_URL` is empty.
+- `REMOTE_UPDATES_ENABLED` is false.
+- `SIGNED_UPDATES_ENABLED` is false.
+- No remote moderation endpoint is configured.
+- Project-owned packaged JavaScript is checked for selected telemetry and
+  streaming APIs by the exact-package regression suite.
+- The model and ONNX Runtime are bundled; they are not acquired from a remote
+  model endpoint at runtime.
 
-The extension makes one external network request: fetching an image for classification. No image data is sent to any server for processing. AI inference runs locally via WASM. No telemetry or analytics.
+These are source/configuration findings only. They do not rule out requests
+made by the browser, the visited website, browser extensions outside this
+project, or runtime behavior not covered by the static scan.
+
+## 4. Required runtime verification before publication
+
+1. Run clean Chrome and Edge profiles with CDP network events recorded.
+2. Capture a baseline before consent and verify the extension does not fetch
+   page media or inspect keyword text before consent.
+3. After consent, test a controlled HTTP(S) media resource and verify the
+   request destination, redirect chain, credentials mode and referrer policy.
+4. Revoke consent while a classification is pending and verify no subsequent
+   media request, inference, or local persistence occurs.
+5. Clear local data and verify settings, user rules, activity, media memory,
+   and dynamic rules are removed and consent remains revoked.
+6. Repeat with model initialization, error paths, and extension restart.
+
+**Status:** static source inventory updated; independent live network capture
+and store/privacy review remain OPEN.
