@@ -141,6 +141,7 @@ function validateProviderResult(result, sensitivity, settings = {}) {
 }
 let memoryLoading = null;
 let saveTimer = null;
+let memorySavePromise = Promise.resolve();
 let creating = null;
 let rulesTimer = null;
 
@@ -528,16 +529,21 @@ function scheduleSave() {
     if (!consent) return;
     saveTimer = setTimeout(() => {
       saveTimer = null;
-      saveNow().catch(() => {});
+      memorySavePromise = memorySavePromise
+        .then(() => saveNow())
+        .catch(() => {});
     }, MEMORY_SAVE_MS);
   }).catch(() => {});
 }
 
 async function saveNow() {
-  if (!(await isPrivacyConsentGranted())) return;
+  const generation = getConsentGeneration();
+  if (!(await isPrivacyConsentGranted()) || generation !== getConsentGeneration()) return;
   const newest = [...memory.entries()].sort((a, b) => (b[1].ts || 0) - (a[1].ts || 0));
   const keep = {};
   for (const [url, entry] of newest.slice(0, MEMORY_LIMIT)) keep[url] = entry;
+  // A consent revocation between preparation and persistence must win.
+  if (!(await isPrivacyConsentGranted()) || generation !== getConsentGeneration()) return;
   await chrome.storage.local.set({ mediaMemory: keep });
 }
 
@@ -826,6 +832,40 @@ async function rememberMedia(url, result) {
 
 // ------------------------------------------------------------------ wiring
 
+async function revokeAndClearPrivacyData() {
+  // First revoke consent and disable protection. The storage-change event
+  // stops content-script scanning and invalidates queued work.
+  const onboarding = await import("./onboarding.js");
+  await onboarding.resetPrivacyDisclosure();
+  await refreshConsentState();
+
+  // Prevent a queued/deferred media-memory write from restoring deleted URLs.
+  if (saveTimer) {
+    clearTimeout(saveTimer);
+    saveTimer = null;
+  }
+  try {
+    if (memoryLoading) await memoryLoading;
+  } catch (err) {}
+  await memorySavePromise.catch(() => {});
+  await activityChain.catch(() => {});
+
+  memory.clear();
+  memoryLoading = null;
+  activityCache = null;
+
+  // These are the local scan-derived records. Keep settings, custom website
+  // rules, keyword rules, allow-list entries, and the revocation record.
+  const clearedKeys = ["mediaMemory", "activity", "stats", "pageWorkload"];
+  await chrome.storage.local.remove(clearedKeys);
+  return {
+    ok: true,
+    consentGranted: false,
+    clearedKeys,
+    preservedKeys: ["settings", "onboarding"],
+  };
+}
+
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg && msg.target === "offscreen") return false;
   const v = validateExtensionMessage(msg, sender);
@@ -1104,6 +1144,12 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   }
   if (msg.type === "resetPrivacyDisclosure") {
     import("./onboarding.js").then((m) => m.resetPrivacyDisclosure()).then(() => sendResponse({ ok: true })).catch(() => sendResponse({ ok: false }));
+    return true;
+  }
+  if (msg.type === "revokeAndClearPrivacyData") {
+    revokeAndClearPrivacyData()
+      .then(sendResponse)
+      .catch(() => sendResponse({ ok: false, reason: "privacy-data-clear-failed" }));
     return true;
   }
   return false;
