@@ -286,6 +286,8 @@ def main() -> int:
         "package_members": len(infos),
         "compiled_domain_count": len(domains),
         "compiled_rule_count": len(rules),
+        "candidate_assets": asset_record.get("assets", []),
+        "source_archive_file_count": len(source_names),
         "source_archive": source_archive_path.name,
         "source_archive_sha256": sha256_file(source_archive_path),
         "source_archive_bytes": source_archive_path.stat().st_size,
