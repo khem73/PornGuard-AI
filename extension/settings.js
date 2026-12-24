@@ -19,7 +19,7 @@ export const DEFAULTS = {
   aiSiteExitMode: "explicit_and_suggestive",
 
   // Feature cards
-  blockAdult: true, // adult websites + the AI that finds new ones
+  blockAdult: true, // AI media checks and user-configured website rules
   shorts: true, // Shorts / Reels master switch
   shortsPlatforms: { ...SHORTS_PLATFORM_DEFAULTS }, // saved per-platform choices
   safeSearch: true,
@@ -48,8 +48,8 @@ export const DEFAULTS = {
   customBlock: [],
   allowList: [],
 
-  // Optional HTTPS JSON file with extra adult domains. Empty means the
-  // packaged lists only. A bad or refused update keeps the old list.
+  // Legacy setting retained for migration compatibility. Remote list
+  // retrieval is disabled in the 0.16.0 review candidate.
   remoteBlocklistUrl: "",
 
   // User-created keyword rules. Each entry: {id, text, enabled, scopes, matchMode}.
