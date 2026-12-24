@@ -426,6 +426,7 @@ async function classifyDataUrl(_dataUrl, kind = "image") {
         "deterministic": provenance.get("deterministic") is True,
         "live_download_during_package_build": False,
         "sources": package_sources,
+        "third_party_domain_feeds_included": False,
         "notice": (
             "Project-maintained curated input only; no imported third-party adult-domain feeds are included. "
             "Entry-level historical origin remains owner-reported and not independently audited."
