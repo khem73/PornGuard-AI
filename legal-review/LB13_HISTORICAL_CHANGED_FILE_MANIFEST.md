@@ -18,7 +18,7 @@ Status: INVENTORY PASS FOR THE EIGHT LISTED COMMITS ONLY — NOT RIGHTS CLEARANC
 | `c46f0eff2f4e723eaeb3609e2b57a7fc055cbe85` | SHA/report documentation update | 1 |
 | `fd1956bf553bc37dce17b557af4f2e467f7e0583` | SHA/report documentation update | 1 |
 
-Total: 62 file-change records across eight commits, representing 41 unique paths.
+Total: 62 file-change records across eight commits, representing 49 unique paths.
 
 ## A. Runtime/source files requiring scope review
 
