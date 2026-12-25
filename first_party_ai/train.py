@@ -35,12 +35,16 @@ class SmallCNN(nn.Module):
         self.classifier = nn.Linear(64, 2)
     def forward(self, x): return self.classifier(self.features(x).flatten(1))
 
-def evaluate(model, loader, device):
+def evaluate(model, loader, device, calibration_bins: int = 10):
     matrix = [[0, 0], [0, 0]]
+    all_probs, all_targets = [], []
     model.eval()
     with torch.no_grad():
         for x, y in loader:
-            pred = model(x.to(device)).argmax(1).cpu()
+            probs = torch.softmax(model(x.to(device)), dim=1).cpu()
+            pred = probs.argmax(1)
+            all_probs.extend(probs.tolist())
+            all_targets.extend(y.tolist())
             for truth, guess in zip(y.tolist(), pred.tolist()):
                 matrix[truth][guess] += 1
     tn, fp = matrix[0]
@@ -48,17 +52,39 @@ def evaluate(model, loader, device):
     total = tn + fp + fn + tp
     precision = tp / (tp + fp) if tp + fp else 0.0
     recall = tp / (tp + fn) if tp + fn else 0.0
-    allowed_recall = tn / (tn + fp) if tn + fp else 0.0
+    specificity = tn / (tn + fp) if tn + fp else 0.0
+    brier = sum(sum((p[j] - (1.0 if y == j else 0.0)) ** 2 for j in range(2))
+                for p, y in zip(all_probs, all_targets)) / total if total else 0.0
+    ece = 0.0
+    bins = []
+    for index in range(calibration_bins):
+        lo, hi = index / calibration_bins, (index + 1) / calibration_bins
+        members = [(p, y) for p, y in zip(all_probs, all_targets)
+                   if (max(p) >= lo and (max(p) < hi or (index == calibration_bins - 1 and max(p) <= hi)))]
+        if members:
+            confidence = sum(max(p) for p, _ in members) / len(members)
+            accuracy = sum((p.index(max(p)) == y) for p, y in members) / len(members)
+            gap = abs(confidence - accuracy)
+            ece += len(members) / total * gap
+            bins.append({"lower": lo, "upper": hi, "count": len(members),
+                         "mean_confidence": confidence, "accuracy": accuracy})
     return {
         "accuracy": (tp + tn) / total if total else 0.0,
+        "balanced_accuracy": (recall + specificity) / 2 if total else 0.0,
         "blocked_precision": precision,
         "blocked_recall": recall,
         "blocked_f1": (2 * precision * recall / (precision + recall)) if precision + recall else 0.0,
-        "allowed_recall": allowed_recall,
+        "allowed_recall": specificity,
+        "false_positive_rate_on_allowed": fp / (tn + fp) if tn + fp else 0.0,
+        "brier_score": brier,
+        "expected_calibration_error": ece,
+        "calibration_bins": bins,
+        "calibration_note": "diagnostic_only; do not treat small test samples as calibration proof",
         "confusion_matrix": {
             "true_allowed_pred_allowed": tn, "true_allowed_pred_blocked": fp,
             "true_blocked_pred_allowed": fn, "true_blocked_pred_blocked": tp,
         },
+        "class_support": {"allowed": tn + fp, "blocked": fn + tp},
         "sample_count": total,
     }
 
