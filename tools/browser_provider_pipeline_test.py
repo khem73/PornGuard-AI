@@ -387,6 +387,9 @@ async def run_checks(report: dict, root: str, headless: bool, first_party_untrai
 
         if first_party_untrained:
             print("first-party browser integration: untrained model must fail closed", flush=True)
+            ping = await send({"type": "signedUpdateStatus"})
+            report["background_ping"] = ping
+            check("extension page can message the background worker", bool(ping and "enabled" in ping), json.dumps(ping))
             consent_status = await send({"type": "engineStatus"})
             report["pre_warmup_status"] = consent_status
             check("browser fixture has explicit privacy consent", bool(consent_status and consent_status.get("privacyConsent") is True), json.dumps(consent_status))
