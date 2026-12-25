@@ -316,13 +316,18 @@ async def open_probe(browser, ext_id: str):
     return target_id, session
 
 
-async def run_checks(report: dict, root: str, headless: bool) -> None:
+async def run_checks(report: dict, root: str, headless: bool, first_party_untrained: bool = False) -> None:
     ext_dir = os.path.join(root, "extension")
-    # Copy production extension, without the large weights/runtime that the
-    # test provider does not use (the test provider replaces model_nudenet.js).
-    shutil.copytree(EXT, ext_dir, ignore=shutil.ignore_patterns("models", "vendor"))
-    with open(os.path.join(ext_dir, "model_nudenet.js"), "w", encoding="utf-8") as fh:
-        fh.write(TEST_PROVIDER_SOURCE)
+    # First-party integration keeps the real ONNX Runtime module but excludes
+    # all model weights. The normal pipeline test uses its isolated test provider.
+    ignored = shutil.ignore_patterns("models") if first_party_untrained else shutil.ignore_patterns("models", "vendor")
+    shutil.copytree(EXT, ext_dir, ignore=ignored)
+    if first_party_untrained:
+        with open(os.path.join(ext_dir, "ai_config.js"), "w", encoding="utf-8") as fh:
+            fh.write('export const AI_CONFIG = { provider: "pornguard-first-party-cnn", model: "pornguard-first-party-cnn", modelFile: "models/pornguard-first-party-cnn.onnx", runtimeDir: "vendor/ort/", labelCount: 2 };\\nexport const MODEL_FREE = false;\\nexport const MODEL_FREE_REASON = "model-not-bundled";\\n')
+    else:
+        with open(os.path.join(ext_dir, "model_nudenet.js"), "w", encoding="utf-8") as fh:
+            fh.write(TEST_PROVIDER_SOURCE)
     with open(os.path.join(ext_dir, "probe.html"), "w", encoding="utf-8") as fh:
         fh.write('<!doctype html><meta charset="utf-8"><title>probe</title><body>probe</body>\n')
 
@@ -355,6 +360,20 @@ async def run_checks(report: dict, root: str, headless: bool) -> None:
 
         async def send(message: dict):
             return await browser.evaluate(f"chrome.runtime.sendMessage({json.dumps(message)})", probe)
+
+        if first_party_untrained:
+            print("first-party browser integration: untrained model must fail closed", flush=True)
+            warm = await send({"type": "warmUp"})
+            report["warmup"] = warm
+            check("first-party warmUp rejects untrained artifact", bool(warm and warm.get("error") == "ai-unavailable" and "first-party-artifact-not-evaluated-or-pinned" in str(warm.get("reason"))), json.dumps(warm))
+            status = await send({"type": "engineStatus"})
+            report["status"] = status
+            check("first-party provider is selected but never ready", bool(status and status.get("provider") == "pornguard-first-party-cnn" and status.get("providerAllowlisted") is True and status.get("ready") is False), json.dumps(status))
+            result = await send({"type": "classifyData", "dataUrl": data_url("safe")})
+            report["classify"] = result
+            check("first-party classify never returns a safe/blocked verdict", bool(result and result.get("verdict") is None and result.get("error")), json.dumps(result))
+            report["pipeline"] = {"background_listener": "real", "offscreen_runtime": "real", "provider_factory": "real", "first_party_provider": "real adapter, untrained manifest", "onnx_inference": "intentionally not run", "browser_apis": "real Edge with temporary profile"}
+            return
 
         print("v026 edge pipeline: initialization and metadata", flush=True)
         warm = await send({"type": "warmUp"})
@@ -561,10 +580,11 @@ def main() -> int:
     parser.add_argument("--out-dir", default="")
     parser.add_argument("--headful", action="store_true")
     parser.add_argument("--keep", action="store_true")
+    parser.add_argument("--first-party-untrained", action="store_true", help="Exercise the real first-party provider through background/offscreen messaging; expect fail-closed without model weights.")
     args = parser.parse_args()
     report = {"extension_name": EXTENSION_NAME, "tests": "v026_browser_provider_pipeline", "checks": []}
     root = args.out_dir or tempfile.mkdtemp(prefix="pornguard-v026-edge-pipeline-")
-    asyncio.run(run_checks(report, root, not args.headful))
+    asyncio.run(run_checks(report, root, not args.headful, args.first_party_untrained))
     failed = [c["name"] for c in report["checks"] if not c["ok"]]
     report["passed"] = len(report["checks"]) - len(failed)
     report["failed"] = len(failed)
