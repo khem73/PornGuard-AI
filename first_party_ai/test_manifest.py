@@ -67,5 +67,25 @@ class ManifestTests(unittest.TestCase):
             data["records"][0]["file"]="images/0.bin"
             p.write_text(json.dumps(data))
             with self.assertRaises(ManifestError): load_and_validate(root)
+    def test_animated_image_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d); self.make_data(root)
+            image=root/"images/0.gif"
+            frames=[Image.new("RGB",(12,12),(1,2,3)),Image.new("RGB",(12,12),(4,5,6))]
+            frames[0].save(image,save_all=True,append_images=frames[1:],duration=100,loop=0)
+            p=root/"manifest.json"; data=json.loads(p.read_text())
+            data["records"][0]["file"]="images/0.gif"
+            data["records"][0]["sha256"]=hashlib.sha256(image.read_bytes()).hexdigest()
+            p.write_text(json.dumps(data))
+            with self.assertRaisesRegex(ManifestError,"multi-frame"):
+                load_and_validate(root)
+    def test_symlinked_manifest_outside_dataset_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)/"dataset"; root.mkdir(); self.make_data(root)
+            external=Path(d)/"external.json"; external.write_text((root/"manifest.json").read_text())
+            (root/"manifest.json").unlink()
+            (root/"manifest.json").symlink_to(external)
+            with self.assertRaisesRegex(ManifestError,"escapes"):
+                load_and_validate(root)
 
 if __name__ == "__main__": unittest.main()
