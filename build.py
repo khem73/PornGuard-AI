@@ -482,7 +482,7 @@ def validate_first_party_build_gate(ext_dir: str) -> None:
     with open(manifest_path, encoding="utf-8") as fh:
         manifest_text = fh.read()
 
-    provider_match = re.search(r'\\bprovider\\s*:\\s*["\\']([^"\\']+)["\\']', config_text)
+    provider_match = re.search(r'\bprovider\s*:\s*["\']([^"\']+)["\']', config_text)
     if not provider_match:
         raise ValueError("first-party-build-gate:provider-not-declared")
     if provider_match.group(1) != "pornguard-first-party-cnn":
@@ -494,10 +494,10 @@ def validate_first_party_build_gate(ext_dir: str) -> None:
             raise ValueError(f"first-party-build-gate:{name}-missing")
         return match.group(1)
 
-    status = constant(r'FIRST_PARTY_ARTIFACT_STATUS\\s*=\\s*["\\']([^"\\']+)["\\']', "artifact-status")
-    sha256 = constant(r'FIRST_PARTY_EXPECTED_SHA256\\s*=\\s*["\\']([^"\\']*)["\\']', "sha256")
-    size_text = constant(r'FIRST_PARTY_EXPECTED_SIZE\\s*=\\s*(\\d+)', "size")
-    model_file = constant(r'FIRST_PARTY_MODEL_FILE\\s*=\\s*["\\']([^"\\']+)["\\']', "model-file")
+    status = constant(r'FIRST_PARTY_ARTIFACT_STATUS\s*=\s*["\']([^"\']+)["\']', "artifact-status")
+    sha256 = constant(r'FIRST_PARTY_EXPECTED_SHA256\s*=\s*["\']([^"\']*)["\']', "sha256")
+    size_text = constant(r'FIRST_PARTY_EXPECTED_SIZE\s*=\s*(\d+)', "size")
+    model_file = constant(r'FIRST_PARTY_MODEL_FILE\s*=\s*["\']([^"\']+)["\']', "model-file")
 
     if status != "evaluated":
         raise ValueError("first-party-build-gate:artifact-not-evaluated")
