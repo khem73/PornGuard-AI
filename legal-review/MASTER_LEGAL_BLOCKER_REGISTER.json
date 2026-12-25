@@ -1,7 +1,7 @@
 {
   "project": "PornGuard AI",
   "phase": "legal and licensing closure",
-  "date": "2026-12-23",
+  "date": "2026-12-25",
   "starting_remote_head": "32121bc63db5191de4e6c086e5986ca85c845246",
   "status": "NO-GO for public distribution",
   "legal_flags": {
@@ -58,7 +58,7 @@
       "title": "OISD GPL-3.0 compatibility unresolved",
       "area": "Blocklist",
       "original_issue": "Compatibility of combining OISD GPL-3.0 data with AGPL-3.0 project unreviewed.",
-      "primary_evidence": "GNU AGPLv3 \u00c2\u00a713; FSF AGPLv3 fundamentals; GNU license list; OISD snapshot 202612211655 SHA-256 c2feab31...; oisd-LICENSE.txt present.",
+      "primary_evidence": "GNU AGPLv3 Â§13; FSF AGPLv3 fundamentals; GNU license list; OISD snapshot 202612211655 SHA-256 c2feab31...; oisd-LICENSE.txt present.",
       "affected_files": [
         "extension/rules/adult.json",
         "extension/third_party_licenses/oisd-LICENSE.txt",
@@ -89,7 +89,7 @@
       "title": "AGPL corresponding-source obligations",
       "area": "AGPL-3.0",
       "original_issue": "Corresponding-source obligations unverified for distribution.",
-      "primary_evidence": "Exact ZIP source map in LEGAL_CLOSURE_PACKAGE_COMPLIANCE.json (86/89 repo matches, model official, 2 generated); AGPLv3 \u00c2\u00a76/\u00c2\u00a713; AGPL_CORRESPONDING_SOURCE_PLAN.md.",
+      "primary_evidence": "Exact ZIP source map in LEGAL_CLOSURE_PACKAGE_COMPLIANCE.json (86/89 repo matches, model official, 2 generated); AGPLv3 Â§6/Â§13; AGPL_CORRESPONDING_SOURCE_PLAN.md.",
       "affected_files": [
         "extension/** project source",
         "LICENSE",
@@ -122,13 +122,13 @@
       "title": "Combined work obligations (Apache-2.0 model + AGPL project)",
       "area": "AGPL-3.0",
       "original_issue": "Interaction of Apache-2.0 model with AGPL-3.0 project unreviewed.",
-      "primary_evidence": "https://www.apache.org/licenses/GPL-compatibility.html; GNU AGPLv3 \u00c2\u00a713; FSF AGPLv3 fundamentals; Apache LICENSE/NOTICE in ZIP.",
+      "primary_evidence": "https://www.apache.org/licenses/GPL-compatibility.html; GNU AGPLv3 Â§13; FSF AGPLv3 fundamentals; Apache LICENSE/NOTICE in ZIP.",
       "affected_files": [
         "models/notsosafety-nano.onnx",
         "LICENSE",
         "third_party_licenses/notsosafety/*"
       ],
-      "remediation": "Recorded primary licence compatibility evidence; verified Apache \u00c2\u00a74 files present and unmodified; conditions defined.",
+      "remediation": "Recorded primary licence compatibility evidence; verified Apache Â§4 files present and unmodified; conditions defined.",
       "remaining_uncertainty": "Independent legal opinion not obtained; notice and corresponding-source conditions must be met at release.",
       "final_status": "CONDITIONAL"
     },
@@ -190,7 +190,7 @@
       "title": "8 Freebuff-authored commits identity and authorization unverified",
       "area": "Contributor rights",
       "original_issue": "Identity and authorization behind Freebuff <dev@freebuff.com> commits unverified.",
-      "primary_evidence": "Git history: 8 commits by Freebuff <dev@freebuff.com> on 2026-12-20, 62 changed-file entries; clarification draft not sent.",
+      "primary_evidence": "GitHub REST API independently re-checked 2026-12-25: eight commits dated 2026-12-20 have author/committer metadata Freebuff <dev@freebuff.com>; all eight commit trees contain root LICENSE at the same blob SHA be3f7b28e564e7dd05eaf59d64adba1a4065ac0e (GNU AGPL-3.0). Official GitHub Terms of Service, effective 2026-04-27, Section D.6 (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service; accessed 2026-12-25) states contributions added to a repository containing a licence notice are licensed under the same terms, subject to a superseding separate agreement. See legal-review/LB12_GITHUB_REPOSITORY_LICENSE_ANALYSIS.md.",
       "affected_files": [
         "extension/ai_orchestrator.js",
         "extension/background.js",
@@ -205,9 +205,10 @@
         "extension/temporal_moderation.js",
         "tools/*"
       ],
-      "remediation": "Reconciled at starting HEAD; updated counts; preserved clean-room contingency plan.",
-      "remaining_uncertainty": "Account identity, authorization, and Freebuff response absent.",
-      "final_status": "UNRESOLVED"
+      "remediation": "Reconciled eight commit identities and exact per-commit root LICENSE presence; documented the conditional GitHub ToS D.6 inbound=outbound licensing route in legal-review/LB12_GITHUB_REPOSITORY_LICENSE_ANALYSIS.md. No ownership assignment or legal clearance asserted.",
+      "remaining_uncertainty": "D.6 applicability to the actual account/operator and each contribution; author/committer metadata is unsigned and does not authenticate the human or legal entity; any superseding CLA/contract/other agreement; contributor authority to license all material; third-party code/data within contributions; Freebuff Cloud connection and applicable historical terms; qualified legal review.",
+      "final_status": "CONDITIONAL",
+      "status_note": "Strong repository-licence evidence supports a conditional AGPL-3.0 licensing route, not a copyright assignment and not proof of identity or authority. Keep open pending qualified review and unresolved facts. No distribution authorization follows."
     },
     {
       "id": "LB-13",
