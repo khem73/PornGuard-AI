@@ -15,6 +15,18 @@ This is a clean-room training path for a future PornGuard AI classifier. It does
 
 This scaffold is not a trained production model, browser provider, accuracy claim, or release approval. No real dataset is included. CI uses abstract synthetic shapes solely to prove the training/export/inference pipeline works. Synthetic smoke metrics are not evidence of real-world detection accuracy. Do not use scraped or unreviewed material. Dataset rights must be established for every source before training. A qualified adult/reviewer must approve data provenance and release plans.
 
+## Evaluation evidence contract
+
+`evaluation_report.schema.json` defines the machine-readable evaluation record required for a future first-party model review. It binds the report to the exact ONNX hash and size, checkpoint and training-metadata hashes, dataset manifest identity, held-out test split, class support, confusion matrix, and error/calibration metrics.
+
+The schema deliberately separates model evaluation from independent review and release authorization. An evaluation report remains `research_only_not_for_distribution` with `public_distribution_authorized: false`. An `approved` independent-review status requires a non-empty evidence reference; CI fixtures test these boundaries only and are not real model evidence.
+
+Validate the schema contract with:
+
+```bash
+python -m unittest first_party_ai.test_evaluation_report
+```
+
 ## Dataset layout
 
 Create a private local folder outside this repository:
