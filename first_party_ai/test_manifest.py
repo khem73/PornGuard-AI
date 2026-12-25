@@ -31,6 +31,16 @@ class ManifestTests(unittest.TestCase):
             root=Path(d); self.make_data(root)
             p=root/"manifest.json"; data=json.loads(p.read_text()); data["records"][0]["source_group"]=data["records"][2]["source_group"]; p.write_text(json.dumps(data))
             with self.assertRaises(ManifestError): load_and_validate(root)
+    def test_duplicate_image_content_across_splits_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d); self.make_data(root)
+            source=root/"images/0.png"; duplicate=root/"images/2.png"
+            duplicate.write_bytes(source.read_bytes())
+            p=root/"manifest.json"; data=json.loads(p.read_text())
+            data["records"][2]["sha256"]=hashlib.sha256(duplicate.read_bytes()).hexdigest()
+            p.write_text(json.dumps(data))
+            with self.assertRaisesRegex(ManifestError,"duplicate image content"):
+                load_and_validate(root)
     def test_missing_record_rights_evidence_rejected(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d); self.make_data(root)
@@ -54,6 +64,7 @@ class ManifestTests(unittest.TestCase):
             image=root/"images/0.bin"; image.write_bytes(b"not an image")
             p=root/"manifest.json"; data=json.loads(p.read_text())
             data["records"][0]["sha256"]=hashlib.sha256(image.read_bytes()).hexdigest()
+            data["records"][0]["file"]="images/0.bin"
             p.write_text(json.dumps(data))
             with self.assertRaises(ManifestError): load_and_validate(root)
 
