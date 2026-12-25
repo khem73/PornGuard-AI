@@ -337,14 +337,14 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   return false;
 });
 """
-        with open(background_path, "w", encoding="utf-8", newline="\\n") as fh:
-            fh.write(diagnostic_listener + "\\n" + background_source)
+        with open(background_path, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(diagnostic_listener + "\n" + background_source)
         with open(os.path.join(ext_dir, "ai_config.js"), "w", encoding="utf-8") as fh:
-            fh.write("\\n".join([
+            fh.write("\n".join([
                 'export const AI_CONFIG = { provider: "pornguard-first-party-cnn", model: "pornguard-first-party-cnn", modelFile: "models/pornguard-first-party-cnn.onnx", runtimeDir: "vendor/ort/", labelCount: 2 };',
                 'export const MODEL_FREE = false;',
                 'export const MODEL_FREE_REASON = "model-not-bundled";',
-            ]) + "\\n")
+            ]) + "\n")
     else:
         with open(os.path.join(ext_dir, "model_nudenet.js"), "w", encoding="utf-8") as fh:
             fh.write(TEST_PROVIDER_SOURCE)
