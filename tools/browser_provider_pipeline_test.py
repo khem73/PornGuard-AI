@@ -375,6 +375,14 @@ async def run_checks(report: dict, root: str, headless: bool, first_party_untrai
         await asyncio.sleep(0.3)
 
         probe_target, probe = await open_probe(browser, ext_id)
+        targets = await browser.send("Target.getTargets")
+        extension_targets = [
+            {"type": item.get("type"), "url": item.get("url"), "title": item.get("title")}
+            for item in targets.get("targetInfos", [])
+            if f"chrome-extension://{ext_id}/" in str(item.get("url", ""))
+        ]
+        report["extension_targets_before_messages"] = extension_targets
+        print("extension targets: " + json.dumps(extension_targets), flush=True)
 
         async def send(message: dict):
             expression = (
