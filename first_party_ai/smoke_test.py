@@ -15,7 +15,6 @@ def main():
             image=Image.new("RGB",(48,48),(245,245,245)); draw=ImageDraw.Draw(image)
             if i%2: draw.rectangle((8,8,40,40),fill=(10,10,10))
             else: draw.ellipse((8,8,40,40),fill=(240,240,240),outline=(0,0,0),width=2)
-            # Unique corner marker prevents identical synthetic samples crossing splits.
             draw.point((i,0),fill=(i,0,0))
             path=root/f"images/{i}.png"; image.save(path)
             ev=root/f"rights/{i}.md"; ev.write_text("Synthetic CI fixture; not a real-world training-data rights opinion.")
@@ -42,7 +41,10 @@ def main():
         training_meta=json.loads((out/"metadata.json").read_text())
         metrics=training_meta["test_metrics"]
         assert metrics["sample_count"]==2
-        assert "blocked_precision" in metrics and "allowed_recall" in metrics
+        for key in ("blocked_precision","allowed_recall","false_positive_rate_on_allowed",
+                    "balanced_accuracy","brier_score","expected_calibration_error"):
+            assert key in metrics
+        assert sum(row["count"] for row in metrics["calibration_bins"])==2
         assert meta["dataset_id"]=="ci-synthetic-only"
         assert len(meta["dataset_manifest_sha256"])==64
         assert len(meta["training_metadata_sha256"])==64
