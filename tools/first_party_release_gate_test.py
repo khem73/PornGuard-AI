@@ -21,16 +21,16 @@ def write_fixture(root: str, provider: str, status: str = "not-trained",
     ext = Path(root) / "extension"
     ext.mkdir(parents=True, exist_ok=True)
     (ext / "ai_config.js").write_text(
-        f'export const AI_CONFIG = {{ provider: "{provider}", model: "{provider}" }};\\n',
+        f'export const AI_CONFIG = {{ provider: "{provider}", model: "{provider}" }};\n',
         encoding="utf-8",
     )
     (ext / "first_party_model_manifest.js").write_text(
-        "\\n".join([
+        "\n".join([
             f'export const FIRST_PARTY_MODEL_FILE = "{model_file}";',
             f'export const FIRST_PARTY_EXPECTED_SHA256 = "{sha256}";',
             f'export const FIRST_PARTY_EXPECTED_SIZE = {size};',
             f'export const FIRST_PARTY_ARTIFACT_STATUS = "{status}";',
-        ]) + "\\n",
+        ]) + "\n",
         encoding="utf-8",
     )
     return str(ext)
