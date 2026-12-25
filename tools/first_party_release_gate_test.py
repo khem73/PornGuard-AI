@@ -1,12 +1,15 @@
 """Packaging gate tests for the first-party model's evaluated-artifact boundary."""
 from __future__ import annotations
 
+import contextlib
 import hashlib
+import io
 import os
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -37,6 +40,21 @@ def write_fixture(root: str, provider: str, status: str = "not-trained",
 
 
 class FirstPartyReleaseGateTests(unittest.TestCase):
+    def test_prepare_stage_invokes_gate_before_creating_staging_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            extension = Path(tmp) / "extension"
+            extension.mkdir()
+            dist = Path(tmp) / "dist"
+            with patch.object(build, "EXT", str(extension)), patch.object(build, "DIST", str(dist)):
+                with patch.object(build, "validate_first_party_build_gate", side_effect=ValueError("sentinel-gate-rejection")) as gate:
+                    output = io.StringIO()
+                    with contextlib.redirect_stdout(output):
+                        result = build.prepare_stage("model-backed")
+                self.assertEqual(result, 1)
+                gate.assert_called_once_with(str(extension))
+                self.assertIn("sentinel-gate-rejection", output.getvalue())
+                self.assertFalse((dist / "staging" / "model-backed").exists())
+
     def test_non_first_party_active_provider_does_not_require_first_party_weights(self):
         with tempfile.TemporaryDirectory() as tmp:
             ext = write_fixture(tmp, "notsosafety-nano-experimental")
