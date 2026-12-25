@@ -69,6 +69,10 @@ jobs:
         run: pip install "Pillow>=10,<13" "numpy>=1.26,<3" "onnx>=1.16,<2" "onnxruntime>=1.18,<2"
       - name: Run first-party dataset provenance, leakage and metric tests
         run: python -m unittest first_party_ai.test_manifest first_party_ai.test_training
+      - name: Validate first-party evaluation report schema and release boundaries
+        run: |
+          pip install "jsonschema>=4.21,<5"
+          python -m unittest first_party_ai.test_evaluation_report
       - name: Verify first-party packaging requires an evaluated pinned artifact
         run: python tools/first_party_release_gate_test.py
       - name: Run synthetic train, ONNX export and inference smoke test
