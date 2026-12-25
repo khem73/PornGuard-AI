@@ -2,6 +2,7 @@
 from __future__ import annotations
 import hashlib, json
 from pathlib import Path
+from PIL import Image, UnidentifiedImageError
 
 LABELS = {"allowed", "blocked"}
 SPLITS = {"train", "validation", "test"}
@@ -89,6 +90,16 @@ def load_and_validate(data_dir: str | Path) -> tuple[dict, list[dict]]:
             raise ManifestError("record SHA-256 is missing or malformed")
         if sha256_file(target).lower() != expected.lower():
             raise ManifestError("record SHA-256 mismatch")
+        try:
+            with Image.open(target) as image:
+                width, height = image.size
+                if width < 1 or height < 1 or width * height > 16 * 1024 * 1024:
+                    raise ManifestError("image dimensions are invalid or exceed the 16-megapixel limit")
+                image.verify()
+        except (OSError, ValueError, UnidentifiedImageError) as exc:
+            if isinstance(exc, ManifestError):
+                raise
+            raise ManifestError("record file is not a supported, valid image") from exc
         seen_ids.add(rid); seen_files.add(target); split_labels[split].add(row["label"])
     for split in SPLITS:
         if split_labels[split] != LABELS:
