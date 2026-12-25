@@ -506,11 +506,14 @@ def validate_first_party_build_gate(ext_dir: str) -> None:
     size = int(size_text)
     if size <= 0:
         raise ValueError("first-party-build-gate:invalid-size")
-    normalized = os.path.normpath(model_file)
-    if os.path.isabs(model_file) or normalized.startswith(".." + os.sep) or normalized == "..":
+    if model_file != "models/pornguard-first-party-cnn.onnx":
         raise ValueError("first-party-build-gate:unsafe-model-path")
-    model_path = os.path.abspath(os.path.join(ext_dir, normalized))
-    if os.path.commonpath([os.path.abspath(ext_dir), model_path]) != os.path.abspath(ext_dir):
+    model_path = os.path.join(os.path.abspath(ext_dir), model_file)
+    if os.path.islink(model_path):
+        raise ValueError("first-party-build-gate:model-symlink-forbidden")
+    root_real = os.path.realpath(ext_dir)
+    model_real = os.path.realpath(model_path)
+    if os.path.commonpath([root_real, model_real]) != root_real:
         raise ValueError("first-party-build-gate:model-path-escape")
     if not os.path.isfile(model_path):
         raise ValueError("first-party-build-gate:model-artifact-missing")
