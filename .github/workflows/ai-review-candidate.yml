@@ -55,7 +55,8 @@ jobs:
             tools/build_ai_review_candidate.py \
             tools/ai_review_candidate_test.py \
             tools/generate_candidate_icons.py \
-            tools/package_zip_browser_test.py
+            tools/package_zip_browser_test.py \
+            tools/browser_provider_pipeline_test.py
 
       - name: Run message-boundary, manifest and privacy-disclosure regressions
         run: |
