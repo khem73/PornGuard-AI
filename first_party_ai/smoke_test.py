@@ -37,5 +37,12 @@ def main():
         meta=json.loads(onnx.with_suffix(".onnx.json").read_text())
         assert meta["pretrained_weights_used"] is False
         assert meta["release_status"]=="research_only_not_for_distribution"
-        print("first-party train/export/inference smoke: PASS (synthetic CI fixtures only)")
+        training_meta=json.loads((out/"metadata.json").read_text())
+        metrics=training_meta["test_metrics"]
+        assert metrics["sample_count"]==2
+        assert "blocked_precision" in metrics and "allowed_recall" in metrics
+        assert meta["dataset_id"]=="ci-synthetic-only"
+        assert len(meta["dataset_manifest_sha256"])==64
+        assert len(meta["training_metadata_sha256"])==64
+        print("first-party train/export/inference/provenance smoke: PASS (synthetic CI fixtures only)")
 if __name__=="__main__": main()
