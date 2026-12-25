@@ -104,3 +104,16 @@ The current rights report states that later changes are mixed with the original 
 2. Locate and engage an independent replacement developer who has not seen the disputed code; if no such person is available, do not label an AI-assisted rewrite as clean-room.
 3. Arrange specification screening and qualified IP review before releasing the specification.
 4. Execute Stages C–E and update LB-13 only against the evidence bundle above.
+
+## Owner-directed scope decision — 2026-12-25
+
+The project owner has instructed that the separate independent technical-verification step be waived for this remediation effort. This is recorded as a **waiver**, not as a completed review or a technical PASS.
+
+Consequences:
+- No independent technical-verification report is claimed or required as a separate sign-off solely by virtue of this waiver.
+- Existing automated tests, reproducible builds, provenance records, and observable acceptance evidence must still be retained and reported accurately; this waiver does not make unrun tests pass.
+- The waiver does not establish who authored disputed contributions, transfer or license any rights, prove a clean-room replacement, or resolve any third-party claims.
+- Any rights/ownership route still requires evidence from the relevant rights holder(s), or a legally supportable replacement/provenance record, and any applicable qualified legal/IP determination.
+- LB-13 therefore remains **OPEN / NOT PASS** until its authorship and rights basis is established. Public distribution remains unauthorized.
+
+This entry records the owner's requested process scope only. It is not a rights-holder consent, legal opinion, independent reviewer attestation, or release authorization.
