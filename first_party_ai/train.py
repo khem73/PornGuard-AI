@@ -55,6 +55,7 @@ def main():
         raise SystemExit("all train/validation/test splits must contain records")
     train_loader = DataLoader(train_ds, batch_size=args.batch_size, shuffle=True)
     val_loader = DataLoader(val_ds, batch_size=args.batch_size, shuffle=False)
+    test_loader = DataLoader(test_ds, batch_size=args.batch_size, shuffle=False)
     model = SmallCNN().to(device)  # deliberately random initialization
     optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3)
     loss_fn = nn.CrossEntropyLoss()
@@ -72,7 +73,26 @@ def main():
                 correct += int((logits.argmax(1) == y).sum().item()); total += len(y)
         history.append({"epoch": epoch + 1, "train_loss": train_loss / len(train_ds),
                         "validation_accuracy": correct / total})
+    # The held-out test split is evaluated only after training and validation.
     model.eval()
+    tp = fp = tn = fn = 0
+    with torch.no_grad():
+        for x, y in test_loader:
+            predicted = model(x.to(device)).argmax(1).cpu()
+            for truth, guess in zip(y.tolist(), predicted.tolist()):
+                if truth == 1 and guess == 1: tp += 1
+                elif truth == 0 and guess == 1: fp += 1
+                elif truth == 0 and guess == 0: tn += 1
+                else: fn += 1
+    test_total = tp + fp + tn + fn
+    test_metrics = {
+        "accuracy": (tp + tn) / test_total,
+        "blocked_precision": tp / (tp + fp) if tp + fp else 0.0,
+        "blocked_recall": tp / (tp + fn) if tp + fn else 0.0,
+        "confusion_matrix": {"true_blocked_pred_blocked": tp, "true_allowed_pred_blocked": fp,
+                             "true_allowed_pred_allowed": tn, "true_blocked_pred_allowed": fn},
+        "sample_count": test_total,
+    }
     out = Path(args.out).resolve(); out.mkdir(parents=True, exist_ok=True)
     checkpoint = out / "first_party_baseline.pt"
     torch.save(model.cpu().state_dict(), checkpoint)
@@ -87,7 +107,8 @@ def main():
         "input_shape": [1, 3, 160, 160],
         "history": history,
         "test_split_reserved": True,
-        "test_split_evaluated": False,
+        "test_split_evaluated": True,
+        "test_metrics": test_metrics,
         "release_status": "research_only_not_for_distribution",
     }
     (out / "metadata.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
