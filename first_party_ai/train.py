@@ -108,6 +108,7 @@ def main():
     metadata = {
         "model_name": "pornguard-first-party-baseline",
         "initialization": "random", "pretrained_weights_used": False,
+        "checkpoint_sha256": hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
         "seed": args.seed, "epochs": args.epochs, "batch_size": args.batch_size,
         "dataset_id": manifest["dataset_id"], "dataset_version": manifest["version"],
         "dataset_manifest_sha256": hashlib.sha256((root / "manifest.json").read_bytes()).hexdigest(),
