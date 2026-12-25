@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - work/ai-production-candidate-20261224
+      - remediation/privacy-disclosure-precision-20261225
     paths:
       - ".github/workflows/ai-review-candidate.yml"
       - "build.py"
@@ -14,6 +15,8 @@ on:
       - "tools/ai_review_candidate_test.py"
       - "tools/package_zip_browser_test.py"
       - "tools/privacy_disclosure_release_test.mjs"
+      - "legal-review/**"
+      - "store/privacy.html"
   pull_request:
     branches:
       - work/ai-production-candidate-20261224
