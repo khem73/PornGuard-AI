@@ -1,6 +1,6 @@
 """Train a first-party baseline from random initialization; no pretrained weights."""
 from __future__ import annotations
-import argparse, json, random
+import argparse, hashlib, json, random
 from pathlib import Path
 from PIL import Image
 import torch
@@ -9,6 +9,7 @@ from torch.utils.data import Dataset, DataLoader
 from .manifest import load_and_validate
 
 LABEL_TO_ID = {"allowed": 0, "blocked": 1}
+ID_TO_LABEL = {v: k for k, v in LABEL_TO_ID.items()}
 
 class ManifestImages(Dataset):
     def __init__(self, root: Path, rows: list[dict], split: str):
@@ -34,6 +35,33 @@ class SmallCNN(nn.Module):
         self.classifier = nn.Linear(64, 2)
     def forward(self, x): return self.classifier(self.features(x).flatten(1))
 
+def evaluate(model, loader, device):
+    matrix = [[0, 0], [0, 0]]
+    model.eval()
+    with torch.no_grad():
+        for x, y in loader:
+            pred = model(x.to(device)).argmax(1).cpu()
+            for truth, guess in zip(y.tolist(), pred.tolist()):
+                matrix[truth][guess] += 1
+    tn, fp = matrix[0]
+    fn, tp = matrix[1]
+    total = tn + fp + fn + tp
+    precision = tp / (tp + fp) if tp + fp else 0.0
+    recall = tp / (tp + fn) if tp + fn else 0.0
+    allowed_recall = tn / (tn + fp) if tn + fp else 0.0
+    return {
+        "accuracy": (tp + tn) / total if total else 0.0,
+        "blocked_precision": precision,
+        "blocked_recall": recall,
+        "blocked_f1": (2 * precision * recall / (precision + recall)) if precision + recall else 0.0,
+        "allowed_recall": allowed_recall,
+        "confusion_matrix": {
+            "true_allowed_pred_allowed": tn, "true_allowed_pred_blocked": fp,
+            "true_blocked_pred_allowed": fn, "true_blocked_pred_blocked": tp,
+        },
+        "sample_count": total,
+    }
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--data-dir", required=True)
@@ -47,16 +75,19 @@ def main():
     root = Path(args.data_dir).resolve()
     manifest, rows = load_and_validate(root)
     random.seed(args.seed); torch.manual_seed(args.seed)
+    if torch.cuda.is_available(): torch.cuda.manual_seed_all(args.seed)
+    torch.use_deterministic_algorithms(True, warn_only=True)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     train_ds = ManifestImages(root, rows, "train")
     val_ds = ManifestImages(root, rows, "validation")
     test_ds = ManifestImages(root, rows, "test")
     if min(len(train_ds), len(val_ds), len(test_ds)) == 0:
         raise SystemExit("all train/validation/test splits must contain records")
-    train_loader = DataLoader(train_ds, batch_size=args.batch_size, shuffle=True)
+    generator = torch.Generator().manual_seed(args.seed)
+    train_loader = DataLoader(train_ds, batch_size=args.batch_size, shuffle=True, generator=generator)
     val_loader = DataLoader(val_ds, batch_size=args.batch_size, shuffle=False)
     test_loader = DataLoader(test_ds, batch_size=args.batch_size, shuffle=False)
-    model = SmallCNN().to(device)  # deliberately random initialization
+    model = SmallCNN().to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3)
     loss_fn = nn.CrossEntropyLoss()
     history = []
@@ -66,52 +97,26 @@ def main():
             x, y = x.to(device), y.to(device)
             optimizer.zero_grad(); loss = loss_fn(model(x), y); loss.backward(); optimizer.step()
             train_loss += float(loss.item()) * len(y)
-        model.eval(); correct = total = 0
-        with torch.no_grad():
-            for x, y in val_loader:
-                logits = model(x.to(device)); y = y.to(device)
-                correct += int((logits.argmax(1) == y).sum().item()); total += len(y)
+        val_metrics = evaluate(model, val_loader, device)
         history.append({"epoch": epoch + 1, "train_loss": train_loss / len(train_ds),
-                        "validation_accuracy": correct / total})
-    # The held-out test split is evaluated only after training and validation.
-    model.eval()
-    tp = fp = tn = fn = 0
-    with torch.no_grad():
-        for x, y in test_loader:
-            predicted = model(x.to(device)).argmax(1).cpu()
-            for truth, guess in zip(y.tolist(), predicted.tolist()):
-                if truth == 1 and guess == 1: tp += 1
-                elif truth == 0 and guess == 1: fp += 1
-                elif truth == 0 and guess == 0: tn += 1
-                else: fn += 1
-    test_total = tp + fp + tn + fn
-    test_metrics = {
-        "accuracy": (tp + tn) / test_total,
-        "blocked_precision": tp / (tp + fp) if tp + fp else 0.0,
-        "blocked_recall": tp / (tp + fn) if tp + fn else 0.0,
-        "confusion_matrix": {"true_blocked_pred_blocked": tp, "true_allowed_pred_blocked": fp,
-                             "true_allowed_pred_allowed": tn, "true_blocked_pred_allowed": fn},
-        "sample_count": test_total,
-    }
+                        "validation_metrics": val_metrics})
+    # Held-out test is evaluated once, after training; it is never used for tuning.
+    test_metrics = evaluate(model, test_loader, device)
     out = Path(args.out).resolve(); out.mkdir(parents=True, exist_ok=True)
     checkpoint = out / "first_party_baseline.pt"
     torch.save(model.cpu().state_dict(), checkpoint)
     metadata = {
         "model_name": "pornguard-first-party-baseline",
-        "initialization": "random",
-        "pretrained_weights_used": False,
-        "dataset_id": manifest["dataset_id"],
-        "dataset_version": manifest["version"],
-        "dataset_manifest_sha256": __import__("hashlib").sha256((root / "manifest.json").read_bytes()).hexdigest(),
-        "labels": ["allowed", "blocked"],
-        "input_shape": [1, 3, 160, 160],
-        "history": history,
-        "test_split_reserved": True,
-        "test_split_evaluated": True,
-        "test_metrics": test_metrics,
-        "release_status": "research_only_not_for_distribution",
+        "initialization": "random", "pretrained_weights_used": False,
+        "seed": args.seed, "epochs": args.epochs, "batch_size": args.batch_size,
+        "dataset_id": manifest["dataset_id"], "dataset_version": manifest["version"],
+        "dataset_manifest_sha256": hashlib.sha256((root / "manifest.json").read_bytes()).hexdigest(),
+        "labels": ["allowed", "blocked"], "input_shape": [1, 3, 160, 160],
+        "history": history, "test_split_reserved": True, "test_split_evaluated": True,
+        "test_metrics": test_metrics, "release_status": "research_only_not_for_distribution",
     }
     (out / "metadata.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"checkpoint": str(checkpoint), "metadata": str(out / "metadata.json"),
-                      "device": str(device), "status": "research_only_not_for_distribution"}))
+                      "device": str(device), "test_metrics": test_metrics,
+                      "status": "research_only_not_for_distribution"}))
 if __name__ == "__main__": main()
