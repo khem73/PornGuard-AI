@@ -44,5 +44,16 @@ def main():
         assert meta["dataset_id"]=="ci-synthetic-only"
         assert len(meta["dataset_manifest_sha256"])==64
         assert len(meta["training_metadata_sha256"])==64
+        assert meta["checkpoint_sha256"]==hashlib.sha256(checkpoint.read_bytes()).hexdigest()
+        assert meta["checkpoint_sha256"]==training_meta["checkpoint_sha256"]
+        # A checkpoint without its matching training record must never be exported.
+        rejected_out=Path(tmp)/"unprovenanced.onnx"
+        rejected=subprocess.run([sys.executable,"-m","first_party_ai.export_onnx",
+            "--checkpoint",str(checkpoint),"--out",str(rejected_out),
+            "--training-metadata",str(Path(tmp)/"missing-metadata.json")],
+            text=True,capture_output=True)
+        assert rejected.returncode != 0
+        assert "training metadata is required" in rejected.stderr
+        assert not rejected_out.exists()
         print("first-party train/export/inference/provenance smoke: PASS (synthetic CI fixtures only)")
 if __name__=="__main__": main()
