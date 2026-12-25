@@ -56,11 +56,11 @@ This report documents exactly what data the extension accesses, processes, store
 - No telemetry service. "pageWorkload" is local only.
 
 ### 2.10 Data retention
-- Media memory: up to MEMORY_LIMIT entries (URL, verdict, score, timestamp), stored in chrome.storage.local. Older entries dropped on save.
+- Media memory: up to MEMORY_LIMIT (5,000) flagged-media entries (URL, verdict, score, timestamp), stored in chrome.storage.local. For the 0.16.0 AI-enabled candidate on work/ai-production-candidate-20261224, entries older than 30 days are rejected as expired by rememberedVerdict() using MEMORY_MAX_AGE_MS; invalid/expired records are omitted or deleted and a save is scheduled. Writes are consent-gated. This 30-day behavior is candidate-specific and must not be generalized to older releases without checking their source.
 - Activity counters: retained until cleared.
 - Model bytes: retained in IndexedDB until cleared by user.
 - Stats: scanned/blocked counters retained until reset.
-- No automatic expiry defined (OWNER-SUPPLIED COMMITMENT required).
+- For the inspected 0.16.0 AI-enabled candidate only: automatic 30-day expiry is implemented in source (extension/background.js memoryExpectation() and extension/policy.js rememberedVerdict()). Runtime boundary/race testing and independent privacy review remain required; this source statement is not a verified operational guarantee for every release.
 
 ### 2.11 User controls
 - Enable/disable extension and blockAdult.
@@ -74,9 +74,9 @@ This report documents exactly what data the extension accesses, processes, store
 
 | Data | Accessed | Processed where | Leaves device? | Stored | Retained |
 |---|---|---|---|---|---|
-| Image URL | Yes | Background + content | Sent to image host as part of image request | In media memory (optional) | Until cleared / limit |
+| Image URL | Yes | Background + content | Sent to image host as part of image request | In media memory (optional) | 0.16.0 candidate: max 30 days; older releases require separate verification |
 | Image bytes | Yes | Offscreen (WASM) | No | No (memory only) | No |
-| Verdict/score | Yes | Offscreen + background | No | mediaMemory | Until cleared |
+| Verdict/score | Yes | Offscreen + background | No | mediaMemory | 0.16.0 candidate: max 30 days; older releases require separate verification |
 | Settings | Yes | Background | No | chrome.storage.local | Until cleared |
 | Counters | Yes | Background | No | chrome.storage.local | Until cleared |
 | Model bytes | Yes | Offscreen | No | IndexedDB | Until cleared |
