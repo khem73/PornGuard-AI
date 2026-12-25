@@ -377,10 +377,19 @@ async def run_checks(report: dict, root: str, headless: bool, first_party_untrai
         probe_target, probe = await open_probe(browser, ext_id)
 
         async def send(message: dict):
-            return await browser.evaluate(f"chrome.runtime.sendMessage({json.dumps(message)})", probe)
+            expression = (
+                "Promise.race(["
+                + f"chrome.runtime.sendMessage({json.dumps(message)}).catch(e => ({{ error: String(e) }})),"
+                + f"new Promise(resolve => setTimeout(() => resolve({{ error: 'test-message-timeout', type: {json.dumps(message.get('type', 'unknown'))} }}), 8000))"
+                + "])"
+            )
+            return await browser.evaluate(expression, probe)
 
         if first_party_untrained:
             print("first-party browser integration: untrained model must fail closed", flush=True)
+            consent_status = await send({"type": "engineStatus"})
+            report["pre_warmup_status"] = consent_status
+            check("browser fixture has explicit privacy consent", bool(consent_status and consent_status.get("privacyConsent") is True), json.dumps(consent_status))
             warm = await send({"type": "warmUp"})
             report["warmup"] = warm
             check("first-party warmUp rejects untrained artifact", bool(warm and warm.get("error") == "ai-unavailable" and "first-party-artifact-not-evaluated-or-pinned" in str(warm.get("reason"))), json.dumps(warm))
