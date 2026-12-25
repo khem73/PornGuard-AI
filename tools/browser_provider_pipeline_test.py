@@ -349,10 +349,14 @@ async def run_checks(report: dict, root: str, headless: bool, first_party_untrai
         print(f"  {'ok  ' if ok else 'FAIL'} {name}" + (f" -- {detail[:200]}" if detail and not ok else ""), flush=True)
 
     try:
-        await browser.connect()
-        ext_id, _worker, worker_session = await browser.find_extension(EXTENSION_NAME)
+        print("browser integration: connecting to Edge", flush=True)
+        await browser.connect(wait=45.0)
+        print("browser integration: Edge connected, resolving extension", flush=True)
+        ext_id, _worker, worker_session = await browser.find_extension(EXTENSION_NAME, timeout=45.0)
         report["extension_id"] = ext_id
+        print("browser integration: extension resolved, waiting for rules", flush=True)
         await bst.wait_rule_state(browser, worker_session, "redirect")
+        print("browser integration: rules ready", flush=True)
         await bct.set_settings(
             browser,
             worker_session,
@@ -374,7 +378,9 @@ async def run_checks(report: dict, root: str, headless: bool, first_party_untrai
             )
         await asyncio.sleep(0.3)
 
+        print("browser integration: opening extension probe", flush=True)
         probe_target, probe = await open_probe(browser, ext_id)
+        print("browser integration: probe ready, inspecting targets", flush=True)
         targets = await browser.send("Target.getTargets")
         extension_targets = [
             {"type": item.get("type"), "url": item.get("url"), "title": item.get("title")}
