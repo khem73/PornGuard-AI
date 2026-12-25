@@ -76,6 +76,6 @@ def load_and_validate(data_dir: str | Path) -> tuple[dict, list[dict]]:
             raise ManifestError("record SHA-256 mismatch")
         seen_ids.add(rid); seen_files.add(target); split_labels[split].add(row["label"])
     for split in SPLITS:
-        if not split_labels[split]:
-            raise ManifestError(f"split is empty: {split}")
+        if split_labels[split] != LABELS:
+            raise ManifestError(f"split must contain both allowed and blocked labels: {split}")
     return manifest, records
