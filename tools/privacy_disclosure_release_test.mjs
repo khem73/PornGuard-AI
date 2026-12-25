@@ -30,6 +30,9 @@ for (const [label, source] of [
   assert.match(normalized, /(sampled video|video is sampled)/i, label + ": disclose sampled video processing");
   assert.match(normalized, /IP address/i, label + ": disclose original-host request metadata");
   assert.match(normalized, /local/i, label + ": describe local processing");
+  assert.match(normalized, /original media host/i, label + ": disclose metadata visible to the original media host");
+  assert.doesNotMatch(normalized, /does not collect or transmit personal data to a remote server/i,
+    label + ": avoid an overbroad no-transmission claim when original-host requests occur");
 }
 
 assert.match(onboardingHtml, /form fields, passwords, or private messages/i);
