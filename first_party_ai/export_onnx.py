@@ -31,6 +31,8 @@ def load_training_metadata(path: Path, checkpoint_sha256: str) -> tuple[bytes, d
     manifest_hash = source.get("dataset_manifest_sha256", "")
     if not isinstance(manifest_hash, str) or not re.fullmatch(r"[0-9a-f]{64}", manifest_hash):
         raise ValueError("dataset manifest hash is missing or malformed")
+    if source.get("input_shape") != [1, 3, 160, 160] or not isinstance(source.get("preprocessing"), str):
+        raise ValueError("training input contract is missing or unsupported")
     metrics = source.get("test_metrics")
     if not isinstance(metrics, dict) or not isinstance(metrics.get("sample_count"), int) or metrics["sample_count"] < 1:
         raise ValueError("held-out test metrics are missing from training metadata")
@@ -62,7 +64,7 @@ def main():
     metadata={"model_name":"pornguard-first-party-baseline","model_version":"research-0.1",
         "initialization":"random","pretrained_weights_used":False,
         "input_name":"pixels","input_shape":["batch",3,160,160],"input_dtype":"float32",
-        "preprocessing":"RGB resize 160x160, scale to [0,1], NCHW",
+        "preprocessing":source["preprocessing"],
         "output_name":"probabilities","output_shape":["batch",2],
         "output_labels":["allowed","blocked"],"output_semantics":"softmax probabilities",
         "opset":17,"sha256":digest,"size_bytes":out.stat().st_size,
