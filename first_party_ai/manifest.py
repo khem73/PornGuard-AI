@@ -33,8 +33,22 @@ def load_and_validate(data_dir: str | Path) -> tuple[dict, list[dict]]:
         raise ManifestError("dataset_id and version are required")
     if manifest.get("rights_review_status") != "cleared":
         raise ManifestError("dataset rights review is not cleared")
-    if not manifest.get("rights_review_evidence"):
+    def evidence_file(value: str, field: str) -> Path:
+        if not isinstance(value, str) or not value:
+            raise ManifestError(f"{field} must reference a file")
+        rel = Path(value)
+        if rel.is_absolute() or ".." in rel.parts:
+            raise ManifestError(f"{field} must be a safe relative path")
+        target = (root / rel).resolve()
+        if root not in target.parents or not target.is_file():
+            raise ManifestError(f"{field} file is missing or escapes dataset directory")
+        return target
+
+    dataset_evidence = manifest.get("rights_review_evidence")
+    if not isinstance(dataset_evidence, list) or not dataset_evidence:
         raise ManifestError("dataset-level rights evidence is required")
+    for evidence in dataset_evidence:
+        evidence_file(evidence, "dataset rights evidence")
     records = manifest.get("records")
     if not isinstance(records, list) or len(records) < 6:
         raise ManifestError("at least six reviewed records are required for a baseline run")
@@ -67,8 +81,9 @@ def load_and_validate(data_dir: str | Path) -> tuple[dict, list[dict]]:
         if group in group_splits and group_splits[group] != split:
             raise ManifestError("source_group leakage across dataset splits")
         group_splits[group] = split
-        if row.get("rights_status") != "cleared" or not row.get("rights_evidence"):
+        if row.get("rights_status") != "cleared":
             raise ManifestError("every record needs cleared rights and evidence")
+        evidence_file(row.get("rights_evidence"), "record rights evidence")
         expected = row.get("sha256")
         if not isinstance(expected, str) or len(expected) != 64:
             raise ManifestError("record SHA-256 is missing or malformed")
