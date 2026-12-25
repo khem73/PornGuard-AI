@@ -324,7 +324,11 @@ async def run_checks(report: dict, root: str, headless: bool, first_party_untrai
     shutil.copytree(EXT, ext_dir, ignore=ignored)
     if first_party_untrained:
         with open(os.path.join(ext_dir, "ai_config.js"), "w", encoding="utf-8") as fh:
-            fh.write('export const AI_CONFIG = { provider: "pornguard-first-party-cnn", model: "pornguard-first-party-cnn", modelFile: "models/pornguard-first-party-cnn.onnx", runtimeDir: "vendor/ort/", labelCount: 2 };\\nexport const MODEL_FREE = false;\\nexport const MODEL_FREE_REASON = "model-not-bundled";\\n')
+            fh.write("\\n".join([
+                'export const AI_CONFIG = { provider: "pornguard-first-party-cnn", model: "pornguard-first-party-cnn", modelFile: "models/pornguard-first-party-cnn.onnx", runtimeDir: "vendor/ort/", labelCount: 2 };',
+                'export const MODEL_FREE = false;',
+                'export const MODEL_FREE_REASON = "model-not-bundled";',
+            ]) + "\\n")
     else:
         with open(os.path.join(ext_dir, "model_nudenet.js"), "w", encoding="utf-8") as fh:
             fh.write(TEST_PROVIDER_SOURCE)
