@@ -21,9 +21,9 @@ def load_and_validate(data_dir: str | Path) -> tuple[dict, list[dict]]:
     root = Path(data_dir).resolve()
     if not root.is_dir():
         raise ManifestError("dataset directory does not exist")
-    manifest_path = root / "manifest.json"
-    if not manifest_path.is_file():
-        raise ManifestError("manifest.json is missing")
+    manifest_path = (root / "manifest.json").resolve()
+    if root not in manifest_path.parents or not manifest_path.is_file():
+        raise ManifestError("manifest.json is missing or escapes dataset directory")
     try:
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
@@ -99,6 +99,8 @@ def load_and_validate(data_dir: str | Path) -> tuple[dict, list[dict]]:
                 width, height = image.size
                 if width < 1 or height < 1 or width * height > 16 * 1024 * 1024:
                     raise ManifestError("image dimensions are invalid or exceed the 16-megapixel limit")
+                if getattr(image, "n_frames", 1) != 1:
+                    raise ManifestError("animated or multi-frame images are not supported in this dataset")
                 image.verify()
         except (OSError, ValueError, UnidentifiedImageError) as exc:
             if isinstance(exc, ManifestError):
