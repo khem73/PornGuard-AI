@@ -101,7 +101,12 @@ export function createProvider(deps = {}) {
     let pixels;
     const prepStart = performance.now();
     try {
-      if (!bitmap.width || !bitmap.height || bitmap.width * bitmap.height > 16 * 1024 * 1024) {
+      const width = bitmap.width;
+      const height = bitmap.height;
+      const pixelCount = width * height;
+      if (!Number.isSafeInteger(width) || !Number.isSafeInteger(height) ||
+          width <= 0 || height <= 0 || !Number.isSafeInteger(pixelCount) ||
+          pixelCount > 16 * 1024 * 1024) {
         throw new Error("invalid-or-oversized-image");
       }
       pixels = prepare(bitmap);
