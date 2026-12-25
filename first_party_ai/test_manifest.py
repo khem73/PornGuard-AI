@@ -1,5 +1,6 @@
 import hashlib, json, tempfile, unittest
 from pathlib import Path
+from PIL import Image
 from .manifest import load_and_validate, ManifestError
 
 class ManifestTests(unittest.TestCase):
@@ -8,8 +9,8 @@ class ManifestTests(unittest.TestCase):
         evidence=root/"rights"; evidence.mkdir(parents=True,exist_ok=True)
         (evidence/"dataset-review.md").write_text("test fixture only")
         for i, split in enumerate(("train","train","validation","validation","test","test")):
-            p=root/f"images/{i}.bin"; p.parent.mkdir(parents=True,exist_ok=True); p.write_bytes(f"fixture-{i}".encode())
-            records.append({"id":str(i),"file":f"images/{i}.bin","sha256":hashlib.sha256(p.read_bytes()).hexdigest(),
+            p=root/f"images/{i}.png"; p.parent.mkdir(parents=True,exist_ok=True); Image.new("RGB",(12,12),(i*20, i*20, i*20)).save(p)
+            records.append({"id":str(i),"file":f"images/{i}.png","sha256":hashlib.sha256(p.read_bytes()).hexdigest(),
               "label":"allowed" if i%2==0 else "blocked","source_group":f"group-{i}","split":split,
               "rights_status":"cleared","rights_evidence":f"rights/record-{i}.md"})
             (evidence/f"record-{i}.md").write_text("test fixture only")
