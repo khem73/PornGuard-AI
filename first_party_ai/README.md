@@ -19,12 +19,12 @@ This scaffold is not a trained production model, browser provider, accuracy clai
 
 `evaluation_report.schema.json` defines the machine-readable evaluation record required for a future first-party model review. It binds the report to the exact ONNX hash and size, checkpoint and training-metadata hashes, dataset manifest identity, held-out test split, class support, confusion matrix, and error/calibration metrics.
 
-The schema deliberately separates model evaluation from independent review and release authorization. An evaluation report remains `research_only_not_for_distribution` with `public_distribution_authorized: false`. An `approved` independent-review status requires a non-empty evidence reference; CI fixtures test these boundaries only and are not real model evidence.
+The schema deliberately separates model evaluation from independent review and release authorization. The companion `evaluation_report_validation.py` CLI also checks that class support, sample count, accuracy, balanced accuracy, precision, recall, F1, and false-positive rate agree with the confusion matrix; this catches internally inconsistent reports but does not prove the underlying labels or data are correct. An evaluation report remains `research_only_not_for_distribution` with `public_distribution_authorized: false`. An `approved` independent-review status requires a non-empty evidence reference; CI fixtures test these boundaries only and are not real model evidence.
 
 Validate the schema contract with:
 
 ```bash
-python -m unittest first_party_ai.test_evaluation_report
+python -m unittest first_party_ai.test_evaluation_report first_party_ai.test_evaluation_report_semantics
 ```
 
 ## Dataset layout
