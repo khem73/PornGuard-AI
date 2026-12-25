@@ -5,13 +5,16 @@ from .manifest import load_and_validate, ManifestError
 class ManifestTests(unittest.TestCase):
     def make_data(self, root):
         records=[]
+        evidence=root/"rights"; evidence.mkdir(parents=True,exist_ok=True)
+        (evidence/"dataset-review.md").write_text("test fixture only")
         for i, split in enumerate(("train","train","validation","validation","test","test")):
             p=root/f"images/{i}.bin"; p.parent.mkdir(parents=True,exist_ok=True); p.write_bytes(f"fixture-{i}".encode())
             records.append({"id":str(i),"file":f"images/{i}.bin","sha256":hashlib.sha256(p.read_bytes()).hexdigest(),
               "label":"allowed" if i%2==0 else "blocked","source_group":f"group-{i}","split":split,
-              "rights_status":"cleared","rights_evidence":f"test-evidence-{i}"})
+              "rights_status":"cleared","rights_evidence":f"rights/record-{i}.md"})
+            (evidence/f"record-{i}.md").write_text("test fixture only")
         (root/"manifest.json").write_text(json.dumps({"schema_version":1,"dataset_id":"test","version":"1",
-          "rights_review_status":"cleared","rights_review_evidence":["test-only"],"records":records}))
+          "rights_review_status":"cleared","rights_review_evidence":["rights/dataset-review.md"],"records":records}))
     def test_valid_manifest(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d); self.make_data(root)
@@ -26,6 +29,18 @@ class ManifestTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d); self.make_data(root)
             p=root/"manifest.json"; data=json.loads(p.read_text()); data["records"][0]["source_group"]=data["records"][2]["source_group"]; p.write_text(json.dumps(data))
+            with self.assertRaises(ManifestError): load_and_validate(root)
+    def test_missing_record_rights_evidence_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d); self.make_data(root)
+            p=root/"manifest.json"; data=json.loads(p.read_text())
+            data["records"][0]["rights_evidence"]="rights/not-present.md"; p.write_text(json.dumps(data))
+            with self.assertRaises(ManifestError): load_and_validate(root)
+    def test_missing_dataset_rights_evidence_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d); self.make_data(root)
+            p=root/"manifest.json"; data=json.loads(p.read_text())
+            data["rights_review_evidence"]=["rights/missing.md"]; p.write_text(json.dumps(data))
             with self.assertRaises(ManifestError): load_and_validate(root)
     def test_hash_mismatch_rejected(self):
         with tempfile.TemporaryDirectory() as d:
