@@ -358,6 +358,20 @@ async def run_checks(report: dict, root: str, headless: bool, first_party_untrai
             worker_session,
             {"enabled": True, "blockAdult": True, "sensitivity": "medium", "mode": "blur", "revealSuggestive": True, "shorts": False, "allowList": []},
         )
+        if first_party_untrained:
+            # Test-only fixture: represent a user who explicitly reviewed and
+            # accepted the current privacy disclosure. This does not ship.
+            await bst.worker_eval(
+                browser,
+                worker_session,
+                """(async () => {
+                  const now = Date.now();
+                  await chrome.storage.local.set({ onboarding: {
+                    version: 1, completed: true, step: 6, profile: "balanced", updatedAt: now,
+                    privacyDisclosure: { version: 2, accepted: true, acceptedAt: now, reviewedAt: now }
+                  }});
+                })()""",
+            )
         await asyncio.sleep(0.3)
 
         probe_target, probe = await open_probe(browser, ext_id)
