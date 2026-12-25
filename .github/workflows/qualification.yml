@@ -9,7 +9,6 @@ on:
 
 jobs:
   unit-and-policy:
-    if: github.ref != 'refs/heads/work/first-party-ai-foundation-20261225'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
