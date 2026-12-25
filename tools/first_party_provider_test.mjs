@@ -61,4 +61,45 @@ assert.equal(result.evidence.error, "policy-not-approved");
 assert.equal(result.evidence.classes.length, 2);
 await provider.dispose();
 await assert.rejects(provider.classify({ bytes: new Uint8Array([1]) }), /provider-disposed/);
-console.log("first-party provider contract and synthetic inference: PASS");
+
+// Invalid model outputs must never be converted into evidence or a verdict.
+async function rejectsInvalidOutput(output) {
+  const guarded = createProvider({
+    ort: { Tensor: FakeTensor },
+    session: {
+      inputNames: ["pixels"], outputNames: ["probabilities"],
+      run: async () => ({ probabilities: output }),
+      release: async () => {},
+    },
+    OffscreenCanvas: FakeCanvas,
+    createImageBitmap: async () => ({ width: 32, height: 24, close() {} }),
+  });
+  await assert.rejects(
+    guarded.classify({ bytes: new Uint8Array([1]), mime: "image/png" }),
+    /first-party-model-output-(shape-mismatch|invalid)/,
+  );
+  await guarded.dispose();
+}
+await rejectsInvalidOutput({ dims: [1, 3], data: new Float32Array([0.2, 0.3, 0.5]) });
+await rejectsInvalidOutput({ dims: [1, 2], data: new Float32Array([0.8, Number.NaN]) });
+await rejectsInvalidOutput({ dims: [1, 2], data: new Float32Array([0.8, 0.3]) });
+
+// Oversized decoded images are rejected and their bitmap is always closed.
+let oversizedBitmapClosed = false;
+const oversized = createProvider({
+  ort: { Tensor: FakeTensor },
+  session: fakeSession,
+  OffscreenCanvas: FakeCanvas,
+  createImageBitmap: async () => ({
+    width: 4096, height: 4096,
+    close() { oversizedBitmapClosed = true; },
+  }),
+});
+await assert.rejects(
+  oversized.classify({ bytes: new Uint8Array([1]), mime: "image/png" }),
+  /invalid-or-oversized-image/,
+);
+assert.equal(oversizedBitmapClosed, true);
+await oversized.dispose();
+
+console.log("first-party provider contract, invalid-output rejection and image bounds: PASS");
