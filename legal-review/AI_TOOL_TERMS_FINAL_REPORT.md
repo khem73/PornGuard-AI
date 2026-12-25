@@ -96,3 +96,21 @@ Freebuff/Codebuff: official terms archived in AI_TOOL_TERMS_AND_CODE_PROVENANCE.
 ChatGPT: individual Terms effective 2026-01-01; output assigned to user "if any" to extent permitted by law; Codex warning that output may be subject to third-party licences; owner-reported only, no Git markers or account records.
 
 Tool usage versus ownership: commit trailers/markers establish tool acknowledgement only; they do not establish line-level authorship, human review, or copyright ownership. Copyright ownership conclusions are UNRESOLVED. LB-08 through LB-11, LB-14, LB-15, LB-17 remain **UNRESOLVED**.
+
+## Closure-phase update — Freebuff support response (25 December 2026)
+
+A project-owner-provided email response from Freebuff Support states:
+- Freebuff is provided by Freebuff, Inc.
+- Use of Freebuff, including code it generates or edits, is governed by the Terms of Service version effective on the relevant date.
+- The exact historical Terms version, generated-code rights and exceptions, legal-contact address, and whether the repository was connected to Freebuff Cloud have been forwarded to the team for a written answer.
+
+Evidence classification: USER-PROVIDED EMAIL CONTENT; the mailbox headers and sender authenticity have not been independently verified in this repository update.
+
+Effect on the register:
+- Freebuff provider identity: support has stated the provider name is Freebuff, Inc.; corporate continuity with earlier entities is still not registry-verified.
+- Historical applicable Terms: pending written team response and date-specific verification.
+- Output/code rights and exceptions: pending written team response; no blanket ownership conclusion is made.
+- Repository Cloud connection: pending written team response.
+- Eight commits attributed to `Freebuff <dev@freebuff.com>`: remain historically attributed; this email does not establish the author identity, authority, or transfer of rights in those commits.
+
+Disposition: PARTIAL EVIDENCE RECEIVED — FORMAL RESPONSE PENDING. This does not close LB-08 through LB-13, establish independent authorship, or authorize public distribution. Do not alter Git history or contributor attribution on the basis of this response.
