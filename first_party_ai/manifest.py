@@ -53,7 +53,7 @@ def load_and_validate(data_dir: str | Path) -> tuple[dict, list[dict]]:
     records = manifest.get("records")
     if not isinstance(records, list) or len(records) < 6:
         raise ManifestError("at least six reviewed records are required for a baseline run")
-    seen_ids, seen_files, group_splits = set(), set(), {}
+    seen_ids, seen_files, seen_content, group_splits = set(), set(), set(), {}
     split_labels = {s: set() for s in SPLITS}
     for row in records:
         if not isinstance(row, dict):
@@ -88,8 +88,12 @@ def load_and_validate(data_dir: str | Path) -> tuple[dict, list[dict]]:
         expected = row.get("sha256")
         if not isinstance(expected, str) or len(expected) != 64:
             raise ManifestError("record SHA-256 is missing or malformed")
-        if sha256_file(target).lower() != expected.lower():
+        actual = sha256_file(target)
+        if actual.lower() != expected.lower():
             raise ManifestError("record SHA-256 mismatch")
+        if actual in seen_content:
+            raise ManifestError("duplicate image content detected; remove duplicates before splitting")
+        seen_content.add(actual)
         try:
             with Image.open(target) as image:
                 width, height = image.size
