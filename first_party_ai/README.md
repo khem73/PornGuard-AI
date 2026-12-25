@@ -5,14 +5,15 @@ This is a clean-room training path for a future PornGuard AI classifier. It does
 ## Current scope
 
 - Validate a local dataset manifest and per-record SHA-256 hashes.
-- Refuse training unless dataset-level and record-level rights evidence is marked cleared and linked.
+- Refuse training unless dataset-level and record-level rights evidence is linked to actual local files.
 - Keep data outside the Git repository.
 - Enforce source-group separation across train/validation/test splits.
-- Train a small baseline CNN from random initialization and save a local checkpoint plus a metadata sidecar.
+- Train a small baseline CNN from random initialization.
+- Export the checkpoint to ONNX with a pinned input/output contract and hash sidecar.
 
 ## Not production-ready
 
-This scaffold is not a trained model, browser provider, accuracy claim, or release approval. No dataset is included. Do not use scraped or unreviewed material. Dataset rights must be established for every source before training. A qualified adult/reviewer must approve the data provenance and release plan.
+This scaffold is not a trained production model, browser provider, accuracy claim, or release approval. No real dataset is included. CI uses abstract synthetic shapes solely to prove the training/export/inference pipeline works. Synthetic smoke metrics are not evidence of real-world detection accuracy. Do not use scraped or unreviewed material. Dataset rights must be established for every source before training. A qualified adult/reviewer must approve data provenance and release plans.
 
 ## Dataset layout
 
@@ -21,21 +22,24 @@ Create a private local folder outside this repository:
 ```text
 dataset/
   manifest.json
+  rights/
+    dataset-review.md
+    record-001.md
   images/
     ...
 ```
 
-Each record must include: `id`, `file`, `sha256`, `label` (`allowed` or `blocked`), `source_group`, `split` (`train`, `validation`, `test`), `rights_status` (`cleared`), and `rights_evidence` (a reference to the documented permission/licence record).
-
-The manifest root must include `dataset_id`, `version`, `rights_review_status: "cleared"`, and a non-empty `rights_review_evidence` list. A source group may occur in only one split, preventing near-duplicate/source leakage across evaluation.
+Each record must include `id`, `file`, `sha256`, `label` (`allowed` or `blocked`), `source_group`, `split` (`train`, `validation`, `test`), `rights_status: "cleared"`, and `rights_evidence` (a relative path to its actual evidence file). The manifest root must include `dataset_id`, `version`, `rights_review_status: "cleared"`, and `rights_review_evidence` (one or more relative paths to actual review files). Every split must contain both labels. A source group may occur in only one split.
 
 ## Run
 
-Install the packages listed in `requirements.txt`, then:
+Install packages from `requirements.txt`, then:
 
 ```bash
 python -m first_party_ai.train --data-dir /absolute/path/to/dataset --epochs 10 --out /absolute/path/to/model-output
+python -m first_party_ai.export_onnx --checkpoint /absolute/path/to/model-output/first_party_baseline.pt --out /absolute/path/to/model-output/first_party_baseline.onnx
 python -m unittest first_party_ai.test_manifest
+python -m first_party_ai.smoke_test
 ```
 
-The training script never fetches data or weights from the network. The output is a research checkpoint only. Browser/ONNX conversion, calibration, independent evaluation, and integration with the extension are separate subsequent steps.
+Training and export never fetch data or weights from the network. The output is a research checkpoint only. Browser adapter integration, calibration, robust independent evaluation, and release review remain separate gates.
