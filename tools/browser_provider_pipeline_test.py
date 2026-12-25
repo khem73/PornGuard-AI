@@ -385,11 +385,16 @@ async def run_checks(report: dict, root: str, headless: bool, first_party_untrai
         print("extension targets: " + json.dumps(extension_targets), flush=True)
 
         async def send(message: dict):
+            encoded = json.dumps(message)
+            message_type = json.dumps(message.get("type", "unknown"))
             expression = (
-                "Promise.race(["
-                + f"chrome.runtime.sendMessage({json.dumps(message)}).catch(e => ({{ error: String(e) }})),"
-                + f"new Promise(resolve => setTimeout(() => resolve({{ error: 'test-message-timeout', type: {json.dumps(message.get('type', 'unknown'))} }}), 8000))"
-                + "])"
+                "new Promise(resolve => {"
+                + f"const timer = setTimeout(() => resolve({{ error: 'test-message-timeout', type: {message_type} }}), 8000);"
+                + f"chrome.runtime.sendMessage({encoded}, response => {{"
+                + "clearTimeout(timer);"
+                + "resolve(response || (chrome.runtime.lastError ? { error: chrome.runtime.lastError.message } : { error: 'empty-message-response' }));"
+                + "});"
+                + "})"
             )
             return await browser.evaluate(expression, probe)
 
