@@ -416,7 +416,7 @@ async def run_checks(report: dict, root: str, headless: bool, first_party_untrai
             check("offscreen refuses inference without an evaluated model", bool(direct and direct.get("error") == "ai-unavailable" and direct.get("verdict") is None), json.dumps(direct))
             result = await send({"type": "classifyData", "dataUrl": data_url("safe")})
             report["classify"] = result
-            check("first-party classify never returns a safe/blocked verdict", bool(result and result.get("verdict") is None and result.get("error")), json.dumps(result))
+            check("first-party classify never returns a safe/blocked verdict", bool(result and result.get("verdict") is None and result.get("error") and result.get("error") != "test-message-timeout"), json.dumps(result))
             report["pipeline"] = {"background_listener": "real", "offscreen_runtime": "real", "provider_factory": "real", "first_party_provider": "real adapter, untrained manifest", "onnx_inference": "intentionally not run", "browser_apis": "real Edge with temporary profile"}
             return
 
