@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "dataset_id": "replace-with-reviewed-dataset-id",
+  "version": "1.0.0",
+  "rights_review_status": "cleared",
+  "rights_review_evidence": [
+    "relative/path/to/rights-review-record.md"
+  ],
+  "records": [
+    {
+      "id": "unique-record-id",
+      "file": "images/example.png",
+      "sha256": "replace-with-64-character-sha256",
+      "label": "allowed",
+      "source_group": "source-or-duplicate-cluster-id",
+      "split": "train",
+      "rights_status": "cleared",
+      "rights_evidence": "relative/path/to/permission-or-license-record"
+    }
+  ]
+}
