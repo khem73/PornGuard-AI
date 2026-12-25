@@ -41,7 +41,7 @@ jobs:
           python-version: "3.12"
       - name: Install first-party training and ONNX dependencies
         run: pip install -r first_party_ai/requirements.txt
-      - name: Run first-party dataset provenance and split-isolation tests
-        run: python -m unittest first_party_ai.test_manifest
+      - name: Run first-party dataset provenance, leakage and metric tests
+        run: python -m unittest first_party_ai.test_manifest first_party_ai.test_training
       - name: Run synthetic train, ONNX export and inference smoke test
         run: python -m first_party_ai.smoke_test
