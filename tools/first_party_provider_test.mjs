@@ -1,5 +1,19 @@
 import assert from "node:assert/strict";
 import { createProvider } from "../extension/model_first_party.js";
+import { createProvider as createRuntimeProvider, isAllowlistedProvider, allowlistedProviderMetadata } from "../extension/provider_factory.js";
+
+assert.equal(isAllowlistedProvider("pornguard-first-party-cnn"), true);
+assert.deepEqual(allowlistedProviderMetadata("pornguard-first-party-cnn").capabilities, {
+  input: "image-bytes", output: "classification", regions: false, wholeImage: true,
+});
+const factoryProvider = await createRuntimeProvider({
+  config: { provider: "pornguard-first-party-cnn", model: "pornguard-first-party-cnn" },
+});
+assert.equal(factoryProvider.id, "pornguard-first-party-cnn");
+assert.equal(factoryProvider.modelVersion, "research-0.1");
+assert.equal(factoryProvider.isReady(), false);
+await assert.rejects(factoryProvider.load(), /first-party-artifact-not-evaluated-or-pinned/);
+await factoryProvider.dispose();
 
 const unavailable = createProvider({ ort: {}, chrome: {}, fetch: async () => ({ ok: false }) });
 assert.equal(unavailable.id, "pornguard-first-party-cnn");
