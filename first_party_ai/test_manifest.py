@@ -47,5 +47,13 @@ class ManifestTests(unittest.TestCase):
             root=Path(d); self.make_data(root)
             p=root/"manifest.json"; data=json.loads(p.read_text()); data["records"][0]["sha256"]="0"*64; p.write_text(json.dumps(data))
             with self.assertRaises(ManifestError): load_and_validate(root)
+    def test_non_image_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d); self.make_data(root)
+            image=root/"images/0.bin"; image.write_bytes(b"not an image")
+            p=root/"manifest.json"; data=json.loads(p.read_text())
+            data["records"][0]["sha256"]=hashlib.sha256(image.read_bytes()).hexdigest()
+            p.write_text(json.dumps(data))
+            with self.assertRaises(ManifestError): load_and_validate(root)
 
 if __name__ == "__main__": unittest.main()
