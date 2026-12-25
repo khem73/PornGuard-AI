@@ -72,7 +72,7 @@ jobs:
       - name: Validate first-party evaluation report schema and release boundaries
         run: |
           pip install "jsonschema>=4.21,<5"
-          python -m unittest first_party_ai.test_evaluation_report
+          python -m unittest first_party_ai.test_evaluation_report first_party_ai.test_evaluation_report_semantics
       - name: Verify first-party packaging requires an evaluated pinned artifact
         run: python tools/first_party_release_gate_test.py
       - name: Run synthetic train, ONNX export and inference smoke test
