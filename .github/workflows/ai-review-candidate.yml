@@ -14,6 +14,7 @@ on:
       - "tools/ai_review_candidate_test.py"
       - "tools/package_zip_browser_test.py"
       - "tools/privacy_disclosure_release_test.mjs"
+      - "tools/browser_provider_pipeline_test.py"
   pull_request:
     branches:
       - work/ai-production-candidate-20261224
@@ -26,6 +27,7 @@ on:
       - "tools/ai_review_candidate_test.py"
       - "tools/generate_candidate_icons.py"
       - "tools/package_zip_browser_test.py"
+      - "tools/browser_provider_pipeline_test.py"
   workflow_dispatch:
 
 permissions:
@@ -136,6 +138,21 @@ jobs:
           $manifest = Get-Content $manifestPath -Raw | ConvertFrom-Json
           $expected = $manifest.archive.sha256
           python tools/package_zip_browser_test.py --zip $zipPath --browser "${{ matrix.browser }}" --out "artifacts\acceptance-${{ matrix.browser }}.json" --expected-sha256 $expected
+
+      - name: Exercise first-party provider through real Edge offscreen lifecycle
+        if: matrix.browser == 'edge'
+        shell: pwsh
+        run: |
+          python tools/browser_provider_pipeline_test.py --first-party-untrained --out "artifacts\first-party-offscreen-edge.json"
+
+      - name: Upload first-party offscreen lifecycle report
+        if: matrix.browser == 'edge' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: first-party-offscreen-edge
+          path: artifacts/first-party-offscreen-edge.json
+          retention-days: 3
+          if-no-files-found: ignore
 
       - name: Upload browser acceptance report
         if: always()
