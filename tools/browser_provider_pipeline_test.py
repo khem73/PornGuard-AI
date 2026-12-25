@@ -386,7 +386,14 @@ async def run_checks(report: dict, root: str, headless: bool, first_party_untrai
             check("first-party warmUp rejects untrained artifact", bool(warm and warm.get("error") == "ai-unavailable" and "first-party-artifact-not-evaluated-or-pinned" in str(warm.get("reason"))), json.dumps(warm))
             status = await send({"type": "engineStatus"})
             report["status"] = status
-            check("first-party provider is selected but never ready", bool(status and status.get("provider") == "pornguard-first-party-cnn" and status.get("providerAllowlisted") is True and status.get("ready") is False), json.dumps(status))
+            check("first-party provider is selected but never ready", bool(status and status.get("provider") == "pornguard-first-party-cnn" and status.get("model") == "pornguard-first-party-cnn" and status.get("modelVersion") == "research-0.1" and status.get("providerAllowlisted") is True and status.get("ready") is False and status.get("privacyConsent") is True), json.dumps(status))
+            direct = await send({
+                "target": "offscreen", "type": "classifyBytes",
+                "bytes64": base64.b64encode(bct.PNG_BYTES).decode("ascii"),
+                "mime": "image/png", "sensitivity": "medium",
+            })
+            report["direct_offscreen_classify"] = direct
+            check("offscreen refuses inference without an evaluated model", bool(direct and direct.get("error") == "ai-unavailable" and direct.get("verdict") is None), json.dumps(direct))
             result = await send({"type": "classifyData", "dataUrl": data_url("safe")})
             report["classify"] = result
             check("first-party classify never returns a safe/blocked verdict", bool(result and result.get("verdict") is None and result.get("error")), json.dumps(result))
