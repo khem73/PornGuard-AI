@@ -2,7 +2,7 @@
 from __future__ import annotations
 import argparse, hashlib, json, random
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageOps
 import torch
 from torch import nn
 from torch.utils.data import Dataset, DataLoader
@@ -19,7 +19,7 @@ class ManifestImages(Dataset):
     def __getitem__(self, index):
         row = self.rows[index]
         with Image.open(self.root / row["file"]) as im:
-            image = im.convert("RGB").resize((160, 160))
+            image = ImageOps.exif_transpose(im).convert("RGB").resize((160, 160), Image.Resampling.BICUBIC)
         import numpy as np
         x = torch.from_numpy(np.asarray(image, dtype="float32").copy()).permute(2,0,1) / 255.0
         return x, LABEL_TO_ID[row["label"]]
@@ -126,7 +126,6 @@ def main():
         val_metrics = evaluate(model, val_loader, device)
         history.append({"epoch": epoch + 1, "train_loss": train_loss / len(train_ds),
                         "validation_metrics": val_metrics})
-    # Held-out test is evaluated once, after training; it is never used for tuning.
     test_metrics = evaluate(model, test_loader, device)
     out = Path(args.out).resolve(); out.mkdir(parents=True, exist_ok=True)
     checkpoint = out / "first_party_baseline.pt"
@@ -139,6 +138,7 @@ def main():
         "dataset_id": manifest["dataset_id"], "dataset_version": manifest["version"],
         "dataset_manifest_sha256": hashlib.sha256((root / "manifest.json").read_bytes()).hexdigest(),
         "labels": ["allowed", "blocked"], "input_shape": [1, 3, 160, 160],
+        "preprocessing": "EXIF transpose, RGB, bicubic resize 160x160, scale to [0,1], NCHW",
         "history": history, "test_split_reserved": True, "test_split_evaluated": True,
         "test_metrics": test_metrics, "release_status": "research_only_not_for_distribution",
     }
