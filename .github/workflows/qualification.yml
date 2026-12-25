@@ -30,6 +30,30 @@ jobs:
       - run: python tools/qualification/build_corpus.py
       - run: python tools/qualification/run_qualification.py
 
+  first-party-offscreen-browser:
+    if: github.ref == 'refs/heads/work/first-party-ai-foundation-20261225'
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install browser harness dependency
+        run: python -m pip install --disable-pip-version-check websockets
+      - name: Compile first-party browser lifecycle test
+        run: python -m py_compile tools/browser_provider_pipeline_test.py
+      - name: Exercise real Edge background and offscreen lifecycle
+        run: python tools/browser_provider_pipeline_test.py --first-party-untrained --out first-party-offscreen-edge.json
+      - name: Upload first-party offscreen report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: first-party-offscreen-edge
+          path: first-party-offscreen-edge.json
+          retention-days: 3
+          if-no-files-found: ignore
+
   first-party-data-governance:
     if: github.ref == 'refs/heads/work/first-party-ai-foundation-20261225'
     runs-on: ubuntu-latest
