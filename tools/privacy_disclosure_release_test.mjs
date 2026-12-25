@@ -39,6 +39,20 @@ assert.match(onboardingHtml, /30 days/i);
 assert.match(onboardingHtml, /revoke/i);
 assert.match(hostedPolicy.replace(/\s+/g, " "), /Form controls and editable content are excluded/i);
 
+// Keep the privacy disclosures aligned with the actual broad page-access scope.
+const contentScript = manifest.content_scripts?.find((entry) => entry.js?.includes("content.js"));
+assert.deepEqual(manifest.host_permissions, ["<all_urls>"],
+  "candidate host access scope changed; update the privacy and store disclosures with any permission change");
+assert.ok(contentScript, "manifest content script must be present");
+assert.deepEqual(contentScript.matches, ["<all_urls>"],
+  "content-script page matching changed; update the privacy and store disclosures");
+assert.equal(contentScript.all_frames, true,
+  "all-frame processing scope changed; update the privacy and store disclosures");
+const blockedResource = manifest.web_accessible_resources?.find((entry) => entry.resources?.includes("blocked.html"));
+assert.ok(blockedResource, "blocked page resource declaration must be present");
+assert.deepEqual(blockedResource.matches, ["<all_urls>"],
+  "blocked-page resource matching changed; update the privacy and store disclosures");
+
 assert.ok(manifest.description.length <= 132, "manifest description must fit the store limit");
 assert.match(manifest.description, /Detection can miss content/i, "manifest must avoid guaranteed-detection claims");
 
