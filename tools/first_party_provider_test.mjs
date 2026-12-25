@@ -91,7 +91,7 @@ const oversized = createProvider({
   session: fakeSession,
   OffscreenCanvas: FakeCanvas,
   createImageBitmap: async () => ({
-    width: 4096, height: 4096,
+    width: 4097, height: 4096,
     close() { oversizedBitmapClosed = true; },
   }),
 });
@@ -101,5 +101,23 @@ await assert.rejects(
 );
 assert.equal(oversizedBitmapClosed, true);
 await oversized.dispose();
+
+async function rejectsInvalidBitmapDimensions(width, height) {
+  const guarded = createProvider({
+    ort: { Tensor: FakeTensor },
+    session: fakeSession,
+    OffscreenCanvas: FakeCanvas,
+    createImageBitmap: async () => ({ width, height, close() {} }),
+  });
+  await assert.rejects(
+    guarded.classify({ bytes: new Uint8Array([1]), mime: "image/png" }),
+    /invalid-or-oversized-image/,
+  );
+  await guarded.dispose();
+}
+await rejectsInvalidBitmapDimensions(0, 24);
+await rejectsInvalidBitmapDimensions(Number.NaN, 24);
+await rejectsInvalidBitmapDimensions(32.5, 24);
+await rejectsInvalidBitmapDimensions(Number.POSITIVE_INFINITY, 24);
 
 console.log("first-party provider contract, invalid-output rejection and image bounds: PASS");
