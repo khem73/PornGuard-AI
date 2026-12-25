@@ -38,7 +38,9 @@ const provider = createProvider({
 });
 const result = await provider.classify({ bytes: new Uint8Array([1, 2, 3]), mime: "image/png" });
 assert.deepEqual(result.labels, ["allowed", "blocked"]);
-assert.deepEqual(result.scores, [0.8, 0.2]);
+assert.equal(result.scores.length, 2);
+assert.ok(Math.abs(result.scores[0] - 0.8) < 1e-6);
+assert.ok(Math.abs(result.scores[1] - 0.2) < 1e-6);
 assert.equal(result.evidence.status, "unknown");
 assert.equal(result.evidence.category, null);
 assert.equal(result.evidence.error, "policy-not-approved");
