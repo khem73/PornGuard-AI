@@ -323,6 +323,22 @@ async def run_checks(report: dict, root: str, headless: bool, first_party_untrai
     ignored = shutil.ignore_patterns("models") if first_party_untrained else shutil.ignore_patterns("models", "vendor")
     shutil.copytree(EXT, ext_dir, ignore=ignored)
     if first_party_untrained:
+        # Add a test-only earliest listener to distinguish worker startup from
+        # production message validation/routing failures.
+        background_path = os.path.join(ext_dir, "background.js")
+        with open(background_path, encoding="utf-8") as fh:
+            background_source = fh.read()
+        diagnostic_listener = """
+chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  if (msg && msg.type === "__pgBackgroundPing") {
+    sendResponse({ ok: true, senderUrl: sender && sender.url ? sender.url : null });
+    return false;
+  }
+  return false;
+});
+"""
+        with open(background_path, "w", encoding="utf-8", newline="\\n") as fh:
+            fh.write(diagnostic_listener + "\\n" + background_source)
         with open(os.path.join(ext_dir, "ai_config.js"), "w", encoding="utf-8") as fh:
             fh.write("\\n".join([
                 'export const AI_CONFIG = { provider: "pornguard-first-party-cnn", model: "pornguard-first-party-cnn", modelFile: "models/pornguard-first-party-cnn.onnx", runtimeDir: "vendor/ort/", labelCount: 2 };',
@@ -406,9 +422,12 @@ async def run_checks(report: dict, root: str, headless: bool, first_party_untrai
 
         if first_party_untrained:
             print("first-party browser integration: untrained model must fail closed", flush=True)
+            worker_ping = await send({"type": "__pgBackgroundPing"})
+            report["background_worker_ping"] = worker_ping
+            check("background service worker starts and receives a test ping", bool(worker_ping and worker_ping.get("ok") is True), json.dumps(worker_ping))
             ping = await send({"type": "signedUpdateStatus"})
             report["background_ping"] = ping
-            check("extension page can message the background worker", bool(ping and "enabled" in ping), json.dumps(ping))
+            check("production message listener responds", bool(ping and "enabled" in ping), json.dumps(ping))
             consent_status = await send({"type": "engineStatus"})
             report["pre_warmup_status"] = consent_status
             check("browser fixture has explicit privacy consent", bool(consent_status and consent_status.get("privacyConsent") is True), json.dumps(consent_status))
