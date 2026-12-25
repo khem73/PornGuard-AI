@@ -1,6 +1,5 @@
 // First-party ONNX provider. Registered for private integration testing only.
 // No verdict is emitted until an evaluated artifact and policy mapping are approved.
-import * as defaultOrt from "./vendor/ort/ort.wasm.min.mjs";
 import { EVIDENCE_SCHEMA, makeEvidence, validateEvidence } from "./evidence.js";
 import { sha256Hex } from "./local_model_loader.js";
 import {
@@ -23,7 +22,7 @@ function readBytes(message) {
 }
 
 export function createProvider(deps = {}) {
-  const ort = deps.ort || defaultOrt;
+  let ort = deps.ort || null;
   const chromeApi = deps.chrome || globalThis.chrome;
   const fetchFn = deps.fetch || globalThis.fetch;
   const Canvas = deps.OffscreenCanvas || globalThis.OffscreenCanvas;
@@ -43,6 +42,16 @@ export function createProvider(deps = {}) {
           !/^[a-f0-9]{64}$/i.test(FIRST_PARTY_EXPECTED_SHA256) ||
           !Number.isInteger(FIRST_PARTY_EXPECTED_SIZE) || FIRST_PARTY_EXPECTED_SIZE <= 0) {
         throw new Error("first-party-artifact-not-evaluated-or-pinned");
+      }
+      // Do not load the heavy ONNX runtime for an untrained/unpinned
+      // artifact. In particular, the research adapter must fail closed
+      // before touching WASM or its runtime assets.
+      if (!ort) {
+        try {
+          ort = await import("./vendor/ort/ort.wasm.min.mjs");
+        } catch (err) {
+          throw new Error("onnx-runtime-unavailable");
+        }
       }
       if (!ort?.InferenceSession?.create || !ort?.Tensor) throw new Error("onnx-runtime-unavailable");
       if (!chromeApi?.runtime?.getURL || typeof fetchFn !== "function") throw new Error("extension-model-fetch-unavailable");
