@@ -39,8 +39,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install CPU-only PyTorch for reproducible CI
+        run: pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.2,<3"
       - name: Install first-party training and ONNX dependencies
-        run: pip install -r first_party_ai/requirements.txt
+        run: pip install "Pillow>=10,<13" "numpy>=1.26,<3" "onnx>=1.16,<2" "onnxruntime>=1.18,<2"
       - name: Run first-party dataset provenance, leakage and metric tests
         run: python -m unittest first_party_ai.test_manifest first_party_ai.test_training
       - name: Run synthetic train, ONNX export and inference smoke test
