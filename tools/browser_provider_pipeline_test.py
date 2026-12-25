@@ -630,6 +630,13 @@ def main() -> int:
     report = {"extension_name": EXTENSION_NAME, "tests": "v026_browser_provider_pipeline", "checks": []}
     root = args.out_dir or tempfile.mkdtemp(prefix="pornguard-v026-edge-pipeline-")
     asyncio.run(run_checks(report, root, not args.headful, args.first_party_untrained))
+    edge_log = os.path.join(root, "browser", "edge.log")
+    if os.path.isfile(edge_log):
+        try:
+            with open(edge_log, encoding="utf-8", errors="replace") as fh:
+                report["browser_log_tail"] = fh.read()[-12000:]
+        except OSError:
+            pass
     failed = [c["name"] for c in report["checks"] if not c["ok"]]
     report["passed"] = len(report["checks"]) - len(failed)
     report["failed"] = len(failed)
