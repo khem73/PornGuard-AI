@@ -1,4 +1,4 @@
-"""Export the first-party checkpoint to an ONNX inference contract."""
+"""Export the first-party checkpoint to a hashed ONNX inference contract."""
 from __future__ import annotations
 import argparse, hashlib, json
 from pathlib import Path
@@ -17,6 +17,7 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument("--checkpoint",required=True)
     p.add_argument("--out",required=True)
+    p.add_argument("--training-metadata",default=None)
     args=p.parse_args()
     checkpoint=Path(args.checkpoint).resolve()
     if not checkpoint.is_file(): p.error("checkpoint does not exist")
@@ -37,7 +38,17 @@ def main():
         "output_labels":["allowed","blocked"],"output_semantics":"softmax probabilities",
         "opset":17,"sha256":digest,"size_bytes":out.stat().st_size,
         "release_status":"research_only_not_for_distribution"}
+    training_meta=Path(args.training_metadata).resolve() if args.training_metadata else checkpoint.parent/"metadata.json"
+    if training_meta.is_file():
+        raw=training_meta.read_bytes()
+        source=json.loads(raw)
+        metadata["training_metadata_sha256"]=hashlib.sha256(raw).hexdigest()
+        metadata["dataset_id"]=source.get("dataset_id")
+        metadata["dataset_version"]=source.get("dataset_version")
+        metadata["dataset_manifest_sha256"]=source.get("dataset_manifest_sha256")
+        metadata["test_metrics"]=source.get("test_metrics")
     out.with_suffix(out.suffix+".json").write_text(json.dumps(metadata,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({"onnx":str(out),"sha256":digest,"size_bytes":out.stat().st_size,
+        "training_metadata_attached":training_meta.is_file(),
         "status":"research_only_not_for_distribution"}))
 if __name__=="__main__": main()
