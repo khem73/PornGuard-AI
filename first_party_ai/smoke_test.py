@@ -15,6 +15,8 @@ def main():
             image=Image.new("RGB",(48,48),(245,245,245)); draw=ImageDraw.Draw(image)
             if i%2: draw.rectangle((8,8,40,40),fill=(10,10,10))
             else: draw.ellipse((8,8,40,40),fill=(240,240,240),outline=(0,0,0),width=2)
+            # Unique corner marker prevents identical synthetic samples crossing splits.
+            draw.point((i,0),fill=(i,0,0))
             path=root/f"images/{i}.png"; image.save(path)
             ev=root/f"rights/{i}.md"; ev.write_text("Synthetic CI fixture; not a real-world training-data rights opinion.")
             records.append({"id":str(i),"file":f"images/{i}.png","sha256":hashlib.sha256(path.read_bytes()).hexdigest(),
@@ -46,7 +48,6 @@ def main():
         assert len(meta["training_metadata_sha256"])==64
         assert meta["checkpoint_sha256"]==hashlib.sha256(checkpoint.read_bytes()).hexdigest()
         assert meta["checkpoint_sha256"]==training_meta["checkpoint_sha256"]
-        # A checkpoint without its matching training record must never be exported.
         rejected_out=Path(tmp)/"unprovenanced.onnx"
         rejected=subprocess.run([sys.executable,"-m","first_party_ai.export_onnx",
             "--checkpoint",str(checkpoint),"--out",str(rejected_out),
