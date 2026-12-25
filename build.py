@@ -469,6 +469,61 @@ def cmd_deps(args: argparse.Namespace) -> int:
     return 0
 
 
+def validate_first_party_build_gate(ext_dir: str) -> None:
+    """Prevent selecting an untrained or unpinned first-party model in any build.
+
+    This is a technical packaging guard only. It does not grant dataset rights,
+    model approval, legal clearance, or public-distribution authorization.
+    """
+    config_path = os.path.join(ext_dir, "ai_config.js")
+    manifest_path = os.path.join(ext_dir, "first_party_model_manifest.js")
+    with open(config_path, encoding="utf-8") as fh:
+        config_text = fh.read()
+    with open(manifest_path, encoding="utf-8") as fh:
+        manifest_text = fh.read()
+
+    provider_match = re.search(r'\\bprovider\\s*:\\s*["\\']([^"\\']+)["\\']', config_text)
+    if not provider_match:
+        raise ValueError("first-party-build-gate:provider-not-declared")
+    if provider_match.group(1) != "pornguard-first-party-cnn":
+        return
+
+    def constant(pattern: str, name: str) -> str:
+        match = re.search(pattern, manifest_text)
+        if not match:
+            raise ValueError(f"first-party-build-gate:{name}-missing")
+        return match.group(1)
+
+    status = constant(r'FIRST_PARTY_ARTIFACT_STATUS\\s*=\\s*["\\']([^"\\']+)["\\']', "artifact-status")
+    sha256 = constant(r'FIRST_PARTY_EXPECTED_SHA256\\s*=\\s*["\\']([^"\\']*)["\\']', "sha256")
+    size_text = constant(r'FIRST_PARTY_EXPECTED_SIZE\\s*=\\s*(\\d+)', "size")
+    model_file = constant(r'FIRST_PARTY_MODEL_FILE\\s*=\\s*["\\']([^"\\']+)["\\']', "model-file")
+
+    if status != "evaluated":
+        raise ValueError("first-party-build-gate:artifact-not-evaluated")
+    if not re.fullmatch(r"[a-f0-9]{64}", sha256, flags=re.IGNORECASE):
+        raise ValueError("first-party-build-gate:invalid-sha256")
+    size = int(size_text)
+    if size <= 0:
+        raise ValueError("first-party-build-gate:invalid-size")
+    normalized = os.path.normpath(model_file)
+    if os.path.isabs(model_file) or normalized.startswith(".." + os.sep) or normalized == "..":
+        raise ValueError("first-party-build-gate:unsafe-model-path")
+    model_path = os.path.abspath(os.path.join(ext_dir, normalized))
+    if os.path.commonpath([os.path.abspath(ext_dir), model_path]) != os.path.abspath(ext_dir):
+        raise ValueError("first-party-build-gate:model-path-escape")
+    if not os.path.isfile(model_path):
+        raise ValueError("first-party-build-gate:model-artifact-missing")
+    if os.path.getsize(model_path) != size:
+        raise ValueError("first-party-build-gate:model-size-mismatch")
+    digest = hashlib.sha256()
+    with open(model_path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+            digest.update(chunk)
+    if digest.hexdigest().lower() != sha256.lower():
+        raise ValueError("first-party-build-gate:model-sha-mismatch")
+
+
 def prepare_stage(profile: str) -> int:
     if profile not in ("public", "private-testing", "model-backed"):
         print(f"FAIL unknown build profile: {profile}")
@@ -476,6 +531,11 @@ def prepare_stage(profile: str) -> int:
 
     root = stage_dir(profile)
     ext_out = stage_ext(profile)
+    try:
+        validate_first_party_build_gate(EXT)
+    except (OSError, ValueError) as exc:
+        print(f"FAIL {exc}")
+        return 1
     if os.path.isdir(root):
         shutil.rmtree(root)
     os.makedirs(root, exist_ok=True)
