@@ -90,6 +90,21 @@ class FirstPartyReleaseGateTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "unsafe-model-path"):
                 build.validate_first_party_build_gate(ext)
 
+    def test_active_provider_rejects_symlinked_model_artifact(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            sha = hashlib.sha256(MODEL_BYTES).hexdigest()
+            ext = write_fixture(tmp, "pornguard-first-party-cnn", "evaluated", sha, len(MODEL_BYTES))
+            model = Path(ext) / "models" / "pornguard-first-party-cnn.onnx"
+            model.parent.mkdir(parents=True)
+            outside = Path(tmp) / "outside.onnx"
+            outside.write_bytes(MODEL_BYTES)
+            try:
+                model.symlink_to(outside)
+            except (OSError, NotImplementedError):
+                self.skipTest("symlink creation unavailable in this environment")
+            with self.assertRaisesRegex(ValueError, "symlink-forbidden"):
+                build.validate_first_party_build_gate(ext)
+
 
 if __name__ == "__main__":
     unittest.main()
