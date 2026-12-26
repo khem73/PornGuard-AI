@@ -29,9 +29,11 @@ This is a code and copy review, not a claim that a person physically clicked thr
 
 ## Exact-package evidence
 
-CI run #94: https://github.com/khem73/PornGuard-AI/actions/runs/51906195063  
-Candidate ZIP SHA-256: `370654f2566b8d80549d587b61705d26c62bfee16f546dfe6f76b8084a9ab4a0`  
-Chrome: 25/25. Edge: 25/25. Both suites loaded the exact ZIP produced by this run. The package build and validation job also passed (39 package checks, 83 required-file checks, 56 model-free build checks; checksum verified).
+Latest CI run #106: https://github.com/khem73/PornGuard-AI/actions/runs/51910253988  
+Candidate ZIP SHA-256: `5781331ce7d507c8fd276e6e229e8420ece64400e160cc1c12275751fea52297`  
+Chrome: 25/25. Edge: 25/25. Both suites loaded the exact ZIP produced by this run. Package checks 39/39, negative cases 16/16, background tests 33/33, signed-update tests 24/24, required-file checks 83/83, model-free build tests 56/56; checksum verified. Downloaded-artifact inspection confirmed the 47-file package contains no model/runtime/offscreen files and the visible-text scope is unchecked by default with its warning present.
+
+The earlier run #94 evidence is historical and superseded for the latest source changes.
 
 This closes the automated exact-package interaction acceptance gate for the tested flows. It is not a claim of independent accessibility certification or a human user study.
 
