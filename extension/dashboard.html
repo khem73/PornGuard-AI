@@ -141,9 +141,10 @@
             </select>
             <label><input type="checkbox" value="url" class="kwScope" checked /> URL</label>
             <label><input type="checkbox" value="title" class="kwScope" checked /> Title</label>
-            <label><input type="checkbox" value="visible_text" class="kwScope" checked /> Visible text</label>
+            <label><input type="checkbox" value="visible_text" class="kwScope" /> Visible text</label>
             <button id="kwAdd" class="primary">Add</button>
           </div>
+          <p class="muted">Visible-text scanning is off by default. If enabled, it scans up to 5,000 visible non-editable text nodes locally. This may include text shown inside signed-in website areas, including message-like content. Leave it off on pages where you do not want that text scanned.</p>
           <p class="muted" id="kwStatus" aria-live="polite">Maximum 120 characters per keyword and 200 keywords. Text is never silently truncated.</p>
           <table>
             <thead><tr><th>Text</th><th>Mode</th><th>Scopes</th><th>Enabled</th><th>Actions</th></tr></thead>
@@ -178,7 +179,7 @@
           </div>
           <p id="aiRuntimeReason" class="muted"></p>
           <div class="row">
-            <button id="aiWarmUp" class="primary">Start / warm up local model</button>
+            <button id="aiWarmUp" class="primary">AI model not included in this build</button>
             <button id="aiRefresh">Refresh status</button>
           </div>
           <p class="muted" id="aiStatusMsg"></p>
@@ -198,7 +199,7 @@
         </div>
         <div class="card">
           <h3>Engine notes</h3>
-          <p class="muted">Uses the existing local NudeNet model, thresholds and inference path. Model-free builds keep website and keyword filtering and report image scanning as unavailable. Engine runtime metrics describe the current offscreen runtime session; activity totals below persist until reset.</p>
+          <p class="muted">This panel reports the capabilities of the installed package. The model-free beta does not bundle an AI model or classify pictures or videos. Runtime values are shown only when the installed package has a working AI engine; no accuracy percentage is inferred from runtime counters.</p>
         </div>
       </section>
 
@@ -240,7 +241,7 @@
           <p class="muted" id="settingsNotice"></p>
           <div class="row"><label><input type="checkbox" id="setEnabled" /> Protection master switch</label></div>
           <p class="muted">When off, website rules, keyword checks, Shorts protection and AI image checks stop. Your saved choices are kept.</p>
-          <div class="row"><label><input type="checkbox" id="setBlockAdult" /> Adult content protection (adult websites + AI picture and video checks)</label></div>
+          <div class="row"><label><input type="checkbox" id="setBlockAdult" /> Adult website blocking</label></div>
           <div class="row"><label><input type="checkbox" id="setSafeSearch" /> Force SafeSearch on supported search engines</label></div>
           <div class="row"><label><input type="checkbox" id="setQuotes" /> Motivational quotes on blocked pages</label></div>
           <div class="row"><label><input type="checkbox" id="setReveal" /> Click to reveal soft (suggestive) content</label></div>

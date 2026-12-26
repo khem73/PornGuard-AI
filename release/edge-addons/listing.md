@@ -1,4 +1,6 @@
-# PornGuard AI — Microsoft Edge Add-ons listing (model-free public beta)
+# PornGuard AI — Microsoft Edge Add-ons listing draft (0.15.0 model-free beta)
+
+**Publication status:** Draft; not approved for submission.
 
 ## Product name
 
@@ -6,83 +8,46 @@ PornGuard AI — Model-Free Public Beta
 
 ## Short description (max 132 characters)
 
-Blocks listed adult sites and URL keywords. AI image and video detection are not included.
+Blocks listed adult sites and configured URL, title and page-text keywords. No AI media checks.
 
 ## Single purpose
 
-Block listed adult websites and URL keywords in the browser. The extension does one job:
-it stops requests to known adult domains and addresses that contain adult words.
+Help users block listed adult websites and user-configured website and keyword matches in the browser.
 
 ## Full description
 
-PornGuard AI is a content blocker for adult websites and adult words in addresses.
+PornGuard AI 0.15.0 Model-Free Public Beta provides packaged website blocking and local keyword filtering.
 
-What it does:
+**Features**
+1. Blocks adult domains from packaged lists using the browser's declarative network filtering.
+2. Checks URLs against packaged adult keywords.
+3. Lets users add custom websites to block or allow.
+4. Provides safe-search rules for supported search engines.
+5. Includes Shorts/Reels and category controls where supported by the current settings.
+6. Offers a block screen, timer lock and long-sentence lock.
+7. Supports optional user-configured keyword rules for page titles and visible, non-editable page text. The visible-text scope is off by default. Visible-text scans exclude form controls and editable content and are limited to 5,000 text nodes. They may include text a site renders inside signed-in areas, including message-like content; users should leave this scope off on pages where they do not want such text scanned.
 
-1. Blocks more than 500,000 known adult sites and their subdomains, from packaged
-   lists. The browser does the blocking through declarativeNetRequest rules; no
-   script intercepts the request.
-2. Blocks a page when its address contains a standalone adult word, for example
-   `reddit.com/r/porn`. A word must stand on its own, so `essex.gov.uk` and
-   `reddit.com/r/pornfree` still open.
-3. Lets you add your own sites to block and sites to allow.
-4. Adds safe search on Google, Bing and DuckDuckGo.
-5. Hides Shorts and Reels feeds.
-6. Blocks categories: social media, gaming, gambling, dating.
-7. Shows a block screen with your own message and quote.
-8. Has a timer lock and a long-sentence lock.
+**Limitations**
+- No AI model is bundled; AI image detection and video analysis are unavailable.
+- Pictures and video frames are not classified, blurred or marked safe by AI.
+- Remote block-list updates are disabled.
+- It is not complete protection; content on an unlisted site or an address without a matching keyword may not be blocked.
 
-What it does not do in this build:
-
-- No AI image detection. Pictures are not checked or blurred.
-- No AI video analysis. Video frames are not checked.
-- No model is bundled or downloaded.
-- No remote blocklist updates. Remote updates are disabled.
-- No signed remote updates. Signed updates are disabled.
-- No telemetry, analytics or ads. Nothing is sent to a server.
-
-Known limitations:
-
-- AI image and video detection are unavailable in this build.
-- This is not complete protection. It cannot find adult images on a site that
-  is not on a list and has no adult word in its address.
-- Lists are packaged and update only with a new extension version.
-
-## Feature list
-
-- Listed adult-domain blocking
-- URL-keyword blocking
-- Custom block and allow rules
-- Safe search
-- Shorts and Reels hiding
-- Category blocking
-- Block screen with custom message and quote
-- Timer lock and long-sentence lock
-- Disable and enable recovery
-- All data stays on the device
-
-## Known limitations
-
-- AI image detection unavailable.
-- AI video analysis unavailable.
-- Not complete protection.
-- No active AI inference engine.
+**Privacy**
+Settings, rules, timer state and activity counters are stored in browser extension storage. Page URL components are processed locally; page titles are processed only when title rules are configured, and visible text is processed only when the optional visible-text scope is enabled (off by default). Image URL strings may be passed locally to the extension service worker to return an unavailable result; media bytes are not fetched for classification. No page content, page address, keyword match, setting or activity record is transmitted to a PornGuard-operated service. No telemetry, analytics or advertising SDK is configured. Normal browser requests to websites the user visits still occur.
 
 ## Search terms (max 7)
 
-content blocker, adult blocker, porn blocker, site blocker, keyword blocker,
-family safety, web filter
+content blocker, adult blocker, site blocker, keyword blocker, family safety, web filter, safe browsing
 
 ## Support URL
 
-(placeholder — owner to provide)
+https://github.com/khem73/PornGuard-AI/issues
 
 ## Privacy policy URL
 
-(placeholder — owner to provide; see privacy-policy.md)
+Not supplied. The policy draft must be hosted at a stable public URL after operator contact details are completed and reviewed.
 
 ## Publisher / developer identification
 
-Publisher name: (placeholder — owner to provide)
-Contact email: (placeholder — owner to provide)
-Website: (placeholder — owner to provide)
+Publisher name, eligible operator identity, postal address and dedicated privacy contact: not supplied. Do not submit until the responsible eligible operator provides and verifies these details.

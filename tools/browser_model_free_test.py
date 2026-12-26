@@ -187,9 +187,14 @@ def build_checks(report: dict) -> list[tuple[str, bool, str]]:
     checks = [
         ("model-free build is made", report.get("build", {}).get("returncode") == 0),
         (
-            "popup says AI image detection is unavailable",
-            "ai image detection is unavailable" in popup.get("text", "").lower()
-            and "site and keyword filtering still work" in popup.get("text", "").lower(),
+            "popup clearly says AI media checks are unavailable",
+            (
+                "ai unavailable in this beta" in popup.get("text", "").lower()
+                or (
+                    "ai image detection is unavailable" in popup.get("text", "").lower()
+                    and "site and keyword filtering still work" in popup.get("text", "").lower()
+                )
+            ),
             json.dumps(popup),
         ),
         ("popup status dot is red", popup.get("dot") == "dot bad", popup.get("dot", "")),
@@ -234,8 +239,11 @@ def build_checks(report: dict) -> list[tuple[str, bool, str]]:
             json.dumps(disabled),
         ),
         (
-            "enabled again says AI image detection is unavailable",
-            "ai image detection is unavailable" in again.get("text", "").lower(),
+            "enabled again says AI media checks are unavailable",
+            (
+                "ai unavailable in this beta" in again.get("text", "").lower()
+                or "ai image detection is unavailable" in again.get("text", "").lower()
+            ),
             json.dumps(again),
         ),
         (

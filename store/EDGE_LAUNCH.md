@@ -1,151 +1,46 @@
-# PornGuard AI — launch on Microsoft Edge
+# PornGuard AI — Edge Add-ons launch status (0.15.0 model-free beta)
 
-Decision: **Edge only for version 1.0.0.** The Edge Add-ons store takes no fee.
-The Chrome store costs 5 USD once, so it comes later with the same zip.
+**Decision: engineering candidate only. Do not submit or publish yet.**
 
-Tick a line only when you saw the result yourself.
+## Exact candidate validated
 
----
+- Candidate: PR #12, branch work/model-free-publication-prep-20261226
+- Version: 0.15.0 Model-Free Public Beta
+- ZIP: dist/pornguard-ai-0.15.0-public-beta.zip
+- ZIP SHA-256: 92f5d7ae98fd916c37d44e4ec2745f3d4792dd7be9070d7e381ee9ebb8e94972
+- ZIP contains 47 files and no AI model or inference runtime.
+- Exact-ZIP PR CI: run #89, including Edge 25/25 and Chrome 25/25.
+- CI run and browser reports: https://github.com/khem73/PornGuard-AI/actions/runs/51898294822
 
-## 1. What is ready now
+The artifact is available from the Actions run while GitHub retains it. The artifact is not a store-approved release.
 
-| Item | File | Size or limit |
-| --- | --- | --- |
-| Package to upload | `dist/pornguard-ai-0.14.1.zip` | 30 files, 16.2 MB. `manifest.json` is at the root. |
-| Block lists | `extension/blocklist.txt` + `extension/rules/adult.json` | 150 curated sites, plus 501,245 more from two free lists. |
-| Store logo | `store/edge-logo-300.png` | 300 x 300, PNG. Edge asks for this size. |
-| Small promo tile | `store/promo-440x280.png` | 440 x 280, PNG. Optional, but listings with one rank better. |
-| Screenshot 1 | `store/screenshots/01-block-page.png` | 1280 x 800. The block screen with "pornhub.com". |
-| Screenshot 2 | `store/screenshots/02-welcome.png` | 1280 x 800. The first-run page. |
-| Store text | `store/listing.md` | Name, short and long description, permission table. |
-| Privacy page | `store/privacy.html` | Ready to host for free. See `DEPLOY_FREE.md`. |
-| Free host steps | `DEPLOY_FREE.md` | GitHub Pages, Cloudflare Pages, Netlify Drop. |
-| Remote block list | `dist/blocklist.json` | 150 domains. Optional. Works only after you set the address. |
+## What this beta does
 
-## 2. What is missing before you click Submit
+- Blocks adult domains in the packaged lists.
+- Applies packaged URL-keyword rules.
+- Supports custom website block and allow lists.
+- Supports optional user-configured URL, page-title and visible-text keyword rules.
+- Provides the other local site-blocking controls described in the listing draft.
 
-1. **Your browser test.** Load `guardian/extension` in Edge with **Load unpacked**
-   and do the checks in `README.md`. The store reviewer will click the same
-   things. No upload before this passes. No laptop? Read section 2b.
-2. **A support email.** It replaces `REPLACE_WITH_SUPPORT_EMAIL` in
-   `store/privacy.html` (two places) and goes in the dashboard.
-3. **A public address for the privacy page.** Any free host from
-   `DEPLOY_FREE.md`. The dashboard wants a link, not a file.
-4. **One more screenshot.** Edge wants at least one; three to five is better.
-   I need the extension loaded in your Edge to make these:
-   - the popup with the switch and the AI state,
-   - the settings page with the cards,
-   - a blurred picture on a feed.
-   You can send me the screenshots, or tell me and I will guide the capture.
-5. **The version number.** The package is `0.14.1`, and the automated browser
-   tests passed in Edge 159 (see `V0141_RELEASE_AUDIT.md`). Chrome, AI precision
-   and recall, real social-feed blur and real video playback are not verified.
-   Your four checks below are the last gate. After they pass, the version becomes
-   `1.0.0`, and `python build.py zip` gives you the zip for the store.
+## What this beta does not do
 
-## 2b. No laptop of your own? Two ways to test
+- No AI image detection.
+- No AI video analysis.
+- No image or video is marked safe by AI.
+- No remote block-list updates.
+- No telemetry or analytics SDK is configured.
 
-The extension needs **no hosting**. It runs inside Edge, on any Windows PC. The
-model and the block list are inside the package. Only the privacy page needs a
-web address.
+Do not use the old 0.14.1 listing, old screenshots or old launch instructions to describe this candidate.
 
-### Way A — any Windows PC, 2 minutes (best)
+## Required before a public store submission
 
-1. Copy the folder `guardian/extension` to a USB stick.
-2. On the PC, open `edge://extensions`, turn on **Developer mode**, click
-   **Load unpacked**, and choose that folder.
-3. Do the four checks below. Then click **Remove** to leave the PC clean.
+1. **Exact-ZIP automated browser acceptance: PASS.** CI run #89 loaded this exact ZIP in stable Microsoft Edge and Google Chrome; 25/25 checks passed in each browser. The ZIP SHA-256 is recorded above. Manual user-experience checks for optional title/visible-text keyword rules remain.
+2. **Privacy policy:** host the corrected store/privacy.html at a stable public URL after the release operator's verified identity, postal address and dedicated privacy-request contact are supplied.
+3. **Store declarations:** the eligible release operator must personally review and complete the actual Partner Center data-use, permission, publisher and trader/non-trader declarations.
+4. **Support details:** supply verified publisher name and support/privacy contact routes.
+5. **Rights review:** preserve contributor history and attribution. Resolve any code, third-party asset or source-provenance conditions that apply to the exact public package. Training-data rights are a separate condition for any future AI-enabled package; this model-free ZIP does not bundle the model or training data.
+6. **Final approval:** an eligible adult release operator must review the final package, listing and privacy policy and personally authorize any store submission.
 
-Four checks are enough before a store upload:
+## Submission rule
 
-| # | Do this | You must see |
-| --- | --- | --- |
-| 1 | The welcome page opens by itself after the load | The page in `02-welcome.png`, with the button **Open settings** |
-| 2 | Open `https://pornhub.com` | The block page, and the words "pornhub.com is on the block list" |
-| 2b | Open `https://anysex.com` | The block page with the words "This address is on the block list." This site is only in the big list. |
-| 3 | Open a page with a clear picture | The picture blurs in under 2 seconds |
-| 4 | Click the PornGuard AI icon, then **Open settings** | The cards show and no red banner shows |
-
-### Way B — publish hidden, then test from the store
-
-Use this only if you cannot touch a Windows PC.
-
-1. Send the zip with **Visibility: Hidden** (Edge calls it a hidden listing).
-   Only a person with the link can open it.
-2. Wait for the review. It takes up to 7 business days.
-3. Open the link, install the extension, and do the four checks above.
-4. Good? Change **Visibility** to **Public**. Bad? Fix, send an update, and the
-   review repeats.
-
-Risk of Way B: a reviewer checks the product before you do. If a check fails,
-the fix costs one more review. Way A has no such risk.
-
-## 3. Fill the dashboard with these values
-
-| Field | Value |
-| --- | --- |
-| Name | `PornGuard AI – AI Content Blocker` |
-| Short description | `Blurs porn and soft porn in your browser. The AI model runs on your device, not in the cloud.` (93 characters, limit 132) |
-| Category | Productivity. Choose Wellbeing or Lifestyle if Edge offers it. |
-| Language | English |
-| Long description | Copy the "Detailed description" part of `store/listing.md`. The limit is 250 to 10,000 characters. |
-| Privacy policy link | Your free host address, ending in `/privacy.html` |
-| Support contact | Your support email |
-| Store logo | `store/edge-logo-300.png` |
-| Small promo tile | `store/promo-440x280.png` |
-| Screenshots | The PNG files in `store/screenshots/` |
-
-**Search terms** (Edge takes 7, each 30 characters at most):
-
-```
-porn blocker
-nudity blocker
-adult content filter
-porn blocker extension
-safe browsing
-content filter
-privacy first blocker
-```
-
-**Permission answers** (the dashboard asks why each one is needed): copy the
-table in `store/listing.md`, section "Permission justifications".
-
-**Data collection:** answer **no** to every data type. The extension sends
-nothing to a server. Pictures are read on the device.
-
-## 4. Submit in Partner Center
-
-1. Sign in at https://partner.microsoft.com/dashboard/microsoftedge with a
-   personal Microsoft account (Outlook, Live or Hotmail). A work or school
-   account is not accepted.
-2. Enroll in the Edge program. No fee.
-3. Account type: **Individual** or **Company**. You cannot change it later.
-   Country: set it now, it is also permanent.
-4. Click **New extension**, upload `dist/pornguard-ai-0.14.1.zip`.
-5. Fill the listing with the values from section 3.
-6. Set **Visibility: Public** and the markets to all.
-7. Submit. Review takes up to 7 business days. You get an email at each step.
-
-## 5. After the extension is live
-
-- [ ] Install it from the store on a clean Edge profile, as a normal user.
-- [ ] Open an adult site. The block page must show the site name.
-- [ ] Open a page with a known picture. It must blur in under 2 seconds.
-- [ ] Open the popup and the settings page. No red banner.
-- [ ] Turn on **Allow in InPrivate** and repeat one check.
-- [ ] Uninstall. No error and no leftover tab.
-- [ ] Ask 3 people to install and report anything odd.
-
-## 6. First week
-
-- [ ] Answer every review.
-- [ ] Watch the extension errors in the Partner Center dashboard.
-- [ ] Send a small update (for example a block list change) to prove the update
-      path works before you need it.
-
-## 7. Two risks for Edge review
-
-| Risk | Why | Our answer |
-| --- | --- | --- |
-| "Not fully functional" | An extension that needs a helper app is rejected. | The AI runs inside the package. The Python service is not in the zip. |
-| Broad site access | `<all_urls>` looks wide. | One sentence per permission, already written in `store/listing.md`. Pictures are read on the device and nothing is sent. |
+Do not change visibility to Public, upload this candidate as a public listing, or claim AI image/video protection until the conditions above are satisfied. A green engineering CI run is not legal clearance or store approval.

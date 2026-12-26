@@ -45,7 +45,7 @@ async function showEngine() {
     setStatus(status.tone, `AI ready. ${sites}${rules}${engine.remembered || 0} flagged items remembered.`);
     return status.done;
   }
-  if (status.state === "model_free") $("subtitle").textContent = "Site blocker · AI images off (dev build)";
+  if (status.state === "model_free") $("subtitle").textContent = "Site blocker · AI unavailable in this beta";
   else if (status.state === "ai_unavailable") $("subtitle").textContent = "Site blocker · AI off";
   else if (status.state === "disabled") $("subtitle").textContent = "Protection off";
   else if (status.state === "partial") $("subtitle").textContent = "Partial protection";

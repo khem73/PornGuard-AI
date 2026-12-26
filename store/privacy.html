@@ -60,75 +60,64 @@
   <h1>PornGuard AI – Privacy Policy</h1>
 </header>
 
-<p class="muted">Last updated: 11 December 2026</p>
+<p class="muted">PUBLICATION DRAFT — NOT APPROVED FOR STORE SUBMISSION. Last reviewed: 26 December 2026.</p>
 
-<p>PornGuard AI is a content blocker for adult material. It runs on your own
-computer. This page says what it keeps, what it reads, and what it sends.</p>
+<p>PornGuard AI 0.15.0 model-free beta provides packaged website blocking and user-configured website and keyword rules. This beta does not include working AI image or video classification. This draft describes the extension's actual data handling and must be completed with the release operator's verified contact details before publication.</p>
 
 <div class="card">
-  <strong>The short version.</strong> PornGuard AI sends nothing to a server. It has no
-  account, no analytics and no advertising. Pictures are read on your device and they
-  are never uploaded or stored.
+  <strong>The short version.</strong> The extension has no PornGuard-operated moderation server, analytics or advertising SDK. It stores settings and activity information in browser storage. Because the content script runs on pages you visit, it can locally inspect page URL components and the page title for built-in or user-configured keyword rules; it can inspect visible page text only when you configure a visible-text keyword rule. This model-free beta does not classify image or video content.
 </div>
 
 <h2>1. What PornGuard AI keeps on your computer</h2>
 <ul>
   <li>Your settings and your own lists of blocked and allowed sites.</li>
   <li>The timer lock time and the sentence lock state.</li>
-  <li>The web addresses of pictures and videos that the model flagged, with a score.
-      This is the memory, so the same picture is blocked again with no scan. It never
-      leaves your computer. The popup has a <strong>Clear media memory</strong> button.</li>
+  <li>Activity counters and protection settings. This model-free beta does not create new AI media verdicts. If you upgrade from an earlier model-backed version, previously saved media-verdict memory may remain in local browser storage until you use the popup's clear-memory control; this beta does not use those old verdicts for classification.</li>
 </ul>
-<p>All of this stays in the browser storage of the extension on your device.
-Uninstalling the extension deletes it.</p>
+<p>These settings and activity records stay in the extension's browser storage on your device. The extension provides controls to clear its stored data. Browser-managed data may also be removed when the extension is uninstalled.</p>
 
 <h2>2. What PornGuard AI reads</h2>
 <ul>
-  <li>The address of the page you open, to check it against the block list and the
-      adult word rule.</li>
-  <li>Pictures and video frames on the page, to give them to the AI model.</li>
+  <li>The current page address for packaged website rules and for user-configured URL keyword rules.</li>
+  <li>The page title when you configure title-keyword rules.</li>
+  <li>Visible page text only when you enable the optional visible-text keyword scope. That scope is off by default. The content script excludes form controls and editable content and limits each scan to 5,000 text nodes.</li>
+  <li>Image and video elements may be counted for status reporting, but this model-free beta does not fetch their media bytes or classify their content.</li>
 </ul>
-<p>PornGuard AI does not read page text, forms, passwords, messages, keystrokes or
-your browsing history list.</p>
+<p>The extension does not access browser password-manager data or form-control values. Visible-text scanning is off by default. If you enable it, the extension processes visible non-editable text rendered in the page. That can include text displayed inside a signed-in website area, such as message-like content, if the site renders it as ordinary page text. Leave this scope off on pages where you do not want that text scanned. The extension does not retrieve a browsing-history list.</p>
 
 <h2>3. What PornGuard AI sends</h2>
-<p>Nothing. PornGuard AI has no server and makes no request to its own service.
-Pictures and video frames are read by the AI model inside the extension, which uses
-WebAssembly. They are not uploaded, stored or copied anywhere.</p>
-<p>The block list ships inside the extension package.</p>
+<p>The extension does not send page content, page addresses, keyword matches, settings or activity records to a PornGuard-operated server. The packaged block list ships inside the extension; remote block-list updates are disabled in this candidate. The browser still makes ordinary network requests to websites you choose to visit, and those websites receive the request information inherent to normal browsing.</p>
+<p>AI image and video classification is unavailable in this model-free beta; do not interpret an unchecked image or video as safe.</p>
 
 <h2>4. Personal data</h2>
 <ul>
-  <li>No personal data is collected.</li>
-  <li>No data is sold, transferred or shared with a third party.</li>
-  <li>No data is used for credit, advertising or profiling.</li>
-  <li>No data leaves the device.</li>
+  <li>The extension does not transmit page content or its locally stored settings to a PornGuard-operated service.</li>
+  <li>Websites you visit receive ordinary browser network requests.</li>
+  <li>No data is sold by PornGuard; no advertising or analytics SDK is configured in this candidate.</li>
+  <li>Locally configured keyword rules may cause the extension to inspect the matching page fields described above.</li>
 </ul>
 
 <h2>5. Permissions and why they are needed</h2>
 <ul>
-  <li><code>storage</code>: keep your settings, lists, timer and media memory.</li>
+  <li><code>storage</code>: keep your settings, website and keyword rules, timer state and activity counters.</li>
   <li><code>declarativeNetRequest</code>: block adult sites, add safe search, and show
       the block screen. The browser does the work, not a script.</li>
   <li><code>alarms</code>: keep the timer lock running, so closing a tab does not skip it.</li>
-  <li><code>offscreen</code>: run the AI model in a page that stays alive.</li>
-  <li>Access to all sites: a picture can be on any site, so the block list and the
-      picture check must work on any page you open.</li>
+  <li>Access to all sites: the content script applies URL, title and configured visible-text keyword rules across websites. This model-free beta does not check picture or video content.</li>
 </ul>
 
 <h2>6. Children</h2>
-<p>PornGuard AI is a tool for adults and for parents who protect a shared computer.
-It is not directed at children and it collects no data from anyone.</p>
+<p>PornGuard AI is a content-filtering tool. The extension stores user settings and activity counters locally and may inspect the page fields described in this policy when the corresponding keyword rules are configured. It does not send those details to a PornGuard-operated server.</p>
 
 <h2>7. Changes to this policy</h2>
 <p>If this policy changes, the new text appears on this page with a new date. A change
 in what PornGuard AI reads or sends is also named in the release notes.</p>
 
 <h2>8. Contact</h2>
-<p>Questions about this policy: <a href="mailto:REPLACE_WITH_SUPPORT_EMAIL">REPLACE_WITH_SUPPORT_EMAIL</a></p>
+<p>For general support, use the <a href="https://github.com/khem73/PornGuard-AI/issues">PornGuard AI GitHub issue tracker</a>. The release operator name, postal address and dedicated privacy-request contact are not yet supplied. These details must be added and reviewed before this policy is published or the extension is submitted to a store.</p>
 
 <footer>
-  PornGuard AI – AI Content Blocker. All detection runs on your device.
+  PornGuard AI 0.15.0 model-free beta. AI image and video detection is not available in this candidate.
 </footer>
 </body>
 </html>
