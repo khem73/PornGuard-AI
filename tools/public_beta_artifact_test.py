@@ -219,7 +219,7 @@ def main() -> int:
         check("manifest has no wasm-unsafe-eval CSP", "wasm-unsafe-eval" not in csp)
         check("manifest CSP is script-src self object-src self", csp == "script-src 'self'; object-src 'self'", csp)
         check("manifest name identifies model-free beta", "Model-Free" in manifest.get("name", ""), manifest.get("name", ""))
-        check("manifest version is 0.14.1", manifest.get("version") == "0.14.1", manifest.get("version", ""))
+        check(f"manifest version is {args.expected_version}", manifest.get("version") == args.expected_version, manifest.get("version", ""))
         desc = manifest.get("description", "")
         desc_l = desc.lower()
         check("manifest description states AI image detection unavailable",
