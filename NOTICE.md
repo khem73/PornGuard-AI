@@ -1,5 +1,7 @@
 # Third-party material in PornGuard AI
 
+**Scope note:** This is a repository-level inventory that includes historical model-backed material. The v0.15.0 Model-Free Public Beta package does not include NudeNet weights, ONNX Runtime or AI inference files. For the exact contents and notices shipped in that beta, use the generated package manifest and extension/THIRD_PARTY_NOTICES.md. The historical NudeNet section below records the older v0.14.1 package and unresolved rights; it is not a claim that NudeNet is bundled in v0.15.0.
+
 The extension is under the GNU AGPL-3.0 licence. See `LICENSE`.
 This page lists the outside work that the package carries, and its licence.
 
