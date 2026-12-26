@@ -84,3 +84,44 @@ jobs:
             dist/pornguard-ai-0.15.0-public-beta.zip.sha256
             dist/pornguard-ai-0.15.0-public-beta-build-manifest.json
           retention-days: 30
+
+  browser-acceptance:
+    runs-on: windows-latest
+    needs: public-beta
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download the exact ZIP built by public-beta
+        uses: actions/download-artifact@v4
+        with:
+          name: pornguard-ai-public-beta
+          path: dist
+
+      - name: Verify stable browsers are installed
+        shell: pwsh
+        run: |
+          if (!(Test-Path "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe")) { throw "Microsoft Edge stable is missing on this runner." }
+          if (!(Test-Path "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe")) { throw "Google Chrome stable is missing on this runner." }
+
+      - name: Install browser-test dependencies
+        run: python -m pip install websockets pillow
+
+      - name: Test the exact ZIP in Microsoft Edge
+        run: python tools/browser_zip_model_free_test.py --zip dist/pornguard-ai-0.15.0-public-beta.zip --browser edge --out reports/edge_zip_report.json
+
+      - name: Test the exact ZIP in Google Chrome
+        run: python tools/browser_zip_model_free_test.py --zip dist/pornguard-ai-0.15.0-public-beta.zip --browser chrome --out reports/chrome_zip_report.json
+
+      - name: Upload exact-ZIP browser reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: pornguard-ai-exact-zip-browser-reports
+          path: reports/*.json
+          retention-days: 30
