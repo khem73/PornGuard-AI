@@ -257,5 +257,30 @@
     "public_distribution_authorized": false,
     "training_data_cleared": false,
     "ai_accuracy_established": false
-  }
+  },
+  "engineering_remediation_log": [
+    {
+      "date": "2026-12-26",
+      "scope": "LB-17 user-facing disclosure accuracy; no legal or release-gate status change",
+      "changes": [
+        {
+          "file": "extension/onboarding.html",
+          "commit": "8a6c2d6b39250b96fec6bd528e4f0dcb9a75aed7",
+          "detail": "Replaced the inaccurate claim that adult sites and words are already blocked with an accurate statement that only user-configured website and keyword rules are blocked; retained the separate local image-check explanation."
+        },
+        {
+          "file": "legal-review/CHROME_WEB_STORE_PRIVACY_DECLARATIONS.md",
+          "commit": "acf1923fb2327692cb50e6d05dc6713d004dae2d",
+          "detail": "Clarified that PornGuard does not receive page content, media bytes, page URLs or verdicts at a PornGuard-operated server, while original media hosts may receive IP address, requested media URL and User-Agent."
+        },
+        {
+          "file": "legal-review/EDGE_ADDONS_PRIVACY_DECLARATIONS.md",
+          "commit": "07f940c2110f485b7bc84e0c6b14509e316f5271",
+          "detail": "Applied the same original-host metadata clarification to the Edge Add-ons privacy draft."
+        }
+      ],
+      "validation": "GitHub commits confirmed. No CI run was triggered for these commits and the changed documents have not yet been revalidated by the release workflow.",
+      "status": "DOCUMENTATION ACCURACY IMPROVED; LB-17 REMAINS PARTIAL; PUBLIC DISTRIBUTION NOT AUTHORIZED"
+    }
+  ]
 }
