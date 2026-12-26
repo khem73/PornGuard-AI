@@ -18,7 +18,7 @@ The model-free manifest does not request offscreen.
 - The page title is inspected only when title-keyword rules are configured.
 - Visible, non-editable page text is inspected only when visible-text keyword rules are configured. Form controls and editable content are excluded; scans are bounded to 5,000 text nodes.
 - Image/video elements may be enumerated. When media checking is enabled, image URL strings can be sent locally to the extension service worker, which returns an unavailable result. The model-free path does not fetch media bytes for classification and does not create AI verdicts.
-- The extension does not read form fields, passwords, private messages or keystrokes.
+- The extension does not access browser password-manager data or form-control values. However, when you enable visible-text keyword rules, it processes visible non-editable text rendered in the page. That can include text displayed inside a signed-in website area, such as message-like content, if the site renders it as ordinary page text. Do not enable visible-text rules on pages where you do not want that text scanned.
 
 ## Network
 
