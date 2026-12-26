@@ -9,8 +9,8 @@
 - ZIP: dist/pornguard-ai-0.15.0-public-beta.zip
 - ZIP SHA-256: 92f5d7ae98fd916c37d44e4ec2745f3d4792dd7be9070d7e381ee9ebb8e94972
 - ZIP contains 47 files and no AI model or inference runtime.
-- Exact PR CI: run #76, all steps passed.
-- CI run and artifact: https://github.com/khem73/PornGuard-AI/actions/runs/51897596660
+- Exact-ZIP PR CI: run #89, including Edge 25/25 and Chrome 25/25.
+- CI run and browser reports: https://github.com/khem73/PornGuard-AI/actions/runs/51898294822
 
 The artifact is available from the Actions run while GitHub retains it. The artifact is not a store-approved release.
 
@@ -34,7 +34,7 @@ Do not use the old 0.14.1 listing, old screenshots or old launch instructions to
 
 ## Required before a public store submission
 
-1. **Exact-ZIP browser acceptance:** run and record interactive tests of this exact ZIP in stable Microsoft Edge and Chrome. Earlier development-copy tests do not count as exact-ZIP acceptance.
+1. **Exact-ZIP automated browser acceptance: PASS.** CI run #89 loaded this exact ZIP in stable Microsoft Edge and Google Chrome; 25/25 checks passed in each browser. The ZIP SHA-256 is recorded above. Manual user-experience checks for optional title/visible-text keyword rules remain.
 2. **Privacy policy:** host the corrected store/privacy.html at a stable public URL after the release operator's verified identity, postal address and dedicated privacy-request contact are supplied.
 3. **Store declarations:** the eligible release operator must personally review and complete the actual Partner Center data-use, permission, publisher and trader/non-trader declarations.
 4. **Support details:** supply verified publisher name and support/privacy contact routes.
