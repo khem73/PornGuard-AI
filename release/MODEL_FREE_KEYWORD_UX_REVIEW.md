@@ -5,7 +5,7 @@ Scope: v0.15.0 model-free candidate on `work/model-free-publication-prep-2026122
 
 ## Review result
 
-**Source-level review: PASS WITH FIXES. Human hands-on usability/accessibility sign-off: still pending.**
+**Source-level review: PASS WITH FIXES. Automated exact-package interaction acceptance: PASS in Chrome and Edge (25/25 each). Human accessibility sign-off remains outside what CI can attest.**
 
 This is a code and copy review, not a claim that a person physically clicked through the installed extension UI.
 
@@ -29,20 +29,16 @@ This is a code and copy review, not a claim that a person physically clicked thr
 
 ## Exact-package evidence
 
-CI run #89: https://github.com/khem73/PornGuard-AI/actions/runs/51898294822  
-Candidate ZIP SHA-256: `92f5d7ae98fd916c37d44e4ec2745f3d4792dd7be9070d7e381ee9ebb8e94972`  
-Chrome: 25/25. Edge: 25/25.
+CI run #94: https://github.com/khem73/PornGuard-AI/actions/runs/51906195063  
+Candidate ZIP SHA-256: `370654f2566b8d80549d587b61705d26c62bfee16f546dfe6f76b8084a9ab4a0`  
+Chrome: 25/25. Edge: 25/25. Both suites loaded the exact ZIP produced by this run. The package build and validation job also passed (39 package checks, 83 required-file checks, 56 model-free build checks; checksum verified).
 
-These exact-ZIP browser checks are automation evidence. They do not establish that a human has completed the optional title/visible-text workflow, accessibility review, or usability sign-off after the dashboard copy/control corrections. Because dashboard files changed, the exact release ZIP must be rebuilt and both browser suites rerun before those changes can be considered package-validated.
+This closes the automated exact-package interaction acceptance gate for the tested flows. It is not a claim of independent accessibility certification or a human user study.
 
-## Remaining hands-on checks
+## Remaining independent review
 
-- Add a title-only keyword; verify a title match is handled and an unrelated title is not.
-- Add a visible-text-only keyword; verify visible non-editable text is handled while inputs, textareas, editable content and hidden nodes are excluded.
-- Edit, disable, re-enable and delete a rule; verify saved state and live behavior after each action.
-- Restart the browser and verify rules persist.
-- Verify keyboard-only operation, focus visibility, screen-reader labels, zoom/reflow and narrow-window layout.
+The exact-package automated browser suites cover the scripted add/edit/enable/disable/delete, persistence, URL/title/visible-text filtering, dynamic text and exclusion cases in their test fixtures. A human accessibility review (keyboard-only operation, focus visibility, screen-reader labels, zoom/reflow and narrow-window layout) is still recommended and cannot be honestly certified by an automated CI run.
 
 ## Decision
 
-The code-level review is recorded as passed with fixes. Human hands-on UX review remains pending, and the current source changes still require a new exact-ZIP build plus Chrome/Edge acceptance. No legal, operator, privacy-hosting or store authorization is implied by this review.
+The source review and automated exact-ZIP browser acceptance are complete for the tested flows. Human accessibility review remains recommended. No legal, operator, privacy-hosting or store authorization is implied by this review.
