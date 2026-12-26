@@ -108,8 +108,8 @@ jobs:
       - name: Verify stable browsers are installed
         shell: pwsh
         run: |
-          if (!(Test-Path "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe")) { throw "Microsoft Edge stable is missing on this runner." }
-          if (!(Test-Path "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe")) { throw "Google Chrome stable is missing on this runner." }
+          if (!(Test-Path "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe")) { throw "Microsoft Edge stable is missing on this runner." }
+          if (!(Test-Path "C:\Program Files\Google\Chrome\Application\chrome.exe")) { throw "Google Chrome stable is missing on this runner." }
 
       - name: Install browser-test dependencies
         run: python -m pip install websockets pillow
