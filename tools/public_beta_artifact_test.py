@@ -328,7 +328,7 @@ def main() -> int:
                 "sentenceInput": "Confirmation sentence",
             }
             for field_id, accessible_name in accessible_fields.items():
-                field_pattern = rf'<(?:input|select|textarea)\\b[^>]*id="{re.escape(field_id)}"[^>]*aria-label="{re.escape(accessible_name)}"'
+                field_pattern = rf'<(?:input|select|textarea)[^>]*id="{re.escape(field_id)}"[^>]*aria-label="{re.escape(accessible_name)}"'
                 check(f"dashboard field {field_id} has an accessible name",
                       bool(re.search(field_pattern, dashboard)))
             check("dashboard navigation landmark has an accessible name",
