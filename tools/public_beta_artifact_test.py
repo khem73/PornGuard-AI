@@ -305,7 +305,7 @@ def main() -> int:
         if os.path.isfile(dashboard_path):
             dashboard = open(dashboard_path, encoding="utf-8").read()
             visible_scope_default_off = bool(re.search(
-                r'<input type="checkbox" value="visible_text" class="kwScope"\\s*/>',
+                r'<input type="checkbox" value="visible_text" class="kwScope"\s*/>',
                 dashboard,
             ))
             check("visible-text keyword scope is opt-in by default", visible_scope_default_off)
