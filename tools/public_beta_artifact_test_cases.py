@@ -6,6 +6,7 @@ Run from guardian/:  python tools/public_beta_artifact_test_cases.py
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import os
@@ -18,8 +19,13 @@ import zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.dirname(HERE)
 VALIDATOR = os.path.join(HERE, "public_beta_artifact_test.py")
-REAL_ZIP = os.path.join(BASE, "dist", "pornguard-ai-0.14.1-public-beta.zip")
-REAL_MANIFEST = os.path.join(BASE, "dist", "pornguard-ai-0.14.1-public-beta-build-manifest.json")
+_parser = argparse.ArgumentParser()
+_parser.add_argument("--zip", default=os.path.join(BASE, "dist", "pornguard-ai-0.14.1-public-beta.zip"))
+_parser.add_argument("--manifest", default=os.path.join(BASE, "dist", "pornguard-ai-0.14.1-public-beta-build-manifest.json"))
+_parser.add_argument("--expected-version", default="0.14.1")
+_args = _parser.parse_args()
+REAL_ZIP = os.path.abspath(_args.zip)
+REAL_MANIFEST = os.path.abspath(_args.manifest)
 
 _src = zipfile.ZipFile(REAL_ZIP)
 REAL_MEMBERS = {i.filename: _src.read(i.filename) for i in _src.infolist()}
@@ -33,6 +39,7 @@ def run_validator(zip_path, manifest_path=None):
     cmd = [sys.executable, VALIDATOR, "--zip", zip_path]
     if manifest_path is not None:
         cmd += ["--manifest", manifest_path]
+    cmd += ["--expected-version", _args.expected_version]
     r = subprocess.run(cmd, capture_output=True, text=True)
     return r.returncode, r.stdout + r.stderr
 
