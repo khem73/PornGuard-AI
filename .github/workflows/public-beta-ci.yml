@@ -51,8 +51,12 @@ jobs:
           --manifest dist/pornguard-ai-0.15.0-public-beta-build-manifest.json
           --expected-version 0.15.0
 
-      - name: Run artifact validator negative cases
-        run: python tools/public_beta_artifact_test_cases.py
+      - name: Run artifact validator negative cases against the exact 0.15.0 ZIP
+        run: >-
+          python tools/public_beta_artifact_test_cases.py
+          --zip dist/pornguard-ai-0.15.0-public-beta.zip
+          --manifest dist/pornguard-ai-0.15.0-public-beta-build-manifest.json
+          --expected-version 0.15.0
 
       - name: Run model-free background tests
         run: node tools/model_free_bg_test.mjs
@@ -69,7 +73,7 @@ jobs:
       - name: Verify SHA-256
         run: |
           cd dist
-          sha256sum -c pornguard-ai-0.15.0-public-beta.zip.sha256
+          sha256sum -c pornguard-ai-0.14.1-public-beta.zip.sha256
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
