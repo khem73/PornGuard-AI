@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { createProvider } from "../extension/model_first_party.js";
 import { createProvider as createRuntimeProvider, isAllowlistedProvider, allowlistedProviderMetadata } from "../extension/provider_factory.js";
 
@@ -122,7 +123,6 @@ await rejectsInvalidBitmapDimensions(Number.POSITIVE_INFINITY, 24);
 
 // Disposal while ONNX session creation is pending must release the late session
 // and reject load(), rather than resurrecting a disposed provider.
-import { createHash } from "node:crypto";
 const modelBytes = new Uint8Array([4, 5, 6, 7]);
 const modelHash = createHash("sha256").update(modelBytes).digest("hex");
 let signalCreateStarted;
