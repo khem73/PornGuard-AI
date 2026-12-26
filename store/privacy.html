@@ -99,17 +99,15 @@
 
 <h2>5. Permissions and why they are needed</h2>
 <ul>
-  <li><code>storage</code>: keep your settings, lists, timer and media memory.</li>
+  <li><code>storage</code>: keep your settings, website and keyword rules, timer state and activity counters.</li>
   <li><code>declarativeNetRequest</code>: block adult sites, add safe search, and show
       the block screen. The browser does the work, not a script.</li>
   <li><code>alarms</code>: keep the timer lock running, so closing a tab does not skip it.</li>
-  <li>Access to all sites: a picture can be on any site, so the block list and the
-      picture check must work on any page you open.</li>
+  <li>Access to all sites: the content script applies URL, title and configured visible-text keyword rules across websites. This model-free beta does not check picture or video content.</li>
 </ul>
 
 <h2>6. Children</h2>
-<p>PornGuard AI is a tool for adults and for parents who protect a shared computer.
-It is not directed at children and it collects no data from anyone.</p>
+<p>PornGuard AI is a content-filtering tool. The extension stores user settings and activity counters locally and may inspect the page fields described in this policy when the corresponding keyword rules are configured. It does not send those details to a PornGuard-operated server.</p>
 
 <h2>7. Changes to this policy</h2>
 <p>If this policy changes, the new text appears on this page with a new date. A change
