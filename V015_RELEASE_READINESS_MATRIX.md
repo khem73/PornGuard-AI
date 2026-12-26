@@ -13,8 +13,8 @@ Date: 26 December 2026
 | Required-file validation | PASS | Public-profile required-file tests 83/83. | None for tested profile. |
 | Model-free development-copy tests | PASS | 56/56 tests. | Not a substitute for browser acceptance of the exact ZIP. |
 | Exact ZIP checksum | PASS | SHA-256 92f5d7ae98fd916c37d44e4ec2745f3d4792dd7be9070d7e381ee9ebb8e94972. | Any package change requires a new checksum. |
-| Chrome exact-ZIP acceptance | NOT RUN | No current CI result for interactive stable Chrome acceptance of this exact ZIP. | Run and preserve exact-SHA test evidence. |
-| Edge exact-ZIP acceptance | NOT RUN | No current CI result for interactive stable Edge acceptance of this exact ZIP. | Run and preserve exact-SHA test evidence. |
+| Chrome exact-ZIP acceptance | PASS | CI run #89 loaded the exact ZIP in stable Chrome; 25/25 checks passed. ZIP SHA-256 92f5d7ae98fd916c37d44e4ec2745f3d4792dd7be9070d7e381ee9ebb8e94972. | Manual optional title/visible-text keyword UX checks remain. |
+| Edge exact-ZIP acceptance | PASS | CI run #89 loaded the exact ZIP in stable Edge; 25/25 checks passed. ZIP SHA-256 92f5d7ae98fd916c37d44e4ec2745f3d4792dd7be9070d7e381ee9ebb8e94972. | Manual optional title/visible-text keyword UX checks remain. |
 | AI image/video accuracy | NOT APPLICABLE TO THIS PACKAGE | No AI model or media inference is included. | A future AI-enabled package needs separate representative accuracy evaluation. |
 | Privacy documentation | PARTIALLY READY | Privacy policy and store drafts now describe URL processing, optional title/visible-text keyword rules, local storage, unavailable media classification and normal browser requests. | Host final policy and complete independent/privacy/store review. |
 | Operator identity and contact | OPEN | Verified operator name, postal address and dedicated privacy-request contact are not in the publication record. | Eligible release operator must supply accurate details. |
@@ -27,4 +27,4 @@ Date: 26 December 2026
 
 **Engineering validation: PASS for the exact v0.15.0 PR candidate ZIP. Public distribution: NOT AUTHORIZED.**
 
-CI success does not establish interactive browser acceptance, legal clearance, store approval or real-world AI accuracy.
+CI success includes automated exact-ZIP browser acceptance, but does not establish legal clearance, store approval or real-world AI accuracy. Optional title/visible-text keyword UX still needs manual review.
