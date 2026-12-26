@@ -29,7 +29,6 @@ The manifest grants access to all websites and injects a content script on all p
 - `storage`: save settings, rules and activity counters.
 - `declarativeNetRequest`: apply packaged and user-configured website blocking rules.
 - `alarms`: schedule local maintenance tasks.
-- `offscreen`: declared by this build's manifest for the extension architecture; no AI model is loaded and no offscreen AI inference runs in this model-free beta.
 - `host_permissions: <all_urls>`: apply site rules and the content script on websites the user visits.
 
 ## Contact and publication
