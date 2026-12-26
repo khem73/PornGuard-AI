@@ -51,3 +51,13 @@ Downloaded-artifact inspection confirmed the package contains no model/runtime/o
 
 
 The exact-ZIP artifact validator now includes explicit regression checks that the visible-text scope is unchecked by default and that its signed-in-page warning is present in the packaged dashboard. The check is in `tools/public_beta_artifact_test.py`; the next CI run will validate this assertion against the rebuilt ZIP.
+
+
+## 2026-12-26 final handoff preparation update
+
+- Added `release/FINAL_RELEASE_HANDOFF_RUNBOOK_2026-12-26.md` to preserve the final sequence after NotSoCompany evidence arrives. That separate evidence task remains unchanged.
+- Added dashboard accessible names for ten static controls, a named navigation landmark, and dialog semantics for the confirmation overlay.
+- Added exact-ZIP regression assertions in `tools/public_beta_artifact_test.py` for those attributes.
+- Source inspection confirms the dashboard changes are present. This is not a human accessibility review.
+- Latest visible successful CI is run #109 on `149e8563800ef053e59de75bd168b93b25453394`; no run for the updated branch head was visible. New accessibility assertions are NOT CI-passed.
+- Public distribution remains unauthorized pending all external publisher, rights, privacy, review, live-host, accessibility and store gates.
