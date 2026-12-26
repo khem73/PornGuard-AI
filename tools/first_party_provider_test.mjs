@@ -120,4 +120,38 @@ await rejectsInvalidBitmapDimensions(Number.NaN, 24);
 await rejectsInvalidBitmapDimensions(32.5, 24);
 await rejectsInvalidBitmapDimensions(Number.POSITIVE_INFINITY, 24);
 
-console.log("first-party provider contract, invalid-output rejection and image bounds: PASS");
+// Disposal while ONNX session creation is pending must release the late session
+// and reject load(), rather than resurrecting a disposed provider.
+import { createHash } from "node:crypto";
+const modelBytes = new Uint8Array([4, 5, 6, 7]);
+const modelHash = createHash("sha256").update(modelBytes).digest("hex");
+let signalCreateStarted;
+const createStarted = new Promise(resolve => { signalCreateStarted = resolve; });
+let finishCreate;
+const pendingCreate = new Promise(resolve => { finishCreate = resolve; });
+let lateSessionReleased = false;
+const racing = createProvider({
+  artifactStatus: "evaluated",
+  expectedSha256: modelHash,
+  expectedSize: modelBytes.byteLength,
+  chrome: { runtime: { getURL: value => value } },
+  fetch: async () => ({ ok: true, arrayBuffer: async () => modelBytes.buffer }),
+  ort: {
+    env: { wasm: {} },
+    Tensor: FakeTensor,
+    InferenceSession: { create: () => { signalCreateStarted(); return pendingCreate; } },
+  },
+});
+const racingLoad = racing.load();
+await createStarted;
+await racing.dispose();
+finishCreate({
+  inputNames: ["pixels"],
+  outputNames: ["probabilities"],
+  release: async () => { lateSessionReleased = true; },
+});
+await assert.rejects(racingLoad, /provider-disposed/);
+assert.equal(lateSessionReleased, true);
+assert.equal(racing.isReady(), false);
+
+console.log("first-party provider contract, invalid-output rejection, image bounds and disposal race: PASS");
