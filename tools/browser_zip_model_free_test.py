@@ -49,7 +49,7 @@ async def run_checks(report, zip_path, browser_kind, headless):
         manifest["permissions"] = test_permissions
         with open(manifest_path, "w", encoding="utf-8") as fh:
             json.dump(manifest, fh, indent=2)
-            fh.write("\\n")
+            fh.write("\n")
     report["test_harness"] = {"temporary_test_only_permission": "declarativeNetRequestFeedback"}
 
     profile_root = os.path.join(tempfile.mkdtemp(prefix=f"pgzip-{browser_kind}-"), "browser")
