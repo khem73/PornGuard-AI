@@ -119,6 +119,10 @@ export function createProvider(deps = {}) {
     const active = await load();
     const bytes = readBytes(message);
     const bitmap = await bitmapFactory(new Blob([bytes], { type: message?.mime || "image/jpeg" }));
+    if (disposed) {
+      bitmap.close?.();
+      throw new Error("provider-disposed");
+    }
     let pixels;
     const prepStart = performance.now();
     try {
@@ -136,8 +140,11 @@ export function createProvider(deps = {}) {
     const tensor = new ort.Tensor("float32", pixels, [1, 3, FIRST_PARTY_INPUT_SIZE, FIRST_PARTY_INPUT_SIZE]);
     const inferenceStart = performance.now();
     let outputs;
-    try { outputs = await active.run({ pixels: tensor }); }
-    finally { tensor.dispose?.(); }
+    try {
+      if (disposed) throw new Error("provider-disposed");
+      outputs = await active.run({ pixels: tensor });
+      if (disposed) throw new Error("provider-disposed");
+    } finally { tensor.dispose?.(); }
     const inferenceMs = performance.now() - inferenceStart;
     const output = outputs?.probabilities;
     if (!output || output.dims?.length !== 2 || output.dims[0] !== 1 ||
