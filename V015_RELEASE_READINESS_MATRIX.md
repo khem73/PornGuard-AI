@@ -39,3 +39,12 @@ CI success includes automated exact-ZIP browser acceptance, but does not establi
 A separate candidate-specific manual disposition is recorded in [MODEL_FREE_BLOCKER_DISPOSITION_2026-12-26.md](MODEL_FREE_BLOCKER_DISPOSITION_2026-12-26.md). It distinguishes model/data/runtime items that are not present in this ZIP from repository-wide or operator obligations that remain open. It deliberately does not amend the AI-enabled candidate's master blocker register and does not treat the training-data task as closed.
 
 **Scoped outcome remains unchanged:** model-free engineering validation PASS; public distribution NOT AUTHORIZED pending verified operator/contact details, the operator's own store declarations, and remaining provenance/privacy review.
+
+
+## Latest privacy-scope revision and exact-package CI — 26 December 2026
+
+The dashboard now leaves the optional visible-text keyword scope unchecked for newly created rules and displays an adjacent warning that enabled scanning may include message-like text rendered in signed-in page areas. Privacy disclosures, Edge data-use/permission drafts and store listing drafts were updated to match. Existing saved keyword rules are not silently rewritten.
+
+CI run #106 passed on source commit `16ef14b01a3e68e6acf52e9f181192b0beeab061`: exact ZIP SHA-256 `5781331ce7d507c8fd276e6e229e8420ece64400e160cc1c12275751fea52297`, 47 files, package checks 39/39, negative cases 16/16, background 33/33, signed-update 24/24, required files 83/83, model-free build 56/56, Chrome exact-ZIP 25/25, Edge exact-ZIP 25/25. Run: https://github.com/khem73/PornGuard-AI/actions/runs/51910253988.
+
+Downloaded-artifact inspection confirmed the package contains no model/runtime/offscreen files, its manifest has no offscreen permission, and the new visible-text scope is unchecked by default with its warning present. This is an engineering pass only. Privacy hosting, operator declarations, human accessibility, rights review and store certification remain open.
