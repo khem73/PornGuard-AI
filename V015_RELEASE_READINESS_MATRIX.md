@@ -4,7 +4,7 @@ Date: 26 December 2026
 
 | Area | Status | Evidence | Remaining condition |
 |---|---|---|---|
-| Public-profile build | PASS | CI run #76 built the exact PR candidate ZIP with 47 files. | None for the tested source commit. |
+| Public-profile build | PASS | CI run #89 built and validated the exact PR candidate ZIP with 47 files. | None for the tested source commit. |
 | Model/runtime exclusion | PASS | Package inspection 39/39; no model weights, ONNX Runtime, WASM runtime or offscreen permission. | Do not market this package as AI image/video detection. |
 | ZIP integrity and manifest | PASS | ZIP inspection 39/39, manifest and member hashes match, CRC checks pass. | Rebuild and revalidate any changed package. |
 | Negative artifact tests | PASS | 16/16 invalid-package cases rejected. | None for tested cases. |
@@ -13,10 +13,10 @@ Date: 26 December 2026
 | Required-file validation | PASS | Public-profile required-file tests 83/83. | None for tested profile. |
 | Model-free development-copy tests | PASS | 56/56 tests. | Not a substitute for browser acceptance of the exact ZIP. |
 | Exact ZIP checksum | PASS | SHA-256 92f5d7ae98fd916c37d44e4ec2745f3d4792dd7be9070d7e381ee9ebb8e94972. | Any package change requires a new checksum. |
-| Chrome exact-ZIP acceptance | PASS | CI run #89 loaded the exact ZIP in stable Chrome; 25/25 checks passed. ZIP SHA-256 92f5d7ae98fd916c37d44e4ec2745f3d4792dd7be9070d7e381ee9ebb8e94972. | Manual optional title/visible-text keyword UX checks remain. |
-| Edge exact-ZIP acceptance | PASS | CI run #89 loaded the exact ZIP in stable Edge; 25/25 checks passed. ZIP SHA-256 92f5d7ae98fd916c37d44e4ec2745f3d4792dd7be9070d7e381ee9ebb8e94972. | Manual optional title/visible-text keyword UX checks remain. |
+| Chrome exact-ZIP acceptance | PASS | CI run #89 loaded the exact ZIP in stable Chrome; 25/25 checks passed. ZIP SHA-256 92f5d7ae98fd916c37d44e4ec2745f3d4792dd7be9070d7e381ee9ebb8e94972. | Human hands-on accessibility/usability sign-off remains. |
+| Edge exact-ZIP acceptance | PASS | CI run #89 loaded the exact ZIP in stable Edge; 25/25 checks passed. ZIP SHA-256 92f5d7ae98fd916c37d44e4ec2745f3d4792dd7be9070d7e381ee9ebb8e94972. | Human hands-on accessibility/usability sign-off remains. |
 | AI image/video accuracy | NOT APPLICABLE TO THIS PACKAGE | No AI model or media inference is included. | A future AI-enabled package needs separate representative accuracy evaluation. |
-| Privacy documentation | PARTIALLY READY | Privacy policy and store drafts now describe URL processing, optional title/visible-text keyword rules, local storage, unavailable media classification and normal browser requests. | Host final policy and complete independent/privacy/store review. |
+| Keyword UX source review | PASS WITH FIXES | Dashboard source reviewed for keyword add/edit/delete, scopes, match mode, limits, and model-free messaging. Misleading AI model/picture claims and model-specific controls were corrected in this PR. | Hands-on human interaction and accessibility review remains. |\n| Privacy documentation | PARTIALLY READY | Privacy policy and store drafts now describe URL processing, optional title/visible-text keyword rules, local storage, unavailable media classification and normal browser requests. | Host final policy and complete independent/privacy/store review. |
 | Operator identity and contact | OPEN | Verified operator name, postal address and dedicated privacy-request contact are not in the publication record. | Eligible release operator must supply accurate details. |
 | Store declarations | OPEN | Draft permission and data-use materials exist. | Eligible release operator must personally complete the live Partner Center declarations. |
 | Contributor/source provenance | PARTIAL | Historical Freebuff attribution and commit history are retained. | Review applicable contributor permissions and third-party source conditions for the exact distribution scope. |
@@ -27,4 +27,4 @@ Date: 26 December 2026
 
 **Engineering validation: PASS for the exact v0.15.0 PR candidate ZIP. Public distribution: NOT AUTHORIZED.**
 
-CI success includes automated exact-ZIP browser acceptance, but does not establish legal clearance, store approval or real-world AI accuracy. Optional title/visible-text keyword UX still needs manual review.
+CI success includes automated exact-ZIP browser acceptance, but does not establish legal clearance, store approval or real-world AI accuracy. The code-level keyword UX review is complete and its model-free messaging defects were corrected. A human hands-on interaction/accessibility review remains; no one should treat static source inspection as a live usability test.
