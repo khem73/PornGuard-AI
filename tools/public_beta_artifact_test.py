@@ -301,6 +301,22 @@ def main() -> int:
                         html_errors.append(f"{os.path.relpath(path, ext_dir)}: missing script {src}")
         check("HTML script references resolve", not html_errors, "; ".join(html_errors[:5]))
 
+        dashboard_path = os.path.join(ext_dir, "dashboard.html")
+        if os.path.isfile(dashboard_path):
+            dashboard = open(dashboard_path, encoding="utf-8").read()
+            visible_scope_default_off = bool(re.search(
+                r'<input type="checkbox" value="visible_text" class="kwScope"\\s*/>',
+                dashboard,
+            ))
+            check("visible-text keyword scope is opt-in by default", visible_scope_default_off)
+            check(
+                "visible-text scan warning is present beside keyword controls",
+                "Visible-text scanning is off by default." in dashboard
+                and "signed-in website areas" in dashboard,
+            )
+        else:
+            check("dashboard present for visible-text privacy checks", False)
+
         config_path = os.path.join(ext_dir, "ai_config.js")
         if os.path.isfile(config_path):
             config = open(config_path, encoding="utf-8").read()
