@@ -1,6 +1,6 @@
 # Public Beta Privacy Notice — 0.15.0 model-free
 
-This beta uses storage, declarativeNetRequest and alarms; it does not request offscreen. Packaged domain rules and URL-keyword rules are applied locally. Page titles and visible, non-editable page text are inspected only when the user configures the corresponding keyword rules; visible-text scans exclude form controls and editable content and are limited to 5,000 text nodes.
+This beta uses storage, declarativeNetRequest and alarms; it does not request offscreen. Packaged domain rules and URL-keyword rules are applied locally. Page titles are inspected only when title-keyword rules are configured. Visible, non-editable page text is inspected only when the user enables the optional visible-text keyword scope, which is off by default; visible-text scans exclude form controls and editable content and are limited to 5,000 text nodes. They may include message-like text rendered inside signed-in website areas; leave the scope off on pages where you do not want it scanned.
 
 Image and video elements may be enumerated. Image URL strings may be passed locally to the extension service worker to return an unavailable result, but media bytes are not fetched for classification. AI image and video inference are unavailable, and unchecked media must not be treated as safe.
 
