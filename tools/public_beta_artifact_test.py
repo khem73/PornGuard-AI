@@ -71,6 +71,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--zip", dest="zip_path", default=DEFAULT_ZIP)
     parser.add_argument("--manifest", dest="manifest_path", default=DEFAULT_MANIFEST)
+    parser.add_argument("--expected-version", default="0.14.1", help="expected extension version in the ZIP manifest")
     args = parser.parse_args()
 
     zip_path = os.path.abspath(args.zip_path)
@@ -219,7 +220,7 @@ def main() -> int:
         check("manifest has no wasm-unsafe-eval CSP", "wasm-unsafe-eval" not in csp)
         check("manifest CSP is script-src self object-src self", csp == "script-src 'self'; object-src 'self'", csp)
         check("manifest name identifies model-free beta", "Model-Free" in manifest.get("name", ""), manifest.get("name", ""))
-        check("manifest version is 0.14.1", manifest.get("version") == "0.14.1", manifest.get("version", ""))
+        check(f"manifest version is {args.expected_version}", manifest.get("version") == args.expected_version, manifest.get("version", ""))
         desc = manifest.get("description", "")
         desc_l = desc.lower()
         check("manifest description states AI image detection unavailable",
