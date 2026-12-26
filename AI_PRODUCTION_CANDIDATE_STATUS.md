@@ -191,3 +191,24 @@ The controlling 20-item register classifies 5 items as closed with evidence, 14 
 The browser tests establish package integrity, runtime loading/inference execution, consent/privacy controls, restart behavior, and tested UI contracts. They use synthetic test inputs and do not establish real-world classification accuracy, false-positive/false-negative rates, or representative detection performance. The publisher's commercial redistribution permission applies to the exact model weights and does not independently clear underlying training images or the complete PornGuard AI project.
 
 **Status remains: TECHNICAL REVIEW CANDIDATE — NOT AUTHORIZED FOR PUBLIC PRODUCTION DISTRIBUTION.** Keep `public_distribution_authorized=false`, `training_data_cleared=false`, and `ai_accuracy_established=false` until actual evidence and required reviews support changing them.
+
+## 13. Artifact digest reconciliation and current branch audit — 26 December 2026
+
+A fresh inspection of workflow run #119 (ID `51706656291`) and all three job logs confirms the following distinct hashes:
+
+- Candidate extension ZIP SHA-256, reported by the candidate builder and exact-package inspector: `82c2b81267c08478b907b5e202d2d3a5687752b117bf341d9a0be2bdbff41f01`.
+- GitHub Actions uploaded artifact-container digest, containing the candidate ZIP and companion files: `dc1e9edeabfe120ae359b8f0edcb02fbc8163433f601d6e5b56660668bf11b57`.
+- Chrome and Edge each downloaded the same Actions artifact-container digest and each browser test reported 31 passed checks. The browser-report files are separate outputs and naturally have their own different upload digests.
+
+The three jobs and every substantive step in run #119 completed successfully. The build log confirms 15/15 message-boundary checks, 8/8 manifest checks, 7/7 privacy-disclosure checks, exact-package inspection PASS, and both authorization flags false. The browser logs independently confirm 31 passed checks in Chrome and 31 in Edge.
+
+The current candidate branch head is now `44752f51f6e165ecef162114a5dd2349662b9c2e`. A compare against the tested source `9309ceb61b3337b4cc9340a41b39b69c0d53c08f` shows five intervening commits affecting only:
+- `AI_PRODUCTION_CANDIDATE_STATUS.md`
+- `FINAL_MASTER_BLOCKER_REGISTER.json`
+- `legal-review/AI_TOOL_TERMS_FINAL_REPORT.md`
+- `legal-review/DATA_FLOW_AND_RETENTION_REPORT.md`
+- `legal-review/LB02_EVIDENCE_RECONCILIATION_COMPLETION_2026-12-25.md`
+
+No extension runtime, provider, model, build script, or test harness files changed in those five commits. Therefore run #119 remains valid evidence for the unchanged runtime candidate, but it is not a fresh workflow run on the current documentation/register head.
+
+**Final technical finding:** exact NotSoSafety candidate build and exact-ZIP Chrome/Edge acceptance are PASS on tested source `9309ceb61b3337b4cc9340a41b39b69c0d53c08f`. Current branch runtime is unchanged since that test. The candidate remains a review-only artifact. These tests do not measure representative real-world accuracy and do not authorize public distribution.
