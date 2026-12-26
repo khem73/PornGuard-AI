@@ -83,7 +83,7 @@
   <li>Visible page text when you configure visible-text keyword rules. The content script excludes form controls and editable content and limits each scan to 5,000 text nodes.</li>
   <li>Image and video elements may be counted for status reporting, but this model-free beta does not fetch their media bytes or classify their content.</li>
 </ul>
-<p>The extension does not read form fields, passwords, private messages or keystrokes. When visible-text keyword rules are enabled, it does inspect visible non-editable page text as described above. It does not retrieve a browsing-history list.</p>
+<p>The extension does not access browser password-manager data or form-control values. However, when you enable visible-text keyword rules, it processes visible non-editable text rendered in the page. That can include text displayed inside a signed-in website area, such as message-like content, if the site renders it as ordinary page text. Do not enable visible-text rules on pages where you do not want that text scanned. When visible-text keyword rules are enabled, it does inspect visible non-editable page text as described above. It does not retrieve a browsing-history list.</p>
 
 <h2>3. What PornGuard AI sends</h2>
 <p>The extension does not send page content, page addresses, keyword matches, settings or activity records to a PornGuard-operated server. The packaged block list ships inside the extension; remote block-list updates are disabled in this candidate. The browser still makes ordinary network requests to websites you choose to visit, and those websites receive the request information inherent to normal browsing.</p>
