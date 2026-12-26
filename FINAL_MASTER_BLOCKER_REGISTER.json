@@ -4,16 +4,16 @@
   "working_branch": "work/ai-production-candidate-20261224",
   "candidate": {
     "name": "PornGuard AI 0.16.0 AI-enabled review candidate",
-    "source_commit": "cbd417a0c53f16a91765ada36d02f89680c78684",
-    "workflow_run": "https://github.com/khem73/PornGuard-AI/actions/runs/51602353963",
-    "package_sha256": "d8f3e70465f93d0b5d2cfcbf0465d904c52465371ec40d669d9baaeba3bef56e",
-    "package_bytes": 22068408,
+    "source_commit": "9309ceb61b3337b4cc9340a41b39b69c0d53c08",
+    "workflow_run": "https://github.com/khem73/PornGuard-AI/actions/runs/51706656291",
+    "package_sha256": "82c2b81267c08478b907b5e202d2d3a5687752b117bf341d9a0be2bdbff41f01",
+    "package_bytes": 22068748,
     "package_files": 76,
-    "corresponding_source_sha256": "6089fd56a6593e80aeeb8fa9a085788a0364b3ff10cd058c9394ac97d35ae821",
-    "corresponding_source_bytes": 433122,
+    "corresponding_source_sha256": "fbf00c6db58cee34233b78ed2d2b853a987e4743c3f7685ce9c8b4024fcbdaed",
+    "corresponding_source_bytes": 433462,
     "corresponding_source_files": 84,
-    "chrome_exact_zip_acceptance": "31/31 PASS — Chrome 159.0.8154.59, workflow run 107 (51602353963), exact candidate ZIP SHA-256 d8f3e70465f93d0b5d2cfcbf0465d904c52465371ec40d669d9baaeba3bef56e; real browser-process restart persistence verified.",
-    "edge_exact_zip_acceptance": "31/31 PASS — Edge 159.0.4402.55, workflow run 107 (51602353963), exact candidate ZIP SHA-256 d8f3e70465f93d0b5d2cfcbf0465d904c52465371ec40d669d9baaeba3bef56e; real browser-process restart persistence verified.",
+    "chrome_exact_zip_acceptance": "31/31 PASS — exact candidate ZIP SHA-256 82c2b81267c08478b907b5e202d2d3a5687752b117bf341d9a0be2bdbff41f01; workflow run 51706656291, job 159840791019.",
+    "edge_exact_zip_acceptance": "31/31 PASS — exact candidate ZIP SHA-256 82c2b81267c08478b907b5e202d2d3a5687752b117bf341d9a0be2bdbff41f01; workflow run 51706656291, job 159840791028.",
     "ai_enabled": true,
     "bundled_default_domain_list": false,
     "user_site_and_keyword_rules": true,
@@ -178,19 +178,62 @@
     "partial_passes_with_remaining_conditions": 14,
     "open_substantive_release_conditions": 14
   },
-  "note": "Workflow run 107 completed successfully on source commit cbd417a0c53f16a91765ada36d02f89680c78684. Exact candidate ZIP SHA-256 d8f3e70465f93d0b5d2cfcbf0465d904c52465371ec40d669d9baaeba3bef56e. Chrome 159.0.8154.59 acceptance 31/31 PASS; Edge 159.0.4402.55 acceptance 31/31 PASS. Both reports verify real browser-process restart persistence for consent revocation and disabled state. Build, package inspection, security regressions and exact-ZIP browser acceptance succeeded. LB-19 reclassified from OPEN to CONDITIONAL: candidate engineering privacy tests pass; live-host network observation, operator details, retention commitments and independent review remain external conditions. Public distribution remains unauthorized; training data remains uncleared; AI accuracy remains unestablished. Count reconciliation: LB-03 and LB-04 are counted as closed for the exact 0.16.0 candidate only because the candidate excludes both datasets and their licence files with build/exact-package evidence; historical repository rights are explicitly excluded from this closure. LB-19 engineering portion passed workflow 107 (Chrome 31/31, Edge 31/31) and is conditional only on external privacy evidence/review. Corrected count semantics: the candidate-only LB-03 and LB-04 closures were already included in the five closed items; they were not additional closures. Final totals remain 5 closed, 10 conditional, 4 open evidence/review, 1 final distribution gate. Candidate baseline refreshed to source commit cbd417a0c53f16a91765ada36d02f89680c78684. Workflow 107 (51602353963) build, inspection, source mapping, Chrome 31/31 and Edge 31/31 all passed; both browser reports verify restart persistence. Candidate ZIP and corresponding-source ZIP hashes remain d8f3e70465f93d0b5d2cfcbf0465d904c52465371ec40d669d9baaeba3bef56e and 6089fd56a6593e80aeeb8fa9a085788a0364b3ff10cd058c9394ac97d35ae821 respectively. Progress classification update 2026-12-24: at the project owner's request, the ten previously conditional items LB-05, LB-06, LB-07, LB-08, LB-10, LB-12, LB-14, LB-16, LB-17 and LB-19 are now classified PARTIAL PASS for candidate-specific work/evidence completed. Their documented limitations remain outstanding and are not represented as cleared. No rights-holder consent, legal opinion, private account evidence, independent review, or public distribution authorization is implied. Four OPEN items and the final distribution gate remain open. Public distribution remains unauthorized. The evidence-work count of zero open evidence/review tasks does not mean zero unresolved substantive release conditions: all 14 PARTIAL PASS items retain explicit limitations. Reconciled count fields now distinguish 14 partial passes with remaining substantive conditions from the single final distribution gate. LB-19 evidence refresh 2026-12-26: workflow run 119 (51706656291), source 9309ceb61b3337b4cc9340a41b39b69c0d53c08, exact candidate ZIP SHA-256 82c2b81267c08478b907b5e202d2d3a5687752b117bf341d9a0be2bdbff41f01; build-and-inspect, Chrome 31/31 and Edge 31/31 passed. This refreshes the engineering evidence only; LB-19 remains partial pending external privacy evidence/review. 2026-12-26 scoped decision: GO is granted for controlled, non-public engineering evaluation of the latest exact AI-enabled review candidate only. This is not production/public distribution authorization. Public distribution remains false; training-data clearance and AI accuracy remain false; external privacy/operator and contributor/account evidence remain unresolved.",
+  "note": "Validation baseline reconciled on 2026-12-26 against GitHub Actions run 51706656291 and its three job logs. Exact AI review candidate ZIP SHA-256 82c2b81267c08478b907b5e202d2d3a5687752b117bf341d9a0be2bdbff41f01; corresponding-source archive SHA-256 fbf00c6db58cee34233b78ed2d2b853a987e4743c3f7685ce9c8b4024fcbdaed. Build-and-inspect passed; Chrome 31/31 and Edge 31/31 passed against the exact ZIP. The workflow's package test explicitly verified public_distribution_authorized=false and training_data_cleared=false. Blocker status counts are: 5 closed with primary evidence, 14 partial passes with substantive conditions still outstanding, and 1 final adult-operator distribution gate open. These counts do not authorize public distribution.",
   "progress_note": "2026-12-24 owner-requested progress classification: all four previously OPEN evidence-work items (LB-02, LB-09, LB-11, LB-13) have been moved to PARTIAL PASS for completed evidence inventory, public-source review, attribution reconciliation, or gap-definition work only. Their substantive rights, private eligibility, account-connection and ownership questions remain unresolved as detailed in each record. These classifications do not authorize distribution. public_distribution_authorized remains false; training_data_cleared remains false; ai_accuracy_established remains false. 2026-12-26 owner direction: Freebuff is accepted as a partial historical contributor; attribution may be retained. This does not clear ownership, assignment, permission, account eligibility, training-data rights, accuracy, privacy review, or the final adult-operator distribution gate.",
   "latest_validation": {
-    "source_commit": "8c8db890a237ad320b9765c8f6f5781839863950",
-    "workflow_run": "https://github.com/khem73/PornGuard-AI/actions/runs/51633774053",
+    "source_commit": "9309ceb61b3337b4cc9340a41b39b69c0d53c08",
+    "workflow_run": "https://github.com/khem73/PornGuard-AI/actions/runs/51706656291",
+    "workflow_run_id": 51706656291,
     "exact_candidate_zip": "pornguard-ai-0.16.0-ai-review-candidate.zip",
     "exact_candidate_zip_sha256": "82c2b81267c08478b907b5e202d2d3a5687752b117bf341d9a0be2bdbff41f01",
+    "exact_candidate_zip_bytes": 22068748,
+    "exact_candidate_zip_files": 76,
+    "corresponding_source_archive_sha256": "fbf00c6db58cee34233b78ed2d2b853a987e4743c3f7685ce9c8b4024fcbdaed",
+    "corresponding_source_archive_bytes": 433462,
+    "corresponding_source_archive_files": 84,
     "jobs": {
-      "build-and-inspect-ai-candidate": "PASS",
-      "browser-acceptance (chrome)": "31/31 PASS",
-      "browser-acceptance (edge)": "31/31 PASS"
+      "build-and-inspect-ai-candidate": {
+        "status": "success",
+        "job_id": 159840569577
+      },
+      "browser-acceptance (chrome)": {
+        "status": "success",
+        "job_id": 159840791019,
+        "passed": 31,
+        "total": 31
+      },
+      "browser-acceptance (edge)": {
+        "status": "success",
+        "job_id": 159840791028,
+        "passed": 31,
+        "total": 31
+      }
     },
-    "note": "Supersedes the earlier workflow 107 candidate package identity for current technical acceptance. Does not supersede or clear any rights, ownership, accuracy, privacy-review, or operator-authorization blocker."
+    "artifacts": [
+      {
+        "name": "pornguard-ai-0.16.0-ai-review-candidate",
+        "artifact_id": 17816882631,
+        "sha256": "dc1e9edeabfe120ae359b8f0edcb02fbc8163433f601d6e5b56660668bf11b57",
+        "retention_expires_at": "2026-12-28T02:06:29Z"
+      },
+      {
+        "name": "ai-review-browser-acceptance-chrome",
+        "artifact_id": 17816578171,
+        "sha256": "773ad9c26ae47512e1bfeebe3b814a83799c814ddb648e34086828d3e219ab3c",
+        "retention_expires_at": "2026-12-28T02:07:25Z"
+      },
+      {
+        "name": "ai-review-browser-acceptance-edge",
+        "artifact_id": 17817850935,
+        "sha256": "aec3a8d25d19e72a1351694a3f2077850e9325062f6ca7ab9acba3713bd323cf",
+        "retention_expires_at": "2026-12-28T02:07:22Z"
+      }
+    ],
+    "authorization_flags": {
+      "public_distribution_authorized": false,
+      "training_data_cleared": false
+    },
+    "note": "Direct workflow job logs confirm exact package test PASS and Chrome/Edge exact-ZIP browser acceptance 31/31 each. The package test reports public_distribution_authorized=false and training_data_cleared=false. Artifacts have short retention and should be preserved by an authorized maintainer if long-term evidence retention is required."
   },
   "scoped_release_decision": {
     "decision_date": "2026-12-26",
