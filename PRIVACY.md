@@ -15,6 +15,7 @@ The manifest grants access to all websites and injects a content script on all p
 - The page title is inspected locally when title keyword rules are configured.
 - Visible non-editable text is inspected locally only when the user configures visible-text keyword rules. Form controls and editable content are excluded; each scan is bounded to 5,000 text nodes.
 - Image and video elements may be enumerated for status reporting. Image URL strings may be passed locally to the extension service worker to receive an unavailable result; they are not sent to a PornGuard server or stored as media verdicts. Media bytes are not fetched for classification. AI image and video detection are unavailable and an unchecked item must not be treated as safe.
+- An upgrade from an earlier model-backed build may leave legacy media-verdict memory in local browser storage until the user clears it. This model-free beta does not use those old verdicts for classification or create new media verdicts.
 
 ## Network activity
 
