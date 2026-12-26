@@ -8,7 +8,7 @@ PornGuard AI — Model-Free Public Beta
 
 ## Short description (max 132 characters)
 
-Blocks listed adult sites and user-configured keyword matches. AI media checks are unavailable.
+Blocks listed adult sites and configured URL, title and page-text keywords. No AI media checks.
 
 ## Single purpose
 
@@ -25,7 +25,7 @@ PornGuard AI 0.15.0 Model-Free Public Beta provides packaged website blocking an
 4. Provides safe-search rules for supported search engines.
 5. Includes Shorts/Reels and category controls where supported by the current settings.
 6. Offers a block screen, timer lock and long-sentence lock.
-7. Supports optional user-configured keyword rules for page titles and visible, non-editable page text. Visible-text scans exclude form controls and editable content and are limited to 5,000 text nodes.
+7. Supports optional user-configured keyword rules for page titles and visible, non-editable page text. Visible-text scans exclude form controls and editable content and are limited to 5,000 text nodes. They may include text a site renders inside signed-in areas, including message-like content; users should leave this scope off on pages where they do not want such text scanned.
 
 **Limitations**
 - No AI model is bundled; AI image detection and video analysis are unavailable.
