@@ -154,4 +154,48 @@ await assert.rejects(racingLoad, /provider-disposed/);
 assert.equal(lateSessionReleased, true);
 assert.equal(racing.isReady(), false);
 
-console.log("first-party provider contract, invalid-output rejection, image bounds and disposal race: PASS");
+// Disposal during image decoding closes the late bitmap and prevents inference.
+let signalDecodeStarted;
+const decodeStarted = new Promise(resolve => { signalDecodeStarted = resolve; });
+let finishDecode;
+const pendingDecode = new Promise(resolve => { finishDecode = resolve; });
+let lateBitmapClosed = false;
+const decoding = createProvider({
+  session: fakeSession,
+  OffscreenCanvas: FakeCanvas,
+  createImageBitmap: () => { signalDecodeStarted(); return pendingDecode; },
+});
+const decodingClassify = decoding.classify({ bytes: new Uint8Array([1]), mime: "image/png" });
+await decodeStarted;
+await decoding.dispose();
+finishDecode({ width: 32, height: 24, close() { lateBitmapClosed = true; } });
+await assert.rejects(decodingClassify, /provider-disposed/);
+assert.equal(lateBitmapClosed, true);
+
+// Disposal during ONNX inference rejects the late output and still disposes its tensor.
+let signalRunStarted;
+const runStarted = new Promise(resolve => { signalRunStarted = resolve; });
+let finishRun;
+const pendingRun = new Promise(resolve => { finishRun = resolve; });
+let inferenceTensorDisposed = false;
+class TrackingTensor extends FakeTensor {
+  dispose() { inferenceTensorDisposed = true; }
+}
+const inferencing = createProvider({
+  session: {
+    inputNames: ["pixels"], outputNames: ["probabilities"],
+    run: () => { signalRunStarted(); return pendingRun; },
+    release: async () => {},
+  },
+  OffscreenCanvas: FakeCanvas,
+  createImageBitmap: async () => ({ width: 32, height: 24, close() {} }),
+  ort: { Tensor: TrackingTensor },
+});
+const inferenceClassify = inferencing.classify({ bytes: new Uint8Array([1]), mime: "image/png" });
+await runStarted;
+await inferencing.dispose();
+finishRun({ probabilities: { dims: [1, 2], data: new Float32Array([0.8, 0.2]) } });
+await assert.rejects(inferenceClassify, /provider-disposed/);
+assert.equal(inferenceTensorDisposed, true);
+
+console.log("first-party provider contract, invalid-output rejection, image bounds and disposal-race guards: PASS");
