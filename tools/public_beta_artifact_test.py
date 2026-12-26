@@ -314,6 +314,30 @@ def main() -> int:
                 "Visible-text scanning is off by default." in dashboard
                 and "signed-in website areas" in dashboard,
             )
+
+            accessible_fields = {
+                "wbSearch": "Search blocked websites",
+                "wbFilter": "Filter blocked websites by status",
+                "wbScopeFilter": "Filter blocked websites by scope",
+                "wbHost": "Website domain to block",
+                "wbImportFile": "Import website rules file",
+                "wbBulk": "Bulk website rules, one domain per line",
+                "weHost": "Trusted website domain",
+                "kwText": "Keyword or phrase",
+                "kwMode": "Keyword matching mode",
+                "sentenceInput": "Confirmation sentence",
+            }
+            for field_id, accessible_name in accessible_fields.items():
+                field_pattern = rf'<(?:input|select|textarea)\\b[^>]*id="{re.escape(field_id)}"[^>]*aria-label="{re.escape(accessible_name)}"'
+                check(f"dashboard field {field_id} has an accessible name",
+                      bool(re.search(field_pattern, dashboard)))
+            check("dashboard navigation landmark has an accessible name",
+                  '<nav aria-label="Dashboard sections">' in dashboard)
+            check("confirmation prompt uses dialog semantics",
+                  bool(re.search(
+                      r'<div class="modal" id="sentenceModal"[^>]*role="dialog"[^>]*aria-modal="true"[^>]*aria-labelledby="sentenceHeading"',
+                      dashboard,
+                  )))
         else:
             check("dashboard present for visible-text privacy checks", False)
 
