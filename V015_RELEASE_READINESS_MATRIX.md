@@ -48,3 +48,6 @@ The dashboard now leaves the optional visible-text keyword scope unchecked for n
 CI run #106 passed on source commit `16ef14b01a3e68e6acf52e9f181192b0beeab061`: exact ZIP SHA-256 `5781331ce7d507c8fd276e6e229e8420ece64400e160cc1c12275751fea52297`, 47 files, package checks 39/39, negative cases 16/16, background 33/33, signed-update 24/24, required files 83/83, model-free build 56/56, Chrome exact-ZIP 25/25, Edge exact-ZIP 25/25. Run: https://github.com/khem73/PornGuard-AI/actions/runs/51910253988.
 
 Downloaded-artifact inspection confirmed the package contains no model/runtime/offscreen files, its manifest has no offscreen permission, and the new visible-text scope is unchecked by default with its warning present. This is an engineering pass only. Privacy hosting, operator declarations, human accessibility, rights review and store certification remain open.
+
+
+The exact-ZIP artifact validator now includes explicit regression checks that the visible-text scope is unchecked by default and that its signed-in-page warning is present in the packaged dashboard. The check is in `tools/public_beta_artifact_test.py`; the next CI run will validate this assertion against the rebuilt ZIP.
