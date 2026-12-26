@@ -2,7 +2,7 @@
 
 **Review date:** 26 December 2026  
 **Candidate:** v0.15.0 model-free candidate in PR #12  
-**Branch head at review:** `0f316a09c5f589be6cd9f3574e359aad04ef2e7d`  
+**Initial source-change commit:** `0f316a09c5f589be6cd9f3574e359aad04ef2e7d`  
 **Scope:** the eight conditions listed in the 26 December review request.  
 **Excluded:** NotSoCompany / NotSoSafety training-data rights and the AI-enabled candidate's training-data blocker. No status in that separate review is changed here.
 
@@ -45,3 +45,10 @@ The validator's regular-expression construction was syntax-checked locally again
 **Still not authorized for public distribution:** stable final policy hosting, verified publisher identity/contact, adult publisher declarations, independent review, remaining rights permissions, live-host network observation, human accessibility review and Edge certification remain outstanding or only partially evidenced.
 
 No store submission, public release, legal approval, independent review or adult publisher attestation is claimed.
+
+
+## Final handoff preparation update
+
+A separate handoff runbook was added at `release/FINAL_RELEASE_HANDOFF_RUNBOOK_2026-12-26.md`. The runbook preserves the NotSoCompany task as a separate final evidence dependency and defines the exact post-response gates. Dashboard source inspection confirms all ten added accessible names, the named navigation landmark and confirmation dialog semantics are present.
+
+The current branch head after adding the handoff runbook is `16f34da7dc50dea372a3e55f6f7a691251b778ac`. The latest visible successful CI remains #109 on older commit `149e8563800ef053e59de75bd168b93b25453394`; no run for the current head was visible. The new exact-ZIP accessibility assertions remain awaiting CI.
