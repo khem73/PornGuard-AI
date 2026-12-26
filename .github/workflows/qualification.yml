@@ -2,7 +2,9 @@ name: Qualification
 
 on:
   push:
-    branches: [feature/sprint30-model-qualification]
+    branches:
+      - feature/sprint30-model-qualification
+      - work/first-party-ai-foundation-20261225
   workflow_dispatch:
 
 jobs:
@@ -15,6 +17,7 @@ jobs:
       - run: bun tools/context_fusion_test.mjs
 
   python-qualification:
+    if: github.ref != 'refs/heads/work/first-party-ai-foundation-20261225'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,3 +29,53 @@ jobs:
       - run: python tools/qualification/robustness_test.py
       - run: python tools/qualification/build_corpus.py
       - run: python tools/qualification/run_qualification.py
+
+  first-party-offscreen-browser:
+    if: github.ref == 'refs/heads/work/first-party-ai-foundation-20261225'
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install browser harness dependency
+        run: python -m pip install --disable-pip-version-check websockets
+      - name: Compile first-party browser lifecycle test
+        run: python -m py_compile tools/browser_provider_pipeline_test.py
+      - name: Exercise real Edge background and offscreen lifecycle
+        run: python tools/browser_provider_pipeline_test.py --first-party-untrained --out first-party-offscreen-edge.json
+      - name: Upload first-party offscreen report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: first-party-offscreen-edge
+          path: first-party-offscreen-edge.json
+          retention-days: 3
+          if-no-files-found: ignore
+
+  first-party-data-governance:
+    if: github.ref == 'refs/heads/work/first-party-ai-foundation-20261225'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install CPU-only PyTorch for reproducible CI
+        run: pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.2,<3"
+      - name: Install first-party training and ONNX dependencies
+        run: pip install "Pillow>=10,<13" "numpy>=1.26,<3" "onnx>=1.16,<2" "onnxruntime>=1.18,<2"
+      - name: Run first-party dataset provenance, leakage and metric tests
+        run: python -m unittest first_party_ai.test_manifest first_party_ai.test_training
+      - name: Validate first-party evaluation report schema and release boundaries
+        run: |
+          pip install "jsonschema>=4.21,<5"
+          python -m unittest first_party_ai.test_evaluation_report first_party_ai.test_evaluation_report_semantics
+      - name: Verify first-party packaging requires an evaluated pinned artifact
+        run: python tools/first_party_release_gate_test.py
+      - name: Run synthetic train, ONNX export and inference smoke test
+        run: python -m first_party_ai.smoke_test
+      - name: Verify guarded first-party browser provider contract
+        run: bun tools/first_party_provider_test.mjs

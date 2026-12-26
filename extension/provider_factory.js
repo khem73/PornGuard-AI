@@ -24,6 +24,22 @@ export const PROVIDER_CONTRACT = "pornguard-provider-contract/1";
 // technical gates + independent rights gate + mandatory conformance + browser
 // compatibility tests. Membership here never means legal clearance.
 const RUNTIME_PROVIDER_ALLOWLIST = Object.freeze({
+  "pornguard-first-party-cnn": Object.freeze({
+    id: "pornguard-first-party-cnn",
+    model: "pornguard-first-party-cnn",
+    modelVersion: "research-0.1",
+    evidenceSchema: EVIDENCE_SCHEMA,
+    capabilities: Object.freeze({
+      input: "image-bytes",
+      output: "classification",
+      regions: false,
+      wholeImage: true,
+    }),
+    // Research adapter remains fail-closed until a reviewed model artifact
+    // is trained, evaluated, pinned in first_party_model_manifest.js, and
+    // explicitly selected by a separately qualified build.
+    load: () => import("./model_first_party.js"),
+  }),
   "notsosafety-nano-experimental": Object.freeze({
     id: "notsosafety-nano-experimental",
     capabilityId: "notsosafety-nano",

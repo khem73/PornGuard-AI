@@ -316,13 +316,38 @@ async def open_probe(browser, ext_id: str):
     return target_id, session
 
 
-async def run_checks(report: dict, root: str, headless: bool) -> None:
+async def run_checks(report: dict, root: str, headless: bool, first_party_untrained: bool = False) -> None:
     ext_dir = os.path.join(root, "extension")
-    # Copy production extension, without the large weights/runtime that the
-    # test provider does not use (the test provider replaces model_nudenet.js).
-    shutil.copytree(EXT, ext_dir, ignore=shutil.ignore_patterns("models", "vendor"))
-    with open(os.path.join(ext_dir, "model_nudenet.js"), "w", encoding="utf-8") as fh:
-        fh.write(TEST_PROVIDER_SOURCE)
+    # First-party integration keeps the real ONNX Runtime module but excludes
+    # all model weights. The normal pipeline test uses its isolated test provider.
+    ignored = shutil.ignore_patterns("models") if first_party_untrained else shutil.ignore_patterns("models", "vendor")
+    shutil.copytree(EXT, ext_dir, ignore=ignored)
+    if first_party_untrained:
+        # Add a test-only earliest listener to distinguish worker startup from
+        # production message validation/routing failures.
+        background_path = os.path.join(ext_dir, "background.js")
+        with open(background_path, encoding="utf-8") as fh:
+            background_source = fh.read()
+        diagnostic_listener = """
+chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  if (msg && msg.type === "__pgBackgroundPing") {
+    sendResponse({ ok: true, senderUrl: sender && sender.url ? sender.url : null });
+    return false;
+  }
+  return false;
+});
+"""
+        with open(background_path, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(diagnostic_listener + "\n" + background_source)
+        with open(os.path.join(ext_dir, "ai_config.js"), "w", encoding="utf-8") as fh:
+            fh.write("\n".join([
+                'export const AI_CONFIG = { provider: "pornguard-first-party-cnn", model: "pornguard-first-party-cnn", modelFile: "models/pornguard-first-party-cnn.onnx", runtimeDir: "vendor/ort/", labelCount: 2 };',
+                'export const MODEL_FREE = false;',
+                'export const MODEL_FREE_REASON = "model-not-bundled";',
+            ]) + "\n")
+    else:
+        with open(os.path.join(ext_dir, "model_nudenet.js"), "w", encoding="utf-8") as fh:
+            fh.write(TEST_PROVIDER_SOURCE)
     with open(os.path.join(ext_dir, "probe.html"), "w", encoding="utf-8") as fh:
         fh.write('<!doctype html><meta charset="utf-8"><title>probe</title><body>probe</body>\n')
 
@@ -340,21 +365,90 @@ async def run_checks(report: dict, root: str, headless: bool) -> None:
         print(f"  {'ok  ' if ok else 'FAIL'} {name}" + (f" -- {detail[:200]}" if detail and not ok else ""), flush=True)
 
     try:
-        await browser.connect()
-        ext_id, _worker, worker_session = await browser.find_extension(EXTENSION_NAME)
+        print("browser integration: connecting to Edge", flush=True)
+        await browser.connect(wait=45.0)
+        print("browser integration: Edge connected, resolving extension", flush=True)
+        ext_id, _worker, worker_session = await browser.find_extension(EXTENSION_NAME, timeout=45.0)
         report["extension_id"] = ext_id
+        print("browser integration: extension resolved, waiting for rules", flush=True)
         await bst.wait_rule_state(browser, worker_session, "redirect")
+        print("browser integration: rules ready", flush=True)
         await bct.set_settings(
             browser,
             worker_session,
             {"enabled": True, "blockAdult": True, "sensitivity": "medium", "mode": "blur", "revealSuggestive": True, "shorts": False, "allowList": []},
         )
+        if first_party_untrained:
+            # Test-only fixture: represent a user who explicitly reviewed and
+            # accepted the current privacy disclosure. This does not ship.
+            await bst.worker_eval(
+                browser,
+                worker_session,
+                """(async () => {
+                  const now = Date.now();
+                  await chrome.storage.local.set({ onboarding: {
+                    version: 1, completed: true, step: 6, profile: "balanced", updatedAt: now,
+                    privacyDisclosure: { version: 2, accepted: true, acceptedAt: now, reviewedAt: now }
+                  }});
+                })()""",
+            )
         await asyncio.sleep(0.3)
 
+        print("browser integration: opening extension probe", flush=True)
         probe_target, probe = await open_probe(browser, ext_id)
+        print("browser integration: probe ready, inspecting targets", flush=True)
+        targets = await browser.send("Target.getTargets")
+        extension_targets = [
+            {"type": item.get("type"), "url": item.get("url"), "title": item.get("title")}
+            for item in targets.get("targetInfos", [])
+            if f"chrome-extension://{ext_id}/" in str(item.get("url", ""))
+        ]
+        report["extension_targets_before_messages"] = extension_targets
+        print("extension targets: " + json.dumps(extension_targets), flush=True)
 
         async def send(message: dict):
-            return await browser.evaluate(f"chrome.runtime.sendMessage({json.dumps(message)})", probe)
+            encoded = json.dumps(message)
+            message_type = json.dumps(message.get("type", "unknown"))
+            expression = (
+                "new Promise(resolve => {"
+                + f"const timer = setTimeout(() => resolve({{ error: 'test-message-timeout', type: {message_type} }}), 8000);"
+                + f"chrome.runtime.sendMessage({encoded}, response => {{"
+                + "clearTimeout(timer);"
+                + "resolve(response || (chrome.runtime.lastError ? { error: chrome.runtime.lastError.message } : { error: 'empty-message-response' }));"
+                + "});"
+                + "})"
+            )
+            return await browser.evaluate(expression, probe)
+
+        if first_party_untrained:
+            print("first-party browser integration: untrained model must fail closed", flush=True)
+            worker_ping = await send({"type": "__pgBackgroundPing"})
+            report["background_worker_ping"] = worker_ping
+            check("background service worker starts and receives a test ping", bool(worker_ping and worker_ping.get("ok") is True), json.dumps(worker_ping))
+            ping = await send({"type": "signedUpdateStatus"})
+            report["background_ping"] = ping
+            check("production message listener responds", bool(ping and "enabled" in ping), json.dumps(ping))
+            consent_status = await send({"type": "engineStatus"})
+            report["pre_warmup_status"] = consent_status
+            check("browser fixture has explicit privacy consent", bool(consent_status and consent_status.get("privacyConsent") is True), json.dumps(consent_status))
+            warm = await send({"type": "warmUp"})
+            report["warmup"] = warm
+            check("first-party warmUp rejects untrained artifact", bool(warm and warm.get("error") == "ai-unavailable" and "first-party-artifact-not-evaluated-or-pinned" in str(warm.get("reason"))), json.dumps(warm))
+            status = await send({"type": "engineStatus"})
+            report["status"] = status
+            check("first-party provider is selected but never ready", bool(status and status.get("provider") == "pornguard-first-party-cnn" and status.get("model") == "pornguard-first-party-cnn" and status.get("modelVersion") == "research-0.1" and status.get("providerAllowlisted") is True and status.get("ready") is False and status.get("privacyConsent") is True), json.dumps(status))
+            direct = await send({
+                "target": "offscreen", "type": "classifyBytes",
+                "bytes64": base64.b64encode(bct.PNG_BYTES).decode("ascii"),
+                "mime": "image/png", "sensitivity": "medium",
+            })
+            report["direct_offscreen_classify"] = direct
+            check("offscreen refuses inference without an evaluated model", bool(direct and direct.get("error") == "ai-unavailable" and direct.get("verdict") is None), json.dumps(direct))
+            result = await send({"type": "classifyData", "dataUrl": data_url("safe")})
+            report["classify"] = result
+            check("first-party classify never returns a safe/blocked verdict", bool(result and result.get("verdict") is None and result.get("error") and result.get("error") != "test-message-timeout"), json.dumps(result))
+            report["pipeline"] = {"background_listener": "real", "offscreen_runtime": "real", "provider_factory": "real", "first_party_provider": "real adapter, untrained manifest", "onnx_inference": "intentionally not run", "browser_apis": "real Edge with temporary profile"}
+            return
 
         print("v026 edge pipeline: initialization and metadata", flush=True)
         warm = await send({"type": "warmUp"})
@@ -561,10 +655,18 @@ def main() -> int:
     parser.add_argument("--out-dir", default="")
     parser.add_argument("--headful", action="store_true")
     parser.add_argument("--keep", action="store_true")
+    parser.add_argument("--first-party-untrained", action="store_true", help="Exercise the real first-party provider through background/offscreen messaging; expect fail-closed without model weights.")
     args = parser.parse_args()
     report = {"extension_name": EXTENSION_NAME, "tests": "v026_browser_provider_pipeline", "checks": []}
     root = args.out_dir or tempfile.mkdtemp(prefix="pornguard-v026-edge-pipeline-")
-    asyncio.run(run_checks(report, root, not args.headful))
+    asyncio.run(run_checks(report, root, not args.headful, args.first_party_untrained))
+    edge_log = os.path.join(root, "browser", "edge.log")
+    if os.path.isfile(edge_log):
+        try:
+            with open(edge_log, encoding="utf-8", errors="replace") as fh:
+                report["browser_log_tail"] = fh.read()[-12000:]
+        except OSError:
+            pass
     failed = [c["name"] for c in report["checks"] if not c["ok"]]
     report["passed"] = len(report["checks"]) - len(failed)
     report["failed"] = len(failed)
