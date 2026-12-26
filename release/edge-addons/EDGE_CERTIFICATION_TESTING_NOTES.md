@@ -1,6 +1,6 @@
 # Edge certification testing notes — 0.15.0 model-free beta
 
-**Test procedure only.** Do not mark a test passed until it has been performed against the exact ZIP and its SHA-256 has been recorded.
+**Test procedure and automated result.** CI run #89 loaded the exact ZIP with SHA-256 92f5d7ae98fd916c37d44e4ec2745f3d4792dd7be9070d7e381ee9ebb8e94972 in stable Edge and Chrome; 25/25 automated checks passed in each. The test harness adds declarativeNetRequestFeedback only to the temporary extracted copy for browser testMatchOutcome calls. That test-only permission is not present in the ZIP. Manual user-experience tests for optional title/visible-text keyword rules remain.
 
 ## Candidate identity
 
