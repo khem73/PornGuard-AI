@@ -28,3 +28,6 @@ Date: 26 December 2026
 **Engineering validation: PASS for the exact v0.15.0 PR candidate ZIP. Public distribution: NOT AUTHORIZED.**
 
 CI success includes automated exact-ZIP browser acceptance, but does not establish legal clearance, store approval or real-world AI accuracy. The code-level keyword UX review is complete and its model-free messaging defects were corrected. A human hands-on interaction/accessibility review remains; no one should treat static source inspection as a live usability test.
+
+
+**Latest dashboard revision:** the model-free dashboard copy/control fixes are included in PR head `3ba11d06e2539bd5fbda4432c2a9d45f989cdebb`. Fresh public-beta CI run #94 is currently running against that exact head: https://github.com/khem73/PornGuard-AI/actions/runs/51906195063. Until it completes, run #89 remains evidence for the earlier ZIP only; it must not be attributed to the revised candidate.
