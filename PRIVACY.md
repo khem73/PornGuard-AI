@@ -14,7 +14,7 @@ The manifest grants access to all websites and injects a content script on all p
 - The current page URL is inspected locally for configured URL keyword rules.
 - The page title is inspected locally when title keyword rules are configured.
 - Visible non-editable text is inspected locally only when the user configures visible-text keyword rules. Form controls and editable content are excluded; each scan is bounded to 5,000 text nodes.
-- Image and video elements may be counted for status reporting, but their media bytes are not fetched for classification. AI image and video detection are unavailable and an unchecked item must not be treated as safe.
+- Image and video elements may be enumerated for status reporting. Image URL strings may be passed locally to the extension service worker to receive an unavailable result; they are not sent to a PornGuard server or stored as media verdicts. Media bytes are not fetched for classification. AI image and video detection are unavailable and an unchecked item must not be treated as safe.
 
 ## Network activity
 
@@ -29,7 +29,7 @@ The manifest grants access to all websites and injects a content script on all p
 - `storage`: save settings, rules and activity counters.
 - `declarativeNetRequest`: apply packaged and user-configured website blocking rules.
 - `alarms`: schedule local maintenance tasks.
-- `offscreen`: declared by this build's manifest; AI inference is disabled in this model-free beta.
+- `offscreen`: declared by this build's manifest for the extension architecture; no AI model is loaded and no offscreen AI inference runs in this model-free beta.
 - `host_permissions: <all_urls>`: apply site rules and the content script on websites the user visits.
 
 ## Contact and publication
