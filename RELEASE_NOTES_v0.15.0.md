@@ -27,7 +27,7 @@ This is a model-free beta for website blocking and keyword filtering. AI image a
 - Files in ZIP: 47
 - ZIP SHA-256: 92f5d7ae98fd916c37d44e4ec2745f3d4792dd7be9070d7e381ee9ebb8e94972
 - Source commit: e48298de1b5db098c73a27c3f0e1e9fd98b9dac4
-- GitHub Actions PR run: https://github.com/khem73/PornGuard-AI/actions/runs/51897596660
+- GitHub Actions exact-ZIP run #89: https://github.com/khem73/PornGuard-AI/actions/runs/51898294822
 
 ## Automated validation on the exact PR ZIP
 
@@ -38,9 +38,11 @@ This is a model-free beta for website blocking and keyword filtering. AI image a
 - Public-profile required-file tests: 83/83 PASS.
 - Model-free build tests: 56/56 PASS.
 - SHA-256 verification: PASS.
-- Artifact upload: PASS.
+- Exact-ZIP Microsoft Edge browser acceptance: 25/25 PASS.
+- Exact-ZIP Google Chrome browser acceptance: 25/25 PASS.
+- Browser report artifact upload: PASS.
 
-These checks validate build and package integrity. They are not a substitute for exact-ZIP interactive browser acceptance in stable Chrome and Edge, independent privacy review, store review, or legal rights clearance.
+The exact ZIP was loaded in isolated stable Edge and Chrome browser profiles. The automated checks cover extension startup, packaged domain/URL rules, AI-unavailable behavior, no AI verdict, enable/disable state, and restart recovery. They do not cover every manual user-experience scenario, including all optional title/visible-text keyword flows. Independent privacy review, store review and legal rights clearance remain separate.
 
 ## Known limitations and publication status
 
