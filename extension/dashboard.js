@@ -879,6 +879,11 @@ function renderAi() {
   const buildEl = document.getElementById("aiBuildType");
   const stateEl = document.getElementById("aiRuntimeState");
   if (buildEl) buildEl.textContent = `Build type: ${status.buildType}`;
+  const warmButton = document.getElementById("aiWarmUp");
+  if (warmButton) {
+    warmButton.disabled = Boolean(status.modelFree);
+    warmButton.textContent = status.modelFree ? "AI model not included in this build" : "Start / warm up local model";
+  }
   if (stateEl) stateEl.textContent = `Runtime state: ${status.runtimeLabel}`;
   const reasonEl = document.getElementById("aiRuntimeReason");
   if (reasonEl) reasonEl.textContent = reasonText(status.reason);
@@ -1137,16 +1142,19 @@ function renderSettings() {
   set("setSafeSearch", s.safeSearch !== false);
   set("setQuotes", s.quotes !== false);
   set("setReveal", s.revealSuggestive !== false);
+  const modelFree = Boolean(aiSnapshot && aiSnapshot.status && aiSnapshot.status.modelFree);
   const sens = document.getElementById("setSensitivity");
   if (sens) {
     sens.value = s.sensitivity || "medium";
-    sens.disabled = locked;
+    sens.disabled = locked || modelFree;
   }
   const mode = document.getElementById("setMode");
   if (mode) {
     mode.value = s.mode || "blur";
-    mode.disabled = locked;
+    mode.disabled = locked || modelFree;
   }
+  const reveal = document.getElementById("setReveal");
+  if (reveal) reveal.disabled = locked || modelFree;
 }
 
 async function loadSettingsSection() {
