@@ -8,7 +8,7 @@ This build does not include AI image or video classification.
 
 - Page URL components are processed locally for packaged site rules and URL-keyword rules.
 - Page titles are processed locally only when the user configures title-keyword rules.
-- Visible, non-editable page text is processed locally only when the user configures visible-text keyword rules. Form controls and editable content are excluded; each scan is bounded to 5,000 text nodes. This can include text displayed in signed-in website areas (for example, message-like content) when the site renders it as ordinary visible page text. Users should not enable this scope on pages where they do not want such text scanned.
+- Visible, non-editable page text is processed locally only when the user enables the optional visible-text keyword scope, which is off by default. Form controls and editable content are excluded; each scan is bounded to 5,000 text nodes. This can include text displayed in signed-in website areas (for example, message-like content) when the site renders it as ordinary visible page text. Users should not enable this scope on pages where they do not want such text scanned.
 - Image and video elements may be enumerated. Image URL strings may be passed locally to the extension service worker to return an unavailable result; media bytes are not fetched for classification.
 - Settings, custom rules, timer state and activity counters are stored in browser extension storage. Legacy media-verdict memory from an earlier model-backed version may remain after an upgrade until cleared.
 
