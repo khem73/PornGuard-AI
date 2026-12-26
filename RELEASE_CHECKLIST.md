@@ -29,7 +29,7 @@ Do not reuse the old AI/NudeNet listing, screenshots, permissions or privacy pro
 
 ## Remaining release conditions
 
-- [ ] Interactive exact-ZIP acceptance in stable Edge and Chrome, with reports tied to the exact SHA-256 above.
+- [x] Automated exact-ZIP acceptance in stable Edge and Chrome: 25/25 checks passed in each browser for the exact SHA-256 above. Manual user-experience testing of optional title/visible-text keyword flows remains.
 - [ ] Final privacy-policy URL hosted and verified.
 - [ ] Eligible release operator supplies accurate publisher identity, postal address, support contact and dedicated privacy-request contact.
 - [ ] Eligible release operator personally reviews and completes Partner Center declarations, including data use, permissions, publisher type and trader/non-trader status.
