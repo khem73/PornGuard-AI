@@ -44,9 +44,8 @@ clear-data action also deletes extension-managed settings, activity, media
 memory and dynamic blocking rules.
 
 
-- The extension does not collect or transmit personal data to a remote server.
-- No telemetry, analytics, or error reporting.
-- Image bytes are fetched from the image's original website for local classification (not uploaded).
+- PornGuard does not receive page content, image bytes, page URLs or verdicts at a PornGuard-operated server. Media requests are made to the original website hosts; those hosts may receive the user's IP address, requested media URL and User-Agent as described above.
+- No telemetry, analytics, or error reporting is configured in the candidate.
 
 ## 4. Remote code
 
