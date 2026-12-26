@@ -32,3 +32,10 @@ CI success includes automated exact-ZIP browser acceptance, but does not establi
 
 
 **Latest dashboard revision:** the model-free dashboard copy/control fixes are included in PR head `3ba11d06e2539bd5fbda4432c2a9d45f989cdebb`. Fresh public-beta CI run #94 completed successfully, including exact-ZIP Chrome and Edge acceptance (25/25 each), 39 package checks, 83 required-file checks and 56 model-free build checks. Candidate ZIP SHA-256: `370654f2566b8d80549d587b61705d26c62bfee16f546dfe6f76b8084a9ab4a0`. Run: https://github.com/khem73/PornGuard-AI/actions/runs/51906195063.
+
+
+## Manual blocker crosswalk — 26 December 2026
+
+A separate candidate-specific manual disposition is recorded in [MODEL_FREE_BLOCKER_DISPOSITION_2026-12-26.md](MODEL_FREE_BLOCKER_DISPOSITION_2026-12-26.md). It distinguishes model/data/runtime items that are not present in this ZIP from repository-wide or operator obligations that remain open. It deliberately does not amend the AI-enabled candidate's master blocker register and does not treat the training-data task as closed.
+
+**Scoped outcome remains unchanged:** model-free engineering validation PASS; public distribution NOT AUTHORIZED pending verified operator/contact details, the operator's own store declarations, and remaining provenance/privacy review.
