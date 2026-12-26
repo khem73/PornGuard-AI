@@ -12,7 +12,7 @@ Date: 26 December 2026
 | Signed-update behavior | PASS | 24/24 tests; remote updates remain disabled in this candidate. | Do not claim remote updates are active. |
 | Required-file validation | PASS | Public-profile required-file tests 83/83. | None for tested profile. |
 | Model-free development-copy tests | PASS | 56/56 tests. | Not a substitute for browser acceptance of the exact ZIP. |
-| Exact ZIP checksum | PASS | SHA-256 92f5d7ae98fd916c37d44e4ec2745f3d4792dd7be9070d7e381ee9ebb8e94972. | Any package change requires a new checksum. |
+| Exact ZIP checksum | PASS | SHA-256 370654f2566b8d80549d587b61705d26c62bfee16f546dfe6f76b8084a9ab4a0. | Any package change requires a new checksum. |
 | Chrome exact-ZIP acceptance | PASS | CI run #89 loaded the exact ZIP in stable Chrome; 25/25 checks passed. ZIP SHA-256 92f5d7ae98fd916c37d44e4ec2745f3d4792dd7be9070d7e381ee9ebb8e94972. | Human hands-on accessibility/usability sign-off remains. |
 | Edge exact-ZIP acceptance | PASS | CI run #89 loaded the exact ZIP in stable Edge; 25/25 checks passed. ZIP SHA-256 92f5d7ae98fd916c37d44e4ec2745f3d4792dd7be9070d7e381ee9ebb8e94972. | Human hands-on accessibility/usability sign-off remains. |
 | AI image/video accuracy | NOT APPLICABLE TO THIS PACKAGE | No AI model or media inference is included. | A future AI-enabled package needs separate representative accuracy evaluation. |
@@ -30,4 +30,4 @@ Date: 26 December 2026
 CI success includes automated exact-ZIP browser acceptance, but does not establish legal clearance, store approval or real-world AI accuracy. The code-level keyword UX review is complete and its model-free messaging defects were corrected. A human hands-on interaction/accessibility review remains; no one should treat static source inspection as a live usability test.
 
 
-**Latest dashboard revision:** the model-free dashboard copy/control fixes are included in PR head `3ba11d06e2539bd5fbda4432c2a9d45f989cdebb`. Fresh public-beta CI run #94 is currently running against that exact head: https://github.com/khem73/PornGuard-AI/actions/runs/51906195063. Until it completes, run #89 remains evidence for the earlier ZIP only; it must not be attributed to the revised candidate.
+**Latest dashboard revision:** the model-free dashboard copy/control fixes are included in PR head `3ba11d06e2539bd5fbda4432c2a9d45f989cdebb`. Fresh public-beta CI run #94 has completed its build/package stage successfully (39/39 package checks, 83/83 required-file checks, 56/56 model-free build checks; checksum verified). Its separate Chrome/Edge exact-ZIP browser-acceptance job is still running: https://github.com/khem73/PornGuard-AI/actions/runs/51906195063. Run #89 remains evidence for the earlier ZIP only.
