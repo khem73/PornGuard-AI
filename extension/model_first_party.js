@@ -32,15 +32,21 @@ export function createProvider(deps = {}) {
   let canvas = null;
   let ctx = null;
   let disposed = false;
+  // Test seams allow lifecycle races to be exercised without shipping a model.
+  const artifactStatus = deps.artifactStatus ?? FIRST_PARTY_ARTIFACT_STATUS;
+  const expectedSha256 = deps.expectedSha256 ?? FIRST_PARTY_EXPECTED_SHA256;
+  const expectedSize = deps.expectedSize ?? FIRST_PARTY_EXPECTED_SIZE;
+  const modelFile = deps.modelFile ?? FIRST_PARTY_MODEL_FILE;
+  const runtimeDir = deps.runtimeDir ?? FIRST_PARTY_RUNTIME_DIR;
 
   async function load() {
     if (disposed) throw new Error("provider-disposed");
     if (session) return session;
     if (loading) return loading;
     loading = (async () => {
-      if (FIRST_PARTY_ARTIFACT_STATUS !== "evaluated" ||
-          !/^[a-f0-9]{64}$/i.test(FIRST_PARTY_EXPECTED_SHA256) ||
-          !Number.isInteger(FIRST_PARTY_EXPECTED_SIZE) || FIRST_PARTY_EXPECTED_SIZE <= 0) {
+      if (artifactStatus !== "evaluated" ||
+          !/^[a-f0-9]{64}$/i.test(expectedSha256) ||
+          !Number.isInteger(expectedSize) || expectedSize <= 0) {
         throw new Error("first-party-artifact-not-evaluated-or-pinned");
       }
       // Do not load the heavy ONNX runtime for an untrained/unpinned
@@ -53,21 +59,27 @@ export function createProvider(deps = {}) {
           throw new Error("onnx-runtime-unavailable");
         }
       }
+      if (disposed) throw new Error("provider-disposed");
       if (!ort?.InferenceSession?.create || !ort?.Tensor) throw new Error("onnx-runtime-unavailable");
       if (!chromeApi?.runtime?.getURL || typeof fetchFn !== "function") throw new Error("extension-model-fetch-unavailable");
       ort.env.wasm.numThreads = 1;
       ort.env.wasm.proxy = false;
-      ort.env.wasm.wasmPaths = chromeApi.runtime.getURL(FIRST_PARTY_RUNTIME_DIR);
-      const response = await fetchFn(chromeApi.runtime.getURL(FIRST_PARTY_MODEL_FILE));
+      ort.env.wasm.wasmPaths = chromeApi.runtime.getURL(runtimeDir);
+      const response = await fetchFn(chromeApi.runtime.getURL(modelFile));
       if (!response?.ok) throw new Error(`first-party-model-http-${response?.status ?? "error"}`);
       const bytes = new Uint8Array(await response.arrayBuffer());
-      if (bytes.byteLength !== FIRST_PARTY_EXPECTED_SIZE) throw new Error("first-party-model-size-mismatch");
-      if ((await sha256Hex(bytes)).toLowerCase() !== FIRST_PARTY_EXPECTED_SHA256.toLowerCase()) {
+      if (disposed) throw new Error("provider-disposed");
+      if (bytes.byteLength !== expectedSize) throw new Error("first-party-model-size-mismatch");
+      if ((await sha256Hex(bytes)).toLowerCase() !== expectedSha256.toLowerCase()) {
         throw new Error("first-party-model-sha-mismatch");
       }
       const created = await ort.InferenceSession.create(bytes, {
         executionProviders: ["wasm"], graphOptimizationLevel: "all",
       });
+      if (disposed) {
+        try { await created.release?.(); } catch (err) { /* release best-effort during disposal */ }
+        throw new Error("provider-disposed");
+      }
       if (created.inputNames?.length !== 1 || created.inputNames[0] !== "pixels" ||
           created.outputNames?.length !== 1 || created.outputNames[0] !== "probabilities") {
         await created.release?.();
@@ -146,7 +158,7 @@ export function createProvider(deps = {}) {
       score: null, classes: FIRST_PARTY_LABELS.map((label, i) => ({ label, score: scores[i] })),
       inputDims: [FIRST_PARTY_INPUT_SIZE, FIRST_PARTY_INPUT_SIZE],
       error: "policy-not-approved",
-      provenance: { artifactStatus: FIRST_PARTY_ARTIFACT_STATUS, policyMapping: "not-approved" },
+      provenance: { artifactStatus, policyMapping: "not-approved" },
     });
     const invalid = validateEvidence(evidence, { knownProviders: [FIRST_PARTY_PROVIDER_ID] });
     if (invalid) throw new Error(`invalid-first-party-evidence:${invalid}`);
