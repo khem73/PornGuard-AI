@@ -21,7 +21,16 @@ CI run #99 built the exact model-free ZIP:
 - The downloaded workflow artifact was independently opened in this review. Its embedded ZIP hash matched the run report. The package manifest states version 0.15.0, model-free product name, no offscreen permission, and explicitly says AI image detection and video analysis are unavailable.
 - The archive contains no ONNX, WASM, MJS, model, offscreen, or inference-engine files.
 
-Run #100 also completed successfully after the candidate-specific disposition and readiness-matrix update. Run #101 exposed a test-contract mismatch after the manifest description was made more specific: the build output no longer contained the test's expected explicit phrases “AI image detection” and “video analysis”. The description was corrected to retain the full explicit limitation while also naming the supported URL/title/page-text keyword scopes. This was a test failure caused by copy wording, not a runtime failure. A fresh CI run is required to validate the latest code and privacy-copy commits; do not reuse run #99/#100 as proof for those later changes.
+Run #100 completed successfully after the candidate-specific disposition and readiness-matrix update. Runs #101–#104 exposed a test-contract mismatch after the manifest description was made more specific: the build output did not contain the validator's required “not included” phrase. The description was corrected to retain the supported URL/title/page-text keyword scopes and the explicit AI limitation. These were validator-copy mismatches, not runtime failures.
+
+**Latest exact-candidate verification: run #106 succeeded** on source commit `16ef14b01a3e68e6acf52e9f181192b0beeab061`.
+- Exact ZIP SHA-256: `5781331ce7d507c8fd276e6e229e8420ece64400e160cc1c12275751fea52297`.
+- 47 files; package validator 39/39; negative cases 16/16; background tests 33/33; signed-update tests 24/24; required-file checks 83/83; model-free build tests 56/56.
+- Exact-ZIP Chrome acceptance 25/25 and Edge acceptance 25/25.
+- Downloaded artifact inspection independently confirmed the ZIP checksum, 47-file package, no model/ONNX/WASM/MJS/offscreen/inference files, no offscreen permission, and the new visible-text checkbox is unchecked by default with the warning present.
+- Browser reports show model-free status persists after restart; AI warm-up/classification return unavailable rather than a verdict; website and keyword rule tests pass.
+
+Run #106: https://github.com/khem73/PornGuard-AI/actions/runs/51910253988. The earlier #99 artifact is historical and superseded by this exact newer ZIP.
 
 ## 2. Privacy disclosure correction completed
 
@@ -130,8 +139,8 @@ Do not put identity documents, account credentials, home addresses, phone number
 
 ## 6. Final scoped decision
 
-**Completed in this review:** policy research; correction of overbroad page-text privacy claims; alignment of model-free manifest description and listing copy; exact prior ZIP/artifact inspection; candidate-specific condition map and adult-operator handoff checklist.
+**Completed in this review:** policy research; correction of overbroad page-text privacy claims; making visible-text scope opt-in by default; alignment of model-free manifest description and listing copy; exact latest ZIP/artifact inspection and CI #106 verification; candidate-specific condition map and adult-operator handoff checklist.
 
-**Still open:** latest-CI confirmation for the most recent code/privacy commits; fresh live-host network observation; human accessibility review; stable hosted privacy policy; verified adult operator and contact details; operator's own store/account declarations; third-party rights review; independent legal/privacy review; Edge production-readiness certification.
+**Still open:** fresh live-host network observation; human accessibility review; stable hosted privacy policy; verified adult operator and contact details; operator's own store/account declarations; third-party rights review; independent legal/privacy review; Edge production-readiness certification.
 
 **Decision:** model-free candidate remains **NOT AUTHORIZED FOR PUBLIC DISTRIBUTION** until the open publisher, privacy, rights and store conditions are genuinely satisfied. This report does not amend the AI-enabled master blocker register and does not address the excluded NotSoCompany training-data matter.
