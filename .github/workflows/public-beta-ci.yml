@@ -86,6 +86,7 @@ jobs:
           retention-days: 30
 
   browser-acceptance:
+    if: github.event_name == 'pull_request'
     runs-on: windows-latest
     needs: public-beta
     timeout-minutes: 20
@@ -112,6 +113,10 @@ jobs:
 
       - name: Install browser-test dependencies
         run: python -m pip install websockets pillow
+
+      - name: Create browser report directory
+        shell: pwsh
+        run: New-Item -ItemType Directory -Force reports | Out-Null
 
       - name: Test the exact ZIP in Microsoft Edge
         run: python tools/browser_zip_model_free_test.py --zip dist/pornguard-ai-0.15.0-public-beta.zip --browser edge --out reports/edge_zip_report.json
