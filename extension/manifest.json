@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "PornGuard AI - Content Blocker",
   "version": "0.15.0",
-  "description": "Blurs porn and soft porn in your browser. The AI model runs on your device, not in the cloud.",
+  "description": "Blocks adult websites and user-selected keywords. AI image and video detection is unavailable in this model-free beta.",
   "minimum_chrome_version": "116",
   "icons": {
     "16": "icons/icon16.png",
