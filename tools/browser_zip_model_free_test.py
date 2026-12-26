@@ -36,7 +36,21 @@ async def run_checks(report, zip_path, browser_kind, headless):
         zf.extractall(extract)
     report["extracted"] = extract
     report["zip"] = os.path.basename(zip_path)
-    report["manifest"] = json.load(open(os.path.join(extract, "manifest.json"), encoding="utf-8"))
+    manifest_path = os.path.join(extract, "manifest.json")
+    with open(manifest_path, encoding="utf-8") as fh:
+        manifest = json.load(fh)
+    report["manifest"] = manifest
+    # testMatchOutcome is a browser test API that requires this permission.
+    # Add it only to the temporary extracted test copy; the ZIP and its hash
+    # remain unchanged and the test copy is never distributed.
+    test_permissions = list(manifest.get("permissions", []))
+    if "declarativeNetRequestFeedback" not in test_permissions:
+        test_permissions.append("declarativeNetRequestFeedback")
+        manifest["permissions"] = test_permissions
+        with open(manifest_path, "w", encoding="utf-8") as fh:
+            json.dump(manifest, fh, indent=2)
+            fh.write("\\n")
+    report["test_harness"] = {"temporary_test_only_permission": "declarativeNetRequestFeedback"}
 
     profile_root = os.path.join(tempfile.mkdtemp(prefix=f"pgzip-{browser_kind}-"), "browser")
     os.makedirs(profile_root, exist_ok=True)
