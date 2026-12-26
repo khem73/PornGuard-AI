@@ -1,104 +1,66 @@
-# PornGuard AI – store text
+# PornGuard AI — store listing draft for version 0.15.0
 
-Copy these lines into the Chrome Web Store and the Edge Add-ons dashboard.
+**Product:** PornGuard AI — Model-Free Public Beta  
+**Publication status:** Draft. This build does not provide AI image or video detection.
 
-## Name
+## Short description
 
-PornGuard AI – AI Content Blocker
-
-## Short description (max 132 characters)
-
-Blurs porn and soft porn in your browser. The AI model runs on your device, not in the cloud.
+Blocks listed adult websites and user-configured keyword matches. AI image and video checks are unavailable.
 
 ## Single purpose
 
-PornGuard AI keeps adult pictures, adult videos and adult websites away from the user. It
-does one job: it finds sexual content and it blocks it.
+Help users block listed adult websites and user-configured website and keyword matches in their browser.
 
 ## Detailed description
 
-PornGuard AI is a content blocker for adult material. Two parts do the work.
+PornGuard AI 0.15.0 Model-Free Public Beta provides website blocking and keyword filtering.
 
-**1. A list of adult sites.** PornGuard AI blocks more than 500,000 known adult sites, with
-all their subdomains. It also blocks a page when the address holds an adult word, for example
-`reddit.com/r/porn`. A word must stand alone, so `essex.gov.uk` and
-`reddit.com/r/pornfree` still open. You can add your own sites, and you can allow a site
-that you trust.
+**What it does**
+- Blocks adult websites included in its packaged domain lists.
+- Blocks URLs that match packaged adult keywords.
+- Lets users add their own websites to block or allow.
+- Provides safe-search rules for supported search engines.
+- Provides Shorts/Reels and category controls where supported by the current settings.
+- Offers a block screen, timer lock and long-sentence lock.
 
-**2. An AI model that reads pictures and video frames.** The model is NudeNet, a small
-detection model. It runs inside the extension with WebAssembly. Your pictures never leave
-your computer. The browser sends a picture to the model, the model gives a score, and the
-extension blurs the picture. Three levels of strictness: low, medium and high.
+**Optional keyword rules**
+- URL keywords are checked locally.
+- Page-title keywords are checked only when configured by the user.
+- Visible, non-editable page text is checked only when configured by the user. Form controls and editable content are excluded; each scan is limited to 5,000 text nodes.
 
-**What is verified and what is not:** PornGuard AI is verified in Microsoft Edge 159
-on Windows 11. Chrome is NOT TESTED. AI precision and recall are NOT MEASURED.
-Blur on real social feeds and real video playback are NOT TESTED. PornGuard AI does
-not block or blur every adult picture, video or site. It is not universal or complete
-content protection.
+**What this beta does not do**
+- It does not include an AI model or perform AI image classification.
+- It does not analyze video frames.
+- It does not mark unchecked images or videos as safe.
+- Remote block-list updates are disabled.
+- It is not complete protection and may miss adult content on sites or URLs not covered by its rules.
 
-Soft porn on feeds: Instagram, Reddit and X reuse one picture element for many pictures.
-PornGuard AI reads the new address each time, and it also reads video posters and background
-pictures, so a new picture is found after a scroll.
+## Privacy summary
 
-Memory: when the model flags a picture or a video, PornGuard AI keeps the address on your
-disk. Open the page again and the item is blocked at once, with no scan and no flash.
+Settings, custom rules, timer state and activity counters are stored in browser extension storage. The extension does not send page content, page addresses, keyword matches, settings or activity records to a PornGuard-operated server. No telemetry, analytics or advertising SDK is configured. The browser still makes ordinary network requests to websites the user chooses to visit.
 
-More tools:
+See store/privacy.html for the detailed publication-draft policy. That page is not final until the eligible release operator supplies verified contact details and completes review.
 
-- Safe search on Google, Bing and DuckDuckGo.
-- Hide Shorts and Reels feeds.
-- Block categories: social media, gaming, gambling, dating.
-- Your own message and your own quote on the block screen.
-- Timer lock: 15 minutes to 4 hours.
-- Long sentence lock: type a sentence before protection can go off.
+## Permissions
 
-PornGuard AI sends nothing to a server. It has no account, no analytics and no ads.
-
-## Category
-
-Productivity (or "Wellbeing" if the dashboard offers it).
-
-## Language
-
-English.
-
-## Permission justifications
-
-| Permission | Why PornGuard AI needs it |
+| Permission | Purpose |
 | --- | --- |
-| `storage` | Keep your settings, your own lists, the timer and the memory of flagged media on your computer. |
-| `declarativeNetRequest` | Block adult sites, add safe search and send a blocked page to the block screen. The browser does the blocking, not a script. |
-| `alarms` | Run the timer lock in the background, so a lock cannot be skipped by closing a tab. |
-| `offscreen` | Run the AI model in a page that stays alive. A service worker is stopped after 30 seconds and cannot hold a model. |
-| Host permission, all sites (`<all_urls>`) | A picture can be on any site. The block list must work on any adult site, the safe search rule must work on every Google domain, and the content script must look at the pictures on the page the user opens. PornGuard AI does not read page text, forms, passwords or messages. |
+| storage | Save settings, rules, timer state and activity counters locally. |
+| declarativeNetRequest | Apply packaged and user-configured blocking rules. |
+| alarms | Schedule local maintenance tasks. |
+| all-sites host access | Apply URL rules and run user-configured title/visible-text keyword rules across websites. |
 
-## Data use
+The model-free beta does not request offscreen.
 
-- Does PornGuard AI collect personal data? No.
-- Does it sell or transfer data? No.
-- Does it use data for credit or advertising? No.
-- Does it send pictures anywhere? No. All pictures are read on the device.
-- Are pictures stored? No. Only the address of a flagged picture is kept, on the device, and only a score. The user can clear it from the popup.
+## Category and language
 
-## Privacy policy (for the store field and a public page)
+- Category: Productivity (subject to the store's available categories).
+- Language: English.
 
-PornGuard AI – privacy
+## Support
 
-PornGuard AI is a content blocker that runs on your computer.
+General support: https://github.com/khem73/PornGuard-AI/issues
 
-What PornGuard AI keeps on your computer:
+## Publication fields still required
 
-- Your settings and your own lists of sites.
-- The timer lock time.
-- The addresses of pictures and videos that the model flagged, with a score. This is the
-  memory, so the same picture is blocked again without a scan. It never leaves your
-  computer. The popup has a **Clear media memory** button.
-
-What PornGuard AI sends to a server: nothing. PornGuard AI has no server. It has no account, no
-analytics and no advertising.
-
-Pictures and video frames are read by the AI model inside the extension. They are not
-uploaded, stored or copied.
-
-Contact: add your support email before you publish. A ready page is in
-`store/privacy.html`; `DEPLOY_FREE.md` shows how to put it on the web for free.
+The eligible release operator must provide accurate publisher identity, postal address, support/privacy contact details, privacy-policy hosting URL, and complete the store's data-use and trader/non-trader declarations. Do not submit this draft as-is.
