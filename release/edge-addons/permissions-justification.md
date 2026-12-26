@@ -1,11 +1,12 @@
-# Permission justification
+# Permission justification — PornGuard AI 0.15.0 model-free beta
 
-| Permission | Why PornGuard AI needs it |
+| Permission | Why it is needed |
 | --- | --- |
-| `storage` | Keep settings, custom block/allow lists, timer lock and long-sentence lock state on the device. |
-| `declarativeNetRequest` | Block adult sites, add safe search and route blocked requests to the block screen. The browser does the blocking, not a script. |
-| `alarms` | Run the timer lock in the background so a lock cannot be skipped by closing a tab. Also periodically re-applies the packaged rules to repair a lost list. Remote updates are disabled, so no network request is made. |
-| Host permission, all sites (`<all_urls>`) | The block list must work on any adult site, safe search must work on every search engine domain, and content scripts must read the pictures and links on the page the user opens. PornGuard AI does not read page text, forms, passwords or messages. |
+| storage | Save protection settings, custom website and keyword rules, timer/commitment state and activity counters in browser extension storage. |
+| declarativeNetRequest | Apply the packaged adult-domain rules, safe-search rules and user-configured website-blocking rules. |
+| alarms | Schedule local maintenance tasks. |
+| Host permission, all sites | Apply site and URL rules across websites. The content script checks page titles and visible non-editable text only when the user configures the corresponding keyword rules. It may pass image URL strings locally to the extension service worker to receive an unavailable AI result; it does not fetch media bytes for classification. |
 
-Permissions not requested in this build: `offscreen` (removed; no AI model runs).
-`tabs`, `webRequest`, `cookies` and similar are not requested.
+The model-free beta does not request offscreen, tabs, webRequest or cookies. It does not run AI image or video inference.
+
+The content script does not read form controls, editable content, passwords, private messages or keystrokes. Visible-text keyword scanning is user-configured and limited to 5,000 text nodes per scan.
