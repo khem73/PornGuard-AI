@@ -365,7 +365,7 @@ def c16(tmpdir):
     return out_zip, manifest_path
 
 case(
-    "checked visible-text scope rejected with valid package hashes",
+    "c16: checked visible-text scope rejected with valid package hashes",
     c16,
     expected_failure_text="FAIL visible-text keyword scope is opt-in by default",
 )
