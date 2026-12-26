@@ -164,3 +164,30 @@ The browser reports still set `DISTRIBUTION_STATUS.status=REVIEW_CANDIDATE_ONLY`
 **Current technical result:** latest build and exact-package Chrome/Edge acceptance PASS.  
 **Current public-production result:** HOLD. Training-data rights, contributor/contractor ownership, project-wide licensing review, representative AI accuracy validation, privacy/operator disclosures, and responsible publisher authorization are not cleared by this workflow.
 
+
+## 12. Latest NotSoSafety candidate qualification — 26 December 2026
+
+The latest AI-enabled candidate workflow on this branch is run #119 (GitHub Actions run ID `51706656291`):
+https://github.com/khem73/PornGuard-AI/actions/runs/51706656291
+
+- Tested source commit: `9309ceb61b3337b4cc9340a41b39b69c0d53c08f`.
+- Build and exact-package inspection: PASS.
+- Security/message-boundary regressions: 15/15 PASS.
+- Manifest regressions: 8/8 PASS.
+- Privacy-disclosure configuration regressions: 7/7 PASS.
+- Exact candidate ZIP SHA-256: `82c2b81267c08478b907b5e202d2d3a5687752b117bf341d9a0be2bdbff41f01`.
+- Chrome exact-ZIP acceptance: 31/31 PASS.
+- Edge exact-ZIP acceptance: 31/31 PASS.
+- Both browser jobs downloaded and tested the same candidate artifact digest; the build kept `public_distribution_authorized=false`.
+
+The current candidate branch head when this addendum was prepared was `d07f8e94b98edb3693c6cd50bd2eb386ab25ea07`, three commits after the tested source commit. A GitHub compare confirmed those three intervening commits modify only `legal-review/AI_TOOL_TERMS_FINAL_REPORT.md`, `legal-review/DATA_FLOW_AND_RETENTION_REPORT.md`, and `legal-review/LB02_EVIDENCE_RECONCILIATION_COMPLETION_2026-12-25.md`; no extension runtime, provider, model, build, or test files changed. The exact package has not been rebuilt from the newer documentation-only head, so the tested artifact identity remains the ZIP above.
+
+### Blocker-count interpretation
+
+The controlling 20-item register classifies 5 items as closed with evidence, 14 as partial passes with substantive conditions still outstanding, and LB-20 as the final distribution gate still open. Thus all 20 items have a recorded status, but this is **not 20/20 fully cleared blockers**. The register explicitly retains 14 substantive release conditions. In particular, the training-data evidence reconciliation is not training-data rights clearance.
+
+### Qualification boundary
+
+The browser tests establish package integrity, runtime loading/inference execution, consent/privacy controls, restart behavior, and tested UI contracts. They use synthetic test inputs and do not establish real-world classification accuracy, false-positive/false-negative rates, or representative detection performance. The publisher's commercial redistribution permission applies to the exact model weights and does not independently clear underlying training images or the complete PornGuard AI project.
+
+**Status remains: TECHNICAL REVIEW CANDIDATE — NOT AUTHORIZED FOR PUBLIC PRODUCTION DISTRIBUTION.** Keep `public_distribution_authorized=false`, `training_data_cleared=false`, and `ai_accuracy_established=false` until actual evidence and required reviews support changing them.
