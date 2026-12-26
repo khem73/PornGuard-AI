@@ -48,8 +48,18 @@ def main() -> int:
     sys.path.insert(0, BASE)
     import build as build_module
     required_files = build_module.required_files(profile)
+    # The public build deliberately generates these staging files; they are not
+    # source-tree prerequisites and must not be used as negative-test inputs.
+    generated_public = {
+        "ai_config.js",
+        "provider_factory.js",
+        "THIRD_PARTY_NOTICES.md",
+        "third_party_licenses/public_suffix_list-LICENSE.txt",
+    }
+    if profile == "public":
+        required_files = [name for name in required_files if name not in generated_public]
 
-    failed: list[str] = []
+    failed: list[str] =
     passed = 0
 
     def check(name: str, ok: bool, detail: str = "") -> None:
