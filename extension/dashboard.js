@@ -1159,6 +1159,7 @@ function renderSettings() {
 
 async function loadSettingsSection() {
   generalSettings = await getSettings();
+  try { aiSnapshot = await readSnapshot(); } catch (err) { aiSnapshot = null; }
   renderSettings();
   const status = document.getElementById("settingsStatus");
   if (status) status.textContent = "";
