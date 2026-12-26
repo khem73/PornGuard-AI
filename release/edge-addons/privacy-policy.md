@@ -12,7 +12,7 @@ An upgrade from an earlier model-backed build may leave legacy media-verdict mem
 
 - The current page URL is used for packaged website rules and URL-keyword rules.
 - The page title is inspected only when the user configures title-keyword rules.
-- Visible, non-editable page text is inspected only when the user configures visible-text keyword rules. Form controls and editable content are excluded; each scan is limited to 5,000 text nodes. This may include text displayed in signed-in website areas (including message-like content) when rendered as ordinary visible page text. Leave this scope disabled on pages where you do not want such text scanned. The scan may include text a website renders inside a signed-in area, including message-like content, if it appears as ordinary visible page text. Leave this scope disabled on pages where you do not want such text scanned.
+- Visible, non-editable page text is inspected only when the user enables the optional visible-text keyword scope, which is off by default. Form controls and editable content are excluded; each scan is limited to 5,000 text nodes. This may include text displayed in signed-in website areas (including message-like content) when rendered as ordinary visible page text. Leave this scope disabled on pages where you do not want such text scanned.
 - Image and video elements may be enumerated. When media checking is enabled in settings, image URL strings may be passed locally to the extension service worker, which returns an unavailable result because no AI model is bundled. The media bytes are not fetched for classification. No image or video is classified, blurred or marked safe by AI in this beta.
 
 ## What is sent
