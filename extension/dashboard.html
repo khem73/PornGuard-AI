@@ -141,9 +141,10 @@
             </select>
             <label><input type="checkbox" value="url" class="kwScope" checked /> URL</label>
             <label><input type="checkbox" value="title" class="kwScope" checked /> Title</label>
-            <label><input type="checkbox" value="visible_text" class="kwScope" checked /> Visible text</label>
+            <label><input type="checkbox" value="visible_text" class="kwScope" /> Visible text</label>
             <button id="kwAdd" class="primary">Add</button>
           </div>
+          <p class="muted">Visible-text scanning is off by default. If enabled, it scans up to 5,000 visible non-editable text nodes locally. This may include text shown inside signed-in website areas, including message-like content. Leave it off on pages where you do not want that text scanned.</p>
           <p class="muted" id="kwStatus" aria-live="polite">Maximum 120 characters per keyword and 200 keywords. Text is never silently truncated.</p>
           <table>
             <thead><tr><th>Text</th><th>Mode</th><th>Scopes</th><th>Enabled</th><th>Actions</th></tr></thead>
