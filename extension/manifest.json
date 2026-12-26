@@ -10,7 +10,7 @@
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
-  "permissions": ["storage", "declarativeNetRequest", "alarms", "offscreen"],
+  "permissions": ["storage", "declarativeNetRequest", "alarms"],
   "declarative_net_request": {
     "rule_resources": [
       { "id": "adult", "enabled": true, "path": "rules/adult.json" }
