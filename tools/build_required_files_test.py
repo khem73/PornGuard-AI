@@ -59,7 +59,7 @@ def main() -> int:
     if profile == "public":
         required_files = [name for name in required_files if name not in generated_public]
 
-    failed: list[str] =
+    failed: list[str] = []
     passed = 0
 
     def check(name: str, ok: bool, detail: str = "") -> None:
