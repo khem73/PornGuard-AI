@@ -9,4 +9,4 @@
 
 The model-free beta does not request offscreen, tabs, webRequest or cookies. It does not run AI image or video inference.
 
-The content script does not read form controls, editable content, passwords, private messages or keystrokes. Visible-text keyword scanning is user-configured and limited to 5,000 text nodes per scan.
+The content script excludes form controls and editable content. It does not access browser password-manager data. When visible-text keyword scanning is enabled, it can process any visible non-editable text rendered in the page, including text displayed inside signed-in website areas if rendered as ordinary page text. Users should leave this scope disabled on pages where they do not want such text scanned. Each scan is limited to 5,000 text nodes.
