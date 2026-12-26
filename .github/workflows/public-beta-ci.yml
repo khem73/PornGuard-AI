@@ -8,12 +8,14 @@ on:
       - release/v0361-ci-hotfix
       - release/v037-edge-production-candidate
       - release/v037.1-final-submission-clearance
+      - release/v040.2-model-free-public-beta
   push:
     branches:
       - release/v036-beta-reliability-gate
       - release/v0361-ci-hotfix
       - release/v037-edge-production-candidate
       - release/v037.1-final-submission-clearance
+      - release/v040.2-model-free-public-beta
   workflow_dispatch:
 
 permissions:
@@ -39,11 +41,15 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Run public profile build
-        run: python build.py zip --profile public
+      - name: Run safe model-free public build, checks and ZIP
+        run: python build.py all
 
-      - name: Run ZIP-level artifact test
-        run: python tools/public_beta_artifact_test.py
+      - name: Run ZIP-level artifact test against the exact 0.15.0 public ZIP
+        run: >-
+          python tools/public_beta_artifact_test.py
+          --zip dist/pornguard-ai-0.15.0-public-beta.zip
+          --manifest dist/pornguard-ai-0.15.0-public-beta-build-manifest.json
+          --expected-version 0.15.0
 
       - name: Run artifact validator negative cases
         run: python tools/public_beta_artifact_test_cases.py
@@ -70,9 +76,7 @@ jobs:
         with:
           name: pornguard-ai-public-beta
           path: |
-            dist/pornguard-ai-0.14.1-public-beta.zip
-            dist/pornguard-ai-0.14.1-public-beta.zip.sha256
-            dist/pornguard-ai-0.14.1-public-beta-build-manifest.json
-            tools/v036_*.json
-            V036_*.md
+            dist/pornguard-ai-0.15.0-public-beta.zip
+            dist/pornguard-ai-0.15.0-public-beta.zip.sha256
+            dist/pornguard-ai-0.15.0-public-beta-build-manifest.json
           retention-days: 30
