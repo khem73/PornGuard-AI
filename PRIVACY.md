@@ -33,4 +33,4 @@ The manifest grants access to all websites and injects a content script on all p
 
 ## Contact and publication
 
-The release operator's verified name, address and support/privacy contact must be added to `store/privacy.html` before public store submission. Do not publish this draft with placeholder contact information.
+General support can be directed to the public GitHub issue tracker at https://github.com/khem73/PornGuard-AI/issues. The release operator's verified name, postal address and dedicated privacy-request contact must still be added to `store/privacy.html` before public store submission. Do not publish this draft as final until those details are supplied and reviewed.
