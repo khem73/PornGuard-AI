@@ -41,7 +41,7 @@
 </head>
 <body>
   <div class="layout">
-    <nav>
+    <nav aria-label="Dashboard sections">
       <h1>PornGuard AI</h1>
       <button data-section="overview" class="active">Overview</button>
       <button data-section="websites">Website Blocking</button>
@@ -80,13 +80,13 @@
         <div class="card">
           <p class="muted">Block websites or add trusted exceptions. Changes apply without reinstalling.</p>
           <div class="row" style="gap:12px;margin:12px 0">
-            <input id="wbSearch" placeholder="Search websites" />
-            <select id="wbFilter">
+            <input id="wbSearch" aria-label="Search blocked websites" placeholder="Search websites" />
+            <select id="wbFilter" aria-label="Filter blocked websites by status">
               <option value="all">All</option>
               <option value="enabled">Active</option>
               <option value="disabled">Disabled</option>
             </select>
-            <select id="wbScopeFilter">
+            <select id="wbScopeFilter" aria-label="Filter blocked websites by scope">
               <option value="all">All scopes</option>
               <option value="sub">Host + subdomains</option>
               <option value="exact">Exact host only</option>
@@ -94,7 +94,7 @@
           </div>
           <h3>Blocked Websites</h3>
           <div class="row">
-            <input id="wbHost" placeholder="example.com" />
+            <input id="wbHost" aria-label="Website domain to block" placeholder="example.com" />
             <label><input type="checkbox" id="wbSub" checked /> Include subdomains</label>
             <button id="wbAdd" class="primary">Add blocked site</button>
           </div>
@@ -106,9 +106,9 @@
           <div class="row" style="margin-top:12px">
             <button id="wbImportBtn">Import</button>
             <button id="wbExportBtn">Export</button>
-            <input type="file" id="wbImportFile" accept="text/plain,application/json" />
+            <input type="file" id="wbImportFile" aria-label="Import website rules file" accept="text/plain,application/json" />
           </div>
-          <textarea id="wbBulk" rows="4" placeholder="One domain per line." style="width:100%;margin-top:8px"></textarea>
+          <textarea id="wbBulk" aria-label="Bulk website rules, one domain per line" rows="4" placeholder="One domain per line." style="width:100%;margin-top:8px"></textarea>
           <div class="row" style="margin-top:8px">
             <button id="wbBulkPreview">Preview import</button>
             <button id="wbBulkApply" class="primary" disabled>Apply import</button>
@@ -118,7 +118,7 @@
           <h3 style="margin-top:20px">Trusted Exceptions (Allowlist)</h3>
           <p class="muted">Adding a website to Trusted Exceptions may bypass PornGuard website rules, keyword checks and supported image/video scanning for that website and its selected subdomains.</p>
           <div class="row">
-            <input id="weHost" placeholder="safe-site.com" />
+            <input id="weHost" aria-label="Trusted website domain" placeholder="safe-site.com" />
             <label><input type="checkbox" id="weSub" checked /> Include subdomains</label>
             <button id="weAdd" class="primary">Add trusted site</button>
           </div>
@@ -134,8 +134,8 @@
         <h2>Keyword Blocking</h2>
         <div class="card">
           <div class="row">
-            <input id="kwText" placeholder="Enter keyword or phrase (max 120 characters)" />
-            <select id="kwMode">
+            <input id="kwText" aria-label="Keyword or phrase" placeholder="Enter keyword or phrase (max 120 characters)" />
+            <select id="kwMode" aria-label="Keyword matching mode">
               <option value="exact_phrase">Exact phrase</option>
               <option value="any_word">Any word</option>
             </select>
@@ -265,12 +265,12 @@
     </main>
   </div>
   <div class="toast" id="toast"></div>
-  <div class="modal" id="sentenceModal" hidden style="position:fixed;inset:0;background:rgba(0,0,0,0.65);display:flex;align-items:center;justify-content:center;padding:20px;z-index:20">
+  <div class="modal" id="sentenceModal" role="dialog" aria-modal="true" aria-labelledby="sentenceHeading" aria-describedby="sentenceReason" hidden style="position:fixed;inset:0;background:rgba(0,0,0,0.65);display:flex;align-items:center;justify-content:center;padding:20px;z-index:20">
     <div class="card" style="max-width:440px;width:100%;margin:0">
       <h3 id="sentenceHeading">Confirm protection change</h3>
       <p class="muted" id="sentenceReason">Type the sentence to confirm this change that weakens protection.</p>
       <p><code id="sentenceText"></code></p>
-      <input id="sentenceInput" type="text" autocomplete="off" placeholder="Type the sentence" style="width:100%;margin-bottom:10px" />
+      <input id="sentenceInput" type="text" aria-label="Confirmation sentence" autocomplete="off" placeholder="Type the sentence" style="width:100%;margin-bottom:10px" />
       <div class="row" style="justify-content:flex-end;margin-bottom:0">
         <button id="sentenceCancel" type="button">Cancel</button>
         <button id="sentenceOk" type="button" class="primary">Confirm</button>
