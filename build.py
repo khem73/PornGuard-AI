@@ -290,7 +290,7 @@ def prepare_stage(profile: str) -> int:
             manifest = json.load(fh)
         manifest["name"] = "PornGuard AI - Model-Free Public Beta"
         manifest["version"] = "0.15.0"
-        manifest["description"] = "Blocks listed adult sites and URL keywords. AI image and video detection are not included."
+        manifest["description"] = "Blocks listed adult sites and configured URL, title and page-text keywords. No AI media checks."
         manifest["permissions"] = [p for p in manifest.get("permissions", []) if p != "offscreen"]
         csp = manifest.get("content_security_policy") or {}
         csp["extension_pages"] = "script-src 'self'; object-src 'self'"
