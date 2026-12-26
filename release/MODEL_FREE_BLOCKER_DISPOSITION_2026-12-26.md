@@ -54,3 +54,12 @@ The model-free package has no AI model weights, ONNX Runtime, WASM inference run
 **AI-enabled candidate and training-data rights: unchanged; training-data task deliberately excluded from this pass.**
 
 This document is a scope clarification and evidence map, not a legal opinion, independent audit, store approval, or public-release authorization.
+
+
+## Latest exact-ZIP and privacy remediation update
+
+CI run #106 passed on source commit `16ef14b01a3e68e6acf52e9f181192b0beeab061`. Exact ZIP SHA-256: `5781331ce7d507c8fd276e6e229e8420ece64400e160cc1c12275751fea52297`; 47 files; package 39/39; negative cases 16/16; background 33/33; signed update 24/24; required files 83/83; model-free build 56/56; Chrome 25/25; Edge 25/25. The downloaded artifact was independently inspected.
+
+Visible-text keyword scanning is now opt-in by default for new rules, with a nearby disclosure warning. The policy and store drafts explain that it may inspect message-like text rendered in signed-in pages if the user enables that scope. This closes a candidate-specific default-UX/privacy-disclosure remediation, not the need for independent privacy review or live-host network observation.
+
+Run: https://github.com/khem73/PornGuard-AI/actions/runs/51910253988.
