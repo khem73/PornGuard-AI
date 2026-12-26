@@ -44,13 +44,13 @@ def run_validator(zip_path, manifest_path=None):
     return r.returncode, r.stdout + r.stderr
 
 
-def case(name, build_fn, expect_fail=True):
+def case(name, build_fn, expect_fail=True, expected_failure_text=None):
     global passed, failed
     tmpdir = tempfile.mkdtemp(prefix="pornguard-cases-")
     try:
         zip_path, manifest_path = build_fn(tmpdir)
         rc, out = run_validator(zip_path, manifest_path)
-        ok = (rc != 0) if expect_fail else (rc == 0)
+        ok = ((rc != 0) and (expected_failure_text is None or expected_failure_text in out)) if expect_fail else (rc == 0)
         if ok:
             passed += 1
             print(f"PASS case: {name}")
@@ -311,6 +311,64 @@ case("corrupt ZIP CRC", c15)
 def cpos(tmpdir):
     return REAL_ZIP, REAL_MANIFEST
 
+
+
+# 16. Visible-text keyword scope must remain opt-in, with valid archive hashes.
+# This mutates only a harmless dashboard checkbox in the synthetic test ZIP.
+def c16(tmpdir):
+    out_zip = os.path.join(tmpdir, "test.zip")
+    dashboard = REAL_MEMBERS.get("dashboard.html")
+    if dashboard is None:
+        raise RuntimeError("dashboard.html missing from baseline fixture")
+    original = dashboard.decode("utf-8")
+    unchecked = 'value="visible_text" class="kwScope" />'
+    checked = 'value="visible_text" class="kwScope" checked />'
+    if original.count(unchecked) != 1:
+        raise RuntimeError("expected exactly one unchecked visible-text scope control")
+    mutated = original.replace(unchecked, checked, 1).encode("utf-8")
+    with zipfile.ZipFile(out_zip, "w", zipfile.ZIP_DEFLATED) as zout:
+        for name, data in REAL_MEMBERS.items():
+            zout.writestr(name, mutated if name == "dashboard.html" else data)
+
+    # Keep the sidecar internally consistent so rejection must come from the
+    # privacy assertion, not from a stale archive or member checksum.
+    with open(REAL_MANIFEST, encoding="utf-8") as fh:
+        manifest = json.load(fh)
+    with open(out_zip, "rb") as fh:
+        manifest["archive_sha256"] = hashlib.sha256(fh.read()).hexdigest()
+    manifest["archive_file_count"] = len(REAL_MEMBERS)
+    member_entries = manifest.get("members")
+    if member_entries is None:
+        member_entries = manifest.get("files")
+    if not isinstance(member_entries, list):
+        raise RuntimeError("build manifest has no members/files list")
+    updated_entries = []
+    for entry in member_entries:
+        path = entry.get("path") if isinstance(entry, dict) else entry
+        if path not in REAL_MEMBERS:
+            raise RuntimeError(f"manifest references unknown archive member: {path}")
+        if isinstance(entry, dict):
+            item = dict(entry)
+            data = mutated if path == "dashboard.html" else REAL_MEMBERS[path]
+            item["size"] = len(data)
+            item["sha256"] = hashlib.sha256(data).hexdigest()
+            updated_entries.append(item)
+        else:
+            updated_entries.append(entry)
+    if "members" in manifest:
+        manifest["members"] = updated_entries
+    else:
+        manifest["files"] = updated_entries
+    manifest_path = os.path.join(tmpdir, "test-build-manifest.json")
+    with open(manifest_path, "w", encoding="utf-8") as fh:
+        json.dump(manifest, fh)
+    return out_zip, manifest_path
+
+case(
+    "checked visible-text scope rejected with valid package hashes",
+    c16,
+    expected_failure_text="FAIL visible-text keyword scope is opt-in by default",
+)
 
 case("real zip passes (positive)", cpos, expect_fail=False)
 
