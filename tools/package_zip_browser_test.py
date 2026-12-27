@@ -1208,7 +1208,8 @@ async def exercise_dashboard_feature_controls(browser, ext_id):
                 )
                 platform_results[platform_id] = bool(platform_off and platform_on)
             results["shorts_platform_toggle"] = all(platform_results.values())
-            results["shorts_platforms_individual"] = platform_results
+            results["shorts_platforms_individual"] = all(platform_results.values())
+            results["shorts_platform_results"] = platform_results
     finally:
         try:
             await browser.send("Target.closeTarget", {"targetId": target_id})
