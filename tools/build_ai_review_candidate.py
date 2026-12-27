@@ -259,7 +259,7 @@ def prepare_ai_candidate() -> Path:
         ext / "options.js",
         "Supported images and video frames are checked locally.",
         "Supported images and video frames are checked locally. This review build has no bundled adult-domain list; your own blocked-site and keyword rules control website filtering.",
-        expected_count=2,
+        expected_count=1,
     )
 
     for rel in (
