@@ -736,6 +736,409 @@ async def exercise_dashboard_actions(browser, ext_id):
     return results
 
 
+
+async def exercise_dashboard_feature_controls(browser, ext_id):
+    """Exercise real website, keyword and Shorts controls in the disposable packaged-extension profile."""
+    created = await browser.send("Target.createTarget", {"url": f"chrome-extension://{ext_id}/dashboard.html"})
+    target_id = created["targetId"]
+    session = await browser.attach(target_id)
+    results = {
+        "website_add": False, "website_edit": False, "website_toggle": False,
+        "website_scope": False, "website_filter": False, "website_delete": False,
+        "bulk_preview_apply": False, "file_import": False, "export": False,
+        "trusted_add": False, "trusted_edit": False, "trusted_toggle": False,
+        "trusted_scope": False, "trusted_delete": False,
+        "keyword_add_scopes": False, "keyword_edit": False,
+        "keyword_toggle": False, "keyword_delete": False,
+        "shorts_master_toggle": False, "shorts_platform_toggle": False,
+    }
+
+    async def evaluate(expression):
+        return await browser.evaluate(expression, session)
+
+    async def wait_value(expression, predicate, timeout=12.0):
+        deadline = time.time() + timeout
+        last = None
+        while time.time() < deadline:
+            try:
+                last = await evaluate(expression)
+                if predicate(last):
+                    return last
+            except Exception:
+                pass
+            await asyncio.sleep(0.2)
+        return last
+
+    async def wait_settings(predicate, timeout=12.0):
+        return await wait_value(
+            'chrome.storage.local.get("settings").then(({settings}) => settings || ({}))',
+            predicate,
+            timeout=timeout,
+        )
+
+    async def click_table_button(table_id, first_cell, button_index):
+        host_json = json.dumps(first_cell)
+        expression = f"""(() => {{
+          const row = Array.from(document.querySelectorAll("#{table_id} tr"))
+            .find((tr) => tr.cells[0] && tr.cells[0].textContent.trim() === {host_json});
+          if (!row) return false;
+          const buttons = Array.from(row.querySelectorAll("button"));
+          if (!buttons[{button_index}]) return false;
+          buttons[{button_index}].click();
+          return true;
+        }})()"""
+        return await evaluate(expression)
+
+    try:
+        await browser.send("Runtime.enable", session=session)
+        ready = await wait_value(
+            """(() => document.readyState === "complete"
+              && location.pathname.endsWith("/dashboard.html")
+              && Boolean(document.getElementById("wbAdd"))
+              && Boolean(document.getElementById("kwAdd"))
+              && Boolean(document.getElementById("shortsMaster")))()""",
+            lambda value: value is True,
+            timeout=20.0,
+        )
+        if ready is not True:
+            raise RuntimeError("Dashboard did not finish loading for feature-control tests.")
+
+        # Native prompt/confirm controls are replaced only inside this disposable test tab.
+        await evaluate("""(() => {
+          window.confirm = () => true;
+          window.prompt = (message, current) => {
+            if (message === "Edit keyword") return "ui-edited browser phrase";
+            if (message === "Edit hostname" && current === "ui-block.test") return "ui-block-edited.test";
+            if (message === "Edit hostname" && current === "ui-trusted.test") return "ui-trusted-edited.test";
+            return current || "";
+          };
+          return true;
+        })()""")
+
+        async def open_section(name):
+            name_json = json.dumps(name)
+            return await evaluate(
+                f'document.querySelector("nav button[data-section={name_json}]").click()'
+            )
+
+        # Website block list: add, filter, edit, enable toggle, scope toggle, delete.
+        await open_section("websites")
+        await wait_value(
+            'document.getElementById("wbTable").innerHTML',
+            lambda value: isinstance(value, str) and value != "",
+        )
+        await evaluate("""(() => {
+          document.getElementById("wbHost").value = "ui-block.test";
+          document.getElementById("wbSub").checked = true;
+          document.getElementById("wbAdd").click();
+          return true;
+        })()""")
+        saved = await wait_settings(lambda s: any(
+            isinstance(e, dict) and e.get("hostname") == "ui-block.test" and e.get("enabled") is True
+            for e in (s.get("customBlock") or [])
+        ))
+        results["website_add"] = bool(saved)
+
+        await evaluate("""(() => {
+          const search = document.getElementById("wbSearch");
+          search.value = "ui-block";
+          search.dispatchEvent(new Event("input", {bubbles:true}));
+          document.getElementById("wbFilter").value = "enabled";
+          document.getElementById("wbFilter").dispatchEvent(new Event("change", {bubbles:true}));
+          document.getElementById("wbScopeFilter").value = "sub";
+          document.getElementById("wbScopeFilter").dispatchEvent(new Event("change", {bubbles:true}));
+          return true;
+        })()""")
+        filtered = await wait_value(
+            'Array.from(document.querySelectorAll("#wbTable tr")).map(tr => tr.cells[0]?.textContent.trim()).filter(Boolean)',
+            lambda value: isinstance(value, list) and "ui-block.test" in value,
+        )
+        results["website_filter"] = isinstance(filtered, list) and filtered == ["ui-block.test"]
+
+        await evaluate("""(() => {
+          const search = document.getElementById("wbSearch");
+          search.value = "";
+          search.dispatchEvent(new Event("input", {bubbles:true}));
+          document.getElementById("wbFilter").value = "all";
+          document.getElementById("wbFilter").dispatchEvent(new Event("change", {bubbles:true}));
+          document.getElementById("wbScopeFilter").value = "all";
+          document.getElementById("wbScopeFilter").dispatchEvent(new Event("change", {bubbles:true}));
+          return true;
+        })()""")
+        clicked = await click_table_button("wbTable", "ui-block.test", 0)
+        edited = await wait_settings(lambda s: any(
+            isinstance(e, dict) and e.get("hostname") == "ui-block-edited.test"
+            for e in (s.get("customBlock") or [])
+        ))
+        results["website_edit"] = bool(clicked and edited)
+
+        # Disable and re-enable the edited entry.
+        await evaluate("""(() => {
+          const row = Array.from(document.querySelectorAll("#wbTable tr"))
+            .find(tr => tr.cells[0]?.textContent.trim() === "ui-block-edited.test");
+          if (!row) return false;
+          row.querySelector('input[type="checkbox"]').click();
+          return true;
+        })()""")
+        off = await wait_settings(lambda s: any(
+            isinstance(e, dict) and e.get("hostname") == "ui-block-edited.test" and e.get("enabled") is False
+            for e in (s.get("customBlock") or [])
+        ))
+        await evaluate("""(() => {
+          const row = Array.from(document.querySelectorAll("#wbTable tr"))
+            .find(tr => tr.cells[0]?.textContent.trim() === "ui-block-edited.test");
+          if (!row) return false;
+          row.querySelector('input[type="checkbox"]').click();
+          return true;
+        })()""")
+        on = await wait_settings(lambda s: any(
+            isinstance(e, dict) and e.get("hostname") == "ui-block-edited.test" and e.get("enabled") is True
+            for e in (s.get("customBlock") or [])
+        ))
+        results["website_toggle"] = bool(off and on)
+
+        # Switch exact-host / subdomain scope and restore the original scope.
+        await click_table_button("wbTable", "ui-block-edited.test", 1)
+        exact = await wait_settings(lambda s: any(
+            isinstance(e, dict) and e.get("hostname") == "ui-block-edited.test" and e.get("includeSubdomains") is False
+            for e in (s.get("customBlock") or [])
+        ))
+        await click_table_button("wbTable", "ui-block-edited.test", 1)
+        subdomains = await wait_settings(lambda s: any(
+            isinstance(e, dict) and e.get("hostname") == "ui-block-edited.test" and e.get("includeSubdomains") is True
+            for e in (s.get("customBlock") or [])
+        ))
+        results["website_scope"] = bool(exact and subdomains)
+
+        # Bulk paste: one-domain-per-line preview must precede Apply.
+        await evaluate("""(() => {
+          document.getElementById("wbBulk").value = "ui-bulk-a.test\\nui-bulk-b.test";
+          document.getElementById("wbBulkPreview").click();
+          return {
+            preview: document.getElementById("wbBulkOut").textContent,
+            applyEnabled: !document.getElementById("wbBulkApply").disabled
+          };
+        })()""")
+        preview = await evaluate('document.getElementById("wbBulkOut").textContent')
+        apply_enabled = await evaluate('!document.getElementById("wbBulkApply").disabled')
+        await evaluate('document.getElementById("wbBulkApply").click()')
+        bulk_saved = await wait_settings(lambda s: all(
+            any(isinstance(e, dict) and e.get("hostname") == host for e in (s.get("customBlock") or []))
+            for host in ("ui-bulk-a.test", "ui-bulk-b.test")
+        ))
+        results["bulk_preview_apply"] = bool(
+            isinstance(preview, str) and "Valid new: 2" in preview and apply_enabled is True and bulk_saved
+        )
+
+        # File selection populates the preview field; no real file-picker UI is needed.
+        file_loaded = await evaluate("""(() => {
+          const input = document.getElementById("wbImportFile");
+          const transfer = new DataTransfer();
+          transfer.items.add(new File(["ui-file-import.test\\n"], "ui-sites.txt", {type:"text/plain"}));
+          input.files = transfer.files;
+          input.dispatchEvent(new Event("change", {bubbles:true}));
+          return true;
+        })()""")
+        file_text = await wait_value(
+            'document.getElementById("wbBulk").value',
+            lambda value: isinstance(value, str) and "ui-file-import.test" in value,
+        )
+        results["file_import"] = bool(file_loaded and isinstance(file_text, str) and "ui-file-import.test" in file_text)
+
+        # Export serialization and filename are checked without writing outside this test tab.
+        export_capture = await evaluate("""(() => {
+          window.__pgExport = {blob:null, filename:""};
+          window.__pgOriginalCreateObjectURL = URL.createObjectURL;
+          window.__pgOriginalAnchorClick = HTMLAnchorElement.prototype.click;
+          URL.createObjectURL = (blob) => { window.__pgExport.blob = blob; return "blob:pg-export-fixture"; };
+          HTMLAnchorElement.prototype.click = function() { window.__pgExport.filename = this.download; };
+          document.getElementById("wbExportBtn").click();
+          return {filename:window.__pgExport.filename, blobPresent:Boolean(window.__pgExport.blob)};
+        })()""")
+        export_text = await evaluate(
+            'window.__pgExport.blob ? window.__pgExport.blob.text() : ""'
+        )
+        results["export"] = (
+            isinstance(export_capture, dict)
+            and export_capture.get("filename") == "blocked-websites.txt"
+            and export_capture.get("blobPresent") is True
+            and isinstance(export_text, str)
+            and "ui-bulk-a.test" in export_text
+        )
+
+        # Remove the edited blocked site; bulk/file imports remain only in disposable storage.
+        await click_table_button("wbTable", "ui-block-edited.test", 2)
+        removed = await wait_settings(lambda s: not any(
+            isinstance(e, dict) and e.get("hostname") == "ui-block-edited.test"
+            for e in (s.get("customBlock") or [])
+        ))
+        results["website_delete"] = bool(removed)
+
+        # Trusted exceptions: add, edit, toggle, scope and remove.
+        await evaluate("""(() => {
+          document.getElementById("weHost").value = "ui-trusted.test";
+          document.getElementById("weSub").checked = true;
+          document.getElementById("weAdd").click();
+          return true;
+        })()""")
+        trusted_add = await wait_settings(lambda s: any(
+            isinstance(e, dict) and e.get("hostname") == "ui-trusted.test" and e.get("enabled") is True
+            for e in (s.get("allowList") or [])
+        ))
+        results["trusted_add"] = bool(trusted_add)
+
+        await click_table_button("weTable", "ui-trusted.test", 0)
+        trusted_edit = await wait_settings(lambda s: any(
+            isinstance(e, dict) and e.get("hostname") == "ui-trusted-edited.test"
+            for e in (s.get("allowList") or [])
+        ))
+        results["trusted_edit"] = bool(trusted_edit)
+
+        await evaluate("""(() => {
+          const row = Array.from(document.querySelectorAll("#weTable tr"))
+            .find(tr => tr.cells[0]?.textContent.trim() === "ui-trusted-edited.test");
+          if (!row) return false;
+          row.querySelector('input[type="checkbox"]').click();
+          return true;
+        })()""")
+        trusted_off = await wait_settings(lambda s: any(
+            isinstance(e, dict) and e.get("hostname") == "ui-trusted-edited.test" and e.get("enabled") is False
+            for e in (s.get("allowList") or [])
+        ))
+        await evaluate("""(() => {
+          const row = Array.from(document.querySelectorAll("#weTable tr"))
+            .find(tr => tr.cells[0]?.textContent.trim() === "ui-trusted-edited.test");
+          if (!row) return false;
+          row.querySelector('input[type="checkbox"]').click();
+          return true;
+        })()""")
+        trusted_on = await wait_settings(lambda s: any(
+            isinstance(e, dict) and e.get("hostname") == "ui-trusted-edited.test" and e.get("enabled") is True
+            for e in (s.get("allowList") or [])
+        ))
+        results["trusted_toggle"] = bool(trusted_off and trusted_on)
+
+        await click_table_button("weTable", "ui-trusted-edited.test", 1)
+        trusted_exact = await wait_settings(lambda s: any(
+            isinstance(e, dict) and e.get("hostname") == "ui-trusted-edited.test" and e.get("includeSubdomains") is False
+            for e in (s.get("allowList") or [])
+        ))
+        await click_table_button("weTable", "ui-trusted-edited.test", 1)
+        trusted_subs = await wait_settings(lambda s: any(
+            isinstance(e, dict) and e.get("hostname") == "ui-trusted-edited.test" and e.get("includeSubdomains") is True
+            for e in (s.get("allowList") or [])
+        ))
+        results["trusted_scope"] = bool(trusted_exact and trusted_subs)
+
+        await click_table_button("weTable", "ui-trusted-edited.test", 2)
+        trusted_removed = await wait_settings(lambda s: not any(
+            isinstance(e, dict) and e.get("hostname") == "ui-trusted-edited.test"
+            for e in (s.get("allowList") or [])
+        ))
+        results["trusted_delete"] = bool(trusted_removed)
+
+        # Keywords: exact phrase, selected scopes, edit, enable and delete.
+        await open_section("keywords")
+        await evaluate("""(() => {
+          document.getElementById("kwText").value = "ui browser fixture phrase";
+          document.getElementById("kwMode").value = "exact_phrase";
+          document.querySelectorAll(".kwScope").forEach(cb => { cb.checked = cb.value !== "visible_text"; });
+          document.getElementById("kwAdd").click();
+          return true;
+        })()""")
+        keyword_added = await wait_settings(lambda s: any(
+            isinstance(k, dict) and k.get("text") == "ui browser fixture phrase"
+            and k.get("matchMode") == "exact_phrase"
+            and sorted(k.get("scopes") or []) == ["title", "url"]
+            for k in (s.get("customKeywords") or [])
+        ))
+        results["keyword_add_scopes"] = bool(keyword_added)
+
+        await click_table_button("kwTable", "ui browser fixture phrase", 0)
+        keyword_edited = await wait_settings(lambda s: any(
+            isinstance(k, dict) and k.get("text") == "ui-edited browser phrase"
+            for k in (s.get("customKeywords") or [])
+        ))
+        results["keyword_edit"] = bool(keyword_edited)
+
+        await evaluate("""(() => {
+          const row = Array.from(document.querySelectorAll("#kwTable tr"))
+            .find(tr => tr.cells[0]?.textContent.trim() === "ui-edited browser phrase");
+          if (!row) return false;
+          row.querySelector('input[type="checkbox"]').click();
+          return true;
+        })()""")
+        keyword_off = await wait_settings(lambda s: any(
+            isinstance(k, dict) and k.get("text") == "ui-edited browser phrase" and k.get("enabled") is False
+            for k in (s.get("customKeywords") or [])
+        ))
+        await evaluate("""(() => {
+          const row = Array.from(document.querySelectorAll("#kwTable tr"))
+            .find(tr => tr.cells[0]?.textContent.trim() === "ui-edited browser phrase");
+          if (!row) return false;
+          row.querySelector('input[type="checkbox"]').click();
+          return true;
+        })()""")
+        keyword_on = await wait_settings(lambda s: any(
+            isinstance(k, dict) and k.get("text") == "ui-edited browser phrase" and k.get("enabled") is True
+            for k in (s.get("customKeywords") or [])
+        ))
+        results["keyword_toggle"] = bool(keyword_off and keyword_on)
+
+        await click_table_button("kwTable", "ui-edited browser phrase", 1)
+        keyword_removed = await wait_settings(lambda s: not any(
+            isinstance(k, dict) and k.get("text") == "ui-edited browser phrase"
+            for k in (s.get("customKeywords") or [])
+        ))
+        results["keyword_delete"] = bool(keyword_removed)
+
+        # Shorts/Reels master and platform preference switches save and restore.
+        await open_section("shorts")
+        rows = await wait_value(
+            'document.querySelectorAll("#shortsTable tr").length',
+            lambda value: value == 3,
+        )
+        before = await evaluate(
+            """chrome.storage.local.get("settings").then(({settings}) => ({
+              shorts: settings && settings.shorts !== false,
+              shortsPlatforms: {...(settings && settings.shortsPlatforms || {})}
+            }))"""
+        )
+        if isinstance(rows, int) and rows == 3 and isinstance(before, dict):
+            original_master = bool(before.get("shorts"))
+            await evaluate('document.getElementById("shortsMaster").click()')
+            off_master = await wait_settings(lambda s: (s.get("shorts") is (not original_master)))
+            await evaluate('document.getElementById("shortsMaster").click()')
+            on_master = await wait_settings(lambda s: (s.get("shorts") is original_master))
+            results["shorts_master_toggle"] = bool(off_master and on_master)
+
+            platform = await evaluate(
+                """(() => {
+                  const cb = document.querySelector(".shortsPlatform");
+                  return cb ? {id:cb.dataset.platform, checked:cb.checked} : null;
+                })()"""
+            )
+            if isinstance(platform, dict) and platform.get("id"):
+                platform_id = platform["id"]
+                original_platform = bool(platform.get("checked"))
+                await evaluate('document.querySelector(".shortsPlatform").click()')
+                platform_off = await wait_settings(lambda s:
+                    bool((s.get("shortsPlatforms") or {}).get(platform_id)) is (not original_platform)
+                )
+                await evaluate('document.querySelector(".shortsPlatform").click()')
+                platform_on = await wait_settings(lambda s:
+                    bool((s.get("shortsPlatforms") or {}).get(platform_id)) is original_platform
+                )
+                results["shorts_platform_toggle"] = bool(platform_off and platform_on)
+    finally:
+        try:
+            await browser.send("Target.closeTarget", {"targetId": target_id})
+        except Exception:
+            pass
+
+    return results
+
+
 async def seed_expired_media_memory(browser, worker_session):
     """Seed one stale cache record before consent, then verify first-load cleanup."""
     script = """(async () => {
@@ -1044,6 +1447,7 @@ async def main():
 
         try:
             report["results"]["dashboard_actions"] = await exercise_dashboard_actions(browser, ext_id)
+            report["results"]["dashboard_feature_controls"] = await exercise_dashboard_feature_controls(browser, ext_id)
         except Exception as exc:
             report["results"]["dashboard_actions"] = {
                 "error": f"{type(exc).__name__}: {str(exc)[:300]}"
@@ -1154,6 +1558,18 @@ async def main():
             check(f"dashboard action: {action_name}",
                   dashboard_actions.get(action_name) is True,
                   json.dumps(dashboard_actions, sort_keys=True))
+        dashboard_feature_controls = report["results"].get("dashboard_feature_controls") or {}
+        for control_name in (
+            "website_add", "website_edit", "website_toggle", "website_scope",
+            "website_filter", "website_delete", "bulk_preview_apply",
+            "file_import", "export", "trusted_add", "trusted_edit",
+            "trusted_toggle", "trusted_scope", "trusted_delete",
+            "keyword_add_scopes", "keyword_edit", "keyword_toggle", "keyword_delete",
+            "shorts_master_toggle", "shorts_platform_toggle",
+        ):
+            check(f"dashboard control: {control_name}",
+                  dashboard_feature_controls.get(control_name) is True,
+                  json.dumps(dashboard_feature_controls, sort_keys=True))
         responsive = report["results"].get("dashboard_responsive") or {}
         for viewport_name in ("desktop", "tablet", "phone"):
             check(f"dashboard responsive layout and section navigation: {viewport_name}",
