@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - work/ai-production-candidate-20261224
+      - verify/ai-candidate-legacy-exclusion-20261224
     paths:
       - ".github/workflows/ai-review-candidate.yml"
       - "build.py"
