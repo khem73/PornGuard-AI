@@ -125,11 +125,12 @@ def check_package() -> dict:
         require(meta.get("count") == 0 and meta.get("rules") == 0 and meta.get("sources") == [],
                 "blocklist metadata does not describe empty lists")
         scope_text = archive.read("PRODUCT_SCOPE.md").decode("utf-8")
-        require("Decision: no bundled default adult-domain database" in scope_text,
+        scope_normalized = " ".join(scope_text.lower().split())
+        require("decision: no bundled default adult-domain database" in scope_normalized,
                 "packaged product-scope decision is missing")
-        require("User-added blocked website entries" in scope_text,
+        require("user-added blocked website entries" in scope_normalized,
                 "product scope must specify user-configured website blocking")
-        require("not a legal opinion" in scope_text and "distribution authorization" in scope_text,
+        require("not a legal opinion" in scope_normalized and "distribution authorization" in scope_normalized,
                 "product-scope disclosure must not imply release approval")
         domain_data = metadata.get("default_domain_data") or {}
         require(domain_data.get("included") is False
