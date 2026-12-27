@@ -7,11 +7,11 @@
     <title>Blocked · PornGuard AI</title>
     <style>
       :root {
-        --ink: #f8fafc;
-        --soft: #cbd5e1;
-        --dim: #a5b4fc;
-        --line: rgba(139, 92, 246, 0.35);
-        --accent: #a78bfa;
+        --ink: #f1f5fb;
+        --soft: #c5d1df;
+        --dim: #8b9bb0;
+        --line: rgba(77, 137, 250, 0.30);
+        --accent: #6ea2ff;
         font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
       }
       * { box-sizing: border-box; }
@@ -23,9 +23,9 @@
         justify-content: center;
         padding: clamp(12px, 4vw, 40px);
         background:
-          radial-gradient(120% 90% at 12% 0%, #2b1d63 0%, rgba(11, 6, 32, 0) 58%),
-          radial-gradient(100% 80% at 88% 8%, #172a63 0%, rgba(11, 6, 32, 0) 52%),
-          linear-gradient(160deg, #0b0620 0%, #080516 100%);
+          radial-gradient(120% 90% at 12% 0%, #17345b 0%, rgba(11, 6, 32, 0) 58%),
+          radial-gradient(100% 80% at 88% 8%, #122b4a 0%, rgba(11, 6, 32, 0) 52%),
+          linear-gradient(160deg, #080f1b 0%, #070d17 100%);
         color: var(--ink);
         -webkit-font-smoothing: antialiased;
       }
@@ -48,10 +48,10 @@
         line-height: 1.1;
         letter-spacing: -0.5px;
       }
-      h1 span { color: #8b5cf6; }
+      h1 span { color: #397cf6; }
       /* ----------------------------------------------------------- card */
       .card {
-        background: linear-gradient(160deg, rgba(30, 27, 75, 0.86), rgba(20, 17, 48, 0.9));
+        background: linear-gradient(160deg, rgba(17, 31, 48, 0.96), rgba(13, 25, 40, 0.98));
         border: 1px solid var(--line);
         border-radius: clamp(14px, 3vw, 22px);
         padding: clamp(16px, 3.6vw, 30px);
@@ -67,7 +67,7 @@
       .head p { margin: 0; color: var(--soft); font-size: clamp(12.5px, 2.6vw, 15px); }
       .host {
         margin: 8px 0 0;
-        color: #9aa6d4;
+        color: #91a7c2;
         font-size: clamp(11.5px, 2.4vw, 13.5px);
         word-break: break-word;
       }
@@ -77,18 +77,18 @@
         margin: clamp(14px, 3vw, 20px) 0 0;
         padding: 12px 14px;
         border-radius: 12px;
-        background: rgba(15, 23, 42, 0.55);
-        border: 1px solid rgba(148, 163, 184, 0.18);
+        background: rgba(8, 15, 27, 0.58);
+        border: 1px solid rgba(138, 158, 183, 0.16);
         font-size: clamp(12.5px, 2.5vw, 14px);
         color: #e2e8f0;
       }
       blockquote {
         margin: clamp(12px, 2.5vw, 16px) 0 0;
         padding: 12px 16px;
-        border-left: 3px solid #8b5cf6;
-        background: rgba(15, 23, 42, 0.45);
+        border-left: 3px solid #397cf6;
+        background: rgba(8, 15, 27, 0.45);
         border-radius: 0 12px 12px 0;
-        color: #dbeafe;
+        color: #d8e7fb;
         font-size: clamp(12.5px, 2.5vw, 14px);
         font-style: italic;
       }
@@ -107,19 +107,19 @@
         padding: 11px 20px;
         border-radius: 12px;
         border: 1px solid rgba(148, 163, 184, 0.3);
-        background: rgba(30, 27, 75, 0.6);
+        background: rgba(17, 31, 48, 0.8);
         color: var(--ink);
         cursor: pointer;
         min-width: 150px;
       }
-      button:hover { background: rgba(49, 46, 129, 0.7); }
+      button:hover { background: rgba(37, 72, 115, 0.75); }
       button.primary {
-        background: linear-gradient(135deg, #8b5cf6, #5b21b6);
+        background: linear-gradient(135deg, #397cf6, #245fc4);
         border-color: transparent;
         font-weight: 600;
-        box-shadow: 0 12px 28px rgba(124, 58, 237, 0.35);
+        box-shadow: 0 12px 28px rgba(41, 99, 190, 0.24);
       }
-      button.primary:hover { background: linear-gradient(135deg, #9d75f8, #6d28d9); }
+      button.primary:hover { background: linear-gradient(135deg, #5791ff, #2d68c8); }
 
       .note {
         text-align: center;
@@ -128,7 +128,19 @@
         margin: clamp(14px, 3vw, 20px) 0 0;
         line-height: 1.5;
       }
-      .note a { color: #c4b5fd; }
+      .note a { color: #a7c5f7; }
+    
+      input, select, textarea { color-scheme: dark; background:#0a1523; color:#f1f5fb; border:1px solid #344a63; border-radius:9px; }
+      input:focus-visible, select:focus-visible, textarea:focus-visible { outline:2px solid #8db5ff; outline-offset:2px; }
+      .tag { color:#9cb5d5; }
+      .path { background:rgba(8,15,27,.72); border-color:rgba(138,158,183,.2); color:#c8ddfa; }
+      .num { background:linear-gradient(135deg,#397cf6,#245fc4); box-shadow:0 6px 16px rgba(41,99,190,.24); }
+      .card { background:linear-gradient(155deg,rgba(17,31,48,.96),rgba(13,25,40,.98)); border-color:rgba(90,119,153,.34); }
+      .actions button { background:rgba(17,31,48,.8); border-color:#344a63; }
+      .actions button.primary { background:#397cf6; border-color:#397cf6; box-shadow:0 10px 24px rgba(41,99,190,.24); }
+      .actions button.primary:hover { background:#5791ff; }
+      @media (prefers-reduced-motion:reduce) { *,*::before,*::after { transition-duration:.01ms !important; animation-duration:.01ms !important; } }
+
     </style>
   </head>
   <body>
