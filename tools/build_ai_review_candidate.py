@@ -250,17 +250,17 @@ def prepare_ai_candidate() -> Path:
         "Adult content protection (adult websites + AI picture and video checks)",
         "AI media checks + your own site/keyword rules (no bundled adult-domain list in this review build)",
     )
-    replace_exactly_once(
+    replace_expected_count(
         ext / "options.html",
         "<h3>Adult Website Blocking</h3>",
         "<h3>AI Media and Custom Website Rules</h3>",
     )
-    replace_exactly_once(
+    replace_expected_count(
         ext / "options.html",
         'aria-label="Adult website blocking"',
         'aria-label="AI media and custom website rules"',
     )
-    replace_exactly_once(
+    replace_expected_count(
         ext / "options.html",
         "Block known adult websites, even when the address is not on your list. The AI also checks the pictures on a new site.",
         "This review build has no bundled adult-domain list. AI checks supported images and video frames locally; add your own blocked websites and keywords for site rules.",
@@ -271,17 +271,17 @@ def prepare_ai_candidate() -> Path:
         "AI checks supported images and video frames locally. This review build has no bundled adult-domain list; use your own blocked-site and keyword rules for website filtering.",
         expected_count=2,
     )
-    replace_exactly_once(
+    replace_expected_count(
         ext / "options.js",
         "AI image detection is unavailable in this build. Site and keyword filtering still work; pictures and videos are not checked.",
         "AI image detection is unavailable in this build. Your own blocked-site and keyword rules still work; this review build has no bundled adult-domain list.",
     )
-    replace_exactly_once(
+    replace_expected_count(
         ext / "options.js",
         "The AI cannot run here. Site blocking still works; pictures and videos are not checked.",
         "The AI cannot run here. Your own blocked-site and keyword rules still work; this review build has no bundled adult-domain list.",
     )
-    replace_exactly_once(
+    replace_expected_count(
         ext / "options.js",
         "Protection is off. No sites are blocked and pictures are not checked.",
         "Protection is off. Your custom site rules and AI media checks are paused.",
