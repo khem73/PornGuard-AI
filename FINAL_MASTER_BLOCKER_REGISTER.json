@@ -61,33 +61,33 @@
     },
     {
       "id": "LB-08",
-      "status": "OPEN — PRIMARY ENTITY EVIDENCE REQUIRED",
-      "description": "Freebuff/Codebuff product and legal-entity continuity is not established by available repository evidence."
+      "status": "CONDITIONAL — FREEBUFF, INC. IDENTIFIED; REGISTERED LEGAL ADDRESS/HISTORICAL RECORDS OPEN",
+      "description": "Freebuff support reply and the current official Terms identify Freebuff, Inc. as operating Freebuff and Codebuff, with support@freebuff.com as the Terms contact. A public app-store listing also displays a San Francisco developer contact address, but not proof of registered office or service address. Registered legal-mail address, primary corporate record, and historical entity continuity for the relevant service/commit dates remain unverified."
     },
     {
       "id": "LB-09",
-      "status": "OPEN — PRIVATE ELIGIBILITY REVIEW REQUIRED",
-      "description": "Historical account eligibility requires an appropriate private review by a legally eligible adult/qualified reviewer; no personal eligibility detail is placed in the public repository."
+      "status": "OPEN — CURRENT 18+ REQUIREMENT IDENTIFIED; PRIVATE HISTORICAL ELIGIBILITY REVIEW REQUIRED",
+      "description": "Current Freebuff Terms require users to be at least 18. The support reply does not establish the account holder's historical eligibility or exact Terms accepted on each date. Any account-specific review must remain private and be handled by an appropriate adult/qualified reviewer; do not use an identity or account workaround."
     },
     {
       "id": "LB-10",
-      "status": "OPEN — QUALIFIED REVIEW REQUIRED",
-      "description": "AI output ownership and applicable law remain unresolved."
+      "status": "CONDITIONAL — OUTPUT OWNERSHIP CLAUSE IDENTIFIED; HISTORICAL APPLICABILITY/LEGAL REVIEW OPEN",
+      "description": "Support Bot says the same output-ownership sentence appears in versions effective 2 September, 12 November and 26 December 2026. Current official Terms state that, as between user and Company and to the extent permitted by applicable law, users own generated code/text/assets whether using free or paid plan, and open-source licence rights are not limited. The clause does not prove originality, third-party rights, line-level authorship, valid historical assent or account eligibility; exact archived terms and legal review remain required. Terms also grant a Company processing licence, including sublicensable use for Content submitted through AI-training models/features."
     },
     {
       "id": "LB-11",
-      "status": "OPEN — OWNER EVIDENCE REQUIRED",
-      "description": "Historical Freebuff Cloud repository connection is not established by GitHub collaborator access or commit metadata."
+      "status": "OPEN — CURRENT CODEBASE-EVALUATION SCOPE CLARIFIED; PROJECT CONNECTION RECORDS REQUIRED",
+      "description": "Current Terms and Privacy Policy say connecting a GitHub repository to Freebuff Cloud authorizes limited Codebase Evaluation of the connected repository only; agent traces are excluded and evaluation partners may not train AI models on that repository. It remains unknown whether this project repository was connected, which account/workspace did so, dates/scope, and what records apply. Use of AI-training models/features for separately submitted prompts/content is a distinct data path."
     },
     {
       "id": "LB-12",
-      "status": "CONDITIONAL — REPOSITORY LICENCE EVIDENCE FOUND; CONTRIBUTOR AUTHORITY/OVERRIDE REVIEW OPEN",
-      "description": "All eight Freebuff-authored commit snapshots contain root and extension AGPL-3.0 notices. GitHub Terms Section D.6 provides a conditional same-repository-licence route. Contributor authority and any superseding agreement remain unresolved."
+      "status": "CONDITIONAL — AGPL REPOSITORY NOTICES AND OUTPUT-OWNERSHIP TERMS SUPPORTIVE; CONTRIBUTOR AUTHORITY OPEN",
+      "description": "Previously verified AGPL-3.0 notices are present in the eight Freebuff service-identity commit snapshots. Current Terms state they do not limit rights granted under applicable open-source licences and contain a user-output ownership clause. These terms support the user's rights position but do not prove line-level authorship, historical applicability, contributor authority, or absence of a separate agreement. Qualified review remains open."
     },
     {
       "id": "LB-13",
-      "status": "OPEN — OWNER RECORDS AND RIGHTS-HOLDER RESPONSE REQUIRED",
-      "description": "Available repository/targeted-mailbox searches did not locate agreements, CLAs, invoices, or written permission. Owner-held records are not exhausted; Freebuff clarification draft has not been sent and no written answer is recorded."
+      "status": "OPEN — SUPPORT BOT CONFIRMS SEPARATE-AGREEMENT QUESTION STILL WITH TEAM",
+      "description": "On 27 December 2026, Freebuff Support Bot stated that whether a separate agreement exists concerning the identified commits remains open with the team. No affirmative confirmation of absence, assignment, CLA or other contributor agreement has been received. Await primary rights-holder response."
     },
     {
       "id": "LB-14",
@@ -128,8 +128,8 @@
   "counts": {
     "total_blockers": 20,
     "closed_with_primary_evidence": 2,
-    "conditional_or_candidate_specific": 8,
-    "open_evidence_or_review_items": 9,
+    "conditional_or_candidate_specific": 10,
+    "open_evidence_or_review_items": 7,
     "final_distribution_gate_open": 1
   },
   "note": "The AI-enabled 0.16.0 candidate has passed technical build, package/source, Chrome, and Edge gates. Technical success does not close training-data, contractor/contributor, output-ownership, privacy, source-similarity, independent-review, or adult operator authorization requirements. Do not change release flags without actual documented evidence and required qualified/adult signoff.",
@@ -215,6 +215,27 @@
         "LB-20"
       ],
       "note": "No age/identity substitution, shared-account workaround, backdated approval or owner-only flag change."
+    },
+    "freebuff_support_reply": {
+      "date": "2026-12-27",
+      "evidence_report": "legal-review/FREEBUFF_SUPPORT_REPLY_AND_TERMS_ASSESSMENT_2026-12-27.md",
+      "source": "Freebuff Support Bot email dated 2026-12-27; checked against official Terms and Privacy Policy effective 2026-12-26",
+      "entity": "Freebuff, Inc. identified in current Terms and support reply",
+      "terms_contact": "support@freebuff.com",
+      "output_ownership": "Current Terms grant the user ownership of output as between user and company, to the extent permitted by applicable law; bot reports same sentence in 2026-09-02 and 2026-11-12 versions",
+      "repository_connection": "Unknown for this repository; company records pending",
+      "separate_agreement": "Unknown; support bot says still with team",
+      "registered_legal_address": "Not supplied; app listing address is a public developer contact only, not verified registered/legal-service address",
+      "historical_terms_archives": "Exact versions not supplied; bot summary only",
+      "ai_training_feature_use": "Must be distinguished from limited Codebase Evaluation; actual model/feature sessions unknown",
+      "limitations": [
+        "Support sender is an automated bot and expressly disclaims possible inaccuracies",
+        "Current Terms require users to be at least 18; current page is not proof of historical assent or individual eligibility",
+        "Output ownership clause is subject to applicable law and does not clear third-party components or guarantee uniqueness",
+        "Company retains a processing licence over submitted Content, with sublicensable rights for Content submitted through AI-training features",
+        "No separate agreement absence has been confirmed"
+      ],
+      "flags_unchanged": true
     }
   }
 }
