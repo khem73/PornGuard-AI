@@ -172,5 +172,34 @@
     "overall_detection_accuracy": "NOT_ESTABLISHED",
     "precision_recall_fnr": "NOT_ESTABLISHED",
     "report": "AI_ACCURACY_EVIDENCE_RECONCILIATION_2026-12-27.md"
+  },
+  "remediation_routes": {
+    "last_reviewed": "2026-12-27",
+    "report": "legal-review/RIGHTS_AND_DISTRIBUTION_REMEDIATION_PLAN_2026-12-27.md",
+    "training_data": {
+      "status": "OPEN_EVIDENCE_REQUIRED",
+      "immediate_action": "Obtain exact s1-v5.1-nano run-level inventory, per-source rights/legal-basis evidence, full teacher/student lineage, synthetic provenance, opt-out/removal policy, and independent written rights review.",
+      "fallback": "Exclude model from a separately scoped model-free artifact and mark model rights not applicable for that artifact only; do not mark project-wide training_data_cleared true.",
+      "note": "Publisher's current Nano v0.11-preview public card still lists e621 and Danbooru; switching versions alone does not close this blocker."
+    },
+    "public_distribution": {
+      "status": "OPEN_ADULT_OPERATOR_AND_DEPENDENT_GATES_REQUIRED",
+      "immediate_action": "A genuinely eligible adult parent/guardian or other operator must take control of publisher identity/account, privacy contact, legal declarations, support, retention and final release decision; obtain private qualified review of historical tool/account records.",
+      "prerequisite_blocks": [
+        "LB-02 or model excluded for the exact artifact",
+        "LB-08",
+        "LB-09",
+        "LB-10",
+        "LB-11",
+        "LB-12",
+        "LB-13",
+        "LB-14",
+        "LB-15",
+        "LB-17",
+        "LB-19",
+        "LB-20"
+      ],
+      "note": "No age/identity substitution, shared-account workaround, backdated approval or owner-only flag change."
+    }
   }
 }
