@@ -248,6 +248,23 @@
       "historical_terms": "BOT REPORTS SAME OUTPUT OWNERSHIP SENTENCE IN 2026-09-02, 2026-11-12 AND 2026-12-26 VERSIONS; EXACT ARCHIVED COPIES AND FEATURE TERMS NOT PROVIDED",
       "separate_agreement": "UNKNOWN — provider team response pending",
       "next_action": "A parent/guardian must handle the provider's 18+ and under-18 data process; no further service use, account access, or identity/account workaround. Ask for a provider-approved records/privacy request process."
+    },
+    "contractor_work_order": {
+      "status": "PREPARED_FOR_PARENT_GUARDIAN_REVIEW — NO CONTRACTOR ENGAGED",
+      "document": "legal-review/CONTRACTOR_WORK_ORDER_RIGHTS_PROVENANCE_2026-12-27.md",
+      "workstreams": [
+        "Independent copyright/AI training-data legal opinion for exact NotSoSafety Nano v0.10 FP32 artifact",
+        "Independent Git/source provenance, third-party licence and AGPL/SBOM audit for eight Freebuff service-identity commits",
+        "Parent/guardian-led Freebuff privacy/records liaison, optionally by counsel"
+      ],
+      "constraints": [
+        "Adult parent/guardian must be contracting party and approve all fees",
+        "No Freebuff Service use or account access by minor",
+        "No credential sharing or identity substitution",
+        "No acquisition or retention of explicit images for audit",
+        "No release or legal flag changes based on contractor assertions without source evidence"
+      ],
+      "acceptance": "Signed, evidence-cited written reports with exact artifact hashes, jurisdiction scope, conflicts disclosure, missing-evidence list and explicit GO/CONDITIONAL GO/NO-GO."
     }
   }
 }
