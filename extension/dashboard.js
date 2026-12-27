@@ -766,6 +766,7 @@ if (shortsMaster) shortsMaster.addEventListener("change", async () => {
 
 const REASON_TEXT = {
   "protection-off": "Protection is off, so all protections are paused.",
+  "privacy-disclosure-not-accepted": "Review and accept the privacy disclosure on the welcome page before enabling site blocking or starting the local AI model.",
   "model-not-bundled": "This model-free build does not include the AI model. Website and keyword filtering still work; pictures and videos are not checked.",
   "model-loading": "The local model is loading. This can take a few seconds.",
   "model-not-started": "The local model has not been started yet. Use Start / warm up local model.",
@@ -876,6 +877,8 @@ let aiWarming = false;
 function renderAi() {
   if (!aiSnapshot) return;
   const { engine, status } = aiSnapshot;
+  const warmButton = document.getElementById("aiWarmUp");
+  if (warmButton) warmButton.disabled = Boolean(engine && engine.privacyConsent === false);
   const buildEl = document.getElementById("aiBuildType");
   const stateEl = document.getElementById("aiRuntimeState");
   if (buildEl) buildEl.textContent = `Build type: ${status.buildType}`;
@@ -951,6 +954,11 @@ async function loadAi(autoWarm = true) {
 }
 
 async function warmAi() {
+  if (aiSnapshot && aiSnapshot.engine && aiSnapshot.engine.privacyConsent === false) {
+    const msg = document.getElementById("aiStatusMsg");
+    if (msg) msg.textContent = reasonText("privacy-disclosure-not-accepted");
+    return;
+  }
   if (aiWarming) return;
   aiWarming = true;
   const msg = document.getElementById("aiStatusMsg");

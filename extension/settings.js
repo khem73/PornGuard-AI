@@ -201,6 +201,15 @@ export function protectionState({ enabled, engine, ruleMode = "off", ruleError =
     };
   }
 
+  if (engine.privacyConsent === false) {
+    return {
+      state: "consent_required",
+      tone: "warn",
+      done: true,
+      text: "Review the privacy disclosure on the welcome page to enable site blocking and AI checks.",
+    };
+  }
+
   const ready = Boolean(engine.ready);
   const unavailable = Boolean(engine.unavailable);
   const modelFree = Boolean(engine.modelFree) || engine.provider === "none";

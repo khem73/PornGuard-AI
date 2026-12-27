@@ -12,6 +12,7 @@ export const RUNTIME_STATES = [
   "partially_available",
   "unavailable",
   "disabled",
+  "consent_required",
 ];
 
 export const RUNTIME_LABELS = {
@@ -20,6 +21,7 @@ export const RUNTIME_LABELS = {
   partially_available: "Partially available",
   unavailable: "Unavailable",
   disabled: "Disabled",
+  consent_required: "Privacy disclosure required",
 };
 
 export function buildType() {
@@ -42,6 +44,7 @@ export function describeAiStatus({ settings = {}, engine = null, ruleMode = "off
   const engineMissing = !engine || Boolean(engine.error);
   const engineUnavailable = Boolean(engine && engine.unavailable);
   const engineReady = Boolean(engine && engine.ready === true);
+  const privacyConsentRequired = Boolean(engine && engine.privacyConsent === false);
   const rulesWorking = ruleMode === "redirect" || ruleMode === "block";
   const rulesLimited = ruleMode === "failed" || (ruleMode === "block" && Boolean(ruleError));
 
@@ -50,6 +53,9 @@ export function describeAiStatus({ settings = {}, engine = null, ruleMode = "off
   if (!enabled) {
     runtimeState = "disabled";
     reason = "protection-off";
+  } else if (privacyConsentRequired) {
+    runtimeState = "consent_required";
+    reason = "privacy-disclosure-not-accepted";
   } else if (modelFree) {
     runtimeState = "unavailable";
     reason = "model-not-bundled";
@@ -67,7 +73,7 @@ export function describeAiStatus({ settings = {}, engine = null, ruleMode = "off
     reason = "model-ready";
   }
 
-  const aiImages = enabled && !modelFree && !engineMissing && !engineUnavailable && engineReady;
+  const aiImages = enabled && !privacyConsentRequired && !modelFree && !engineMissing && !engineUnavailable && engineReady;
   const videoCapabilities = (engine && engine.videoCapabilities) || {};
   const videoPosterScanning = aiImages && Boolean(videoCapabilities.poster);
   const videoFrameSampling = aiImages && Boolean(videoCapabilities.frameSampling);
@@ -75,7 +81,9 @@ export function describeAiStatus({ settings = {}, engine = null, ruleMode = "off
     ? ""
     : !enabled
       ? "protection-off"
-      : modelFree
+      : privacyConsentRequired
+        ? "privacy-disclosure-not-accepted"
+        : modelFree
         ? "model-not-bundled"
         : engineUnavailable
           ? String(engine.unavailable)
@@ -85,9 +93,9 @@ export function describeAiStatus({ settings = {}, engine = null, ruleMode = "off
 
   const capabilities = {};
   const flags = {
-    websiteFiltering: enabled && rulesWorking,
-    urlKeywordBlocking: enabled && rulesWorking,
-    pageTextMatching: enabled,
+    websiteFiltering: enabled && !privacyConsentRequired && rulesWorking,
+    urlKeywordBlocking: enabled && !privacyConsentRequired && rulesWorking,
+    pageTextMatching: enabled && !privacyConsentRequired,
     imageScanning: aiImages,
     videoPosterScanning: videoPosterScanning,
     videoFrameSampling: videoFrameSampling,
@@ -101,9 +109,11 @@ export function describeAiStatus({ settings = {}, engine = null, ruleMode = "off
         ? ""
         : key === "imageScanning" || key === "videoPosterScanning" || key === "videoFrameSampling"
           ? imageReason
-          : !enabled
-            ? "protection-off"
-            : "site-rules-limited",
+          : privacyConsentRequired
+            ? "privacy-disclosure-not-accepted"
+            : !enabled
+              ? "protection-off"
+              : "site-rules-limited",
     };
   }
 

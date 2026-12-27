@@ -40,6 +40,19 @@ console.log("status: disabled");
   check("disabled wins over failed rules", failedRules.state === "disabled", JSON.stringify(failedRules));
 }
 
+console.log("status: privacy disclosure required");
+{
+  const result = state({
+    enabled: true,
+    engine: { ...STARTING, privacyConsent: false },
+    ruleMode: "off",
+  });
+  check("missing privacy consent has a distinct state", result.state === "consent_required", JSON.stringify(result));
+  check("missing privacy consent is a warning and stops startup polling", result.tone === "warn" && result.done === true);
+  check("missing privacy consent asks for the disclosure", /privacy disclosure/i.test(result.text), result.text);
+  check("missing privacy consent does not say AI is starting", !/AI is starting/i.test(result.text), result.text);
+}
+
 console.log("status: worker and operational");
 {
   const noAnswer = state({ enabled: true, engine: null, ruleMode: "redirect" });

@@ -144,6 +144,16 @@ console.log("ai status: build type separate from runtime state");
   const noEngine = describeAiStatus({ settings: baseSettings, engine: null, ruleMode: "redirect" });
   check("missing engine is unavailable", noEngine.runtimeState === "unavailable" && noEngine.reason === "engine-unavailable");
 
+  const consentRequired = describeAiStatus({
+    settings: baseSettings,
+    engine: { ready: false, loading: false, unavailable: null, privacyConsent: false, provider: "notsosafety" },
+    ruleMode: "off",
+  });
+  check("unaccepted privacy disclosure has a distinct runtime state", consentRequired.runtimeState === "consent_required" && consentRequired.reason === "privacy-disclosure-not-accepted");
+  check("consent required status has a clear label", consentRequired.runtimeLabel === "Privacy disclosure required");
+  check("all active scanning capabilities remain off until consent", Object.values(consentRequired.capabilities).every((cap) => cap.available === false));
+  check("capability reasons identify missing privacy consent", Object.values(consentRequired.capabilities).every((cap) => cap.reason === "privacy-disclosure-not-accepted"));
+
   const initPending = describeAiStatus({ settings: baseSettings, engine: { ready: false, loading: false, unavailable: null }, ruleMode: "redirect" });
   check("not-started engine is initializing", initPending.runtimeState === "initializing" && initPending.reason === "model-not-started");
   const initLoading = describeAiStatus({ settings: baseSettings, engine: { ready: false, loading: true, unavailable: null }, ruleMode: "redirect" });

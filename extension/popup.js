@@ -47,6 +47,7 @@ async function showEngine() {
   }
   if (status.state === "model_free") $("subtitle").textContent = "Site blocker · AI images off (dev build)";
   else if (status.state === "ai_unavailable") $("subtitle").textContent = "Site blocker · AI off";
+  else if (status.state === "consent_required") $("subtitle").textContent = "Review privacy notice";
   else if (status.state === "disabled") $("subtitle").textContent = "Protection off";
   else if (status.state === "partial") $("subtitle").textContent = "Partial protection";
   else if (status.state === "rules_unavailable") $("subtitle").textContent = "Site blocking off";
