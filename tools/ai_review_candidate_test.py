@@ -135,6 +135,19 @@ def check_package() -> dict:
         onboarding_html = archive.read("onboarding.html").decode("utf-8")
         require("no bundled adult-domain list in this review build" in dashboard_html,
                 "dashboard must disclose the absent bundled domain list")
+        dashboard_disclosure = " ".join(dashboard_html.lower().split())
+        require("credentials omitted and a no-referrer policy" in dashboard_disclosure,
+                "dashboard must disclose the actual credential-free media-fetch behavior")
+        require("may send the browser's existing credentials or cookies" not in dashboard_html,
+                "stale claim that media fetch may send browser credentials remains")
+        require("notsosafety nano v0.10-preview model" in dashboard_disclosure,
+                "dashboard must identify the actual model")
+        require("nudenet" not in dashboard_disclosure,
+                "legacy NudeNet product copy remains in the model-backed candidate")
+        require("each record is considered invalid after 30 days" in dashboard_disclosure,
+                "dashboard must disclose the actual media-memory expiry policy")
+        require("not guaranteed deletion at the exact 30-day instant" in dashboard_disclosure,
+                "dashboard must not imply exact-time cache deletion")
         require("AI Media and Custom Website Rules" in options_html,
                 "options page must not label the empty list as adult website blocking")
         require("This review build has no bundled adult-domain list" in options_html,
