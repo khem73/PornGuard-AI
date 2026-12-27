@@ -188,9 +188,33 @@ def check_package() -> dict:
             require(term.lower() in notices.lower(), f"third-party notice missing {term}")
 
         privacy = archive.read("PRIVACY_NOTICE.md").decode("utf-8").lower()
-        for term in ("runs locally", "original media url", "30-day maximum age",
-                     "media url", "not uploaded", "operator's legal identity"):
+        for term in (
+            "runs locally",
+            "original media url",
+            "considered invalid after 30 days",
+            "removed from the cache when it is next loaded or accessed",
+            "not a guaranteed deletion at the exact",
+            "clear media memory",
+            "media url",
+            "not uploaded",
+            "operator's legal identity",
+        ):
             require(term in privacy, f"privacy notice missing {term}")
+
+        background_source = archive.read("background.js").decode("utf-8")
+        policy_source = archive.read("policy.js").decode("utf-8")
+        require("const MEMORY_LIMIT = 5000" in background_source,
+                "media-memory entry limit is missing")
+        require("maxAgeMs: MEMORY_MAX_AGE_MS" in background_source,
+                "media-memory expiry is not wired into cache validation")
+        require("if (age > expected.maxAgeMs)" in policy_source,
+                "expired cache records are not rejected")
+        require("if (dropped) scheduleSave();" in background_source,
+                "expired records are not scheduled for storage cleanup after cache load")
+        require('if (msg.type === "forgetMemory")' in background_source,
+                "manual media-memory clearing handler is missing")
+        require("Read the remote block list every 12 hours" not in background_source,
+                "stale automatic remote-blocklist comment remains")
 
         package_records = metadata.get("members", [])
         require(len(package_records) == len(infos), "member manifest count mismatch")
