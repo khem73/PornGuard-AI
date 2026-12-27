@@ -201,6 +201,103 @@
     @media (prefers-reduced-motion:reduce) {
       *,*::before,*::after { scroll-behavior:auto !important; transition-duration:.01ms !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; }
     }
+  
+    :root{
+      --bg:#070c14;--sidebar:#090f19;--surface:#0e1724;--surface-soft:#0b1420;
+      --ink:#f2f6fc;--soft:#c7d2df;--muted:#8696aa;--line:#202d3d;--line-strong:#34465c;
+      --brand:#4b8fff;--brand-hover:#70a5ff;--brand-soft:rgba(75,143,255,.13);
+      --green:#4bd4a0;--amber:#e3b65b;--red:#f07d87;--radius:15px;
+      background:var(--bg);
+    }
+    body{background:radial-gradient(1000px 550px at 78% -20%,rgba(35,78,128,.13),transparent 70%),var(--bg)}
+    nav{background:linear-gradient(180deg,#0a111d 0%,#080e17 100%);border-right-color:#1c2938}
+    .brand-mark{border-color:#284363;background:#0d1a29;box-shadow:inset 0 1px rgba(255,255,255,.06)}
+    nav button[data-section]{min-height:45px;border-radius:10px;transition:all .15s ease}
+    nav button[data-section].active{background:linear-gradient(90deg,rgba(75,143,255,.17),rgba(75,143,255,.055));border-color:rgba(91,151,255,.25);box-shadow:inset 2px 0 #58a0ff,0 5px 18px rgba(13,40,77,.18)}
+    .main-shell{padding-top:32px}
+    .section-heading{margin-bottom:23px}
+    h2{letter-spacing:-.85px;font-weight:720}
+    .card,.overview-card{background:linear-gradient(155deg,rgba(17,28,42,.98),rgba(12,21,33,.98));border-color:#243347;box-shadow:0 14px 32px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.025)}
+    .card{border-radius:16px;transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease}
+    .card:hover{border-color:#354a63;box-shadow:0 17px 36px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.035)}
+    button{border-radius:9px;transition:background .15s ease,border-color .15s ease,color .15s ease,transform .15s ease}
+    button:active:not(:disabled){transform:translateY(1px)}
+    input:not([type=checkbox]):not([type=file]),select,textarea{border-radius:9px;background:#0a1421;border-color:#304157}
+    .overview-hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:22px;min-height:130px;margin-bottom:14px;padding:22px 25px;border-color:#2a4b6b;background:linear-gradient(112deg,#10263a 0%,#0e2032 54%,#0d1a29 100%);box-shadow:inset 0 1px rgba(255,255,255,.045),0 16px 40px rgba(0,0,0,.16)}
+    .overview-hero:after{content:"";position:absolute;right:7%;top:-125px;width:270px;height:270px;border:1px solid rgba(109,164,232,.08);border-radius:50%;pointer-events:none}
+    .overview-hero-copy{position:relative;z-index:1;min-width:0}
+    .overview-hero .status-primary-label{gap:10px;margin-bottom:7px;color:#9cb4d0;letter-spacing:1.4px}
+    .status-led,.footer-led,.live-indicator>span,.platform-dot{width:7px;height:7px;display:inline-block;flex:none;border-radius:50%;background:#7b8ca2}
+    .status-led.is-active,.footer-led{background:#4bd4a0;box-shadow:0 0 0 4px rgba(75,212,160,.10)}
+    .status-led.is-active{animation:status-pulse 2.4s ease-out infinite}
+    .status-led.is-warning{background:#e3b65b}.status-led.is-off{background:#718196}
+    @keyframes status-pulse{0%,100%{box-shadow:0 0 0 3px rgba(75,212,160,.10)}50%{box-shadow:0 0 0 7px rgba(75,212,160,0)}}
+    #ovStatusText{margin:0;color:#f4f8ff;font-size:21px;font-weight:740;letter-spacing:-.5px;line-height:1.28}
+    .overview-hero-subtitle{margin:7px 0 0;color:#99abc0;font-size:12px;letter-spacing:.12px}
+    .overview-hero .status-primary-actions{position:relative;z-index:1;align-items:center}
+    .refresh-button{display:inline-flex;align-items:center;gap:9px;min-height:39px;padding:8px 13px;background:rgba(6,17,29,.45);border-color:#38516b;color:#d7e4f2}
+    .refresh-button svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .overview-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 14px}
+    .kpi-card{min-width:0;min-height:119px;padding:16px 17px;border:1px solid #25364a;border-radius:14px;background:linear-gradient(150deg,#101b2a,#0c1521);box-shadow:inset 0 1px rgba(255,255,255,.025)}
+    .kpi-heading{display:flex;align-items:center;gap:9px;min-width:0;color:#a9b9cc;font-size:11px;font-weight:620;letter-spacing:.1px}
+    .kpi-heading>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .kpi-icon,.panel-icon,.shorts-state-icon{display:grid;place-items:center;flex:none;width:36px;height:36px;border:1px solid rgba(120,151,187,.17);border-radius:11px;background:#142337}
+    .kpi-icon svg,.panel-icon svg,.shorts-state-icon svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+    .kpi-cyan{color:#6cc9f0;background:rgba(32,117,157,.17);border-color:rgba(82,184,225,.2)}
+    .kpi-violet{color:#b5a4f5;background:rgba(100,77,154,.18);border-color:rgba(164,137,230,.2)}
+    .kpi-amber{color:#eac66d;background:rgba(153,117,37,.16);border-color:rgba(224,185,89,.2)}
+    .kpi-green{color:#70d6ac;background:rgba(31,127,94,.17);border-color:rgba(90,208,157,.2)}
+    .kpi-value{margin:9px 0 0 45px;color:#f1f6fd;font-size:28px;font-weight:760;letter-spacing:-.9px;line-height:1;font-variant-numeric:tabular-nums}
+    .kpi-meta{margin:5px 0 0 45px;color:#778ba3;font-size:10px;line-height:1.35}
+    .overview-bento{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:14px;align-items:stretch}
+    .overview-panel{min-width:0;min-height:286px;margin:0;padding:21px 22px}
+    .overview-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:15px}
+    .overview-title-group{display:flex;align-items:center;gap:12px;min-width:0}
+    .panel-icon{width:42px;height:42px;border-radius:12px}
+    .panel-cyan{color:#78c9ef;background:rgba(37,131,175,.14);border-color:rgba(83,182,227,.18)}
+    .panel-blue{color:#85b7ff;background:rgba(52,111,190,.16);border-color:rgba(98,158,238,.2)}
+    .overview-title-group .eyebrow{margin-bottom:3px;font-size:9px}
+    .overview-title-group h3{color:#eaf1fa;font-size:16px;font-weight:720;letter-spacing:-.35px}
+    .text-action{min-height:31px;padding:5px 8px;border-color:transparent;background:transparent;color:#7fb5ff}
+    .text-action:hover{background:rgba(75,143,255,.1);border-color:rgba(90,150,245,.18);color:#c5dfff}
+    .overview-panel-description{margin:14px 0 17px;color:#90a2b7;font-size:12px;line-height:1.55}
+    .shorts-state-row{display:flex;align-items:center;gap:11px;min-height:65px;padding:10px 12px;border:1px solid #253a51;border-radius:12px;background:rgba(7,17,28,.42)}
+    .shorts-state-icon{width:39px;height:39px;color:#76c7ed;background:rgba(37,131,175,.15);border-color:rgba(83,182,227,.16)}
+    .shorts-state-copy{display:flex;flex:1;flex-direction:column;gap:3px;min-width:0}
+    .shorts-state-copy strong{color:#dce7f4;font-size:11px;font-weight:700}
+    .shorts-state-copy span{color:#879aaf;font-size:10px}
+    .status-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid #31475d;border-radius:999px;background:#152337;color:#9eafc1;font-size:9px;font-weight:750}
+    .status-pill:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+    .status-pill.is-on{color:#68d6a9;border-color:rgba(75,212,160,.2);background:rgba(32,126,93,.12)}
+    .platform-pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+    .platform-pill{display:flex;align-items:center;gap:7px;min-width:0;min-height:42px;padding:8px 9px;border:1px solid #24364a;border-radius:10px;background:rgba(7,17,28,.34);color:#a8b8ca;font-size:10px;font-weight:620}
+    .platform-pill .platform-state{margin-left:auto;color:#8496aa;font-size:9px}
+    .platform-pill.is-on{border-color:rgba(75,212,160,.21);background:rgba(29,118,89,.08);color:#d6e7e0}
+    .platform-pill.is-on .platform-dot{background:#4bd4a0;box-shadow:0 0 0 3px rgba(75,212,160,.08)}
+    .platform-pill.is-saved-off .platform-dot{background:#667990}
+    .live-indicator{display:flex;align-items:center;gap:7px;color:#7891aa;font-size:9px;font-weight:780;letter-spacing:1px}
+    .live-indicator.is-live{color:#65d2a6}
+    .live-indicator.is-live>span{background:#4bd4a0;box-shadow:0 0 0 4px rgba(75,212,160,.1)}
+    .activity-compact{margin-top:15px;border-top:1px solid rgba(129,153,180,.15)}
+    .activity-compact-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:41px;border-bottom:1px solid rgba(129,153,180,.12)}
+    .activity-row-label{display:flex;align-items:center;gap:9px;color:#91a3b7;font-size:11px}
+    .activity-row-label svg{width:15px;height:15px;stroke:#7f95ad;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .activity-compact-row strong{color:#e4edf7;font:650 12px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+    .overview-footer{display:flex;align-items:center;gap:10px;margin:12px 3px 0;color:#6f8298;font-size:10px;line-height:1.45}
+    .footer-led{width:6px;height:6px}
+    .activity-compact-row:last-child{border-bottom:0}
+    .status-line{color:#91a4bb}
+    .setting-row,.setting-note,.note-block{border-color:#28394d}
+    .setting-row{background:#0e1a29}
+    .setting-row:hover{border-color:#3a516a}
+    .field-hint{max-width:72ch}
+    .overview-bento+.overview-footer{margin-bottom:5px}
+    .metric-table td:nth-child(2){font:650 12px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums;text-align:right}
+    @media(max-width:1120px){.overview-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.overview-bento{grid-template-columns:1fr}.overview-panel{min-height:0}}
+    @media(max-width:860px){.overview-hero{align-items:flex-start;flex-direction:column}.overview-hero .status-primary-actions{width:100%;align-items:stretch}.overview-hero .status-primary-actions button{flex:1}}
+    @media(max-width:560px){.overview-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.kpi-card{min-height:105px;padding:12px}.kpi-heading{font-size:10px;gap:7px}.kpi-icon{width:31px;height:31px}.kpi-value{margin-left:38px;font-size:24px}.kpi-meta{margin-left:38px}.overview-panel{padding:16px}.platform-pills{grid-template-columns:1fr}.platform-pill{min-height:39px}#ovStatusText{font-size:19px}}
+    @media(prefers-reduced-motion:reduce){.status-led.is-active{animation:none}}
+
   </style>
 </head>
 <body>
@@ -239,19 +336,84 @@
         </div>
 
         <section id="section-overview" aria-labelledby="overviewHeading">
-          <div class="section-heading"><div><p class="eyebrow">Control center</p><h2 id="overviewHeading">Overview</h2><p class="section-description">A live view of your protection settings and extension activity.</p></div></div>
-          <div class="status-primary">
-            <div class="status-primary-copy"><div class="status-primary-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 19 5v6.2c0 4.8-3 8.1-7 10.3-4-2.2-7-5.5-7-10.3V5l7-2.5Z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></svg>Protection status</div><p id="ovStatusText" role="status" aria-live="polite">Checking protection…</p></div>
-            <div class="status-primary-actions"><button id="ovRefresh" type="button">Refresh status</button><button id="reviewPrivacy" type="button" class="primary hidden">Review privacy disclosure</button></div>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Workspace / At a glance</p>
+              <h2 id="overviewHeading">Overview</h2>
+              <p class="section-description">Your protection status and the activity recorded in this browser.</p>
+            </div>
           </div>
-          <div class="overview-grid" aria-label="Protection summary">
-            <article class="overview-card"><div class="overview-card-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>AI runtime</div><p id="ovAiText" class="overview-value">Checking…</p></article>
-            <article class="overview-card"><div class="overview-card-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.5 3.5 5.5 3.5 9S14.4 18.5 12 21c-2.4-2.5-3.5-5.5-3.5-9S9.6 5.5 12 3Z"/></svg>Site rules</div><p id="ovSitesText" class="overview-value">Checking…</p></article>
-            <article class="overview-card"><div class="overview-card-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13.5 13 21l-10-10V3h8l9.5 9.5a.7.7 0 0 1 0 1Z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>Keyword rules</div><p id="ovKeywordsText" class="overview-value">Checking…</p></article>
-            <article class="overview-card"><div class="overview-card-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m10 8 6 4-6 4V8Z"/></svg>Shorts &amp; Reels</div><p id="ovShortsText" class="overview-value">Checking…</p></article>
-            <article class="overview-card"><div class="overview-card-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2.2-6 4.2 12 2.3-6H21"/></svg>Activity</div><p id="ovActivityText" class="overview-value">Checking…</p></article>
+          <div class="status-primary overview-hero" id="overviewHero">
+            <div class="overview-hero-copy">
+              <div class="status-primary-label"><span id="ovStatusDot" class="status-led" aria-hidden="true"></span> PROTECTION STATUS</div>
+              <h3 id="ovStatusText" role="status" aria-live="polite">Checking protection…</h3>
+              <p id="ovAiText" class="overview-hero-subtitle">Checking AI runtime…</p>
+            </div>
+            <div class="status-primary-actions">
+              <button id="ovRefresh" type="button" class="refresh-button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.9-2L20 12M4 12l2.5 5a7 7 0 0 0 11.9-2"/></svg>
+                Refresh status
+              </button>
+              <button id="reviewPrivacy" type="button" class="primary hidden">Review privacy disclosure</button>
+            </div>
           </div>
-          <p class="overview-footer">Status values are read from the extension's current settings and runtime. No sample values are displayed.</p>
+          <div class="overview-kpis" aria-label="Protection totals">
+            <article class="kpi-card">
+              <div class="kpi-heading"><span class="kpi-icon kpi-cyan" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.5 3.5 5.5 3.5 9S14.4 18.5 12 21c-2.4-2.5-3.5-5.5-3.5-9S9.6 5.5 12 3Z"/></svg></span><span>Blocked websites</span></div>
+              <div class="kpi-value" id="ovSitesCount">0</div><p class="kpi-meta">Custom site rules</p>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-heading"><span class="kpi-icon kpi-violet" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></span><span>Trusted exceptions</span></div>
+              <div class="kpi-value" id="ovTrustedCount">0</div><p class="kpi-meta">Sites you allow</p>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-heading"><span class="kpi-icon kpi-amber" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m20.5 13.5-7.5 7.5-10-10V3h8l9.5 9.5a.7.7 0 0 1 0 1Z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg></span><span>Custom keywords</span></div>
+              <div class="kpi-value" id="ovKeywordsCount">0</div><p class="kpi-meta">Personal rules</p>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-heading"><span class="kpi-icon kpi-green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span>Items scanned</span></div>
+              <div class="kpi-value" id="ovScannedCount">0</div><p class="kpi-meta"><span id="ovScannedFlagged">0 flagged</span></p>
+            </article>
+          </div>
+          <div class="overview-bento">
+            <article class="card overview-panel shorts-overview">
+              <div class="overview-panel-heading">
+                <div class="overview-title-group">
+                  <span class="panel-icon panel-cyan" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 8 5 4-5 4V8ZM7 3h10M7 21h10"/></svg></span>
+                  <div><p class="eyebrow">CONTENT CONTROLS</p><h3>Shorts &amp; Reels</h3></div>
+                </div>
+                <button class="text-action" id="ovShortsManage" type="button">Manage <span aria-hidden="true">↗</span></button>
+              </div>
+              <p class="overview-panel-description">Short-form feeds across your connected platforms.</p>
+              <div class="shorts-state-row">
+                <div class="shorts-state-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 8 5 4-5 4V8Z"/></svg></div>
+                <div class="shorts-state-copy"><strong>Shorts &amp; Reels protection</strong><span id="ovShortsMasterText">Checking saved preference…</span></div>
+                <span class="status-pill" id="ovShortsMasterState">Checking</span>
+              </div>
+              <div class="platform-pills" aria-label="Platform protection status">
+                <span class="platform-pill" id="ovYoutubeState"><span class="platform-dot"></span>YouTube Shorts<span class="platform-state">—</span></span>
+                <span class="platform-pill" id="ovInstagramState"><span class="platform-dot"></span>Instagram Reels<span class="platform-state">—</span></span>
+                <span class="platform-pill" id="ovFacebookState"><span class="platform-dot"></span>Facebook Reels<span class="platform-state">—</span></span>
+              </div>
+            </article>
+            <article class="card overview-panel activity-overview">
+              <div class="overview-panel-heading">
+                <div class="overview-title-group">
+                  <span class="panel-icon panel-blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.2-6 4.2 12 2.3-6H21"/></svg></span>
+                  <div><p class="eyebrow">LIVE DIAGNOSTICS</p><h3>Activity &amp; Health</h3></div>
+                </div>
+                <span class="live-indicator" id="ovActivityLive"><span></span> LIVE</span>
+              </div>
+              <p class="overview-panel-description">A quiet pulse-check of what protection has handled.</p>
+              <div class="activity-compact" role="list" aria-label="Activity totals">
+                <div class="activity-compact-row" role="listitem"><span class="activity-row-label"><svg viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg>Images scanned</span><strong id="ovActivityImages">0</strong></div>
+                <div class="activity-compact-row" role="listitem"><span class="activity-row-label"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 8 5 4-5 4V8Z"/></svg>Video frames scanned</span><strong id="ovActivityVideo">0</strong></div>
+                <div class="activity-compact-row" role="listitem"><span class="activity-row-label"><svg viewBox="0 0 24 24"><path d="M12 3v8M12 15v.5M5.6 5.6a9 9 0 1 0 12.8 0"/></svg>Failed inference</span><strong id="ovActivityFailed">0</strong></div>
+                <div class="activity-compact-row" role="listitem"><span class="activity-row-label"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.3 1.8c-1.1 1-1.8 1.4-1.8 3.2M12 17.5v.1"/></svg>Not scanned</span><strong id="ovActivitySkipped">0</strong></div>
+              </div>
+            </article>
+          </div>
+          <p class="overview-footer"><span class="footer-led" aria-hidden="true"></span> Values update from the extension's current settings and locally recorded activity.</p>
         </section>
 
         <section id="section-websites" class="hidden" aria-labelledby="websitesHeading">
