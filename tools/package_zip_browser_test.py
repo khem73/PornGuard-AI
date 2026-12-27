@@ -1180,24 +1180,35 @@ async def exercise_dashboard_feature_controls(browser, ext_id):
             on_master = await wait_settings(lambda s: (s.get("shorts") is original_master))
             results["shorts_master_toggle"] = bool(off_master and on_master)
 
-            platform = await evaluate(
-                """(() => {
-                  const cb = document.querySelector(".shortsPlatform");
-                  return cb ? {id:cb.dataset.platform, checked:cb.checked} : null;
-                })()"""
-            )
-            if isinstance(platform, dict) and platform.get("id"):
-                platform_id = platform["id"]
+            platform_results = {}
+            for platform_id in ("youtube", "instagram", "facebook"):
+                platform = await evaluate(
+                    """(() => {
+                      const cb = document.querySelector(".shortsPlatform[data-platform='PLATFORM_ID']");
+                      return cb ? {id:cb.dataset.platform, checked:cb.checked} : null;
+                    })()""".replace("PLATFORM_ID", platform_id)
+                )
+                if not isinstance(platform, dict) or platform.get("id") != platform_id:
+                    platform_results[platform_id] = False
+                    continue
                 original_platform = bool(platform.get("checked"))
-                await evaluate('document.querySelector(".shortsPlatform").click()')
+                await evaluate(
+                    """document.querySelector(".shortsPlatform[data-platform='PLATFORM_ID']").click()"""
+                    .replace("PLATFORM_ID", platform_id)
+                )
                 platform_off = await wait_settings(lambda s:
                     bool((s.get("shortsPlatforms") or {}).get(platform_id)) is (not original_platform)
                 )
-                await evaluate('document.querySelector(".shortsPlatform").click()')
+                await evaluate(
+                    """document.querySelector(".shortsPlatform[data-platform='PLATFORM_ID']").click()"""
+                    .replace("PLATFORM_ID", platform_id)
+                )
                 platform_on = await wait_settings(lambda s:
                     bool((s.get("shortsPlatforms") or {}).get(platform_id)) is original_platform
                 )
-                results["shorts_platform_toggle"] = bool(platform_off and platform_on)
+                platform_results[platform_id] = bool(platform_off and platform_on)
+            results["shorts_platform_toggle"] = all(platform_results.values())
+            results["shorts_platforms_individual"] = platform_results
     finally:
         try:
             await browser.send("Target.closeTarget", {"targetId": target_id})
@@ -1639,7 +1650,7 @@ async def main():
             "file_import", "export", "trusted_add", "trusted_edit",
             "trusted_toggle", "trusted_scope", "trusted_delete",
             "keyword_add_scopes", "keyword_edit", "keyword_toggle", "keyword_delete",
-            "shorts_master_toggle", "shorts_platform_toggle",
+            "shorts_master_toggle", "shorts_platform_toggle", "shorts_platforms_individual",
         ):
             check(f"dashboard control: {control_name}",
                   dashboard_feature_controls.get(control_name) is True,
