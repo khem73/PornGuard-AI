@@ -279,6 +279,7 @@ async def exercise_video_frame_inference(browser, ext_id, timeout=35.0):
         page_target = created["targetId"]
         page_session = await browser.attach(page_target)
         await browser.send("Runtime.enable", session=page_session)
+        await browser.send("Page.bringToFront", session=page_session)
         await asyncio.sleep(0.8)
         fixture = await browser.evaluate("""(async () => {
           const canvas = document.createElement("canvas");
@@ -318,7 +319,8 @@ async def exercise_video_frame_inference(browser, ext_id, timeout=35.0):
                    width: video.videoWidth, height: video.videoHeight,
                    hasFrameCallback: typeof video.requestVideoFrameCallback === "function" };
         })()""", page_session, timeout=10.0)
-        if not isinstance(fixture, dict) or fixture.get("ok") is not True:
+        if (not isinstance(fixture, dict) or fixture.get("ok") is not True
+                or fixture.get("width", 0) < 96 or fixture.get("height", 0) < 96):
             return {"ok": False, "reason": "synthetic video fixture did not become playable", "fixture": fixture}
 
         created = await browser.send(
