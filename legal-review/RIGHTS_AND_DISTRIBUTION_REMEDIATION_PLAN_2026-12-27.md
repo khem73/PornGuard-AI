@@ -1,0 +1,122 @@
+# Rights and public-distribution remediation plan — 27 December 2026
+
+Status: evidence-based route plan only. This document is not a legal opinion, licence grant, publisher approval, store certification or release authorization.
+
+## Executive decision
+
+Two project flags must not be treated as one engineering task:
+
+- `training_data_cleared` is a model/data rights conclusion. It cannot be created by a code change, model checksum, Apache-2.0 weight licence, attribution archive or owner declaration.
+- `public_distribution_authorized` is an artifact-specific final decision. It requires the relevant rights and privacy gates, a qualified review, and a real eligible adult publisher/operator's decision.
+
+**Current result remains NO-GO for the AI-enabled public candidate.** No flag is changed by this plan.
+
+## 1. Training-data rights — LB-02
+
+### Exact selected artifact
+
+- Model: NotSoSafety Vision Nano v0.10-preview FP32 ONNX.
+- Training run: `s1-v5.1-nano`.
+- Publisher revision: `2b91a4a71e722fd2029d9a6d06f63022a8750fe5`.
+- Model SHA-256: `286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675`.
+- The publisher's separate written response permits redistribution of this exact model export in a public or paid browser extension under Apache-2.0, with the specified notices. It expressly does **not** grant rights to every underlying training image or guarantee third-party clearance.
+
+### Evidence gaps that block clearance
+
+The project's Nano manifest declares 514,070 training images (248,517 synthetic/rendered and 265,553 real) and 19 data-source names. The reconciliation of the accompanying CREDITS archive found 62,376 image-level records and 15 dataset-level records. In particular:
+
+1. e621 and Danbooru are named in the training-source manifest but are absent from CREDITS image/dataset records.
+2. The public provenance description says copyrighted art from e621/Danbooru and fair-use research frames are not redistributed. Non-redistribution of source images is not proof that training copies were licensed or that any applicable exception applies.
+3. The synthetic-image count does not identify the generation process, underlying rights, or any source assets used.
+4. Some source records describe licences that can vary per item, including possible non-commercial or share-alike terms; dataset-level declarations do not prove the licence of each item used.
+5. The exact Nano teacher/student lineage and item-level source inventory for `s1-v5.1-nano` are not supplied in the evidence reviewed.
+6. Opt-out/removal handling and the effect of a removal on already-trained checkpoints are not documented sufficiently for independent clearance.
+
+The publisher's explicit disclaimer and the project reconciliation are recorded in:
+- `NOTSOSAFETY_TRAINING_DATA_RIGHTS_AUDIT_2026-12-27.md`
+- `legal-review/TRAINING_DATA_PROVENANCE_RECONCILIATION.md`
+- `legal-review/NOTSOSAFETY_PUBLISHER_REDISTRIBUTION_CONFIRMATION.md`
+
+### Newer model does not cure the old data issue
+
+As of 27 December 2026, the publisher's public Nano card advertises v0.11-preview / `s1-v5.2-nano`, with 512,136 images. It still lists e621 and Danbooru among the real sources and says the copyrighted art is not redistributed. It does not publish a per-item rights manifest proving the training rights for those sources. Therefore v0.11 is not a clearance workaround. It is also a different checkpoint and would require a new artifact identity/permission check, complete package rebuild, policy calibration, browser inference tests and evaluation. Do not swap it into the current candidate as a documentation-only fix.
+
+### Valid ways to close LB-02
+
+**Route A — retain NotSoSafety (the only route that preserves the current model without retraining).**
+
+Obtain a written, run-specific publisher dossier for `s1-v5.1-nano` and submit it to an independent copyright/licensing reviewer. The dossier must cover:
+
+- Exact training-run inventory and version for every source, including the teacher model, student distillation and all synthetic/rendered data.
+- Whether and how e621/Danbooru material was used, relevant source terms, the publisher's precise legal basis for copying/training, jurisdiction(s), opt-outs and any licences/permissions actually held.
+- Item-level or auditable filtering evidence for non-commercial/no-derivatives restrictions and share-alike sources; explain any source whose records are dataset-level only.
+- The origin, generation process and rights for the synthetic images.
+- A reconciliation of all source counts to the credits archive, including the missing e621/Danbooru records.
+- The opt-out/removal process and any model retraining/unlearning/version withdrawal obligations.
+- The exact teacher-to-student lineage and confirmation that the dossier applies to the pinned Nano checkpoint, not merely the Small or Large sibling.
+
+Then the reviewer must give a written decision addressing the actual commercial/browser-extension distribution jurisdictions, the rights and restrictions of each source, and whether the model may lawfully be distributed for this use. A statement that the publisher believes its use is fair use, or that it does not redistribute the original pictures, is not a substitute for that review. The publisher cannot grant rights it does not own.
+
+**Route B — replace the checkpoint with a rights-cleared model.**
+
+The publisher or an independent qualified team must produce a new model trained/distilled only from a source corpus for which commercial training and deployment rights are documented, including rights to any teacher outputs and synthetic assets. It must have a complete provenance manifest, source-level licence/permission evidence, opt-out process, exact model hash and licence/notice package. The new model then requires a full technical qualification and independent rights review. This is not achieved by simply changing the model URL or adopting the publisher's newer v0.11 checkpoint.
+
+**Route C — remove the model from a separate public artifact.**
+
+Build a clearly labelled model-free profile with the ONNX weights, model runtime, model-specific notices, model UI and AI claims excluded. For that exact artifact, the NotSoSafety training-data question can be marked `NOT_APPLICABLE — MODEL EXCLUDED`, not `CLEARED`. Keep the project-wide `training_data_cleared=false` for the model-backed project history. The model-free profile still has its own contributor, blocklist, AGPL, privacy, platform and operator gates; it is not automatically authorized.
+
+### Immediate evidence action
+
+The project audit records that the exact-Nano inventory/rights clarification request was sent to `optout@notsocompany.com` on 26 December 2026 and no answer was found by 27 December. The next meaningful publisher response must answer the specific gaps above, not repeat the Apache-2.0 model-weight permission already closed under LB-01.
+
+## 2. Public distribution — LB-20 and dependent blockers
+
+Public distribution cannot be authorized while material rights, ownership, privacy, security, account and store-review conditions remain open. The register currently has 20 blockers; only LB-01 and LB-18 are closed with primary evidence. The other conditions are not made true by owner consent or a CI pass.
+
+### Responsible adult operator
+
+The project records that the owner is a minor and that Freebuff's current Terms, effective 26 December 2026, require users to be at least 18. The minor must not use Freebuff or represent themselves as eligible under those terms. A parent/legal guardian or another genuinely eligible adult must take the responsible publisher/operator role, with their own accurate identity and account, and obtain private qualified review of the historical Freebuff account/contribution situation. Do not borrow an adult's identity, share accounts, misstate age, or treat a parent's informal message as a retroactive assignment or store approval.
+
+The adult operator must actually control and accept responsibility for:
+- the selected artifact and its final package hash;
+- the publisher/store account and all declarations;
+- the operator/controller identity, public support and privacy contact;
+- privacy policy, retention and user-request commitments;
+- security incident response and user support;
+- all release, update, withdrawal and complaint decisions.
+
+Personal identity and account records should be handled privately by the responsible adult and qualified reviewer, never committed to this public repository.
+
+### Non-negotiable dependent gates
+
+Before `public_distribution_authorized` may become true for a specific artifact:
+
+1. **Training/model rights:** LB-02 resolved for the AI artifact, or model excluded and recorded as not applicable for a separate model-free artifact.
+2. **Freebuff and contributor ownership:** resolve LB-08–LB-15 and LB-17 with primary terms/account records and written rights confirmation, or have an independent developer who has not reviewed the original implementation perform a documented clean-room replacement of the affected contributions. A clean-room route needs a functional specification, independent source/provenance, separate commit history and review; ordinary edits by someone already familiar with the source do not qualify as clean-room work.
+3. **Third-party components and source obligations:** close the applicable StevenBlack/OISD data conditions, AGPL corresponding-source and modification notices, Apache/ONNX combined-work review, and required attribution for the exact selected profile (LB-03–LB-07, LB-16, LB-18 as applicable).
+4. **Privacy and security:** provide a stable hosted policy URL, real operator and privacy contact, accurate network/data-flow disclosures, approved retention/deletion commitments, fresh live-host network observations, and independent privacy/security review (LB-19). The existing model-free policy draft is not suitable for the AI build.
+5. **Store-specific review:** complete the accurate single-purpose description, permissions rationale, data declarations, screenshots, contact/support, and account eligibility for the exact package. Chrome requires an accurate privacy policy and disclosures of data collection/use/sharing; Edge requires a product-specific privacy policy and prohibits adult/sexually explicit content in the extension and associated data. A protective blocker is not automatically approved; keep binaries, screenshots, listing text and metadata free of adult material and obtain platform clarification where classification is uncertain.
+6. **Final authorization:** the qualified reviewer issues written findings, the adult operator reviews the exact package/hash and signs the distribution decision, and only then can release/store submission be separately authorized (LB-20).
+
+### Exact scope of policy evidence
+
+- Chrome Web Store policies: https://developer.chrome.com/docs/webstore/program-policies/policies
+- Microsoft Edge Add-ons developer policies: https://learn.microsoft.com/en-us/legal/microsoft-edge/extensions/developer-policies
+- Freebuff Terms (effective 26 December 2026): https://freebuff.com/terms-of-service
+
+A policy page is a requirement source, not an approval for this product.
+
+## 3. Recommended route from here
+
+1. Keep the current AI candidate review-only and preserve its hashes and tests.
+2. Request the run-specific Nano training-data dossier listed in Route A. If NotSoCompany cannot provide it, do not claim LB-02 closed; proceed with a separate model-free release path or a future clean-data replacement checkpoint.
+3. Have the parent/guardian or another eligible adult decide whether they will genuinely act as publisher/operator and coordinate private review of the historical AI-tool account and contribution records.
+4. Close the remaining contributor, third-party licence, AGPL, privacy/security and platform gates for one precisely identified package.
+5. Recompute the package/source hashes and conduct fresh browser tests on that exact package.
+6. Only after written review and adult-operator authorization, update the flags for that exact release candidate and proceed to a separately approved store submission.
+
+## Final status
+
+- `training_data_cleared=false` — correct for the current model-backed project candidate.
+- `public_distribution_authorized=false` — correct while the dependent blockers and adult-operator decision remain open.
+- No release, store submission, merge, or authorization is created by this plan.
