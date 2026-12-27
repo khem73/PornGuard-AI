@@ -254,17 +254,54 @@ async def accept_privacy_through_onboarding(browser, onboarding_url, popup_url):
     }
 
 
+async def exercise_credential_free_media_fetch(browser, ext_id, image_url):
+    """Classify a same-host synthetic image and return the extension result."""
+    popup_url = f"chrome-extension://{ext_id}/popup.html"
+    created = await browser.send("Target.createTarget", {"url": popup_url})
+    target_id = created["targetId"]
+    session = await browser.attach(target_id)
+    try:
+        await browser.send("Runtime.enable", session=session)
+        result = await browser.evaluate(
+            f'chrome.runtime.sendMessage({json.dumps({"type": "classify", "url": image_url})})',
+            session,
+        )
+        return result
+    finally:
+        try:
+            await browser.send("Target.closeTarget", {"targetId": target_id})
+        except Exception:
+            pass
+
+
 async def exercise_video_frame_inference(browser, ext_id, worker_session, timeout=35.0):
-    """Run benign live canvas frames through the packaged content-script video path."""
+    """Run benign video frames and verify credential-free local media fetching."""
     fixture_html = b"""<!doctype html><meta charset='utf-8'><title>Local video-frame fixture</title>
     <body><main id='fixture'>Synthetic benign video fixture</main></body>"""
+    image_fixture = make_png()
+    request_log = []
     class FixtureHandler(http.server.BaseHTTPRequestHandler):
         def do_GET(self):
+            path = self.path.split("?", 1)[0]
+            request_log.append({
+                "path": path,
+                "cookie": self.headers.get("Cookie"),
+                "referer": self.headers.get("Referer"),
+            })
             self.send_response(200)
-            self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Cache-Control", "no-store")
-            self.end_headers()
-            self.wfile.write(fixture_html)
+            if path == "/image.png":
+                self.send_header("Content-Type", "image/png")
+                self.end_headers()
+                self.wfile.write(image_fixture)
+                return
+            if path == "/video-fixture":
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Set-Cookie", "pg_network_test=present; Path=/; SameSite=Lax")
+                self.end_headers()
+                self.wfile.write(fixture_html)
+                return
+            self.send_error(404)
         def log_message(self, *_args):
             pass
 
@@ -321,6 +358,10 @@ async def exercise_video_frame_inference(browser, ext_id, worker_session, timeou
         if (not isinstance(fixture, dict) or fixture.get("ok") is not True
                 or fixture.get("width", 0) < 96 or fixture.get("height", 0) < 96):
             return {"ok": False, "reason": "synthetic video fixture did not become playable", "fixture": fixture}
+        page_cookie_present = await browser.evaluate(
+            "document.cookie.split(';').some(v => v.trim() === 'pg_network_test=present')",
+            page_session,
+        )
 
         # Poll from the already-attached extension service worker. Opening a
         # popup creates/activates another target and can perturb page visibility,
@@ -343,12 +384,27 @@ async def exercise_video_frame_inference(browser, ext_id, worker_session, timeou
             videos = latest.get("videos", []) if isinstance(latest, dict) else []
             matching = [v for v in videos if (v.get("framesSent", 0) or 0) > 0]
             if matching and matching[-1].get("framesCompleted", 0) >= 2:
+                image_url = f"http://127.0.0.1:{server.server_port}/image.png"
+                fetch_result = await exercise_credential_free_media_fetch(browser, ext_id, image_url)
+                media_request = next(
+                    (item for item in reversed(request_log) if item.get("path") == "/image.png"),
+                    None,
+                )
+                media_fetch_privacy = {
+                    "page_cookie_present": bool(page_cookie_present),
+                    "image_request_seen": media_request is not None,
+                    "cookie_header_present": bool(media_request and media_request.get("cookie")),
+                    "referer_header_present": bool(media_request and media_request.get("referer")),
+                    "classification_succeeded": isinstance(fetch_result, dict) and not fetch_result.get("error"),
+                    "classification_result": fetch_result,
+                }
                 return {
                     "ok": True,
                     "fixture": fixture,
                     "page_state": page_state,
                     "video_telemetry": matching[-1],
                     "workload_updated_at": latest.get("updatedAt"),
+                    "media_fetch_privacy": media_fetch_privacy,
                 }
             await asyncio.sleep(0.4)
         videos = latest.get("videos", []) if isinstance(latest, dict) else []
@@ -754,6 +810,14 @@ async def main():
         check("all deeper synthetic classifications return verdicts", len(multi) == 3 and all(isinstance(x.get("result"), dict) and "verdict" in x["result"] and not x["result"].get("error") for x in multi))
         video_test = report["results"].get("video_frame_inference") or {}
         check("exact-package video frame inference completes", video_test.get("ok") is True and (video_test.get("video_telemetry") or {}).get("framesCompleted", 0) >= 2)
+        fetch_privacy = video_test.get("media_fetch_privacy") or {}
+        check("media host fetch omits page cookie and referrer",
+              fetch_privacy.get("page_cookie_present") is True
+              and fetch_privacy.get("image_request_seen") is True
+              and fetch_privacy.get("cookie_header_present") is False
+              and fetch_privacy.get("referer_header_present") is False
+              and fetch_privacy.get("classification_succeeded") is True,
+              json.dumps(fetch_privacy, sort_keys=True))
         check("dashboard available", report["results"].get("dashboard") is not None)
         controls_ok = all(isinstance(report["results"].get(f"{p}_controls"), int) and report["results"].get(f"{p}_controls", 0) > 0 for p in ("popup", "options", "onboarding", "dashboard"))
         check("UI controls present", controls_ok)
