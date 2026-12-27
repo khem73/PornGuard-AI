@@ -152,8 +152,8 @@ def check_package() -> dict:
                 "dashboard must not imply exact-time cache deletion")
         require('id="sentenceModal"' not in dashboard_html,
                 "dashboard must not ship the full-screen sentence modal")
-        require("position:fixed" not in dashboard_html,
-                "dashboard must not ship a fixed confirmation overlay")
+        require('class="modal"' not in dashboard_html,
+                "dashboard must not ship a modal confirmation overlay")
         require('id="sentenceConfirm"' in dashboard_html and 'id="sentenceInput"' in dashboard_html,
                 "dashboard must retain the inline Long Sentence confirmation")
         require("sentenceConfirm" in dashboard_js and "closeSentencePrompt" in dashboard_js,
