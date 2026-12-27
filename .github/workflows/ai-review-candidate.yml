@@ -136,13 +136,15 @@ jobs:
           if (!(Test-Path $manifestPath)) { throw "Candidate manifest missing: $manifestPath" }
           $manifest = Get-Content $manifestPath -Raw | ConvertFrom-Json
           $expected = $manifest.archive.sha256
-          python tools/package_zip_browser_test.py --zip $zipPath --browser "${{ matrix.browser }}" --out "artifacts\acceptance-${{ matrix.browser }}.json" --expected-sha256 $expected
+          python tools/package_zip_browser_test.py --zip $zipPath --browser "${{ matrix.browser }}" --out "artifacts\acceptance-${{ matrix.browser }}.json" --expected-sha256 $expected --screenshots-dir "artifacts\ui-screenshots"
 
       - name: Upload browser acceptance report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: ai-review-browser-acceptance-${{ matrix.browser }}
-          path: artifacts/acceptance-${{ matrix.browser }}.json
+          path: |
+            artifacts/acceptance-${{ matrix.browser }}.json
+            artifacts/ui-screenshots/*.png
           retention-days: 3
           if-no-files-found: ignore
