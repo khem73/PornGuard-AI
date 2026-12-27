@@ -393,6 +393,44 @@ async def exercise_video_frame_inference(browser, ext_id, worker_session, timeou
         server_thread.join(timeout=2.0)
 
 
+async def seed_expired_media_memory(browser, worker_session):
+    """Seed one stale cache record before consent, then verify first-load cleanup."""
+    script = """(async () => {
+      const key = "https://expiry-fixture.invalid/expired-image.png";
+      const now = Date.now();
+      const entry = {
+        schemaVersion: 1,
+        provider: "notsosafety-nano-experimental",
+        model: "notsosafety-nano",
+        modelVersion: "v0.10-preview",
+        explicit_score: 0.99,
+        suggestive_score: 0,
+        photo_score: 0.9,
+        verdict: "explicit",
+        moderationProfile: "balanced",
+        ts: now - (31 * 24 * 60 * 60 * 1000)
+      };
+      await chrome.storage.local.set({mediaMemory: {[key]: entry}});
+      const stored = await chrome.storage.local.get("mediaMemory");
+      const saved = stored.mediaMemory && stored.mediaMemory[key];
+      return {
+        key,
+        seeded: !!saved && saved.ts === entry.ts,
+        ageMs: saved ? now - saved.ts : null
+      };
+    })()"""
+    return await browser.evaluate(script, worker_session)
+
+
+async def inspect_expired_media_memory(browser, popup_url, key):
+    """Read persisted media-memory state after the consented cache load."""
+    script = """chrome.storage.local.get("mediaMemory").then(({mediaMemory}) => ({
+      hasExpiredEntry: Object.prototype.hasOwnProperty.call(mediaMemory || {}, "__KEY__"),
+      entryCount: Object.keys(mediaMemory || {}).length
+    }))""".replace("__KEY__", key)
+    return await read_text_page(browser, popup_url, script)
+
+
 async def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--zip", required=True)
