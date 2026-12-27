@@ -1,14 +1,32 @@
-/* PornGuard AI shared design tokens. */
+/* PornGuard AI shared design tokens — premium ink/navy system. */
 :root {
-  --pg-color-bg: #0b0620;
-  --pg-color-ink: #f8fafc;
-  --pg-color-soft: #cbd5e1;
-  --pg-color-dim: #a5b4fc;
-  --pg-color-line: rgba(139, 92, 246, 0.35);
-  --pg-radius: 10px;
+  color-scheme: dark;
+  --pg-color-bg: #080f1b;
+  --pg-color-surface: #101c2b;
+  --pg-color-raised: #142338;
+  --pg-color-ink: #f1f5fb;
+  --pg-color-soft: #c5d1df;
+  --pg-color-dim: #8b9bb0;
+  --pg-color-line: #293b50;
+  --pg-color-brand: #397cf6;
+  --pg-color-brand-hover: #5791ff;
+  --pg-color-success: #2ebd85;
+  --pg-color-warning: #d5a34f;
+  --pg-color-danger: #e16e78;
+  --pg-radius: 12px;
   --pg-space: 12px;
-  --pg-font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pg-font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 * { box-sizing: border-box; }
-body { font-family: var(--pg-font); }
-.pg-focus:focus-visible { outline: 2px solid var(--pg-color-dim); outline-offset: 2px; }
+html { background: var(--pg-color-bg); }
+body {
+  margin: 0;
+  color: var(--pg-color-ink);
+  font-family: var(--pg-font);
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled, input:disabled, select:disabled { cursor: not-allowed; opacity: .55; }
+:focus-visible { outline: 2px solid #8db5ff; outline-offset: 3px; }
+.pg-focus:focus-visible { outline: 2px solid #8db5ff; outline-offset: 3px; }
