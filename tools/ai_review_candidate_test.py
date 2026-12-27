@@ -78,7 +78,7 @@ def check_package() -> dict:
             "rules/adult.json", "DISTRIBUTION_STATUS.json",
             "MODEL_DISTRIBUTION_STATUS.json", "CANDIDATE_ASSET_PROVENANCE.json",
             "THIRD_PARTY_NOTICES.md",
-            "PRIVACY_NOTICE.md", "MODIFICATIONS.md", "LICENSE",
+            "PRIVACY_NOTICE.md", "MODIFICATIONS.md", "PRODUCT_SCOPE.md", "LICENSE",
             "vendor/public_suffix_list/LICENSE",
             "third_party_licenses/onnxruntime-LICENSE.txt",
             "third_party_licenses/onnxruntime-ThirdPartyNotices.txt",
@@ -124,6 +124,20 @@ def check_package() -> dict:
         require(rules_json == [], "bundled adult DNR rules must be empty")
         require(meta.get("count") == 0 and meta.get("rules") == 0 and meta.get("sources") == [],
                 "blocklist metadata does not describe empty lists")
+        scope_text = archive.read("PRODUCT_SCOPE.md").decode("utf-8")
+        require("Decision: no bundled default adult-domain database" in scope_text,
+                "packaged product-scope decision is missing")
+        require("User-added blocked website entries" in scope_text,
+                "product scope must specify user-configured website blocking")
+        require("not a legal opinion" in scope_text and "distribution authorization" in scope_text,
+                "product-scope disclosure must not imply release approval")
+        domain_data = metadata.get("default_domain_data") or {}
+        require(domain_data.get("included") is False
+                and domain_data.get("domain_count") == 0
+                and domain_data.get("rules") == 0
+                and domain_data.get("decision") == "intentional-no-default-adult-domain-database"
+                and domain_data.get("website_blocking") == "user-configured-site-and-keyword-rules-only",
+                "build manifest must identify the intentional no-default-domain product decision")
         require(provenance.get("default_domain_list_included") is False,
                 "provenance says default domain list was included")
         require(provenance.get("third_party_domain_feeds_included") is False,
@@ -136,11 +150,11 @@ def check_package() -> dict:
         options_js = archive.read("options.js").decode("utf-8")
         onboarding_html = archive.read("onboarding.html").decode("utf-8")
         demo_html = archive.read("demo.html").decode("utf-8")
-        require("no bundled adult-domain list in this review build" in dashboard_html,
-                "dashboard must disclose the absent bundled domain list")
         dashboard_disclosure = " ".join(dashboard_html.lower().split())
-        require("no bundled adult-domain list in this review build" in dashboard_disclosure,
-                "dashboard must disclose the absent bundled adult-domain list")
+        require("no default adult-domain list is included" in dashboard_disclosure,
+                "dashboard must disclose the absent default domain list")
+        require("only your saved website rules are applied" in dashboard_disclosure,
+                "dashboard must explain that website filtering uses user-created rules")
         require('id="section-overview"' in dashboard_html and
                 all(f'id="section-{name}"' in dashboard_html for name in
                     ("websites", "keywords", "shorts", "ai", "activity", "settings")),
@@ -187,8 +201,10 @@ def check_package() -> dict:
                 "blocked page promotional tagline must be removed")
         require("Adult Content Protection" in options_html,
                 "settings page must retain an accurately named content-protection control")
-        require("This review build has no bundled adult-domain list" in options_html,
-                "options page must disclose the absent bundled domain list")
+        require("No default adult-domain list is included" in options_html,
+                "Settings must disclose the absent default domain list")
+        require("Add and manage the websites you want blocked" in options_html,
+                "Settings must explain user-configured website blocking")
         options_css = archive.read("options.css").decode("utf-8")
         require("AI engine" not in options_html and 'id="modelWarmBtn"' not in options_html
                 and 'id="modelDiagnostics"' not in options_html,
@@ -227,8 +243,8 @@ def check_package() -> dict:
                 "unsupported known-domain coverage claim remains in options page")
         require("your own blocked-site and keyword rules" in options_js,
                 "protection status must explain the actual site-rule scope")
-        require("No default adult-domain list is bundled in this review candidate" in onboarding_html,
-                "onboarding must disclose the absent bundled domain list")
+        require("does not include a preloaded adult-domain database" in onboarding_html,
+                "onboarding must disclose user-configured-only website blocking")
 
         assets = json.loads(archive.read("CANDIDATE_ASSET_PROVENANCE.json"))
         require(assets.get("generator") == "tools/generate_candidate_icons.py",
@@ -321,6 +337,7 @@ def check_package() -> dict:
             "extension/manifest.json", "extension/offscreen.js",
             "extension/model_notsosafety.js", "extension/THIRD_PARTY_NOTICES.md",
             "extension/PRIVACY_NOTICE.md", "extension/MODIFICATIONS.md",
+            "extension/PRODUCT_SCOPE.md",
             "extension/third_party_licenses/notsosafety/LICENSE",
             "extension/third_party_licenses/notsosafety/NOTICE",
             "extension/vendor/ort/ort.wasm.min.mjs",
