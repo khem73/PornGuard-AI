@@ -385,3 +385,6 @@ button.primary:hover:not(:disabled){background:#5796ff;border-color:#5796ff}
 @media(prefers-reduced-motion:reduce){
   .settings-sidebar,.settings-mobile-topbar,.custom-select-chevron,.custom-select-trigger,.custom-select-option,.card,button{transition-duration:.01ms!important}
 }
+
+/* The Settings shell describes preferences, not live AI startup state. */
+.settings-page-header > .state{display:none!important}
