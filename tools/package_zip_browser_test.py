@@ -5,6 +5,8 @@ import argparse
 import asyncio
 import base64
 import hashlib
+import http.server
+import threading
 import json
 import os
 import shutil
@@ -251,6 +253,134 @@ async def accept_privacy_through_onboarding(browser, onboarding_url, popup_url):
         "last_engine_status": last_status,
     }
 
+
+async def exercise_video_frame_inference(browser, ext_id, timeout=35.0):
+    """Run benign live canvas frames through the packaged content-script video path."""
+    fixture_html = b"""<!doctype html><meta charset='utf-8'><title>Local video-frame fixture</title>
+    <body><main id='fixture'>Synthetic benign video fixture</main></body>"""
+    class FixtureHandler(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(fixture_html)
+        def log_message(self, *_args):
+            pass
+
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), FixtureHandler)
+    server_thread = threading.Thread(target=server.serve_forever, daemon=True)
+    server_thread.start()
+    page_target = None
+    poll_target = None
+    try:
+        page_url = f"http://127.0.0.1:{server.server_port}/video-fixture"
+        created = await browser.send("Target.createTarget", {"url": page_url})
+        page_target = created["targetId"]
+        page_session = await browser.attach(page_target)
+        await browser.send("Runtime.enable", session=page_session)
+        await asyncio.sleep(0.8)
+        fixture = await browser.evaluate("""(async () => {
+          const canvas = document.createElement("canvas");
+          canvas.width = 320; canvas.height = 240;
+          canvas.style.width = "320px"; canvas.style.height = "240px";
+          document.body.appendChild(canvas);
+          const ctx = canvas.getContext("2d");
+          let frame = 0;
+          const draw = () => {
+            ctx.fillStyle = frame % 2 ? "#dce8f2" : "#e8eee2";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#315b78";
+            ctx.beginPath();
+            ctx.arc(40 + (frame * 7) % 240, 120, 24, 0, Math.PI * 2);
+            ctx.fill();
+            frame += 1;
+          };
+          draw();
+          const stream = canvas.captureStream(15);
+          const video = document.createElement("video");
+          video.muted = true; video.autoplay = true; video.playsInline = true;
+          video.style.width = "320px"; video.style.height = "240px";
+          video.srcObject = stream;
+          // The extension uses a non-empty media URL as its dedupe key. Keep
+          // the real local MediaStream for pixels, with a synthetic blob URL
+          // only as the element's source identity.
+          Object.defineProperty(video, "src", {
+            configurable: true,
+            get: () => "blob:http://127.0.0.1/porguard-synthetic-video"
+          });
+          document.body.appendChild(video);
+          const timer = setInterval(draw, 66);
+          window.__pgVideoFixture = { video, stream, timer, canvas };
+          try { await video.play(); } catch (error) { return { ok:false, error:String(error) }; }
+          await new Promise(resolve => setTimeout(resolve, 500));
+          return { ok: video.readyState >= 2, readyState: video.readyState,
+                   width: video.videoWidth, height: video.videoHeight,
+                   hasFrameCallback: typeof video.requestVideoFrameCallback === "function" };
+        })()""", page_session, timeout=10.0)
+        if not isinstance(fixture, dict) or fixture.get("ok") is not True:
+            return {"ok": False, "reason": "synthetic video fixture did not become playable", "fixture": fixture}
+
+        created = await browser.send(
+            "Target.createTarget", {"url": f"chrome-extension://{ext_id}/popup.html"}
+        )
+        poll_target = created["targetId"]
+        poll_session = await browser.attach(poll_target)
+        await browser.send("Runtime.enable", session=poll_session)
+        deadline = time.time() + timeout
+        latest = None
+        while time.time() < deadline:
+            latest = await browser.evaluate(
+                'chrome.storage.local.get("pageWorkload").then(x => x.pageWorkload || null)',
+                poll_session,
+                timeout=5.0,
+            )
+            videos = latest.get("videos", []) if isinstance(latest, dict) else []
+            matching = [v for v in videos if (v.get("framesSent", 0) or 0) > 0]
+            if matching and matching[-1].get("framesCompleted", 0) >= 2:
+                return {
+                    "ok": True,
+                    "fixture": fixture,
+                    "video_telemetry": matching[-1],
+                    "workload_updated_at": latest.get("updatedAt"),
+                }
+            await asyncio.sleep(0.4)
+        videos = latest.get("videos", []) if isinstance(latest, dict) else []
+        return {
+            "ok": False,
+            "reason": "no two completed video-frame inferences were observed before timeout",
+            "fixture": fixture,
+            "video_telemetry": videos[-1] if videos else None,
+            "workload": latest,
+        }
+    finally:
+        if page_target:
+            try:
+                page_session = await browser.attach(page_target)
+                await browser.evaluate(
+                    """(() => { const f=window.__pgVideoFixture; if (!f) return;
+                      clearInterval(f.timer); f.stream.getTracks().forEach(t=>t.stop());
+                      f.video.pause(); f.video.srcObject=null; f.canvas.remove(); })()""",
+                    page_session,
+                    await_promise=False,
+                    timeout=3.0,
+                )
+            except Exception:
+                pass
+            try:
+                await browser.send("Target.closeTarget", {"targetId": page_target})
+            except Exception:
+                pass
+        if poll_target:
+            try:
+                await browser.send("Target.closeTarget", {"targetId": poll_target})
+            except Exception:
+                pass
+        server.shutdown()
+        server.server_close()
+        server_thread.join(timeout=2.0)
+
+
 async def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--zip", required=True)
@@ -365,6 +495,18 @@ async def main():
         except Exception as exc:
             classify_result = {"error": str(exc)}
         report["results"]["classify_synthetic"] = classify_result
+
+        # Exercise the content-script video-frame path using only generated,
+        # harmless canvas pixels served from localhost. This validates the
+        # exact packaged extension, not a direct worker-only classify call.
+        try:
+            report["results"]["video_frame_inference"] = await exercise_video_frame_inference(
+                browser, ext_id
+            )
+        except Exception as exc:
+            report["results"]["video_frame_inference"] = {
+                "ok": False, "reason": f"{type(exc).__name__}: {str(exc)[:300]}"
+            }
 
         # Malformed input.
         malformed_result = None
@@ -492,6 +634,8 @@ async def main():
         check("execution provider reported", isinstance(engine_status, dict) and engine_status.get("executionProvider") == "wasm")
         check("moderation decision returned", isinstance(synthetic, dict) and synthetic.get("moderationDecision") is not None)
         check("all deeper synthetic classifications return verdicts", len(multi) == 3 and all(isinstance(x.get("result"), dict) and "verdict" in x["result"] and not x["result"].get("error") for x in multi))
+        video_test = report["results"].get("video_frame_inference") or {}
+        check("exact-package video frame inference completes", video_test.get("ok") is True and (video_test.get("video_telemetry") or {}).get("framesCompleted", 0) >= 2)
         check("dashboard available", report["results"].get("dashboard") is not None)
         controls_ok = all(isinstance(report["results"].get(f"{p}_controls"), int) and report["results"].get(f"{p}_controls", 0) > 0 for p in ("popup", "options", "onboarding", "dashboard"))
         check("UI controls present", controls_ok)
