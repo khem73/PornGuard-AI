@@ -1,6 +1,6 @@
 # PornGuard AI — current store listing draft
 
-<badge>DRAFT — NOT FOR SUBMISSION</badge>
+**DRAFT — NOT FOR SUBMISSION**
 
 Date: 27 December 2026
 Candidate: 0.16.0 model-backed review candidate
