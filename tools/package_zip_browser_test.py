@@ -481,6 +481,27 @@ async def main():
             browser, onboarding_url, popup_url
         )
 
+        # Verify that accepting consent actually installs network rules. The
+        # initial UI snapshots above are intentionally pre-consent and cannot
+        # prove that protection became active.
+        protection_runtime = None
+        protection_deadline = time.time() + 45.0
+        while time.time() < protection_deadline:
+            try:
+                protection_runtime = await browser.evaluate(
+                    'chrome.storage.local.get(["ruleMode","ruleError","ruleCount","blocklistSize","adultRulesetStatus"])',
+                    session,
+                )
+            except Exception:
+                protection_runtime = None
+            if (isinstance(protection_runtime, dict)
+                    and protection_runtime.get("ruleMode") in ("redirect", "block")
+                    and isinstance(protection_runtime.get("ruleCount"), int)
+                    and protection_runtime.get("ruleCount", 0) > 0):
+                break
+            await asyncio.sleep(0.5)
+        report["results"]["protection_runtime"] = protection_runtime
+
         # Warm up and classify a harmless synthetic image.
         png = make_png()
         data_url = "data:image/png;base64," + base64.b64encode(png).decode("ascii")
@@ -601,6 +622,13 @@ async def main():
     check("privacy disclosure reviewed and accepted through onboarding UI",
           isinstance(report["results"].get("privacy_consent"), dict)
           and report["results"]["privacy_consent"].get("ok") is True)
+    protection = report["results"].get("protection_runtime")
+    check("network protection rules installed after consent",
+          isinstance(protection, dict)
+          and protection.get("ruleMode") in ("redirect", "block")
+          and isinstance(protection.get("ruleCount"), int)
+          and protection.get("ruleCount", 0) > 0,
+          json.dumps(protection, sort_keys=True) if protection is not None else "no storage status")
     check("popup available", report["results"].get("popup") is not None)
     check("options available", report["results"].get("options") is not None)
     check("onboarding available", report["results"].get("onboarding") is not None)
