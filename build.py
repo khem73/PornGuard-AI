@@ -1078,7 +1078,14 @@ def cmd_dev(args: argparse.Namespace) -> int:
         print(f"FAIL model-free copy contains model files: {', '.join(forbidden)}")
         return 1
     count = sum(len(files) for _, _, files in os.walk(ext_out))
-    print(f"wrote model-free development copy: {os.path.relpath(out, BASE)} ({count} files in extension/)")
+    try:
+        display_out = os.path.relpath(out, BASE)
+    except ValueError:
+        # Windows can place the temporary output on a different drive from
+        # the repository workspace. Show its absolute path instead of failing
+        # after the development copy has already been built successfully.
+        display_out = os.path.abspath(out)
+    print(f"wrote model-free development copy: {display_out} ({count} files in extension/)")
     print("no model weights, no ONNX Runtime, no release ZIP")
     return 0
 
