@@ -1528,12 +1528,90 @@ def inspect_brand_assets(extension_dir):
     }
 
 
+async def capture_ui_screenshots(browser, dashboard_url, options_url, screenshot_dir, browser_name):
+    """Capture actual extension screens at desktop and phone sizes."""
+    if not screenshot_dir:
+        return []
+    os.makedirs(screenshot_dir, exist_ok=True)
+    cases = [
+        ("overview-desktop", dashboard_url, 1440, 1000, False, None),
+        ("overview-mobile", dashboard_url, 390, 844, True, None),
+        ("settings-desktop", options_url, 1440, 1000, False, None),
+        ("settings-mobile", options_url, 390, 844, True, None),
+        ("website-blocking-desktop", dashboard_url, 1440, 1000, False, "websites"),
+        ("website-blocking-mobile", dashboard_url, 390, 844, True, "websites"),
+    ]
+    captured = []
+    for name, url, width, height, mobile, section in cases:
+        target_id = None
+        try:
+            created = await browser.send("Target.createTarget", {"url": url})
+            target_id = created["targetId"]
+            session = await browser.attach(target_id)
+            await browser.send("Runtime.enable", session=session)
+            await browser.send("Page.enable", session=session)
+            await browser.send(
+                "Emulation.setDeviceMetricsOverride",
+                {"width": width, "height": height, "deviceScaleFactor": 1, "mobile": mobile},
+                session=session,
+            )
+            deadline = time.time() + 20.0
+            ready = False
+            while time.time() < deadline:
+                ready = await browser.evaluate(
+                    'document.readyState === "complete" && Boolean(document.querySelector("main"))',
+                    session,
+                )
+                if ready:
+                    break
+                await asyncio.sleep(0.2)
+            if not ready:
+                raise RuntimeError("page did not become ready")
+            if section:
+                script = (
+                    "Array.from(document.querySelectorAll('nav button[data-section]'))"
+                    ".find(button => button.dataset.section === '" + section + "')?.click();"
+                    "window.scrollTo(0,0);"
+                )
+                await browser.evaluate(script, session)
+                await asyncio.sleep(0.45)
+            else:
+                await browser.evaluate("window.scrollTo(0,0)", session)
+                await asyncio.sleep(0.25)
+            shot = await browser.send(
+                "Page.captureScreenshot",
+                {"format": "png", "fromSurface": True, "captureBeyondViewport": False},
+                session=session,
+            )
+            data = base64.b64decode(shot.get("data", ""))
+            if not data:
+                raise RuntimeError("screenshot data was empty")
+            filename = f"{browser_name}-{name}.png"
+            path = os.path.join(screenshot_dir, filename)
+            with open(path, "wb") as fh:
+                fh.write(data)
+            captured.append({"name": name, "path": path, "width": width, "height": height, "ok": True})
+        except Exception as exc:
+            captured.append({
+                "name": name, "width": width, "height": height,
+                "ok": False, "error": f"{type(exc).__name__}: {str(exc)[:240]}",
+            })
+        finally:
+            if target_id:
+                try:
+                    await browser.send("Target.closeTarget", {"targetId": target_id})
+                except Exception:
+                    pass
+    return captured
+
+
 async def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--zip", required=True)
     parser.add_argument("--browser", choices=sorted(bs.BROWSER_PATHS), default="edge")
     parser.add_argument("--out", required=True)
     parser.add_argument("--expected-sha256", default="", help="Expected SHA-256 for this exact package ZIP.")
+    parser.add_argument("--screenshots-dir", default="", help="Optional directory for desktop/mobile UI screenshots.")
     args = parser.parse_args()
 
     bs.set_browser(args.browser)
@@ -1601,6 +1679,9 @@ async def main():
         report["results"]["onboarding"] = await read_text_page(browser, onboarding_url, ONBOARDING_SCRIPT)
         report["results"]["dashboard"] = await read_text_page(browser, dashboard_url, DASHBOARD_SCRIPT)
         report["results"]["dashboard_responsive"] = await inspect_responsive_dashboard(browser, dashboard_url)
+        report["results"]["ui_screenshots"] = await capture_ui_screenshots(
+            browser, dashboard_url, options_url, args.screenshots_dir, args.browser
+        )
         report["results"]["dashboard_confirmation_ui"] = await read_text_page(
             browser,
             dashboard_url,
@@ -1943,6 +2024,11 @@ async def main():
                   isinstance(options_responsive.get(viewport_name), dict)
                   and options_responsive[viewport_name].get("ok") is True,
                   json.dumps(options_responsive.get(viewport_name), sort_keys=True))
+        screenshots = report["results"].get("ui_screenshots") or []
+        if args.screenshots_dir:
+            check("desktop/mobile Overview, Settings and Website Blocking screenshots captured",
+                  len(screenshots) == 6 and all(item.get("ok") is True for item in screenshots),
+                  json.dumps(screenshots, sort_keys=True))
         responsive = report["results"].get("dashboard_responsive") or {}
         for viewport_name in ("desktop", "tablet", "phone"):
             check(f"dashboard responsive layout and section navigation: {viewport_name}",
