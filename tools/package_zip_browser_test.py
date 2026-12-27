@@ -246,7 +246,11 @@ async def inspect_responsive_settings(browser, options_url):
             while time.time() < deadline:
                 snapshot = await browser.evaluate(
                     """(() => {
-                      const logo = document.querySelector(".brand .logo img");
+                      const logo = document.querySelector(".settings-brand-mark img");
+                      const visibleSelects = Array.from(document.querySelectorAll("select")).filter(select => !select.closest("[hidden]"));
+                      const customDropdownsReady = visibleSelects.length >= 4 && visibleSelects.every(select => select.classList.contains("custom-select-source") && select.parentElement.classList.contains("custom-select"));
+                      const sidebar = document.getElementById("settingsSidebar");
+                      const menuToggle = document.getElementById("settingsMenuToggle");
                       const required = [
                         "fEnabled", "fAdult", "fShorts", "fSafeSearch", "fQuotes",
                         "fSentence", "fReveal", "fAiSiteExit", "fSensitivity", "fMode",
@@ -267,6 +271,7 @@ async def inspect_responsive_settings(browser, options_url):
                       )).filter(el => {
                         const style = getComputedStyle(el);
                         if (style.display === "none" || style.visibility === "hidden") return false;
+                        if (el.closest(".settings-sidebar") && !document.body.classList.contains("settings-nav-open")) return false;
                         const r = el.getBoundingClientRect();
                         return r.width > 0 && (r.left < -1 || r.right > window.innerWidth + 1);
                       }).map(el => ({
@@ -281,6 +286,9 @@ async def inspect_responsive_settings(browser, options_url):
                         documentWidth: width,
                         controlCount: document.querySelectorAll("button, input, select, textarea").length,
                         sectionLinks: document.querySelectorAll(".section-nav a").length,
+                        customDropdownsReady,
+                        sidebarPresent: Boolean(sidebar),
+                        menuTogglePresent: Boolean(menuToggle),
                         missingControls: missing,
                         stylesheetLoaded: Array.from(document.styleSheets).some(s => s.href && s.href.endsWith("/options.css")),
                         mascotLoaded: Boolean(logo && logo.complete && logo.naturalWidth > 0),
@@ -305,9 +313,64 @@ async def inspect_responsive_settings(browser, options_url):
                 and snapshot.get("mascotLoaded") is True
                 and snapshot.get("enginePanelAbsent") is True
                 and snapshot.get("sectionLinks") == 5
+                and snapshot.get("customDropdownsReady") is True
+                and snapshot.get("sidebarPresent") is True
+                and snapshot.get("menuTogglePresent") is True
                 and snapshot.get("controlCount", 0) > 20
                 and not snapshot.get("missingControls")
                 and not snapshot.get("offscreenElements")
+            )
+            mobile_navigation = None
+            if mobile:
+                mobile_navigation = await browser.evaluate(
+                    """(() => {
+                      const toggle = document.getElementById("settingsMenuToggle");
+                      const sidebar = document.getElementById("settingsSidebar");
+                      const scrim = document.getElementById("settingsScrim");
+                      toggle.click();
+                      const opened = document.body.classList.contains("settings-nav-open")
+                        && toggle.getAttribute("aria-expanded") === "true"
+                        && sidebar.getAttribute("aria-hidden") === "false";
+                      document.dispatchEvent(new KeyboardEvent("keydown", {key:"Escape", bubbles:true}));
+                      const escaped = !document.body.classList.contains("settings-nav-open")
+                        && toggle.getAttribute("aria-expanded") === "false"
+                        && document.activeElement === toggle;
+                      toggle.click();
+                      scrim.click();
+                      const scrimClosed = !document.body.classList.contains("settings-nav-open");
+                      return {opened, escaped, scrimClosed};
+                    })()""",
+                    session,
+                )
+            else:
+                mobile_navigation = await browser.evaluate(
+                    """(() => ({
+                      sidebarDocked: getComputedStyle(document.getElementById("settingsSidebar")).position === "sticky",
+                      menuHidden: getComputedStyle(document.getElementById("settingsMenuToggle")).display === "none"
+                    }))()""",
+                    session,
+                )
+            dropdown_keyboard = await browser.evaluate(
+                """(() => {
+                  const trigger = document.getElementById("bulkModeCustomTrigger");
+                  const select = document.getElementById("bulkMode");
+                  if (!trigger || !select) return {ok:false,reason:"custom dropdown missing"};
+                  const before = select.value;
+                  trigger.focus();
+                  trigger.dispatchEvent(new KeyboardEvent("keydown",{key:"ArrowDown",bubbles:true,cancelable:true}));
+                  const menu = document.getElementById("bulkModeCustomMenu");
+                  const opened = menu && !menu.hidden && trigger.getAttribute("aria-expanded") === "true";
+                  const focusedOption = menu && menu.contains(document.activeElement);
+                  document.activeElement.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true,cancelable:true}));
+                  const escaped = menu.hidden && trigger.getAttribute("aria-expanded") === "false"
+                    && document.activeElement === trigger;
+                  trigger.click();
+                  const selected = menu && menu.querySelector('[aria-selected="true"]');
+                  if (selected) selected.click();
+                  const selectedWithoutValueChange = select.value === before && menu.hidden;
+                  return {ok:Boolean(opened && focusedOption && escaped && selectedWithoutValueChange),opened,focusedOption,escaped,selectedWithoutValueChange};
+                })()""",
+                session,
             )
             persistence = None
             if name == "desktop":
@@ -335,9 +398,16 @@ async def inspect_responsive_settings(browser, options_url):
                 else:
                     persistence = {"ok": False, "reason": "Settings are timer-locked in the disposable browser profile"}
             results[name] = {
-                "ok": bool(layout_ok and (name != "desktop" or (persistence or {}).get("ok") is True)),
+                "ok": bool(layout_ok
+                           and (mobile_navigation or {}).get("opened" if mobile else "sidebarDocked") is True
+                           and (mobile_navigation or {}).get("escaped" if mobile else "menuHidden") is True
+                           and (mobile_navigation or {}).get("scrimClosed" if mobile else "menuHidden") is True
+                           and (dropdown_keyboard or {}).get("ok") is True
+                           and (name != "desktop" or (persistence or {}).get("ok") is True)),
                 "viewport": width,
                 "snapshot": snapshot,
+                "mobile_navigation": mobile_navigation,
+                "custom_dropdown_keyboard": dropdown_keyboard,
                 "settings_persistence": persistence,
             }
         except Exception as exc:
