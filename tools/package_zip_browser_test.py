@@ -818,7 +818,7 @@ async def exercise_dashboard_feature_controls(browser, ext_id):
         async def open_section(name):
             name_json = json.dumps(name)
             return await evaluate(
-                f'document.querySelector("nav button[data-section={name_json}]").click()'
+                f"document.querySelector('nav button[data-section={name_json}]').click()"
             )
 
         # Website block list: add, filter, edit, enable toggle, scope toggle, delete.
