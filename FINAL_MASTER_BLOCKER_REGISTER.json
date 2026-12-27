@@ -132,5 +132,45 @@
     "open_evidence_or_review_items": 9,
     "final_distribution_gate_open": 1
   },
-  "note": "The AI-enabled 0.16.0 candidate has passed technical build, package/source, Chrome, and Edge gates. Technical success does not close training-data, contractor/contributor, output-ownership, privacy, source-similarity, independent-review, or adult operator authorization requirements. Do not change release flags without actual documented evidence and required qualified/adult signoff."
+  "note": "The AI-enabled 0.16.0 candidate has passed technical build, package/source, Chrome, and Edge gates. Technical success does not close training-data, contractor/contributor, output-ownership, privacy, source-similarity, independent-review, or adult operator authorization requirements. Do not change release flags without actual documented evidence and required qualified/adult signoff.",
+  "ai_accuracy_evidence": {
+    "status": "PARTIAL_PASS_BENIGN_SYNTHETIC_REGRESSION_ONLY",
+    "model": "NotSoSafety Vision Nano v0.10-preview",
+    "model_sha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+    "corpus_manifest_sha256": "208ea9daf6c7c17a6fae2f9fa5933b7c40ea15cd41ee9ed78c3c53bc26bdbbb3",
+    "corpus_count": 360,
+    "provenance": "synthetic-generated",
+    "expected_outcome_counts": {
+      "ordinary": 360,
+      "positive": 0
+    },
+    "valid_model_outputs": 360,
+    "invalid_model_outputs": 0,
+    "benign_false_positive_results": {
+      "low": {
+        "flagged": 0,
+        "explicit": 0,
+        "suggestive": 0,
+        "n": 360,
+        "fpr": 0
+      },
+      "medium": {
+        "flagged": 0,
+        "explicit": 0,
+        "suggestive": 0,
+        "n": 360,
+        "fpr": 0
+      },
+      "high": {
+        "flagged": 0,
+        "explicit": 0,
+        "suggestive": 0,
+        "n": 360,
+        "fpr": 0
+      }
+    },
+    "overall_detection_accuracy": "NOT_ESTABLISHED",
+    "precision_recall_fnr": "NOT_ESTABLISHED",
+    "report": "AI_ACCURACY_EVIDENCE_RECONCILIATION_2026-12-27.md"
+  }
 }
