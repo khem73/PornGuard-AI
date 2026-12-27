@@ -8,19 +8,33 @@
   </head>
   <body>
     <a class="skip-link" href="#mainContent">Skip to settings</a>
-    <main class="wrap" id="mainContent">
-      <header>
-        <div class="brand">
-          <div class="logo"><img src="icons/icon128.png" alt="PornGuard AI mascot" /></div>
-          <div>
-            <h1>PornGuard AI</h1>
-            <p class="sub">Protection settings · version <span id="version">0.14.2</span></p>
-          </div>
+    <div class="settings-layout" id="settingsLayout">
+      <aside class="settings-sidebar" id="settingsSidebar" aria-label="Settings navigation">
+        <div class="settings-brand">
+          <div class="settings-brand-mark"><img src="icons/icon128.png" alt="" /></div>
+          <div><p class="settings-brand-name">PornGuard AI</p><span class="settings-brand-caption">LOCAL-FIRST PROTECTION</span></div>
         </div>
-        <div class="state">
-          <span class="dot" id="dot"></span>
-          <span id="stateText">Checking protection...</span>
+        <p class="settings-nav-heading">WORKSPACE</p>
+        <button class="settings-sidebar-link" id="settingsDashboardNav" type="button"><span class="settings-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg></span>Overview</button>
+        <p class="settings-nav-heading settings-nav-heading-spaced">PREFERENCES</p>
+        <nav class="section-nav settings-section-nav" aria-label="Settings sections">
+          <a href="#contentProtection" data-step="01"><span class="settings-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5 19 5v6.2c0 4.8-3 8.1-7 10.3-4-2.2-7-5.5-7-10.3V5l7-2.5Z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></svg></span><span><strong>Protection</strong><small>Core behaviour</small></span></a>
+          <a href="#featureSettings" data-step="02"><span class="settings-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span><strong>Features</strong><small>Extra controls</small></span></a>
+          <a href="#commitmentSettings" data-step="03"><span class="settings-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><strong>Commitment</strong><small>Stay consistent</small></span></a>
+          <a href="#rulesSettings" data-step="04"><span class="settings-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/></svg></span><span><strong>Rules &amp; sites</strong><small>Categories and lists</small></span></a>
+          <a href="#advancedTools" data-step="05"><span class="settings-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></span><span><strong>Advanced</strong><small>Backup &amp; diagnostics</small></span></a>
+        </nav>
+        <div class="settings-sidebar-footer"><span class="sidebar-status-dot"></span><div><strong>Private by design</strong><small>Preferences stay in this browser</small></div></div>
+      </aside>
+      <button class="settings-scrim" id="settingsScrim" type="button" aria-label="Close settings navigation"></button>
+      <main class="wrap" id="mainContent">
+        <div class="settings-mobile-topbar">
+          <button class="settings-menu-toggle" id="settingsMenuToggle" type="button" aria-label="Open settings navigation" aria-controls="settingsSidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+          <div class="settings-mobile-brand"><img src="icons/icon48.png" alt="" /><div><strong>PornGuard AI</strong><small>Protection settings</small></div></div>
         </div>
+      <header class="settings-page-header">
+        <div class="settings-breadcrumb"><span>Workspace</span><span class="breadcrumb-divider">/</span><strong>Settings</strong><span class="settings-version">v<span id="version">0.14.2</span></span></div>
+        <div class="state"><span class="dot" id="dot"></span><span id="stateText">Checking protection...</span></div>
       </header>
 
       <div class="banner" id="lockBanner" hidden>
@@ -37,14 +51,7 @@
         <div><p class="eyebrow">PREFERENCES / CONTROL CENTER</p><h2 id="settingsIntroHeading">Your protection, your rules.</h2><p>Shape how PornGuard AI works across this browser. Your choices are saved to this browser profile.</p></div>
         <button class="primary" id="openDashboard" type="button">Open dashboard <span aria-hidden="true">↗</span></button>
       </section>
-      <nav class="section-nav" aria-label="Settings sections">
-        <a href="#contentProtection" data-step="01" aria-label="Protection settings"><span class="nav-label">Protection</span><span class="nav-desc">Core behaviour</span></a>
-        <a href="#featureSettings" data-step="02" aria-label="Feature settings"><span class="nav-label">Features</span><span class="nav-desc">Extra controls</span></a>
-        <a href="#commitmentSettings" data-step="03" aria-label="Commitment settings"><span class="nav-label">Commitment</span><span class="nav-desc">Stay consistent</span></a>
-        <a href="#rulesSettings" data-step="04" aria-label="Website and category rules"><span class="nav-label">Rules</span><span class="nav-desc">Sites &amp; categories</span></a>
-        <a href="#advancedTools" data-step="05" aria-label="Advanced tools"><span class="nav-label">Advanced</span><span class="nav-desc">Backup &amp; diagnostics</span></a>
-      </nav>
-      <h2 class="section-title" id="contentProtection"><span>01</span>Content protection</h2>
+     <h2 class="section-title" id="contentProtection"><span>01</span>Content protection</h2>
       <div class="grid">
         <div class="card">
           <div class="head">
@@ -306,7 +313,8 @@
       </div>
     </div>
 
-    </main>
+      </main>
+    </div>
     <script type="module" src="options.js"></script>
   </body>
 </html>
