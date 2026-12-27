@@ -138,6 +138,26 @@ def check_package() -> dict:
         require("no bundled adult-domain list in this review build" in dashboard_html,
                 "dashboard must disclose the absent bundled domain list")
         dashboard_disclosure = " ".join(dashboard_html.lower().split())
+        require("no bundled adult-domain list in this review build" in dashboard_disclosure,
+                "dashboard must disclose the absent bundled adult-domain list")
+        require('id="section-overview"' in dashboard_html and
+                all(f'id="section-{name}"' in dashboard_html for name in
+                    ("websites", "keywords", "shorts", "ai", "activity", "settings")),
+                "redesigned dashboard must retain every existing section")
+        require(all(f'id="{control}"' in dashboard_html for control in (
+                    "wbSearch", "wbFilter", "wbScopeFilter", "wbTable", "weTable",
+                    "wbImportBtn", "wbExportBtn", "wbBulkPreview", "wbBulkApply",
+                    "kwText", "kwMode", "kwTable", "shortsMaster", "shortsTable",
+                    "aiWarmUp", "aiRefresh", "aiCapabilities", "aiRuntimeTable",
+                    "activityTable", "activityRefresh", "activityReset",
+                    "diagnosticBuild", "diagnosticDownload", "setEnabled",
+                    "setBlockAdult", "setSafeSearch", "setQuotes", "setReveal",
+                    "setSensitivity", "setMode", "setProtectionProfile", "openOptions")),
+                "redesigned dashboard must retain existing control targets")
+        require("mobileNavToggle" in dashboard_html and "mobileNavClose" in dashboard_html
+                and "navScrim" in dashboard_html,
+                "responsive accessible navigation controls missing")
+
         require("credentials omitted and a no-referrer policy" in dashboard_disclosure,
                 "dashboard must disclose the actual credential-free media-fetch behavior")
         require("may send the browser's existing credentials or cookies" not in dashboard_html,

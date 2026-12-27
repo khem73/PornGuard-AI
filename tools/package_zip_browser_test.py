@@ -83,6 +83,141 @@ async def read_text_page(browser, url, script, timeout=20.0):
             pass
 
 
+
+
+async def inspect_responsive_dashboard(browser, dashboard_url):
+    """Exercise dashboard navigation and layout at desktop, tablet and phone widths."""
+    results = {}
+    viewports = [
+        ("desktop", 1440, 1000, False),
+        ("tablet", 820, 920, True),
+        ("phone", 390, 844, True),
+    ]
+    for name, width, height, mobile in viewports:
+        created = await browser.send("Target.createTarget", {"url": dashboard_url})
+        target_id = created["targetId"]
+        session = await browser.attach(target_id)
+        try:
+            await browser.send("Runtime.enable", session=session)
+            await browser.send(
+                "Emulation.setDeviceMetricsOverride",
+                {"width": width, "height": height, "deviceScaleFactor": 1, "mobile": mobile},
+                session=session,
+            )
+            deadline = time.time() + 15.0
+            snapshot = None
+            while time.time() < deadline:
+                snapshot = await browser.evaluate(
+                    """(() => {
+                      if (document.readyState !== "complete" || !document.getElementById("mobileNavToggle")) return null;
+                      return {
+                        viewport: window.innerWidth,
+                        documentWidth: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth),
+                        menuDisplay: getComputedStyle(document.getElementById("mobileNavToggle")).display,
+                        navButtonCount: document.querySelectorAll("nav button[data-section]").length,
+                        sectionCount: document.querySelectorAll("main section[id^='section-']").length,
+                        navInitiallyHidden: document.getElementById("primaryNav").getAttribute("aria-hidden") === "true",
+                        mainExists: Boolean(document.getElementById("mainContent"))
+                      };
+                    })()""",
+                    session,
+                )
+                if snapshot:
+                    break
+                await asyncio.sleep(0.2)
+            if not isinstance(snapshot, dict):
+                results[name] = {"ok": False, "reason": "dashboard did not finish loading"}
+                continue
+
+            mobile_tests = None
+            if mobile:
+                mobile_tests = await browser.evaluate(
+                    """(() => {
+                      const toggle = document.getElementById("mobileNavToggle");
+                      const close = document.getElementById("mobileNavClose");
+                      const nav = document.getElementById("primaryNav");
+                      toggle.click();
+                      const open = document.body.classList.contains("nav-open")
+                        && toggle.getAttribute("aria-expanded") === "true"
+                        && nav.getAttribute("aria-hidden") === "false"
+                        && document.activeElement === close;
+                      document.dispatchEvent(new KeyboardEvent("keydown", {key:"Escape", bubbles:true}));
+                      const escaped = !document.body.classList.contains("nav-open")
+                        && toggle.getAttribute("aria-expanded") === "false"
+                        && document.activeElement === toggle;
+                      toggle.click();
+                      document.getElementById("navScrim").click();
+                      const scrimClosed = !document.body.classList.contains("nav-open");
+                      return {open, escaped, scrimClosed};
+                    })()""",
+                    session,
+                )
+            else:
+                mobile_tests = await browser.evaluate(
+                    """(() => ({
+                      menuHidden: getComputedStyle(document.getElementById("mobileNavToggle")).display === "none",
+                      sidebarSticky: getComputedStyle(document.getElementById("primaryNav")).position === "sticky"
+                    }))()""",
+                    session,
+                )
+
+            navigation = await browser.evaluate(
+                """(() => {
+                  const results = [];
+                  for (const button of document.querySelectorAll("nav button[data-section]")) {
+                    const name = button.dataset.section;
+                    button.click();
+                    const section = document.getElementById("section-" + name);
+                    const active = button.classList.contains("active")
+                      && button.getAttribute("aria-current") === "page";
+                    const onlyCurrentVisible = Array.from(document.querySelectorAll("main section[id^='section-']"))
+                      .filter((panel) => !panel.classList.contains("hidden")).length === 1;
+                    const drawerClosed = !window.matchMedia("(max-width: 860px)").matches
+                      || !document.body.classList.contains("nav-open");
+                    const docWidth = Math.max(document.documentElement.scrollWidth, document.body.scrollWidth);
+                    results.push({
+                      section: name,
+                      visible: Boolean(section && !section.classList.contains("hidden")),
+                      active,
+                      onlyCurrentVisible,
+                      drawerClosed,
+                      noPageOverflow: docWidth <= window.innerWidth + 1
+                    });
+                  }
+                  return results;
+                })()""",
+                session,
+            )
+            page_overflow = snapshot.get("documentWidth", width) <= snapshot.get("viewport", width) + 1
+            section_checks = isinstance(navigation, list) and len(navigation) == 7 and all(
+                isinstance(item, dict) and item.get("visible") and item.get("active")
+                and item.get("onlyCurrentVisible") and item.get("drawerClosed")
+                and item.get("noPageOverflow") for item in navigation
+            )
+            mobile_ok = (
+                isinstance(mobile_tests, dict)
+                and (mobile_tests.get("open") and mobile_tests.get("escaped") and mobile_tests.get("scrimClosed")
+                     if mobile else mobile_tests.get("menuHidden") and mobile_tests.get("sidebarSticky"))
+            )
+            results[name] = {
+                "ok": bool(page_overflow and section_checks and mobile_ok
+                           and snapshot.get("navButtonCount") == 7
+                           and snapshot.get("sectionCount") == 7),
+                "viewport": width,
+                "snapshot": snapshot,
+                "mobile_navigation": mobile_tests,
+                "section_navigation": navigation,
+            }
+        except Exception as exc:
+            results[name] = {"ok": False, "reason": f"{type(exc).__name__}: {str(exc)[:250]}"}
+        finally:
+            try:
+                await browser.send("Target.closeTarget", {"targetId": target_id})
+            except Exception:
+                pass
+    return results
+
+
 POPUP_SCRIPT = "(() => { const t=document.getElementById('statusText'); return t ? t.textContent : null; })()"
 OPTIONS_SCRIPT = "(() => { const t=document.getElementById('stateText'); return t ? t.textContent : null; })()"
 ONBOARDING_SCRIPT = "(() => document.title || document.body.innerText.slice(0,200))()"
@@ -557,6 +692,7 @@ async def main():
         report["results"]["options"] = await read_text_page(browser, options_url, OPTIONS_SCRIPT)
         report["results"]["onboarding"] = await read_text_page(browser, onboarding_url, ONBOARDING_SCRIPT)
         report["results"]["dashboard"] = await read_text_page(browser, dashboard_url, DASHBOARD_SCRIPT)
+        report["results"]["dashboard_responsive"] = await inspect_responsive_dashboard(browser, dashboard_url)
         report["results"]["dashboard_confirmation_ui"] = await read_text_page(
             browser,
             dashboard_url,
@@ -849,6 +985,13 @@ async def main():
               and fetch_privacy.get("classification_succeeded") is True,
               json.dumps(fetch_privacy, sort_keys=True))
         check("dashboard available", report["results"].get("dashboard") is not None)
+        responsive = report["results"].get("dashboard_responsive") or {}
+        for viewport_name in ("desktop", "tablet", "phone"):
+            check(f"dashboard responsive layout and section navigation: {viewport_name}",
+                  isinstance(responsive.get(viewport_name), dict)
+                  and responsive[viewport_name].get("ok") is True,
+                  json.dumps(responsive.get(viewport_name), sort_keys=True))
+
         confirmation_ui = report["results"].get("dashboard_confirmation_ui")
         check("dashboard protection confirmation is inline, not a modal",
               isinstance(confirmation_ui, dict)
