@@ -293,8 +293,6 @@ function renderKeywords() {
     const actionsTd = document.createElement("td");
     const editBtn = document.createElement("button");
     editBtn.textContent = "Edit";
-    editBtn.setAttribute("aria-label", "Edit trusted exception: " + entry.hostname);
-    editBtn.setAttribute("aria-label", "Edit blocked site: " + entry.hostname);
     editBtn.setAttribute("aria-label", "Edit keyword: " + entry.text);
     editBtn.addEventListener("click", async () => {
       const newText = prompt("Edit keyword", entry.text);
@@ -314,8 +312,6 @@ function renderKeywords() {
     });
     const delBtn = document.createElement("button");
     delBtn.textContent = "Delete";
-    delBtn.setAttribute("aria-label", "Delete trusted exception: " + entry.hostname);
-    delBtn.setAttribute("aria-label", "Delete blocked site: " + entry.hostname);
     delBtn.setAttribute("aria-label", "Delete keyword: " + entry.text);
     delBtn.addEventListener("click", async () => {
       const next = keywords.filter((_, i) => i !== index);
@@ -492,6 +488,7 @@ function renderWebsites() {
     const actionsTd = document.createElement("td");
     const editBtn = document.createElement("button");
     editBtn.textContent = "Edit";
+    editBtn.setAttribute("aria-label", "Edit blocked site: " + entry.hostname);
     editBtn.addEventListener("click", async () => {
       const newHost = prompt("Edit hostname", entry.hostname);
       if (newHost === null) return;
@@ -510,6 +507,7 @@ function renderWebsites() {
     });
     const subBtn = document.createElement("button");
     subBtn.textContent = entry.includeSubdomains ? "Exact" : "Subdomains";
+    subBtn.setAttribute("aria-label", (entry.includeSubdomains ? "Use exact host only for " : "Include subdomains for ") + entry.hostname);
     subBtn.addEventListener("click", async () => {
       const idx = blockedSites.findIndex((e) => e.id === entry.id);
       if (idx >= 0) blockedSites[idx].includeSubdomains = !blockedSites[idx].includeSubdomains;
@@ -519,6 +517,7 @@ function renderWebsites() {
     });
     const delBtn = document.createElement("button");
     delBtn.textContent = "Delete";
+    delBtn.setAttribute("aria-label", "Delete blocked site: " + entry.hostname);
     delBtn.addEventListener("click", async () => {
       if (!confirm("Delete this blocked website?")) return;
       blockedSites = blockedSites.filter((e) => e.id !== entry.id);
@@ -584,6 +583,7 @@ function renderTrusted() {
     const actionsTd = document.createElement("td");
     const editBtn = document.createElement("button");
     editBtn.textContent = "Edit";
+    editBtn.setAttribute("aria-label", "Edit trusted exception: " + entry.hostname);
     editBtn.addEventListener("click", async () => {
       const newHost = prompt("Edit hostname", entry.hostname);
       if (newHost === null) return;
@@ -602,6 +602,7 @@ function renderTrusted() {
     });
     const subBtn = document.createElement("button");
     subBtn.textContent = entry.includeSubdomains ? "Exact" : "Subdomains";
+    subBtn.setAttribute("aria-label", (entry.includeSubdomains ? "Use exact host only for " : "Include subdomains for ") + entry.hostname);
     subBtn.addEventListener("click", async () => {
       const idx = trustedSites.findIndex((e) => e.id === entry.id);
       if (idx >= 0) trustedSites[idx].includeSubdomains = !trustedSites[idx].includeSubdomains;
@@ -611,6 +612,7 @@ function renderTrusted() {
     });
     const delBtn = document.createElement("button");
     delBtn.textContent = "Delete";
+    delBtn.setAttribute("aria-label", "Delete trusted exception: " + entry.hostname);
     delBtn.addEventListener("click", async () => {
       if (!confirm("Delete this trusted exception?")) return;
       trustedSites = trustedSites.filter((e) => e.id !== entry.id);
