@@ -165,7 +165,12 @@
       .mobile-topbar { position:sticky; z-index:120; top:0; display:flex; align-items:center; gap:12px; min-height:62px; margin:-30px -25px 26px; padding:10px 22px; border-bottom:1px solid var(--line); background:rgba(9,19,33,.96); }
       .mobile-menu-button { display:inline-flex; align-items:center; justify-content:center; width:39px; min-height:39px; padding:0; border:1px solid var(--line-strong); background:#112237; }
       .mobile-menu-button svg { width:19px; height:19px; stroke:currentColor; fill:none; stroke-width:1.8; }
+      .mobile-brand-lockup { display:flex; align-items:center; gap:9px; min-width:0; }
+
+      .mobile-brand-mark { display:block; width:32px; height:32px; flex:none; object-fit:contain; border-radius:8px; }
+
       .mobile-brand { color:var(--ink); font-size:13px; font-weight:700; }
+
       .mobile-brand small { display:block; color:var(--muted); font-size:10px; font-weight:500; }
     }
     @media (max-width:680px) {
@@ -224,7 +229,7 @@
       <div class="content-shell">
         <header class="mobile-topbar">
           <button class="mobile-menu-button" id="mobileNavToggle" type="button" aria-label="Open navigation" aria-controls="primaryNav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-          <div class="mobile-brand">PornGuard AI<small>Extension dashboard</small></div>
+          <div class="mobile-brand-lockup"><img class="mobile-brand-mark" src="icons/icon48.png" alt="" /><div class="mobile-brand">PornGuard AI<small>Extension dashboard</small></div></div>
         </header>
         <div id="accessNotice" class="card hidden" role="alert"></div>
         <div id="sentenceConfirm" class="card hidden" role="group" aria-labelledby="sentenceHeading">
