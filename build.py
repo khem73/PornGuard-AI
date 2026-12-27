@@ -540,9 +540,9 @@ def expand_edge_credits_archive(ext_dir: str) -> None:
         "size": source_size,
     }
     credits["packagedFormat"] = "plain UTF-8 JSON Lines; expanded for Edge Add-ons compatibility"
-    with open(provenance_path, "w", encoding="utf-8", newline="\\n") as fh:
+    with open(provenance_path, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(provenance, fh, indent=2)
-        fh.write("\\n")
+        fh.write("\n")
 
 
 def prepare_stage(profile: str) -> int:
