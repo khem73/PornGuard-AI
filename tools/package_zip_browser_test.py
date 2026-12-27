@@ -787,7 +787,7 @@ async def exercise_dashboard_feature_controls(browser, ext_id):
           buttons[{button_index}].click();
           return true;
         }})()"""
-        return await evaluate(expression)
+        return await wait_value(expression, lambda value: value is True, timeout=12.0)
 
     try:
         await browser.send("Runtime.enable", session=session)
@@ -943,14 +943,29 @@ async def exercise_dashboard_feature_controls(browser, ext_id):
             'document.getElementById("wbBulk").value',
             lambda value: isinstance(value, str) and "ui-file-import.test" in value,
         )
-        results["file_import"] = bool(file_loaded and isinstance(file_text, str) and "ui-file-import.test" in file_text)
+        await evaluate('document.getElementById("wbBulkPreview").click()')
+        file_preview = await evaluate('document.getElementById("wbBulkOut").textContent')
+        file_apply_enabled = await evaluate('!document.getElementById("wbBulkApply").disabled')
+        await evaluate('document.getElementById("wbBulkApply").click()')
+        file_saved = await wait_settings(lambda s: any(
+            isinstance(e, dict) and e.get("hostname") == "ui-file-import.test"
+            for e in (s.get("customBlock") or [])
+        ))
+        results["file_import"] = bool(
+            file_loaded and isinstance(file_text, str) and "ui-file-import.test" in file_text
+            and isinstance(file_preview, str) and "Valid new: 1" in file_preview
+            and file_apply_enabled is True and file_saved
+        )
 
         # Export serialization and filename are checked without writing outside this test tab.
         export_capture = await evaluate("""(() => {
           window.__pgExport = {blob:null, filename:""};
           window.__pgOriginalCreateObjectURL = URL.createObjectURL;
           window.__pgOriginalAnchorClick = HTMLAnchorElement.prototype.click;
-          URL.createObjectURL = (blob) => { window.__pgExport.blob = blob; return "blob:pg-export-fixture"; };
+          URL.createObjectURL = (blob) => {
+            window.__pgExport.blob = blob;
+            return window.__pgOriginalCreateObjectURL.call(URL, blob);
+          };
           HTMLAnchorElement.prototype.click = function() { window.__pgExport.filename = this.download; };
           document.getElementById("wbExportBtn").click();
           return {filename:window.__pgExport.filename, blobPresent:Boolean(window.__pgExport.blob)};
@@ -1039,6 +1054,10 @@ async def exercise_dashboard_feature_controls(browser, ext_id):
 
         # Keywords: exact phrase, selected scopes, edit, enable and delete.
         await open_section("keywords")
+        await wait_value(
+            'document.querySelectorAll("#kwTable tr").length',
+            lambda value: isinstance(value, int) and value > 0,
+        )
         await evaluate("""(() => {
           document.getElementById("kwText").value = "ui browser fixture phrase";
           document.getElementById("kwMode").value = "exact_phrase";
