@@ -256,6 +256,21 @@ def prepare_ai_candidate() -> Path:
         "AI media checks + your own site/keyword rules (no bundled adult-domain list in this review build)",
     )
     replace_expected_count(
+        ext / "dashboard.html",
+        "AI inference is local; images, frames, page text and matched text are not uploaded to a PornGuard server and are not retained for statistics. To classify a web image, the extension fetches that image from its original media host, which may send the browser's existing credentials or cookies to that host. It does not claim zero network communication.",
+        "AI inference is local; images, frames, page text and matched text are not uploaded to a PornGuard server and are not retained for statistics. To classify a web image, the extension fetches it from its original media host with credentials omitted and a no-referrer policy. The original host still receives the request and may observe metadata such as the requesting IP address and media URL. It does not claim zero network communication.",
+    )
+    replace_expected_count(
+        ext / "dashboard.html",
+        "Uses the existing local NudeNet model, thresholds and inference path. Model-free builds keep website and keyword filtering and report image scanning as unavailable. Engine runtime metrics describe the current offscreen runtime session; activity totals below persist until reset.",
+        "Uses the pinned NotSoSafety Nano v0.10-preview model and local ONNX Runtime inference path. Model-free builds keep user-configured website and keyword rules and report image scanning as unavailable. Engine runtime metrics describe the current offscreen runtime session; activity totals below persist until reset.",
+    )
+    replace_expected_count(
+        ext / "dashboard.html",
+        "To re-blur flagged media immediately, PornGuard AI keeps a local <code>mediaMemory</code> record. It stores only flagged media URLs and their verdict metadata (for example model, sensitivity, score and timestamp), with a maximum of 5,000 entries kept for up to 30 days. It is stored in this browser profile only and is not sent anywhere by PornGuard AI. Activity counters and diagnostic exports do not include media-memory URLs. Clear it at any time from the toolbar popup with <strong>Clear media memory</strong> (message <code>forgetMemory</code>), which deletes all retained media-memory entries immediately.",
+        "To re-blur flagged media immediately, PornGuard AI keeps a local <code>mediaMemory</code> record. It stores only flagged media URLs and verdict metadata (for example model, sensitivity, score and timestamp), with a maximum of 5,000 entries. Each record is considered invalid after 30 days and is removed when the cache is next loaded or accessed and a storage save completes; this is not guaranteed deletion at the exact 30-day instant if the extension is not used. It is stored in this browser profile only and is not sent anywhere by PornGuard AI. Activity counters and diagnostic exports do not include media-memory URLs. Clear it at any time from the toolbar popup with <strong>Clear media memory</strong> (message <code>forgetMemory</code>), which deletes all retained media-memory entries immediately.",
+    )
+    replace_expected_count(
         ext / "options.html",
         "<h3>Adult Website Blocking</h3>",
         "<h3>AI Media and Custom Website Rules</h3>",
