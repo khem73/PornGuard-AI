@@ -185,6 +185,7 @@ function render() {
   $("messageInput").value = settings.customMessage || "";
 
   renderList();
+  syncCustomSelects();
 }
 
 function entryHostname(value) {
@@ -461,6 +462,7 @@ async function showEngine() {
   $("fMode").disabled = lockedNow || !aiAvailable;
   $("fReveal").disabled = lockedNow || !aiAvailable;
   $("fAiSiteExit").disabled = lockedNow || !aiAvailable;
+  syncCustomSelects();
   if (status.state === "operational") {
     $("stateText").textContent = "Protection active";
     $("adultDesc").textContent = "Supported images and video frames are checked locally.";
@@ -587,20 +589,198 @@ setInterval(() => {
   else if (locked) render();
 }, 15000);
 
+// --------------------------------------------------------- custom dropdowns
+const customSelects = new Map();
+
+function closeCustomSelect(select, returnFocus = false) {
+  const entry = customSelects.get(select);
+  if (!entry) return;
+  entry.wrapper.classList.remove("open");
+  entry.menu.hidden = true;
+  entry.trigger.setAttribute("aria-expanded", "false");
+  if (returnFocus) entry.trigger.focus();
+}
+
+function syncCustomSelects() {
+  for (const [select, entry] of customSelects) {
+    const selected = select.options[select.selectedIndex];
+    entry.value.textContent = selected ? selected.textContent.trim() : "Choose an option";
+    entry.trigger.disabled = Boolean(select.disabled);
+    entry.trigger.setAttribute("aria-disabled", String(Boolean(select.disabled)));
+    entry.options.forEach((optionNode) => {
+      const selectedNow = optionNode.dataset.value === select.value;
+      optionNode.setAttribute("aria-selected", String(selectedNow));
+    });
+    if (select.disabled) closeCustomSelect(select);
+  }
+}
+
+function enhanceSettingsSelects() {
+  const selects = Array.from(document.querySelectorAll("select")).filter((select) => !select.closest("[hidden]"));
+  for (const select of selects) {
+    if (customSelects.has(select)) continue;
+    if (!select.id) select.id = "settingsSelect" + String(customSelects.size + 1);
+    const wrapper = document.createElement("div");
+    wrapper.className = "custom-select";
+    const trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.id = select.id + "CustomTrigger";
+    trigger.className = "custom-select-trigger";
+    trigger.setAttribute("role", "combobox");
+    trigger.setAttribute("aria-haspopup", "listbox");
+    trigger.setAttribute("aria-expanded", "false");
+    trigger.setAttribute("aria-controls", select.id + "CustomMenu");
+    const value = document.createElement("span");
+    value.className = "custom-select-value";
+    const chevron = document.createElement("span");
+    chevron.className = "custom-select-chevron";
+    chevron.setAttribute("aria-hidden", "true");
+    chevron.innerHTML = '<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
+    trigger.append(value, chevron);
+
+    const label = Array.from(document.querySelectorAll("label[for]")).find((node) => node.htmlFor === select.id);
+    if (label) {
+      if (!label.id) label.id = select.id + "Label";
+      label.htmlFor = trigger.id;
+      trigger.setAttribute("aria-labelledby", label.id);
+    } else {
+      trigger.setAttribute("aria-label", select.getAttribute("aria-label") || select.id);
+    }
+
+    const menu = document.createElement("div");
+    menu.className = "custom-select-menu";
+    menu.id = select.id + "CustomMenu";
+    menu.setAttribute("role", "listbox");
+    menu.setAttribute("aria-label", label ? label.textContent.trim() : (select.getAttribute("aria-label") || select.id));
+    menu.hidden = true;
+    const optionNodes = [];
+    Array.from(select.options).forEach((option) => {
+      const item = document.createElement("div");
+      item.className = "custom-select-option";
+      item.setAttribute("role", "option");
+      item.tabIndex = -1;
+      item.dataset.value = option.value;
+      const textNode = document.createElement("span");
+      textNode.textContent = option.textContent.trim();
+      const check = document.createElement("span");
+      check.className = "custom-select-check";
+      check.setAttribute("aria-hidden", "true");
+      check.textContent = "✓";
+      item.append(textNode, check);
+      item.addEventListener("click", () => {
+        if (select.disabled || option.disabled) return;
+        select.value = option.value;
+        select.dispatchEvent(new Event("change", { bubbles: true }));
+        syncCustomSelects();
+        closeCustomSelect(select, true);
+      });
+      item.addEventListener("keydown", (event) => {
+        const index = optionNodes.indexOf(item);
+        if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+          event.preventDefault();
+          const delta = event.key === "ArrowDown" ? 1 : -1;
+          optionNodes[(index + delta + optionNodes.length) % optionNodes.length]?.focus();
+        } else if (event.key === "Home" || event.key === "End") {
+          event.preventDefault();
+          optionNodes[event.key === "Home" ? 0 : optionNodes.length - 1]?.focus();
+        } else if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          item.click();
+        } else if (event.key === "Escape") {
+          event.preventDefault();
+          closeCustomSelect(select, true);
+        }
+      });
+      optionNodes.push(item);
+      menu.appendChild(item);
+    });
+
+    select.classList.add("custom-select-source");
+    select.tabIndex = -1;
+    select.setAttribute("aria-hidden", "true");
+    const parent = select.parentNode;
+    parent.insertBefore(wrapper, select);
+    wrapper.append(select, trigger, menu);
+    const entry = { wrapper, trigger, menu, value, options: optionNodes };
+    customSelects.set(select, entry);
+    select.addEventListener("change", syncCustomSelects);
+
+    const open = (focusSelected = true) => {
+      for (const [other] of customSelects) if (other !== select) closeCustomSelect(other);
+      if (select.disabled) return;
+      wrapper.classList.add("open");
+      menu.hidden = false;
+      trigger.setAttribute("aria-expanded", "true");
+      const selectedIndex = Math.max(0, optionNodes.findIndex((node) => node.dataset.value === select.value));
+      (focusSelected ? optionNodes[selectedIndex] : optionNodes[0])?.focus();
+    };
+    trigger.addEventListener("click", () => {
+      if (menu.hidden) open(true);
+      else closeCustomSelect(select);
+    });
+    trigger.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowDown" || event.key === "ArrowUp" || event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        if (menu.hidden) open(event.key !== "ArrowDown" || true);
+        else optionNodes[0]?.focus();
+      } else if (event.key === "Escape" && !menu.hidden) {
+        event.preventDefault();
+        closeCustomSelect(select);
+      }
+    });
+    wrapper.addEventListener("focusout", () => {
+      window.setTimeout(() => {
+        if (!wrapper.contains(document.activeElement)) closeCustomSelect(select);
+      }, 0);
+    });
+  }
+  syncCustomSelects();
+}
+
+document.addEventListener("pointerdown", (event) => {
+  for (const [select, entry] of customSelects) {
+    if (!entry.wrapper.contains(event.target)) closeCustomSelect(select);
+  }
+});
+
 // ------------------------------------------------------- settings navigation
 (function bindSettingsNavigation() {
+  const sidebar = $("settingsSidebar");
+  const toggle = $("settingsMenuToggle");
+  const scrim = $("settingsScrim");
   const links = Array.from(document.querySelectorAll(".section-nav a[href^='#']"));
-  if (!links.length) return;
+  const compact = () => window.matchMedia("(max-width: 860px)").matches;
+  const setOpen = (open) => {
+    document.body.classList.toggle("settings-nav-open", open);
+    if (toggle) toggle.setAttribute("aria-expanded", String(open));
+    if (sidebar) sidebar.setAttribute("aria-hidden", String(compact() && !open));
+    if (open) sidebar?.querySelector("a[href]")?.focus();
+    else if (toggle && compact()) toggle.focus();
+  };
+  toggle?.addEventListener("click", () => setOpen(true));
+  scrim?.addEventListener("click", () => setOpen(false));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && document.body.classList.contains("settings-nav-open")) setOpen(false);
+  });
+  window.addEventListener("resize", () => {
+    if (!compact()) {
+      document.body.classList.remove("settings-nav-open");
+      toggle?.setAttribute("aria-expanded", "false");
+      sidebar?.removeAttribute("aria-hidden");
+    } else if (!document.body.classList.contains("settings-nav-open")) {
+      sidebar?.setAttribute("aria-hidden", "true");
+    }
+  });
   const activate = (targetId) => {
     for (const link of links) {
-      const active = link.getAttribute("href") === `#${targetId}`;
+      const active = link.getAttribute("href") === "#" + targetId;
       if (active) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
     }
   };
   links.forEach((link) => link.addEventListener("click", () => {
-    const id = link.getAttribute("href").slice(1);
-    activate(id);
+    activate(link.getAttribute("href").slice(1));
+    if (compact()) setOpen(false);
   }));
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver((entries) => {
@@ -613,11 +793,18 @@ setInterval(() => {
       if (target) observer.observe(target);
     }
   }
-  const firstTarget = links[0].getAttribute("href").slice(1);
-  activate(firstTarget);
+  activate(links[0]?.getAttribute("href").slice(1) || "contentProtection");
+  if (compact()) sidebar?.setAttribute("aria-hidden", "true");
+
+  const dashboardButton = $("settingsDashboardNav");
+  dashboardButton?.addEventListener("click", () => {
+    chrome.tabs.create({ url: chrome.runtime.getURL("dashboard.html") });
+  });
 })();
 
 // ------------------------------------------------------------------- init
+
+enhanceSettingsSelects();
 
 async function init() {
   settings = await getSettings();
