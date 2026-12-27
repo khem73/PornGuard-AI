@@ -1,14 +1,15 @@
 // PornGuard AI background worker.
 //
-// Four jobs:
+// Five jobs:
 //   1. Turn the settings into network rules (block list, categories, safe
 //      search, custom links, whitelist).
 //   2. Ask the offscreen page for a verdict. The AI model lives there.
 //   3. Remember flagged media on disk, so a page that is closed and opened
 //      again is blurred at once, with no scan and no flash.
 //   4. Keep the rules in step with the settings the user changes.
-//   5. Read the remote block list every 12 hours, so a new adult site is
-//      blocked without a new release.
+//   5. Reconcile network rules periodically. Automatic remote blocklist
+//      downloads and signed updates remain disabled pending authentication
+//      and provisioning.
 
 import { isScore, rememberedVerdict, verdictFromScores, verdictFromEvidence } from "./policy.js";
 import { validateExtensionMessage } from "./message_validation.js";
