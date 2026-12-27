@@ -221,6 +221,135 @@ async def inspect_responsive_dashboard(browser, dashboard_url):
     return results
 
 
+
+
+async def inspect_responsive_settings(browser, options_url):
+    """Verify premium Settings at desktop/tablet/phone, including persisted preference saving."""
+    results = {}
+    for name, width, height, mobile in (
+        ("desktop", 1440, 1000, False),
+        ("tablet", 820, 920, True),
+        ("phone", 390, 844, True),
+    ):
+        created = await browser.send("Target.createTarget", {"url": options_url})
+        target_id = created["targetId"]
+        session = await browser.attach(target_id)
+        try:
+            await browser.send("Runtime.enable", session=session)
+            await browser.send(
+                "Emulation.setDeviceMetricsOverride",
+                {"width": width, "height": height, "deviceScaleFactor": 1, "mobile": mobile},
+                session=session,
+            )
+            deadline = time.time() + 18.0
+            snapshot = None
+            while time.time() < deadline:
+                snapshot = await browser.evaluate(
+                    """(() => {
+                      const logo = document.querySelector(".brand .logo img");
+                      const required = [
+                        "fEnabled", "fAdult", "fShorts", "fSafeSearch", "fQuotes",
+                        "fSentence", "fReveal", "fAiSiteExit", "fSensitivity", "fMode",
+                        "protectionProfile", "timerButtons", "redirectAdd", "redirectSave",
+                        "messageAdd", "messageSave", "incognitoButton", "tabBlock", "tabAllow",
+                        "listBox", "listInput", "listAdd", "bulkInput", "bulkPreview",
+                        "bulkApply", "bulkExport", "diagPreview", "diagDownload",
+                        "backupExport", "backupFile", "backupPreview", "backupApply"
+                      ];
+                      if (document.readyState !== "complete"
+                          || !document.getElementById("mainContent")
+                          || !document.getElementById("openDashboard")
+                          || !document.getElementById("fQuotes")
+                          || !document.querySelector(".section-nav")) return null;
+                      const missing = required.filter(id => !document.getElementById(id));
+                      const offscreen = Array.from(document.querySelectorAll(
+                        "header, .page-intro, .section-nav, .card, .field, label, button, input, select, summary"
+                      )).filter(el => {
+                        const style = getComputedStyle(el);
+                        if (style.display === "none" || style.visibility === "hidden") return false;
+                        const r = el.getBoundingClientRect();
+                        return r.width > 0 && (r.left < -1 || r.right > window.innerWidth + 1);
+                      }).map(el => ({
+                        tag: el.tagName, id: el.id || "",
+                        className: typeof el.className === "string" ? el.className : "",
+                        left: Math.round(el.getBoundingClientRect().left),
+                        right: Math.round(el.getBoundingClientRect().right)
+                      })).slice(0, 12);
+                      const width = Math.max(document.documentElement.scrollWidth, document.body.scrollWidth);
+                      return {
+                        viewport: window.innerWidth,
+                        documentWidth: width,
+                        controlCount: document.querySelectorAll("button, input, select, textarea").length,
+                        sectionLinks: document.querySelectorAll(".section-nav a").length,
+                        missingControls: missing,
+                        stylesheetLoaded: Array.from(document.styleSheets).some(s => s.href && s.href.endsWith("/options.css")),
+                        mascotLoaded: Boolean(logo && logo.complete && logo.naturalWidth > 0),
+                        enginePanelAbsent: !document.getElementById("modelWarmBtn")
+                          && !document.getElementById("modelDiagnostics")
+                          && !document.getElementById("aiEngineHeading"),
+                        noHorizontalOverflow: width <= window.innerWidth + 1,
+                        offscreenElements: offscreen
+                      };
+                    })()""",
+                    session,
+                )
+                if snapshot:
+                    break
+                await asyncio.sleep(0.2)
+            if not isinstance(snapshot, dict):
+                results[name] = {"ok": False, "reason": "Settings page did not finish loading"}
+                continue
+            layout_ok = (
+                snapshot.get("noHorizontalOverflow") is True
+                and snapshot.get("stylesheetLoaded") is True
+                and snapshot.get("mascotLoaded") is True
+                and snapshot.get("enginePanelAbsent") is True
+                and snapshot.get("sectionLinks") == 5
+                and snapshot.get("controlCount", 0) > 20
+                and not snapshot.get("missingControls")
+                and not snapshot.get("offscreenElements")
+            )
+            persistence = None
+            if name == "desktop":
+                initial = await browser.evaluate(
+                    'chrome.storage.local.get("settings").then(({settings}) => ({longSentence:settings && settings.longSentence, lockUntil:Number(settings && settings.lockUntil || 0)}))',
+                    session,
+                )
+                if isinstance(initial, dict) and isinstance(initial.get("longSentence"), bool) and initial.get("lockUntil", 0) <= int(time.time() * 1000):
+                    await browser.evaluate('document.getElementById("fSentence").click()', session)
+                    enabled = await browser.evaluate(
+                        'chrome.storage.local.get("settings").then(({settings}) => settings && settings.longSentence)',
+                        session,
+                    )
+                    await browser.evaluate('document.getElementById("fSentence").click()', session)
+                    restored = await browser.evaluate(
+                        'chrome.storage.local.get("settings").then(({settings}) => settings && settings.longSentence)',
+                        session,
+                    )
+                    persistence = {
+                        "initial": initial["longSentence"],
+                        "enabled": enabled,
+                        "restored": restored,
+                        "ok": enabled is True and restored is initial["longSentence"],
+                    }
+                else:
+                    persistence = {"ok": False, "reason": "Settings are locked or saved state unavailable"}
+            results[name] = {
+                "ok": bool(layout_ok and (name != "desktop" or (persistence or {}).get("ok") is True)),
+                "viewport": width,
+                "snapshot": snapshot,
+                "settings_persistence": persistence,
+            }
+        except Exception as exc:
+            results[name] = {"ok": False, "reason": f"{type(exc).__name__}: {str(exc)[:300]}"}
+        finally:
+            try:
+                await browser.send("Target.closeTarget", {"targetId": target_id})
+            except Exception:
+                pass
+    return results
+
+
 POPUP_SCRIPT = "(() => { const t=document.getElementById('statusText'); return t ? t.textContent : null; })()"
 OPTIONS_SCRIPT = "(() => { const t=document.getElementById('stateText'); return t ? t.textContent : null; })()"
 ONBOARDING_SCRIPT = "(() => document.title || document.body.innerText.slice(0,200))()"
@@ -1325,6 +1454,7 @@ async def main():
         dashboard_url = f"chrome-extension://{ext_id}/dashboard.html"
         report["results"]["popup"] = await read_text_page(browser, popup_url, POPUP_SCRIPT)
         report["results"]["options"] = await read_text_page(browser, options_url, OPTIONS_SCRIPT)
+        report["results"]["options_responsive"] = await inspect_responsive_settings(browser, options_url)
         report["results"]["onboarding"] = await read_text_page(browser, onboarding_url, ONBOARDING_SCRIPT)
         report["results"]["dashboard"] = await read_text_page(browser, dashboard_url, DASHBOARD_SCRIPT)
         report["results"]["dashboard_responsive"] = await inspect_responsive_dashboard(browser, dashboard_url)
@@ -1656,6 +1786,12 @@ async def main():
             check(f"dashboard control: {control_name}",
                   dashboard_feature_controls.get(control_name) is True,
                   json.dumps(dashboard_feature_controls, sort_keys=True))
+        options_responsive = report["results"].get("options_responsive") or {}
+        for viewport_name in ("desktop", "tablet", "phone"):
+            check(f"Settings responsive layout, controls and mascot: {viewport_name}",
+                  isinstance(options_responsive.get(viewport_name), dict)
+                  and options_responsive[viewport_name].get("ok") is True,
+                  json.dumps(options_responsive.get(viewport_name), sort_keys=True))
         responsive = report["results"].get("dashboard_responsive") or {}
         for viewport_name in ("desktop", "tablet", "phone"):
             check(f"dashboard responsive layout and section navigation: {viewport_name}",
