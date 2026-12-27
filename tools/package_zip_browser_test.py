@@ -312,7 +312,7 @@ async def inspect_responsive_settings(browser, options_url):
             persistence = None
             if name == "desktop":
                 initial = await browser.evaluate(
-                    'chrome.storage.local.get("settings").then(({settings}) => ({longSentence:settings && settings.longSentence, lockUntil:Number(settings && settings.lockUntil || 0)}))',
+                    'chrome.storage.local.get("settings").then(({settings}) => ({longSentence:settings ? settings.longSentence === true : false, lockUntil:Number(settings && settings.lockUntil || 0)}))',
                     session,
                 )
                 if isinstance(initial, dict) and isinstance(initial.get("longSentence"), bool) and initial.get("lockUntil", 0) <= int(time.time() * 1000):
@@ -333,7 +333,7 @@ async def inspect_responsive_settings(browser, options_url):
                         "ok": enabled is True and restored is initial["longSentence"],
                     }
                 else:
-                    persistence = {"ok": False, "reason": "Settings are locked or saved state unavailable"}
+                    persistence = {"ok": False, "reason": "Settings are timer-locked in the disposable browser profile"}
             results[name] = {
                 "ok": bool(layout_ok and (name != "desktop" or (persistence or {}).get("ok") is True)),
                 "viewport": width,
