@@ -103,12 +103,17 @@ text for keyword rules. Those checks occur locally.
 
 ## Local storage and retention
 The extension stores settings, user-created site and keyword rules, activity
-counters, protection state, and media verdict memory in browser extension
-storage. Media verdict memory is keyed by media URL and includes local verdict
-metadata. The implementation uses a 30-day maximum age before a record is
-treated as expired. A media URL may therefore remain in local extension
-storage during that period. Users can clear extension data through browser
-controls or remove the extension; browser behavior governs uninstall cleanup.
+counters, protection state, and a local media-verdict cache in browser extension
+storage. The cache is keyed by media URL and stores local verdict metadata. It
+holds at most 5,000 flagged-media records. Each record is considered invalid
+after 30 days and is not reused for a blocking decision. Expired records are
+removed from the cache when it is next loaded or accessed and a storage save
+runs. This is expiry-on-next-use, not a guaranteed deletion at the exact
+30-day instant: if the extension is not used, an expired record may remain in
+browser storage until the next cache load/access or until the user clears it.
+Use "Clear media memory" in the popup to clear this cache sooner. Settings and
+activity counters have separate reset/clear controls. Browser behavior governs
+storage cleanup when the extension is uninstalled.
 
 ## Network behavior
 Remote blocklist updates and signed updates are disabled. The reviewed code
