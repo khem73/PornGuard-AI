@@ -1386,7 +1386,79 @@ async def inspect_expired_media_memory(browser, popup_url, key):
     return await read_text_page(browser, popup_url, script)
 
 
-async def main():
+async def inspect_brand_assets(extension_dir):
+    """Verify the packaged cat-mark family and its placement on branded pages."""
+    import struct
+
+    expected_sizes = {"icon16.png": 16, "icon32.png": 32, "icon48.png": 48, "icon128.png": 128}
+    icons = {}
+    for filename, expected in expected_sizes.items():
+        path = os.path.join(extension_dir, "icons", filename)
+        if not os.path.isfile(path):
+            icons[filename] = {"ok": False, "reason": "missing"}
+            continue
+        with open(path, "rb") as fh:
+            header = fh.read(24)
+        valid_png = len(header) == 24 and header[:8] == b"\\x89PNG\\r\\n\\x1a\\n" and header[12:16] == b"IHDR"
+        dimensions = struct.unpack(">II", header[16:24]) if valid_png else (0, 0)
+        icons[filename] = {
+            "ok": bool(valid_png and dimensions == (expected, expected)),
+            "width": dimensions[0],
+            "height": dimensions[1],
+        }
+
+    surfaces = {
+        "options.html": "icons/icon128.png",
+        "popup.html": "icons/icon48.png",
+        "blocked.html": "icons/icon128.png",
+        "onboarding.html": "icons/icon128.png",
+    }
+    surface_results = {}
+    for filename, expected_ref in surfaces.items():
+        path = os.path.join(extension_dir, filename)
+        content = ""
+        if os.path.isfile(path):
+            with open(path, encoding="utf-8") as fh:
+                content = fh.read()
+        surface_results[filename] = bool(expected_ref in content)
+
+    dashboard_path = os.path.join(extension_dir, "dashboard.html")
+    dashboard = ""
+    if os.path.isfile(dashboard_path):
+        with open(dashboard_path, encoding="utf-8") as fh:
+            dashboard = fh.read()
+    surface_results["dashboard.html"] = (
+        'src="icons/icon128.png"' in dashboard
+        and 'src="icons/icon48.png"' in dashboard
+    )
+
+    with open(os.path.join(extension_dir, "manifest.json"), encoding="utf-8") as fh:
+        manifest = json.load(fh)
+    manifest_icons = manifest.get("icons") or {}
+    manifest_action_icons = ((manifest.get("action") or {}).get("default_icon") or {})
+    manifest_results = {
+        str(size): manifest_icons.get(str(size)) == f"icons/icon{size}.png"
+        and manifest_action_icons.get(str(size)) == f"icons/icon{size}.png"
+        for size in (16, 32, 48, 128)
+    }
+
+    design_path = os.path.join(extension_dir, "design_system.css")
+    design = ""
+    if os.path.isfile(design_path):
+        with open(design_path, encoding="utf-8") as fh:
+            design = fh.read()
+    return {
+        "icons": icons,
+        "surfaces": surface_results,
+        "manifest": manifest_results,
+        "shared_navy_blue_tokens": (
+            "--pg-color-bg: #080f1b" in design
+            and "--pg-color-brand: #397cf6" in design
+        ),
+    }
+
+
+def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--zip", required=True)
     parser.add_argument("--browser", choices=sorted(bs.BROWSER_PATHS), default="edge")
@@ -1429,6 +1501,7 @@ async def main():
         manifest = json.load(fh)
     report["extension_name"] = manifest.get("name")
     report["extension_version"] = manifest.get("version")
+    report["results"]["brand_assets"] = inspect_brand_assets(ext_dir)
 
     model_path = os.path.join(ext_dir, "models", "notsosafety-nano.onnx")
     if os.path.isfile(model_path):
@@ -1710,6 +1783,14 @@ async def main():
     check("popup available", report["results"].get("popup") is not None)
     check("options available", report["results"].get("options") is not None)
     check("onboarding available", report["results"].get("onboarding") is not None)
+    brand = report["results"].get("brand_assets") or {}
+    for size, icon_result in (brand.get("icons") or {}).items():
+        check(f"cat brand icon dimensions: {size}", isinstance(icon_result, dict) and icon_result.get("ok") is True, json.dumps(icon_result, sort_keys=True))
+    for surface, present in (brand.get("surfaces") or {}).items():
+        check(f"cat brand mark used on {surface}", present is True)
+    for size, present in (brand.get("manifest") or {}).items():
+        check(f"browser manifest icon mapping: {size}px", present is True)
+    check("shared premium navy/blue design tokens", brand.get("shared_navy_blue_tokens") is True)
     malformed = report["results"].get("classify_malformed")
     check("malformed input not treated as safe", not (isinstance(malformed, dict) and malformed.get("verdict") == "safe" and not malformed.get("error")))
 
