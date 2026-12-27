@@ -465,7 +465,7 @@ async function showEngine() {
   syncCustomSelects();
   if (status.state === "operational") {
     $("stateText").textContent = "Protection active";
-    $("adultDesc").textContent = "Supported images and video frames are checked locally.";
+    $("adultDesc").textContent = "Supported images and video frames are checked locally. Website filtering uses your own blocked-site and keyword rules; no bundled adult-domain list is included.";
   } else if (status.state === "model_free") {
     $("stateText").textContent = "Protection active · some checks unavailable in this build";
     $("adultDesc").textContent =
