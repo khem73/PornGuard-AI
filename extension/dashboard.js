@@ -34,6 +34,11 @@ sections.forEach((b) => b.addEventListener("click", () => {
   if (b.dataset.section === "settings") loadSettingsSection();
 }));
 
+const reviewPrivacyBtn = document.getElementById("reviewPrivacy");
+if (reviewPrivacyBtn) reviewPrivacyBtn.addEventListener("click", () => {
+  chrome.tabs.create({ url: chrome.runtime.getURL("onboarding.html") });
+});
+
 const openOpts = document.getElementById("openOptions");
 if (openOpts) openOpts.addEventListener("click", () => {
   chrome.tabs.create({ url: chrome.runtime.getURL("options.html") });
@@ -848,6 +853,8 @@ async function loadOverview() {
     return;
   }
   const { settings, engine, rule, status, activity: act } = snap;
+  const reviewPrivacy = document.getElementById("reviewPrivacy");
+  if (reviewPrivacy) reviewPrivacy.classList.toggle("hidden", !(engine && engine.privacyConsent === false));
   const prot = protectionState({
     enabled: settings.enabled,
     engine,

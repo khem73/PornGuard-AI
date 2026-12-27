@@ -37,6 +37,8 @@ async function showEngine() {
     ruleMode,
     ruleError,
   });
+  const reviewPrivacy = $("reviewPrivacy");
+  if (reviewPrivacy) reviewPrivacy.hidden = status.state !== "consent_required";
 
   if (status.state === "operational") {
     const sites = blocklistSize ? `${blocklistSize} sites on the list. ` : "";
@@ -103,6 +105,12 @@ async function init() {
     settings = await saveSettings({ enabled: on });
     if (on) await warmEngine();
     else await showEngine();
+  });
+
+  const reviewPrivacy = $("reviewPrivacy");
+  if (reviewPrivacy) reviewPrivacy.addEventListener("click", () => {
+    chrome.tabs.create({ url: chrome.runtime.getURL("onboarding.html") });
+    window.close();
   });
 
   $("dashboard").addEventListener("click", () => {
