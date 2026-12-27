@@ -1567,6 +1567,17 @@ async def capture_ui_screenshots(browser, dashboard_url, options_url, screenshot
                 await asyncio.sleep(0.2)
             if not ready:
                 raise RuntimeError("page did not become ready")
+            if url == options_url:
+                status_deadline = time.time() + 6.0
+                while time.time() < status_deadline:
+                    status_text = await browser.evaluate(
+                        'document.getElementById("stateText")?.textContent?.trim() || ""',
+                        session,
+                    )
+                    if status_text and not status_text.lower().startswith("checking"):
+                        break
+                    await asyncio.sleep(0.15)
+            await browser.evaluate("document.fonts && document.fonts.ready ? document.fonts.ready.then(() => true) : true", session)
             if section:
                 script = (
                     "Array.from(document.querySelectorAll('nav button[data-section]'))"
