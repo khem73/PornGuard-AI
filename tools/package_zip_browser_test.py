@@ -663,6 +663,19 @@ async def exercise_dashboard_actions(browser, ext_id):
         )
         results["ai_refresh"] = bool(ai_state and ai_refresh)
         results["ai_warm_button_present"] = warm_button is True
+        capabilities = await wait_value(
+            'document.querySelectorAll("#aiCapabilities tr").length',
+            lambda value: isinstance(value, int) and value >= 6,
+        )
+        results["ai_capabilities"] = isinstance(capabilities, int) and capabilities >= 6
+        if warm_button is True:
+            await evaluate('document.getElementById("aiWarmUp").click()')
+            warm_message = await wait_value(
+                'document.getElementById("aiStatusMsg").textContent',
+                lambda value: isinstance(value, str) and "Local model ready" in value,
+                timeout=30.0,
+            )
+            results["ai_warm_button"] = bool(warm_message)
 
         # Activity refresh, preview generation, and reset. This profile is disposable.
         await open_section("activity")
@@ -680,6 +693,38 @@ async def exercise_dashboard_actions(browser, ext_id):
         )
         diagnostic_status = await evaluate('document.getElementById("diagnosticStatus").textContent')
         results["diagnostic_preview"] = bool(preview and isinstance(diagnostic_status, str) and "generated" in diagnostic_status.lower())
+        await evaluate("""(() => {
+          window.__pgDiagnosticCapture = {blob:null, filename:""};
+          window.__pgDiagnosticCreateObjectURL = URL.createObjectURL;
+          window.__pgDiagnosticAnchorClick = HTMLAnchorElement.prototype.click;
+          URL.createObjectURL = (blob) => {
+            window.__pgDiagnosticCapture.blob = blob;
+            return window.__pgDiagnosticCreateObjectURL.call(URL, blob);
+          };
+          HTMLAnchorElement.prototype.click = function() {
+            window.__pgDiagnosticCapture.filename = this.download;
+          };
+          document.getElementById("diagnosticDownload").click();
+          return true;
+        })()""")
+        diagnostic_download = await evaluate(
+            """window.__pgDiagnosticCapture.blob
+              ? window.__pgDiagnosticCapture.blob.text().then(text => ({
+                  filename: window.__pgDiagnosticCapture.filename,
+                  validJson: (() => { try { JSON.parse(text); return true; } catch (_) { return false; } })()
+                }))
+              : null"""
+        )
+        await evaluate("""(() => {
+          URL.createObjectURL = window.__pgDiagnosticCreateObjectURL;
+          HTMLAnchorElement.prototype.click = window.__pgDiagnosticAnchorClick;
+          return true;
+        })()""")
+        results["diagnostic_download"] = (
+            isinstance(diagnostic_download, dict)
+            and diagnostic_download.get("filename") == "pornguard-diagnostic.json"
+            and diagnostic_download.get("validJson") is True
+        )
 
         await evaluate('document.getElementById("activityReset").click()')
         reset_status = await wait_value(
@@ -1579,8 +1624,9 @@ async def main():
         dashboard_actions = report["results"].get("dashboard_actions") or {}
         for action_name in (
             "overview_refresh", "ai_refresh", "ai_warm_button_present",
+            "ai_warm_button", "ai_capabilities",
             "activity_refresh", "activity_reset", "activity_reset_storage",
-            "diagnostic_preview", "general_settings_loaded",
+            "diagnostic_preview", "diagnostic_download", "general_settings_loaded",
             "general_setting_saved_and_restored",
         ):
             check(f"dashboard action: {action_name}",
