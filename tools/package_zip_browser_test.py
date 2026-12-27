@@ -623,11 +623,16 @@ async def exercise_dashboard_actions(browser, ext_id):
 
     try:
         await browser.send("Runtime.enable", session=session)
-        await wait_value(
-            "document.readyState",
-            lambda value: value == "complete",
-            timeout=15.0,
+        dashboard_ready = await wait_value(
+            """(() => document.readyState === "complete"
+              && location.pathname.endsWith("/dashboard.html")
+              && Boolean(document.getElementById("ovRefresh"))
+              && Boolean(document.getElementById("diagnosticBuild")))()""",
+            lambda value: value is True,
+            timeout=20.0,
         )
+        if dashboard_ready is not True:
+            raise RuntimeError("Dashboard document did not finish navigating before action checks.")
 
         # Overview refresh.
         await evaluate('document.getElementById("ovRefresh").click()')
