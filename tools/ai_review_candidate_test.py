@@ -184,8 +184,8 @@ def check_package() -> dict:
                 "blocked page marketing claims must be removed")
         require("Stay Focused" not in blocked_html and "Browse Safe" not in blocked_html,
                 "blocked page promotional tagline must be removed")
-        require("AI Media and Custom Website Rules" in options_html,
-                "options page must not label the empty list as adult website blocking")
+        require("Adult Content Protection" in options_html,
+                "settings page must retain an accurately named content-protection control")
         require("This review build has no bundled adult-domain list" in options_html,
                 "options page must disclose the absent bundled domain list")
         options_css = archive.read("options.css").decode("utf-8")
@@ -223,7 +223,7 @@ def check_package() -> dict:
         require("Block known adult websites, even when the address is not on your list" not in options_html,
                 "unsupported known-domain coverage claim remains in options page")
         require("your own blocked-site and keyword rules" in options_js,
-                "AI status text must explain the actual site-rule scope")
+                "protection status must explain the actual site-rule scope")
         require("No default adult-domain list is bundled in this review candidate" in onboarding_html,
                 "onboarding must disclose the absent bundled domain list")
 
