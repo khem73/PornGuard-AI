@@ -329,6 +329,11 @@ async def exercise_video_frame_inference(browser, ext_id, timeout=35.0):
         poll_target = created["targetId"]
         poll_session = await browser.attach(poll_target)
         await browser.send("Runtime.enable", session=poll_session)
+        # Opening the extension page can background the fixture tab. The
+        # production sampler correctly pauses while document.visibilityState
+        # is hidden, so keep the synthetic video page foregrounded while we
+        # inspect storage through the attached (background) extension target.
+        await browser.send("Page.bringToFront", session=page_session)
         deadline = time.time() + timeout
         latest = None
         while time.time() < deadline:
