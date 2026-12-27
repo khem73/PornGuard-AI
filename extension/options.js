@@ -462,14 +462,14 @@ async function showEngine() {
   $("fReveal").disabled = lockedNow || !aiAvailable;
   $("fAiSiteExit").disabled = lockedNow || !aiAvailable;
   if (status.state === "operational") {
-    $("stateText").textContent = `Protection active · ${engine.remembered || 0} flagged items remembered`;
+    $("stateText").textContent = "Protection active";
     $("adultDesc").textContent = "Supported images and video frames are checked locally.";
   } else if (status.state === "model_free") {
-    $("stateText").textContent = "Protection active · image checks unavailable in this build";
+    $("stateText").textContent = "Protection active · some checks unavailable in this build";
     $("adultDesc").textContent =
       "Image checks are unavailable in this build. Your custom website and keyword rules still work; pictures and videos are not checked.";
   } else if (status.state === "ai_unavailable") {
-    $("stateText").textContent = "Protection active · image checks unavailable";
+    $("stateText").textContent = "Protection active · some checks unavailable";
     $("adultDesc").textContent =
       "Image checks cannot run in this browser session. Website and keyword rules still work.";
   } else if (status.state === "partial") {
@@ -479,27 +479,12 @@ async function showEngine() {
     $("stateText").textContent = "Protection off";
     $("adultDesc").textContent = "Protection is off. Site rules and image checks are paused.";
   } else {
-    $("stateText").textContent = "Checking protection…";
+    $("stateText").textContent = "Checking protection status…";
     $("adultDesc").textContent = "Supported images and video frames are checked locally when available.";
   }
   return status.done;
 }
 
-async function warmEngine() {
-  const ready = await showEngine();
-  if (ready) return;
-  try {
-    await chrome.runtime.sendMessage({ type: "warmUp" });
-  } catch (err) {
-    return;
-  }
-  let tries = 0;
-  const timer = setInterval(async () => {
-    tries += 1;
-    const done = await showEngine();
-    if (done || tries > 20) clearInterval(timer);
-  }, 800);
-}
 
 // ------------------------------------------------------------ rule status
 
@@ -610,7 +595,7 @@ async function init() {
   render();
   showRules();
   showIncognito();
-  warmEngine();
+  // Settings reads runtime availability only; model startup is controlled from AI Protection.
 }
 
 init();
