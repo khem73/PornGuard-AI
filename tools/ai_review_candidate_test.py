@@ -135,6 +135,7 @@ def check_package() -> dict:
         options_html = archive.read("options.html").decode("utf-8")
         options_js = archive.read("options.js").decode("utf-8")
         onboarding_html = archive.read("onboarding.html").decode("utf-8")
+        demo_html = archive.read("demo.html").decode("utf-8")
         require("no bundled adult-domain list in this review build" in dashboard_html,
                 "dashboard must disclose the absent bundled domain list")
         dashboard_disclosure = " ".join(dashboard_html.lower().split())
@@ -206,8 +207,10 @@ def check_package() -> dict:
         require('src="icons/icon128.png"' in options_html and
                 'src="icons/icon128.png"' in onboarding_html and
                 'src="icons/icon128.png"' in blocked_html and
-                'src="icons/icon128.png"' in dashboard_html,
-                "cat mascot is not applied consistently across primary extension pages")
+                'src="icons/icon128.png"' in dashboard_html and
+                'src="icons/icon128.png"' in demo_html and
+                'src="icons/icon48.png"' in archive.read("popup.html").decode("utf-8"),
+                "cat mascot is not applied consistently across extension pages")
         require("mascot-logo" in onboarding_html and "mascot-logo" in blocked_html,
                 "onboarding or blocked page still uses the old standalone shield mark")
         require("options.css" in files and all(f"icons/icon{size}.png" in files for size in (16,32,48,128)),
