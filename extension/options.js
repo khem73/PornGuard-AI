@@ -595,7 +595,8 @@ async function init() {
   render();
   showRules();
   showIncognito();
-  // Settings reads runtime availability only; model startup is controlled from AI Protection.
+  // Read availability for dependent controls; do not initialize the model from Settings.
+  showEngine();
 }
 
 init();
