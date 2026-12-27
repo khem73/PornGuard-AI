@@ -97,8 +97,8 @@ def check_package() -> dict:
 
         # Edge Add-ons rejects compressed archives nested inside the extension ZIP.
         compressed_signatures = (
-            b"\\x1f\\x8b", b"PK\\x03\\x04", b"BZh",
-            b"\\xfd7zXZ\\x00", b"\\x28\\xb5\\x2f\\xfd",
+            b"\x1f\x8b", b"PK\x03\x04", b"BZh",
+            b"\xfd7zXZ\x00", b"\x28\xb5\x2f\xfd",
         )
         compressed_suffixes = (".gz", ".zip", ".br", ".bz2", ".xz", ".zst", ".7z", ".rar")
         for info in infos:
