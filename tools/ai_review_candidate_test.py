@@ -28,9 +28,9 @@ EXPECTED = {
         "16863a9c8d91ef60ff8313d72cd64af56695834a9e1b7e5265c0b45c754ac307",
         602,
     ),
-    "third_party_licenses/notsosafety/CREDITS.jsonl.gz": (
-        "0bcfa6cd0e32cf296d7902d4d62450b60d7644369f375124665d0e66e3288cec",
-        2558118,
+    "third_party_licenses/notsosafety/CREDITS.jsonl": (
+        "909c0d2c921c7f1044f92c5ef74e69c6dac345bd407c0b4639ed38131ed48fcf",
+        23408313,
     ),
     "vendor/ort/ort.wasm.min.mjs": (
         "c21d9c326d453a4a61398270c804d5979e118540597cb0c07f7b3d64e6098234",
@@ -94,6 +94,41 @@ def check_package() -> dict:
             data = archive.read(path)
             require(len(data) == expected_size, f"size mismatch: {path}")
             require(sha(data) == expected_hash, f"SHA-256 mismatch: {path}")
+
+        # Edge Add-ons rejects compressed archives nested inside the extension ZIP.
+        compressed_signatures = (
+            b"\x1f\x8b", b"PK\x03\x04", b"BZh",
+            b"\xfd7zXZ\x00", b"\x28\xb5\x2f\xfd",
+        )
+        compressed_suffixes = (".gz", ".zip", ".br", ".bz2", ".xz", ".zst", ".7z", ".rar")
+        for info in infos:
+            payload = archive.read(info.filename)
+            require(not info.filename.lower().endswith(compressed_suffixes),
+                    f"compressed archive filename is not Edge-compatible: {info.filename}")
+            require(not any(payload.startswith(signature) for signature in compressed_signatures),
+                    f"compressed archive payload is not Edge-compatible: {info.filename}")
+
+        model_provenance = json.loads(archive.read("model_provenance.json"))
+        credits = model_provenance.get("notices", {}).get("credits", {})
+        credits_path = "third_party_licenses/notsosafety/CREDITS.jsonl"
+        credits_data = archive.read(credits_path)
+        require(credits.get("path") == "extension/" + credits_path,
+                "model provenance credits path does not match the packaged JSONL")
+        require(credits.get("sha256") == sha(credits_data)
+                and credits.get("size") == len(credits_data),
+                "model provenance credits identity does not match the packaged JSONL")
+        upstream = credits.get("upstreamArchive", {})
+        require(upstream.get("format") == "gzip"
+                and upstream.get("sha256") == "0bcfa6cd0e32cf296d7902d4d62450b60d7644369f375124665d0e66e3288cec"
+                and upstream.get("size") == 2558118,
+                "model provenance must retain the pinned upstream credits archive identity")
+        credit_lines = credits_data.decode("utf-8").splitlines()
+        require(len(credit_lines) == 62391, "expanded credits record count mismatch")
+        for line_number, line in enumerate(credit_lines, start=1):
+            try:
+                json.loads(line)
+            except json.JSONDecodeError as exc:
+                raise AssertionError(f"invalid credits JSONL at line {line_number}: {exc}") from exc
 
         manifest = json.loads(archive.read("manifest.json"))
         require(manifest.get("manifest_version") == 3, "manifest version must be MV3")
@@ -341,6 +376,8 @@ def check_package() -> dict:
             "extension/PRODUCT_SCOPE.md",
             "extension/third_party_licenses/notsosafety/LICENSE",
             "extension/third_party_licenses/notsosafety/NOTICE",
+            "extension/third_party_licenses/notsosafety/CREDITS.jsonl",
+            "extension/third_party_licenses/notsosafety/CREDITS.jsonl.gz",
             "extension/vendor/ort/ort.wasm.min.mjs",
             "extension/vendor/ort/ort-wasm-simd-threaded.mjs",
         }
