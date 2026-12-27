@@ -27,8 +27,8 @@
     .layout { display:grid; grid-template-columns:252px minmax(0,1fr); min-height:100vh; }
     nav { position:sticky; top:0; align-self:start; display:flex; flex-direction:column; width:252px; height:100vh; overflow-y:auto; padding:25px 16px 17px; background:var(--sidebar); border-right:1px solid var(--line); }
     .brand-lockup { display:flex; align-items:center; gap:11px; padding:0 10px 25px; border-bottom:1px solid rgba(135,152,173,.14); }
-    .brand-mark { display:grid; place-items:center; flex:none; width:36px; height:36px; border-radius:11px; color:#dce9ff; background:#19355c; border:1px solid #2d4d79; }
-    .brand-mark svg { width:21px; height:21px; }
+    .brand-mark { display:grid; place-items:center; flex:none; width:42px; height:42px; border-radius:11px; overflow:hidden; background:transparent; border:1px solid #2d4d79; }
+    .brand-mark img { display:block; width:100%; height:100%; object-fit:contain; }
     .brand-name { margin:0; font-size:15px; line-height:1.2; font-weight:720; letter-spacing:-.25px; }
     .brand-caption { display:block; margin-top:4px; color:var(--muted); font-size:9px; font-weight:700; letter-spacing:1.15px; }
     .nav-label { margin:23px 10px 9px; color:#71839a; font-size:10px; font-weight:750; letter-spacing:1.2px; text-transform:uppercase; }
@@ -203,7 +203,7 @@
   <div class="layout">
     <nav id="primaryNav" aria-label="Primary navigation">
       <div class="brand-lockup">
-        <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5 19 5v6.2c0 4.8-3 8.1-7 10.3-4-2.2-7-5.5-7-10.3V5l7-2.5Z" stroke="currentColor" stroke-width="1.7" fill="none"/><path d="m8.7 12.2 2.1 2.1 4.7-4.8" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="brand-mark"><img src="icons/icon128.png" alt="" /></div>
         <div><p class="brand-name">PornGuard AI</p><span class="brand-caption">LOCAL-FIRST PROTECTION</span></div>
         <button class="nav-close" id="mobileNavClose" type="button" aria-label="Close navigation">✕</button>
       </div>

@@ -3,184 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>PornGuard AI settings</title>
-    <style>
-      :root {
-        --bg: #f5f7fb;
-        --card: #ffffff;
-        --ink: #111827;
-        --muted: #64748b;
-        --line: #e7ebf2;
-        --brand: #4f46e5;
-        --green: #16a34a;
-        --radius: 18px;
-        font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-      }
-      * { box-sizing: border-box; }
-      [hidden] { display: none !important; }
-      body {
-        margin: 0;
-        padding: 32px 24px 72px;
-        background:
-          radial-gradient(900px 420px at 8% -12%, rgba(79, 70, 229, 0.08), transparent 65%),
-          var(--bg);
-        color: var(--ink);
-        font-size: 14px;
-        line-height: 1.55;
-        -webkit-font-smoothing: antialiased;
-      }
-      .wrap { max-width: 1120px; margin: 0 auto; }
-      header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        margin-bottom: 28px;
-        padding: 4px 0 18px;
-        border-bottom: 1px solid var(--line);
-        flex-wrap: wrap;
-      }
-      .brand { display: flex; align-items: center; gap: 12px; }
-      .logo { width: 42px; height: 42px; flex: none; }
-      .logo img { width: 100%; height: 100%; display: block; object-fit: contain; }
-      h1 { margin: 0; font-size: 21px; letter-spacing: -0.025em; }
-      .sub { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
-      .state {
-        display: flex; align-items: center; gap: 8px;
-        background: var(--card); border: 1px solid var(--line);
-        border-radius: 999px; padding: 8px 14px; font-size: 12.5px;
-        box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
-      }
-      .dot { width: 9px; height: 9px; border-radius: 50%; background: #9ca3af; }
-      .dot.ok { background: var(--green); }
-      .dot.bad { background: #ef4444; }
-      .dot.warn { background: #f59e0b; }
-      h2 { font-size: 15px; margin: 30px 0 14px; letter-spacing: -0.01em; }
-      h2:first-of-type { margin-top: 0; }
-      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-      .card {
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        padding: 19px 20px 20px;
-        box-shadow: 0 8px 24px rgba(16, 24, 40, 0.045);
-        transition: box-shadow 0.18s ease, border-color 0.18s ease;
-      }
-      .card:hover { border-color: #d9deea; box-shadow: 0 10px 28px rgba(16, 24, 40, 0.065); }
-      .card.locked { background: #fdfcf7; border-color: #ece2c8; }
-      .card h3 { margin: 0; font-size: 14.5px; font-weight: 600; }
-      .card p { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
-      .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-      .head .title { display: flex; align-items: center; gap: 9px; min-width: 0; }
-      .ico { font-size: 16px; line-height: 1; }
-      .badge {
-        font-size: 10.5px; font-weight: 600; text-transform: uppercase;
-        letter-spacing: 0.04em; color: #92400e; background: #fef3c7;
-        border-radius: 999px; padding: 3px 8px; white-space: nowrap;
-      }
-      .switch { position: relative; display: inline-block; width: 44px; height: 24px; flex: none; }
-      .switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-      .switch span {
-        position: absolute; inset: 0; pointer-events: none;
-        background: #d1d5db; border-radius: 999px; transition: background 0.15s;
-      }
-      .switch span::before {
-        content: ""; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px;
-        background: #fff; border-radius: 50%; transition: transform 0.15s;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-      }
-      .switch input:checked + span { background: var(--green); }
-      .switch input:checked + span::before { transform: translateX(20px); }
-      .switch input:disabled { cursor: not-allowed; }
-      .switch input:disabled + span { opacity: 0.45; }
-      .switch input:focus-visible + span { outline: 2px solid var(--brand); outline-offset: 2px; }
-      select, input[type="text"], input[type="url"], input[type="email"] {
-        font: inherit; min-height: 38px; padding: 8px 11px; border: 1px solid var(--line);
-        border-radius: 10px; background: #fff; color: inherit;
-      }
-      select:disabled, input:disabled { opacity: 0.55; }
-      .field { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 12px; }
-      .field select { min-width: 180px; max-width: 62%; }
-      .field label { color: var(--muted); font-size: 13px; }
-      button {
-        font: inherit; font-size: 13px; padding: 7px 12px;
-        border-radius: 10px; border: 1px solid var(--line);
-        background: #fff; color: var(--ink); cursor: pointer;
-        transition: background 0.15s ease, transform 0.15s ease;
-      }
-      button:hover { background: #f9fafb; }
-      button.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
-      button.primary:hover { background: #4338ca; }
-      button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible {
-        outline: 2px solid rgba(79, 70, 229, 0.55); outline-offset: 2px;
-      }
-      button.small { padding: 5px 10px; font-size: 12px; }
-      .row-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
-      .panel { margin-top: 12px; display: none; gap: 8px; }
-      .panel.open { display: flex; flex-wrap: wrap; }
-      .panel input { flex: 1 1 220px; min-width: 0; }
-      .grid.two { grid-template-columns: 1.1fr 0.9fr; align-items: start; }
-      .cat-row, .list-row {
-        display: flex; align-items: center; justify-content: space-between;
-        gap: 12px; padding: 12px 2px; border-bottom: 1px solid var(--line);
-      }
-      .cat-row:last-child, .list-row:last-child { border-bottom: 0; }
-      .cat-row .name { font-weight: 600; font-size: 13.5px; }
-      .cat-row .desc { color: var(--muted); font-size: 12.5px; }
-      .tabs { display: flex; gap: 8px; margin-bottom: 10px; }
-      .tabs button { flex: 1; border-radius: 10px; }
-      .tabs button.active { background: var(--brand); border-color: var(--brand); color: #fff; }
-      .list { min-height: 120px; margin-top: 4px; }
-      .list-row .name { font-size: 13.5px; }
-      .list-empty { color: var(--muted); font-size: 13px; padding: 16px 0; }
-      .trash { border: 0; background: transparent; font-size: 15px; cursor: pointer; color: #9ca3af; padding: 4px 6px; }
-      .trash:hover { color: #ef4444; }
-      .advanced { border-top: 1px solid var(--line); padding-top: 12px; }
-      .advanced summary { cursor: pointer; font-weight: 650; color: var(--muted); font-size: 13px; }
-      .advanced[open] summary { color: var(--ink); margin-bottom: 8px; }
-      .banner {
-        background: #1e293b; color: #f8fafc; border-radius: 12px;
-        padding: 12px 16px; margin-bottom: 20px; font-size: 13px;
-        display: flex; gap: 10px; align-items: center; justify-content: space-between;
-      }
-      .banner[hidden] { display: none; }
-      .banner button { background: transparent; color: #f8fafc; border-color: rgba(255, 255, 255, 0.4); flex: none; white-space: nowrap; }
-      .toast {
-        position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(12px);
-        background: #111827; color: #f9fafb; padding: 10px 16px; border-radius: 10px;
-        font-size: 13px; opacity: 0; pointer-events: none; transition: 0.2s; max-width: 80vw;
-      }
-      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-      .modal {
-        position: fixed; inset: 0; background: rgba(17, 24, 39, 0.55);
-        display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 10;
-      }
-      .modal[hidden] { display: none; }
-      .modal-box {
-        background: #fff; border-radius: 16px; padding: 22px; max-width: 430px; width: 100%;
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
-      }
-      .modal-box h3 { margin: 0 0 8px; font-size: 16px; }
-      .modal-box p { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
-      .modal-box code {
-        display: block; background: #f3f4f6; border-radius: 8px; padding: 9px 11px;
-        font-size: 13px; margin-bottom: 10px; color: #111827;
-      }
-      .modal-box input { width: 100%; margin-bottom: 14px; }
-      .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
-      @media (max-width: 760px) {
-        body { padding: 22px 14px 48px; }
-        .grid, .grid.two { grid-template-columns: 1fr; gap: 12px; }
-        .field select { max-width: 60%; min-width: 145px; }
-        header { align-items: flex-start; }
-      }
-    </style>
+    <title>PornGuard AI · Settings</title>
+    <link rel="stylesheet" href="options.css" />
   </head>
   <body>
-    <div class="wrap">
+    <a class="skip-link" href="#mainContent">Skip to settings</a>
+    <main class="wrap" id="mainContent">
       <header>
         <div class="brand">
-          <div class="logo"><img src="icons/icon48.png" alt="PornGuard AI" /></div>
+          <div class="logo"><img src="icons/icon128.png" alt="PornGuard AI mascot" /></div>
           <div>
             <h1>PornGuard AI</h1>
             <p class="sub">AI content blocker · version <span id="version">0.14.2</span></p>
@@ -202,9 +33,14 @@
         <button class="small" id="ruleRetry">Try again</button>
       </div>
 
-      <div class="row-actions" style="margin-bottom:16px"><button class="primary small" id="openDashboard">Open dashboard</button></div>
-
-      <h2>Content protection</h2>
+      <section class="page-intro" aria-labelledby="settingsIntroHeading">
+        <div><p class="eyebrow">CONTROL CENTER · PREFERENCES</p><h2 id="settingsIntroHeading">Protection, your way.</h2><p>Fine-tune how PornGuard AI protects your browsing. Changes are saved to this browser profile.</p></div>
+        <button class="primary" id="openDashboard" type="button">Open dashboard <span aria-hidden="true">↗</span></button>
+      </section>
+      <nav class="section-nav" aria-label="Settings sections">
+        <a href="#contentProtection">Protection</a><a href="#featureSettings">Features</a><a href="#commitmentSettings">Commitment</a><a href="#rulesSettings">Rules</a><a href="#advancedTools">Advanced</a>
+      </nav>
+      <h2 class="section-title" id="contentProtection"><span>01</span>Content protection</h2>
       <div class="grid">
         <div class="card">
           <div class="head">
@@ -264,7 +100,7 @@
         </div>
       </div>
 
-      <h2>Features</h2>
+      <h2 class="section-title" id="featureSettings"><span>02</span>Features</h2>
       <div class="grid">
         <div class="card">
           <div class="head">
@@ -336,7 +172,7 @@
         </div>
       </div>
 
-      <h2>Commitment</h2>
+      <h2 class="section-title" id="commitmentSettings"><span>03</span>Commitment</h2>
       <div class="grid">
         <div class="card">
           <div class="head">
@@ -363,7 +199,7 @@
 
       </div>
 
-      <div class="grid two">
+      <div class="grid two" id="rulesSettings">
         <section>
           <h2>Block categories</h2>
           <div class="card">
@@ -425,20 +261,7 @@
       </div>
     </div>
 
-    <section style="margin-top:24px" aria-labelledby="aiEngineHeading">
-      <h2 id="aiEngineHeading">AI engine</h2>
-      <div class="card">
-        <p>Engine status below is read from the running extension. In a model-backed build, the pinned NotSoSafety model is bundled and runs locally; no separate upload or installation step is needed.</p>
-        <div class="row-actions" style="align-items:center;gap:12px">
-          <button class="primary small" id="modelWarmBtn" type="button">Initialize AI</button>
-          <span id="modelStatus" role="status" aria-live="polite" style="font-size:13px;color:var(--muted)">Checking packaged AI engine…</span>
-        </div>
-        <pre id="modelDiagnostics" style="white-space:pre-wrap;margin-top:12px;font-size:12px"></pre>
-        <p style="color:var(--muted);font-size:12px;margin-top:8px">Pinned model revision: 2b91a4a71e722fd2029d9a6d06f63022a8750fe5. Model integrity is checked by the runtime when it loads the packaged ONNX file.</p>
-      </div>
-    </section>
-
-    <details class="advanced" style="margin-top:24px">
+    <details class="advanced" id="advancedTools">
       <summary>Advanced tools · diagnostics and settings backup</summary>
   <section style="margin-top:24px">
     <h2>Diagnostics</h2>
@@ -479,6 +302,7 @@
       </div>
     </div>
 
+    </main>
     <script type="module" src="options.js"></script>
   </body>
 </html>

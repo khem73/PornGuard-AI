@@ -188,6 +188,38 @@ def check_package() -> dict:
                 "options page must not label the empty list as adult website blocking")
         require("This review build has no bundled adult-domain list" in options_html,
                 "options page must disclose the absent bundled domain list")
+        options_css = archive.read("options.css").decode("utf-8")
+        require("AI engine" not in options_html and 'id="modelWarmBtn"' not in options_html
+                and 'id="modelDiagnostics"' not in options_html,
+                "standalone AI engine diagnostic panel must not appear in Settings")
+        require('href="options.css"' in options_html and
+                all(control in options_html for control in
+                    ('id="diagPreview"', 'id="diagDownload"', 'id="backupExport"', 'id="backupApply"')),
+                "premium Settings stylesheet or advanced tools are missing")
+        require("color-scheme:dark" in options_css and "prefers-reduced-motion" in options_css
+                and "@media(max-width:560px)" in options_css,
+                "premium responsive dark Settings styling is incomplete")
+        require("refreshModelStatus" not in options_js and "modelWarmBtn" not in options_js,
+                "standalone AI engine panel logic remains in options.js")
+        require("function showEngine()" in options_js and "function buildDiagnostic()" in options_js,
+                "protection-state or diagnostic collection logic was removed")
+        require('src="icons/icon128.png"' in options_html and
+                'src="icons/icon128.png"' in onboarding_html and
+                'src="icons/icon128.png"' in blocked_html and
+                'src="icons/icon128.png"' in dashboard_html,
+                "cat mascot is not applied consistently across primary extension pages")
+        require("mascot-logo" in onboarding_html and "mascot-logo" in blocked_html,
+                "onboarding or blocked page still uses the old standalone shield mark")
+        require("options.css" in files and all(f"icons/icon{size}.png" in files for size in (16,32,48,128)),
+                "Settings stylesheet or mascot icons missing from the candidate")
+        require(all(f'id="{control}"' in options_html for control in (
+                    "fEnabled","fAdult","fShorts","fSafeSearch","fQuotes","fSentence",
+                    "fReveal","fAiSiteExit","fSensitivity","fMode","protectionProfile",
+                    "timerButtons","redirectAdd","redirectSave","messageAdd","messageSave",
+                    "incognitoButton","tabBlock","tabAllow","listBox","listInput","listAdd",
+                    "bulkInput","bulkPreview","bulkApply","bulkExport","diagPreview",
+                    "diagDownload","backupExport","backupFile","backupPreview","backupApply")),
+                "one or more existing Settings controls were removed")
         require("Block known adult websites, even when the address is not on your list" not in options_html,
                 "unsupported known-domain coverage claim remains in options page")
         require("your own blocked-site and keyword rules" in options_js,

@@ -33,12 +33,14 @@
 
       /* ---------------------------------------------------------- brand */
       .brand { text-align: center; margin-bottom: clamp(16px, 3vw, 26px); }
-      .shield {
+      .mascot-logo {
         display: block;
-        width: clamp(78px, 17vw, 128px);
+        width: clamp(82px, 15vw, 112px);
         height: auto;
+        max-height: 112px;
         margin: 0 auto clamp(8px, 2vw, 14px);
-        filter: drop-shadow(0 12px 34px rgba(124, 58, 237, 0.55));
+        object-fit: contain;
+        filter: drop-shadow(0 12px 34px rgba(21, 157, 210, 0.24));
       }
       h1 {
         margin: 0;
@@ -132,24 +134,7 @@
   <body>
     <main class="shell">
       <div class="brand">
-        <svg class="shield" viewBox="0 0 120 132" aria-hidden="true">
-          <defs>
-            <linearGradient id="shieldFill" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#22d3ee" />
-              <stop offset="0.5" stop-color="#6366f1" />
-              <stop offset="1" stop-color="#a855f7" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M60 4 L110 22 V64 C110 98 84 117 60 128 C36 117 10 98 10 64 V22 Z"
-            fill="url(#shieldFill)"
-            stroke="rgba(196, 181, 253, 0.75)"
-            stroke-width="3"
-          />
-          <circle cx="60" cy="64" r="30" fill="rgba(8, 5, 20, 0.38)" stroke="#ede9fe" stroke-width="4" />
-          <text x="60" y="73" text-anchor="middle" font-size="26" font-weight="700" fill="#ede9fe">18+</text>
-          <line x1="38" y1="42" x2="82" y2="86" stroke="#fb7185" stroke-width="6" stroke-linecap="round" />
-        </svg>
+        <img class="mascot-logo" src="icons/icon128.png" alt="" />
         <h1>PornGuard <span>AI</span></h1>
       </div>
 
