@@ -162,11 +162,13 @@ def write_text(path: Path, value: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(value, encoding="utf-8", newline="\n")
 
-def replace_exactly_once(path: Path, old: str, new: str) -> None:
+def replace_expected_count(path: Path, old: str, new: str, expected_count: int = 1) -> None:
     current = path.read_text(encoding="utf-8")
     count = current.count(old)
-    if count != 1:
-        raise RuntimeError(f"expected exactly one UI disclosure string in {path}, found {count}: {old!r}")
+    if count != expected_count:
+        raise RuntimeError(
+            f"expected {expected_count} UI disclosure string(s) in {path}, found {count}: {old!r}"
+        )
     write_text(path, current.replace(old, new))
 
 
@@ -243,7 +245,7 @@ def prepare_ai_candidate() -> Path:
 
     # Do not let this no-default-domain review build imply that it ships a
     # known-adult-domain database. Keep the UI precise about the actual scope.
-    replace_exactly_once(
+    replace_expected_count(
         ext / "dashboard.html",
         "Adult content protection (adult websites + AI picture and video checks)",
         "AI media checks + your own site/keyword rules (no bundled adult-domain list in this review build)",
@@ -263,10 +265,11 @@ def prepare_ai_candidate() -> Path:
         "Block known adult websites, even when the address is not on your list. The AI also checks the pictures on a new site.",
         "This review build has no bundled adult-domain list. AI checks supported images and video frames locally; add your own blocked websites and keywords for site rules.",
     )
-    replace_exactly_once(
+    replace_expected_count(
         ext / "options.js",
         "Blur nudity and soft porn in pictures and videos. The AI runs on this device.",
         "AI checks supported images and video frames locally. This review build has no bundled adult-domain list; use your own blocked-site and keyword rules for website filtering.",
+        expected_count=2,
     )
     replace_exactly_once(
         ext / "options.js",
