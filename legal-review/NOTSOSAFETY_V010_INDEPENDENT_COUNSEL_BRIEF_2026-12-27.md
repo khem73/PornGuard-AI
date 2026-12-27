@@ -122,3 +122,30 @@ An informal message, model licence summary, publisher assurance, automated scan,
 The proposed tool is a protective browser extension that locally classifies visual media and blocks or warns on policy-defined adult content. It is not intended to publish, display, host, or redistribute the source training images. That fact should be considered, but it must not be treated as proof that the earlier training acts were lawful or that all third-party restrictions disappear.
 
 **Current project flags remain:** `training_data_cleared=false`; `public_distribution_authorized=false`.
+
+
+## 10. Primary statutory reference points for counsel (not conclusions)
+
+These official texts are starting points only. Counsel must check the versions in force, territorial reach, implementing national law and relevant case law as of the opinion date.
+
+- **India:** Copyright Act, 1957, Section 52 (official IP India text): https://www.ipindia.gov.in/acts/copyright-act-1957/section-52-2 . The text identifies specified fair-dealing purposes. The reviewer should assess whether the actual training acts, parties and purposes fit any applicable provision; do not assume a general commercial AI-training exception.
+- **European Union:** Directive (EU) 2019/790, Articles 3 and 4 (EUR-Lex): https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A32019L0790 . The reviewer should separately assess the scientific-research exception and the broader TDM exception, including lawful access, rights reservations/opt-outs and relevant Member State implementation.
+- **United Kingdom:** Copyright, Designs and Patents Act 1988, Section 29A (legislation.gov.uk): https://www.legislation.gov.uk/ukpga/1988/48/section/29A . The statutory text describes copies for computational analysis for non-commercial research by a person with lawful access; do not assume it covers commercial-scale training or downstream distribution.
+- **United States:** 17 U.S.C. §107 (official U.S. Code): https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section107&num=0&edition=prelim . The statutory analysis is fact-specific and includes the purpose/character (including commercial nature), nature of the work, amount/substantiality and market effect.
+
+The project must identify where collection, copying, preprocessing and training took place, where the publisher and relevant contractors operated, where the resulting model is distributed, and which territories are actually targeted. A downstream extension operator should not treat another country's exception as a universal answer.
+
+## 11. Potential Pune IP-clinic intake (not an engagement or endorsement)
+
+ILS Law College's Centre for Technology, IP and Media / IPR Cell states that it provides consultancy services through its IP Clinic. Its page lists +91 20 25656775 and +91 20 25658665. Official page: https://ilslaw.edu/ils-ipr-cell/ .
+
+This is only a potential intake route. No acceptance, independence, fee waiver, capacity, conflict clearance, or cross-border expertise has been confirmed. A parent/guardian or adult operator should ask the clinic:
+
+1. Can the IP Clinic or an affiliated independent copyright/IP lawyer review AI training-data provenance and software/model redistribution?
+2. Can it produce a dated written opinion, identify the reviewer and qualifications, list reviewed records and give a reasoned GO/CONDITIONAL GO/NO-GO conclusion?
+3. Can it cover India and, if relevant to the release, EU/EEA, UK and US law—or refer the cross-border parts to qualified counsel?
+4. Will it run a conflict check and confirm that the reviewer is independent of NotSoCompany, Freebuff and the project contributors?
+5. What are the fees, any pro-bono/clinic eligibility, documents required and expected scope? Do not assume the service is free.
+6. Can it review the exact pinned artifact hash and publisher dossier rather than provide only general information?
+
+No engagement has been made, no documents have been sent to the clinic, and no legal opinion has been obtained.
