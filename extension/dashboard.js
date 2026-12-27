@@ -16,22 +16,82 @@ import { buildDiagnostic } from "./diagnostics.js";
 
 const sections = document.querySelectorAll("nav button[data-section]");
 const panels = document.querySelectorAll("main section");
+const primaryNav = document.getElementById("primaryNav");
+const mobileNavToggle = document.getElementById("mobileNavToggle");
+const mobileNavClose = document.getElementById("mobileNavClose");
+const navScrim = document.getElementById("navScrim");
+const mobileNavMedia = window.matchMedia("(max-width: 860px)");
 
-function showSection(name) {
-  panels.forEach((p) => {
-    p.classList.toggle("hidden", p.id !== `section-${name}`);
-  });
-  sections.forEach((b) => b.classList.toggle("active", b.dataset.section === name));
+function isCompactNavigation() {
+  return mobileNavMedia.matches;
 }
 
-sections.forEach((b) => b.addEventListener("click", () => {
-  showSection(b.dataset.section);
-  if (b.dataset.section === "websites" && !window.__wbLoaded) { window.__wbLoaded = true; loadWebsites(); }
-  if (b.dataset.section === "shorts") loadShorts();
-  if (b.dataset.section === "overview") loadOverview();
-  if (b.dataset.section === "ai") loadAi();
-  if (b.dataset.section === "activity") loadActivity();
-  if (b.dataset.section === "settings") loadSettingsSection();
+function setNavigationOpen(open, restoreFocus = false) {
+  const compact = isCompactNavigation();
+  const shouldOpen = Boolean(open && compact);
+  document.body.classList.toggle("nav-open", shouldOpen);
+  if (mobileNavToggle) mobileNavToggle.setAttribute("aria-expanded", String(shouldOpen));
+  if (primaryNav) {
+    primaryNav.setAttribute("aria-hidden", String(compact && !shouldOpen));
+    primaryNav.inert = Boolean(compact && !shouldOpen);
+  }
+  if (restoreFocus && mobileNavToggle && compact) mobileNavToggle.focus();
+  if (shouldOpen && mobileNavClose) mobileNavClose.focus();
+}
+
+function showSection(name) {
+  panels.forEach((panel) => {
+    const active = panel.id === "section-" + name;
+    panel.classList.toggle("hidden", !active);
+    panel.setAttribute("aria-hidden", String(!active));
+  });
+  sections.forEach((button) => {
+    const active = button.dataset.section === name;
+    button.classList.toggle("active", active);
+    if (active) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
+  });
+}
+
+if (mobileNavToggle) mobileNavToggle.addEventListener("click", () => {
+  setNavigationOpen(!document.body.classList.contains("nav-open"));
+});
+if (mobileNavClose) mobileNavClose.addEventListener("click", () => setNavigationOpen(false, true));
+if (navScrim) navScrim.addEventListener("click", () => setNavigationOpen(false, true));
+document.addEventListener("keydown", (event) => {
+  if (!document.body.classList.contains("nav-open")) return;
+  if (event.key === "Escape") {
+    event.preventDefault();
+    setNavigationOpen(false, true);
+    return;
+  }
+  if (event.key === "Tab" && primaryNav) {
+    const focusable = Array.from(primaryNav.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+      .filter((element) => element.getClientRects().length > 0);
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+});
+mobileNavMedia.addEventListener("change", () => setNavigationOpen(false));
+setNavigationOpen(false);
+
+sections.forEach((button) => button.addEventListener("click", () => {
+  showSection(button.dataset.section);
+  if (button.dataset.section === "websites" && !window.__wbLoaded) { window.__wbLoaded = true; loadWebsites(); }
+  if (button.dataset.section === "shorts") loadShorts();
+  if (button.dataset.section === "overview") loadOverview();
+  if (button.dataset.section === "ai") loadAi();
+  if (button.dataset.section === "activity") loadActivity();
+  if (button.dataset.section === "settings") loadSettingsSection();
+  setNavigationOpen(false, true);
 }));
 
 const reviewPrivacyBtn = document.getElementById("reviewPrivacy");
@@ -224,6 +284,7 @@ function renderKeywords() {
     const toggle = document.createElement("input");
     toggle.type = "checkbox";
     toggle.checked = entry.enabled !== false;
+    toggle.setAttribute("aria-label", "Enable keyword rule: " + entry.text);
     toggle.addEventListener("change", async () => {
       const next = keywords.map((item, i) => (i === index ? { ...item, enabled: toggle.checked } : { ...item }));
       if (await persistKeywords(next)) showToast("Saved");
@@ -232,6 +293,9 @@ function renderKeywords() {
     const actionsTd = document.createElement("td");
     const editBtn = document.createElement("button");
     editBtn.textContent = "Edit";
+    editBtn.setAttribute("aria-label", "Edit trusted exception: " + entry.hostname);
+    editBtn.setAttribute("aria-label", "Edit blocked site: " + entry.hostname);
+    editBtn.setAttribute("aria-label", "Edit keyword: " + entry.text);
     editBtn.addEventListener("click", async () => {
       const newText = prompt("Edit keyword", entry.text);
       if (newText === null) return;
@@ -250,6 +314,9 @@ function renderKeywords() {
     });
     const delBtn = document.createElement("button");
     delBtn.textContent = "Delete";
+    delBtn.setAttribute("aria-label", "Delete trusted exception: " + entry.hostname);
+    delBtn.setAttribute("aria-label", "Delete blocked site: " + entry.hostname);
+    delBtn.setAttribute("aria-label", "Delete keyword: " + entry.text);
     delBtn.addEventListener("click", async () => {
       const next = keywords.filter((_, i) => i !== index);
       if (await persistKeywords(next)) {
@@ -413,6 +480,7 @@ function renderWebsites() {
     const toggle = document.createElement("input");
     toggle.type = "checkbox";
     toggle.checked = entry.enabled;
+    toggle.setAttribute("aria-label", "Enable blocked site: " + entry.hostname);
     toggle.addEventListener("change", async () => {
       const idx = blockedSites.findIndex((e) => e.id === entry.id);
       if (idx >= 0) blockedSites[idx].enabled = toggle.checked;
@@ -498,6 +566,7 @@ function renderTrusted() {
     const toggle = document.createElement("input");
     toggle.type = "checkbox";
     toggle.checked = entry.enabled;
+    toggle.setAttribute("aria-label", "Enable trusted exception: " + entry.hostname);
     toggle.addEventListener("change", async () => {
       const idx = trustedSites.findIndex((e) => e.id === entry.id);
       if (idx >= 0) {
@@ -723,6 +792,7 @@ function renderShorts() {
     cb.className = "shortsPlatform";
     cb.dataset.platform = platform.id;
     cb.checked = prefs[platform.id] !== false;
+    cb.setAttribute("aria-label", platform.label + " saved protection choice");
     cb.addEventListener("change", async () => {
       const current = await getSettings();
       const next = normalizeShortsPlatforms(current.shortsPlatforms);
