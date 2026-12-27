@@ -346,7 +346,7 @@ async def inspect_responsive_settings(browser, options_url):
                 mobile_navigation = await browser.evaluate(
                     """(() => ({
                       sidebarDocked: getComputedStyle(document.getElementById("settingsSidebar")).position === "sticky",
-                      menuHidden: getComputedStyle(document.getElementById("settingsMenuToggle")).display === "none"
+                      menuHidden: getComputedStyle(document.querySelector(".settings-mobile-topbar")).display === "none"
                     }))()""",
                     session,
                 )
