@@ -162,6 +162,8 @@ def check_package() -> dict:
                 "blocked page must not show the promotional feature strip")
         require("Privacy First" not in blocked_html and "Smart Content Detection" not in blocked_html,
                 "blocked page marketing claims must be removed")
+        require("Stay Focused" not in blocked_html and "Browse Safe" not in blocked_html,
+                "blocked page promotional tagline must be removed")
         require("AI Media and Custom Website Rules" in options_html,
                 "options page must not label the empty list as adult website blocking")
         require("This review build has no bundled adult-domain list" in options_html,
