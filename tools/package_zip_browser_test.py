@@ -489,7 +489,15 @@ async def main():
         while time.time() < protection_deadline:
             try:
                 protection_runtime = await browser.evaluate(
-                    'chrome.storage.local.get(["ruleMode","ruleError","ruleCount","blocklistSize","adultRulesetStatus"])',
+                    """Promise.all([
+                      chrome.storage.local.get(["ruleMode","ruleError","ruleCount","blocklistSize","adultRulesetStatus"]),
+                      chrome.declarativeNetRequest.getDynamicRules(),
+                      chrome.declarativeNetRequest.getEnabledRulesets()
+                    ]).then(([state, dynamicRules, enabledRulesets]) => ({
+                      ...state,
+                      actualDynamicRuleCount: Array.isArray(dynamicRules) ? dynamicRules.length : null,
+                      enabledStaticRulesets: Array.isArray(enabledRulesets) ? enabledRulesets : []
+                    }))""",
                     session,
                 )
             except Exception:
@@ -497,7 +505,8 @@ async def main():
             if (isinstance(protection_runtime, dict)
                     and protection_runtime.get("ruleMode") in ("redirect", "block")
                     and isinstance(protection_runtime.get("ruleCount"), int)
-                    and protection_runtime.get("ruleCount", 0) > 0):
+                    and protection_runtime.get("ruleCount", 0) > 0
+                    and protection_runtime.get("actualDynamicRuleCount") == protection_runtime.get("ruleCount")):
                 break
             await asyncio.sleep(0.5)
         report["results"]["protection_runtime"] = protection_runtime
@@ -629,6 +638,12 @@ async def main():
           and isinstance(protection.get("ruleCount"), int)
           and protection.get("ruleCount", 0) > 0,
           json.dumps(protection, sort_keys=True) if protection is not None else "no storage status")
+    check("browser dynamic-rule API confirms installed rules",
+          isinstance(protection, dict)
+          and isinstance(protection.get("actualDynamicRuleCount"), int)
+          and protection.get("actualDynamicRuleCount") == protection.get("ruleCount")
+          and protection.get("actualDynamicRuleCount", 0) > 0,
+          json.dumps(protection, sort_keys=True) if protection is not None else "no DNR snapshot")
     check("popup available", report["results"].get("popup") is not None)
     check("options available", report["results"].get("options") is not None)
     check("onboarding available", report["results"].get("onboarding") is not None)
