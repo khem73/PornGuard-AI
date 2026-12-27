@@ -301,21 +301,21 @@ async def exercise_video_frame_inference(browser, ext_id, worker_session, timeou
           const video = document.createElement("video");
           video.muted = true; video.autoplay = true; video.playsInline = true;
           video.style.width = "320px"; video.style.height = "240px";
+          // Give the element a real src attribute as well as the live
+          // MediaStream. Content scripts run in an isolated JS world, so an
+          // expando src getter installed with Object.defineProperty in this
+          // page world is not visible to the extension. A real blob URL is.
+          const identityUrl = URL.createObjectURL(new Blob(["synthetic-video-source"]));
+          video.src = identityUrl;
           video.srcObject = stream;
-          // The extension uses a non-empty media URL as its dedupe key. Keep
-          // the real local MediaStream for pixels, with a synthetic blob URL
-          // only as the element's source identity.
-          Object.defineProperty(video, "src", {
-            configurable: true,
-            get: () => "blob:http://127.0.0.1/porguard-synthetic-video"
-          });
           document.body.appendChild(video);
           const timer = setInterval(draw, 66);
-          window.__pgVideoFixture = { video, stream, timer, canvas };
+          window.__pgVideoFixture = { video, stream, timer, canvas, identityUrl };
           try { await video.play(); } catch (error) { return { ok:false, error:String(error) }; }
           await new Promise(resolve => setTimeout(resolve, 500));
           return { ok: video.readyState >= 2, readyState: video.readyState,
                    width: video.videoWidth, height: video.videoHeight,
+                   srcAttribute: video.getAttribute("src"),
                    hasFrameCallback: typeof video.requestVideoFrameCallback === "function" };
         })()""", page_session, timeout=10.0)
         if (not isinstance(fixture, dict) or fixture.get("ok") is not True
@@ -376,7 +376,8 @@ async def exercise_video_frame_inference(browser, ext_id, worker_session, timeou
                 await browser.evaluate(
                     """(() => { const f=window.__pgVideoFixture; if (!f) return;
                       clearInterval(f.timer); f.stream.getTracks().forEach(t=>t.stop());
-                      f.video.pause(); f.video.srcObject=null; f.canvas.remove(); })()""",
+                      f.video.pause(); f.video.srcObject=null; f.video.removeAttribute("src");
+                      URL.revokeObjectURL(f.identityUrl); f.canvas.remove(); })()""",
                     page_session,
                     await_promise=False,
                     timeout=3.0,
