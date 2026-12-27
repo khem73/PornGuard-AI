@@ -178,3 +178,46 @@ The next company response should supply archived exact-date Terms/Privacy Policy
 ### Updated decision
 
 The response materially improves the Freebuff entity and generated-output evidence, but no full contributor-rights clearance is established. `public_distribution_authorized=false` remains unchanged. NotSoSafety `training_data_cleared=false` is unaffected.
+
+
+## 6. Freebuff commit-set verification and parent/guardian records route — 27 December 2026
+
+GitHub commit metadata was fetched for eight Freebuff service-identity commits:
+
+- `0ff40e1bcee32fc7e8ffed25f67322f6a4a0ba23`
+- `73a0ef6cb66d180e7895eba29dc5aa19eede3d1d`
+- `76764360d6692665f5b742b5e3a20ef249a61036`
+- `ad6225a976bc53a4212e66ed57885b3eb0505a87`
+- `c13a3e740cf89a66f7d5743b3e524c29a3bf93d7`
+- `c3f337b622309ff516c0bf6e67e90d2adcd398d7`
+- `c46f0eff2f4e723eaeb3609e2b57a7fc055cbe85`
+- `fd1956bf553bc37dce17b557af4f2e467f7e0583`
+
+All eight identify Freebuff as Git author and committer. Five messages explicitly label their work as generated with Freebuff and include a Freebuff co-author line. The technical files include AI orchestration, moderation policy, background/offscreen pipeline, capabilities, temporal moderation, settings and tests/reports. The per-commit file map and evidence limits are in `legal-review/FREEBUFF_COMMIT_PROVENANCE_AND_GUARDIAN_RECORDS_REQUEST_2026-12-27.md`.
+
+This confirms Git attribution, but cannot determine which account/workspace produced the commits, whether the repository was connected to Freebuff Cloud, which model/feature sessions were used, or whether content was sent through AI-training features.
+
+The current official Terms and Privacy Policy, effective 26 December 2026, distinguish limited Codebase Evaluation from AI-training models/features. The former is limited to connected repository files and does not permit model training on those repository contents under the current policy; the latter can collect Prompt and Project Data including agent traces, potentially with sharing/licensing to third parties. Historical policy versions and actual session/model metadata are necessary before applying either route to earlier project activity.
+
+The current Terms state that Service users must be at least 18. The Privacy Policy says Service is not intended for under-18s and asks people who believe a minor provided personal information to contact Freebuff so appropriate deletion steps can be taken. Therefore **all further account-specific correspondence and privacy/records handling must be led by a parent/guardian** through a provider-approved process. No further use of Service, repo reconnection, account sharing, or identity substitution is appropriate.
+
+The parent/guardian request should ask for:
+- exact archived Terms, Privacy Policy and feature notices for the relevant dates;
+- repository connection/workspace records and Codebase Evaluation logs;
+- model/feature/session identifiers, data-use notices and AI-training flags;
+- whether project content or agent traces were disclosed to model providers or third parties;
+- a clear answer about any separate project-specific agreement/assignment/CLA;
+- company registered/legal-mail address and correct legal contact;
+- the provider's access/copy/deletion procedure for under-18 data, including retention exceptions and whether content was already incorporated into a model or disclosed.
+
+Do not put credentials, IDs, private account records or sensitive personal details in the public repository. A guardian should decide and coordinate any access or deletion request.
+
+### Status
+
+- Git attribution: verified for eight commits.
+- Account/session and repository connection: unknown.
+- Historical terms and model-feature data-use notices: outstanding.
+- Separate agreement: support team response pending.
+- Registered legal-mail address: outstanding.
+- LB-14 remains conditional, not closed.
+- `public_distribution_authorized=false` and `training_data_cleared=false` remain unchanged.
