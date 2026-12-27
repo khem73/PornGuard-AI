@@ -54,35 +54,44 @@ No flag has been changed. This is an evidence audit, not a legal opinion or rele
 
 ## Addendum — public model-version reconciliation (2026-12-27)
 
-A fresh public-source check found a version/provenance mismatch that must be
-resolved before treating the exact Nano training lineage as established:
+The current search-indexed Nano model card still presents the default public
+Nano page as `v0.9-preview` / `s1-v3-nano-convnext`, while the Small model
+card presents `v0.10-preview` / `s1-v5.1-small`. However, review of the
+project mailbox recovered a direct publisher reply from Dan Soul
+(@cakedan), dated 2026-12-22, that explicitly identifies the **Nano**
+`v0.10-preview` release at revision
+`2b91a4a71e722fd2029d9a6d06f63022a8750fe5` and confirms both the FP16 and
+FP32 ONNX artifact hashes. The FP32 hash, size and revision exactly match the
+project's `model_approval.json`. This written publisher confirmation resolves
+the artifact-identity/redistribution question; the public default-page search
+snippet appears stale or does not expose the pinned release.
 
-- The currently exposed public Nano model card identifies the published Nano
-  artifact as `v0.9-preview`, training run `s1-v3-nano-convnext`, and describes
-  the earlier 493,051-image corpus.
-- The currently exposed public Small model card identifies `v0.10-preview`
-  and `s1-v5.1-small`, and describes a 514,070-image corpus. It does not
-  identify the Nano run `s1-v5.1-nano` as an independently documented public
-  artifact or provide that Nano run's item-level manifest.
-- The project's `model_approval.json` records Nano `v0.10-preview`, revision
-  `2b91a4a71e722fd2029d9a6d06f63022a8750fe5`, and the FP32 ONNX hash
-  `286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675`.
-  This project record and the publisher's written redistribution clarification
-  are positive evidence for the selected model-file redistribution claim, but
-  the current public Nano card does not independently reconcile that revision
-  with the public v0.9 Nano release.
+The same publisher reply expressly states that the model licence does not
+grant rights to underlying images, notes that its sources include artwork used
+without artists' licences, and says it cannot guarantee third-party rights
+clearance for every use. It therefore does **not** clear training-data rights.
 
-Required publisher clarification: confirm that the exact revision and ONNX
-hash above are genuinely the publisher's v0.10-preview Nano artifact; provide
-the exact `s1-v5.1-nano` training run identifier, teacher revision, source
-inventory and dataset versions; and explain how that run relates to the
-published `s1-v5.1-small` corpus. Until that primary evidence is supplied,
-do not transfer the Small corpus disclosures to Nano or claim Nano's exact
-training-data provenance is verified.
+The public Small v0.10-preview card describes 514,070 images and named sources
+for `s1-v5.1-small`. It is not an item-level manifest for Nano's
+`s1-v5.1-nano` run. Do not assume the Small corpus breakdown is identical to
+Nano without a publisher-supplied lineage statement and run-specific inventory.
 
-Primary public references checked on 2026-12-27:
+The project's follow-up request for the exact Nano dataset inventory,
+licensing/permissions, credits discrepancies and synthetic-data provenance
+was sent to `optout@notsocompany.com` on 2026-12-26. The mailbox search through
+2026-12-27 found no response to that request.
+
+### Updated finding
+
+- Exact Nano v0.10-preview artifact identity and publisher-authorized
+  commercial redistribution: **supported by direct written publisher reply**.
+- Underlying training-image rights and exact Nano run provenance:
+  **unresolved**.
+- `training_data_cleared`: **false**.
+- `public_distribution_authorized`: **false**.
+
+Primary references:
 - https://huggingface.co/NotSoCompany/notsosafety-vision-nano
 - https://huggingface.co/NotSoCompany/notsosafety-vision-small
+- Publisher reply: https://huggingface.co/NotSoCompany/notsosafety-vision-nano/discussions/1#6b2a6eb37fbb459844516feb
 
-This addendum does not change `training_data_cleared` or
-`public_distribution_authorized`; both remain false.
