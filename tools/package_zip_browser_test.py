@@ -166,6 +166,9 @@ async def inspect_responsive_dashboard(browser, dashboard_url):
                   const results = [];
                   for (const button of document.querySelectorAll("nav button[data-section]")) {
                     const name = button.dataset.section;
+                    if (window.matchMedia("(max-width: 860px)").matches) {
+                      document.getElementById("mobileNavToggle").click();
+                    }
                     button.click();
                     const section = document.getElementById("section-" + name);
                     const active = button.classList.contains("active")
