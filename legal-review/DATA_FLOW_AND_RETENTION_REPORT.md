@@ -2,7 +2,7 @@
 
 Date: 27 December 2026  
 Scope: PornGuard AI 0.16.0 AI-enabled review candidate; source commit
-`91f850264152ae2b957e15be6f230824d84e3792`  
+`e3edce9670917c57142274bd93d90084d19405b2`  
 Status: Source-code reconciliation for the exact review candidate. Not an
 independent privacy review, legal opinion, operator commitment or release
 approval.
