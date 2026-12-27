@@ -3,290 +3,351 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>PornGuard AI dashboard</title>
+  <meta name="color-scheme" content="dark" />
+  <title>PornGuard AI · Dashboard</title>
   <link rel="stylesheet" href="design_system.css" />
-    <style>
+  <style>
     :root {
-      --bg: #0f172a; --panel: #111827; --card: #1f2937; --ink: #f9fafb;
-      --muted: #9ca3af; --line: #374151; --brand: #2563eb; --green: #22c55e;
-      --radius: 12px; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color-scheme: dark; --bg:#091321; --sidebar:#0c1726; --surface:#111f30; --surface-soft:#0d1a2a;
+      --ink:#edf3fb; --soft:#c1cddd; --muted:#8798ad; --line:#26384d; --line-strong:#344a63;
+      --brand:#3479f6; --brand-hover:#4a89ff; --brand-soft:rgba(52,121,246,.14);
+      --green:#2ebd85; --amber:#d5a34f; --red:#e16e78; --radius:13px;
+      --font:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      font-family:var(--font); background:var(--bg); color:var(--ink);
     }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--ink); font-size: 14px; }
-    .layout { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
-    nav { background: var(--panel); border-right: 1px solid var(--line); padding: 18px 12px; }
-    nav h1 { font-size: 16px; margin: 0 0 16px; }
-    nav button {
-      width: 100%; text-align: left; border: 0; background: transparent;
-      color: var(--ink); padding: 10px 12px; border-radius: 8px; cursor: pointer;
-      font: inherit; font-size: 13px; margin-bottom: 4px;
+    * { box-sizing:border-box; }
+    html { min-width:320px; background:var(--bg); }
+    body { margin:0; min-width:320px; min-height:100vh; background:var(--bg); color:var(--ink); font:14px/1.5 var(--font); -webkit-font-smoothing:antialiased; }
+    button,input,select,textarea { font:inherit; }
+    button { cursor:pointer; }
+    button:disabled,input:disabled,select:disabled,textarea:disabled { cursor:not-allowed; opacity:.55; }
+    :focus-visible { outline:2px solid #80aaff; outline-offset:2px; }
+    .skip-link { position:fixed; z-index:300; top:8px; left:8px; padding:9px 13px; transform:translateY(-160%); border-radius:8px; background:var(--brand); color:#fff; font-weight:650; text-decoration:none; }
+    .skip-link:focus { transform:translateY(0); }
+    .layout { display:grid; grid-template-columns:252px minmax(0,1fr); min-height:100vh; }
+    nav { position:sticky; top:0; align-self:start; display:flex; flex-direction:column; width:252px; height:100vh; overflow-y:auto; padding:25px 16px 17px; background:var(--sidebar); border-right:1px solid var(--line); }
+    .brand-lockup { display:flex; align-items:center; gap:11px; padding:0 10px 25px; border-bottom:1px solid rgba(135,152,173,.14); }
+    .brand-mark { display:grid; place-items:center; flex:none; width:36px; height:36px; border-radius:11px; color:#dce9ff; background:#19355c; border:1px solid #2d4d79; }
+    .brand-mark svg { width:21px; height:21px; }
+    .brand-name { margin:0; font-size:15px; line-height:1.2; font-weight:720; letter-spacing:-.25px; }
+    .brand-caption { display:block; margin-top:4px; color:var(--muted); font-size:9px; font-weight:700; letter-spacing:1.15px; }
+    .nav-label { margin:23px 10px 9px; color:#71839a; font-size:10px; font-weight:750; letter-spacing:1.2px; text-transform:uppercase; }
+    nav button[data-section] { display:flex; align-items:center; gap:12px; width:100%; min-height:43px; margin:2px 0; padding:9px 11px; border:1px solid transparent; border-radius:9px; background:transparent; color:#a9b8ca; text-align:left; font-size:13px; font-weight:550; transition:background .14s ease,color .14s ease,border-color .14s ease; }
+    nav button[data-section] .nav-icon { display:grid; place-items:center; flex:none; width:19px; height:19px; color:#8295ad; }
+    nav button[data-section] .nav-icon svg { width:18px; height:18px; stroke:currentColor; stroke-width:1.7; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+    nav button[data-section]:hover { background:rgba(255,255,255,.045); color:var(--ink); }
+    nav button[data-section].active { color:#f5f8ff; background:var(--brand-soft); border-color:rgba(77,137,250,.23); box-shadow:inset 2px 0 0 var(--brand); }
+    nav button[data-section].active .nav-icon { color:#8db4ff; }
+    .nav-spacer { flex:1; min-height:24px; }
+    .nav-divider { height:1px; margin:14px 8px 13px; background:rgba(135,152,173,.14); }
+    #openOptions { display:flex; align-items:center; gap:10px; width:100%; padding:10px 11px; border:1px solid transparent; border-radius:9px; background:transparent; color:#91a3b8; text-align:left; font-size:12px; }
+    #openOptions:hover { color:var(--ink); background:rgba(255,255,255,.045); }
+    .nav-close,.nav-scrim { display:none; }
+    .main-shell { min-width:0; padding:38px clamp(22px,4vw,58px) 54px; }
+    .content-shell { width:100%; max-width:1380px; margin:0 auto; min-width:0; }
+    .mobile-topbar { display:none; }
+    .section-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:18px; margin-bottom:22px; }
+    .eyebrow { margin:0 0 5px; color:#7f9ab8; font-size:10px; font-weight:760; letter-spacing:1.35px; text-transform:uppercase; }
+    h2 { margin:0; color:var(--ink); font-size:clamp(23px,2.4vw,29px); line-height:1.2; letter-spacing:-.7px; font-weight:700; }
+    .section-description { max-width:760px; margin:8px 0 0; color:var(--muted); font-size:13px; line-height:1.6; }
+    h3 { margin:0; color:var(--soft); font-size:14px; font-weight:680; letter-spacing:-.1px; }
+    p { margin-top:0; }
+    .card { min-width:0; padding:20px; margin:0 0 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:0 14px 38px rgba(0,0,0,.16); }
+    .card.subtle { background:var(--surface-soft); box-shadow:none; }
+    .card-heading { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:15px; }
+    .card-heading p { margin:4px 0 0; color:var(--muted); font-size:12px; }
+    .muted { color:var(--muted); font-size:12px; line-height:1.65; }
+    .small-note { margin:8px 0 0; color:var(--muted); font-size:11px; line-height:1.6; }
+    .hidden { display:none !important; }
+    .row { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:0; }
+    .row + .row { margin-top:12px; }
+    .row-spread { justify-content:space-between; }
+    .field { display:flex; flex-direction:column; gap:6px; min-width:0; }
+    .field>label,.field-label { color:var(--soft); font-size:12px; font-weight:620; }
+    .field-hint { margin:0; color:var(--muted); font-size:11px; line-height:1.55; }
+    label { color:var(--soft); }
+    input:not([type=checkbox]):not([type=file]),select,textarea { min-width:0; min-height:39px; padding:9px 11px; border:1px solid var(--line-strong); border-radius:8px; background:#0b1828; color:var(--ink); font-size:13px; outline:none; transition:border-color .14s ease,background .14s ease; }
+    input::placeholder,textarea::placeholder { color:#71839a; opacity:1; }
+    input:not([type=checkbox]):focus,select:focus,textarea:focus { border-color:#5b91f5; background:#0d1c2e; }
+    select { appearance:auto; }
+    textarea { width:100%; min-height:102px; resize:vertical; line-height:1.55; }
+    input[type=checkbox] { width:16px; height:16px; margin:0; accent-color:var(--brand); vertical-align:middle; flex:none; }
+    input[type=file] { max-width:100%; color:var(--muted); font-size:12px; }
+    button { min-height:37px; padding:8px 13px; border:1px solid var(--line-strong); border-radius:8px; background:#1a2b40; color:#dce6f2; font-size:12px; font-weight:620; transition:background .14s ease,border-color .14s ease,color .14s ease; }
+    button:hover:not(:disabled) { background:#223851; border-color:#49617d; color:#fff; }
+    button.primary { background:var(--brand); border-color:var(--brand); color:#fff; }
+    button.primary:hover:not(:disabled) { background:var(--brand-hover); border-color:var(--brand-hover); }
+    button.secondary { background:transparent; border-color:var(--line-strong); }
+    button.danger { color:#f0a1a7; background:rgba(225,110,120,.07); border-color:rgba(225,110,120,.32); }
+    button.danger:hover:not(:disabled) { background:rgba(225,110,120,.14); border-color:rgba(225,110,120,.56); }
+    .pill { display:inline-flex; align-items:center; gap:6px; min-height:24px; padding:3px 8px; border:1px solid var(--line); border-radius:999px; background:#14263a; color:#b8c8db; font-size:10px; font-weight:700; letter-spacing:.15px; }
+    .status-primary { display:flex; align-items:flex-start; justify-content:space-between; gap:22px; min-width:0; padding:23px 24px; background:#10233a; border:1px solid #29476b; border-radius:14px; }
+    .status-primary-copy { min-width:0; }
+    .status-primary-label { display:flex; align-items:center; gap:8px; margin-bottom:8px; color:#96b8e8; font-size:10px; font-weight:750; letter-spacing:1.1px; text-transform:uppercase; }
+    .status-primary-label svg { width:17px; height:17px; stroke:currentColor; fill:none; stroke-width:1.8; }
+    #ovStatusText { margin:0; color:#f1f6ff; font-size:18px; font-weight:680; line-height:1.45; letter-spacing:-.25px; }
+    .status-primary-actions { display:flex; flex:none; align-items:flex-start; gap:8px; }
+    .overview-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; margin-top:14px; }
+    .overview-card { min-width:0; padding:18px 19px; border:1px solid var(--line); border-radius:12px; background:var(--surface); }
+    .overview-card-heading { display:flex; align-items:center; gap:9px; margin-bottom:9px; color:#93a7bd; font-size:11px; font-weight:720; letter-spacing:.4px; text-transform:uppercase; }
+    .overview-card-heading svg { width:17px; height:17px; flex:none; color:#80a9e9; stroke:currentColor; fill:none; stroke-width:1.7; }
+    .overview-value { margin:0; color:#d5dfeb; font-size:13px; line-height:1.65; overflow-wrap:anywhere; }
+    .overview-footer { margin:15px 2px 0; color:#7f91a7; font-size:11px; line-height:1.6; }
+    .two-column { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px; }
+    .form-grid { display:grid; grid-template-columns:minmax(180px,1.5fr) minmax(125px,.8fr) minmax(170px,1fr); align-items:end; gap:11px; }
+    .site-add-grid { display:grid; grid-template-columns:minmax(180px,1fr) auto auto; align-items:end; gap:11px; }
+    .keyword-grid { display:grid; grid-template-columns:minmax(190px,1fr) minmax(145px,.65fr) auto; align-items:end; gap:11px; }
+    .scope-fieldset { display:flex; flex-wrap:wrap; align-items:center; gap:13px; min-width:0; margin:13px 0; padding:11px 13px; border:1px solid var(--line); border-radius:9px; }
+    .scope-fieldset legend { padding:0 6px; color:var(--muted); font-size:11px; font-weight:650; }
+    .check-label { display:inline-flex; align-items:center; gap:8px; min-height:28px; color:var(--soft); font-size:12px; cursor:pointer; }
+    .panel-section { padding-top:18px; margin-top:20px; border-top:1px solid var(--line); }
+    .panel-section:first-of-type { padding-top:0; margin-top:0; border-top:0; }
+    .table-scroll { width:100%; max-width:100%; overflow-x:auto; overscroll-behavior-x:contain; border:1px solid var(--line); border-radius:9px; }
+    table { width:100%; min-width:560px; border-collapse:separate; border-spacing:0; background:rgba(7,17,29,.28); }
+    th,td { padding:11px 12px; border-bottom:1px solid rgba(135,152,173,.16); color:#c5d1df; text-align:left; vertical-align:middle; font-size:12px; line-height:1.5; }
+    thead th { color:#8ea4bd; background:#142338; font-size:10px; font-weight:750; letter-spacing:.65px; text-transform:uppercase; white-space:nowrap; }
+    tbody tr:last-child td,tbody tr:last-child th { border-bottom:0; }
+    tbody tr:hover { background:rgba(255,255,255,.018); }
+    td .muted,th .muted { font-size:11px; }
+    td button { min-height:31px; padding:5px 9px; margin:2px 4px 2px 0; }
+    td input[type=checkbox] { width:17px; height:17px; }
+    .table-hint { margin:8px 0 0; color:var(--muted); font-size:10px; }
+    .bulk-output { min-height:0; max-height:230px; overflow:auto; padding:10px 12px; border-radius:8px; background:#0b1828; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .bulk-output:empty { display:none; }
+    .master-switch { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:14px 15px; border:1px solid #2c4b70; border-radius:10px; background:#10243b; }
+    .master-switch-copy { min-width:0; }
+    .master-switch-copy strong { display:block; color:#e3edfc; font-size:13px; }
+    .master-switch-copy p { margin:4px 0 0; color:#91a5bd; font-size:11px; }
+    .toggle-control { display:inline-flex; align-items:center; gap:9px; flex:none; color:#c8d7e8; font-size:11px; font-weight:650; }
+    .chip { display:inline-flex; align-items:center; min-height:25px; padding:4px 9px; border:1px solid #304760; border-radius:7px; background:#13243a; color:#c4d5e9; font-size:10px; font-weight:700; }
+    .runtime-copy { margin:13px 0 0; color:#9dafc3; font-size:12px; line-height:1.65; }
+    details { margin-top:10px; padding:0 13px; border:1px solid var(--line); border-radius:9px; background:rgba(7,17,29,.25); }
+    details summary { padding:11px 0; color:#b4c5d8; font-size:12px; font-weight:650; cursor:pointer; }
+    details summary::marker { color:#7298d7; }
+    details[open] summary { border-bottom:1px solid rgba(135,152,173,.16); }
+    details .details-body { padding:12px 0 13px; color:var(--muted); font-size:11px; line-height:1.7; }
+    details .details-body p:last-child { margin-bottom:0; }
+    .metric-table td:nth-child(2) { min-width:105px; color:#f1f6ff; font-size:13px; font-variant-numeric:tabular-nums; font-weight:700; }
+    .activity-actions { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:8px; }
+    .diagnostic-preview { max-height:300px; overflow:auto; padding:13px; border:1px solid var(--line); border-radius:9px; background:#091725; color:#aebed0; font:11px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .settings-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .setting-row { display:flex; align-items:flex-start; gap:10px; min-width:0; padding:13px 14px; border:1px solid var(--line); border-radius:9px; background:#102033; }
+    .setting-row input { margin-top:3px; }
+    .setting-row label { color:#d0dbe8; font-size:12px; font-weight:560; line-height:1.55; cursor:pointer; }
+    .settings-selects { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:15px; }
+    .settings-note { padding:12px 14px; border:1px solid var(--line); border-radius:9px; background:rgba(7,17,29,.24); }
+    #settingsNotice { margin:0 0 15px; padding:10px 12px; border-left:3px solid #5b8ee4; background:#10243a; border-radius:0 8px 8px 0; color:#b6c9df; }
+    #accessNotice { border-color:rgba(213,163,79,.4); background:rgba(96,65,25,.18); color:#f0cc8a; }
+    #sentenceConfirm { border-color:rgba(80,130,220,.46); background:#11243a; }
+    #sentenceConfirm input { width:100%; margin:0 0 10px; }
+    .button-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .file-label { display:inline-flex; flex-direction:column; gap:5px; color:var(--muted); font-size:11px; }
+    .status-line { min-height:18px; margin:8px 0 0; color:#8ea3bb; font-size:11px; line-height:1.55; overflow-wrap:anywhere; }
+    .status-line:empty { display:none; }
+    .note-block { padding:11px 13px; border:1px solid var(--line); border-radius:9px; background:rgba(7,17,29,.24); color:var(--muted); font-size:11px; line-height:1.65; }
+    .divider { height:1px; margin:15px 0; background:var(--line); }
+    .toast { position:fixed; z-index:200; bottom:18px; left:50%; display:none; max-width:min(90vw,520px); transform:translateX(-50%); padding:10px 16px; border:1px solid var(--line-strong); border-radius:9px; background:#17283c; color:#e7eef8; box-shadow:0 8px 28px rgba(0,0,0,.3); font-size:12px; }
+    .toast.show { display:block; }
+    @media (max-width:1100px) {
+      .layout { grid-template-columns:224px minmax(0,1fr); }
+      nav { width:224px; padding-right:12px; padding-left:12px; }
+      .main-shell { padding:30px 25px 44px; }
+      .form-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .form-grid .field:first-child { grid-column:1/-1; }
     }
-    nav button.active { background: var(--brand); }
-    nav button:hover:not(.active) { background: rgba(255,255,255,0.06); }
-    main { padding: 24px; }
-    h2 { margin: 0 0 12px; font-size: 18px; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; }
-    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
-    input, select { font: inherit; padding: 7px 9px; border: 1px solid var(--line); border-radius: 8px; background: #111827; color: var(--ink); }
-    button { font: inherit; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); background: #374151; color: var(--ink); cursor: pointer; }
-    button.primary { background: var(--brand); border-color: var(--brand); }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); font-size: 13px; }
-    .muted { color: var(--muted); font-size: 12px; }
-    .hidden { display: none; }
-    .chip { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #374151; font-size: 11px; }
-    .toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #111827; padding: 10px 16px; border-radius: 8px; display: none; }
-    .toast.show { display: block; }
-    @media (max-width: 720px) { .layout { grid-template-columns: 1fr; } nav { border-right: 0; border-bottom: 1px solid var(--line); } }
+    @media (max-width:860px) {
+      .layout { display:block; }
+      nav { position:fixed; z-index:150; top:0; bottom:0; left:0; width:min(84vw,310px); height:100dvh; padding:20px 15px 17px; transform:translateX(-105%); transition:transform .18s ease; box-shadow:none; }
+      body.nav-open nav { transform:translateX(0); box-shadow:18px 0 48px rgba(0,0,0,.34); }
+      .nav-scrim { display:none; position:fixed; z-index:140; inset:0; width:100%; height:100%; padding:0; border:0; border-radius:0; background:rgba(2,8,16,.68); }
+      body.nav-open .nav-scrim { display:block; }
+      .nav-close { display:inline-flex; align-items:center; justify-content:center; width:34px; min-height:34px; padding:0; margin-left:auto; border:1px solid var(--line); background:transparent; color:var(--soft); }
+      .mobile-topbar { position:sticky; z-index:120; top:0; display:flex; align-items:center; gap:12px; min-height:62px; margin:-30px -25px 26px; padding:10px 22px; border-bottom:1px solid var(--line); background:rgba(9,19,33,.96); }
+      .mobile-menu-button { display:inline-flex; align-items:center; justify-content:center; width:39px; min-height:39px; padding:0; border:1px solid var(--line-strong); background:#112237; }
+      .mobile-menu-button svg { width:19px; height:19px; stroke:currentColor; fill:none; stroke-width:1.8; }
+      .mobile-brand { color:var(--ink); font-size:13px; font-weight:700; }
+      .mobile-brand small { display:block; color:var(--muted); font-size:10px; font-weight:500; }
+    }
+    @media (max-width:680px) {
+      .main-shell { padding:0 16px 32px; }
+      .mobile-topbar { margin:0 -16px 22px; padding:9px 16px; }
+      .section-heading { align-items:flex-start; margin-bottom:16px; }
+      h2 { font-size:23px; }
+      .section-description { font-size:12px; }
+      .card { padding:15px; margin-bottom:12px; border-radius:11px; }
+      .status-primary { flex-direction:column; padding:18px; gap:14px; }
+      #ovStatusText { font-size:16px; }
+      .status-primary-actions { width:100%; }
+      .status-primary-actions button { flex:1; }
+      .overview-grid,.two-column,.settings-grid { grid-template-columns:minmax(0,1fr); }
+      .overview-card { padding:15px; }
+      .form-grid,.site-add-grid,.keyword-grid,.settings-selects { grid-template-columns:minmax(0,1fr); }
+      .form-grid .field:first-child { grid-column:auto; }
+      .scope-fieldset { gap:8px 15px; }
+      .master-switch { align-items:flex-start; flex-direction:column; }
+      .master-switch .toggle-control { align-self:flex-start; }
+      .row-spread { align-items:flex-start; }
+      .activity-actions { justify-content:stretch; }
+      .activity-actions button { flex:1; }
+      table { min-width:600px; }
+      th,td { padding:9px 10px; }
+      .settings-note { padding:11px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after { scroll-behavior:auto !important; transition-duration:.01ms !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; }
+    }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#mainContent">Skip to dashboard content</a>
   <div class="layout">
-    <nav>
-      <h1>PornGuard AI</h1>
-      <button data-section="overview" class="active">Overview</button>
-      <button data-section="websites">Website Blocking</button>
-      <button data-section="keywords">Keyword Blocking</button>
-      <button data-section="shorts">Shorts &amp; Reels</button>
-      <button data-section="ai">AI Protection</button>
-      <button data-section="activity">Activity &amp; Diagnostics</button>
-      <button data-section="settings">General Settings</button>
-      <button id="openOptions">Open legacy settings</button>
+    <nav id="primaryNav" aria-label="Primary navigation">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5 19 5v6.2c0 4.8-3 8.1-7 10.3-4-2.2-7-5.5-7-10.3V5l7-2.5Z" stroke="currentColor" stroke-width="1.7" fill="none"/><path d="m8.7 12.2 2.1 2.1 4.7-4.8" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div><p class="brand-name">PornGuard AI</p><span class="brand-caption">LOCAL-FIRST PROTECTION</span></div>
+        <button class="nav-close" id="mobileNavClose" type="button" aria-label="Close navigation">✕</button>
+      </div>
+      <p class="nav-label">Workspace</p>
+      <button data-section="overview" class="active" type="button" aria-current="page"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg></span>Overview</button>
+      <button data-section="websites" type="button"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.5 3.5 5.5 3.5 9S14.4 18.5 12 21c-2.4-2.5-3.5-5.5-3.5-9S9.6 5.5 12 3Z"/></svg></span>Website Blocking</button>
+      <button data-section="keywords" type="button"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 13.5 13 21l-10-10V3h8l9.5 9.5a.7.7 0 0 1 0 1Z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg></span>Keyword Blocking</button>
+      <button data-section="shorts" type="button"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m10 8 6 4-6 4V8Z"/></svg></span>Shorts &amp; Reels</button>
+      <button data-section="ai" type="button"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5 19 5v6.2c0 4.8-3 8.1-7 10.3-4-2.2-7-5.5-7-10.3V5l7-2.5Z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></svg></span>AI Protection</button>
+      <button data-section="activity" type="button"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.2-6 4.2 12 2.3-6H21"/></svg></span>Activity &amp; Diagnostics</button>
+      <button data-section="settings" type="button"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg></span>General Settings</button>
+      <div class="nav-spacer"></div><div class="nav-divider"></div>
+      <button id="openOptions" type="button"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3h7v7M21 3l-9 9M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span>Open legacy settings</button>
     </nav>
-    <main>
-      <div id="accessNotice" class="card hidden" role="alert" style="border-color:#b45309;background:#3b2f13"></div>
-      <section id="sentenceConfirm" class="card hidden" role="group" aria-labelledby="sentenceHeading">
-        <h3 id="sentenceHeading">Confirm protection change</h3>
-        <p class="muted" id="sentenceReason">Type the sentence to confirm this change that weakens protection.</p>
-        <p><code id="sentenceText"></code></p>
-        <input id="sentenceInput" type="text" autocomplete="off" placeholder="Type the sentence" style="width:100%;margin-bottom:10px" />
-        <div class="row" style="justify-content:flex-end;margin-bottom:0">
-          <button id="sentenceCancel" type="button">Cancel</button>
-          <button id="sentenceOk" type="button" class="primary">Confirm</button>
-        </div>
-      </section>
-      <section id="section-overview">
-        <h2>Overview</h2>
-        <div class="card">
-          <div class="row" style="justify-content:space-between">
-            <strong>Protection summary</strong>
-            <button id="ovRefresh">Refresh</button>
-          </div>
-          <table>
-            <tbody>
-              <tr><th style="width:220px">Protection</th><td id="ovStatusText">Checking...</td></tr>
-              <tr><th>AI runtime</th><td id="ovAiText">Checking...</td></tr>
-              <tr><th>Site rules</th><td id="ovSitesText">Checking...</td></tr>
-              <tr><th>Keyword rules</th><td id="ovKeywordsText">Checking...</td></tr>
-              <tr><th>Shorts &amp; Reels</th><td id="ovShortsText">Checking...</td></tr>
-              <tr><th>Activity</th><td id="ovActivityText">Checking...</td></tr>
-            </tbody>
-          </table>
-          <p class="muted" style="margin-top:12px">Use the sidebar to manage each feature. Every switch in this dashboard is connected to the live extension settings used by the engine.</p>
-          <button id="reviewPrivacy" type="button" class="primary hidden">Review privacy disclosure</button>
-        </div>
-      </section>
+    <button class="nav-scrim" id="navScrim" type="button" aria-label="Close navigation"></button>
 
-      <section id="section-websites" class="hidden">
-        <h2>Website Blocking</h2>
-        <div class="card">
-          <p class="muted">Block websites or add trusted exceptions. Changes apply without reinstalling.</p>
-          <div class="row" style="gap:12px;margin:12px 0">
-            <input id="wbSearch" placeholder="Search websites" />
-            <select id="wbFilter">
-              <option value="all">All</option>
-              <option value="enabled">Active</option>
-              <option value="disabled">Disabled</option>
-            </select>
-            <select id="wbScopeFilter">
-              <option value="all">All scopes</option>
-              <option value="sub">Host + subdomains</option>
-              <option value="exact">Exact host only</option>
-            </select>
-          </div>
-          <h3>Blocked Websites</h3>
-          <div class="row">
-            <input id="wbHost" placeholder="example.com" />
-            <label><input type="checkbox" id="wbSub" checked /> Include subdomains</label>
-            <button id="wbAdd" class="primary">Add blocked site</button>
-          </div>
-          <p class="muted" id="wbStatus"></p>
-          <table>
-            <thead><tr><th>Host</th><th>Scope</th><th>Status</th><th>Actions</th></tr></thead>
-            <tbody id="wbTable"></tbody>
-          </table>
-          <div class="row" style="margin-top:12px">
-            <button id="wbImportBtn">Import</button>
-            <button id="wbExportBtn">Export</button>
-            <input type="file" id="wbImportFile" accept="text/plain,application/json" />
-          </div>
-          <textarea id="wbBulk" rows="4" placeholder="One domain per line." style="width:100%;margin-top:8px"></textarea>
-          <div class="row" style="margin-top:8px">
-            <button id="wbBulkPreview">Preview import</button>
-            <button id="wbBulkApply" class="primary" disabled>Apply import</button>
-          </div>
-          <pre id="wbBulkOut" class="muted" style="white-space:pre-wrap"></pre>
+    <main class="main-shell" id="mainContent" tabindex="-1">
+      <div class="content-shell">
+        <header class="mobile-topbar">
+          <button class="mobile-menu-button" id="mobileNavToggle" type="button" aria-label="Open navigation" aria-controls="primaryNav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+          <div class="mobile-brand">PornGuard AI<small>Extension dashboard</small></div>
+        </header>
+        <div id="accessNotice" class="card hidden" role="alert"></div>
+        <div id="sentenceConfirm" class="card hidden" role="group" aria-labelledby="sentenceHeading">
+          <div class="card-heading"><div><h3 id="sentenceHeading">Confirm protection change</h3><p class="muted" id="sentenceReason">Type the sentence to confirm this change that weakens protection.</p></div></div>
+          <p><code id="sentenceText"></code></p><input id="sentenceInput" type="text" autocomplete="off" placeholder="Type the sentence" aria-label="Confirmation sentence" />
+          <div class="button-row" style="justify-content:flex-end"><button id="sentenceCancel" type="button">Cancel</button><button id="sentenceOk" type="button" class="primary">Confirm</button></div>
+        </div>
 
-          <h3 style="margin-top:20px">Trusted Exceptions (Allowlist)</h3>
-          <p class="muted">Adding a website to Trusted Exceptions may bypass PornGuard website rules, keyword checks and supported image/video scanning for that website and its selected subdomains.</p>
-          <div class="row">
-            <input id="weHost" placeholder="safe-site.com" />
-            <label><input type="checkbox" id="weSub" checked /> Include subdomains</label>
-            <button id="weAdd" class="primary">Add trusted site</button>
+        <section id="section-overview" aria-labelledby="overviewHeading">
+          <div class="section-heading"><div><p class="eyebrow">Control center</p><h2 id="overviewHeading">Overview</h2><p class="section-description">A live view of your protection settings and extension activity.</p></div></div>
+          <div class="status-primary">
+            <div class="status-primary-copy"><div class="status-primary-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 19 5v6.2c0 4.8-3 8.1-7 10.3-4-2.2-7-5.5-7-10.3V5l7-2.5Z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></svg>Protection status</div><p id="ovStatusText" role="status" aria-live="polite">Checking protection…</p></div>
+            <div class="status-primary-actions"><button id="ovRefresh" type="button">Refresh status</button><button id="reviewPrivacy" type="button" class="primary hidden">Review privacy disclosure</button></div>
           </div>
-          <p class="muted" id="weStatus"></p>
-          <table>
-            <thead><tr><th>Host</th><th>Scope</th><th>Status</th><th>Actions</th></tr></thead>
-            <tbody id="weTable"></tbody>
-          </table>
-        </div>
-      </section>
+          <div class="overview-grid" aria-label="Protection summary">
+            <article class="overview-card"><div class="overview-card-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>AI runtime</div><p id="ovAiText" class="overview-value">Checking…</p></article>
+            <article class="overview-card"><div class="overview-card-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.5 3.5 5.5 3.5 9S14.4 18.5 12 21c-2.4-2.5-3.5-5.5-3.5-9S9.6 5.5 12 3Z"/></svg>Site rules</div><p id="ovSitesText" class="overview-value">Checking…</p></article>
+            <article class="overview-card"><div class="overview-card-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13.5 13 21l-10-10V3h8l9.5 9.5a.7.7 0 0 1 0 1Z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>Keyword rules</div><p id="ovKeywordsText" class="overview-value">Checking…</p></article>
+            <article class="overview-card"><div class="overview-card-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m10 8 6 4-6 4V8Z"/></svg>Shorts &amp; Reels</div><p id="ovShortsText" class="overview-value">Checking…</p></article>
+            <article class="overview-card"><div class="overview-card-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2.2-6 4.2 12 2.3-6H21"/></svg>Activity</div><p id="ovActivityText" class="overview-value">Checking…</p></article>
+          </div>
+          <p class="overview-footer">Status values are read from the extension's current settings and runtime. No sample values are displayed.</p>
+        </section>
 
-      <section id="section-keywords" class="hidden">
-        <h2>Keyword Blocking</h2>
-        <div class="card">
-          <div class="row">
-            <input id="kwText" placeholder="Enter keyword or phrase (max 120 characters)" />
-            <select id="kwMode">
-              <option value="exact_phrase">Exact phrase</option>
-              <option value="any_word">Any word</option>
-            </select>
-            <label><input type="checkbox" value="url" class="kwScope" checked /> URL</label>
-            <label><input type="checkbox" value="title" class="kwScope" checked /> Title</label>
-            <label><input type="checkbox" value="visible_text" class="kwScope" checked /> Visible text</label>
-            <button id="kwAdd" class="primary">Add</button>
+        <section id="section-websites" class="hidden" aria-labelledby="websitesHeading">
+          <div class="section-heading"><div><p class="eyebrow">Rules and exceptions</p><h2 id="websitesHeading">Website Blocking</h2><p class="section-description">Manage specific sites that should be blocked or trusted by your rules.</p></div></div>
+          <div class="card">
+            <div class="panel-section">
+              <div class="card-heading"><div><h3>Blocked websites</h3><p>Add domains and decide whether rules include their subdomains.</p></div></div>
+              <div class="form-grid">
+                <div class="field"><label for="wbSearch">Search websites</label><input id="wbSearch" type="search" placeholder="Search by domain" /></div>
+                <div class="field"><label for="wbFilter">Status</label><select id="wbFilter"><option value="all">All statuses</option><option value="enabled">Active</option><option value="disabled">Disabled</option></select></div>
+                <div class="field"><label for="wbScopeFilter">Scope</label><select id="wbScopeFilter"><option value="all">All scopes</option><option value="sub">Host + subdomains</option><option value="exact">Exact host only</option></select></div>
+              </div>
+              <div class="divider"></div>
+              <div class="site-add-grid"><div class="field"><label for="wbHost">Domain to block</label><input id="wbHost" inputmode="url" placeholder="example.com" /></div><label class="check-label"><input type="checkbox" id="wbSub" checked /> Include subdomains</label><button id="wbAdd" class="primary" type="button">Add blocked site</button></div>
+              <p class="status-line" id="wbStatus" aria-live="polite"></p>
+              <div class="table-scroll" role="region" aria-label="Blocked websites table" tabindex="0"><table><thead><tr><th scope="col">Host</th><th scope="col">Scope</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead><tbody id="wbTable"></tbody></table></div>
+              <p class="table-hint">On smaller screens, scroll the table horizontally to view all columns.</p>
+              <div class="row row-spread" style="margin-top:14px"><div class="button-row"><button id="wbImportBtn" type="button">Import list</button><button id="wbExportBtn" type="button">Export list</button></div><label class="file-label" for="wbImportFile">Choose a text or JSON file<input type="file" id="wbImportFile" accept="text/plain,application/json" /></label></div>
+              <div class="field" style="margin-top:12px"><label for="wbBulk">Bulk import preview</label><textarea id="wbBulk" rows="4" placeholder="example.com&#10;another-example.com" aria-describedby="wbBulkHint"></textarea><p id="wbBulkHint" class="field-hint">One domain per line. Preview the changes before applying them; nothing is saved until you choose Apply import.</p></div>
+              <div class="row" style="margin-top:10px"><button id="wbBulkPreview" type="button">Preview import</button><button id="wbBulkApply" class="primary" type="button" disabled>Apply import</button></div>
+              <pre id="wbBulkOut" class="bulk-output muted" aria-live="polite"></pre>
+            </div>
+            <div class="panel-section">
+              <div class="card-heading"><div><h3>Trusted exceptions</h3><p>Allowlisted hosts take precedence over matching block rules.</p></div></div>
+              <div class="note-block">Adding a trusted exception may bypass website rules, keyword checks and supported image/video scanning for that host and its selected subdomains. Review each exception carefully.</div>
+              <div class="site-add-grid" style="margin-top:13px"><div class="field"><label for="weHost">Domain to trust</label><input id="weHost" inputmode="url" placeholder="safe-site.com" /></div><label class="check-label"><input type="checkbox" id="weSub" checked /> Include subdomains</label><button id="weAdd" class="primary" type="button">Add trusted site</button></div>
+              <p class="status-line" id="weStatus" aria-live="polite"></p>
+              <div class="table-scroll" role="region" aria-label="Trusted exceptions table" tabindex="0"><table><thead><tr><th scope="col">Host</th><th scope="col">Scope</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead><tbody id="weTable"></tbody></table></div>
+              <p class="table-hint">On smaller screens, scroll the table horizontally to view all columns.</p>
+            </div>
           </div>
-          <p class="muted" id="kwStatus" aria-live="polite">Maximum 120 characters per keyword and 200 keywords. Text is never silently truncated.</p>
-          <table>
-            <thead><tr><th>Text</th><th>Mode</th><th>Scopes</th><th>Enabled</th><th>Actions</th></tr></thead>
-            <tbody id="kwTable"></tbody>
-          </table>
-        </div>
-      </section>
+        </section>
 
-      <section id="section-shorts" class="hidden">
-        <h2>Shorts &amp; Reels</h2>
-        <div class="card">
-          <p class="muted">Hide short-form feeds and entry points on each platform. Normal videos, posts and messages are kept. The master switch disables all platform protections but saves the platform choices. The legacy Shorts switch controls the same master setting.</p>
-          <div class="row">
-            <label><input type="checkbox" id="shortsMaster" /> Shorts &amp; Reels protection (master switch)</label>
+        <section id="section-keywords" class="hidden" aria-labelledby="keywordsHeading">
+          <div class="section-heading"><div><p class="eyebrow">Text matching</p><h2 id="keywordsHeading">Keyword Blocking</h2><p class="section-description">Create phrase or word rules for URLs, page titles and visible text.</p></div></div>
+          <div class="card">
+            <div class="card-heading"><div><h3>New keyword rule</h3><p>Each rule is saved to the extension as entered.</p></div><span class="pill">Up to 200 rules</span></div>
+            <div class="keyword-grid"><div class="field"><label for="kwText">Keyword or phrase</label><input id="kwText" type="text" placeholder="Enter a keyword or phrase" aria-describedby="kwLimit" /></div><div class="field"><label for="kwMode">Match mode</label><select id="kwMode"><option value="exact_phrase">Exact phrase</option><option value="any_word">Any word</option></select></div><button id="kwAdd" class="primary" type="button">Add keyword</button></div>
+            <fieldset class="scope-fieldset"><legend>Match within</legend><label class="check-label"><input type="checkbox" value="url" class="kwScope" checked /> URL</label><label class="check-label"><input type="checkbox" value="title" class="kwScope" checked /> Page title</label><label class="check-label"><input type="checkbox" value="visible_text" class="kwScope" checked /> Visible text</label></fieldset>
+            <p id="kwLimit" class="field-hint">Maximum 120 characters per keyword and 200 keywords total. Text is never silently truncated. Select at least one matching scope.</p>
+            <p class="status-line" id="kwStatus" role="status" aria-live="polite"></p>
           </div>
-          <p class="muted" id="shortsStatus"></p>
-          <table>
-            <thead><tr><th>Platform</th><th>Hostnames</th><th>Protection</th><th>Saved choice</th><th>Implementation and verification</th></tr></thead>
-            <tbody id="shortsTable"></tbody>
-          </table>
-          <p class="muted" style="margin-top:12px">Verification status is shown exactly as tested. Synthetic browser fixtures pass in Edge. Live service page structures are not verified here because normal access is limited or requires login.</p>
-        </div>
-      </section>
+          <div class="card"><div class="card-heading"><div><h3>Saved keyword rules</h3><p>Change a rule's enabled state, edit its text, or remove it.</p></div></div><div class="table-scroll" role="region" aria-label="Saved keyword rules table" tabindex="0"><table><thead><tr><th scope="col">Keyword</th><th scope="col">Match mode</th><th scope="col">Scopes</th><th scope="col">Enabled</th><th scope="col">Actions</th></tr></thead><tbody id="kwTable"></tbody></table></div></div>
+        </section>
 
-      <section id="section-ai" class="hidden">
-        <h2>AI Protection</h2>
-        <div class="card">
-          <h3>Runtime status</h3>
-          <div class="row">
-            <span class="chip" id="aiBuildType">Build type: checking</span>
-            <span class="chip" id="aiRuntimeState">Runtime: checking</span>
+        <section id="section-shorts" class="hidden" aria-labelledby="shortsHeading">
+          <div class="section-heading"><div><p class="eyebrow">Feed controls</p><h2 id="shortsHeading">Shorts &amp; Reels</h2><p class="section-description">Choose which short-form feeds are hidden on supported platforms.</p></div></div>
+          <div class="card">
+            <div class="master-switch"><div class="master-switch-copy"><strong>Shorts &amp; Reels protection</strong><p>The master switch controls all platforms and keeps your saved platform choices.</p></div><label class="toggle-control"><input type="checkbox" id="shortsMaster" /> Master switch</label></div>
+            <p class="status-line" id="shortsStatus" role="status" aria-live="polite"></p>
+            <div class="table-scroll" role="region" aria-label="Shorts and Reels platform settings" tabindex="0" style="margin-top:14px"><table><thead><tr><th scope="col">Platform</th><th scope="col">Hostnames</th><th scope="col">Protection</th><th scope="col">Saved choice</th><th scope="col">Implementation and verification</th></tr></thead><tbody id="shortsTable"></tbody></table></div>
+            <details><summary>Verification notes</summary><div class="details-body">Verification status is shown exactly as tested. Synthetic browser fixtures pass in Edge. Live service page structures are not verified here because normal access is limited or requires login.</div></details>
           </div>
-          <p id="aiRuntimeReason" class="muted"></p>
-          <div class="row">
-            <button id="aiWarmUp" class="primary">Start / warm up local model</button>
-            <button id="aiRefresh">Refresh status</button>
-          </div>
-          <p class="muted" id="aiStatusMsg"></p>
-          <p class="muted">Build type describes the package (model-backed or model-free). Runtime state describes the live engine. Model files in a package do not prove inference is working. AI inference is local; images, frames, page text and matched text are not uploaded to a PornGuard server and are not retained for statistics. To classify a web image, the extension fetches it from its original media host with credentials omitted and a no-referrer policy. The original host still receives the request and may observe metadata such as the requesting IP address and media URL. It does not claim zero network communication.</p>
-        </div>
-        <div class="card">
-          <h3>Capabilities</h3>
-          <table>
-            <thead><tr><th>Capability</th><th>Status</th><th>Note</th></tr></thead>
-            <tbody id="aiCapabilities"></tbody>
-          </table>
-        </div>
-        <div class="card">
-          <h3>Performance (current engine runtime)</h3>
-          <table><tbody id="aiRuntimeTable"></tbody></table>
-          <p class="muted" id="aiAccuracy">Accuracy: NOT MEASURED. No suitably licensed and documented labelled evaluation is used, so no precision, recall or accuracy percentage is invented.</p>
-        </div>
-        <div class="card">
-          <h3>Engine notes</h3>
-          <p class="muted">Uses the pinned NotSoSafety Nano v0.10-preview model and local ONNX Runtime inference path. Model-free builds keep user-configured website and keyword rules and report image scanning as unavailable. Engine runtime metrics describe the current offscreen runtime session; activity totals below persist until reset.</p>
-        </div>
-      </section>
+        </section>
 
-      <section id="section-activity" class="hidden">
-        <h2>Activity &amp; Diagnostics</h2>
-        <div class="card">
-          <h3>Activity counters</h3>
-          <p class="muted" id="activityUnit"></p>
-          <table>
-            <thead><tr><th>Counter</th><th>Count</th><th>Definition</th></tr></thead>
-            <tbody id="activityTable"></tbody>
-          </table>
-          <div class="row" style="margin-top:12px">
-            <button id="activityReset">Reset activity</button>
-            <button id="activityRefresh">Refresh</button>
+        <section id="section-ai" class="hidden" aria-labelledby="aiHeading">
+          <div class="section-heading"><div><p class="eyebrow">Model and capabilities</p><h2 id="aiHeading">AI Protection</h2><p class="section-description">Inspect the local model runtime and the capabilities currently available in this build.</p></div></div>
+          <div class="two-column">
+            <div class="card"><div class="card-heading"><div><h3>Runtime status</h3><p>Package configuration and live engine state are shown separately.</p></div></div><div class="row"><span class="chip" id="aiBuildType">Build type: checking</span><span class="chip" id="aiRuntimeState">Runtime: checking</span></div><p id="aiRuntimeReason" class="runtime-copy" role="status" aria-live="polite"></p><div class="button-row" style="margin-top:15px"><button id="aiWarmUp" class="primary" type="button">Start / warm up local model</button><button id="aiRefresh" type="button">Refresh status</button></div><p class="status-line" id="aiStatusMsg" aria-live="polite"></p></div>
+            <div class="card"><div class="card-heading"><div><h3>Engine notes</h3><p>Model and runtime details</p></div></div><p class="muted">Uses the pinned NotSoSafety Nano v0.10-preview model and local ONNX Runtime inference path. Model-free builds keep user-configured website and keyword rules and report image scanning as unavailable. Engine runtime metrics describe the current offscreen runtime session; activity totals below persist until reset.</p><p id="aiAccuracy" class="note-block">Accuracy: NOT MEASURED. No suitably licensed and documented labelled evaluation is used, so no precision, recall or accuracy percentage is invented.</p></div>
           </div>
-          <p class="muted" id="activityStatus"></p>
-          <p class="muted">Counters store numbers only. No webpage text, image data, video frames, URLs or matched text are kept for statistics. Failed scans and unavailable captures are never counted as clean results.</p>
-        </div>
-        <div class="card">
-          <h3>Latest page workload</h3>
-          <p class="muted" id="pageWorkloadText">No page workload data yet.</p>
-          <p class="muted">Counts come from the latest content-script scheduler on one page. Numbers only: no URLs, page text, images or frames are stored. Pending or deferred work is listed separately and is not a successful scan.</p>
-        </div>
-        <div class="card" id="mediaMemoryCard">
-          <h3>Media memory retention</h3>
-          <p class="muted" id="mediaMemoryDisclosure">To re-blur flagged media immediately, PornGuard AI keeps a local <code>mediaMemory</code> record. It stores only flagged media URLs and verdict metadata (for example model, sensitivity, score and timestamp), with a maximum of 5,000 entries. Each record is considered invalid after 30 days and is removed when the cache is next loaded or accessed and a storage save completes; this is not guaranteed deletion at the exact 30-day instant if the extension is not used. It is stored in this browser profile only and is not sent anywhere by PornGuard AI. Activity counters and diagnostic exports do not include media-memory URLs. Clear it at any time from the toolbar popup with <strong>Clear media memory</strong> (message <code>forgetMemory</code>), which deletes all retained media-memory entries immediately.</p>
-        </div>
-        <div class="card">
-          <h3>Diagnostics</h3>
-          <p class="muted">The diagnostic export is privacy-safe: counts, states, build type, capability flags and error categories only. It contains no URLs, domains, keywords, page text, matched text, images or frames.</p>
-          <pre id="diagnosticPreview" class="muted" style="white-space:pre-wrap;max-height:260px;overflow:auto"></pre>
-          <div class="row">
-            <button id="diagnosticBuild">Generate preview</button>
-            <button id="diagnosticDownload" class="primary">Download diagnostic JSON</button>
-          </div>
-          <p class="muted" id="diagnosticStatus"></p>
-        </div>
-      </section>
+          <div class="card"><div class="card-heading"><div><h3>Capabilities</h3><p>Availability reflects the live extension engine.</p></div></div><div class="table-scroll" role="region" aria-label="AI capabilities" tabindex="0"><table><thead><tr><th scope="col">Capability</th><th scope="col">Status</th><th scope="col">Note</th></tr></thead><tbody id="aiCapabilities"></tbody></table></div></div>
+          <div class="card"><div class="card-heading"><div><h3>Performance</h3><p>Current engine runtime and persisted activity values</p></div></div><div class="table-scroll" role="region" aria-label="AI runtime performance" tabindex="0"><table class="metric-table"><tbody id="aiRuntimeTable"></tbody></table></div></div>
+          <details><summary>Privacy and network behavior</summary><div class="details-body"><p>Build type describes the package (model-backed or model-free). Runtime state describes the live engine. Model files in a package do not prove inference is working. AI inference is local; images, frames, page text and matched text are not uploaded to a PornGuard server and are not retained for statistics.</p><p>To classify a web image, the extension fetches it from its original media host with credentials omitted and a no-referrer policy. The original host still receives the request and may observe metadata such as the requesting IP address and media URL. It does not claim zero network communication.</p></div></details>
+        </section>
 
-      <section id="section-settings" class="hidden">
-        <h2>General Settings</h2>
-        <div class="card">
-          <p class="muted" id="settingsNotice"></p>
-          <div class="row"><label><input type="checkbox" id="setEnabled" /> Protection master switch</label></div>
-          <p class="muted">When off, website rules, keyword checks, Shorts protection and AI image checks stop. Your saved choices are kept.</p>
-          <div class="row"><label><input type="checkbox" id="setBlockAdult" /> Adult content protection (adult websites + AI picture and video checks)</label></div>
-          <div class="row"><label><input type="checkbox" id="setSafeSearch" /> Force SafeSearch on supported search engines</label></div>
-          <div class="row"><label><input type="checkbox" id="setQuotes" /> Motivational quotes on blocked pages</label></div>
-          <div class="row"><label><input type="checkbox" id="setReveal" /> Click to reveal soft (suggestive) content</label></div>
-          <div class="row">
-            <label for="setSensitivity">Sensitivity</label>
-            <select id="setSensitivity">
-              <option value="low">Low</option>
-              <option value="medium">Medium</option>
-              <option value="high">High</option>
-            </select>
-            <label for="setMode">Block style</label>
-            <select id="setMode">
-              <option value="blur">Blur</option>
-              <option value="hide">Hide</option>
-            </select>
-            <label for="setProtectionProfile">Protection profile</label>
-            <select id="setProtectionProfile">
-              <option value="balanced">Balanced</option>
-              <option value="more_protective">More protective</option>
-              <option value="custom">Custom</option>
-            </select>
+        <section id="section-activity" class="hidden" aria-labelledby="activityHeading">
+          <div class="section-heading"><div><p class="eyebrow">Runtime observations</p><h2 id="activityHeading">Activity &amp; Diagnostics</h2><p class="section-description">Counts are scan attempts—not unique media items—and failed work is never counted as a clean result.</p></div></div>
+          <div class="card"><div class="card-heading"><div><h3>Activity counters</h3><p id="activityUnit"></p></div><div class="activity-actions"><button id="activityRefresh" type="button">Refresh</button><button id="activityReset" class="danger" type="button">Reset counters</button></div></div><div class="table-scroll" role="region" aria-label="Activity counters and definitions" tabindex="0"><table class="metric-table"><thead><tr><th scope="col">Counter</th><th scope="col">Count</th><th scope="col">Definition</th></tr></thead><tbody id="activityTable"></tbody></table></div><p class="status-line" id="activityStatus" role="status" aria-live="polite"></p><p class="small-note">Reset clears the recorded activity totals and starts a new counter period. It does not change protection settings or stored media verdict memory.</p></div>
+          <div class="card"><div class="card-heading"><div><h3>Latest page workload</h3><p>Scheduler activity from the latest page snapshot</p></div></div><p class="overview-value" id="pageWorkloadText">No page workload data yet.</p><details><summary>How to read workload counts</summary><div class="details-body">Counts come from the latest content-script scheduler on one page. Numbers only: no URLs, page text, images or frames are stored. Pending or deferred work is listed separately and is not a successful scan.</div></details></div>
+          <details id="mediaMemoryCard"><summary>Media memory retention</summary><div class="details-body" id="mediaMemoryDisclosure">To re-blur flagged media immediately, PornGuard AI keeps a local <code>mediaMemory</code> record. It stores only flagged media URLs and verdict metadata (for example model, sensitivity, score and timestamp), with a maximum of 5,000 entries. Each record is considered invalid after 30 days and is removed when the cache is next loaded or accessed and a storage save completes; this is not guaranteed deletion at the exact 30-day instant if the extension is not used. It is stored in this browser profile only and is not sent anywhere by PornGuard AI. Activity counters and diagnostic exports do not include media-memory URLs. Clear it at any time from the toolbar popup with <strong>Clear media memory</strong> (message <code>forgetMemory</code>), which deletes all retained media-memory entries immediately.</div></details>
+          <div class="card" style="margin-top:15px"><div class="card-heading"><div><h3>Diagnostics</h3><p>Generate a privacy-safe support report</p></div></div><details><summary>What's included in the diagnostic export?</summary><div class="details-body">The diagnostic export contains counts, states, build type, capability flags and error categories only. It contains no URLs, domains, keywords, page text, matched text, images or frames.</div></details><pre id="diagnosticPreview" class="diagnostic-preview" aria-live="polite"></pre><div class="button-row" style="margin-top:12px"><button id="diagnosticBuild" type="button">Generate preview</button><button id="diagnosticDownload" class="primary" type="button">Download diagnostic JSON</button></div><p class="status-line" id="diagnosticStatus" aria-live="polite"></p></div>
+        </section>
+
+        <section id="section-settings" class="hidden" aria-labelledby="settingsHeading">
+          <div class="section-heading"><div><p class="eyebrow">Preferences and controls</p><h2 id="settingsHeading">General Settings</h2><p class="section-description">Manage the protection defaults used throughout the extension.</p></div></div>
+          <div class="card">
+            <p class="status-line" id="settingsNotice" role="status" aria-live="polite"></p>
+            <div class="card-heading"><div><h3>Protection controls</h3><p>Master controls and supporting site protections</p></div></div>
+            <div class="settings-grid">
+              <div class="setting-row"><input type="checkbox" id="setEnabled" /><label for="setEnabled">Protection master switch</label></div>
+              <div class="setting-row"><input type="checkbox" id="setBlockAdult" /><label for="setBlockAdult">Adult content protection (adult websites + AI picture and video checks)</label></div>
+              <div class="setting-row"><input type="checkbox" id="setSafeSearch" /><label for="setSafeSearch">Force SafeSearch on supported search engines</label></div>
+              <div class="setting-row"><input type="checkbox" id="setQuotes" /><label for="setQuotes">Motivational quotes on blocked pages</label></div>
+              <div class="setting-row"><input type="checkbox" id="setReveal" /><label for="setReveal">Click to reveal soft (suggestive) content</label></div>
+            </div>
+            <div class="divider"></div>
+            <div class="card-heading"><div><h3>Content handling</h3><p>Choose how supported images and videos are presented.</p></div></div>
+            <div class="settings-selects">
+              <div class="field"><label for="setSensitivity">Sensitivity</label><select id="setSensitivity"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></div>
+              <div class="field"><label for="setMode">Block style</label><select id="setMode"><option value="blur">Blur</option><option value="hide">Hide</option></select></div>
+              <div class="field"><label for="setProtectionProfile">Protection profile</label><select id="setProtectionProfile"><option value="balanced">Balanced</option><option value="more_protective">More protective</option><option value="custom">Custom</option></select></div>
+            </div>
+            <p class="status-line" id="settingsStatus" role="status" aria-live="polite"></p>
+            <div class="settings-note" style="margin-top:16px"><p class="muted">Timer lock blocks protected settings changes on this dashboard and the legacy page until the timer ends. Long Sentence asks for the confirmation sentence before a change that weakens protection. Ordinary viewing, navigation and read-only dashboard sections remain available. Media memory retention is disclosed on the Activity &amp; Diagnostics page and cleared from the toolbar popup.</p><button id="goOptions2" type="button">Open legacy settings</button></div>
           </div>
-          <p class="muted" id="settingsStatus"></p>
-          <p class="muted" style="margin-top:12px">Timer lock blocks protected settings changes on this dashboard and the legacy page until the timer ends. Long Sentence asks for the confirmation sentence before a change that weakens protection. Ordinary viewing, navigation and read-only dashboard sections remain available. Media memory retention is disclosed on the Activity &amp; Diagnostics page and cleared from the toolbar popup. <button id="goOptions2">Open legacy settings</button></p>
-        </div>
-      </section>
+        </section>
+      </div>
     </main>
   </div>
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script type="module" src="dashboard.js"></script>
 </body>
 </html>
