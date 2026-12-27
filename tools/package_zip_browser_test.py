@@ -155,7 +155,7 @@ async def inspect_responsive_dashboard(browser, dashboard_url):
             else:
                 mobile_tests = await browser.evaluate(
                     """(() => ({
-                      menuHidden: getComputedStyle(document.getElementById("mobileNavToggle")).display === "none",
+                      menuHidden: getComputedStyle(document.querySelector(".mobile-topbar")).display === "none",
                       sidebarSticky: getComputedStyle(document.getElementById("primaryNav")).position === "sticky"
                     }))()""",
                     session,
