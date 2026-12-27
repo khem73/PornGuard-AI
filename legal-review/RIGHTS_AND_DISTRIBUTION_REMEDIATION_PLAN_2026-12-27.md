@@ -221,3 +221,17 @@ Do not put credentials, IDs, private account records or sensitive personal detai
 - Registered legal-mail address: outstanding.
 - LB-14 remains conditional, not closed.
 - `public_distribution_authorized=false` and `training_data_cleared=false` remain unchanged.
+
+
+## 7. Contractor work order prepared — 27 December 2026
+
+Created `legal-review/CONTRACTOR_WORK_ORDER_RIGHTS_PROVENANCE_2026-12-27.md` for parent/guardian review and contractor quotations. It defines:
+- Workstream A: independent copyright/AI training-data counsel for the exact NotSoSafety Nano v0.10 FP32 artifact and defined distribution jurisdictions.
+- Workstream B: independent Git/code provenance, source similarity, third-party licensing, AGPL and SBOM audit covering the eight verified Freebuff service-identity commits.
+- Workstream C: parent/guardian-led provider records/privacy liaison, optionally performed by counsel, without further Service use or account access by the minor.
+
+The work order contains exact model/commit hashes, deliverables, written-report acceptance criteria, conflict/qualification requirements, privacy restrictions, clean-room fallback conditions, and a prohibition on unsupported clearance claims.
+
+No contractor has been contacted or engaged, no fees have been approved, and no code changes or release activities are authorized by this document. The parent/guardian must approve any engagement and all costs.
+
+The project flags remain `training_data_cleared=false` and `public_distribution_authorized=false`.
