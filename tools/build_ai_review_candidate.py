@@ -31,7 +31,7 @@ MODEL_SIZE = build.MODEL_SIZE
 EXPECTED_NOTICE_HASHES = {
     "third_party_licenses/notsosafety/LICENSE": "ae9a9240cf7e39f2e71c5127f4e7b74469b8bf6145aaadfcde8e006fa23ca56d",
     "third_party_licenses/notsosafety/NOTICE": "16863a9c8d91ef60ff8313d72cd64af56695834a9e1b7e5265c0b45c754ac307",
-    "third_party_licenses/notsosafety/CREDITS.jsonl.gz": "0bcfa6cd0e32cf296d7902d4d62450b60d7644369f375124665d0e66e3288cec",
+    "third_party_licenses/notsosafety/CREDITS.jsonl": "909c0d2c921c7f1044f92c5ef74e69c6dac345bd407c0b4639ed38131ed48fcf",
 }
 
 NOTICES = """# Third-party notices — AI-enabled review candidate
@@ -54,9 +54,13 @@ The publisher's written 22 December 2026 clarification permits this exact FP32
 export to be bundled in a public browser extension, including a paid extension,
 without royalties or separate approval:
 https://huggingface.co/NotSoCompany/notsosafety-vision-nano/discussions/1#6b2a6eb37fbb459844516feb
-The publisher states that model redistribution permission does not grant rights
-to underlying training images. The project's training-data review is not
-independently audited and remains an unresolved release gate.
+The upstream publisher credits manifest is expanded from gzip to plain UTF-8
+JSONL during model-backed staging because Edge Add-ons rejects compressed
+archive payloads inside extension packages. The original upstream archive is
+retained only in the corresponding-source ZIP for reproducible rebuilding.
+This packaging change does not alter the model or infer training-data rights.
+The project's training-data review is not independently audited and remains
+an unresolved release gate.
 
 ## ONNX Runtime Web
 Version 1.31.1, source:
@@ -388,6 +392,14 @@ def make_source_archive(ext: Path) -> dict:
         return ignored
 
     shutil.copytree(ext, source_ext, ignore=ignore)
+    # Keep the immutable upstream gzip input in the source archive only. The
+    # extension package receives the verified expanded JSONL created by
+    # build.prepare_stage(); this source-only copy allows deterministic rebuilds.
+    upstream_credits = Path(build.EXT) / "third_party_licenses" / "notsosafety" / "CREDITS.jsonl.gz"
+    if upstream_credits.is_file():
+        target_credits = source_ext / "third_party_licenses" / "notsosafety" / "CREDITS.jsonl.gz"
+        target_credits.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(upstream_credits, target_credits)
     for rel in (
         "LICENSE", "build.py", "model_approval.json",
         "tools/build_ai_review_candidate.py", "tools/ai_review_candidate_test.py",
@@ -403,7 +415,9 @@ def make_source_archive(ext: Path) -> dict:
 
 This archive contains the project source corresponding to the AI-enabled
 review-candidate ZIP. It includes the ONNX Runtime Web JavaScript loader
-modules, notices, project source, build scripts, the cat mascot master artwork,
+modules, notices, expanded JSONL credits used by the package, the original
+upstream gzip credits input for reproducible rebuilding, project source,
+build scripts, the cat mascot master artwork,
 generated mascot icon source, and model provenance evidence. It excludes only the separately licensed NotSoSafety
 ONNX model weights and ONNX Runtime Web WebAssembly binary. Their exact
 hashes, upstream revision, and licence notices are recorded in
@@ -413,7 +427,8 @@ Rebuild in a trusted environment:
 1. Install Python 3.12 or newer.
 2. Run python tools/build_ai_review_candidate.py.
 3. The build downloads the pinned model and runtime over HTTPS and verifies
-   file sizes and SHA-256 values before staging.
+   file sizes and SHA-256 values before staging. The upstream credits archive
+   is hash-checked and expanded to plain JSONL for the Edge upload ZIP.
 4. This command creates a review candidate only; it does not authorize release.
 """
     write_text(source_root / "README_CORRESPONDING_SOURCE.md", readme)
