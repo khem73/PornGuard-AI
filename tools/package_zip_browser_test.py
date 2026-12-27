@@ -254,7 +254,7 @@ async def accept_privacy_through_onboarding(browser, onboarding_url, popup_url):
     }
 
 
-async def exercise_video_frame_inference(browser, ext_id, timeout=35.0):
+async def exercise_video_frame_inference(browser, ext_id, worker_session, timeout=35.0):
     """Run benign live canvas frames through the packaged content-script video path."""
     fixture_html = b"""<!doctype html><meta charset='utf-8'><title>Local video-frame fixture</title>
     <body><main id='fixture'>Synthetic benign video fixture</main></body>"""
@@ -272,7 +272,6 @@ async def exercise_video_frame_inference(browser, ext_id, timeout=35.0):
     server_thread = threading.Thread(target=server.serve_forever, daemon=True)
     server_thread.start()
     page_target = None
-    poll_target = None
     try:
         page_url = f"http://127.0.0.1:{server.server_port}/video-fixture"
         created = await browser.send("Target.createTarget", {"url": page_url})
@@ -323,23 +322,22 @@ async def exercise_video_frame_inference(browser, ext_id, timeout=35.0):
                 or fixture.get("width", 0) < 96 or fixture.get("height", 0) < 96):
             return {"ok": False, "reason": "synthetic video fixture did not become playable", "fixture": fixture}
 
-        created = await browser.send(
-            "Target.createTarget", {"url": f"chrome-extension://{ext_id}/popup.html"}
-        )
-        poll_target = created["targetId"]
-        poll_session = await browser.attach(poll_target)
-        await browser.send("Runtime.enable", session=poll_session)
-        # Opening the extension page can background the fixture tab. The
-        # production sampler correctly pauses while document.visibilityState
-        # is hidden, so keep the synthetic video page foregrounded while we
-        # inspect storage through the attached (background) extension target.
+        # Poll from the already-attached extension service worker. Opening a
+        # popup creates/activates another target and can perturb page visibility,
+        # which is exactly what the production video sampler respects.
         await browser.send("Page.bringToFront", session=page_session)
+        page_state = await browser.evaluate(
+            "({visibility:document.visibilityState, focused:document.hasFocus(), "
+            "videoPaused:window.__pgVideoFixture.video.paused, "
+            "readyState:window.__pgVideoFixture.video.readyState})",
+            page_session,
+        )
         deadline = time.time() + timeout
         latest = None
         while time.time() < deadline:
             latest = await browser.evaluate(
                 'chrome.storage.local.get("pageWorkload").then(x => x.pageWorkload || null)',
-                poll_session,
+                worker_session,
                 timeout=5.0,
             )
             videos = latest.get("videos", []) if isinstance(latest, dict) else []
@@ -348,6 +346,7 @@ async def exercise_video_frame_inference(browser, ext_id, timeout=35.0):
                 return {
                     "ok": True,
                     "fixture": fixture,
+                    "page_state": page_state,
                     "video_telemetry": matching[-1],
                     "workload_updated_at": latest.get("updatedAt"),
                 }
@@ -357,6 +356,16 @@ async def exercise_video_frame_inference(browser, ext_id, timeout=35.0):
             "ok": False,
             "reason": "no two completed video-frame inferences were observed before timeout",
             "fixture": fixture,
+            "page_state": page_state,
+            "page_diagnostics": await browser.evaluate(
+                "({visibility:document.visibilityState, focused:document.hasFocus(), "
+                "videoCount:document.querySelectorAll('video').length, "
+                "paused:window.__pgVideoFixture.video.paused, "
+                "readyState:window.__pgVideoFixture.video.readyState, "
+                "src:window.__pgVideoFixture.video.src, "
+                "currentSrc:window.__pgVideoFixture.video.currentSrc})",
+                page_session,
+            ),
             "video_telemetry": videos[-1] if videos else None,
             "workload": latest,
         }
@@ -376,11 +385,6 @@ async def exercise_video_frame_inference(browser, ext_id, timeout=35.0):
                 pass
             try:
                 await browser.send("Target.closeTarget", {"targetId": page_target})
-            except Exception:
-                pass
-        if poll_target:
-            try:
-                await browser.send("Target.closeTarget", {"targetId": poll_target})
             except Exception:
                 pass
         server.shutdown()
@@ -508,7 +512,7 @@ async def main():
         # exact packaged extension, not a direct worker-only classify call.
         try:
             report["results"]["video_frame_inference"] = await exercise_video_frame_inference(
-                browser, ext_id
+                browser, ext_id, session
             )
         except Exception as exc:
             report["results"]["video_frame_inference"] = {
