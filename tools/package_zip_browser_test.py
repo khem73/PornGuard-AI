@@ -587,6 +587,150 @@ async def exercise_video_frame_inference(browser, ext_id, worker_session, timeou
         server_thread.join(timeout=2.0)
 
 
+
+async def exercise_dashboard_actions(browser, ext_id):
+    """Exercise dashboard refresh, diagnostics, reset, and a persisted setting in an isolated profile."""
+    created = await browser.send("Target.createTarget", {"url": f"chrome-extension://{ext_id}/dashboard.html"})
+    target_id = created["targetId"]
+    session = await browser.attach(target_id)
+    results = {
+        "overview_refresh": False,
+        "ai_refresh": False,
+        "ai_warm_button_present": False,
+        "activity_refresh": False,
+        "activity_reset": False,
+        "activity_reset_storage": False,
+        "diagnostic_preview": False,
+        "general_settings_loaded": False,
+        "general_setting_saved_and_restored": False,
+    }
+
+    async def evaluate(expression):
+        return await browser.evaluate(expression, session)
+
+    async def wait_value(expression, predicate, timeout=12.0):
+        deadline = time.time() + timeout
+        last = None
+        while time.time() < deadline:
+            try:
+                last = await evaluate(expression)
+                if predicate(last):
+                    return last
+            except Exception:
+                pass
+            await asyncio.sleep(0.2)
+        return last
+
+    try:
+        await browser.send("Runtime.enable", session=session)
+        await wait_value(
+            "document.readyState",
+            lambda value: value == "complete",
+            timeout=15.0,
+        )
+
+        # Overview refresh.
+        await evaluate('document.getElementById("ovRefresh").click()')
+        overview = await wait_value(
+            'document.getElementById("ovStatusText").textContent',
+            lambda value: isinstance(value, str) and value.strip() not in ("", "Checking protection…", "Checking..."),
+        )
+        results["overview_refresh"] = bool(overview)
+
+        # AI refresh and the actual warm-up button's availability after consent.
+        await evaluate('document.querySelector("nav button[data-section=ai]").click()')
+        ai_state = await wait_value(
+            'document.getElementById("aiRuntimeState").textContent',
+            lambda value: isinstance(value, str) and "checking" not in value.lower(),
+            timeout=20.0,
+        )
+        await evaluate('document.getElementById("aiRefresh").click()')
+        ai_refresh = await wait_value(
+            'document.getElementById("aiRuntimeState").textContent',
+            lambda value: isinstance(value, str) and "checking" not in value.lower(),
+        )
+        warm_button = await evaluate(
+            '(() => { const b=document.getElementById("aiWarmUp"); return Boolean(b && !b.disabled); })()'
+        )
+        results["ai_refresh"] = bool(ai_state and ai_refresh)
+        results["ai_warm_button_present"] = warm_button is True
+
+        # Activity refresh, preview generation, and reset. This profile is disposable.
+        await evaluate('document.querySelector("nav button[data-section=activity]").click()')
+        await evaluate('document.getElementById("activityRefresh").click()')
+        refreshed = await wait_value(
+            'document.getElementById("activityStatus").textContent',
+            lambda value: isinstance(value, str) and value.strip().startswith("Counters since "),
+        )
+        results["activity_refresh"] = bool(refreshed)
+
+        await evaluate('document.getElementById("diagnosticBuild").click()')
+        preview = await wait_value(
+            'document.getElementById("diagnosticPreview").textContent',
+            lambda value: isinstance(value, str) and value.strip().startswith("{"),
+        )
+        diagnostic_status = await evaluate('document.getElementById("diagnosticStatus").textContent')
+        results["diagnostic_preview"] = bool(preview and isinstance(diagnostic_status, str) and "generated" in diagnostic_status.lower())
+
+        await evaluate('document.getElementById("activityReset").click()')
+        reset_status = await wait_value(
+            'document.getElementById("activityStatus").textContent',
+            lambda value: isinstance(value, str) and "Activity was reset" in value,
+        )
+        reset_storage = await wait_value(
+            """chrome.storage.local.get("activity").then(({activity}) => ({
+              imagesScanned: Number(activity && activity.imagesScanned || 0),
+              imagesFlagged: Number(activity && activity.imagesFlagged || 0),
+              videoFramesScanned: Number(activity && activity.videoFramesScanned || 0),
+              failedInference: Number(activity && activity.failedInference || 0),
+              notScanned: Number(activity && activity.notScanned || 0)
+            }))""",
+            lambda value: isinstance(value, dict) and all(v == 0 for v in value.values()),
+            timeout=10.0,
+        )
+        results["activity_reset"] = bool(reset_status)
+        results["activity_reset_storage"] = isinstance(reset_storage, dict) and all(v == 0 for v in reset_storage.values())
+
+        # Save and restore one existing general setting in this disposable browser profile.
+        await evaluate('document.querySelector("nav button[data-section=settings]").click()')
+        settings_notice = await wait_value(
+            'document.getElementById("settingsNotice").textContent',
+            lambda value: isinstance(value, str) and value.strip() != "",
+        )
+        settings_state = await evaluate(
+            """chrome.storage.local.get("settings").then(({settings}) => ({
+              safeSearch: settings && settings.safeSearch !== false,
+              longSentence: settings && settings.longSentence === true,
+              lockUntil: Number(settings && settings.lockUntil || 0)
+            }))"""
+        )
+        results["general_settings_loaded"] = bool(settings_notice and isinstance(settings_state, dict))
+        if (isinstance(settings_state, dict) and not settings_state.get("longSentence")
+                and settings_state.get("lockUntil", 0) <= int(time.time() * 1000)):
+            original = bool(settings_state.get("safeSearch"))
+            await evaluate(
+                'document.getElementById("setSafeSearch").click()'
+            )
+            changed = await wait_value(
+                'chrome.storage.local.get("settings").then(({settings}) => settings && settings.safeSearch)',
+                lambda value: value is (not original),
+            )
+            # Restore the original user setting in the isolated test profile.
+            await evaluate('document.getElementById("setSafeSearch").click()')
+            restored = await wait_value(
+                'chrome.storage.local.get("settings").then(({settings}) => settings && settings.safeSearch)',
+                lambda value: value is original,
+            )
+            results["general_setting_saved_and_restored"] = (changed is (not original)) and (restored is original)
+    finally:
+        try:
+            await browser.send("Target.closeTarget", {"targetId": target_id})
+        except Exception:
+            pass
+
+    return results
+
+
 async def seed_expired_media_memory(browser, worker_session):
     """Seed one stale cache record before consent, then verify first-load cleanup."""
     script = """(async () => {
@@ -893,6 +1037,13 @@ async def main():
         except Exception as exc:
             report["results"]["warmup"] = {"error": str(exc)}
 
+        try:
+            report["results"]["dashboard_actions"] = await exercise_dashboard_actions(browser, ext_id)
+        except Exception as exc:
+            report["results"]["dashboard_actions"] = {
+                "error": f"{type(exc).__name__}: {str(exc)[:300]}"
+            }
+
     finally:
         bs.stop(browser)
         shutil.rmtree(extract_root, ignore_errors=True)
@@ -988,6 +1139,16 @@ async def main():
               and fetch_privacy.get("classification_succeeded") is True,
               json.dumps(fetch_privacy, sort_keys=True))
         check("dashboard available", report["results"].get("dashboard") is not None)
+        dashboard_actions = report["results"].get("dashboard_actions") or {}
+        for action_name in (
+            "overview_refresh", "ai_refresh", "ai_warm_button_present",
+            "activity_refresh", "activity_reset", "activity_reset_storage",
+            "diagnostic_preview", "general_settings_loaded",
+            "general_setting_saved_and_restored",
+        ):
+            check(f"dashboard action: {action_name}",
+                  dashboard_actions.get(action_name) is True,
+                  json.dumps(dashboard_actions, sort_keys=True))
         responsive = report["results"].get("dashboard_responsive") or {}
         for viewport_name in ("desktop", "tablet", "phone"):
             check(f"dashboard responsive layout and section navigation: {viewport_name}",
