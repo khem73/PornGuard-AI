@@ -212,3 +212,54 @@ The privacy notice now states the implementation accurately: the cache is limite
 The build asserts that `training_data_cleared=false` and `public_distribution_authorized=false`; the browser reports also identify the build as `REVIEW_CANDIDATE_ONLY`. The bundled domain list remains empty. Four dynamic rules do not establish comprehensive adult-domain coverage. Fixtures are harmless synthetic inputs and do not establish real-world detection accuracy.
 
 **Disposition:** exact-package build, source-map, Chrome and Edge review gates PASS for this commit. This remains a private technical review candidate only. Training-data rights, source/contributor provenance, qualified privacy/legal review, store declarations and final operator authorization remain separate and unresolved. No release, store submission or distribution authorization is granted by run #182.
+
+
+## 15. 27 December 2026 — source-level privacy corrections and media-fetch regression test
+
+GitHub Actions run #189:
+https://github.com/khem73/PornGuard-AI/actions/runs/52108948094
+
+Tested source commit:
+`45e5739c4e61d001870ee265c05dbb133ac564b9`
+
+This run validates the dashboard privacy/model/retention copy in the actual extension source and executes a live, same-host media-fetch privacy test in Chrome and Edge. The dashboard fixes are no longer build-only substitutions.
+
+| Artifact | Size | SHA-256 |
+|---|---:|---|
+| AI-enabled review candidate ZIP | 24,627,240 bytes (87 files) | `5af5a1fe5c3cee3089305f1be7618656d1def049b0c2eb060130a83dd87b02fb` |
+| Corresponding-source ZIP | 2,895,158 bytes (93 files) | `be2bf125465c94dd56694bebf900f07f63b9817cd6c0f7eba7f80f679e42ff87` |
+| Outer GitHub Actions artifact | 27,495,357 bytes | `5bea15c04b0a8163404a92ec3ee73afd334af96daefed424f8540bc6e906da23` |
+
+The exact package and source ZIPs passed CRC checks. The manifest maps all 87 package members: 85 are byte-identical to their corresponding project-source archive entries; two are separately licensed third-party binaries (the pinned NotSoSafety ONNX model and ONNX Runtime WASM). No missing source mapping or byte mismatch was found. The exact model hash remains `286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675`.
+
+| Exact-package browser check | Chrome 159.0.8154.59 | Edge 159.0.4402.55 |
+|---|---:|---:|
+| Checks passed | 33/33 | 33/33 |
+| Checks failed | 0 | 0 |
+| Console errors | 0 | 0 |
+| Privacy consent through onboarding | Pass | Pass |
+| Pinned model / WASM runtime | Pass | Pass |
+| Synthetic image inferences | 4 completed, 0 failed | 4 completed, 0 failed |
+| Synthetic video-frame inferences | 2 completed | 2 completed |
+| Dynamic rules confirmed by browser API | 4 | 4 |
+| Expired media-cache cleanup test | Pass | Pass |
+| Media fetch cookie/referrer test | Pass | Pass |
+
+### Privacy regression details
+
+- The cache test seeded a 31-day-old record in the isolated CI profile before consent. After the actual onboarding consent flow and first cache load, the record was absent from persistent extension storage (zero remaining entries).
+- The media-fetch test set a cookie on a local fixture page and confirmed that the page could read it. The extension then fetched and classified a synthetic image from that same host. The request was observed by the server and contained neither a `Cookie` nor a `Referer` header.
+- Dashboard copy now names the actual NotSoSafety Nano model, describes credential omission/no-referrer media fetching and original-host request metadata, and accurately explains expiry-on-next-cache-load/access rather than promising deletion at the exact 30-day instant.
+
+### Scope and authorization
+
+The package still contains no bundled adult-domain data: `blocklist.txt` is empty and `rules/adult.json` has zero rules. The four dynamic rules are not a default adult-domain list. The verified product scope remains supported local AI media checks plus user-configured website and keyword rules.
+
+Both package status files report `REVIEW_CANDIDATE_ONLY`. Release flags remain unchanged:
+- `training_data_cleared=false`
+- `public_distribution_authorized=false`
+- `ai_accuracy_established=false`
+
+The test fixtures are harmless synthetic content. These results establish package integration and the tested network/retention behavior; they do not establish real-world classification accuracy, comprehensive website coverage, training-data rights, independent legal/privacy approval, store compliance or production distribution authorization.
+
+**Disposition:** run #189 passes the exact-package build/source inspection and Chrome/Edge browser acceptance gates for source commit `45e5739c4e61d001870ee265c05dbb133ac564b9`. This is a technically verified private review candidate, not an authorized public release. PR #9 remains open and unmerged.
