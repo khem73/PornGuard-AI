@@ -129,6 +129,23 @@ def check_package() -> dict:
         require(provenance.get("third_party_domain_feeds_included") is False,
                 "provenance says third-party feeds were included")
 
+        dashboard_html = archive.read("dashboard.html").decode("utf-8")
+        options_html = archive.read("options.html").decode("utf-8")
+        options_js = archive.read("options.js").decode("utf-8")
+        onboarding_html = archive.read("onboarding.html").decode("utf-8")
+        require("no bundled adult-domain list in this review build" in dashboard_html,
+                "dashboard must disclose the absent bundled domain list")
+        require("AI Media and Custom Website Rules" in options_html,
+                "options page must not label the empty list as adult website blocking")
+        require("This review build has no bundled adult-domain list" in options_html,
+                "options page must disclose the absent bundled domain list")
+        require("Block known adult websites, even when the address is not on your list" not in options_html,
+                "unsupported known-domain coverage claim remains in options page")
+        require("your own blocked-site and keyword rules" in options_js,
+                "AI status text must explain the actual site-rule scope")
+        require("No default adult-domain list is bundled in this review candidate" in onboarding_html,
+                "onboarding must disclose the absent bundled domain list")
+
         assets = json.loads(archive.read("CANDIDATE_ASSET_PROVENANCE.json"))
         require(assets.get("generator") == "tools/generate_candidate_icons.py",
                 "candidate icon generator provenance missing")
