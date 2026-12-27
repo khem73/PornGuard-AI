@@ -514,10 +514,25 @@ async def main():
             except Exception as exc:
                 report["results"][f"{page_name}_controls"] = {"error": str(exc)}
 
+        # Seed a stale record in the isolated test profile before consent.
+        # The extension must not load or persist media memory before disclosure
+        # acceptance. The first consented engine-status request loads the cache,
+        # rejects the 31-day-old verdict, and schedules a storage save.
+        expiry_seed = await seed_expired_media_memory(browser, session)
+        report["results"]["media_memory_expiry_seed"] = expiry_seed
+
         # Exercise the explicit privacy-disclosure flow before invoking AI.
         report["results"]["privacy_consent"] = await accept_privacy_through_onboarding(
             browser, onboarding_url, popup_url
         )
+        await asyncio.sleep(2.0)  # cache cleanup is debounced by MEMORY_SAVE_MS
+        expiry_state = await inspect_expired_media_memory(
+            browser, popup_url, (expiry_seed or {}).get("key", "https://expiry-fixture.invalid/expired-image.png")
+        )
+        report["results"]["media_memory_expiry"] = {
+            "seed": expiry_seed,
+            "persisted_after_first_consent_load": expiry_state,
+        }
 
         # Verify that accepting consent actually installs network rules. The
         # initial UI snapshots above are intentionally pre-consent and cannot
@@ -669,6 +684,16 @@ async def main():
     check("privacy disclosure reviewed and accepted through onboarding UI",
           isinstance(report["results"].get("privacy_consent"), dict)
           and report["results"]["privacy_consent"].get("ok") is True)
+    expiry = report["results"].get("media_memory_expiry") or {}
+    expiry_seed = expiry.get("seed") or {}
+    expiry_saved = expiry.get("persisted_after_first_consent_load") or {}
+    check("expired media-cache record is pruned after consented first load",
+          expiry_seed.get("seeded") is True
+          and isinstance(report["results"].get("privacy_consent"), dict)
+          and report["results"]["privacy_consent"].get("ok") is True
+          and expiry_saved.get("hasExpiredEntry") is False
+          and expiry_saved.get("entryCount") == 0,
+          json.dumps(expiry, sort_keys=True))
     protection = report["results"].get("protection_runtime")
     check("network protection rules installed after consent",
           isinstance(protection, dict)
