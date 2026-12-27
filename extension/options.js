@@ -587,6 +587,36 @@ setInterval(() => {
   else if (locked) render();
 }, 15000);
 
+// ------------------------------------------------------- settings navigation
+(function bindSettingsNavigation() {
+  const links = Array.from(document.querySelectorAll(".section-nav a[href^='#']"));
+  if (!links.length) return;
+  const activate = (targetId) => {
+    for (const link of links) {
+      const active = link.getAttribute("href") === `#${targetId}`;
+      if (active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  };
+  links.forEach((link) => link.addEventListener("click", () => {
+    const id = link.getAttribute("href").slice(1);
+    activate(id);
+  }));
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+      if (visible[0]) activate(visible[0].target.id);
+    }, { rootMargin: "-16% 0px -68% 0px", threshold: [0, 0.15, 0.4, 0.7] });
+    for (const link of links) {
+      const target = document.getElementById(link.getAttribute("href").slice(1));
+      if (target) observer.observe(target);
+    }
+  }
+  const firstTarget = links[0].getAttribute("href").slice(1);
+  activate(firstTarget);
+})();
+
 // ------------------------------------------------------------------- init
 
 async function init() {
