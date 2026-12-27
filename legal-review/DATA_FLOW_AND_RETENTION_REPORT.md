@@ -2,7 +2,7 @@
 
 Date: 27 December 2026  
 Scope: PornGuard AI 0.16.0 AI-enabled review candidate; source commit
-`e3edce9670917c57142274bd93d90084d19405b2`  
+`45e5739c4e61d001870ee265c05dbb133ac564b9`  
 Status: Source-code reconciliation for the exact review candidate. Not an
 independent privacy review, legal opinion, operator commitment or release
 approval.
@@ -31,7 +31,7 @@ absolute privacy or zero data processing.
 
 - The background worker retrieves image bytes from the media URL for local
   classification.
-- The request uses `fetch(imageUrl, { credentials: "omit" })`.
+- The request uses `fetch(imageUrl, { credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store" })`.
 - The extension does not add browser cookies or authentication headers to
   that fetch. The original media host still receives a normal request and can
   observe request metadata such as the requesting IP address and URL.
