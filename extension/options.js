@@ -462,23 +462,25 @@ async function showEngine() {
   $("fReveal").disabled = lockedNow || !aiAvailable;
   $("fAiSiteExit").disabled = lockedNow || !aiAvailable;
   if (status.state === "operational") {
-    $("stateText").textContent = `AI ready · ${engine.remembered || 0} flagged items remembered`;
-    $("adultDesc").textContent = "Blur nudity and soft porn in pictures and videos. The AI runs on this device.";
+    $("stateText").textContent = `Protection active · ${engine.remembered || 0} flagged items remembered`;
+    $("adultDesc").textContent = "Supported images and video frames are checked locally.";
+  } else if (status.state === "model_free") {
+    $("stateText").textContent = "Protection active · image checks unavailable in this build";
+    $("adultDesc").textContent =
+      "Image checks are unavailable in this build. Your custom website and keyword rules still work; pictures and videos are not checked.";
+  } else if (status.state === "ai_unavailable") {
+    $("stateText").textContent = "Protection active · image checks unavailable";
+    $("adultDesc").textContent =
+      "Image checks cannot run in this browser session. Website and keyword rules still work.";
+  } else if (status.state === "partial") {
+    $("stateText").textContent = "Protection partially available";
+    $("adultDesc").textContent = "Protection is partial. Some site rules or image checks are limited.";
+  } else if (status.state === "disabled") {
+    $("stateText").textContent = "Protection off";
+    $("adultDesc").textContent = "Protection is off. Site rules and image checks are paused.";
   } else {
-    $("stateText").textContent = status.text;
-    if (status.state === "model_free") {
-      $("adultDesc").textContent =
-        "AI image detection is unavailable in this build. Site and keyword filtering still work; pictures and videos are not checked.";
-    } else if (status.state === "ai_unavailable") {
-      $("adultDesc").textContent =
-        "The AI cannot run here. Site blocking still works; pictures and videos are not checked.";
-    } else if (status.state === "partial") {
-      $("adultDesc").textContent = "Protection is partial. Some site rules or image checks are limited.";
-    } else if (status.state === "disabled") {
-      $("adultDesc").textContent = "Protection is off. No sites are blocked and pictures are not checked.";
-    } else {
-      $("adultDesc").textContent = "Blur nudity and soft porn in pictures and videos. The AI runs on this device.";
-    }
+    $("stateText").textContent = "Checking protection…";
+    $("adultDesc").textContent = "Supported images and video frames are checked locally when available.";
   }
   return status.done;
 }

@@ -115,7 +115,7 @@
             <div class="title"><span class="ico">🔞</span><h3>Adult Website Blocking</h3></div>
             <label class="switch"><input type="checkbox" id="fAdult" aria-label="Adult website blocking" /><span></span></label>
           </div>
-          <p>Block known adult websites, even when the address is not on your list. The AI also checks the pictures on a new site.</p>
+          <p>This review build has no bundled adult-domain list. Add specific hosts in Website Rules below. Supported images and video frames are checked locally when available.</p>
         </div>
 
         <div class="card">
@@ -289,9 +289,9 @@
 
     <div class="toast" id="toast"></div>
 
-    <div class="modal" id="modal" hidden>
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalHeading" hidden>
       <div class="modal-box">
-        <h3>Type to confirm</h3>
+        <h3 id="modalHeading">Type to confirm</h3>
         <p>Type this sentence to turn off protection:</p>
         <code id="sentenceText">I choose to protect myself.</code>
         <input type="text" id="sentenceInput" placeholder="Type the sentence" autocomplete="off" />
