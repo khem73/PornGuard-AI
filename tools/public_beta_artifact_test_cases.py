@@ -374,3 +374,57 @@ case("real zip passes (positive)", cpos, expect_fail=False)
 
 print("\nRESULT: " + str(passed) + " passed, " + str(failed) + " failed")
 sys.exit(0 if failed == 0 else 1)
+
+
+// 17. Removing the visible-text warning must be rejected even when all ZIP hashes are valid.
+def c17(tmpdir):
+    out_zip = os.path.join(tmpdir, "test.zip")
+    dashboard = REAL_MEMBERS.get("dashboard.html")
+    if dashboard is None:
+        raise RuntimeError("dashboard.html missing from baseline fixture")
+    original = dashboard.decode("utf-8")
+    required_warning = "Visible-text scanning is off by default."
+    if original.count(required_warning) != 1:
+        raise RuntimeError("expected exactly one visible-text default warning")
+    mutated = original.replace(required_warning, "Visible-text scanning is a configurable option.", 1).encode("utf-8")
+    with zipfile.ZipFile(out_zip, "w", zipfile.ZIP_DEFLATED) as zout:
+        for name, data in REAL_MEMBERS.items():
+            zout.writestr(name, mutated if name == "dashboard.html" else data)
+
+    with open(REAL_MANIFEST, encoding="utf-8") as fh:
+        manifest = json.load(fh)
+    with open(out_zip, "rb") as fh:
+        manifest["archive_sha256"] = hashlib.sha256(fh.read()).hexdigest()
+    manifest["archive_file_count"] = len(REAL_MEMBERS)
+    member_entries = manifest.get("members")
+    if member_entries is None:
+        member_entries = manifest.get("files")
+    if not isinstance(member_entries, list):
+        raise RuntimeError("build manifest has no members/files list")
+    updated_entries = []
+    for entry in member_entries:
+        path = entry.get("path") if isinstance(entry, dict) else entry
+        if path not in REAL_MEMBERS:
+            raise RuntimeError(f"manifest references unknown archive member: {path}")
+        if isinstance(entry, dict):
+            item = dict(entry)
+            data = mutated if path == "dashboard.html" else REAL_MEMBERS[path]
+            item["size"] = len(data)
+            item["sha256"] = hashlib.sha256(data).hexdigest()
+            updated_entries.append(item)
+        else:
+            updated_entries.append(entry)
+    if "members" in manifest:
+        manifest["members"] = updated_entries
+    else:
+        manifest["files"] = updated_entries
+    manifest_path = os.path.join(tmpdir, "test-build-manifest.json")
+    with open(manifest_path, "w", encoding="utf-8") as fh:
+        json.dump(manifest, fh)
+    return out_zip, manifest_path
+
+case(
+    "c17: missing visible-text privacy warning rejected with valid package hashes",
+    c17,
+    expected_failure_text="FAIL visible-text scan warning is present beside keyword controls",
+)
