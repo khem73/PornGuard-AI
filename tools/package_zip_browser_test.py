@@ -1399,7 +1399,7 @@ async def inspect_brand_assets(extension_dir):
             continue
         with open(path, "rb") as fh:
             header = fh.read(24)
-        valid_png = len(header) == 24 and header[:8] == b"\\x89PNG\\r\\n\\x1a\\n" and header[12:16] == b"IHDR"
+        valid_png = len(header) == 24 and header[:8] == b"\x89PNG\r\n\x1a\n" and header[12:16] == b"IHDR"
         dimensions = struct.unpack(">II", header[16:24]) if valid_png else (0, 0)
         icons[filename] = {
             "ok": bool(valid_png and dimensions == (expected, expected)),
