@@ -51,3 +51,38 @@ No flag has been changed. This is an evidence audit, not a legal opinion or rele
 - Publisher's written model-redistribution clarification recorded in `model_approval.json`: https://huggingface.co/NotSoCompany/notsosafety-vision-nano/discussions/1#6b2a6eb37fbb459844516feb
 - Project's prior dated rights ledger: `V027_CURRENT_MODEL_RIGHTS_STATUS.md`
 - Project's separate provider release-gate specification: `V027_PROVIDER_RELEASE_GATES.md`
+
+## Addendum — public model-version reconciliation (2026-12-27)
+
+A fresh public-source check found a version/provenance mismatch that must be
+resolved before treating the exact Nano training lineage as established:
+
+- The currently exposed public Nano model card identifies the published Nano
+  artifact as `v0.9-preview`, training run `s1-v3-nano-convnext`, and describes
+  the earlier 493,051-image corpus.
+- The currently exposed public Small model card identifies `v0.10-preview`
+  and `s1-v5.1-small`, and describes a 514,070-image corpus. It does not
+  identify the Nano run `s1-v5.1-nano` as an independently documented public
+  artifact or provide that Nano run's item-level manifest.
+- The project's `model_approval.json` records Nano `v0.10-preview`, revision
+  `2b91a4a71e722fd2029d9a6d06f63022a8750fe5`, and the FP32 ONNX hash
+  `286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675`.
+  This project record and the publisher's written redistribution clarification
+  are positive evidence for the selected model-file redistribution claim, but
+  the current public Nano card does not independently reconcile that revision
+  with the public v0.9 Nano release.
+
+Required publisher clarification: confirm that the exact revision and ONNX
+hash above are genuinely the publisher's v0.10-preview Nano artifact; provide
+the exact `s1-v5.1-nano` training run identifier, teacher revision, source
+inventory and dataset versions; and explain how that run relates to the
+published `s1-v5.1-small` corpus. Until that primary evidence is supplied,
+do not transfer the Small corpus disclosures to Nano or claim Nano's exact
+training-data provenance is verified.
+
+Primary public references checked on 2026-12-27:
+- https://huggingface.co/NotSoCompany/notsosafety-vision-nano
+- https://huggingface.co/NotSoCompany/notsosafety-vision-small
+
+This addendum does not change `training_data_cleared` or
+`public_distribution_authorized`; both remain false.
