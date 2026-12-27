@@ -141,3 +141,38 @@ No external email, legal agreement, permission, store submission, public release
 **NO-GO for production distribution and store submission at this time.**
 
 The AI-enabled technical review candidate has passed build, exact-package/source, Chrome, and Edge gates. Production distribution still requires closure of the applicable training-data, contributor/contractor, source-similarity, privacy, security, disclosure, and adult operator authorization gates.
+
+
+## 13. 27 December 2026 — exact-package acceptance and scope-disclosure update
+
+GitHub Actions run #178:
+https://github.com/khem73/PornGuard-AI/actions/runs/52066490098
+
+Exact model-backed package SHA-256:
+`e8fb7308f95ad53479ebbbc93681ff91612dd84fe9bedd579eca6ba6b4152646`
+
+| Check | Chrome 159.0.8154.59 | Edge 159.0.4402.55 |
+|---|---:|---:|
+| Exact-package checks | 31/31 PASS | 31/31 PASS |
+| Privacy disclosure accepted through onboarding UI | PASS | PASS |
+| Dynamic rules reported by extension | 4 | 4 |
+| Dynamic rules confirmed by browser DNR API | 4 | 4 |
+| Adult ruleset file packaged | Empty (0 rules) | Empty (0 rules) |
+| Bundled domain-list size | 0 | 0 |
+| Pinned model initialized | PASS (377 ms) | PASS (350 ms) |
+| Synthetic image inferences | 4 complete, 0 failed | 4 complete, 0 failed |
+| Synthetic video frames | 2 complete, 0 failed | 2 complete, 0 failed |
+| ONNX Runtime execution provider | WASM | WASM |
+
+The browser reports confirm that privacy consent was accepted, four dynamic network rules were installed, and the packaged static ruleset identifier was enabled. The static ruleset file and packaged blocklist are intentionally empty in this candidate, so this is **not evidence of a bundled adult-domain database or comprehensive site coverage**. The candidate's supported scope is local AI media checks plus user-configured website and keyword rules.
+
+A product-copy defect was corrected in the candidate builder: dashboard, options, and onboarding text now explicitly disclose the absent bundled domain list and no longer claim that known adult websites are automatically blocked. Exact-package tests now enforce those disclosures.
+
+These tests use harmless synthetic fixtures. They do not establish real-world classification accuracy, false-positive/false-negative rates, comprehensive website coverage, or store readiness.
+
+Release flags remain unchanged:
+- `public_distribution_authorized=false`
+- `training_data_cleared=false`
+- `ai_accuracy_established=false`
+
+Run #178 is technical acceptance evidence only; public distribution remains NO-GO.
