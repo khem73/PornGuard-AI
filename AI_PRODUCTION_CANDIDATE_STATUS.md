@@ -176,3 +176,39 @@ Release flags remain unchanged:
 - `ai_accuracy_established=false`
 
 Run #178 is technical acceptance evidence only; public distribution remains NO-GO.
+
+
+## 14. 27 December 2026 — retention-disclosure correction and exact-package revalidation
+
+GitHub Actions run #182:
+https://github.com/khem73/PornGuard-AI/actions/runs/52105774812
+
+Tested source commit:
+`e3edce9670917c57142274bd93d90084d19405b2`
+
+This run validates the corrected privacy retention wording and its regression assertions, plus the background-worker comment correction. It rebuilt the same model-backed 0.16.0 review-candidate profile and tested the exact resulting ZIP in Chrome and Edge.
+
+| Artifact | Size | SHA-256 |
+|---|---:|---|
+| AI-enabled review candidate ZIP | 24,627,086 bytes (87 files) | `8182fba1b84e159872b91f4c2aea089b1a3fb3cc092b352137fbb6d9e38f42d5` |
+| Corresponding-source ZIP | 2,894,757 bytes (93 files) | `fe14be9b907e3b0a0567beef9f9f7a613974fff797453e5ec974f001fd09fcda` |
+| Outer GitHub Actions artifact | 27,494,745 bytes | `cdb4195d59e205c46fba5cdffe7c54bea61629962b7051320b13c78150a1648d` |
+
+The package manifest maps all 87 packaged paths. The downloaded package and corresponding-source ZIP both passed ZIP CRC checks. An independent local comparison found 85 byte-identical project-source mappings and two separately licensed third-party binary mappings (the pinned model and ONNX Runtime WASM); no missing package member or source-hash mismatch was found.
+
+| Exact-package browser check | Chrome 159.0.8154.59 | Edge 159.0.4402.55 |
+|---|---:|---:|
+| Checks passed | 31/31 | 31/31 |
+| Checks failed | 0 | 0 |
+| Console errors | 0 | 0 |
+| Pinned model loaded | Pass | Pass |
+| Synthetic image inferences | 4 completed, 0 failed | 4 completed, 0 failed |
+| Synthetic video frame inferences | Pass | Pass |
+| Privacy disclosure accepted through onboarding | Pass | Pass |
+| Dynamic rules confirmed by browser API | 4 | 4 |
+
+The privacy notice now states the implementation accurately: the cache is limited to 5,000 flagged-media records; a verdict is no longer reused after 30 days; expired entries are pruned on the next cache load/access when a save occurs. It explicitly does **not** promise deletion at the exact 30-day instant. The regression test checks those statements against the source's expiry/cleanup wiring and the manual clear handler.
+
+The build asserts that `training_data_cleared=false` and `public_distribution_authorized=false`; the browser reports also identify the build as `REVIEW_CANDIDATE_ONLY`. The bundled domain list remains empty. Four dynamic rules do not establish comprehensive adult-domain coverage. Fixtures are harmless synthetic inputs and do not establish real-world detection accuracy.
+
+**Disposition:** exact-package build, source-map, Chrome and Edge review gates PASS for this commit. This remains a private technical review candidate only. Training-data rights, source/contributor provenance, qualified privacy/legal review, store declarations and final operator authorization remain separate and unresolved. No release, store submission or distribution authorization is granted by run #182.
