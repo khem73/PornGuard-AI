@@ -1386,7 +1386,7 @@ async def inspect_expired_media_memory(browser, popup_url, key):
     return await read_text_page(browser, popup_url, script)
 
 
-async def inspect_brand_assets(extension_dir):
+def inspect_brand_assets(extension_dir):
     """Verify the packaged cat-mark family and its placement on branded pages."""
     import struct
 
@@ -1458,7 +1458,7 @@ async def inspect_brand_assets(extension_dir):
     }
 
 
-def main():
+async def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--zip", required=True)
     parser.add_argument("--browser", choices=sorted(bs.BROWSER_PATHS), default="edge")
