@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "last_updated": "2026-12-24",
+  "last_updated": "2026-12-27",
   "working_branch": "work/ai-production-candidate-20261224",
   "candidate": {
     "name": "PornGuard AI 0.16.0 AI-enabled review candidate",
@@ -31,8 +31,8 @@
     },
     {
       "id": "LB-02",
-      "status": "OPEN — INDEPENDENT THIRD-PARTY EVIDENCE REQUIRED",
-      "description": "Training-data provenance and upstream image rights have not been independently audited. The publisher's model redistribution permission does not grant rights to every training image."
+      "status": "OPEN — EXACT-RUN DOSSIER REQUEST PREPARED; INDEPENDENT WRITTEN REVIEW NOT OBTAINED",
+      "description": "The exact Nano v0.10 training-run rights dossier is still incomplete. The project has prepared a run-specific publisher request and independent-counsel brief. Manifest/credits reconciliation still identifies missing e621/Danbooru records, incomplete synthetic provenance, dataset-level-only licence evidence, possible NC/ND and CC BY-SA issues, and missing teacher/student lineage. No publisher dossier response or independent written legal assessment has been received. Model-export redistribution permission remains separately closed under LB-01."
     },
     {
       "id": "LB-03",
@@ -177,10 +177,25 @@
     "last_reviewed": "2026-12-27",
     "report": "legal-review/RIGHTS_AND_DISTRIBUTION_REMEDIATION_PLAN_2026-12-27.md",
     "training_data": {
-      "status": "OPEN_EVIDENCE_REQUIRED",
+      "status": "OPEN_PUBLISHER_DOSSIER_REQUEST_PREPARED_AND_COUNSEL_BRIEF_READY",
       "immediate_action": "Obtain exact s1-v5.1-nano run-level inventory, per-source rights/legal-basis evidence, full teacher/student lineage, synthetic provenance, opt-out/removal policy, and independent written rights review.",
       "fallback": "Exclude model from a separately scoped model-free artifact and mark model rights not applicable for that artifact only; do not mark project-wide training_data_cleared true.",
-      "note": "Publisher's current Nano v0.11-preview public card still lists e621 and Danbooru; switching versions alone does not close this blocker."
+      "note": "These are preparation steps only. No legal conclusion, publisher answer, independent engagement, or clearance has been created. training_data_cleared remains false.",
+      "publisher_request_doc": "legal-review/NOTSOSAFETY_V010_PUBLISHER_DOSSIER_REQUEST_2026-12-27.md",
+      "publisher_request_status": "FOLLOW_UP_DRAFT_PREPARED_IN_GMAIL_NOT_SENT",
+      "counsel_brief": "legal-review/NOTSOSAFETY_V010_INDEPENDENT_COUNSEL_BRIEF_2026-12-27.md",
+      "independent_review_status": "NOT_ENGAGED_NO_WRITTEN_OPINION_OBTAINED",
+      "potential_independent_review_intake": "ILS Law College Centre for Technology, IP and Media / IP Clinic; suitability, independence, fee and cross-border scope unverified",
+      "current_evidence_gaps": [
+        "Exact s1-v5.1-nano inventory and versioned source records",
+        "e621 and Danbooru use or non-use confirmation and corresponding rights records",
+        "Synthetic/rendered asset provenance and generation model licences",
+        "Source/item-level restrictions and NC/ND filtering evidence",
+        "CC BY-SA model-weight implications",
+        "Complete teacher/student distillation lineage and upstream rights",
+        "Opt-out, removal, unlearning and downstream notice procedure",
+        "Independent qualified written assessment for actual distribution jurisdictions"
+      ]
     },
     "public_distribution": {
       "status": "OPEN_ADULT_OPERATOR_AND_DEPENDENT_GATES_REQUIRED",
