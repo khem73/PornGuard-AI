@@ -162,6 +162,14 @@ def write_text(path: Path, value: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(value, encoding="utf-8", newline="\n")
 
+def replace_exactly_once(path: Path, old: str, new: str) -> None:
+    current = path.read_text(encoding="utf-8")
+    count = current.count(old)
+    if count != 1:
+        raise RuntimeError(f"expected exactly one UI disclosure string in {path}, found {count}: {old!r}")
+    write_text(path, current.replace(old, new))
+
+
 def require_file(path: Path) -> None:
     if not path.is_file():
         raise FileNotFoundError(f"required file missing: {path}")
@@ -232,6 +240,49 @@ def prepare_ai_candidate() -> Path:
         "third_party_domain_feeds_included": False,
         "default_domain_list_included": False,
     }, indent=2) + "\n")
+
+    # Do not let this no-default-domain review build imply that it ships a
+    # known-adult-domain database. Keep the UI precise about the actual scope.
+    replace_exactly_once(
+        ext / "dashboard.html",
+        "Adult content protection (adult websites + AI picture and video checks)",
+        "AI media checks + your own site/keyword rules (no bundled adult-domain list in this review build)",
+    )
+    replace_exactly_once(
+        ext / "options.html",
+        "<h3>Adult Website Blocking</h3>",
+        "<h3>AI Media and Custom Website Rules</h3>",
+    )
+    replace_exactly_once(
+        ext / "options.html",
+        'aria-label="Adult website blocking"',
+        'aria-label="AI media and custom website rules"',
+    )
+    replace_exactly_once(
+        ext / "options.html",
+        "Block known adult websites, even when the address is not on your list. The AI also checks the pictures on a new site.",
+        "This review build has no bundled adult-domain list. AI checks supported images and video frames locally; add your own blocked websites and keywords for site rules.",
+    )
+    replace_exactly_once(
+        ext / "options.js",
+        "Blur nudity and soft porn in pictures and videos. The AI runs on this device.",
+        "AI checks supported images and video frames locally. This review build has no bundled adult-domain list; use your own blocked-site and keyword rules for website filtering.",
+    )
+    replace_exactly_once(
+        ext / "options.js",
+        "AI image detection is unavailable in this build. Site and keyword filtering still work; pictures and videos are not checked.",
+        "AI image detection is unavailable in this build. Your own blocked-site and keyword rules still work; this review build has no bundled adult-domain list.",
+    )
+    replace_exactly_once(
+        ext / "options.js",
+        "The AI cannot run here. Site blocking still works; pictures and videos are not checked.",
+        "The AI cannot run here. Your own blocked-site and keyword rules still work; this review build has no bundled adult-domain list.",
+    )
+    replace_exactly_once(
+        ext / "options.js",
+        "Protection is off. No sites are blocked and pictures are not checked.",
+        "Protection is off. Your custom site rules and AI media checks are paused.",
+    )
 
     for rel in (
         "third_party_licenses/oisd-LICENSE.txt",
