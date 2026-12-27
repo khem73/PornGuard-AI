@@ -128,3 +128,22 @@ Do not publish, upload to an extension store, make a public model-backed ZIP
 available, or advertise commercial availability until every mandatory item in
 RELEASE_CHECKLIST.md and RELEASE_READINESS_REGISTER.md has evidence and the
 required adult/legal review has been completed.
+
+
+## Current 0.16.0 website-blocking scope — 27 December 2026
+
+The model-backed 0.16.0 review candidate intentionally includes **no bundled
+default adult-domain database**. The package has an empty blocklist, an empty
+adult DNR ruleset, and no third-party domain feeds. This is an explicit
+product-scope decision, not a missing download.
+
+Website filtering is limited to website block/allow entries and keyword rules
+created by the user. A fresh install does not automatically block websites
+from a packaged default catalogue. Supported images and sampled video frames
+may be checked locally when the AI runtime is available and the privacy
+disclosure has been accepted. AI media checks are separate from website rules
+and do not provide comprehensive site coverage.
+
+See extension/PRODUCT_SCOPE.md. The exact package and all listing materials
+must retain this limitation. Do not claim a preloaded domain list,
+comprehensive domain coverage, or universal protection.
