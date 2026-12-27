@@ -120,3 +120,24 @@ A policy page is a requirement source, not an approval for this product.
 - `training_data_cleared=false` — correct for the current model-backed project candidate.
 - `public_distribution_authorized=false` — correct while the dependent blockers and adult-operator decision remain open.
 - No release, store submission, merge, or authorization is created by this plan.
+
+
+## 4. Implementation log — 27 December 2026
+
+The Route A preparation work has been implemented on the review branch:
+
+- Created `legal-review/NOTSOSAFETY_V010_PUBLISHER_DOSSIER_REQUEST_2026-12-27.md`, a run-specific request covering inventory/counts, e621/Danbooru, synthetic provenance, item-level restrictions, CC BY-SA, teacher/student lineage, legal basis and opt-out/removal handling.
+- Created `legal-review/NOTSOSAFETY_V010_INDEPENDENT_COUNSEL_BRIEF_2026-12-27.md`, identifying the exact model hash, current evidence, unresolved questions, primary statute references and required contents/independence of the written opinion.
+- Saved a Gmail follow-up draft to `optout@notsocompany.com`. **It has not been sent.** The earlier 26 December request remains the last sent request; no response was found in the reviewed mailbox thread.
+- Identified ILS Law College's Centre for Technology, IP and Media / IP Clinic as a possible Pune intake point. Its published page describes consultancy through an IP Clinic and lists telephone numbers, but suitability, fees, conflict clearance, availability and cross-border competence have not been confirmed. No engagement has been made.
+- Updated `FINAL_MASTER_BLOCKER_REGISTER.json` to record these preparation steps.
+
+### Evidence and authority boundaries
+
+The publisher's existing response closes only the pinned ONNX model-file redistribution permission. It expressly does not grant rights to underlying images. The new request does not presume the publisher owns those rights. The independent-counsel brief cites official statutory starting points for India, the EU, the UK and the US so the reviewer can analyse each applicable jurisdiction; those references are not a project legal opinion.
+
+### Status after implementation
+
+- `training_data_cleared=false` — unchanged; no exact-run publisher dossier or independent written opinion has been obtained.
+- `public_distribution_authorized=false` — unchanged; dependent rights, privacy, operator and release approvals remain outstanding.
+- No email sent, legal engagement entered, repository merge performed, or release/store submission authorized.
