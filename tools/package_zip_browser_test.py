@@ -608,6 +608,10 @@ async def exercise_dashboard_actions(browser, ext_id):
     async def evaluate(expression):
         return await browser.evaluate(expression, session)
 
+    async def open_section(name):
+        name_json = json.dumps(name)
+        return await evaluate(f"document.querySelector('nav button[data-section={name_json}]').click()")
+
     async def wait_value(expression, predicate, timeout=12.0):
         deadline = time.time() + timeout
         last = None
@@ -643,7 +647,7 @@ async def exercise_dashboard_actions(browser, ext_id):
         results["overview_refresh"] = bool(overview)
 
         # AI refresh and the actual warm-up button's availability after consent.
-        await evaluate('document.querySelector("nav button[data-section=ai]").click()')
+        await open_section("ai")
         ai_state = await wait_value(
             'document.getElementById("aiRuntimeState").textContent',
             lambda value: isinstance(value, str) and "checking" not in value.lower(),
@@ -661,7 +665,7 @@ async def exercise_dashboard_actions(browser, ext_id):
         results["ai_warm_button_present"] = warm_button is True
 
         # Activity refresh, preview generation, and reset. This profile is disposable.
-        await evaluate('document.querySelector("nav button[data-section=activity]").click()')
+        await open_section("activity")
         await evaluate('document.getElementById("activityRefresh").click()')
         refreshed = await wait_value(
             'document.getElementById("activityStatus").textContent',
@@ -697,7 +701,7 @@ async def exercise_dashboard_actions(browser, ext_id):
         results["activity_reset_storage"] = isinstance(reset_storage, dict) and all(v == 0 for v in reset_storage.values())
 
         # Save and restore one existing general setting in this disposable browser profile.
-        await evaluate('document.querySelector("nav button[data-section=settings]").click()')
+        await open_section("settings")
         settings_notice = await wait_value(
             'document.getElementById("settingsNotice").textContent',
             lambda value: isinstance(value, str) and value.strip() != "",
@@ -1466,9 +1470,14 @@ async def main():
 
         try:
             report["results"]["dashboard_actions"] = await exercise_dashboard_actions(browser, ext_id)
-            report["results"]["dashboard_feature_controls"] = await exercise_dashboard_feature_controls(browser, ext_id)
         except Exception as exc:
             report["results"]["dashboard_actions"] = {
+                "error": f"{type(exc).__name__}: {str(exc)[:300]}"
+            }
+        try:
+            report["results"]["dashboard_feature_controls"] = await exercise_dashboard_feature_controls(browser, ext_id)
+        except Exception as exc:
+            report["results"]["dashboard_feature_controls"] = {
                 "error": f"{type(exc).__name__}: {str(exc)[:300]}"
             }
 
