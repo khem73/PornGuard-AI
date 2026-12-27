@@ -91,8 +91,8 @@
     },
     {
       "id": "LB-14",
-      "status": "CONDITIONAL — FILE-LEVEL PROVENANCE AUDIT EXISTS; LINE-LEVEL ORIGIN UNKNOWN",
-      "description": "File-level Git/AI-tool provenance evidence exists. Git metadata cannot reconstruct exact line-level authorship or establish copyright ownership."
+      "status": "CONDITIONAL — EIGHT SERVICE-IDENTITY COMMITS VERIFIED; LINE-LEVEL AND SESSION PROVENANCE OPEN",
+      "description": "GitHub metadata was fetched for eight commits and identifies Freebuff as author and committer on each; five messages explicitly say Generated with Freebuff and include a Freebuff co-author line. The commits include AI pipeline/orchestration/policy files and supporting tests/reports. This verifies Git attribution only, not account identity, session provenance, line-level origin, ownership or absence of third-party content. See legal-review/FREEBUFF_COMMIT_PROVENANCE_AND_GUARDIAN_RECORDS_REQUEST_2026-12-27.md."
     },
     {
       "id": "LB-15",
@@ -236,6 +236,18 @@
         "No separate agreement absence has been confirmed"
       ],
       "flags_unchanged": true
+    },
+    "freebuff_commit_provenance": {
+      "report": "legal-review/FREEBUFF_COMMIT_PROVENANCE_AND_GUARDIAN_RECORDS_REQUEST_2026-12-27.md",
+      "commits_verified": 8,
+      "git_author_committer": "Freebuff on all eight commits",
+      "generated_with_freebuff_message": 5,
+      "project_repo": "khem73/PornGuard-AI",
+      "repository_connection": "UNKNOWN — provider account/workspace records required",
+      "ai_training_feature_use": "UNKNOWN — session/model-feature records required",
+      "historical_terms": "BOT REPORTS SAME OUTPUT OWNERSHIP SENTENCE IN 2026-09-02, 2026-11-12 AND 2026-12-26 VERSIONS; EXACT ARCHIVED COPIES AND FEATURE TERMS NOT PROVIDED",
+      "separate_agreement": "UNKNOWN — provider team response pending",
+      "next_action": "A parent/guardian must handle the provider's 18+ and under-18 data process; no further service use, account access, or identity/account workaround. Ask for a provider-approved records/privacy request process."
     }
   }
 }
