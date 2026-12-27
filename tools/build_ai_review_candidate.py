@@ -141,8 +141,13 @@ Build profile: model-backed, no-default-domain-feed
 - Retains the existing AI orchestration, evidence validation, moderation
   policy, media scanning, video sampling, and user-configured site/keyword
   controls.
-- Removes all bundled adult-domain data: blocklist.txt is empty and
-  rules/adult.json contains an empty array.
+- Implements an intentional product-scope decision: no preloaded adult-domain
+  database is included. The packaged blocklist.txt is empty, rules/adult.json
+  is an empty array, the adult DNR ruleset is disabled, and no third-party
+  domain feeds are shipped.
+- Website filtering is limited to user-created website block/allow rules and
+  user-created keyword rules. The limitation is stated in onboarding, the
+  dashboard, Settings, and PRODUCT_SCOPE.md.
 - Removes unused OISD and StevenBlack licence files because no data from those
   feeds is shipped in this candidate.
 - Excludes dormant legacy NudeNet and Owen experimental adapter modules from
@@ -152,6 +157,53 @@ Build profile: model-backed, no-default-domain-feed
 - Training-data, ownership, source-offer, privacy/store, and independent-review
   gates remain open. This candidate is not authorized for public distribution.
 """
+
+PRODUCT_SCOPE = """# Product scope — website blocking
+
+Candidate: PornGuard AI 0.16.0 model-backed review candidate
+Decision: no bundled default adult-domain database
+
+## Explicit product decision
+
+This candidate intentionally ships with no preloaded adult-domain database.
+The absence of a bundled list is a chosen product scope, not a failed download
+or an incomplete synchronization.
+
+The exact package therefore contains:
+- An empty blocklist.txt.
+- An empty rules/adult.json rules array.
+- The adult declarativeNetRequest ruleset disabled.
+- No third-party adult-domain feeds or packaged default domain sources.
+
+## What website blocking does
+
+Website blocking is driven by rules the user creates:
+- User-added blocked website entries.
+- User-added trusted exceptions, which take precedence as described in the UI.
+- User-added keyword rules in the configured matching scopes.
+
+A new installation does not automatically block websites based on a bundled
+adult-domain catalogue. Users must add the websites they choose to block.
+
+## Separate AI feature
+
+Supported images and sampled video frames may be checked locally when the
+model runtime is available and the user has completed the required privacy
+consent. AI media checks are not a default website/domain database and do not
+provide comprehensive site coverage.
+
+## Claims and limitations
+
+Do not describe this candidate as containing a preloaded adult-site list,
+blocking all known adult websites, providing comprehensive domain coverage,
+or providing universal protection. Store metadata, onboarding, privacy
+disclosures, screenshots and support materials must describe the same scope.
+
+This file records product configuration and functionality only. It is not a
+legal opinion, store approval, accuracy qualification, or distribution
+authorization. Public distribution remains unauthorized in the package.
+"""
+
 
 def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
@@ -248,19 +300,18 @@ def prepare_ai_candidate() -> Path:
         "default_domain_list_included": False,
     }, indent=2) + "\n")
 
-    # Do not let this no-default-domain review build imply that it ships a
-    # known-adult-domain database. Keep the UI precise about the actual scope.
-    replace_expected_count(
-        ext / "dashboard.html",
-        "Adult content protection (adult websites + AI picture and video checks)",
-        "AI media checks + your own site/keyword rules (no bundled adult-domain list in this review build)",
-    )
-    replace_expected_count(
-        ext / "options.js",
-        "Supported images and video frames are checked locally.",
-        "Supported images and video frames are checked locally. This review build has no bundled adult-domain list; your own blocked-site and keyword rules control website filtering.",
-        expected_count=1,
-    )
+    # The source UI already states the final no-default-domain scope. Assert it
+    # here so a later edit cannot silently reintroduce a broader website claim.
+    dashboard_html = (ext / "dashboard.html").read_text(encoding="utf-8").lower()
+    options_html = (ext / "options.html").read_text(encoding="utf-8").lower()
+    options_js = (ext / "options.js").read_text(encoding="utf-8").lower()
+    if "no default adult-domain list is included" not in dashboard_html:
+        raise RuntimeError("dashboard is missing the no-default-domain disclosure")
+    if "no default adult-domain list is included" not in options_html:
+        raise RuntimeError("Settings is missing the no-default-domain disclosure")
+    if "no bundled adult-domain list is included" not in options_js:
+        raise RuntimeError("Settings runtime status is missing the no-default-domain scope")
+    write_text(ext / "PRODUCT_SCOPE.md", PRODUCT_SCOPE)
 
     for rel in (
         "third_party_licenses/oisd-LICENSE.txt",
@@ -291,22 +342,9 @@ def prepare_ai_candidate() -> Path:
     write_text(manifest_path, json.dumps(manifest, indent=2) + "\n")
 
     onboarding_path = ext / "onboarding.html"
-    onboarding = onboarding_path.read_text(encoding="utf-8")
-    old_step = """              <h3>Adult sites are blocked now</h3>
-              <p>
-                Adult sites and adult words stop at the block screen. Pictures on other
-                sites may be checked on your computer when image detection is available.
-                The model loads only when it is needed.
-              </p>"""
-    new_step = """              <h3>On-device AI checks are ready</h3>
-              <p>
-                Supported images and sampled video frames are checked on this device.
-                Add websites and keywords in settings to create your own site-blocking
-                rules. No default adult-domain list is bundled in this review candidate.
-              </p>"""
-    if old_step not in onboarding:
-        raise RuntimeError("expected onboarding domain-blocking text not found")
-    write_text(onboarding_path, onboarding.replace(old_step, new_step, 1))
+    onboarding = (ext / "onboarding.html").read_text(encoding="utf-8").lower()
+    if "does not include a preloaded adult-domain database" not in onboarding:
+        raise RuntimeError("onboarding must disclose user-configured-only website blocking")
 
     write_text(ext / "THIRD_PARTY_NOTICES.md", NOTICES)
     write_text(ext / "PRIVACY_NOTICE.md", PRIVACY_NOTICE)
@@ -322,7 +360,7 @@ def prepare_ai_candidate() -> Path:
         "third_party_licenses/musl-COPYRIGHT.txt",
         "vendor/public_suffix_list/LICENSE", "model_provenance.json",
         "MODEL_DISTRIBUTION_STATUS.json", "DISTRIBUTION_STATUS.json", "LICENSE",
-        "CANDIDATE_ASSET_PROVENANCE.json",
+        "CANDIDATE_ASSET_PROVENANCE.json", "PRODUCT_SCOPE.md",
     ]
     for rel in required:
         require_file(ext / rel)
@@ -476,7 +514,11 @@ def main() -> int:
             "size_bytes": MODEL_SIZE, "publisher_redistribution_permission": "confirmed",
             "training_data_cleared": False,
         },
-        "default_domain_data": {"included": False, "domain_count": 0, "rules": 0},
+        "default_domain_data": {
+            "included": False, "domain_count": 0, "rules": 0,
+            "decision": "intentional-no-default-adult-domain-database",
+            "website_blocking": "user-configured-site-and-keyword-rules-only",
+        },
         "source_archive": source,
         "source_mapping": source_mapping,
         "public_distribution_authorized": False,
