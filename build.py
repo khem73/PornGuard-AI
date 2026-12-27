@@ -13,6 +13,7 @@ Commands (run from the guardian folder):
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import json
 import os
@@ -91,7 +92,7 @@ REQUIRED_MODEL_BACKED = [
     "vendor/public_suffix_list/LICENSE", f"models/{MODEL_NAME}",
     "third_party_licenses/notsosafety/LICENSE",
     "third_party_licenses/notsosafety/NOTICE",
-    "third_party_licenses/notsosafety/CREDITS.jsonl.gz",
+    "third_party_licenses/notsosafety/CREDITS.jsonl",
 ] + [f"vendor/ort/{name}" for name in ORT_FILES]
 
 PUBLIC_REQUIRED_EXTRA = [
@@ -469,6 +470,81 @@ def cmd_deps(args: argparse.Namespace) -> int:
     return 0
 
 
+def expand_edge_credits_archive(ext_dir: str) -> None:
+    """Expand the pinned upstream gzip credits file for Edge Add-ons packages.
+
+    Edge Add-ons rejects compressed archive payloads inside extension ZIPs.
+    Keep the upstream .gz in the repository/source archive, but stage only
+    the verified plain JSONL form in the extension package.
+    """
+    source_rel = "third_party_licenses/notsosafety/CREDITS.jsonl.gz"
+    target_rel = "third_party_licenses/notsosafety/CREDITS.jsonl"
+    source_path = os.path.join(ext_dir, source_rel)
+    target_path = os.path.join(ext_dir, target_rel)
+    source_sha256 = "0bcfa6cd0e32cf296d7902d4d62450b60d7644369f375124665d0e66e3288cec"
+    source_size = 2558118
+    target_sha256 = "909c0d2c921c7f1044f92c5ef74e69c6dac345bd407c0b4639ed38131ed48fcf"
+    target_size = 23408313
+
+    if os.path.isfile(source_path):
+        with open(source_path, "rb") as fh:
+            compressed = fh.read()
+        actual_source_hash = hashlib.sha256(compressed).hexdigest()
+        if len(compressed) != source_size or actual_source_hash != source_sha256:
+            raise ValueError("pinned NotSoSafety credits archive identity mismatch")
+        try:
+            plain = gzip.decompress(compressed)
+        except OSError as exc:
+            raise ValueError(f"pinned NotSoSafety credits archive is invalid: {exc}") from exc
+    elif os.path.isfile(target_path):
+        with open(target_path, "rb") as fh:
+            plain = fh.read()
+    else:
+        raise FileNotFoundError(f"missing NotSoSafety credits input: {source_rel}")
+
+    actual_target_hash = hashlib.sha256(plain).hexdigest()
+    if len(plain) != target_size or actual_target_hash != target_sha256:
+        raise ValueError("expanded NotSoSafety credits identity mismatch")
+
+    # The credits are UTF-8 JSON Lines. Parse each record before packaging.
+    try:
+        decoded = plain.decode("utf-8")
+        lines = decoded.splitlines()
+        for line_number, line in enumerate(lines, start=1):
+            json.loads(line)
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise ValueError(f"expanded NotSoSafety credits are not valid JSONL: {exc}") from exc
+    if len(lines) != 62391:
+        raise ValueError(f"unexpected NotSoSafety credits record count: {len(lines)}")
+
+    os.makedirs(os.path.dirname(target_path), exist_ok=True)
+    temporary = target_path + ".part"
+    with open(temporary, "wb") as fh:
+        fh.write(plain)
+    os.replace(temporary, target_path)
+    if os.path.exists(source_path):
+        os.remove(source_path)
+
+    provenance_path = os.path.join(ext_dir, "model_provenance.json")
+    with open(provenance_path, encoding="utf-8") as fh:
+        provenance = json.load(fh)
+    credits = provenance.get("notices", {}).get("credits")
+    if not isinstance(credits, dict) or not str(credits.get("url", "")).endswith("/CREDITS.jsonl.gz"):
+        raise ValueError("model_provenance.json has no pinned upstream credits URL")
+    credits["path"] = "extension/" + target_rel
+    credits["sha256"] = target_sha256
+    credits["size"] = target_size
+    credits["upstreamArchive"] = {
+        "format": "gzip",
+        "sha256": source_sha256,
+        "size": source_size,
+    }
+    credits["packagedFormat"] = "plain UTF-8 JSON Lines; expanded for Edge Add-ons compatibility"
+    with open(provenance_path, "w", encoding="utf-8", newline="\\n") as fh:
+        json.dump(provenance, fh, indent=2)
+        fh.write("\\n")
+
+
 def prepare_stage(profile: str) -> int:
     if profile not in ("public", "private-testing", "model-backed"):
         print(f"FAIL unknown build profile: {profile}")
@@ -480,6 +556,9 @@ def prepare_stage(profile: str) -> int:
         shutil.rmtree(root)
     os.makedirs(root, exist_ok=True)
     shutil.copytree(EXT, ext_out)
+
+    if profile == "model-backed":
+        expand_edge_credits_archive(ext_out)
 
     write_distribution_status(ext_out, profile)
 
