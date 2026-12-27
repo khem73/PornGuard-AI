@@ -561,11 +561,13 @@ async def main():
             browser,
             dashboard_url,
             """(() => {
+              if (document.readyState !== "complete") return null;
               const inline = document.getElementById("sentenceConfirm");
+              if (!inline) return null;
               return {
-                inlinePanelPresent: Boolean(inline),
-                inlinePanelInitiallyHidden: Boolean(inline && inline.classList.contains("hidden")),
-                inlinePanelPosition: inline ? getComputedStyle(inline).position : null,
+                inlinePanelPresent: true,
+                inlinePanelInitiallyHidden: inline.classList.contains("hidden"),
+                inlinePanelPosition: getComputedStyle(inline).position,
                 legacyModalAbsent: !document.getElementById("sentenceModal"),
                 fixedModalCount: Array.from(document.querySelectorAll(".modal"))
                   .filter((el) => getComputedStyle(el).position === "fixed").length
@@ -576,10 +578,14 @@ async def main():
         report["results"]["blocked_page_promotional_strip"] = await read_text_page(
             browser,
             blocked_url,
-            """(() => ({
-              featureStripAbsent: !document.querySelector(".features"),
-              promotionalClaimsAbsent: !/AI-Powered Protection|Privacy First|Smart Content Detection|Stay Focused/.test(document.body.innerText)
-            }))()""",
+            """(() => {
+              if (document.readyState !== "complete") return null;
+              if (!document.getElementById("blockTitle")) return null;
+              return {
+                featureStripAbsent: !document.querySelector(".features"),
+                promotionalClaimsAbsent: !/AI-Powered Protection|Privacy First|Smart Content Detection|Stay Focused|Browse Safe/.test(document.body.innerText)
+              };
+            })()""",
         )
         for page_name, page_url in (("popup", popup_url), ("options", options_url), ("onboarding", onboarding_url), ("dashboard", dashboard_url)):
             try:
