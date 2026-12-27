@@ -141,3 +141,40 @@ The publisher's existing response closes only the pinned ONNX model-file redistr
 - `training_data_cleared=false` — unchanged; no exact-run publisher dossier or independent written opinion has been obtained.
 - `public_distribution_authorized=false` — unchanged; dependent rights, privacy, operator and release approvals remain outstanding.
 - No email sent, legal engagement entered, repository merge performed, or release/store submission authorized.
+
+
+## 5. Freebuff support response reconciliation — 27 December 2026
+
+A Freebuff Support Bot reply was received on 27 December 2026 (sender `support@mail.freebuff.app`, CC `support@freebuff.com`). The bot identifies Freebuff, Inc. and `support@freebuff.com`; quotes the Terms' output-ownership clause; says the same sentence appears in versions effective 2 September, 12 November and 26 December 2026; and says the registered legal-mail address, archived exact-date copies, repository-connection facts and separate-agreement question remain with the team. It expressly warns that it is automated and may get details wrong.
+
+The current Terms page was checked separately. It is marked last updated 25 November 2026 and effective 26 December 2026. It:
+- identifies Freebuff and Codebuff as services operated by Freebuff, Inc.;
+- says users own generated output (including code), as between user and company and to the extent permitted by applicable law, whether using free or paid plans;
+- says AI output may not be unique and does not override third-party/open-source licence rights;
+- grants the company a non-exclusive, worldwide, royalty-free processing licence over submitted Content, with sublicensable terms for Content submitted through models/features collecting data for AI training;
+- says a GitHub repository connected to Freebuff Cloud authorizes limited Codebase Evaluation of that repository, while agent traces are excluded.
+
+The current Privacy Policy separately explains that Codebase Evaluation partners must keep connected-repository content confidential and cannot use that content to train models; a repository connection does not permit training on the connected repository. Certain models/features may separately collect Prompt and Project Data (including agent traces) for training. The two data paths must not be conflated.
+
+A public app-store developer listing displays a San Francisco contact address for Freebuff, Inc. This is useful as a public developer contact, but does not establish the registered office or legal-service address requested by the project. The support bot says that registered address remains outstanding.
+
+### Blocker effects
+
+- **LB-08:** improved to conditional. Freebuff, Inc. and Terms contact are identified; registered/legal-mail address and historical records remain open.
+- **LB-09:** remains open. Current Terms state a minimum age of 18; any account-specific/historical eligibility issue must be handled privately and not by an account or identity workaround.
+- **LB-10:** improved to conditional. The output-ownership clause is affirmative evidence but is limited by applicable law, third-party rights, uniqueness, historical terms and account/assent issues.
+- **LB-11:** remains open. The actual repository connection and workspace/account records are unknown.
+- **LB-12:** improved supporting evidence. The current Terms preserve open-source licence rights; contributor authority and historical applicability are not established.
+- **LB-13:** remains open. The support bot explicitly says whether a separate agreement exists for the commits is still with the team.
+
+Detailed summary: `legal-review/FREEBUFF_SUPPORT_REPLY_AND_TERMS_ASSESSMENT_2026-12-27.md`.
+
+### Safe handling and next records request
+
+The current Terms say users must be at least 18. Do not continue using the service where that eligibility requirement is not met. A parent/guardian should handle any further records correspondence and coordinate a private review of historical account facts. Do not create, borrow, share or use another person's account or identity.
+
+The next company response should supply archived exact-date Terms/Privacy Policy versions, the registered legal-mail address, repository/workspace connection records and dates, model/feature data-use history, and a clear answer on any separate contributor agreement/assignment. Keep personal account and identity records private.
+
+### Updated decision
+
+The response materially improves the Freebuff entity and generated-output evidence, but no full contributor-rights clearance is established. `public_distribution_authorized=false` remains unchanged. NotSoSafety `training_data_cleared=false` is unaffected.
