@@ -933,20 +933,66 @@ async function loadOverview() {
     ruleMode: rule.ruleMode,
     ruleError: rule.ruleError,
   });
-  document.getElementById("ovStatusText").textContent = settings.enabled ? prot.text : "Protection is off.";
-  document.getElementById("ovAiText").textContent = `${status.buildType === "model-backed" ? "Model-backed" : "Model-free"} build · Runtime: ${status.runtimeLabel}`;
-  document.getElementById("ovSitesText").textContent = `Rule mode: ${rule.ruleMode || "off"}. Custom blocked websites: ${(settings.customBlock || []).length}. Trusted exceptions: ${(settings.allowList || []).length}.`;
-  document.getElementById("ovKeywordsText").textContent = `Custom keywords: ${(settings.customKeywords || []).length}.`;
+  const hero = document.getElementById("overviewHero");
+  const heroDot = document.getElementById("ovStatusDot");
+  const headline = document.getElementById("ovStatusText");
+  const runtime = document.getElementById("ovAiText");
+  if (prot.state === "operational") headline.textContent = "Protection is active";
+  else if (prot.state === "disabled") headline.textContent = "Protection is off";
+  else if (["partial", "model_free", "ai_unavailable"].includes(prot.state)) headline.textContent = "Protection needs attention";
+  else if (prot.state === "consent_required") headline.textContent = "Review the privacy disclosure";
+  else headline.textContent = settings.enabled ? "Protection needs attention" : "Protection is off";
+  runtime.textContent = (status.buildType === "model-backed" ? "Model-backed" : "Model-free") + " · " + status.runtimeLabel;
+  hero.dataset.state = prot.state || "unknown";
+  heroDot.classList.toggle("is-active", prot.state === "operational");
+  heroDot.classList.toggle("is-warning", prot.state !== "operational" && settings.enabled);
+  heroDot.classList.toggle("is-off", !settings.enabled);
+
+  const blockedCount = (settings.customBlock || []).length;
+  const trustedCount = (settings.allowList || []).length;
+  const keywordCount = (settings.customKeywords || []).length;
+  const itemsScanned = Number(act.imagesScanned || 0) + Number(act.videoFramesScanned || 0);
+  const itemsFlagged = Number(act.imagesFlagged || 0) + Number(act.videoFramesFlagged || 0);
+  document.getElementById("ovSitesCount").textContent = blockedCount.toLocaleString();
+  document.getElementById("ovTrustedCount").textContent = trustedCount.toLocaleString();
+  document.getElementById("ovKeywordsCount").textContent = keywordCount.toLocaleString();
+  document.getElementById("ovScannedCount").textContent = itemsScanned.toLocaleString();
+  document.getElementById("ovScannedFlagged").textContent = itemsFlagged.toLocaleString() + " flagged";
+
   const prefs = normalizeShortsPlatforms(settings.shortsPlatforms);
-  const active = SHORTS_PLATFORMS.filter((p) => settings.shorts === true && prefs[p.id] !== false).map((p) => p.label);
-  document.getElementById("ovShortsText").textContent = settings.shorts === true
-    ? `Master switch on. Active platforms: ${active.length ? active.join(", ") : "none"}.`
-    : "Master switch off. Saved platform choices are kept.";
-  document.getElementById("ovActivityText").textContent = `Images scanned: ${act.imagesScanned} (${act.imagesFlagged} flagged). Video frames scanned: ${act.videoFramesScanned} (${act.videoFramesFlagged} flagged). Failed inference: ${act.failedInference}. Not scanned: ${act.notScanned}.`;
+  const masterOn = settings.shorts === true;
+  document.getElementById("ovShortsMasterText").textContent = masterOn
+    ? "Master switch is on"
+    : "Master switch is off · saved choices retained";
+  const masterBadge = document.getElementById("ovShortsMasterState");
+  masterBadge.textContent = masterOn ? "Active" : "Off";
+  masterBadge.classList.toggle("is-on", masterOn);
+  const platformIds = { youtube: "ovYoutubeState", instagram: "ovInstagramState", facebook: "ovFacebookState" };
+  for (const platform of SHORTS_PLATFORMS) {
+    const enabled = masterOn && prefs[platform.id] !== false;
+    const saved = prefs[platform.id] !== false;
+    const pill = document.getElementById(platformIds[platform.id]);
+    if (!pill) continue;
+    pill.classList.toggle("is-on", enabled);
+    pill.classList.toggle("is-saved-off", !saved);
+    pill.querySelector(".platform-state").textContent = enabled ? "On" : (masterOn ? "Off" : (saved ? "Saved" : "Off"));
+  }
+  const activityRows = [
+    ["ovActivityImages", act.imagesScanned],
+    ["ovActivityVideo", act.videoFramesScanned],
+    ["ovActivityFailed", act.failedInference],
+    ["ovActivitySkipped", act.notScanned],
+  ];
+  for (const [id, value] of activityRows) {
+    document.getElementById(id).textContent = Number(value || 0).toLocaleString();
+  }
+  document.getElementById("ovActivityLive").classList.toggle("is-live", settings.enabled);
 }
 
 const ovRefresh = document.getElementById("ovRefresh");
 if (ovRefresh) ovRefresh.addEventListener("click", () => loadOverview());
+const ovShortsManage = document.getElementById("ovShortsManage");
+if (ovShortsManage) ovShortsManage.addEventListener("click", () => { const target = document.querySelector("nav button[data-section=shorts]"); if (target) target.click(); });
 
 // ---------- AI Protection ----------
 
