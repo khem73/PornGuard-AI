@@ -55,6 +55,16 @@
     </nav>
     <main>
       <div id="accessNotice" class="card hidden" role="alert" style="border-color:#b45309;background:#3b2f13"></div>
+      <section id="sentenceConfirm" class="card hidden" role="group" aria-labelledby="sentenceHeading">
+        <h3 id="sentenceHeading">Confirm protection change</h3>
+        <p class="muted" id="sentenceReason">Type the sentence to confirm this change that weakens protection.</p>
+        <p><code id="sentenceText"></code></p>
+        <input id="sentenceInput" type="text" autocomplete="off" placeholder="Type the sentence" style="width:100%;margin-bottom:10px" />
+        <div class="row" style="justify-content:flex-end;margin-bottom:0">
+          <button id="sentenceCancel" type="button">Cancel</button>
+          <button id="sentenceOk" type="button" class="primary">Confirm</button>
+        </div>
+      </section>
       <section id="section-overview">
         <h2>Overview</h2>
         <div class="card">
@@ -277,18 +287,6 @@
     </main>
   </div>
   <div class="toast" id="toast"></div>
-  <div class="modal" id="sentenceModal" hidden style="position:fixed;inset:0;background:rgba(0,0,0,0.65);display:flex;align-items:center;justify-content:center;padding:20px;z-index:20">
-    <div class="card" style="max-width:440px;width:100%;margin:0">
-      <h3 id="sentenceHeading">Confirm protection change</h3>
-      <p class="muted" id="sentenceReason">Type the sentence to confirm this change that weakens protection.</p>
-      <p><code id="sentenceText"></code></p>
-      <input id="sentenceInput" type="text" autocomplete="off" placeholder="Type the sentence" style="width:100%;margin-bottom:10px" />
-      <div class="row" style="justify-content:flex-end;margin-bottom:0">
-        <button id="sentenceCancel" type="button">Cancel</button>
-        <button id="sentenceOk" type="button" class="primary">Confirm</button>
-      </div>
-    </div>
-  </div>
   <script type="module" src="dashboard.js"></script>
 </body>
 </html>

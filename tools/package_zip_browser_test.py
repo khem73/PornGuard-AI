@@ -557,6 +557,30 @@ async def main():
         report["results"]["options"] = await read_text_page(browser, options_url, OPTIONS_SCRIPT)
         report["results"]["onboarding"] = await read_text_page(browser, onboarding_url, ONBOARDING_SCRIPT)
         report["results"]["dashboard"] = await read_text_page(browser, dashboard_url, DASHBOARD_SCRIPT)
+        report["results"]["dashboard_confirmation_ui"] = await read_text_page(
+            browser,
+            dashboard_url,
+            """(() => {
+              const inline = document.getElementById("sentenceConfirm");
+              return {
+                inlinePanelPresent: Boolean(inline),
+                inlinePanelInitiallyHidden: Boolean(inline && inline.classList.contains("hidden")),
+                inlinePanelPosition: inline ? getComputedStyle(inline).position : null,
+                legacyModalAbsent: !document.getElementById("sentenceModal"),
+                fixedModalCount: Array.from(document.querySelectorAll(".modal"))
+                  .filter((el) => getComputedStyle(el).position === "fixed").length
+              };
+            })()""",
+        )
+        blocked_url = f"chrome-extension://{ext_id}/blocked.html?host=fixture.invalid"
+        report["results"]["blocked_page_promotional_strip"] = await read_text_page(
+            browser,
+            blocked_url,
+            """(() => ({
+              featureStripAbsent: !document.querySelector(".features"),
+              promotionalClaimsAbsent: !/AI-Powered Protection|Privacy First|Smart Content Detection|Stay Focused/.test(document.body.innerText)
+            }))()""",
+        )
         for page_name, page_url in (("popup", popup_url), ("options", options_url), ("onboarding", onboarding_url), ("dashboard", dashboard_url)):
             try:
                 created = await browser.send("Target.createTarget", {"url": page_url})
@@ -819,6 +843,20 @@ async def main():
               and fetch_privacy.get("classification_succeeded") is True,
               json.dumps(fetch_privacy, sort_keys=True))
         check("dashboard available", report["results"].get("dashboard") is not None)
+        confirmation_ui = report["results"].get("dashboard_confirmation_ui")
+        check("dashboard protection confirmation is inline, not a modal",
+              isinstance(confirmation_ui, dict)
+              and confirmation_ui.get("inlinePanelPresent") is True
+              and confirmation_ui.get("inlinePanelInitiallyHidden") is True
+              and confirmation_ui.get("legacyModalAbsent") is True
+              and confirmation_ui.get("fixedModalCount") == 0,
+              json.dumps(confirmation_ui, sort_keys=True))
+        blocked_ui = report["results"].get("blocked_page_promotional_strip")
+        check("blocked page promotional feature strip is removed",
+              isinstance(blocked_ui, dict)
+              and blocked_ui.get("featureStripAbsent") is True
+              and blocked_ui.get("promotionalClaimsAbsent") is True,
+              json.dumps(blocked_ui, sort_keys=True))
         controls_ok = all(isinstance(report["results"].get(f"{p}_controls"), int) and report["results"].get(f"{p}_controls", 0) > 0 for p in ("popup", "options", "onboarding", "dashboard"))
         check("UI controls present", controls_ok)
         check("no unexpected console errors", len(console_errors) == 0)

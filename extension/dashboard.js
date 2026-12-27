@@ -97,25 +97,25 @@ function clearRefusal(statusId = "") {
 let sentenceResolve = null;
 
 function askSentence(reason = "") {
-  const modal = document.getElementById("sentenceModal");
+  const panel = document.getElementById("sentenceConfirm");
   const input = document.getElementById("sentenceInput");
   const text = document.getElementById("sentenceText");
   const reasonEl = document.getElementById("sentenceReason");
-  if (!modal || !input) return Promise.resolve(false);
+  if (!panel || !input) return Promise.resolve(false);
   if (reasonEl && reason) reasonEl.textContent = reason;
   if (text) text.textContent = CONFIRM_SENTENCE;
   input.value = "";
-  modal.hidden = false;
+  panel.classList.remove("hidden");
   input.focus();
   return new Promise((resolve) => {
     sentenceResolve = resolve;
   });
 }
 
-function closeSentenceModal(ok) {
-  const modal = document.getElementById("sentenceModal");
+function closeSentencePrompt(ok) {
+  const panel = document.getElementById("sentenceConfirm");
   const input = document.getElementById("sentenceInput");
-  if (modal) modal.hidden = true;
+  if (panel) panel.classList.add("hidden");
   if (sentenceResolve) {
     const accepted = Boolean(ok) && confirmationMatches(input ? input.value : "");
     sentenceResolve(accepted);
@@ -124,14 +124,14 @@ function closeSentenceModal(ok) {
 }
 
 const sentenceCancel = document.getElementById("sentenceCancel");
-if (sentenceCancel) sentenceCancel.addEventListener("click", () => closeSentenceModal(false));
+if (sentenceCancel) sentenceCancel.addEventListener("click", () => closeSentencePrompt(false));
 const sentenceOk = document.getElementById("sentenceOk");
 if (sentenceOk) sentenceOk.addEventListener("click", () => {
   if (!confirmationMatches(document.getElementById("sentenceInput")?.value || "")) {
     showToast("The sentence does not match.");
     return;
   }
-  closeSentenceModal(true);
+  closeSentencePrompt(true);
 });
 const sentenceInput = document.getElementById("sentenceInput");
 if (sentenceInput) sentenceInput.addEventListener("keydown", (event) => {
@@ -140,9 +140,9 @@ if (sentenceInput) sentenceInput.addEventListener("keydown", (event) => {
       showToast("The sentence does not match.");
       return;
     }
-    closeSentenceModal(true);
+    closeSentencePrompt(true);
   }
-  if (event.key === "Escape") closeSentenceModal(false);
+  if (event.key === "Escape") closeSentencePrompt(false);
 });
 
 function entryHostname(e) {

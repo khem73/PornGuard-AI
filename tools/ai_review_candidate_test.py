@@ -130,6 +130,8 @@ def check_package() -> dict:
                 "provenance says third-party feeds were included")
 
         dashboard_html = archive.read("dashboard.html").decode("utf-8")
+        dashboard_js = archive.read("dashboard.js").decode("utf-8")
+        blocked_html = archive.read("blocked.html").decode("utf-8")
         options_html = archive.read("options.html").decode("utf-8")
         options_js = archive.read("options.js").decode("utf-8")
         onboarding_html = archive.read("onboarding.html").decode("utf-8")
@@ -148,6 +150,18 @@ def check_package() -> dict:
                 "dashboard must disclose the actual media-memory expiry policy")
         require("not guaranteed deletion at the exact 30-day instant" in dashboard_disclosure,
                 "dashboard must not imply exact-time cache deletion")
+        require('id="sentenceModal"' not in dashboard_html,
+                "dashboard must not ship the full-screen sentence modal")
+        require("position:fixed" not in dashboard_html,
+                "dashboard must not ship a fixed confirmation overlay")
+        require('id="sentenceConfirm"' in dashboard_html and 'id="sentenceInput"' in dashboard_html,
+                "dashboard must retain the inline Long Sentence confirmation")
+        require("sentenceConfirm" in dashboard_js and "closeSentencePrompt" in dashboard_js,
+                "dashboard JavaScript must use the inline confirmation panel")
+        require('class="features"' not in blocked_html and "AI-Powered Protection" not in blocked_html,
+                "blocked page must not show the promotional feature strip")
+        require("Privacy First" not in blocked_html and "Smart Content Detection" not in blocked_html,
+                "blocked page marketing claims must be removed")
         require("AI Media and Custom Website Rules" in options_html,
                 "options page must not label the empty list as adult website blocking")
         require("This review build has no bundled adult-domain list" in options_html,
