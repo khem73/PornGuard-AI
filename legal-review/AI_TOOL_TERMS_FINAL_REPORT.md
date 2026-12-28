@@ -96,3 +96,20 @@ Freebuff/Codebuff: official terms archived in AI_TOOL_TERMS_AND_CODE_PROVENANCE.
 ChatGPT: individual Terms effective 2026-01-01; output assigned to user "if any" to extent permitted by law; Codex warning that output may be subject to third-party licences; owner-reported only, no Git markers or account records.
 
 Tool usage versus ownership: commit trailers/markers establish tool acknowledgement only; they do not establish line-level authorship, human review, or copyright ownership. Copyright ownership conclusions are UNRESOLVED. LB-08 through LB-11, LB-14, LB-15, LB-17 remain **UNRESOLVED**.
+
+## Current-terms recheck (28 December 2026)
+
+The official Freebuff Terms page was re-opened on 28 December 2026:
+https://freebuff.com/terms-of-service
+
+The live page identifies itself as last updated 25 November 2026 and effective 26 December 2026. Its current text states:
+- Section “Accounts”: a user must be at least 18 to use the Service.
+- Section “Content”: the user retains rights in submitted Content; as between the user and Company, and to the extent permitted by applicable law, the user owns output created using the Service.
+- The Company receives a non-exclusive, worldwide, royalty-free licence to process submitted Content for the stated service purposes; separate sublicensing language applies to content submitted through models/features that collect data for AI training.
+- Connecting a GitHub repository to Freebuff Cloud authorizes the limited Codebase Evaluation described in the Terms; the page distinguishes that from agent traces.
+
+**Temporal limitation:** this version became effective on 26 December 2026. It must not be treated as the governing version for the project's Freebuff-attributed commits dated 15–21 December 2026. The repository's earlier-version record identifies a version effective 12 November 2026, but the historical primary text and its precise account-specific acceptance remain to be independently verified. The current page is evidence of the current terms only.
+
+No Freebuff account was accessed, no identity or eligibility check was attempted, and no account-specific fact is inferred. This recheck does not establish authorship, assignment, ownership of third-party material, or the absence of a separate agreement. LB-08 through LB-14 remain subject to their existing open/conditional classifications; no rights or distribution flag is changed.
+
+Accessed: 28 December 2026.
