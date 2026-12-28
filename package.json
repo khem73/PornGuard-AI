@@ -1,0 +1,15 @@
+{
+  "name": "pornguard-ai-workspace",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/protection-core"
+  ],
+  "scripts": {
+    "test": "npm run test:core",
+    "test:core": "npm --workspace @pornguard/protection-core test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
