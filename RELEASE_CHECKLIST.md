@@ -89,6 +89,32 @@ Pick one model:
 
 ---
 
+## Mandatory licensing gate — before any public build or store submission
+
+The NudeNet 320n model is currently **UNRESOLVED / NOT CLEARED FOR PUBLIC
+REDISTRIBUTION**. Do not upload or share any package containing that model.
+
+- [ ] Confirm which build profile is being submitted.
+- [ ] For a model-free candidate, inspect the extracted ZIP and confirm the
+      model, ONNX Runtime and model-specific runtime assets are absent.
+- [ ] Verify that the packaged project licence and every applicable
+      third-party/data licence notice are present.
+- [ ] Complete the remaining privacy, security, browser-compatibility and
+      accuracy gates for the exact candidate.
+- [ ] For a full-AI build, obtain written permission covering the exact
+      `nudenet-320n.onnx` artifact and public redistribution.
+- [ ] Verify the exact model SHA-256 against the permission.
+- [ ] Obtain qualified review addressing the model licence and training-data
+      rights; preserve the evidence and hashes in the repository.
+- [ ] Confirm `licensing_policy.json` and
+      `MODEL_REDISTRIBUTION_APPROVAL.json` satisfy the build gate.
+- [ ] Run `python build.py zip` and retain the successful gate output.
+
+**A model-free candidate is not automatically store-approved.** Excluding
+NudeNet does not automatically clear the remaining code, blocklist data or
+third-party materials. Public release remains NO-GO until all applicable
+conditions and the V031 release gates are satisfied.
+
 ## Phase 3 — Legal, privacy and policy fields
 
 - [ ] Public privacy policy page on your own domain. It must state: what is

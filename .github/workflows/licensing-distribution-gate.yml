@@ -1,0 +1,32 @@
+name: Licensing-aware distribution gate
+
+on:
+  push:
+    branches:
+      - feature/v031-licensing-aware-distribution
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  licensing-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check Python syntax
+        run: |
+          python -m py_compile build.py tools/licensing_build_gate_test.py
+
+      - name: Validate licensing policy JSON
+        run: python -m json.tool licensing_policy.json > /dev/null
+
+      - name: Test fail-closed model approval gate and model-free candidate package
+        run: python tools/licensing_build_gate_test.py

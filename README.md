@@ -15,49 +15,82 @@ All detection runs on your own computer. No image is sent to the internet.
 - No content blocker finds all adult content. This is not universal or complete
   protection.
 
-## Cost and licence
+## Cost and licence status
 
-Everything here is free to build and free to run.
+The PornGuard AI source code is licensed under AGPL-3.0. See `LICENSE`.
+The NudeNet 320n model is a separate artifact. Its exact weight licence and
+training-data rights remain **UNRESOLVED**. Public redistribution of any
+package containing that model is blocked until written, artifact-specific
+permission and qualified legal review are documented.
 
-| Item | Cost |
-| --- | --- |
-| The AI model (NudeNet) | Free. It runs on your computer. |
-| The code | Free under the AGPL-3.0 licence. See `LICENSE`. |
-| The block list | Free. It ships in the package. |
-| A web page for the privacy policy | Free. See `DEPLOY_FREE.md`. |
-| Microsoft Edge store | Free. |
-| Google Chrome store | **5 USD once.** This is the only cost. Google sets the fee. |
+Do not infer the model's licence from the repository licence, Python package
+metadata, or a third-party mirror. The licensing status and frozen model hash
+are recorded in `MODEL_PROVENANCE_AND_LICENSING.md`.
 
-The AGPL-3.0 licence means this: you may use, change and share the code. If you
-share the extension, you must also share its source code, under the same
-licence. This is the free and safe choice for the NudeNet model, which is also
-AGPL-3.0. You can publish in the Edge store with no fee at all.
+| Package profile | Intended use | Redistribution status |
+| --- | --- | --- |
+| Model-free review candidate | Evaluate site/domain and URL-keyword filtering | Candidate only; remaining data/code licences and release gates still require review |
+| Model-backed private test | Owner-controlled testing | Not cleared for redistribution |
+| Full-AI public build | Only after exact model approval is documented | Blocked while NudeNet is unresolved |
+
+A model-free package still contains project code, blocklist data and Public
+Suffix List material. Excluding NudeNet does not automatically clear every
+other component for public distribution. Check the packaged notices and
+release-gate reports before sharing it.
 
 See `ARCHITECTURE.md` for the full design: parts, data flows, AI rules and the
 tool list. See `RELEASE_CHECKLIST.md` for the steps to publish in the Chrome
 Web Store and the Edge Add-ons store. See `EXTENSION_AI_PLAN.md` for version
 1.0, which runs the AI inside the extension with no Python.
 
-## Build for the stores
+## Build profiles and release safety
 
-1. Run `python tools/parity_test.py`. The browser engine must give the same
-   verdict as `detector.py` before anything is uploaded.
-2. Run `build.bat`. It draws the icons, downloads ONNX Runtime Web, copies the
-   model, checks the package and writes `dist/pornguard-ai-<version>.zip`.
-3. Upload that zip in the Chrome and Edge developer dashboards.
+The default `build.bat` creates a **model-free review candidate** and does
+not download or package NudeNet.
+
+Run:
+
+```bat
+python build.py model-free-candidate
+```
+
+This candidate has website/domain and URL-keyword filtering. AI image detection
+and video-frame analysis are unavailable. It is not automatically approved
+for public distribution or store submission: the remaining component licences,
+browser tests, privacy/security reviews and store requirements still apply.
+
+For owner-controlled AI testing only:
+
+```bat
+python build.py deps
+python build.py check
+python build.py private-ai-zip
+```
+
+The resulting archive is labelled private-testing-only and must not be shared.
+
+The public full-AI command `python build.py zip` fails closed unless both the
+licensing policy and a separate artifact-specific approval record establish
+permission for redistribution of the exact model SHA-256. Do not edit the
+status to "cleared" without written rights-holder evidence and qualified legal
+review.
 
 The version stays below `1.0.0` until a real page blurs in the browser with no
 Python running. Set `1.0.0` after that check.
 
-## Run it without Python (version 0.9)
+## Run a model-free review candidate
 
-1. Run `build.bat` once. It puts the model and the blocklist in `extension/`.
+1. Run `python build.py model-free-candidate`.
 2. Open `chrome://extensions` or `edge://extensions`. Turn on **Developer
-   mode**. Click **Load unpacked**. Choose the `guardian/extension` folder.
-   A welcome page opens once, with three facts: it is on, how to allow it in
-   private windows, and the privacy promise.
-3. Open any page. The extension blocks listed sites and blurs flagged pictures
-   and video frames. The AI runs inside the extension. No Python, no server.
+   mode**, click **Load unpacked**, and choose
+   `dist/staging/model-free-candidate/extension`.
+3. Site/domain and URL-keyword filtering are available. AI image detection and
+   video-frame analysis are off. This candidate is for review and testing; it
+   is not a public-release approval.
+
+To use the full AI model locally, follow the private-testing commands above.
+Do not upload or redistribute the model-backed archive while its licence is
+unresolved.
 
 **Memory:** when the AI flags a picture or a video, it keeps the address on
 disk. Close the tab, open the same page again, and the item is blocked at once
@@ -185,34 +218,38 @@ To stop it and remove the auto-start, double-click `uninstall.bat`.
 
 Click the PornGuard AI icon in the toolbar:
 
-- **Protection on**: turn blocking on or off.
-- **Sensitivity**: `Low` blocks only clear nudity. `High` also blocks swimwear
-  and lingerie. `Medium` is the default.
-- **Block style**: `Blur` or `Hide`. Hide applies to explicit items only.
-  Suggestive items always blur, so you can click to reveal them.
-- **Click to reveal soft content**: a blurred suggestive image opens on click.
+- **Protection on**: turn website and URL-keyword filtering on or off.
+- **Sensitivity**, **Block style** and **Click to reveal**: these are AI-media
+  controls. They apply only when a model-backed AI build is available; they do
+  not add image or video detection to the model-free candidate.
 
-## How much it blocks
+## How the filtering layers work
 
-No list can hold every adult site. New sites appear every day. So PornGuard AI
-uses four layers, and each layer covers the gaps of the others:
+PornGuard AI uses website/domain rules and URL-keyword rules in the model-free
+review candidate. A separate model-backed testing profile also has an AI media
+pipeline, but that model is not cleared for public redistribution.
 
-| Layer | Size | Catches |
+| Layer | Reported contents | Scope |
 | --- | --- | --- |
-| `blocklist.txt` | 150 curated sites | The big names. These get the block page with the site name. |
-| `rules/adult.json` | 501,245 sites | The long tail, from two free lists (StevenBlack and oisd). |
-| Adult words | 12 words | A new site with a word in its address, for example `reddit.com/r/porn`. |
-| The AI model | every picture and video frame | Soft porn on a site that is not on any list. |
+| Curated block list | `blocklist.txt` | Explicitly listed domains |
+| Adult-domain rules | `rules/adult.json` | Domains from the recorded upstream lists |
+| URL keywords | Browser rule set | Supported address patterns |
+| AI media detection | Full-AI testing profile only | Not included in the model-free candidate; accuracy is NOT MEASURED |
 
-Layer 2 is a **static ruleset**: the rules sit in the package and the browser
-compiles them at load. 501,245 domains become 502 rules, so they cost no
-runtime work. Chrome allows only 1000 rules with a regex, and only 5000
-dynamic rules, so a static ruleset is the only way to carry this many sites.
+The packaged domain rules are a **static ruleset**: the browser compiles them
+at load. The current inventory records 501,245 domains represented by 502
+rules. Browser rule limits and behaviour must be tested on each target browser.
 
-The adult switch in the popup turns this ruleset on and off too.
+Do not interpret the AI row as a promise to scan every image or every video
+frame. The current model evaluation does not establish precision or recall,
+and Shorts/Reels support remains partial. The model-free candidate does not
+perform AI image or video analysis.
+
+The website/domain filtering switch in the popup controls the packaged rules.
 
 To refresh the big list: run `python tools/make_big_list.py`, then
-`python build.py check` and `python build.py zip`.
+run the relevant profile's tests. `python build.py check` validates the
+model-backed local testing tree only; it is not redistribution approval.
 
 ## Add sites to the blocklist
 
