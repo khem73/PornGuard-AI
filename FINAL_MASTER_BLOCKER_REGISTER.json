@@ -20,7 +20,27 @@
     "model": "NotSoSafety Vision Nano v0.10-preview FP32",
     "model_sha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
     "workflow_artifact_container_sha256": "19e3441fcf4cdf287d4b219506139e5b999d13e639b69479214a721d54bc3394",
-    "workflow_artifact_id": 18038753464
+    "workflow_artifact_id": 18038753464,
+    "branch": "verify/edge-credits-ci-20261228",
+    "archive_inspection": {
+      "workflow_artifact_container_sha256": "19e3441fcf4cdf287d4b219506139e5b999d13e639b69479214a721d54bc3394",
+      "locally_recomputed_container_sha256_matches_github_digest": true,
+      "nested_candidate_sha256_recomputed": true,
+      "corresponding_source_sha256_recomputed": true,
+      "candidate_zip_crc": "PASS",
+      "corresponding_source_zip_crc": "PASS",
+      "source_mapping_entries": 89,
+      "byte_identical_package_to_source_entries": 87,
+      "separately_pinned_external_binary_entries": 2,
+      "duplicate_candidate_paths": 0,
+      "imported_oisd_or_stevenblack_files_in_candidate": false,
+      "bundled_default_blocklist_bytes": 0,
+      "bundled_adult_rules_count": 0,
+      "model_sha256": "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675",
+      "public_distribution_authorized": false,
+      "training_data_cleared": false,
+      "verification_date": "2026-12-28"
+    }
   },
   "public_distribution_authorized": false,
   "training_data_cleared": false,
