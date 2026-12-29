@@ -1,8 +1,17 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createDefaultPreferences, createUnavailableResult, normalizeHostRule, validatePreferences, validateScanRequest, validateScanResult } from "../src/index.js";
+import {
+  SCAN_RESULT_STATES, createDefaultPreferences, createUnavailableResult,
+  normalizeHostRule, validatePreferences, validateScanRequest, validateScanResult,
+} from "../src/index.js";
 
-const completed = { status: "completed", verdict: "uncertain", providerId: "fixture-provider", modelVersion: "fixture-1", score: 0.42 };
+const baseResult = {
+  requestId: "r1",
+  source: "web-upload",
+  localOnly: true,
+  imageUploaded: false,
+};
+const completed = { ...baseResult, status: "uncertain", providerId: "fixture-provider", modelVersion: "fixture-1", score: 0.42 };
 
 test("accepts a bounded local image request", () => {
   assert.equal(validateScanRequest({ requestId: "r1", source: "web-upload", mimeType: "image/png", bytes: new Uint8Array([1, 2]) }).valid, true);
@@ -18,18 +27,39 @@ test("rejects unsupported MIME types and images larger than 20 MiB", () => {
   assert.equal(validateScanRequest({ ...base, mimeType: "image/png", bytes: new Uint8Array(20 * 1024 * 1024 + 1) }).reason, "image-size-out-of-range");
 });
 
-test("accepts completed results only when verdict and model identity exist", () => {
-  assert.deepEqual(validateScanResult(completed), { valid: true, reason: null });
+test("publishes exactly the five canonical scanner states", () => {
+  assert.deepEqual(SCAN_RESULT_STATES, ["safe", "flagged", "uncertain", "unavailable", "error"]);
 });
 
-test("rejects safe verdicts on unavailable or failed scans", () => {
-  assert.equal(validateScanResult({ status: "error", reasonCode: "runtime-failed", verdict: "safe" }).valid, false);
-  assert.equal(validateScanResult({ status: "unavailable", reasonCode: "model-missing" }).valid, true);
+test("accepts safe, flagged and uncertain only with model identity", () => {
+  for (const status of ["safe", "flagged", "uncertain"]) {
+    assert.equal(validateScanResult({ ...baseResult, status, providerId: "fixture-provider", modelVersion: "fixture-1" }).valid, true);
+  }
+  assert.equal(validateScanResult({ ...baseResult, status: "safe", providerId: "fixture-provider" }).reason, "model-version-required");
 });
 
-test("rejects out-of-range scores and missing model version", () => {
+test("accepts unavailable and error without manufacturing a verdict", () => {
+  for (const status of ["unavailable", "error"]) {
+    const result = { ...baseResult, status, reasonCode: "MODEL_NOT_CONFIGURED" };
+    assert.equal(validateScanResult(result).valid, true);
+    assert.equal("verdict" in result, false);
+  }
+});
+
+test("rejects failed inference disguised as safe", () => {
+  assert.equal(validateScanResult({ ...baseResult, status: "error", reasonCode: "RUNTIME_FAILED", verdict: "safe" }).valid, false);
+  assert.equal(validateScanResult({ ...baseResult, status: "unavailable", reasonCode: "MODEL_MISSING", statusOverride: "safe" }).valid, true);
+});
+
+test("requires explicit local-only privacy properties", () => {
+  assert.equal(validateScanResult({ ...completed, localOnly: false }).reason, "local-only-required");
+  assert.equal(validateScanResult({ ...completed, imageUploaded: true }).reason, "image-upload-must-be-false");
+});
+
+test("rejects unsupported sources, malformed reason codes and out-of-range scores", () => {
+  assert.equal(validateScanResult({ ...completed, source: "remote-api" }).reason, "unsupported-source");
+  assert.equal(validateScanResult({ ...baseResult, status: "error", reasonCode: "runtime failed" }).reason, "invalid-reason-code");
   assert.equal(validateScanResult({ ...completed, score: 1.01 }).reason, "score-out-of-range");
-  assert.equal(validateScanResult({ status: "completed", verdict: "safe", providerId: "p" }).reason, "model-version-required");
 });
 
 test("normalizes website hosts and rejects credentials, paths, localhost and malformed hosts", () => {
@@ -49,6 +79,9 @@ test("default preferences are local-only", () => {
 });
 
 test("creates only a validated unavailable result", () => {
-  assert.deepEqual(createUnavailableResult("model-not-configured"), { status: "unavailable", reasonCode: "model-not-configured" });
-  assert.throws(() => createUnavailableResult("bad reason with spaces"), TypeError);
+  assert.deepEqual(
+    createUnavailableResult({ requestId: "r-unavailable", source: "android-picker", reasonCode: "MODEL_NOT_CONFIGURED" }),
+    { requestId: "r-unavailable", source: "android-picker", status: "unavailable", reasonCode: "MODEL_NOT_CONFIGURED", localOnly: true, imageUploaded: false },
+  );
+  assert.throws(() => createUnavailableResult({ requestId: "r", source: "web-upload", reasonCode: "bad reason with spaces" }), TypeError);
 });
