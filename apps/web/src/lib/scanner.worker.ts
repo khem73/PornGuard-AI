@@ -1,0 +1,28 @@
+import { validateImageInput } from "./image-input";
+
+type WorkerRequest = { requestId: string; file: File };
+type WorkerResponse = {
+  requestId: string;
+  status: "unavailable" | "error";
+  reasonCode: string;
+};
+type WorkerScope = {
+  addEventListener(type: "message", listener: (event: MessageEvent<WorkerRequest>) => void): void;
+  postMessage(message: WorkerResponse): void;
+};
+
+const workerScope = self as unknown as WorkerScope;
+
+workerScope.addEventListener("message", (event) => {
+  const { requestId, file } = event.data;
+  if (!requestId || !file) return;
+
+  const validation = validateImageInput(file);
+  const response: WorkerResponse = validation.valid
+    ? { requestId, status: "unavailable", reasonCode: "MODEL_NOT_CONFIGURED" }
+    : { requestId, status: "error", reasonCode: `INVALID_IMAGE_${validation.reason.toUpperCase()}` };
+
+  // Deliberately no image decoding, network access, or model loading in this
+  // placeholder worker. A future approved provider must preserve local-only IO.
+  workerScope.postMessage(response);
+});
