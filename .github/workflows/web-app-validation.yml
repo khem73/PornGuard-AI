@@ -1,0 +1,34 @@
+name: Web app validation
+
+on:
+  push:
+    branches:
+      - work/web-app-shell-20261229
+    paths:
+      - "apps/web/**"
+      - "packages/protection-core/**"
+      - "package.json"
+      - ".github/workflows/web-app-validation.yml"
+  pull_request:
+    branches:
+      - feature/v031-acceptance-hardening
+    paths:
+      - "apps/web/**"
+      - "packages/protection-core/**"
+      - "package.json"
+      - ".github/workflows/web-app-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install --no-audit --no-fund
+      - run: npm test
