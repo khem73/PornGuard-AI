@@ -1,24 +1,23 @@
 # PornGuard AI Android Application
 
-Planned native client: Kotlin + Jetpack Compose, local persistence, and an Android-specific AI provider adapter. This directory is an architecture boundary only; it is not yet an Android Studio/Gradle project.
+Native Android client built with Kotlin and Jetpack Compose.
 
-## V1 scope
+## Current development slice
 
-- Native onboarding, dashboard, settings and local activity history.
-- Image scanner using media explicitly selected through Android's system photo picker or Storage Access Framework.
-- On-device inference only, with distinct unavailable, error, uncertain, flagged and safe states.
-- User-managed host and keyword preferences; these do not block traffic from other apps in V1.
+- Native onboarding and bottom navigation for Home, Scan, Activity and Settings.
+- System image picker for explicitly selected local images.
+- Local DataStore persistence for onboarding completion and sensitivity preference.
+- Explicit scan states: not started, unavailable, error, uncertain, flagged and safe.
+- AI is intentionally unavailable in this build; selecting an image does not classify it.
+- No network permission, image upload, analytics, telemetry, account or sync.
+- Website and keyword rules are not yet implemented and will not block other apps.
 
-## Explicitly out of scope
+## Build
 
-- Device-wide monitoring or claims of protection inside every Android app.
-- AccessibilityService monitoring or VPN filtering. These require separate product, security, consent and Google Play policy reviews.
-- Image uploads, cloud moderation, accounts, analytics, telemetry or cloud sync by default.
+Open this directory in Android Studio, or use Gradle 9.5.0 with JDK 17:
 
-## Shared contracts
+    gradle -p apps/android :app:testDebugUnitTest
+    gradle -p apps/android :app:lintDebug
+    gradle -p apps/android :app:assembleDebug
 
-Implement Kotlin data classes and validators conforming to `packages/protection-core`. Keep Android storage, lifecycle, media picker and ONNX Runtime Android behind platform adapters. Inference failure must never become a safe verdict.
-
-## Build setup
-
-Gradle wrapper, Android Gradle Plugin, Kotlin, Compose BOM, SDK levels and reproducible build instructions will be pinned when the native Gradle scaffold is introduced. Do not copy unverified versions from an old template.
+SDK requirements: Android SDK Platform 37 and Build Tools 36.0.0. This project does not yet include the binary Gradle wrapper. The build has not been executed in the current development environment.
