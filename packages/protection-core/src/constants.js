@@ -1,15 +1,16 @@
 /** Stable, platform-neutral values shared by PornGuard AI clients. */
-export const SCAN_STATUSES = Object.freeze([
-  "completed",
+export const SCAN_RESULT_STATES = Object.freeze([
+  "safe",
+  "flagged",
+  "uncertain",
   "unavailable",
   "error",
 ]);
 
-export const SCAN_VERDICTS = Object.freeze([
-  "safe",
-  "flagged",
-  "uncertain",
-]);
+// Kept as an alias for callers using the earlier constant name.
+export const SCAN_STATUSES = SCAN_RESULT_STATES;
+
+export const SCAN_VERDICTS = Object.freeze(["safe", "flagged", "uncertain"]);
 
 export const SCAN_SOURCES = Object.freeze([
   "web-upload",
