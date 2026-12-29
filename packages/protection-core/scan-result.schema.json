@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pornguard.ai/schemas/scan-result.v1.json",
+  "title": "PornGuard AI Scan Result",
+  "description": "Platform-neutral, local-only result contract shared by web, extension and Android adapters.",
+  "type": "object",
+  "required": ["requestId", "source", "status", "localOnly", "imageUploaded"],
+  "properties": {
+    "requestId": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "source": { "enum": ["web-upload", "extension-media", "android-picker"] },
+    "status": { "enum": ["safe", "flagged", "uncertain", "unavailable", "error"] },
+    "providerId": { "type": "string", "minLength": 1, "maxLength": 100 },
+    "modelVersion": { "type": "string", "minLength": 1, "maxLength": 100 },
+    "reasonCode": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._:-]{0,79}$" },
+    "score": { "type": "number", "minimum": 0, "maximum": 1 },
+    "localOnly": { "const": true },
+    "imageUploaded": { "const": false }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "enum": ["safe", "flagged", "uncertain"] } }, "required": ["status"] },
+      "then": { "required": ["providerId", "modelVersion"], "not": { "required": ["reasonCode"] } },
+      "else": { "required": ["reasonCode"] }
+    }
+  ],
+  "not": { "required": ["verdict"] },
+  "additionalProperties": true
+}
