@@ -7,8 +7,9 @@
     "apps/web"
   ],
   "scripts": {
-    "test": "npm run test:core && npm run typecheck:web && npm run build:web",
+    "test": "npm run test:core && npm run test:web && npm run typecheck:web && npm run build:web",
     "test:core": "npm run test --workspace=@pornguard/protection-core",
+    "test:web": "npm run test --workspace=@pornguard/web",
     "typecheck:web": "npm run typecheck --workspace=@pornguard/web",
     "build:web": "npm run build --workspace=@pornguard/web"
   },
