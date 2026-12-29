@@ -27,6 +27,7 @@ export function validateScanRequest(request) {
  */
 export function validateScanResult(result) {
   if (!isRecord(result)) return { valid: false, reason: "result-not-object" };
+  if (Object.hasOwn(result, "verdict")) return { valid: false, reason: "legacy-verdict-field" };
   if (!isText(result.requestId, 128)) return { valid: false, reason: "invalid-request-id" };
   if (!SCAN_RESULT_STATES.includes(result.status)) return { valid: false, reason: "invalid-status" };
   if (!SCAN_SOURCES.includes(result.source)) return { valid: false, reason: "unsupported-source" };
