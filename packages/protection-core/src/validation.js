@@ -1,6 +1,6 @@
 import {
-  BLOCK_STYLES, DEFAULT_PREFERENCES, MAX_IMAGE_BYTES, SCAN_SOURCES,
-  SCAN_STATUSES, SCAN_VERDICTS, SENSITIVITY_LEVELS, SUPPORTED_IMAGE_TYPES,
+  BLOCK_STYLES, DEFAULT_PREFERENCES, MAX_IMAGE_BYTES, SCAN_RESULT_STATES, SCAN_SOURCES,
+  SCAN_VERDICTS, SENSITIVITY_LEVELS, SUPPORTED_IMAGE_TYPES,
 } from "./constants.js";
 
 const TOKEN_PATTERN = /^[a-z0-9][a-z0-9._:-]{0,79}$/i;
@@ -20,25 +20,48 @@ export function validateScanRequest(request) {
   return { valid: true, reason: null };
 }
 
-/** An unavailable/error result may never carry a safe or other verdict. */
+/**
+ * Canonical cross-platform result:
+ * safe/flagged/uncertain are completed outcomes; unavailable/error are not verdicts.
+ * All platforms explicitly attest that image bytes stayed local.
+ */
 export function validateScanResult(result) {
   if (!isRecord(result)) return { valid: false, reason: "result-not-object" };
-  if (!SCAN_STATUSES.includes(result.status)) return { valid: false, reason: "invalid-status" };
-  if (result.status === "completed") {
-    if (!SCAN_VERDICTS.includes(result.verdict)) return { valid: false, reason: "invalid-verdict" };
+  if (!isText(result.requestId, 128)) return { valid: false, reason: "invalid-request-id" };
+  if (!SCAN_RESULT_STATES.includes(result.status)) return { valid: false, reason: "invalid-status" };
+  if (!SCAN_SOURCES.includes(result.source)) return { valid: false, reason: "unsupported-source" };
+  if (result.localOnly !== true) return { valid: false, reason: "local-only-required" };
+  if (result.imageUploaded !== false) return { valid: false, reason: "image-upload-must-be-false" };
+
+  const hasVerdict = SCAN_VERDICTS.includes(result.status);
+  if (hasVerdict) {
     if (!isText(result.providerId, 100)) return { valid: false, reason: "provider-id-required" };
     if (!isText(result.modelVersion, 100)) return { valid: false, reason: "model-version-required" };
-    if (result.reasonCode !== undefined) return { valid: false, reason: "completed-result-has-error-reason" };
+    if (Object.hasOwn(result, "reasonCode")) return { valid: false, reason: "completed-result-has-error-reason" };
   } else {
-    if (Object.hasOwn(result, "verdict")) return { valid: false, reason: "non-completed-result-has-no-verdict" };
     if (!isText(result.reasonCode, 80) || !TOKEN_PATTERN.test(result.reasonCode)) {
       return { valid: false, reason: "invalid-reason-code" };
     }
+    if (Object.hasOwn(result, "providerId") && !isText(result.providerId, 100)) {
+      return { valid: false, reason: "invalid-provider-id" };
+    }
+    if (Object.hasOwn(result, "modelVersion") && !isText(result.modelVersion, 100)) {
+      return { valid: false, reason: "invalid-model-version" };
+    }
   }
+
   if (result.score !== undefined && (typeof result.score !== "number" || !Number.isFinite(result.score) || result.score < 0 || result.score > 1)) {
     return { valid: false, reason: "score-out-of-range" };
   }
   return { valid: true, reason: null };
+}
+
+/** Build a valid non-verdict result. Context must identify the originating request and platform. */
+export function createUnavailableResult({ requestId, source, reasonCode }) {
+  const result = { requestId, source, status: "unavailable", reasonCode, localOnly: true, imageUploaded: false };
+  const check = validateScanResult(result);
+  if (!check.valid) throw new TypeError("Invalid unavailable result: " + check.reason);
+  return result;
 }
 
 /** Canonicalize an HTTP(S) root or bare host; discard no path because paths are rejected. */
@@ -71,11 +94,4 @@ export function validatePreferences(value) {
 
 export function createDefaultPreferences() {
   return { ...DEFAULT_PREFERENCES };
-}
-
-export function createUnavailableResult(reasonCode) {
-  const result = { status: "unavailable", reasonCode };
-  const check = validateScanResult(result);
-  if (!check.valid) throw new TypeError("Invalid unavailable result: " + check.reason);
-  return result;
 }
