@@ -1,27 +1,16 @@
 # PornGuard AI Web Application
 
-Planned client: Next.js + React + TypeScript. This directory is an architecture boundary at the foundation stage; it is not yet a runnable Next.js app.
+Runnable Next.js App Router client. From the repository root run `npm install`, then `npm run dev --workspace @pornguard/web`.
 
-## V1 boundary
+## First functional slice
+- Responsive cat-branded Overview, Image scanner, Activity and Settings views.
+- User-managed website host and keyword lists with validation.
+- Preferences, lists and activity stored in this browser's localStorage.
+- Selected-image MIME/size checks (JPEG, PNG, WebP; maximum 20 MiB).
+- Explicit unavailable state: no AI inference is claimed until a separately approved local model adapter is implemented.
 
-- Public product page, local dashboard, user-selected image scanner, settings and local activity view.
-- User-managed host and keyword rules stored locally.
-- Responsive, accessible UI using the existing cat-out product identity.
-- AI inference, once separately approved, runs in a Web Worker through an ONNX Runtime Web adapter.
+## Privacy and boundaries
+No image bytes or scan records are uploaded. The app uses system fonts and does not load third-party analytics or font services. A normal website cannot inspect arbitrary tabs or block unrelated sites; that remains the browser extension's responsibility. This app does not bundle model weights. Model distribution, training-data provenance, contributor rights, privacy review and public distribution authorization remain separate open gates.
 
-## Explicit non-goals
-
-- A normal web page cannot inspect arbitrary tabs or block websites outside itself. That remains an extension responsibility.
-- No image uploads, cloud moderation, analytics, telemetry, server-side scan history, accounts or cloud sync by default.
-
-## Integration rules
-
-1. Consume `@pornguard/protection-core` for request/result, host-rule and preference validation.
-2. Accept user-selected local files only; validate MIME type and size before inference.
-3. Keep model/provider details behind a Web Worker adapter.
-4. Display `unavailable`, `error`, `uncertain`, `flagged` and `safe` as distinct states. Never display failed inference as safe.
-5. Do not bundle model weights until exact-artifact rights, training-data provenance and distribution approval are resolved.
-
-## Status
-
-No framework scaffold, lockfile, deployment or hosting is included yet. Those are the next web-app milestone after the shared contracts are reviewed.
+## Validation
+Run `npm test` at repository root for shared tests, web type-check and production build. Use `npm run dev --workspace @pornguard/web` for local development. A build is not browser acceptance or a deployment.
