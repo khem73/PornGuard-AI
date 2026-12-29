@@ -46,9 +46,9 @@ test("accepts unavailable and error without manufacturing a verdict", () => {
   }
 });
 
-test("rejects failed inference disguised as safe", () => {
-  assert.equal(validateScanResult({ ...baseResult, status: "error", reasonCode: "RUNTIME_FAILED", verdict: "safe" }).valid, false);
-  assert.equal(validateScanResult({ ...baseResult, status: "unavailable", reasonCode: "MODEL_MISSING", statusOverride: "safe" }).valid, true);
+test("rejects failed inference disguised as safe and legacy nested verdicts", () => {
+  assert.equal(validateScanResult({ ...baseResult, status: "error", reasonCode: "RUNTIME_FAILED", verdict: "safe" }).reason, "legacy-verdict-field");
+  assert.equal(validateScanResult({ ...baseResult, status: "unavailable", reasonCode: "MODEL_MISSING", verdict: "safe" }).valid, false);
 });
 
 test("requires explicit local-only privacy properties", () => {
