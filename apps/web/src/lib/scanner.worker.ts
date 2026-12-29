@@ -1,16 +1,17 @@
-/// <reference lib="webworker" />
-import { validateImageInput } from "./image-input";
-
 type WorkerRequest = { requestId: string; file: File };
 type WorkerResponse = {
   requestId: string;
   status: "unavailable" | "error";
   reasonCode: string;
 };
+type WorkerScope = {
+  addEventListener(type: "message", listener: (event: MessageEvent<WorkerRequest>) => void): void;
+  postMessage(message: WorkerResponse): void;
+};
 
-const workerScope: DedicatedWorkerGlobalScope = self as unknown as DedicatedWorkerGlobalScope;
+const workerScope = self as unknown as WorkerScope;
 
-workerScope.addEventListener("message", (event: MessageEvent<WorkerRequest>) => {
+workerScope.addEventListener("message", (event) => {
   const { requestId, file } = event.data;
   if (!requestId || !file) return;
 
@@ -23,3 +24,13 @@ workerScope.addEventListener("message", (event: MessageEvent<WorkerRequest>) => 
   // placeholder worker. A future approved provider must preserve local-only IO.
   workerScope.postMessage(response);
 });
+
+function validateImageInput(file: { type: string; size: number }):
+  | { valid: true }
+  | { valid: false; reason: "unsupported_type" | "empty_file" | "too_large" } {
+  const maxBytes = 20 * 1024 * 1024;
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) return { valid: false, reason: "unsupported_type" };
+  if (!Number.isFinite(file.size) || file.size < 1) return { valid: false, reason: "empty_file" };
+  if (file.size > maxBytes) return { valid: false, reason: "too_large" };
+  return { valid: true };
+}
