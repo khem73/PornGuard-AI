@@ -2,12 +2,17 @@
   "name": "pornguard-ai-workspace",
   "private": true,
   "type": "module",
-  "workspaces": ["packages/protection-core", "apps/web"],
+  "workspaces": [
+    "packages/protection-core",
+    "apps/web"
+  ],
   "scripts": {
     "test": "npm run test:core && npm run typecheck:web && npm run build:web",
-    "test:core": "npm --workspace @pornguard/protection-core test",
-    "typecheck:web": "npm --workspace @pornguard/web typecheck",
-    "build:web": "npm --workspace @pornguard/web build"
+    "test:core": "npm run test --workspace=@pornguard/protection-core",
+    "typecheck:web": "npm run typecheck --workspace=@pornguard/web",
+    "build:web": "npm run build --workspace=@pornguard/web"
   },
-  "engines": { "node": ">=20.9" }
+  "engines": {
+    "node": ">=20.9"
+  }
 }
