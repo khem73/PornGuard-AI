@@ -3,13 +3,16 @@
   "private": true,
   "type": "module",
   "workspaces": [
-    "packages/protection-core"
+    "packages/protection-core",
+    "apps/web"
   ],
   "scripts": {
-    "test": "npm run test:core",
-    "test:core": "npm --workspace @pornguard/protection-core test"
+    "test": "npm run test:core && npm run typecheck:web && npm run build:web",
+    "test:core": "npm run test --workspace=@pornguard/protection-core",
+    "typecheck:web": "npm run typecheck --workspace=@pornguard/web",
+    "build:web": "npm run build --workspace=@pornguard/web"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=20.9"
   }
 }

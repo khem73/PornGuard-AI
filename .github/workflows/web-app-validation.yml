@@ -1,0 +1,35 @@
+name: Web app validation
+
+on:
+  push:
+    branches:
+      - work/web-app-shell-20261229
+    paths:
+      - "apps/web/**"
+      - "packages/protection-core/**"
+      - "package.json"
+      - ".github/workflows/web-app-validation.yml"
+  pull_request:
+    branches:
+      - work/app-foundation-20261229
+    paths:
+      - "apps/web/**"
+      - "packages/protection-core/**"
+      - "package.json"
+      - ".github/workflows/web-app-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npm test
