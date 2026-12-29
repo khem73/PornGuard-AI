@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - work/web-app-shell-20261229
+      - work/web-app-local-data-scanner-20261229
     paths:
       - "apps/web/**"
       - "packages/protection-core/**"
