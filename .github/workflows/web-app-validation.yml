@@ -11,7 +11,7 @@ on:
       - ".github/workflows/web-app-validation.yml"
   pull_request:
     branches:
-      - feature/v031-acceptance-hardening
+      - work/app-foundation-20261229
     paths:
       - "apps/web/**"
       - "packages/protection-core/**"
@@ -29,6 +29,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - run: npm install --no-audit --no-fund
+          - run: npm install --no-audit --no-fund
       - run: npm test
