@@ -167,7 +167,37 @@
       @media (max-width: 760px) {
         .grid, .grid.two { grid-template-columns: 1fr; }
       }
-    </style>
+    
+:root{color-scheme:light dark;--bg:#f5f7fb;--card:#fff;--ink:#172033;--muted:#69758b;--line:#e5eaf2;--brand:#5145e5;--green:#16845b;--radius:16px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);line-height:1.55}
+.card{border-color:var(--line);border-radius:var(--radius);box-shadow:0 8px 26px rgba(20,32,56,.045)}
+h1{letter-spacing:-.45px}h2{letter-spacing:-.3px}
+select,input[type=text],input[type=url],input[type=email],textarea{background:var(--bg);color:var(--ink);border-color:var(--line);border-radius:10px}
+button{background:var(--card);color:var(--ink);border-color:var(--line);border-radius:10px}
+button:hover{background:var(--bg);border-color:color-mix(in srgb,var(--brand) 35%,var(--line))}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+button.primary:hover{background:color-mix(in srgb,var(--brand) 88%,#000)}
+.switch input:checked+span{background:var(--green)}
+.switch input:focus-visible+span,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 30%,transparent);outline-offset:2px}
+@media(prefers-color-scheme:dark){
+:root{--bg:#0b1020;--card:#141e31;--ink:#edf2ff;--muted:#9aa8c0;--line:#26334a;--brand:#8a82ff;--green:#54d6a1}
+body{background:var(--bg);color:var(--ink)}
+.card,.state{background:var(--card);border-color:var(--line);color:var(--ink)}
+.card.locked{background:#29271e;border-color:#5b5030}
+.card p,.muted,.field label,.cat-row .desc,.list-empty{color:var(--muted)}
+select,input[type=text],input[type=url],input[type=email],textarea{background:#0f1728;color:var(--ink);border-color:var(--line)}
+button{background:#1a263b;color:var(--ink);border-color:var(--line)}
+button:hover{background:#202e46}
+button.primary{background:var(--brand);border-color:var(--brand);color:#101225}
+.badge{background:#45371b;color:#f3bd62}
+.tabs button.active{background:var(--brand);border-color:var(--brand);color:#101225}
+.list-row,.cat-row{border-color:var(--line)}
+.premium{background:linear-gradient(150deg,#5145e5,#30258f)}
+.premium .switch input:checked+span{background:#54d6a1}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+</style>
   </head>
   <body>
     <div class="wrap">
