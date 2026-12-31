@@ -37,7 +37,47 @@
     .toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #111827; padding: 10px 16px; border-radius: 8px; display: none; }
     .toast.show { display: block; }
     @media (max-width: 720px) { .layout { grid-template-columns: 1fr; } nav { border-right: 0; border-bottom: 1px solid var(--line); } }
-  </style>
+  
+/* Premium adaptive design system. Existing dashboard controls and IDs remain unchanged. */
+:root {
+  color-scheme: light;
+  --bg:#f4f6fb; --panel:#ffffff; --card:#ffffff; --ink:#182238;
+  --muted:#657188; --line:#e1e6f0; --brand:#5b55e7; --green:#159b72;
+  --radius:16px; --pg-soft:#eef1f8; --pg-shadow:0 12px 34px rgba(25,38,70,.07);
+}
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme:dark; --bg:#0b1020; --panel:#10182a; --card:#141f34;
+    --ink:#edf2ff; --muted:#a8b4cb; --line:#293650; --brand:#8983ff;
+    --green:#35c99a; --pg-soft:#1b2942; --pg-shadow:0 14px 36px rgba(0,0,0,.22); }
+}
+body { background:var(--bg); color:var(--ink); line-height:1.55; }
+.layout { grid-template-columns:248px minmax(0,1fr); }
+nav { background:var(--panel); border-color:var(--line); padding:24px 16px; }
+nav h1 { font-size:17px; letter-spacing:-.35px; padding:0 10px; margin-bottom:24px; }
+nav button { border-radius:11px; padding:11px 13px; color:var(--muted); font-weight:550; transition:background .16s ease,color .16s ease; }
+nav button.active { background:color-mix(in srgb,var(--brand) 13%,var(--panel)); color:var(--brand); box-shadow:inset 3px 0 0 var(--brand); }
+nav button:hover:not(.active) { background:var(--pg-soft); color:var(--ink); }
+main { width:min(100%,1240px); padding:clamp(22px,3vw,42px); margin:0 auto; }
+h2 { font-size:clamp(21px,2vw,27px); letter-spacing:-.6px; margin-bottom:18px; }
+h3 { letter-spacing:-.2px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:clamp(16px,2vw,24px); box-shadow:var(--pg-shadow); }
+input, select, textarea { background:var(--panel)!important; color:var(--ink)!important; border:1px solid var(--line)!important; border-radius:10px!important; min-height:38px; }
+input::placeholder, textarea::placeholder { color:var(--muted); opacity:.8; }
+button { background:var(--pg-soft); color:var(--ink); border:1px solid var(--line); border-radius:10px; min-height:37px; font-weight:600; transition:transform .15s ease,background .15s ease,border-color .15s ease; }
+button:hover { background:color-mix(in srgb,var(--brand) 10%,var(--panel)); border-color:var(--brand); }
+button:active { transform:translateY(1px); }
+button.primary { background:var(--brand); border-color:var(--brand); color:#fff; }
+button.primary:hover { filter:brightness(1.08); }
+table { border-collapse:separate; border-spacing:0; overflow:hidden; }
+th,td { border-bottom:1px solid var(--line); padding:11px 10px; vertical-align:middle; }
+th { color:var(--muted); font-weight:650; }
+.muted { color:var(--muted); line-height:1.55; }
+.chip { background:var(--pg-soft); color:var(--ink); border:1px solid var(--line); padding:4px 9px; }
+.toast { background:var(--ink); color:var(--panel); box-shadow:var(--pg-shadow); }
+:focus-visible { outline:3px solid var(--brand); outline-offset:3px; }
+@media(max-width:720px) { .layout { grid-template-columns:minmax(0,1fr); } nav { position:relative; padding:14px; } nav h1 { margin-bottom:10px; } nav button { width:auto; display:inline-flex; margin:3px; } main { padding:18px 14px 30px; } }
+
+    </style>
 </head>
 <body>
   <div class="layout">
