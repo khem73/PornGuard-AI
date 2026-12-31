@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="light dark" />
     <title>Blocked · PornGuard AI</title>
     <style>
       :root {
@@ -159,7 +159,27 @@
         line-height: 1.5;
       }
       .note a { color: #c4b5fd; }
-    </style>
+    
+:root{color-scheme:light dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+button{border-radius:12px}
+button:focus-visible,a:focus-visible{outline:3px solid #8b82ff;outline-offset:3px}
+@media(prefers-color-scheme:light){
+:root{--ink:#172033;--soft:#4b5870;--dim:#596887;--line:#dce3ef}
+body{background:radial-gradient(120% 90% at 12% 0%,#e7eaff 0%,rgba(245,247,251,0) 58%),radial-gradient(100% 80% at 88% 8%,#e5efff 0%,rgba(245,247,251,0) 52%),#f5f7fb;color:var(--ink)}
+.card{background:rgba(255,255,255,.92);border-color:var(--line);box-shadow:0 24px 60px rgba(29,42,71,.10)}
+.tag,.note{color:var(--dim)}
+h1 span{color:#5145e5}
+ol.steps li{border-color:#e7ebf3}
+.path{background:#f1f4fa;border-color:#dce3ef;color:#443a9b}
+button{background:#fff;border-color:#dce3ef;color:#172033}
+button:hover{background:#f0f2ff}
+button.primary{background:linear-gradient(135deg,#6559ed,#4436c7);color:#fff}
+.msg,blockquote{background:#f1f4fa;border-color:#dce3ef;color:#34415a}
+.note a{color:#5145e5}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+</style>
   </head>
   <body>
     <main class="shell">
