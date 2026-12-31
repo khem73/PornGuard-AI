@@ -2,63 +2,142 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
     <title>PornGuard AI</title>
     <style>
-      :root { color-scheme: light dark; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+      :root {
+        color-scheme: light dark;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        --bg: #f5f7fb;
+        --surface: #ffffff;
+        --surface-soft: #f1f4f9;
+        --ink: #172033;
+        --muted: #69758b;
+        --line: #e5eaf2;
+        --accent: #5145e5;
+        --accent-hover: #4035c8;
+        --accent-soft: #eeedff;
+        --good: #16845b;
+        --warn: #a56608;
+        --bad: #c13b4b;
+        --shadow: 0 18px 48px rgba(29, 42, 71, .10);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b1020;
+          --surface: #121a2b;
+          --surface-soft: #192338;
+          --ink: #edf2ff;
+          --muted: #9aa8c0;
+          --line: #26334a;
+          --accent: #8a82ff;
+          --accent-hover: #a39cff;
+          --accent-soft: #25234a;
+          --good: #54d6a1;
+          --warn: #f3bd62;
+          --bad: #ff7b89;
+          --shadow: 0 18px 48px rgba(0, 0, 0, .28);
+        }
+      }
       * { box-sizing: border-box; }
-      body { width: 300px; margin: 0; padding: 14px; font-size: 13px; }
-      header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-      .logo { width: 32px; height: 32px; flex: none; }
-      .logo img { width: 100%; height: 100%; display: block; object-fit: contain; }
-      h1 { margin: 0; font-size: 14px; }
-      .sub { margin: 1px 0 0; font-size: 11px; opacity: 0.6; }
-      .switch { position: relative; display: inline-block; width: 40px; height: 22px; margin-left: auto; flex: none; }
-      .switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-      .switch span { position: absolute; inset: 0; pointer-events: none; background: #d1d5db; border-radius: 999px; transition: 0.15s; }
-      .switch span::before { content: ""; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: 0.15s; }
-      .switch input:checked + span { background: #22c55e; }
+      body {
+        width: 360px;
+        margin: 0;
+        padding: 18px;
+        background: var(--bg);
+        color: var(--ink);
+        font-size: 13px;
+      }
+      .shell { display: grid; gap: 14px; }
+      header { display: flex; align-items: center; gap: 11px; }
+      .logo {
+        width: 40px; height: 40px; flex: none; display: grid; place-items: center;
+        border: 1px solid var(--line); border-radius: 13px; background: var(--surface);
+        box-shadow: 0 5px 14px rgba(28, 39, 68, .08);
+      }
+      .logo img { width: 30px; height: 30px; display: block; object-fit: contain; }
+      .brand { min-width: 0; }
+      h1 { margin: 0; font-size: 15px; line-height: 1.25; letter-spacing: -.25px; font-weight: 750; }
+      .sub { margin: 3px 0 0; color: var(--muted); font-size: 11px; line-height: 1.35; }
+      .switch { position: relative; display: inline-flex; width: 44px; height: 26px; margin-left: auto; flex: none; }
+      .switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+      .switch span { position: absolute; inset: 0; pointer-events: none; background: #aab4c5; border-radius: 999px; transition: background .18s ease; }
+      .switch span::before {
+        content: ""; position: absolute; width: 20px; height: 20px; left: 3px; top: 3px;
+        background: white; border-radius: 50%; box-shadow: 0 1px 4px rgba(0,0,0,.2);
+        transition: transform .18s ease;
+      }
+      .switch input:checked + span { background: var(--accent); }
       .switch input:checked + span::before { transform: translateX(18px); }
-      .switch input:focus-visible + span { outline: 2px solid #2563eb; outline-offset: 2px; }
+      .switch input:focus-visible + span { outline: 3px solid color-mix(in srgb, var(--accent) 35%, transparent); outline-offset: 3px; }
       .status {
-        display: flex; align-items: center; gap: 7px;
-        background: rgba(127, 127, 127, 0.12); border-radius: 9px;
-        padding: 8px 10px; font-size: 12px; line-height: 1.45;
+        display: flex; align-items: flex-start; gap: 10px; padding: 14px;
+        border: 1px solid var(--line); border-radius: 15px; background: var(--surface);
+        box-shadow: var(--shadow); min-height: 66px;
       }
-      .dot { width: 8px; height: 8px; border-radius: 50%; background: #9ca3af; flex: none; }
-      .dot.ok { background: #22c55e; }
-      .dot.bad { background: #ef4444; }
-      .dot.warn { background: #f59e0b; }
-      .stats { margin: 10px 0 0; font-size: 12px; opacity: 0.75; }
+      .dot { width: 9px; height: 9px; margin-top: 3px; border-radius: 50%; background: #9aa5b5; flex: none; }
+      .dot.ok { background: var(--good); box-shadow: 0 0 0 4px color-mix(in srgb, var(--good) 14%, transparent); }
+      .dot.bad { background: var(--bad); box-shadow: 0 0 0 4px color-mix(in srgb, var(--bad) 14%, transparent); }
+      .dot.warn { background: var(--warn); box-shadow: 0 0 0 4px color-mix(in srgb, var(--warn) 14%, transparent); }
+      #statusText { font-size: 12px; line-height: 1.5; font-weight: 560; }
+      .section-label { margin: 1px 0 -7px; color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
+      .stats {
+        margin: 0; padding: 12px 14px; border-radius: 12px; background: var(--surface-soft);
+        color: var(--muted); font-size: 11.5px; line-height: 1.45;
+      }
+      .actions { display: grid; gap: 8px; }
       button {
-        width: 100%; margin-top: 9px; padding: 8px; border-radius: 9px;
-        border: 1px solid rgba(127, 127, 127, 0.35); background: transparent;
-        color: inherit; font: inherit; font-size: 12.5px; cursor: pointer;
+        width: 100%; min-height: 39px; padding: 9px 12px; border-radius: 11px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        font: inherit; font-size: 12px; font-weight: 650; cursor: pointer;
+        transition: background .15s ease, border-color .15s ease, transform .15s ease;
       }
-      button:hover { background: rgba(127, 127, 127, 0.1); }
-      button.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
-      button.primary:hover { background: #1d4ed8; }
+      button:hover { background: var(--surface-soft); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+      button:active { transform: translateY(1px); }
+      button:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 35%, transparent); outline-offset: 2px; }
+      button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+      button.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+      button.danger-quiet { color: var(--muted); background: transparent; border-color: transparent; }
+      button.danger-quiet:hover { color: var(--ink); background: var(--surface-soft); border-color: var(--line); }
+      .footer { display: flex; justify-content: center; color: var(--muted); font-size: 10px; }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      }
     </style>
   </head>
   <body>
-    <header>
-      <div class="logo"><img src="icons/icon48.png" alt="PornGuard AI" /></div>
-      <div>
-        <h1>PornGuard AI</h1>
-        <p class="sub" id="subtitle">AI content blocker</p>
+    <main class="shell">
+      <header>
+        <div class="logo"><img src="icons/icon48.png" alt="" /></div>
+        <div class="brand">
+          <h1>PornGuard AI</h1>
+          <p class="sub" id="subtitle">Checking protection status…</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="enabled" aria-label="Protection" />
+          <span></span>
+        </label>
+      </header>
+
+      <section class="status" aria-live="polite" aria-atomic="true">
+        <span class="dot" id="dot"></span>
+        <span id="statusText">Checking protection…</span>
+      </section>
+
+      <p class="section-label">Recent activity</p>
+      <p class="stats" id="stats">No scans yet.</p>
+
+      <div class="actions">
+        <button class="primary" id="dashboard">Open dashboard</button>
+        <button id="settings">Protection settings</button>
+        <button class="danger-quiet" id="forget">Clear media memory</button>
       </div>
-      <label class="switch"><input type="checkbox" id="enabled" aria-label="Protection" /><span></span></label>
-    </header>
-
-    <div class="status">
-      <span class="dot" id="dot"></span><span id="statusText">Checking protection...</span>
-    </div>
-
-    <p class="stats" id="stats">No scans yet.</p>
-
-    <button class="primary" id="dashboard">Open dashboard</button>
-    <button id="settings">Open settings</button>
-    <button id="forget">Clear media memory</button>
-
+      <footer class="footer">Private by design · Protection runs in your browser</footer>
+    </main>
     <script type="module" src="popup.js"></script>
   </body>
 </html>
