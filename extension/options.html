@@ -167,6 +167,21 @@
       @media (max-width: 760px) {
         .grid, .grid.two { grid-template-columns: 1fr; }
       }
+    
+/* Premium adaptive design system for the existing settings UI. */
+:root { color-scheme:light; --pg-bg:#f4f6fb; --pg-surface:#fff; --pg-ink:#182238; --pg-muted:#657188; --pg-line:#e1e6f0; --pg-accent:#5b55e7; --pg-soft:#eef1f8; --pg-shadow:0 12px 34px rgba(25,38,70,.07); }
+@media(prefers-color-scheme:dark) { :root { color-scheme:dark; --pg-bg:#0b1020; --pg-surface:#141f34; --pg-ink:#edf2ff; --pg-muted:#a8b4cb; --pg-line:#293650; --pg-accent:#8983ff; --pg-soft:#1b2942; --pg-shadow:0 14px 36px rgba(0,0,0,.22); } }
+html,body { background:var(--pg-bg); color:var(--pg-ink); }
+body { line-height:1.55; }
+main, .container, .shell { color:var(--pg-ink); }
+section, .card, .panel, fieldset { border-color:var(--pg-line); }
+input,select,textarea,button { font:inherit; }
+input,select,textarea { background:var(--pg-surface)!important; color:var(--pg-ink)!important; border:1px solid var(--pg-line)!important; border-radius:10px!important; }
+button { background:var(--pg-soft); color:var(--pg-ink); border:1px solid var(--pg-line); border-radius:10px; min-height:38px; font-weight:600; transition:background .15s ease,border-color .15s ease; }
+button:hover { background:color-mix(in srgb,var(--pg-accent) 10%,var(--pg-surface)); border-color:var(--pg-accent); }
+button.primary { background:var(--pg-accent); color:#fff; border-color:var(--pg-accent); }
+:focus-visible { outline:3px solid var(--pg-accent); outline-offset:3px; }
+
     </style>
   </head>
   <body>
