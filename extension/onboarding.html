@@ -145,6 +145,22 @@
         margin: clamp(10px, 2vw, 14px) 0 0;
         line-height: 1.5;
       }
+    
+/* Premium adaptive theme for onboarding and blocked experiences. */
+:root { color-scheme:light; --pg-bg:#f4f6fb; --pg-card:#fff; --pg-ink:#182238; --pg-soft:#56647a; --pg-muted:#657188; --pg-line:#e1e6f0; --pg-accent:#5b55e7; --pg-accent-soft:#eeedff; }
+@media(prefers-color-scheme:dark) { :root { color-scheme:dark; --pg-bg:#0b1020; --pg-card:#141f34; --pg-ink:#edf2ff; --pg-soft:#c4cee0; --pg-muted:#a8b4cb; --pg-line:#293650; --pg-accent:#a29dff; --pg-accent-soft:#26264b; } }
+body { background:radial-gradient(100% 70% at 50% 0%,color-mix(in srgb,var(--pg-accent) 16%,var(--pg-bg)),var(--pg-bg) 72%); color:var(--pg-ink); }
+.card { background:var(--pg-card); border:1px solid var(--pg-line); box-shadow:0 22px 58px rgba(15,23,42,.12); }
+.tag,.note { color:var(--pg-muted); }
+.card > p.lead, ol.steps p { color:var(--pg-soft); }
+ol.steps li { border-color:var(--pg-line); }
+.path,.msg,blockquote { background:var(--pg-accent-soft); color:var(--pg-ink); border-color:var(--pg-line); }
+button { background:var(--pg-card); color:var(--pg-ink); border:1px solid var(--pg-line); }
+button:hover { border-color:var(--pg-accent); background:var(--pg-accent-soft); }
+button.primary { background:var(--pg-accent); color:#fff; border-color:var(--pg-accent); }
+.note a { color:var(--pg-accent); }
+:focus-visible { outline:3px solid var(--pg-accent); outline-offset:3px; }
+
     </style>
   </head>
   <body>
