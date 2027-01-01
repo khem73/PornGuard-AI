@@ -54,7 +54,7 @@ private fun PornGuardApp() {
     val sensitivity = prefs?.get(SensitivityKey) ?: 0.55f
     var tab by remember { mutableStateOf(Tab.Home) }
     var selectedImage by remember { mutableStateOf<Uri?>(null) }
-    var scanState by remember { mutableStateOf(ScanUiState.NotStarted) }
+    var scanState: ScanUiState by remember { mutableStateOf(ScanUiState.NotStarted) }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
         selectedImage = uri
         scanState = if (uri == null) ScanUiState.NotStarted else ScanUiState.Unavailable
