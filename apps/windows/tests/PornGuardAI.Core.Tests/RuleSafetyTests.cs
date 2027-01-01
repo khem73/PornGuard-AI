@@ -1,4 +1,5 @@
 using PornGuardAI.Core.Rules;
+using Xunit;
 
 namespace PornGuardAI.Core.Tests;
 
