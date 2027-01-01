@@ -1,0 +1,35 @@
+name: Windows app core validation
+
+on:
+  push:
+    branches:
+      - "work/windows-store-native-foundation-20270102"
+  pull_request:
+    branches:
+      - "work/windows-store-native-foundation-20270102"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  core-tests:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restore dependencies
+        run: dotnet restore apps/windows/tests/PornGuardAI.Core.Tests/PornGuardAI.Core.Tests.csproj
+
+      - name: Build core library
+        run: dotnet build apps/windows/src/PornGuardAI.Core/PornGuardAI.Core.csproj --configuration Release --no-restore
+
+      - name: Run regression and rule-safety tests
+        run: dotnet test apps/windows/tests/PornGuardAI.Core.Tests/PornGuardAI.Core.Tests.csproj --configuration Release --no-restore --logger "console;verbosity=normal"
