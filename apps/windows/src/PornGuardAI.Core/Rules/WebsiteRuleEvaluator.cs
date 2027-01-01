@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Net;
 
 namespace PornGuardAI.Core.Rules;
