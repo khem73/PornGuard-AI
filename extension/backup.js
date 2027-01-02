@@ -138,3 +138,61 @@ export function validateBackup(obj) {
   if (errors.length) return { ok: false, errors, settings: null };
   return { ok: true, errors: [], settings: next };
 }
+
+// Import only the website and keyword rules exported by the native Windows app.
+// Existing browser preferences (master switch, Shorts, safe search, etc.) are
+// preserved. The same strict validators used by full backups validate every
+// imported item before it can reach browser storage.
+export const WINDOWS_RULES_EXPORT_SCHEMA_VERSION = 1;
+
+export function validateWindowsRulesImport(obj, currentSettings = DEFAULTS) {
+  const errors = [];
+  const allowedRootKeys = [
+    "schemaVersion",
+    "source",
+    "exportedAt",
+    "customBlock",
+    "allowList",
+    "customKeywords",
+  ];
+
+  if (!obj || typeof obj !== "object" || Array.isArray(obj)) {
+    return { ok: false, errors: ["Windows rules file must be a JSON object."], settings: null };
+  }
+  if (obj.schemaVersion !== WINDOWS_RULES_EXPORT_SCHEMA_VERSION) {
+    errors.push("Unsupported Windows rules schema version.");
+  }
+  if (obj.source !== "PornGuardAI.Windows") {
+    errors.push("File was not exported by PornGuard AI for Windows.");
+  }
+  const unknown = Object.keys(obj).filter((key) => !allowedRootKeys.includes(key));
+  if (unknown.length) errors.push("Unknown fields: " + unknown.join(", "));
+  if (obj.exportedAt !== undefined && (typeof obj.exportedAt !== "string" || !Number.isFinite(Date.parse(obj.exportedAt)))) {
+    errors.push("exportedAt must be a valid date string.");
+  }
+  for (const key of ["customBlock", "allowList", "customKeywords"]) {
+    if (!Array.isArray(obj[key])) errors.push(key + " must be an array.");
+  }
+  if (errors.length) return { ok: false, errors, settings: null };
+
+  const current = currentSettings && typeof currentSettings === "object" && !Array.isArray(currentSettings)
+    ? currentSettings
+    : DEFAULTS;
+  const merged = {};
+  for (const key of approvedKeys()) {
+    merged[key] = current[key] === undefined ? DEFAULTS[key] : current[key];
+  }
+  merged.customBlock = obj.customBlock;
+  merged.allowList = obj.allowList;
+  merged.customKeywords = obj.customKeywords;
+
+  const checked = validateBackup({
+    schemaVersion: BACKUP_SCHEMA_VERSION,
+    settings: merged,
+  });
+  return {
+    ok: checked.ok,
+    errors: checked.errors,
+    settings: checked.settings,
+  };
+}

@@ -13,7 +13,7 @@ import {
   protectionState,
 } from "./settings.js";
 import { normalizeDomain, isPublicSuffix } from "./domains.js";
-import { BACKUP_SCHEMA_VERSION, approvedKeys, validateBackup } from "./backup.js";
+import { BACKUP_SCHEMA_VERSION, approvedKeys, validateBackup, validateWindowsRulesImport } from "./backup.js";
 import { authorizeMutation, confirmationMatches } from "./commitment.js";
 import { serializeSiteList, parseSiteListText } from "./site_export.js";
 import { buildDiagnostic as buildDiagnosticReport } from "./diagnostics.js";
@@ -669,6 +669,7 @@ $("diagDownload").addEventListener("click", () => {
 // ---------------------------------------------------------------- settings backup/restore
 
 let backupPending = null;
+let backupPendingKind = "backup";
 
 $("backupExport").addEventListener("click", async () => {
   const s = await getSettings();
@@ -696,20 +697,28 @@ $("backupPreview").addEventListener("click", async () => {
   const text = await file.text();
   let parsed;
   try { parsed = JSON.parse(text); } catch (e) { parsed = null; }
-  const res = validateBackup(parsed);
+  const isWindowsRules = Boolean(parsed && parsed.source === "PornGuardAI.Windows");
+  const res = isWindowsRules
+    ? validateWindowsRulesImport(parsed, await getSettings())
+    : validateBackup(parsed);
   backupPending = res.ok ? res.settings : null;
+  backupPendingKind = isWindowsRules ? "windows" : "backup";
   $("backupOut").textContent = res.ok
-    ? `Valid backup.\nWill replace ${Object.keys(res.settings).length} settings.\nCustom blocked: ${res.settings.customBlock.length}\nAllowlisted: ${res.settings.allowList.length}`
-    : `Invalid backup:\n${res.errors.join("\n")}`;
+    ? isWindowsRules
+      ? "Valid Windows app rules file.\nOnly the website block list, allow list and custom keyword rules will be replaced. Your other browser settings will be preserved.\nCustom blocked: " + res.settings.customBlock.length + "\nAllowlisted: " + res.settings.allowList.length + "\nCustom keywords: " + res.settings.customKeywords.length
+      : "Valid backup.\nWill replace " + Object.keys(res.settings).length + " settings.\nCustom blocked: " + res.settings.customBlock.length + "\nAllowlisted: " + res.settings.allowList.length
+    : "Invalid backup:\n" + res.errors.join("\n");
   $("backupApply").disabled = !res.ok;
 });
 
 $("backupApply").addEventListener("click", async () => {
   if (!backupPending) return;
+  const importedKind = backupPendingKind;
   const previous = await getSettings();
   if (!(await authorizePatch(backupPending))) {
     $("backupOut").textContent = "Restore refused by the commitment policy. Existing settings were kept.";
     backupPending = null;
+    backupPendingKind = "backup";
     $("backupApply").disabled = true;
     return;
   }
@@ -720,7 +729,7 @@ $("backupApply").addEventListener("click", async () => {
     const res = await chrome.runtime.sendMessage({ type: "refreshRules" }).catch((e) => ({ error: String(e) }));
     if (res && res.error) throw new Error(res.error);
     render();
-    toast("Settings restored.");
+    toast(importedKind === "windows" ? "Windows app rules imported and applied." : "Settings restored.");
   } catch (e) {
     try { await saveSettings(previous); } catch (_) {}
     await chrome.runtime.sendMessage({ type: "refreshRules" }).catch(() => {});
@@ -729,5 +738,6 @@ $("backupApply").addEventListener("click", async () => {
     toast(applied ? "Restore failed. Previous settings restored." : "Restore failed. Previous settings kept.");
   }
   backupPending = null;
+  backupPendingKind = "backup";
   $("backupApply").disabled = true;
 });
