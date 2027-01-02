@@ -58,6 +58,7 @@ jobs:
           $certPath = Join-Path $env:RUNNER_TEMP "PornGuardAI-Development.cer"
           Export-Certificate -Cert $cert -FilePath $certPath -Force | Out-Null
           Import-Certificate -FilePath $certPath -CertStoreLocation "Cert:\CurrentUser\TrustedPeople" | Out-Null
+          Import-Certificate -FilePath $certPath -CertStoreLocation "Cert:\CurrentUser\Root" | Out-Null
           Add-Content -Path $env:GITHUB_ENV -Value "PACKAGE_CERT_THUMBPRINT=$($cert.Thumbprint)"
           Add-Content -Path $env:GITHUB_ENV -Value "PACKAGE_CERT_PATH=$certPath"
       - name: Restore WinUI application

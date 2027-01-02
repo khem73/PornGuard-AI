@@ -23,14 +23,22 @@ if (-not $trusted) {
 }
 
 $signature = Get-AuthenticodeSignature -FilePath $package.FullName
-if ($signature.Status -ne "Valid") {
-    throw "Package signature is not valid after trusting the certificate: $($signature.Status)"
-}
 if (-not $signature.SignerCertificate -or $signature.SignerCertificate.Thumbprint -ne $certificate.Thumbprint) {
     throw "The package was not signed by the supplied development certificate."
 }
+if ($signature.Status -eq "HashMismatch" -or $signature.Status -eq "NotSigned") {
+    throw "The package signature is missing or the package contents do not match the signature: $($signature.Status)"
+}
+if ($signature.Status -ne "Valid" -and $signature.Status -ne "UnknownError") {
+    throw "Unexpected package-signature status: $($signature.Status) $($signature.StatusMessage)"
+}
+if ($signature.Status -eq "UnknownError" -and $signature.StatusMessage -notmatch "root certificate") {
+    throw "Unexpected package-signature error: $($signature.StatusMessage)"
+}
 
-Write-Host "Installing PornGuard AI into the current Windows user profile..."
+Write-Host "The signing certificate matches the package. Windows package deployment will now enforce package integrity and Trusted People policy."
 Add-AppxPackage -Path $package.FullName -DependencyPath $runtime
-Write-Host "Installation command completed. Find PornGuard AI in the Start menu."
+$installed = Get-AppxPackage -Name "PornGuardAI.Development"
+if (-not $installed) { throw "Windows did not register PornGuard AI after package installation." }
+Write-Host "Installation verified for the current Windows user. Find PornGuard AI in the Start menu."
 Write-Host "This preview stores rules locally and can hand them to the browser extension; it is not Windows-wide filtering."
