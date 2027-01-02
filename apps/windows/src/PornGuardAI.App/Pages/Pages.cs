@@ -7,6 +7,7 @@ using Microsoft.UI.Xaml.Media;
 using Windows.UI;
 using Windows.Graphics.Imaging;
 using PornGuardAI.App.State;
+using PornGuardAI.App.AI;
 using PornGuardAI.Core.Rules;
 using Windows.Storage.Pickers;
 using WinRT.Interop;
@@ -604,7 +605,7 @@ public sealed class ScannerPage : Page
                 BitmapPixelFormat.Rgba8,
                 BitmapAlphaMode.Ignore,
                 new BitmapTransform(),
-                ExifOrientationMode.Ignore,
+                ExifOrientationMode.IgnoreExifOrientation,
                 ColorManagementMode.DoNotColorManage);
             var rgba = pixelProvider.DetachPixelData();
             var expectedRgbaLength = checked(width * height * 4);
@@ -612,7 +613,7 @@ public sealed class ScannerPage : Page
                 throw new InvalidDataException("The image decoder returned an unexpected pixel buffer.");
 
             var rgb = new byte[checked(width * height * 3)];
-            for (var source = 0, destination = 0; source < rgba.Length; source += 4, destination += 3)
+            for (int source = 0, destination = 0; source < rgba.Length; source += 4, destination += 3)
             {
                 rgb[destination] = rgba[source];
                 rgb[destination + 1] = rgba[source + 1];

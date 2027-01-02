@@ -3,7 +3,7 @@ using System.Security.Cryptography;
 namespace PornGuardAI.Core.AI;
 
 /// <summary>
-/// Pins the exact NotSoSafety Nano v0.10-preview FP32 ONNX artifact that was
+/// Pins the exact NotSoSafety Nano v0.10-preview ONNX artifact that was
 /// reviewed for this local-only engineering preview. This does not clear the
 /// model's training-data rights for public redistribution.
 /// </summary>
@@ -11,7 +11,7 @@ public static class NotSoSafetyNanoContract
 {
     public const string ProviderId = "not-sosafety-nano";
     public const string ModelVersion = "v0.10-preview";
-    public const string FileName = "notsosafety-vision-nano.fp32.onnx";
+    public const string FileName = "notsosafety-vision-nano-v0.10-preview.onnx";
     public const long ExpectedFileLength = 19_870_256;
     public const string ExpectedSha256 =
         "286184983a33cbb99c53ca920f6a1d08d28bda6ede994fcd7ce5827993912675";
