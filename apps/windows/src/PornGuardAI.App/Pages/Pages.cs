@@ -1,4 +1,5 @@
 using Microsoft.UI;
+using System.Text.Json;
 using Microsoft.UI.Text;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -590,6 +591,8 @@ public sealed class ActivityPage : Page
 
 public sealed class SettingsPage : Page
 {
+    private readonly TextBlock browserExportStatus = PageUi.Muted("");
+
     public SettingsPage()
     {
         var state = AppState.Current;
@@ -621,6 +624,13 @@ public sealed class SettingsPage : Page
             PageUi.Text("Local storage", 18, true),
             PageUi.Muted("Settings are saved in your Windows user profile. This preview has no account, cloud sync, analytics or remote moderation service."),
             PageUi.Muted($"Storage folder: {Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData)}\\PornGuardAI\\Windows")
+        ));
+
+        body.Children.Add(PageUi.Card(
+            PageUi.Text("Connect browser rules", 18, true),
+            PageUi.Muted("Export your website block/allow rules and keyword rules to a JSON file. In the PornGuard AI browser extension, open Settings backup, choose the file, preview it, and apply the import. Only these three rule lists are updated; your other browser settings are preserved."),
+            PageUi.Button("Export rules for Edge / Chrome", ExportBrowserRules),
+            browserExportStatus
         ));
 
         body.Children.Add(PageUi.Card(
@@ -664,5 +674,84 @@ public sealed class SettingsPage : Page
             PageUi.Muted("A separate native Windows application. Browser-extension and Android releases are maintained independently.")
         ));
         Content = view;
+    }
+
+    private async void ExportBrowserRules(object sender, RoutedEventArgs args)
+    {
+        try
+        {
+            var state = AppState.Current;
+            var timestamp = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            var customBlock = state.WebsiteRules
+                .Where(rule => rule.Action == WebsiteRuleAction.Block)
+                .Select((rule, index) => new
+                {
+                    id = "windows-block-" + (index + 1),
+                    hostname = rule.Host,
+                    enabled = rule.Enabled,
+                    includeSubdomains = rule.IncludeSubdomains,
+                    createdAt = timestamp
+                })
+                .ToArray();
+            var allowList = state.WebsiteRules
+                .Where(rule => rule.Action == WebsiteRuleAction.Allow)
+                .Select((rule, index) => new
+                {
+                    id = "windows-allow-" + (index + 1),
+                    hostname = rule.Host,
+                    enabled = rule.Enabled,
+                    includeSubdomains = rule.IncludeSubdomains,
+                    createdAt = timestamp
+                })
+                .ToArray();
+            var customKeywords = state.KeywordRules
+                .Select((rule, index) => new
+                {
+                    id = "windows-keyword-" + (index + 1),
+                    text = rule.Phrase,
+                    enabled = rule.Enabled,
+                    scopes = rule.Scopes.Select(scope => scope switch
+                    {
+                        KeywordScope.Url => "url",
+                        KeywordScope.PageTitle => "title",
+                        KeywordScope.VisibleText => "visible_text",
+                        _ => ""
+                    }).Where(scope => scope.Length > 0).ToArray(),
+                    matchMode = rule.MatchMode == KeywordMatchMode.AnyWord ? "any_word" : "exact_phrase"
+                })
+                .ToArray();
+
+            var payload = new
+            {
+                schemaVersion = 1,
+                source = "PornGuardAI.Windows",
+                exportedAt = DateTimeOffset.UtcNow,
+                customBlock,
+                allowList,
+                customKeywords
+            };
+            var json = JsonSerializer.Serialize(payload, new JsonSerializerOptions { WriteIndented = true });
+
+            var picker = new FileSavePicker
+            {
+                SuggestedStartLocation = PickerLocationId.DocumentsLibrary,
+                SuggestedFileName = "pornguard-windows-rules"
+            };
+            picker.FileTypeChoices.Add("JSON file", new List<string> { ".json" });
+            InitializeWithWindow.Initialize(picker, WindowNative.GetWindowHandle(App.MainWindow!));
+            var file = await picker.PickSaveFileAsync();
+            if (file is null)
+            {
+                browserExportStatus.Text = "Export cancelled. No file was created.";
+                return;
+            }
+
+            await File.WriteAllTextAsync(file.Path, json);
+            browserExportStatus.Text = "Rules exported. Import this JSON in the browser extension Settings backup panel to apply them in Edge or Chrome.";
+        }
+        catch (Exception ex)
+        {
+            browserExportStatus.Text = "Could not export rules: " + ex.Message;
+        }
     }
 }

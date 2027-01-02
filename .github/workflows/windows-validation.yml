@@ -1,4 +1,4 @@
-name: Windows app validation and MSIX build
+name: Windows app validation and signed MSIX preview
 
 on:
   push:
@@ -28,43 +28,72 @@ jobs:
       - name: Run regression and rule-safety tests
         run: dotnet test apps/windows/tests/PornGuardAI.Core.Tests/PornGuardAI.Core.Tests.csproj --configuration Release --no-restore --logger "console;verbosity=normal"
 
+  extension-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate extension backup and Windows rules import
+        run: |
+          node --experimental-default-type=module tools/backup_custom_keywords_test.mjs
+          node --experimental-default-type=module tools/windows_rules_import_test.mjs
+
   winui-build:
     runs-on: windows-latest
-    timeout-minutes: 35
-    needs: core-tests
+    timeout-minutes: 40
+    needs: [core-tests, extension-tests]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: "10.0.x"
-      - name: Restore WinUI application
-        run: dotnet restore apps/windows/src/PornGuardAI.App/PornGuardAI.App.csproj
-      - name: Build WinUI application and MSIX
-        run: dotnet build apps/windows/src/PornGuardAI.App/PornGuardAI.App.csproj --configuration Release --no-restore -p:Platform=x64 -p:GenerateAppxPackageOnBuild=true
-      - name: Verify build output
+      - name: Create disposable CI-only MSIX signing certificate
         shell: pwsh
         run: |
-          $app = Get-ChildItem "apps/windows/src/PornGuardAI.App" -Recurse -File | Where-Object { $_.Name -eq "PornGuardAI.App.exe" } | Select-Object -First 1
-          if (-not $app) { throw "The WinUI application executable was not produced." }
-          Write-Host "Application executable: $($app.FullName)"
-          $msix = Get-ChildItem "apps/windows/src/PornGuardAI.App" -Recurse -File | Where-Object { $_.Extension -in @(".msix", ".msixbundle") }
-          if ($msix) {
-            $msix | ForEach-Object {
-              $hash = Get-FileHash $_.FullName -Algorithm SHA256
-              Write-Host "MSIX: $($_.FullName)"
-              Write-Host "SHA256: $($hash.Hash)"
-            }
-          } else {
-            Write-Host "The application compiled; MSIX output was not present in this build configuration."
-          }
-      - name: Upload MSIX build output
+          $publisher = "CN=PornGuard AI Development"
+          $cert = New-SelfSignedCertificate -Type Custom -Subject $publisher -KeyUsage DigitalSignature -CertStoreLocation "Cert:\CurrentUser\My" -TextExtension @("2.5.29.37={text}1.3.6.1.5.5.7.3.3", "2.5.29.19={text}") -FriendlyName "PornGuard AI CI-only MSIX certificate" -NotAfter (Get-Date).AddYears(1)
+          $certPath = Join-Path $env:RUNNER_TEMP "PornGuardAI-Development.cer"
+          Export-Certificate -Cert $cert -FilePath $certPath -Force | Out-Null
+          Add-Content -Path $env:GITHUB_ENV -Value "PACKAGE_CERT_THUMBPRINT=$($cert.Thumbprint)"
+          Add-Content -Path $env:GITHUB_ENV -Value "PACKAGE_CERT_PATH=$certPath"
+      - name: Restore WinUI application
+        run: dotnet restore apps/windows/src/PornGuardAI.App/PornGuardAI.App.csproj
+      - name: Build and sign WinUI MSIX with the test certificate
+        shell: pwsh
+        run: |
+          dotnet build apps/windows/src/PornGuardAI.App/PornGuardAI.App.csproj --configuration Release --no-restore -p:Platform=x64 -p:GenerateAppxPackageOnBuild=true -p:AppxPackageSigningEnabled=true "-p:PackageCertificateThumbprint=$env:PACKAGE_CERT_THUMBPRINT"
+          if ($LASTEXITCODE -ne 0) { throw "WinUI/MSIX build failed." }
+      - name: Verify signature and assemble local install kit
+        shell: pwsh
+        run: |
+          $packageRoot = "apps/windows/src/PornGuardAI.App/AppPackages"
+          $msix = Get-ChildItem -Path $packageRoot -Filter "PornGuardAI.App_*_x64.msix" -File -Recurse | Where-Object { $_.FullName -notmatch "[\\/]Dependencies[\\/]" } | Select-Object -First 1
+          if (-not $msix) { throw "The x64 application MSIX was not produced." }
+          $signature = Get-AuthenticodeSignature -FilePath $msix.FullName
+          if ($signature.Status -ne "Valid") { throw "MSIX signature is not valid: $($signature.Status) $($signature.StatusMessage)" }
+          if (-not $signature.SignerCertificate -or $signature.SignerCertificate.Thumbprint -ne $env:PACKAGE_CERT_THUMBPRINT) { throw "MSIX signer does not match the CI-generated development certificate." }
+          if ($signature.SignerCertificate.Subject -ne "CN=PornGuard AI Development") { throw "MSIX publisher does not match the development manifest publisher." }
+          $packageDirectory = Split-Path $msix.FullName -Parent
+          $runtime = Join-Path $packageDirectory "Dependencies/x64/Microsoft.WindowsAppRuntime.2.msix"
+          if (-not (Test-Path $runtime)) { throw "The x64 Windows App Runtime dependency package is missing." }
+          Copy-Item $env:PACKAGE_CERT_PATH (Join-Path $packageDirectory "PornGuardAI-Development.cer") -Force
+          Copy-Item "apps/windows/packaging/InstallPreview.ps1" $packageDirectory -Force
+          Copy-Item "apps/windows/packaging/RemovePreview.ps1" $packageDirectory -Force
+          Copy-Item "apps/windows/packaging/README_INSTALL.md" $packageDirectory -Force
+          $hash = Get-FileHash -Path $msix.FullName -Algorithm SHA256
+          Write-Host "Signed MSIX: $($msix.FullName)"
+          Write-Host "SHA256: $($hash.Hash)"
+          Write-Host "Signature: $($signature.Status)"
+          Write-Host "Signer: $($signature.SignerCertificate.Subject)"
+          Write-Host "Install kit: $packageDirectory"
+      - name: Upload signed MSIX preview and install kit
         uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: pornguard-ai-windows-msix-preview
-          path: |
-            apps/windows/src/PornGuardAI.App/AppPackages/**/*.msix
-            apps/windows/src/PornGuardAI.App/bin/**/*.msix
-            apps/windows/src/PornGuardAI.App/bin/**/*.msixbundle
-          if-no-files-found: warn
+          name: pornguard-ai-windows-signed-preview
+          path: apps/windows/src/PornGuardAI.App/AppPackages/**
+          if-no-files-found: error
           retention-days: 7

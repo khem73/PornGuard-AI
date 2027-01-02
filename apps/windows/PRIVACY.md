@@ -8,6 +8,7 @@
 - Activity entries record settings events only. They do not include tested addresses, page text, image paths or media content.
 - The image picker opens a file chooser, but this build does not upload, read for classification, or transmit the selected image.
 - No PornGuard account, cloud moderation, analytics, advertising, telemetry or remote blocklist service is included.
+- When the user explicitly exports browser rules, the app creates a local JSON file containing only the user's website rules and keyword rules. It does not transmit that file. The user chooses whether to import it into the separately installed browser extension.
 - AI image and video classification are unavailable in this build.
 
 ## User controls

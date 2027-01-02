@@ -16,6 +16,12 @@ A separate native Windows application built with WinUI 3 and .NET 10. It does no
 - Local data reset and privacy controls.
 - MSIX project structure and development package manifest.
 
+## Browser extension rule hand-off
+
+The Windows app can export its custom website block/allow rules and keyword rules as a validated JSON file. In the Edge/Chrome extension, open Settings backup, choose that file, preview it, and apply the import. The importer changes only those three rule lists and preserves the extension's other preferences. The extension then applies its own browser request-filtering and page-text rules.
+
+This is an explicit file hand-off, not live synchronization. The Windows app itself still does not intercept browser requests or Windows network traffic, and it does not protect non-browser applications.
+
 ## Important limitations
 
 This preview is a settings and rule-management application. It does not filter browser traffic, Windows network traffic or other applications. The protection toggle records a preference only. The image page selects files but does not classify them. AI model integration remains disabled until distribution rights, training-data provenance and quality are independently cleared.
