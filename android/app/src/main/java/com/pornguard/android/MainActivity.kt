@@ -3,6 +3,7 @@ package com.pornguard.android
 import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -186,7 +187,7 @@ private fun ScanScreen(selectedImage: Uri?, onChooseImage: () -> Unit) {
             Text(if (selectedImage == null) "Select image" else "Choose another image")
         }
         Spacer(Modifier.height(12.dp))
-        Text("AI status: unavailable", color = Color(0xFFE9C46A))
+        Text(ScannerAvailability.MODEL_NOT_BUNDLED.userMessage, color = Color(0xFFE9C46A))
         Text(
             "No model is bundled. This is not an AI result, and no safe/unsafe decision has been made.",
             color = Color(0xFFAAB4AC)
