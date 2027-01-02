@@ -85,9 +85,9 @@ public static class WindowsAiService
         }
     }
 
-    public static void ClearModelFile()
+    public static async Task ClearModelFileAsync(CancellationToken cancellationToken = default)
     {
-        OperationLock.Wait();
+        await OperationLock.WaitAsync(cancellationToken);
         try
         {
             DisposeClassifier();

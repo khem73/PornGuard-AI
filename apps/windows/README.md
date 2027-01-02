@@ -51,6 +51,10 @@ From the repository root:
 
 For local interactive launch with package identity, install the WinApp CLI and run winapp run from the app project folder.
 
+## AI model details
+
+See [Windows AI integration status](AI_INTEGRATION_STATUS.md) for the pinned model hash, input/output contract, rights separation and remaining validation steps. The model weights are user-imported and are not bundled in the app.
+
 ## Store identity
 
 The package manifest currently contains a development identity. Replace the Identity and publisher values with the exact values assigned by Partner Center after the app name is reserved. Do not upload the development-identity package as the final Store submission.

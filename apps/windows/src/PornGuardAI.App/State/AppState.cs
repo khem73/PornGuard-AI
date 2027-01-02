@@ -119,8 +119,8 @@ public sealed class AppState
         Preferences.Theme = "System";
         Preferences.ActiveProfile = "Default";
         Preferences.ProtectionLockUntilUtc = null;
+        await PornGuardAI.App.AI.WindowsAiService.ClearModelFileAsync();
         Preferences.AiModelSha256 = null;
-        PornGuardAI.App.AI.WindowsAiService.ClearModelFile();
         await SaveAsync();
     }
 

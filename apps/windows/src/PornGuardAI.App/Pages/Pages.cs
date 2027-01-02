@@ -593,8 +593,8 @@ public sealed class ScannerPage : Page
             result.Text = "Decoding and running the on-device model...";
             using var stream = await file.OpenAsync(Windows.Storage.FileAccessMode.Read);
             var decoder = await BitmapDecoder.CreateAsync(stream);
-            var width = checked((int)decoder.PixelWidth);
-            var height = checked((int)decoder.PixelHeight);
+            var width = checked((int)decoder.OrientedPixelWidth);
+            var height = checked((int)decoder.OrientedPixelHeight);
             if (width is < 1 or > 8192 || height is < 1 or > 8192 ||
                 (long)width * height > 40_000_000)
             {
@@ -605,7 +605,7 @@ public sealed class ScannerPage : Page
                 BitmapPixelFormat.Rgba8,
                 BitmapAlphaMode.Ignore,
                 new BitmapTransform(),
-                ExifOrientationMode.IgnoreExifOrientation,
+                ExifOrientationMode.RespectExifOrientation,
                 ColorManagementMode.DoNotColorManage);
             var rgba = pixelProvider.DetachPixelData();
             var expectedRgbaLength = checked(width * height * 4);
