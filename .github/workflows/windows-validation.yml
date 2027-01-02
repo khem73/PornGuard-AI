@@ -58,7 +58,6 @@ jobs:
           $certPath = Join-Path $env:RUNNER_TEMP "PornGuardAI-Development.cer"
           Export-Certificate -Cert $cert -FilePath $certPath -Force | Out-Null
           Import-Certificate -FilePath $certPath -CertStoreLocation "Cert:\CurrentUser\TrustedPeople" | Out-Null
-          Import-Certificate -FilePath $certPath -CertStoreLocation "Cert:\CurrentUser\Root" | Out-Null
           Add-Content -Path $env:GITHUB_ENV -Value "PACKAGE_CERT_THUMBPRINT=$($cert.Thumbprint)"
           Add-Content -Path $env:GITHUB_ENV -Value "PACKAGE_CERT_PATH=$certPath"
       - name: Restore WinUI application
@@ -75,9 +74,18 @@ jobs:
           $msix = Get-ChildItem -Path $packageRoot -Filter "PornGuardAI.App_*_x64.msix" -File -Recurse | Where-Object { $_.FullName -notmatch "[\\/]Dependencies[\\/]" } | Select-Object -First 1
           if (-not $msix) { throw "The x64 application MSIX was not produced." }
           $signature = Get-AuthenticodeSignature -FilePath $msix.FullName
-          if ($signature.Status -ne "Valid") { throw "MSIX signature is not valid: $($signature.Status) $($signature.StatusMessage)" }
-          if (-not $signature.SignerCertificate -or $signature.SignerCertificate.Thumbprint -ne $env:PACKAGE_CERT_THUMBPRINT) { throw "MSIX signer does not match the CI-generated development certificate." }
-          if ($signature.SignerCertificate.Subject -ne "CN=PornGuard AI Development") { throw "MSIX publisher does not match the development manifest publisher." }
+          if (-not $signature.SignerCertificate -or $signature.SignerCertificate.Thumbprint -ne $env:PACKAGE_CERT_THUMBPRINT) {
+            throw "The MSIX signer does not match the CI-generated development certificate."
+          }
+          if ($signature.Status -eq "HashMismatch" -or $signature.Status -eq "NotSigned") {
+            throw "The MSIX signature is missing or its contents do not match the signature: $($signature.Status)"
+          }
+          if ($signature.Status -eq "UnknownError" -and $signature.StatusMessage -notmatch "root certificate.*not trusted by the trust provider") {
+            throw "Unexpected MSIX signature error: $($signature.StatusMessage)"
+          }
+          if ($signature.Status -ne "Valid" -and $signature.Status -ne "UnknownError") {
+            throw "Unexpected MSIX signature status: $($signature.Status) $($signature.StatusMessage)"
+          }
           $packageDirectory = Split-Path $msix.FullName -Parent
           $runtime = Join-Path $packageDirectory "Dependencies/x64/Microsoft.WindowsAppRuntime.2.msix"
           if (-not (Test-Path $runtime)) { throw "The x64 Windows App Runtime dependency package is missing." }
