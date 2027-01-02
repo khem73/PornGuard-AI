@@ -5,6 +5,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Windows.UI;
+using Windows.Graphics.Imaging;
 using PornGuardAI.App.State;
 using PornGuardAI.Core.Rules;
 using Windows.Storage.Pickers;
@@ -123,7 +124,7 @@ public sealed class DashboardPage : Page
             PageUi.Metric("WEBSITE RULES", state.WebsiteRules.Count.ToString(), "Your block and allow entries"),
             PageUi.Metric("KEYWORD RULES", state.KeywordRules.Count.ToString(), "Only selected scopes"),
             PageUi.Metric("LOCAL ACTIVITY", state.Activity.Count.ToString(), "Recent settings actions"),
-            PageUi.Metric("AI CLASSIFIER", "Unavailable", "Awaiting model clearance")
+            PageUi.Metric("AI CLASSIFIER", WindowsAiService.IsModelImported ? "Ready" : "Setup needed", WindowsAiService.IsModelImported ? "Local image checks available" : "Import the pinned model in Image check")
         };
         for (var i = 0; i < cards.Length; i++)
         {
@@ -494,7 +495,7 @@ public sealed class ProtectionPage : Page
             PageUi.Text("Not connected in this Windows preview", 18, true),
             PageUi.Muted("Website and keyword rules can be saved and manually tested, but they are not yet enforced against browser or app traffic."),
             PageUi.Muted("Shorts and Reels controls require the separate browser-extension integration."),
-            PageUi.Muted("AI image and video classification remains unavailable until a model passes rights, provenance and quality review.")
+            PageUi.Muted("Local image evaluation is available after importing the hash-pinned model. AI results are advisory scores only; video and background scanning are not connected in this preview.")
         ));
         Content = view;
     }
@@ -502,45 +503,146 @@ public sealed class ProtectionPage : Page
 
 public sealed class ScannerPage : Page
 {
-    private readonly TextBlock result = PageUi.Muted("No file selected.");
+    private readonly TextBlock modelStatus = PageUi.Muted("");
+    private readonly TextBlock result = PageUi.Muted("No image has been checked.");
 
     public ScannerPage()
     {
         var (body, view) = PageUi.CreatePage(
-            "Local tools",
+            "On-device AI",
             "Image check",
-            "Select an image from your device. Classification is intentionally disabled in this build.");
+            "Run the pinned NotSoSafety Nano model against one image selected from this device.");
 
         body.Children.Add(PageUi.Card(
-            PageUi.Text("Choose an image", 18, true),
-            PageUi.Muted("The file picker opens on your device. This preview does not upload or classify the selected image."),
-            PageUi.Button("Choose image", ChooseImage),
+            PageUi.Text("AI model", 18, true),
+            PageUi.Muted("Import the exact v0.10-preview FP32 ONNX model. The app checks its file size and SHA-256 before copying it into this Windows user's local app-data folder. No model is included in the installer."),
+            PageUi.Button("Import verified ONNX model", ImportModel),
+            modelStatus
+        ));
+
+        body.Children.Add(PageUi.Card(
+            PageUi.Text("Run a local image check", 18, true),
+            PageUi.Muted("The selected image is decoded and classified locally. Image bytes are kept in memory for the scan and are not uploaded or saved to activity history."),
+            PageUi.Button("Choose image and run AI", ChooseImage),
             result
         ));
+
         body.Children.Add(PageUi.Card(
-            PageUi.Text("AI status", 18, true),
-            PageUi.Text("Unavailable", 22, true),
-            PageUi.Muted("No model is bundled. The previous model's training-data and redistribution clearance has not been completed. A selected file will never be labelled safe or blocked without an actual model result.")
+            PageUi.Text("Important limits", 18, true),
+            PageUi.Muted("The scores are model outputs, not a guaranteed safety verdict. A low score does not prove an image is safe. This preview does not automatically blur images, block webpages, or scan videos or browser tabs."),
+            PageUi.Muted("The model is enabled for local engineering evaluation only. The training-data rights review is still open, so model weights are not bundled or publicly redistributed.")
         ));
+
+        RefreshModelStatus();
         Content = view;
+    }
+
+    private async void ImportModel(object sender, RoutedEventArgs args)
+    {
+        try
+        {
+            var picker = new FileOpenPicker();
+            picker.FileTypeFilter.Add(".onnx");
+            InitializeWithWindow.Initialize(picker, WindowNative.GetWindowHandle(App.MainWindow!));
+            var file = await picker.PickSingleFileAsync();
+            if (file is null)
+            {
+                modelStatus.Text = "Model import cancelled. No file was changed.";
+                return;
+            }
+
+            modelStatus.Text = "Verifying the selected model file...";
+            await WindowsAiService.ImportModelAsync(file.Path);
+            modelStatus.Text = "Verified and installed locally. Model SHA-256: " +
+                PornGuardAI.Core.AI.NotSoSafetyNanoContract.ExpectedSha256;
+            result.Text = "AI model is ready. Choose an image to run a local check.";
+        }
+        catch (Exception ex)
+        {
+            modelStatus.Text = "Model import failed. The model was not enabled. " + ex.Message;
+            result.Text = "No AI result is available.";
+        }
     }
 
     private async void ChooseImage(object sender, RoutedEventArgs args)
     {
-        var picker = new FileOpenPicker();
-        picker.FileTypeFilter.Add(".png");
-        picker.FileTypeFilter.Add(".jpg");
-        picker.FileTypeFilter.Add(".jpeg");
-        picker.FileTypeFilter.Add(".webp");
-        InitializeWithWindow.Initialize(picker, WindowNative.GetWindowHandle(App.MainWindow!));
-        var file = await picker.PickSingleFileAsync();
-        if (file is null)
+        if (!WindowsAiService.IsModelImported)
         {
-            result.Text = "No file selected.";
+            result.Text = "Import the verified ONNX model before running an image check.";
+            RefreshModelStatus();
             return;
         }
-        result.Text = $"Selected locally: {file.Name}. No scan was performed because the AI model is unavailable.";
-        await AppState.Current.RecordActivityAsync("Image check", "An image was selected locally; no classification was performed.");
+
+        try
+        {
+            var picker = new FileOpenPicker();
+            picker.FileTypeFilter.Add(".png");
+            picker.FileTypeFilter.Add(".jpg");
+            picker.FileTypeFilter.Add(".jpeg");
+            picker.FileTypeFilter.Add(".webp");
+            picker.FileTypeFilter.Add(".bmp");
+            InitializeWithWindow.Initialize(picker, WindowNative.GetWindowHandle(App.MainWindow!));
+            var file = await picker.PickSingleFileAsync();
+            if (file is null)
+            {
+                result.Text = "No image selected. No scan was performed.";
+                return;
+            }
+
+            result.Text = "Decoding and running the on-device model...";
+            using var stream = await file.OpenAsync(Windows.Storage.FileAccessMode.Read);
+            var decoder = await BitmapDecoder.CreateAsync(stream);
+            var width = checked((int)decoder.PixelWidth);
+            var height = checked((int)decoder.PixelHeight);
+            if (width is < 1 or > 8192 || height is < 1 or > 8192 ||
+                (long)width * height > 40_000_000)
+            {
+                throw new InvalidDataException("The selected image dimensions exceed this preview's scan limit.");
+            }
+
+            var pixelProvider = await decoder.GetPixelDataAsync(
+                BitmapPixelFormat.Rgba8,
+                BitmapAlphaMode.Ignore,
+                new BitmapTransform(),
+                ExifOrientationMode.Ignore,
+                ColorManagementMode.DoNotColorManage);
+            var rgba = pixelProvider.DetachPixelData();
+            var expectedRgbaLength = checked(width * height * 4);
+            if (rgba.Length != expectedRgbaLength)
+                throw new InvalidDataException("The image decoder returned an unexpected pixel buffer.");
+
+            var rgb = new byte[checked(width * height * 3)];
+            for (var source = 0, destination = 0; source < rgba.Length; source += 4, destination += 3)
+            {
+                rgb[destination] = rgba[source];
+                rgb[destination + 1] = rgba[source + 1];
+                rgb[destination + 2] = rgba[source + 2];
+            }
+
+            var scores = await WindowsAiService.ClassifyAsync(rgb, width, height);
+            result.Text =
+                "Model inference completed locally. These are model scores, not a final verdict:\n" +
+                $"Explicit-content signal: {scores.ExplicitScore:P1}\n" +
+                $"Suggestive-content signal: {scores.SuggestiveScore:P1}\n" +
+                $"Photo/photorealistic signal: {scores.PhotoScore:P1}\n" +
+                $"Model version: {scores.ModelVersion}\n\n" +
+                "No image or webpage was blocked. A low score is not proof of safety.";
+
+            await AppState.Current.RecordActivityAsync(
+                "AI image check",
+                "A local image check completed. No image pixels or file path were saved.");
+        }
+        catch (Exception ex)
+        {
+            result.Text = "AI check unavailable. No safety verdict was produced. " + ex.Message;
+        }
+    }
+
+    private void RefreshModelStatus()
+    {
+        modelStatus.Text = WindowsAiService.IsModelImported
+            ? "Verified model present in local app data. It will be re-hashed before first inference."
+            : "No verified model is installed. Import the exact pinned ONNX file to enable local image checks.";
     }
 }
 

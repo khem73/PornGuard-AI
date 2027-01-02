@@ -15,11 +15,11 @@ PornGuard AI for Windows brings your protection preferences, custom website rule
 - Precise keyword matching with user-selected scopes.
 - Local activity history with clear controls.
 - Adaptive light and dark appearance.
-- On-device image classification when a model has passed separate rights, provenance and quality review.
+- Manual, on-device single-image AI scoring in a local development preview after importing a pinned model file.
 
 ### Current development-preview limitations
 
-This package stores and manually evaluates user rules. It does not yet filter browser or Windows network traffic. AI image and video classification are unavailable. Browser Shorts/Reels controls require the separately maintained browser extension.
+This package stores and manually evaluates user rules. It does not yet filter browser or Windows network traffic. Manual single-image scoring is available only in the development preview. It does not automatically block, scan video, or scan browser tabs. The model is not bundled in the public package. Browser Shorts/Reels controls require the separately maintained browser extension.
 
 No universal, device-wide or 100% protection claim is made.
 

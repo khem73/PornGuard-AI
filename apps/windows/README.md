@@ -11,7 +11,9 @@ A separate native Windows application built with WinUI 3 and .NET 10. It does no
 - Website rule tester (manual test only; does not intercept traffic).
 - Keyword rules with exact-phrase default, optional any-word mode and explicitly selected scopes.
 - Protection preference screen with local accountability timer.
-- Local image picker with honest AI-unavailable state.
+- On-device ONNX Runtime image classification using a user-imported, hash-pinned NotSoSafety Nano v0.10-preview model.
+- Bicubic 256x256 letterbox preprocessing and score-shape/range validation.
+- Model weights are not bundled; import verifies exact file size and SHA-256 before local installation.
 - Local activity history.
 - Local data reset and privacy controls.
 - MSIX project structure and development package manifest.
@@ -24,7 +26,7 @@ This is an explicit file hand-off, not live synchronization. The Windows app its
 
 ## Important limitations
 
-This preview is a settings and rule-management application. It does not filter browser traffic, Windows network traffic or other applications. The protection toggle records a preference only. The image page selects files but does not classify them. AI model integration remains disabled until distribution rights, training-data provenance and quality are independently cleared.
+This preview is a settings and rule-management application. It does not filter browser traffic, Windows network traffic or other applications. The protection toggle records a preference only. The Image check page can classify one selected image locally after the exact model artifact is imported. It does not upload the image or save its pixels. This is an owner/local engineering preview only; it does not automatically block or blur content, scan video, or protect browser tabs. The model is not bundled or publicly redistributed because training-data rights review remains open.
 
 No app-wide or universal protection claim is made.
 

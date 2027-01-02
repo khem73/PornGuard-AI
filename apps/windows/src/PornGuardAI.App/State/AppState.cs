@@ -12,6 +12,7 @@ public sealed class AppPreferences
     public string Theme { get; set; } = "System";
     public string ActiveProfile { get; set; } = "Default";
     public DateTimeOffset? ProtectionLockUntilUtc { get; set; }
+    public string? AiModelSha256 { get; set; }
 }
 
 public sealed record ActivityEntry(DateTimeOffset TimestampUtc, string Category, string Message);
@@ -118,6 +119,8 @@ public sealed class AppState
         Preferences.Theme = "System";
         Preferences.ActiveProfile = "Default";
         Preferences.ProtectionLockUntilUtc = null;
+        Preferences.AiModelSha256 = null;
+        PornGuardAI.App.AI.WindowsAiService.ClearModelFile();
         await SaveAsync();
     }
 
