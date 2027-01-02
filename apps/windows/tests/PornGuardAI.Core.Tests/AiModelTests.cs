@@ -28,7 +28,7 @@ public sealed class ImageTensorPreprocessorTests
 
         var plane = 256 * 256;
         var firstPixelInRedPlane = tensor[0];
-        var contentPixelInRedPlane = tensor[128];
+        var contentPixelInRedPlane = tensor[(64 * 256) + 128];
 
         Assert.InRange(firstPixelInRedPlane, -0.0001f, 0.01f);
         Assert.NotEqual(firstPixelInRedPlane, contentPixelInRedPlane);
