@@ -5,8 +5,18 @@ import org.junit.Test
 
 class ScannerStatusTest {
     @Test
-    fun developmentScannerDoesNotClaimAnAiPrediction() {
-        val status = "AI status: unavailable"
-        assertEquals("AI status: unavailable", status)
+    fun missingModelIsReportedAsUnavailable() {
+        assertEquals(
+            "AI status: unavailable",
+            ScannerAvailability.MODEL_NOT_BUNDLED.userMessage
+        )
+    }
+
+    @Test
+    fun scannerErrorDoesNotLookLikeACompletedPrediction() {
+        assertEquals(
+            "AI status: unavailable because the scanner failed",
+            ScannerAvailability.ERROR.userMessage
+        )
     }
 }
