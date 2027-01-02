@@ -57,6 +57,7 @@ jobs:
           $cert = New-SelfSignedCertificate -Type Custom -Subject $publisher -KeyUsage DigitalSignature -CertStoreLocation "Cert:\CurrentUser\My" -TextExtension @("2.5.29.37={text}1.3.6.1.5.5.7.3.3", "2.5.29.19={text}") -FriendlyName "PornGuard AI CI-only MSIX certificate" -NotAfter (Get-Date).AddYears(1)
           $certPath = Join-Path $env:RUNNER_TEMP "PornGuardAI-Development.cer"
           Export-Certificate -Cert $cert -FilePath $certPath -Force | Out-Null
+          Import-Certificate -FilePath $certPath -CertStoreLocation "Cert:\CurrentUser\TrustedPeople" | Out-Null
           Add-Content -Path $env:GITHUB_ENV -Value "PACKAGE_CERT_THUMBPRINT=$($cert.Thumbprint)"
           Add-Content -Path $env:GITHUB_ENV -Value "PACKAGE_CERT_PATH=$certPath"
       - name: Restore WinUI application
