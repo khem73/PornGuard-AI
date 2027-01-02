@@ -12,8 +12,8 @@ This is a separate native Android project under `android/`. It does not replace 
 ## Build prerequisites
 
 - JDK 17
-- Android SDK Platform 35
-- Android Gradle Plugin 8.8.1-compatible Gradle 8.10.2 or newer wrapper
+- Android SDK Platform 36
+- Android Gradle Plugin 8.13.2 with Gradle 8.13
 - Android Studio is recommended for SDK setup and emulator/device testing.
 
 The repository currently does not include a Gradle wrapper. From this directory, after installing a compatible Gradle distribution, run:
